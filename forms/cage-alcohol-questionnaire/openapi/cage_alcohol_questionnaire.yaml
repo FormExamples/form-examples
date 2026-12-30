@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CageAlcoholQuestionnaire"
+              $ref: "#/components/schemas/CageAlcoholQuestionnaireCreate"
       responses:
         "200":
           description: The newly created CageAlcoholQuestionnaire
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CageAlcoholQuestionnaire"
+              $ref: "#/components/schemas/CageAlcoholQuestionnairePatch"
       responses:
         "200":
           description: The updated CageAlcoholQuestionnaire
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CageAlcoholQuestionnaire"
+              $ref: "#/components/schemas/CageAlcoholQuestionnaireCreate"
       responses:
         "200":
           description: The updated CageAlcoholQuestionnaire
@@ -414,3 +414,200 @@ components:
         - eye_opener
         - clinical_note
       description: "Main CAGE alcohol questionnaire record: assessment context, patient identification, and the four scored criterion inputs (cut down, annoyed, guilty, eye-opener)."
+    CageAlcoholQuestionnaireCreate:
+      type: object
+      description: Writable fields to create or replace a CageAlcoholQuestionnaire (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being screened (delete restricted).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the screening clinician (optional; delete restricted).
+        clinician_name:
+          type: string
+          maxLength: 255
+          description: Name of the screening clinician as recorded on the assessment.
+        clinician_role:
+          type: string
+          enum:
+            - doctor
+            - nurse
+            - midwife
+            - other
+            - ""
+          description: "Role of the screening clinician: doctor, nurse, midwife, or other."
+        assessed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time the assessment was performed.
+        care_setting:
+          type: string
+          enum:
+            - primary-care
+            - ward
+            - emergency-department
+            - antenatal
+            - other
+            - ""
+          description: "Care setting: primary-care, ward, emergency-department, antenatal, or other."
+        patient_identifier:
+          type: string
+          maxLength: 100
+          description: Local patient identifier as recorded on the assessment.
+        age_band:
+          type: string
+          enum:
+            - 16-39
+            - 40-59
+            - 60-74
+            - 75-plus
+            - ""
+          description: "Adult age band: 16-39, 40-59, 60-74, or 75-plus."
+        sex:
+          type: string
+          enum:
+            - female
+            - male
+            - intersex
+            - unknown
+            - ""
+          description: "Patient sex recorded for the assessment: female, male, intersex, or unknown."
+        cut_down:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Criterion C — has the patient felt they should cut down on their drinking: yes, no, or unanswered."
+        annoyed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Criterion A — have people annoyed the patient by criticising their drinking: yes, no, or unanswered."
+        guilty:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Criterion G — has the patient felt bad or guilty about their drinking: yes, no, or unanswered."
+        eye_opener:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Criterion E — has the patient had a morning drink to steady nerves or cure a hangover (eye-opener): yes, no, or unanswered."
+        clinical_note:
+          type: string
+          description: Free-text clinical note recorded with the assessment.
+      required:
+        - patient_id
+        - clinician_name
+        - clinician_role
+        - care_setting
+        - patient_identifier
+        - age_band
+        - sex
+        - cut_down
+        - annoyed
+        - guilty
+        - eye_opener
+        - clinical_note
+    CageAlcoholQuestionnairePatch:
+      type: object
+      description: Partial merge-patch fields for a CageAlcoholQuestionnaire (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being screened (delete restricted).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the screening clinician (optional; delete restricted).
+        clinician_name:
+          type: string
+          maxLength: 255
+          description: Name of the screening clinician as recorded on the assessment.
+        clinician_role:
+          type: string
+          enum:
+            - doctor
+            - nurse
+            - midwife
+            - other
+            - ""
+          description: "Role of the screening clinician: doctor, nurse, midwife, or other."
+        assessed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time the assessment was performed.
+        care_setting:
+          type: string
+          enum:
+            - primary-care
+            - ward
+            - emergency-department
+            - antenatal
+            - other
+            - ""
+          description: "Care setting: primary-care, ward, emergency-department, antenatal, or other."
+        patient_identifier:
+          type: string
+          maxLength: 100
+          description: Local patient identifier as recorded on the assessment.
+        age_band:
+          type: string
+          enum:
+            - 16-39
+            - 40-59
+            - 60-74
+            - 75-plus
+            - ""
+          description: "Adult age band: 16-39, 40-59, 60-74, or 75-plus."
+        sex:
+          type: string
+          enum:
+            - female
+            - male
+            - intersex
+            - unknown
+            - ""
+          description: "Patient sex recorded for the assessment: female, male, intersex, or unknown."
+        cut_down:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Criterion C — has the patient felt they should cut down on their drinking: yes, no, or unanswered."
+        annoyed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Criterion A — have people annoyed the patient by criticising their drinking: yes, no, or unanswered."
+        guilty:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Criterion G — has the patient felt bad or guilty about their drinking: yes, no, or unanswered."
+        eye_opener:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Criterion E — has the patient had a morning drink to steady nerves or cure a hangover (eye-opener): yes, no, or unanswered."
+        clinical_note:
+          type: string
+          description: Free-text clinical note recorded with the assessment.

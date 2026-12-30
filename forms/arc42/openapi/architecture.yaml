@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Architecture"
+              $ref: "#/components/schemas/ArchitectureCreate"
       responses:
         "200":
           description: The newly created Architecture
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Architecture"
+              $ref: "#/components/schemas/ArchitecturePatch"
       responses:
         "200":
           description: The updated Architecture
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Architecture"
+              $ref: "#/components/schemas/ArchitectureCreate"
       responses:
         "200":
           description: The updated Architecture
@@ -339,3 +339,57 @@ components:
         - status
         - description
       description: Software architecture being documented with arc42.
+    ArchitectureCreate:
+      type: object
+      description: Writable fields to create or replace a Architecture (server-managed id, created_at, and updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Architecture name.
+        version:
+          type: string
+          description: Documentation version (free text, e.g. semantic version).
+        owner:
+          type: string
+          description: Person or team responsible for the architecture.
+        status:
+          type: string
+          enum:
+            - draft
+            - active
+            - archived
+            - ""
+          description: "Lifecycle status of the documented architecture: draft, active, or archived."
+        description:
+          type: string
+          description: One-paragraph summary of the architecture.
+      required:
+        - name
+        - version
+        - owner
+        - status
+        - description
+    ArchitecturePatch:
+      type: object
+      description: Partial merge-patch fields for a Architecture (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Architecture name.
+        version:
+          type: string
+          description: Documentation version (free text, e.g. semantic version).
+        owner:
+          type: string
+          description: Person or team responsible for the architecture.
+        status:
+          type: string
+          enum:
+            - draft
+            - active
+            - archived
+            - ""
+          description: "Lifecycle status of the documented architecture: draft, active, or archived."
+        description:
+          type: string
+          description: One-paragraph summary of the architecture.

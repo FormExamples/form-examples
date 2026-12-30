@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AsaRule"
+              $ref: "#/components/schemas/AsaRuleCreate"
       responses:
         "200":
           description: The newly created AsaRule
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AsaRule"
+              $ref: "#/components/schemas/AsaRulePatch"
       responses:
         "200":
           description: The updated AsaRule
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AsaRule"
+              $ref: "#/components/schemas/AsaRuleCreate"
       responses:
         "200":
           description: The updated AsaRule
@@ -331,3 +331,42 @@ components:
         - description
         - grade
       description: Reference table of ASA grading rules. Seed data mirrors asa-rules.ts. Used for audit trail.
+    AsaRuleCreate:
+      type: object
+      description: Writable fields to create or replace a AsaRule (server-managed id, created_at, and updated_at omitted).
+      properties:
+        code:
+          type: string
+          description: Human-readable rule code (e.g. DM-001). UNIQUE stable identifier used by application code and audit records.
+        system:
+          type: string
+          description: Body system or category (e.g. Cardiovascular, Respiratory).
+        description:
+          type: string
+          description: Human-readable condition description (e.g. Controlled hypertension).
+        grade:
+          type: integer
+          format: int32
+          description: "ASA grade assigned when this rule fires: 1 (healthy) to 5 (moribund)."
+      required:
+        - code
+        - system
+        - description
+        - grade
+    AsaRulePatch:
+      type: object
+      description: Partial merge-patch fields for a AsaRule (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        code:
+          type: string
+          description: Human-readable rule code (e.g. DM-001). UNIQUE stable identifier used by application code and audit records.
+        system:
+          type: string
+          description: Body system or category (e.g. Cardiovascular, Respiratory).
+        description:
+          type: string
+          description: Human-readable condition description (e.g. Controlled hypertension).
+        grade:
+          type: integer
+          format: int32
+          description: "ASA grade assigned when this rule fires: 1 (healthy) to 5 (moribund)."

@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CasualtyCardVitalSigns"
+              $ref: "#/components/schemas/CasualtyCardVitalSignsCreate"
       responses:
         "200":
           description: The newly created CasualtyCardVitalSigns
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CasualtyCardVitalSigns"
+              $ref: "#/components/schemas/CasualtyCardVitalSignsPatch"
       responses:
         "200":
           description: The updated CasualtyCardVitalSigns
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CasualtyCardVitalSigns"
+              $ref: "#/components/schemas/CasualtyCardVitalSignsCreate"
       responses:
         "200":
           description: The updated CasualtyCardVitalSigns
@@ -402,3 +402,181 @@ components:
         - pupil_right_reactive
         - capillary_refill_time
       description: 1:1 with casualty_card. Vital signs observations used for NEWS2 auto-calculation.
+    CasualtyCardVitalSignsCreate:
+      type: object
+      description: Writable fields to create or replace a CasualtyCardVitalSigns (server-managed id, created_at, and updated_at omitted).
+      properties:
+        casualty_card_id:
+          type: string
+          format: uuid
+          description: FK to casualty_card (UNIQUE = 1:1 relationship).
+        heart_rate:
+          type: [integer, 'null']
+          format: int32
+          description: Heart rate in beats per minute. NULL if not recorded.
+        systolic_bp:
+          type: [integer, 'null']
+          format: int32
+          description: Systolic blood pressure in mmHg. NULL if not recorded.
+        diastolic_bp:
+          type: [integer, 'null']
+          format: int32
+          description: Diastolic blood pressure in mmHg. NULL if not recorded.
+        respiratory_rate:
+          type: [integer, 'null']
+          format: int32
+          description: Respiratory rate in breaths per minute. NULL if not recorded.
+        oxygen_saturation:
+          type: [integer, 'null']
+          format: int32
+          description: Peripheral oxygen saturation (SpO2) as a percentage. NULL if not recorded.
+        supplemental_oxygen:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether patient is on supplemental oxygen: yes, no, or empty string if unanswered."
+        oxygen_flow_rate:
+          type: string
+          description: Oxygen flow rate (e.g. 2L/min, 15L NRB).
+        temperature:
+          type: [number, 'null']
+          format: double
+          description: Core temperature in degrees Celsius. NULL if not recorded.
+        blood_glucose:
+          type: [number, 'null']
+          format: double
+          description: Blood glucose in mmol/L. NULL if not recorded.
+        consciousness_level:
+          type: string
+          enum:
+            - alert
+            - confusion
+            - verbal
+            - pain
+            - unresponsive
+            - ""
+          description: "ACVPU consciousness level: alert, confusion (new), verbal, pain, unresponsive, or empty string if unanswered."
+        pupil_left_size:
+          type: [integer, 'null']
+          format: int32
+          description: Left pupil size in mm (1-9). NULL if not recorded.
+        pupil_left_reactive:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the left pupil is reactive to light: yes, no, or empty string if unanswered."
+        pupil_right_size:
+          type: [integer, 'null']
+          format: int32
+          description: Right pupil size in mm (1-9). NULL if not recorded.
+        pupil_right_reactive:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the right pupil is reactive to light: yes, no, or empty string if unanswered."
+        capillary_refill_time:
+          type: string
+          description: Capillary refill time (e.g. less than 2 seconds, 3 seconds).
+        weight:
+          type: [number, 'null']
+          format: double
+          description: Patient weight in kilograms. NULL if not recorded.
+      required:
+        - casualty_card_id
+        - supplemental_oxygen
+        - oxygen_flow_rate
+        - consciousness_level
+        - pupil_left_reactive
+        - pupil_right_reactive
+        - capillary_refill_time
+    CasualtyCardVitalSignsPatch:
+      type: object
+      description: Partial merge-patch fields for a CasualtyCardVitalSigns (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        casualty_card_id:
+          type: string
+          format: uuid
+          description: FK to casualty_card (UNIQUE = 1:1 relationship).
+        heart_rate:
+          type: [integer, 'null']
+          format: int32
+          description: Heart rate in beats per minute. NULL if not recorded.
+        systolic_bp:
+          type: [integer, 'null']
+          format: int32
+          description: Systolic blood pressure in mmHg. NULL if not recorded.
+        diastolic_bp:
+          type: [integer, 'null']
+          format: int32
+          description: Diastolic blood pressure in mmHg. NULL if not recorded.
+        respiratory_rate:
+          type: [integer, 'null']
+          format: int32
+          description: Respiratory rate in breaths per minute. NULL if not recorded.
+        oxygen_saturation:
+          type: [integer, 'null']
+          format: int32
+          description: Peripheral oxygen saturation (SpO2) as a percentage. NULL if not recorded.
+        supplemental_oxygen:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether patient is on supplemental oxygen: yes, no, or empty string if unanswered."
+        oxygen_flow_rate:
+          type: string
+          description: Oxygen flow rate (e.g. 2L/min, 15L NRB).
+        temperature:
+          type: [number, 'null']
+          format: double
+          description: Core temperature in degrees Celsius. NULL if not recorded.
+        blood_glucose:
+          type: [number, 'null']
+          format: double
+          description: Blood glucose in mmol/L. NULL if not recorded.
+        consciousness_level:
+          type: string
+          enum:
+            - alert
+            - confusion
+            - verbal
+            - pain
+            - unresponsive
+            - ""
+          description: "ACVPU consciousness level: alert, confusion (new), verbal, pain, unresponsive, or empty string if unanswered."
+        pupil_left_size:
+          type: [integer, 'null']
+          format: int32
+          description: Left pupil size in mm (1-9). NULL if not recorded.
+        pupil_left_reactive:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the left pupil is reactive to light: yes, no, or empty string if unanswered."
+        pupil_right_size:
+          type: [integer, 'null']
+          format: int32
+          description: Right pupil size in mm (1-9). NULL if not recorded.
+        pupil_right_reactive:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the right pupil is reactive to light: yes, no, or empty string if unanswered."
+        capillary_refill_time:
+          type: string
+          description: Capillary refill time (e.g. less than 2 seconds, 3 seconds).
+        weight:
+          type: [number, 'null']
+          format: double
+          description: Patient weight in kilograms. NULL if not recorded.

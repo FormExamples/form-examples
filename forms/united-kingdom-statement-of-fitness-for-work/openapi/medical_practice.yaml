@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicalPractice"
+              $ref: "#/components/schemas/MedicalPracticeCreate"
       responses:
         "200":
           description: The newly created MedicalPractice
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicalPractice"
+              $ref: "#/components/schemas/MedicalPracticePatch"
       responses:
         "200":
           description: The updated MedicalPractice
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicalPractice"
+              $ref: "#/components/schemas/MedicalPracticeCreate"
       responses:
         "200":
           description: The updated MedicalPractice
@@ -352,3 +352,85 @@ components:
         - postal_address_as_full_text
         - setting
       description: The medical practice that owns the fit note (mandatory per DWP policy 3.7).
+    MedicalPracticeCreate:
+      type: object
+      description: Writable fields to create or replace a MedicalPractice (server-managed id, created_at, and updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Practice or organisation name as printed on the fit note.
+        postal_address_as_full_text:
+          type: string
+          description: Practice postal address.
+        country_as_iso_3166_1_alpha_2:
+          type: [string, 'null']
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 (typically GB).
+        postcode:
+          type: [string, 'null']
+          description: Practice postcode.
+        phone:
+          type: [string, 'null']
+          description: Practice phone number.
+        email:
+          type: [string, 'null']
+          description: Practice email address.
+        ods_code:
+          type: [string, 'null']
+          description: NHS Organisation Data Service (ODS) code identifying the practice.
+        setting:
+          type: string
+          enum:
+            - primary_care
+            - secondary_care_inpatient
+            - secondary_care_discharge
+            - occupational_health
+            - pharmacy
+            - community_clinic
+            - private_practice
+            - other
+            - ""
+          description: "Care setting: primary_care, secondary_care_inpatient, secondary_care_discharge, occupational_health, pharmacy, community_clinic, or private_practice."
+      required:
+        - name
+        - postal_address_as_full_text
+        - setting
+    MedicalPracticePatch:
+      type: object
+      description: Partial merge-patch fields for a MedicalPractice (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Practice or organisation name as printed on the fit note.
+        postal_address_as_full_text:
+          type: string
+          description: Practice postal address.
+        country_as_iso_3166_1_alpha_2:
+          type: [string, 'null']
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 (typically GB).
+        postcode:
+          type: [string, 'null']
+          description: Practice postcode.
+        phone:
+          type: [string, 'null']
+          description: Practice phone number.
+        email:
+          type: [string, 'null']
+          description: Practice email address.
+        ods_code:
+          type: [string, 'null']
+          description: NHS Organisation Data Service (ODS) code identifying the practice.
+        setting:
+          type: string
+          enum:
+            - primary_care
+            - secondary_care_inpatient
+            - secondary_care_discharge
+            - occupational_health
+            - pharmacy
+            - community_clinic
+            - private_practice
+            - other
+            - ""
+          description: "Care setting: primary_care, secondary_care_inpatient, secondary_care_discharge, occupational_health, pharmacy, community_clinic, or private_practice."

@@ -143,7 +143,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/NeurodiversityAdjustmentRequest'
+              $ref: '#/components/schemas/NeurodiversityAdjustmentRequestCreate'
       responses:
         '200':
           description: The newly created NeurodiversityAdjustmentRequest
@@ -227,7 +227,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/NeurodiversityAdjustmentRequest'
+              $ref: '#/components/schemas/NeurodiversityAdjustmentRequestPatch'
       responses:
         '200':
           description: The updated NeurodiversityAdjustmentRequest
@@ -639,6 +639,260 @@ components:
         across the ACAS adjustment categories, supporting evidence, and impact / urgency. This is the
         source-of-truth record that the four-axis grade is computed from. Aligned with ACAS reasonable-adjustments
         guidance and the Equality Act 2010 duty to make reasonable adjustments.
+    NeurodiversityAdjustmentRequestCreate:
+      type: object
+      description: Writable fields to create or replace a NeurodiversityAdjustmentRequest (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        workerId:
+          type: string
+          format: uuid
+          description: Foreign key to the worker the request is for.
+        managerId:
+          type: string
+          format: uuid
+          description: Foreign key to the manager / HR contact handling the request.
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - under-review
+          - agreed
+          - partially-agreed
+          - declined
+          - withdrawn
+          - ''
+          description: 'Request lifecycle status: draft, submitted, under-review, agreed, partially-agreed,
+            declined, withdrawn.'
+        requestedBy:
+          type: string
+          enum:
+          - worker
+          - manager
+          - occupational-health
+          - other
+          - ''
+          description: 'Who initiated the request: worker, manager, occupational-health, other.'
+        requestDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the request was made.
+        requestedStartDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Proposed date for the requested adjustments to start.
+        conditionAdhd:
+          type: boolean
+          description: 'Neurodivergent profile: attention deficit hyperactivity disorder (ADHD).'
+        conditionAutism:
+          type: boolean
+          description: 'Neurodivergent profile: autism.'
+        conditionDyslexia:
+          type: boolean
+          description: 'Neurodivergent profile: dyslexia.'
+        conditionDyspraxia:
+          type: boolean
+          description: 'Neurodivergent profile: dyspraxia (developmental coordination disorder).'
+        conditionDyscalculia:
+          type: boolean
+          description: 'Neurodivergent profile: dyscalculia.'
+        conditionTourettes:
+          type: boolean
+          description: 'Neurodivergent profile: Tourette''s syndrome / tic disorder.'
+        conditionOther:
+          type: boolean
+          description: 'Neurodivergent profile: another form of neurodivergence not separately listed.'
+        conditionOtherDetail:
+          type: string
+          maxLength: 500
+          description: Free-text detail of the other neurodivergent condition(s).
+        diagnosisStatus:
+          type: string
+          enum:
+          - diagnosed
+          - self-identified
+          - awaiting-assessment
+          - prefer-not-to-say
+          - ''
+          description: 'Diagnosis status: diagnosed, self-identified, awaiting-assessment, prefer-not-to-say.
+            A formal diagnosis is not required for the Equality Act duty to apply.'
+        considersDisability:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - unsure
+          - prefer-not-to-say
+          - ''
+          description: 'Whether the worker considers their neurodivergence a disability under the Equality
+            Act 2010: yes, no, unsure, prefer-not-to-say.'
+        substantialLongTermImpact:
+          type: boolean
+          description: Whether the neurodivergence has a substantial and long-term adverse effect on day-to-day
+            activities (the Equality Act 2010 disability test).
+        disclosureConsent:
+          type: boolean
+          description: Whether the worker consents to their neurodivergence details being shared with
+            HR / occupational health as needed to arrange adjustments.
+        difficultyConcentration:
+          type: boolean
+          description: 'Functional difficulty: concentration / focus.'
+        difficultyWrittenCommunication:
+          type: boolean
+          description: 'Functional difficulty: reading / writing / written communication.'
+        difficultyOrganisationTime:
+          type: boolean
+          description: 'Functional difficulty: organisation and time management.'
+        difficultySensoryOverload:
+          type: boolean
+          description: 'Functional difficulty: sensory overload (noise, light, busy environments).'
+        difficultyBalanceCoordination:
+          type: boolean
+          description: 'Functional difficulty: balance and coordination.'
+        difficultySocialCommunication:
+          type: boolean
+          description: 'Functional difficulty: social interaction / verbal communication.'
+        difficultyMemory:
+          type: boolean
+          description: 'Functional difficulty: working memory / recall.'
+        difficultyBurnoutWellbeing:
+          type: boolean
+          description: 'Functional difficulty: fatigue, burnout, and wellbeing.'
+        tasksSituationsAffected:
+          type: string
+          maxLength: 1000
+          description: Specific tasks and situations at work where the difficulties cause a substantial
+            disadvantage.
+        workerStrengths:
+          type: string
+          maxLength: 1000
+          description: 'Strengths the worker brings that adjustments can help them make the most of (ACAS:
+            strength utilisation).'
+        adjustmentWorkingEnvironment:
+          type: boolean
+          description: 'Requested adjustment category: changes to the physical working environment (quiet
+            space, lighting, desk location, screens).'
+        adjustmentEquipmentTechnology:
+          type: boolean
+          description: 'Requested adjustment category: equipment or assistive technology (noise-cancelling
+            headphones, screen reader, speech-to-text, ergonomic equipment).'
+        adjustmentWorkingArrangements:
+          type: boolean
+          description: 'Requested adjustment category: changes to working arrangements (flexible hours,
+            remote / hybrid working, phased return, planned breaks).'
+        adjustmentCommunication:
+          type: boolean
+          description: 'Requested adjustment category: changes to communication (written instructions,
+            tasks broken into clear steps, regular check-ins).'
+        adjustmentSupportMentoring:
+          type: boolean
+          description: 'Requested adjustment category: additional support (mentor / buddy, coaching, extra
+            training, job aids).'
+        adjustmentRecruitmentProcess:
+          type: boolean
+          description: 'Requested adjustment category: adjustments to a recruitment, selection, or assessment
+            process.'
+        adjustmentPolicyDress:
+          type: boolean
+          description: 'Requested adjustment category: changes to policies (dress code / uniform for softer
+            materials, absence-policy flexibility).'
+        adjustmentOther:
+          type: boolean
+          description: 'Requested adjustment category: another adjustment not separately listed.'
+        adjustmentsRequestedDetail:
+          type: string
+          maxLength: 2000
+          description: Free-text detail of the specific adjustments requested.
+        supportingEvidenceType:
+          type: string
+          enum:
+          - occupational-health
+          - gp-letter
+          - diagnostic-report
+          - access-to-work
+          - none
+          - ''
+          description: 'Type of supporting evidence supplied: occupational-health, gp-letter, diagnostic-report,
+            access-to-work, none.'
+        occupationalHealthInvolved:
+          type: boolean
+          description: Whether occupational health has been or should be involved.
+        accessToWorkInvolved:
+          type: boolean
+          description: Whether the government Access to Work scheme is involved or has been applied for.
+        currentImpact:
+          type: string
+          enum:
+          - low
+          - moderate
+          - high
+          - severe
+          - ''
+          description: 'Current impact of the unadjusted difficulties on the worker''s work and wellbeing:
+            low, moderate, high, severe.'
+        atRiskOfAbsence:
+          type: boolean
+          description: Whether the worker is at risk of sickness absence or burnout without adjustments.
+        urgency:
+          type: string
+          enum:
+          - routine
+          - soon
+          - urgent
+          - ''
+          description: 'Requested handling urgency: routine, soon, urgent.'
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text notes accompanying the request.
+      required:
+      - workerId
+      - managerId
+      - status
+      - requestedBy
+      - conditionAdhd
+      - conditionAutism
+      - conditionDyslexia
+      - conditionDyspraxia
+      - conditionDyscalculia
+      - conditionTourettes
+      - conditionOther
+      - conditionOtherDetail
+      - diagnosisStatus
+      - considersDisability
+      - substantialLongTermImpact
+      - disclosureConsent
+      - difficultyConcentration
+      - difficultyWrittenCommunication
+      - difficultyOrganisationTime
+      - difficultySensoryOverload
+      - difficultyBalanceCoordination
+      - difficultySocialCommunication
+      - difficultyMemory
+      - difficultyBurnoutWellbeing
+      - tasksSituationsAffected
+      - workerStrengths
+      - adjustmentWorkingEnvironment
+      - adjustmentEquipmentTechnology
+      - adjustmentWorkingArrangements
+      - adjustmentCommunication
+      - adjustmentSupportMentoring
+      - adjustmentRecruitmentProcess
+      - adjustmentPolicyDress
+      - adjustmentOther
+      - adjustmentsRequestedDetail
+      - supportingEvidenceType
+      - occupationalHealthInvolved
+      - accessToWorkInvolved
+      - currentImpact
+      - atRiskOfAbsence
+      - urgency
+      - notes
     NeurodiversityAdjustmentRequestDashboardRow:
       type: object
       required:
@@ -858,6 +1112,217 @@ components:
       - description
       description: Audit trail of every eligibility / impact / completeness / priority rule that fired
         for this request.
+    NeurodiversityAdjustmentRequestPatch:
+      type: object
+      description: Partial merge-patch fields for a NeurodiversityAdjustmentRequest (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        workerId:
+          type: string
+          format: uuid
+          description: Foreign key to the worker the request is for.
+        managerId:
+          type: string
+          format: uuid
+          description: Foreign key to the manager / HR contact handling the request.
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - under-review
+          - agreed
+          - partially-agreed
+          - declined
+          - withdrawn
+          - ''
+          description: 'Request lifecycle status: draft, submitted, under-review, agreed, partially-agreed,
+            declined, withdrawn.'
+        requestedBy:
+          type: string
+          enum:
+          - worker
+          - manager
+          - occupational-health
+          - other
+          - ''
+          description: 'Who initiated the request: worker, manager, occupational-health, other.'
+        requestDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the request was made.
+        requestedStartDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Proposed date for the requested adjustments to start.
+        conditionAdhd:
+          type: boolean
+          description: 'Neurodivergent profile: attention deficit hyperactivity disorder (ADHD).'
+        conditionAutism:
+          type: boolean
+          description: 'Neurodivergent profile: autism.'
+        conditionDyslexia:
+          type: boolean
+          description: 'Neurodivergent profile: dyslexia.'
+        conditionDyspraxia:
+          type: boolean
+          description: 'Neurodivergent profile: dyspraxia (developmental coordination disorder).'
+        conditionDyscalculia:
+          type: boolean
+          description: 'Neurodivergent profile: dyscalculia.'
+        conditionTourettes:
+          type: boolean
+          description: 'Neurodivergent profile: Tourette''s syndrome / tic disorder.'
+        conditionOther:
+          type: boolean
+          description: 'Neurodivergent profile: another form of neurodivergence not separately listed.'
+        conditionOtherDetail:
+          type: string
+          maxLength: 500
+          description: Free-text detail of the other neurodivergent condition(s).
+        diagnosisStatus:
+          type: string
+          enum:
+          - diagnosed
+          - self-identified
+          - awaiting-assessment
+          - prefer-not-to-say
+          - ''
+          description: 'Diagnosis status: diagnosed, self-identified, awaiting-assessment, prefer-not-to-say.
+            A formal diagnosis is not required for the Equality Act duty to apply.'
+        considersDisability:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - unsure
+          - prefer-not-to-say
+          - ''
+          description: 'Whether the worker considers their neurodivergence a disability under the Equality
+            Act 2010: yes, no, unsure, prefer-not-to-say.'
+        substantialLongTermImpact:
+          type: boolean
+          description: Whether the neurodivergence has a substantial and long-term adverse effect on day-to-day
+            activities (the Equality Act 2010 disability test).
+        disclosureConsent:
+          type: boolean
+          description: Whether the worker consents to their neurodivergence details being shared with
+            HR / occupational health as needed to arrange adjustments.
+        difficultyConcentration:
+          type: boolean
+          description: 'Functional difficulty: concentration / focus.'
+        difficultyWrittenCommunication:
+          type: boolean
+          description: 'Functional difficulty: reading / writing / written communication.'
+        difficultyOrganisationTime:
+          type: boolean
+          description: 'Functional difficulty: organisation and time management.'
+        difficultySensoryOverload:
+          type: boolean
+          description: 'Functional difficulty: sensory overload (noise, light, busy environments).'
+        difficultyBalanceCoordination:
+          type: boolean
+          description: 'Functional difficulty: balance and coordination.'
+        difficultySocialCommunication:
+          type: boolean
+          description: 'Functional difficulty: social interaction / verbal communication.'
+        difficultyMemory:
+          type: boolean
+          description: 'Functional difficulty: working memory / recall.'
+        difficultyBurnoutWellbeing:
+          type: boolean
+          description: 'Functional difficulty: fatigue, burnout, and wellbeing.'
+        tasksSituationsAffected:
+          type: string
+          maxLength: 1000
+          description: Specific tasks and situations at work where the difficulties cause a substantial
+            disadvantage.
+        workerStrengths:
+          type: string
+          maxLength: 1000
+          description: 'Strengths the worker brings that adjustments can help them make the most of (ACAS:
+            strength utilisation).'
+        adjustmentWorkingEnvironment:
+          type: boolean
+          description: 'Requested adjustment category: changes to the physical working environment (quiet
+            space, lighting, desk location, screens).'
+        adjustmentEquipmentTechnology:
+          type: boolean
+          description: 'Requested adjustment category: equipment or assistive technology (noise-cancelling
+            headphones, screen reader, speech-to-text, ergonomic equipment).'
+        adjustmentWorkingArrangements:
+          type: boolean
+          description: 'Requested adjustment category: changes to working arrangements (flexible hours,
+            remote / hybrid working, phased return, planned breaks).'
+        adjustmentCommunication:
+          type: boolean
+          description: 'Requested adjustment category: changes to communication (written instructions,
+            tasks broken into clear steps, regular check-ins).'
+        adjustmentSupportMentoring:
+          type: boolean
+          description: 'Requested adjustment category: additional support (mentor / buddy, coaching, extra
+            training, job aids).'
+        adjustmentRecruitmentProcess:
+          type: boolean
+          description: 'Requested adjustment category: adjustments to a recruitment, selection, or assessment
+            process.'
+        adjustmentPolicyDress:
+          type: boolean
+          description: 'Requested adjustment category: changes to policies (dress code / uniform for softer
+            materials, absence-policy flexibility).'
+        adjustmentOther:
+          type: boolean
+          description: 'Requested adjustment category: another adjustment not separately listed.'
+        adjustmentsRequestedDetail:
+          type: string
+          maxLength: 2000
+          description: Free-text detail of the specific adjustments requested.
+        supportingEvidenceType:
+          type: string
+          enum:
+          - occupational-health
+          - gp-letter
+          - diagnostic-report
+          - access-to-work
+          - none
+          - ''
+          description: 'Type of supporting evidence supplied: occupational-health, gp-letter, diagnostic-report,
+            access-to-work, none.'
+        occupationalHealthInvolved:
+          type: boolean
+          description: Whether occupational health has been or should be involved.
+        accessToWorkInvolved:
+          type: boolean
+          description: Whether the government Access to Work scheme is involved or has been applied for.
+        currentImpact:
+          type: string
+          enum:
+          - low
+          - moderate
+          - high
+          - severe
+          - ''
+          description: 'Current impact of the unadjusted difficulties on the worker''s work and wellbeing:
+            low, moderate, high, severe.'
+        atRiskOfAbsence:
+          type: boolean
+          description: Whether the worker is at risk of sickness absence or burnout without adjustments.
+        urgency:
+          type: string
+          enum:
+          - routine
+          - soon
+          - urgent
+          - ''
+          description: 'Requested handling urgency: routine, soon, urgent.'
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text notes accompanying the request.
     NeurodiversityAdjustmentRequestResult:
       type: object
       required:

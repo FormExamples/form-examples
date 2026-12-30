@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Cha2ds2VascGradeFlag'
+              $ref: '#/components/schemas/Cha2ds2VascGradeFlagCreate'
       responses:
         '200':
           description: The newly created Cha2ds2VascGradeFlag
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Cha2ds2VascGradeFlag'
+              $ref: '#/components/schemas/Cha2ds2VascGradeFlagPatch'
       responses:
         '200':
           description: The updated Cha2ds2VascGradeFlag
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Cha2ds2VascGradeFlag'
+              $ref: '#/components/schemas/Cha2ds2VascGradeFlagCreate'
       responses:
         '200':
           description: The updated Cha2ds2VascGradeFlag
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Cha2ds2VascGradeRule'
+              $ref: '#/components/schemas/Cha2ds2VascGradeRuleCreate'
       responses:
         '200':
           description: The newly created Cha2ds2VascGradeRule
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Cha2ds2VascGradeRule'
+              $ref: '#/components/schemas/Cha2ds2VascGradeRulePatch'
       responses:
         '200':
           description: The updated Cha2ds2VascGradeRule
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Cha2ds2VascGradeRule'
+              $ref: '#/components/schemas/Cha2ds2VascGradeRuleCreate'
       responses:
         '200':
           description: The updated Cha2ds2VascGradeRule
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Cha2ds2VascGrade'
+              $ref: '#/components/schemas/Cha2ds2VascGradeCreate'
       responses:
         '200':
           description: The newly created Cha2ds2VascGrade
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Cha2ds2VascGrade'
+              $ref: '#/components/schemas/Cha2ds2VascGradePatch'
       responses:
         '200':
           description: The updated Cha2ds2VascGrade
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Cha2ds2VascGrade'
+              $ref: '#/components/schemas/Cha2ds2VascGradeCreate'
       responses:
         '200':
           description: The updated Cha2ds2VascGrade
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Cha2ds2Vasc'
+              $ref: '#/components/schemas/Cha2ds2VascCreate'
       responses:
         '200':
           description: The newly created Cha2ds2Vasc
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Cha2ds2Vasc'
+              $ref: '#/components/schemas/Cha2ds2VascPatch'
       responses:
         '200':
           description: The updated Cha2ds2Vasc
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Cha2ds2Vasc'
+              $ref: '#/components/schemas/Cha2ds2VascCreate'
       responses:
         '200':
           description: The updated Cha2ds2Vasc
@@ -1113,7 +1113,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -1197,7 +1197,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -1244,7 +1244,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -1724,6 +1724,136 @@ components:
       description: 'Main CHA2DS2-VASc assessment record: assessment context, patient identification, and
         the weighted criterion inputs (congestive heart failure, hypertension, age, diabetes, prior stroke/TIA/thromboembolism,
         vascular disease, and sex category).'
+    Cha2ds2VascCreate:
+      type: object
+      description: Writable fields to create or replace a Cha2ds2Vasc (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being assessed (delete restricted).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the assessing clinician (optional; delete restricted).
+        clinicianName:
+          type: string
+          maxLength: 255
+          description: Name of the assessing clinician as recorded on the assessment.
+        clinicianRole:
+          type: string
+          enum:
+          - doctor
+          - nurse
+          - pharmacist
+          - other
+          - ''
+          description: 'Role of the assessing clinician: doctor, nurse, pharmacist, or other.'
+        assessedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the assessment was performed.
+        careSetting:
+          type: string
+          enum:
+          - primary-care
+          - cardiology
+          - anticoagulation-clinic
+          - emergency-department
+          - other
+          - ''
+          description: 'Care setting: primary-care, cardiology, anticoagulation-clinic, emergency-department,
+            or other.'
+        atrialFibrillationType:
+          type: string
+          enum:
+          - paroxysmal
+          - persistent
+          - permanent
+          - flutter
+          - ''
+          description: 'Type of atrial fibrillation: paroxysmal, persistent, permanent, or flutter.'
+        patientIdentifier:
+          type: string
+          maxLength: 100
+          description: Local patient identifier as recorded on the assessment.
+        ageYears:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Patient age in years; drives the age criterion (>= 75 scores 2, 65-74 scores 1).
+            NULL when unanswered.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - other
+          - ''
+          description: 'Patient sex driving the sex-category point (female scores 1): female, male, or
+            other.'
+        congestiveHeartFailure:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Criterion C — congestive heart failure or left-ventricular dysfunction (scores
+            1 when yes): yes or no.'
+        hypertension:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Criterion H — hypertension, treated or with blood pressure > 140/90 (scores 1
+            when yes): yes or no.'
+        diabetes:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Criterion D — diabetes mellitus (scores 1 when yes): yes or no.'
+        strokeTiaThromboembolism:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Criterion S2 — prior stroke, transient ischaemic attack, or thromboembolism (scores
+            2 when yes): yes or no.'
+        vascularDisease:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Criterion V — vascular disease (prior MI, peripheral arterial disease, or aortic
+            plaque; scores 1 when yes): yes or no.'
+        clinicalNote:
+          type: string
+          description: Free-text clinical note recorded with the assessment.
+      required:
+      - patientId
+      - clinicianName
+      - clinicianRole
+      - careSetting
+      - atrialFibrillationType
+      - patientIdentifier
+      - sex
+      - congestiveHeartFailure
+      - hypertension
+      - diabetes
+      - strokeTiaThromboembolism
+      - vascularDisease
+      - clinicalNote
     Cha2ds2VascGrade:
       type: object
       properties:
@@ -1824,6 +1954,92 @@ components:
       - gradedAt
       description: 'Computed CHA2DS2-VASc grading result: per-criterion sub-scores, summed total (0-9),
         derived risk band, looked-up annual stroke rate, and anticoagulation recommendation.'
+    Cha2ds2VascGradeCreate:
+      type: object
+      description: Writable fields to create or replace a Cha2ds2VascGrade (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        cha2ds2VascId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        congestiveHeartFailurePoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points (0 or 1) awarded for criterion C, congestive heart failure / LV dysfunction.
+        hypertensionPoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points (0 or 1) awarded for criterion H, hypertension.
+        agePoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points (0, 1, or 2) awarded for the age criterion (2 for >= 75, 1 for 65-74, 0
+            otherwise); mutually exclusive bands.
+        diabetesPoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points (0 or 1) awarded for criterion D, diabetes mellitus.
+        strokePoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points (0 or 2) awarded for criterion S2, prior stroke / TIA / thromboembolism.
+        vascularDiseasePoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points (0 or 1) awarded for criterion V, vascular disease.
+        sexPoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points (0 or 1) awarded for the sex category (1 for female).
+        totalScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Summed CHA2DS2-VASc score across the criteria (0-9 when complete).
+        riskBand:
+          type: string
+          enum:
+          - low
+          - intermediate
+          - high
+          - ''
+          description: 'Derived risk band: low, intermediate, or high.'
+        annualStrokeRiskPercent:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Estimated annual ischaemic-stroke rate as a percentage, looked up by total score
+            (Lip et al., Stroke 2010;41:2731-2738).
+        anticoagulationRecommendation:
+          type: string
+          description: 'Anticoagulation recommendation mirroring the risk band: none (low), consider (intermediate),
+            or recommended (high).'
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+      required:
+      - cha2ds2VascId
+      - riskBand
+      - anticoagulationRecommendation
+      - gradedAt
     Cha2ds2VascGradeFlag:
       type: object
       properties:
@@ -1888,6 +2104,180 @@ components:
       - suggestedAction
       description: Red-flag issues that fire independently of the total score, with priority and a suggested
         action for the clinical team.
+    Cha2ds2VascGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a Cha2ds2VascGradeFlag (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        cha2ds2VascGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-HIGH-RISK-UNTREATED-001).
+        category:
+          type: string
+          enum:
+          - anticoagulation-recommended
+          - high-risk-untreated
+          - bleeding-risk-cross-ref
+          - prior-stroke-tia
+          - advanced-age
+          - female-sex-modifier
+          - incomplete-assessment
+          - other
+          - ''
+          description: Flag category (see CHECK constraint for enumeration).
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "complete a HAS-BLED assessment before starting
+            anticoagulation").
+      required:
+      - cha2ds2VascGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    Cha2ds2VascGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a Cha2ds2VascGradeFlag (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        cha2ds2VascGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-HIGH-RISK-UNTREATED-001).
+        category:
+          type: string
+          enum:
+          - anticoagulation-recommended
+          - high-risk-untreated
+          - bleeding-risk-cross-ref
+          - prior-stroke-tia
+          - advanced-age
+          - female-sex-modifier
+          - incomplete-assessment
+          - other
+          - ''
+          description: Flag category (see CHECK constraint for enumeration).
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "complete a HAS-BLED assessment before starting
+            anticoagulation").
+    Cha2ds2VascGradePatch:
+      type: object
+      description: Partial merge-patch fields for a Cha2ds2VascGrade (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        cha2ds2VascId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        congestiveHeartFailurePoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points (0 or 1) awarded for criterion C, congestive heart failure / LV dysfunction.
+        hypertensionPoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points (0 or 1) awarded for criterion H, hypertension.
+        agePoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points (0, 1, or 2) awarded for the age criterion (2 for >= 75, 1 for 65-74, 0
+            otherwise); mutually exclusive bands.
+        diabetesPoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points (0 or 1) awarded for criterion D, diabetes mellitus.
+        strokePoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points (0 or 2) awarded for criterion S2, prior stroke / TIA / thromboembolism.
+        vascularDiseasePoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points (0 or 1) awarded for criterion V, vascular disease.
+        sexPoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points (0 or 1) awarded for the sex category (1 for female).
+        totalScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Summed CHA2DS2-VASc score across the criteria (0-9 when complete).
+        riskBand:
+          type: string
+          enum:
+          - low
+          - intermediate
+          - high
+          - ''
+          description: 'Derived risk band: low, intermediate, or high.'
+        annualStrokeRiskPercent:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Estimated annual ischaemic-stroke rate as a percentage, looked up by total score
+            (Lip et al., Stroke 2010;41:2731-2738).
+        anticoagulationRecommendation:
+          type: string
+          description: 'Anticoagulation recommendation mirroring the risk band: none (low), consider (intermediate),
+            or recommended (high).'
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
     Cha2ds2VascGradeRule:
       type: object
       properties:
@@ -1948,6 +2338,208 @@ components:
       - description
       description: 'Audit trail of every grading rule that fired during CHA2DS2-VASc computation: criterion,
         points contributed, category, and description.'
+    Cha2ds2VascGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a Cha2ds2VascGradeRule (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        cha2ds2VascGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-STROKE-2POINT-01).
+        criterion:
+          type: string
+          enum:
+          - congestive-heart-failure
+          - hypertension
+          - age
+          - diabetes
+          - stroke
+          - vascular-disease
+          - sex
+          - risk-band
+          description: 'Scored criterion the rule belongs to: congestive-heart-failure, hypertension,
+            age, diabetes, stroke, vascular-disease, sex, or risk-band.'
+        points:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points contributed by this rule for its criterion.
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. criterion-fired, risk-band).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - cha2ds2VascGradeId
+      - ruleId
+      - criterion
+      - category
+      - description
+    Cha2ds2VascGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a Cha2ds2VascGradeRule (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        cha2ds2VascGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-STROKE-2POINT-01).
+        criterion:
+          type: string
+          enum:
+          - congestive-heart-failure
+          - hypertension
+          - age
+          - diabetes
+          - stroke
+          - vascular-disease
+          - sex
+          - risk-band
+          description: 'Scored criterion the rule belongs to: congestive-heart-failure, hypertension,
+            age, diabetes, stroke, vascular-disease, sex, or risk-band.'
+        points:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points contributed by this rule for its criterion.
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. criterion-fired, risk-band).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    Cha2ds2VascPatch:
+      type: object
+      description: Partial merge-patch fields for a Cha2ds2Vasc (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being assessed (delete restricted).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the assessing clinician (optional; delete restricted).
+        clinicianName:
+          type: string
+          maxLength: 255
+          description: Name of the assessing clinician as recorded on the assessment.
+        clinicianRole:
+          type: string
+          enum:
+          - doctor
+          - nurse
+          - pharmacist
+          - other
+          - ''
+          description: 'Role of the assessing clinician: doctor, nurse, pharmacist, or other.'
+        assessedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the assessment was performed.
+        careSetting:
+          type: string
+          enum:
+          - primary-care
+          - cardiology
+          - anticoagulation-clinic
+          - emergency-department
+          - other
+          - ''
+          description: 'Care setting: primary-care, cardiology, anticoagulation-clinic, emergency-department,
+            or other.'
+        atrialFibrillationType:
+          type: string
+          enum:
+          - paroxysmal
+          - persistent
+          - permanent
+          - flutter
+          - ''
+          description: 'Type of atrial fibrillation: paroxysmal, persistent, permanent, or flutter.'
+        patientIdentifier:
+          type: string
+          maxLength: 100
+          description: Local patient identifier as recorded on the assessment.
+        ageYears:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Patient age in years; drives the age criterion (>= 75 scores 2, 65-74 scores 1).
+            NULL when unanswered.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - other
+          - ''
+          description: 'Patient sex driving the sex-category point (female scores 1): female, male, or
+            other.'
+        congestiveHeartFailure:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Criterion C — congestive heart failure or left-ventricular dysfunction (scores
+            1 when yes): yes or no.'
+        hypertension:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Criterion H — hypertension, treated or with blood pressure > 140/90 (scores 1
+            when yes): yes or no.'
+        diabetes:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Criterion D — diabetes mellitus (scores 1 when yes): yes or no.'
+        strokeTiaThromboembolism:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Criterion S2 — prior stroke, transient ischaemic attack, or thromboembolism (scores
+            2 when yes): yes or no.'
+        vascularDisease:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Criterion V — vascular disease (prior MI, peripheral arterial disease, or aortic
+            plaque; scores 1 when yes): yes or no.'
+        clinicalNote:
+          type: string
+          description: Free-text clinical note recorded with the assessment.
     Clinician:
       type: object
       properties:
@@ -2022,6 +2614,123 @@ components:
       - registrationBody
       - registrationNumber
       description: Clinician identifying information for the assessing clinician.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Clinician full name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - doctor
+          - nurse
+          - pharmacist
+          - other
+          - ''
+          description: 'Primary clinical role: doctor, nurse, pharmacist, or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Clinician full name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - doctor
+          - nurse
+          - pharmacist
+          - other
+          - ''
+          description: 'Primary clinical role: doctor, nurse, pharmacist, or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
     Patient:
       type: object
       properties:
@@ -2121,6 +2830,173 @@ components:
       - sex
       - allergiesSummary
       description: Patient demographic information used by the CHA2DS2-VASc assessment record.
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
+      required:
+      - name
+      - birthDate
+      - sex
+      - allergiesSummary
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
     Problem:
       type: object
       description: RFC 9457 problem details

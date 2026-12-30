@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/BodyMeasurements"
+              $ref: "#/components/schemas/BodyMeasurementsCreate"
       responses:
         "200":
           description: The newly created BodyMeasurements
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/BodyMeasurements"
+              $ref: "#/components/schemas/BodyMeasurementsPatch"
       responses:
         "200":
           description: The updated BodyMeasurements
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/BodyMeasurements"
+              $ref: "#/components/schemas/BodyMeasurementsCreate"
       responses:
         "200":
           description: The updated BodyMeasurements
@@ -335,3 +335,53 @@ components:
         - updated_at
         - assessment_id
       description: Body measurements for cardiovascular risk assessment.
+    BodyMeasurementsCreate:
+      type: object
+      description: Writable fields to create or replace a BodyMeasurements (server-managed id, created_at, and updated_at omitted).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        height_cm:
+          type: [number, 'null']
+          format: double
+          description: Patient height in centimetres.
+        weight_kg:
+          type: [number, 'null']
+          format: double
+          description: Patient weight in kilograms.
+        bmi:
+          type: [number, 'null']
+          format: double
+          description: Body mass index (can be overridden or calculated from height/weight).
+        waist_circumference_cm:
+          type: [number, 'null']
+          format: double
+          description: Waist circumference in centimetres.
+      required:
+        - assessment_id
+    BodyMeasurementsPatch:
+      type: object
+      description: Partial merge-patch fields for a BodyMeasurements (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        height_cm:
+          type: [number, 'null']
+          format: double
+          description: Patient height in centimetres.
+        weight_kg:
+          type: [number, 'null']
+          format: double
+          description: Patient weight in kilograms.
+        bmi:
+          type: [number, 'null']
+          format: double
+          description: Body mass index (can be overridden or calculated from height/weight).
+        waist_circumference_cm:
+          type: [number, 'null']
+          format: double
+          description: Waist circumference in centimetres.

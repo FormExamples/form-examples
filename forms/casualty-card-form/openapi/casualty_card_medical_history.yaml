@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CasualtyCardMedicalHistory"
+              $ref: "#/components/schemas/CasualtyCardMedicalHistoryCreate"
       responses:
         "200":
           description: The newly created CasualtyCardMedicalHistory
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CasualtyCardMedicalHistory"
+              $ref: "#/components/schemas/CasualtyCardMedicalHistoryPatch"
       responses:
         "200":
           description: The updated CasualtyCardMedicalHistory
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CasualtyCardMedicalHistory"
+              $ref: "#/components/schemas/CasualtyCardMedicalHistoryCreate"
       responses:
         "200":
           description: The updated CasualtyCardMedicalHistory
@@ -357,3 +357,90 @@ components:
         - recreational_drug_use
         - last_oral_intake
       description: 1:1 with casualty_card. Past medical/surgical history, tetanus status, and social history.
+    CasualtyCardMedicalHistoryCreate:
+      type: object
+      description: Writable fields to create or replace a CasualtyCardMedicalHistory (server-managed id, created_at, and updated_at omitted).
+      properties:
+        casualty_card_id:
+          type: string
+          format: uuid
+          description: FK to casualty_card (UNIQUE = 1:1 relationship).
+        past_medical_history:
+          type: string
+          description: Free-text past medical history.
+        past_surgical_history:
+          type: string
+          description: Free-text past surgical history.
+        tetanus_status:
+          type: string
+          enum:
+            - up-to-date
+            - not-up-to-date
+            - unknown
+            - ""
+          description: "Tetanus immunisation status: up-to-date, not-up-to-date, unknown, or empty string if unanswered."
+        smoking_status:
+          type: string
+          enum:
+            - current
+            - ex-smoker
+            - never
+            - ""
+          description: "Smoking status: current, ex-smoker, never, or empty string if unanswered."
+        alcohol_consumption:
+          type: string
+          description: Description of alcohol consumption (e.g. units per week).
+        recreational_drug_use:
+          type: string
+          description: Description of recreational drug use.
+        last_oral_intake:
+          type: string
+          description: Time and nature of last oral intake. Relevant for procedural sedation decisions.
+      required:
+        - casualty_card_id
+        - past_medical_history
+        - past_surgical_history
+        - tetanus_status
+        - smoking_status
+        - alcohol_consumption
+        - recreational_drug_use
+        - last_oral_intake
+    CasualtyCardMedicalHistoryPatch:
+      type: object
+      description: Partial merge-patch fields for a CasualtyCardMedicalHistory (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        casualty_card_id:
+          type: string
+          format: uuid
+          description: FK to casualty_card (UNIQUE = 1:1 relationship).
+        past_medical_history:
+          type: string
+          description: Free-text past medical history.
+        past_surgical_history:
+          type: string
+          description: Free-text past surgical history.
+        tetanus_status:
+          type: string
+          enum:
+            - up-to-date
+            - not-up-to-date
+            - unknown
+            - ""
+          description: "Tetanus immunisation status: up-to-date, not-up-to-date, unknown, or empty string if unanswered."
+        smoking_status:
+          type: string
+          enum:
+            - current
+            - ex-smoker
+            - never
+            - ""
+          description: "Smoking status: current, ex-smoker, never, or empty string if unanswered."
+        alcohol_consumption:
+          type: string
+          description: Description of alcohol consumption (e.g. units per week).
+        recreational_drug_use:
+          type: string
+          description: Description of recreational drug use.
+        last_oral_intake:
+          type: string
+          description: Time and nature of last oral intake. Relevant for procedural sedation decisions.

@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EmergencyDepartmentTriageNoteGradeFlag'
+              $ref: '#/components/schemas/EmergencyDepartmentTriageNoteGradeFlagCreate'
       responses:
         '200':
           description: The newly created EmergencyDepartmentTriageNoteGradeFlag
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EmergencyDepartmentTriageNoteGradeFlag'
+              $ref: '#/components/schemas/EmergencyDepartmentTriageNoteGradeFlagPatch'
       responses:
         '200':
           description: The updated EmergencyDepartmentTriageNoteGradeFlag
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EmergencyDepartmentTriageNoteGradeFlag'
+              $ref: '#/components/schemas/EmergencyDepartmentTriageNoteGradeFlagCreate'
       responses:
         '200':
           description: The updated EmergencyDepartmentTriageNoteGradeFlag
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EmergencyDepartmentTriageNoteGradeRule'
+              $ref: '#/components/schemas/EmergencyDepartmentTriageNoteGradeRuleCreate'
       responses:
         '200':
           description: The newly created EmergencyDepartmentTriageNoteGradeRule
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EmergencyDepartmentTriageNoteGradeRule'
+              $ref: '#/components/schemas/EmergencyDepartmentTriageNoteGradeRulePatch'
       responses:
         '200':
           description: The updated EmergencyDepartmentTriageNoteGradeRule
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EmergencyDepartmentTriageNoteGradeRule'
+              $ref: '#/components/schemas/EmergencyDepartmentTriageNoteGradeRuleCreate'
       responses:
         '200':
           description: The updated EmergencyDepartmentTriageNoteGradeRule
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EmergencyDepartmentTriageNoteGrade'
+              $ref: '#/components/schemas/EmergencyDepartmentTriageNoteGradeCreate'
       responses:
         '200':
           description: The newly created EmergencyDepartmentTriageNoteGrade
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EmergencyDepartmentTriageNoteGrade'
+              $ref: '#/components/schemas/EmergencyDepartmentTriageNoteGradePatch'
       responses:
         '200':
           description: The updated EmergencyDepartmentTriageNoteGrade
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EmergencyDepartmentTriageNoteGrade'
+              $ref: '#/components/schemas/EmergencyDepartmentTriageNoteGradeCreate'
       responses:
         '200':
           description: The updated EmergencyDepartmentTriageNoteGrade
@@ -1113,7 +1113,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EmergencyDepartmentTriageNote'
+              $ref: '#/components/schemas/EmergencyDepartmentTriageNoteCreate'
       responses:
         '200':
           description: The newly created EmergencyDepartmentTriageNote
@@ -1197,7 +1197,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EmergencyDepartmentTriageNote'
+              $ref: '#/components/schemas/EmergencyDepartmentTriageNotePatch'
       responses:
         '200':
           description: The updated EmergencyDepartmentTriageNote
@@ -1244,7 +1244,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EmergencyDepartmentTriageNote'
+              $ref: '#/components/schemas/EmergencyDepartmentTriageNoteCreate'
       responses:
         '200':
           description: The updated EmergencyDepartmentTriageNote
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -1658,6 +1658,133 @@ components:
       - registrationBody
       - registrationNumber
       description: Clinician identifying information for the triaging clinician.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Clinician full name as recorded in the rota.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - triage-nurse
+          - emergency-nurse-practitioner
+          - emergency-physician
+          - emergency-registrar
+          - foundation-trainee
+          - healthcare-assistant
+          - paramedic
+          - other
+          - ''
+          description: 'Primary clinical role: triage-nurse, emergency-nurse-practitioner, emergency-physician,
+            emergency-registrar, foundation-trainee, healthcare-assistant, paramedic, or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Clinician full name as recorded in the rota.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - triage-nurse
+          - emergency-nurse-practitioner
+          - emergency-physician
+          - emergency-registrar
+          - foundation-trainee
+          - healthcare-assistant
+          - paramedic
+          - other
+          - ''
+          description: 'Primary clinical role: triage-nurse, emergency-nurse-practitioner, emergency-physician,
+            emergency-registrar, foundation-trainee, healthcare-assistant, paramedic, or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
     EmergencyDepartmentTriageNote:
       type: object
       properties:
@@ -1921,6 +2048,253 @@ components:
         and brief history, triage vital signs (NEWS2 inputs), pain score, and Manchester Triage System
         discriminator flags. The classification result, fired rules, and red-flag issues live in child
         tables.'
+    EmergencyDepartmentTriageNoteCreate:
+      type: object
+      description: Writable fields to create or replace a EmergencyDepartmentTriageNote (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: 'Foreign key to the patient being triaged (RESTRICT: patients are not deleted while
+            triage notes exist).'
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the triaging clinician (RESTRICT); NULL until assigned.
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - amended
+          - signed
+          description: 'Workflow status: draft, submitted, amended, or signed.'
+        nurseName:
+          type: string
+          description: Name of the triage nurse or clinician who performed the assessment.
+        triagedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the triage assessment was performed; NULL when not yet recorded.
+        careSetting:
+          type: string
+          enum:
+          - emergency-department
+          - urgent-treatment-centre
+          - minor-injuries-unit
+          - ''
+          description: 'Care setting: emergency-department, urgent-treatment-centre, or minor-injuries-unit.'
+        arrivalMode:
+          type: string
+          enum:
+          - walk-in
+          - ambulance
+          - other
+          - ''
+          description: 'Mode of arrival: walk-in, ambulance, or other.'
+        arrivedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the patient arrived; NULL when not recorded.
+        referralSource:
+          type: string
+          description: Referral source (e.g. self, GP, ambulance service, other).
+        patientIdentifier:
+          type: string
+          description: Local patient identifier as recorded at triage.
+        ageBand:
+          type: string
+          enum:
+          - paediatric
+          - adult
+          - older-adult
+          - ''
+          description: 'Age band: paediatric, adult, or older-adult.'
+        presentingComplaint:
+          type: string
+          description: Chief presenting complaint in the patient's or clinician's words.
+        briefHistory:
+          type: string
+          description: Relevant brief history accompanying the presenting complaint.
+        symptomOnset:
+          type: string
+          description: Timing of symptom onset (free text).
+        respiratoryRate:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Respiration rate in breaths per minute; NULL when not recorded.
+        spo2:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Oxygen saturation as a percentage (SpO2); NULL when not recorded.
+        onOxygen:
+          type: string
+          enum:
+          - air
+          - oxygen
+          - ''
+          description: Whether the patient is breathing air or receiving supplemental oxygen (NEWS2 +2
+            when oxygen).
+        systolicBp:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Systolic blood pressure in mmHg; NULL when not recorded.
+        pulse:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Pulse rate in beats per minute; NULL when not recorded.
+        consciousnessAcvpu:
+          type: string
+          enum:
+          - A
+          - C
+          - V
+          - P
+          - U
+          - ''
+          description: 'Consciousness level on the ACVPU scale: A (alert), C (new confusion), V (voice),
+            P (pain), U (unresponsive).'
+        temperature:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body temperature in degrees Celsius; NULL when not recorded.
+        glasgowComaScale:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Optional Glasgow Coma Scale total (3-15) as a supporting disability finding; NULL
+            when not recorded.
+        painScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Pain score (0-10) used as a pain discriminator; NULL when not recorded.
+        airwayThreat:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Discriminator: threat to the airway (Level-1 immediate).'
+        breathingInadequate:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Discriminator: severely inadequate breathing (Level-1 immediate).'
+        circulationShock:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Discriminator: shock or circulatory compromise (Level-1 immediate).'
+        haemorrhageMajor:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Discriminator: major or catastrophic haemorrhage (Level-1 immediate).'
+        consciousnessReduced:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Discriminator: reduced consciousness responding to voice or pain (Level-2 very
+            urgent).'
+        seizureActive:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Discriminator: active seizure (Level-1 immediate).'
+        focalNeurology:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Discriminator: acute focal neurological deficit (Level-2 very urgent).'
+        sepsisFeatures:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Discriminator: features suggestive of sepsis (Level-2 very urgent; sepsis screen).'
+        chestPainCardiac:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Discriminator: chest pain of possible cardiac origin (Level-2 very urgent; time-critical).'
+        strokeFeatures:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Discriminator: features suggestive of acute stroke (Level-2 very urgent; time-critical).'
+        paediatricRedFlag:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Discriminator: paediatric red flag (Level-2 very urgent; time-critical).'
+        clinicalNotes:
+          type: string
+          description: Free-text clinical notes accompanying the triage assessment.
+      required:
+      - patientId
+      - status
+      - nurseName
+      - careSetting
+      - arrivalMode
+      - referralSource
+      - patientIdentifier
+      - ageBand
+      - presentingComplaint
+      - briefHistory
+      - symptomOnset
+      - onOxygen
+      - consciousnessAcvpu
+      - airwayThreat
+      - breathingInadequate
+      - circulationShock
+      - haemorrhageMajor
+      - consciousnessReduced
+      - seizureActive
+      - focalNeurology
+      - sepsisFeatures
+      - chestPainCardiac
+      - strokeFeatures
+      - paediatricRedFlag
+      - clinicalNotes
     EmergencyDepartmentTriageNoteGrade:
       type: object
       properties:
@@ -2005,6 +2379,75 @@ components:
       description: 'Computed triage classification result (1:1 with the triage note): supporting NEWS2
         aggregate, the selected MTS priority level, and the fixed colour, name, and target time derived
         from that level.'
+    EmergencyDepartmentTriageNoteGradeCreate:
+      type: object
+      description: Writable fields to create or replace a EmergencyDepartmentTriageNoteGrade (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        emergencyDepartmentTriageNoteId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent triage note (unique, 1:1).
+        news2Total:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Supporting NEWS2 aggregate computed from the recorded vital signs; NULL when not
+            computed.
+        news2AnyParameterThree:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether any single NEWS2 parameter scored 3 (drives escalation to at least Level
+            2).
+        priorityLevel:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Selected MTS priority level: 1 (most urgent) to 5 (least urgent); NULL when not
+            classified.'
+        priorityColour:
+          type: string
+          enum:
+          - red
+          - orange
+          - yellow
+          - green
+          - blue
+          - ''
+          description: 'Colour derived from the level: red (1), orange (2), yellow (3), green (4), blue
+            (5).'
+        priorityName:
+          type: string
+          enum:
+          - Immediate
+          - Very urgent
+          - Urgent
+          - Standard
+          - Non-urgent
+          - ''
+          description: 'Name derived from the level: Immediate, Very urgent, Urgent, Standard, or Non-urgent.'
+        targetMinutes:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Target minutes to first clinical assessment derived from the level: 0, 10, 60,
+            120, or 240.'
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.
+      required:
+      - emergencyDepartmentTriageNoteId
+      - news2AnyParameterThree
+      - priorityColour
+      - priorityName
+      - gradedAt
     EmergencyDepartmentTriageNoteGradeFlag:
       type: object
       properties:
@@ -2069,6 +2512,162 @@ components:
       - suggestedAction
       description: Red-flag issues that fire independently of the assigned priority level, with priority
         and a suggested action for the triage and resuscitation team.
+    EmergencyDepartmentTriageNoteGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a EmergencyDepartmentTriageNoteGradeFlag (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        emergencyDepartmentTriageNoteGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-RESUS-IMMEDIATE-001).
+        category:
+          type: string
+          enum:
+          - resus-immediate
+          - sepsis-escalate
+          - chest-pain
+          - stroke
+          - paediatric-red-flag
+          - incomplete-vitals
+          - other
+          - ''
+          description: 'Flag category: resus-immediate, sepsis-escalate, chest-pain, stroke, paediatric-red-flag,
+            incomplete-vitals, or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "move to resuscitation immediately", "start sepsis
+            screen").
+      required:
+      - emergencyDepartmentTriageNoteGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    EmergencyDepartmentTriageNoteGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a EmergencyDepartmentTriageNoteGradeFlag (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        emergencyDepartmentTriageNoteGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-RESUS-IMMEDIATE-001).
+        category:
+          type: string
+          enum:
+          - resus-immediate
+          - sepsis-escalate
+          - chest-pain
+          - stroke
+          - paediatric-red-flag
+          - incomplete-vitals
+          - other
+          - ''
+          description: 'Flag category: resus-immediate, sepsis-escalate, chest-pain, stroke, paediatric-red-flag,
+            incomplete-vitals, or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "move to resuscitation immediately", "start sepsis
+            screen").
+    EmergencyDepartmentTriageNoteGradePatch:
+      type: object
+      description: Partial merge-patch fields for a EmergencyDepartmentTriageNoteGrade (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        emergencyDepartmentTriageNoteId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent triage note (unique, 1:1).
+        news2Total:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Supporting NEWS2 aggregate computed from the recorded vital signs; NULL when not
+            computed.
+        news2AnyParameterThree:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether any single NEWS2 parameter scored 3 (drives escalation to at least Level
+            2).
+        priorityLevel:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Selected MTS priority level: 1 (most urgent) to 5 (least urgent); NULL when not
+            classified.'
+        priorityColour:
+          type: string
+          enum:
+          - red
+          - orange
+          - yellow
+          - green
+          - blue
+          - ''
+          description: 'Colour derived from the level: red (1), orange (2), yellow (3), green (4), blue
+            (5).'
+        priorityName:
+          type: string
+          enum:
+          - Immediate
+          - Very urgent
+          - Urgent
+          - Standard
+          - Non-urgent
+          - ''
+          description: 'Name derived from the level: Immediate, Very urgent, Urgent, Standard, or Non-urgent.'
+        targetMinutes:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Target minutes to first clinical assessment derived from the level: 0, 10, 60,
+            120, or 240.'
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.
     EmergencyDepartmentTriageNoteGradeRule:
       type: object
       properties:
@@ -2126,6 +2725,307 @@ components:
       - description
       description: 'Audit trail of every classification rule that fired while selecting the MTS priority
         level: instrument, minimum level justified, category, and description.'
+    EmergencyDepartmentTriageNoteGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a EmergencyDepartmentTriageNoteGradeRule (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        emergencyDepartmentTriageNoteGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-DISCRIMINATOR-AIRWAY-01).
+        instrument:
+          type: string
+          enum:
+          - discriminator
+          - news2
+          - pain
+          - vital-sign
+          - composite
+          description: 'Classification instrument the rule belongs to: discriminator, news2, pain, vital-sign,
+            or composite.'
+        band:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Minimum MTS priority level (1-5) justified by this rule; NULL when not applicable.
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. airway, sepsis, deterioration, pain).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - emergencyDepartmentTriageNoteGradeId
+      - ruleId
+      - instrument
+      - category
+      - description
+    EmergencyDepartmentTriageNoteGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a EmergencyDepartmentTriageNoteGradeRule (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        emergencyDepartmentTriageNoteGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-DISCRIMINATOR-AIRWAY-01).
+        instrument:
+          type: string
+          enum:
+          - discriminator
+          - news2
+          - pain
+          - vital-sign
+          - composite
+          description: 'Classification instrument the rule belongs to: discriminator, news2, pain, vital-sign,
+            or composite.'
+        band:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Minimum MTS priority level (1-5) justified by this rule; NULL when not applicable.
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. airway, sepsis, deterioration, pain).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    EmergencyDepartmentTriageNotePatch:
+      type: object
+      description: Partial merge-patch fields for a EmergencyDepartmentTriageNote (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: 'Foreign key to the patient being triaged (RESTRICT: patients are not deleted while
+            triage notes exist).'
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the triaging clinician (RESTRICT); NULL until assigned.
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - amended
+          - signed
+          description: 'Workflow status: draft, submitted, amended, or signed.'
+        nurseName:
+          type: string
+          description: Name of the triage nurse or clinician who performed the assessment.
+        triagedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the triage assessment was performed; NULL when not yet recorded.
+        careSetting:
+          type: string
+          enum:
+          - emergency-department
+          - urgent-treatment-centre
+          - minor-injuries-unit
+          - ''
+          description: 'Care setting: emergency-department, urgent-treatment-centre, or minor-injuries-unit.'
+        arrivalMode:
+          type: string
+          enum:
+          - walk-in
+          - ambulance
+          - other
+          - ''
+          description: 'Mode of arrival: walk-in, ambulance, or other.'
+        arrivedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the patient arrived; NULL when not recorded.
+        referralSource:
+          type: string
+          description: Referral source (e.g. self, GP, ambulance service, other).
+        patientIdentifier:
+          type: string
+          description: Local patient identifier as recorded at triage.
+        ageBand:
+          type: string
+          enum:
+          - paediatric
+          - adult
+          - older-adult
+          - ''
+          description: 'Age band: paediatric, adult, or older-adult.'
+        presentingComplaint:
+          type: string
+          description: Chief presenting complaint in the patient's or clinician's words.
+        briefHistory:
+          type: string
+          description: Relevant brief history accompanying the presenting complaint.
+        symptomOnset:
+          type: string
+          description: Timing of symptom onset (free text).
+        respiratoryRate:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Respiration rate in breaths per minute; NULL when not recorded.
+        spo2:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Oxygen saturation as a percentage (SpO2); NULL when not recorded.
+        onOxygen:
+          type: string
+          enum:
+          - air
+          - oxygen
+          - ''
+          description: Whether the patient is breathing air or receiving supplemental oxygen (NEWS2 +2
+            when oxygen).
+        systolicBp:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Systolic blood pressure in mmHg; NULL when not recorded.
+        pulse:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Pulse rate in beats per minute; NULL when not recorded.
+        consciousnessAcvpu:
+          type: string
+          enum:
+          - A
+          - C
+          - V
+          - P
+          - U
+          - ''
+          description: 'Consciousness level on the ACVPU scale: A (alert), C (new confusion), V (voice),
+            P (pain), U (unresponsive).'
+        temperature:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body temperature in degrees Celsius; NULL when not recorded.
+        glasgowComaScale:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Optional Glasgow Coma Scale total (3-15) as a supporting disability finding; NULL
+            when not recorded.
+        painScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Pain score (0-10) used as a pain discriminator; NULL when not recorded.
+        airwayThreat:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Discriminator: threat to the airway (Level-1 immediate).'
+        breathingInadequate:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Discriminator: severely inadequate breathing (Level-1 immediate).'
+        circulationShock:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Discriminator: shock or circulatory compromise (Level-1 immediate).'
+        haemorrhageMajor:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Discriminator: major or catastrophic haemorrhage (Level-1 immediate).'
+        consciousnessReduced:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Discriminator: reduced consciousness responding to voice or pain (Level-2 very
+            urgent).'
+        seizureActive:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Discriminator: active seizure (Level-1 immediate).'
+        focalNeurology:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Discriminator: acute focal neurological deficit (Level-2 very urgent).'
+        sepsisFeatures:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Discriminator: features suggestive of sepsis (Level-2 very urgent; sepsis screen).'
+        chestPainCardiac:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Discriminator: chest pain of possible cardiac origin (Level-2 very urgent; time-critical).'
+        strokeFeatures:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Discriminator: features suggestive of acute stroke (Level-2 very urgent; time-critical).'
+        paediatricRedFlag:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Discriminator: paediatric red flag (Level-2 very urgent; time-critical).'
+        clinicalNotes:
+          type: string
+          description: Free-text clinical notes accompanying the triage assessment.
     Patient:
       type: object
       properties:
@@ -2225,6 +3125,173 @@ components:
       - sex
       - allergiesSummary
       description: Patient demographic information used by the emergency-department triage note.
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name as recorded at the front desk or on the wristband.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies as recorded at triage.
+      required:
+      - name
+      - birthDate
+      - sex
+      - allergiesSummary
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name as recorded at the front desk or on the wristband.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies as recorded at triage.
     Problem:
       type: object
       description: RFC 9457 problem details

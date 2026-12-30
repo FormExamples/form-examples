@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradeCreate"
       responses:
         "200":
           description: The newly created Grade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradePatch"
       responses:
         "200":
           description: The updated Grade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradeCreate"
       responses:
         "200":
           description: The updated Grade
@@ -338,3 +338,57 @@ components:
         - risk_category
         - graded_at
       description: Computed SCORE2-Diabetes risk grading result. One-to-one child of assessment.
+    GradeCreate:
+      type: object
+      description: Writable fields to create or replace a Grade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        risk_category:
+          type: string
+          enum:
+            - low
+            - moderate
+            - high
+            - veryHigh
+            - ""
+          description: "Overall risk classification: low, moderate, high, or veryHigh. Empty while an answer it needs is missing."
+        ten_year_risk_percent:
+          type: [number, 'null']
+          format: double
+          description: SCORE2-Diabetes 10-year risk of cardiovascular disease, as a percentage. Null while an answer it needs is missing, or where the score does not apply.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the grading was computed.
+      required:
+        - assessment_id
+        - risk_category
+        - graded_at
+    GradePatch:
+      type: object
+      description: Partial merge-patch fields for a Grade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        risk_category:
+          type: string
+          enum:
+            - low
+            - moderate
+            - high
+            - veryHigh
+            - ""
+          description: "Overall risk classification: low, moderate, high, or veryHigh. Empty while an answer it needs is missing."
+        ten_year_risk_percent:
+          type: [number, 'null']
+          format: double
+          description: SCORE2-Diabetes 10-year risk of cardiovascular disease, as a percentage. Null while an answer it needs is missing, or where the score does not apply.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the grading was computed.

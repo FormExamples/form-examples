@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/OutpatientOutcome"
+              $ref: "#/components/schemas/OutpatientOutcomeCreate"
       responses:
         "200":
           description: The newly created OutpatientOutcome
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/OutpatientOutcome"
+              $ref: "#/components/schemas/OutpatientOutcomePatch"
       responses:
         "200":
           description: The updated OutpatientOutcome
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/OutpatientOutcome"
+              $ref: "#/components/schemas/OutpatientOutcomeCreate"
       responses:
         "200":
           description: The updated OutpatientOutcome
@@ -328,3 +328,38 @@ components:
         - patient_id
         - status
       description: Top-level assessment instance for outpatient-outcome-report. Parent entity for domain-specific sections and the grading result.
+    OutpatientOutcomeCreate:
+      type: object
+      description: Writable fields to create or replace a OutpatientOutcome (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient who owns this assessment.
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - reviewed
+            - urgent
+          description: "Lifecycle status: draft, submitted, reviewed, or urgent."
+      required:
+        - patient_id
+        - status
+    OutpatientOutcomePatch:
+      type: object
+      description: Partial merge-patch fields for a OutpatientOutcome (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient who owns this assessment.
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - reviewed
+            - urgent
+          description: "Lifecycle status: draft, submitted, reviewed, or urgent."

@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Clinician"
+              $ref: "#/components/schemas/ClinicianCreate"
       responses:
         "200":
           description: The newly created Clinician
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Clinician"
+              $ref: "#/components/schemas/ClinicianPatch"
       responses:
         "200":
           description: The updated Clinician
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Clinician"
+              $ref: "#/components/schemas/ClinicianCreate"
       responses:
         "200":
           description: The updated Clinician
@@ -376,3 +376,126 @@ components:
         - postal_address_as_full_text
         - postcode
       description: Attending physician (MEDIF Part 2 author).
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Attending physician name.
+        specialty:
+          type: string
+          description: Physician specialty (free text).
+        role:
+          type: string
+          enum:
+            - general-practitioner
+            - cardiologist
+            - respirologist
+            - obstetrician
+            - oncologist
+            - travel-medicine-physician
+            - aeromedical-physician
+            - discharge-coordinator
+            - other
+            - ""
+          description: "Role classification: general-practitioner, cardiologist, etc."
+        registration_body:
+          type: string
+          enum:
+            - GMC
+            - NMC
+            - HCPC
+            - GPhC
+            - other
+            - ""
+          description: "Professional registration body: GMC, NMC, HCPC, GPhC, other."
+        registration_number:
+          type: string
+          description: Professional registration number.
+        clinic_name:
+          type: string
+          description: Clinic or hospital name.
+        email:
+          type: string
+          description: Email address.
+        phone:
+          type: string
+          description: Phone number including international dialling code.
+        postal_address_as_full_text:
+          type: string
+          description: Postal address as full text.
+        country_as_iso_3166_1_alpha_2:
+          type: [string, 'null']
+          maxLength: 2
+          description: Country of practice as ISO 3166-1 alpha-2.
+        postcode:
+          type: string
+          description: Postal code of the clinic.
+      required:
+        - name
+        - specialty
+        - role
+        - registration_body
+        - registration_number
+        - clinic_name
+        - email
+        - phone
+        - postal_address_as_full_text
+        - postcode
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Attending physician name.
+        specialty:
+          type: string
+          description: Physician specialty (free text).
+        role:
+          type: string
+          enum:
+            - general-practitioner
+            - cardiologist
+            - respirologist
+            - obstetrician
+            - oncologist
+            - travel-medicine-physician
+            - aeromedical-physician
+            - discharge-coordinator
+            - other
+            - ""
+          description: "Role classification: general-practitioner, cardiologist, etc."
+        registration_body:
+          type: string
+          enum:
+            - GMC
+            - NMC
+            - HCPC
+            - GPhC
+            - other
+            - ""
+          description: "Professional registration body: GMC, NMC, HCPC, GPhC, other."
+        registration_number:
+          type: string
+          description: Professional registration number.
+        clinic_name:
+          type: string
+          description: Clinic or hospital name.
+        email:
+          type: string
+          description: Email address.
+        phone:
+          type: string
+          description: Phone number including international dialling code.
+        postal_address_as_full_text:
+          type: string
+          description: Postal address as full text.
+        country_as_iso_3166_1_alpha_2:
+          type: [string, 'null']
+          maxLength: 2
+          description: Country of practice as ISO 3166-1 alpha-2.
+        postcode:
+          type: string
+          description: Postal code of the clinic.

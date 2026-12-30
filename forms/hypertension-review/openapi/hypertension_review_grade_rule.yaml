@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/HypertensionReviewGradeRule"
+              $ref: "#/components/schemas/HypertensionReviewGradeRuleCreate"
       responses:
         "200":
           description: The newly created HypertensionReviewGradeRule
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/HypertensionReviewGradeRule"
+              $ref: "#/components/schemas/HypertensionReviewGradeRulePatch"
       responses:
         "200":
           description: The updated HypertensionReviewGradeRule
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/HypertensionReviewGradeRule"
+              $ref: "#/components/schemas/HypertensionReviewGradeRuleCreate"
       responses:
         "200":
           description: The updated HypertensionReviewGradeRule
@@ -344,3 +344,67 @@ components:
         - category
         - description
       description: "Audit trail of every classification or completeness rule that fired during grading: section, category, and description."
+    HypertensionReviewGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a HypertensionReviewGradeRule (server-managed id, created_at, and updated_at omitted).
+      properties:
+        hypertension_review_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-TARGET-CKD-TIGHT-01).
+        section:
+          type: string
+          enum:
+            - target
+            - control
+            - stage
+            - completeness
+            - ""
+          description: "Section the rule concerns: target, control, stage, or completeness."
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. target-selection, control-classification, staging, required-component).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+        - hypertension_review_grade_id
+        - rule_id
+        - section
+        - category
+        - description
+    HypertensionReviewGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a HypertensionReviewGradeRule (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        hypertension_review_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-TARGET-CKD-TIGHT-01).
+        section:
+          type: string
+          enum:
+            - target
+            - control
+            - stage
+            - completeness
+            - ""
+          description: "Section the rule concerns: target, control, stage, or completeness."
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. target-selection, control-classification, staging, required-component).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.

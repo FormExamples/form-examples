@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/DiabetesPodiatryAssessmentGradeFlag'
+              $ref: '#/components/schemas/DiabetesPodiatryAssessmentGradeFlagCreate'
       responses:
         '200':
           description: The newly created DiabetesPodiatryAssessmentGradeFlag
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/DiabetesPodiatryAssessmentGradeFlag'
+              $ref: '#/components/schemas/DiabetesPodiatryAssessmentGradeFlagPatch'
       responses:
         '200':
           description: The updated DiabetesPodiatryAssessmentGradeFlag
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/DiabetesPodiatryAssessmentGradeFlag'
+              $ref: '#/components/schemas/DiabetesPodiatryAssessmentGradeFlagCreate'
       responses:
         '200':
           description: The updated DiabetesPodiatryAssessmentGradeFlag
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/DiabetesPodiatryAssessmentGradeRule'
+              $ref: '#/components/schemas/DiabetesPodiatryAssessmentGradeRuleCreate'
       responses:
         '200':
           description: The newly created DiabetesPodiatryAssessmentGradeRule
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/DiabetesPodiatryAssessmentGradeRule'
+              $ref: '#/components/schemas/DiabetesPodiatryAssessmentGradeRulePatch'
       responses:
         '200':
           description: The updated DiabetesPodiatryAssessmentGradeRule
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/DiabetesPodiatryAssessmentGradeRule'
+              $ref: '#/components/schemas/DiabetesPodiatryAssessmentGradeRuleCreate'
       responses:
         '200':
           description: The updated DiabetesPodiatryAssessmentGradeRule
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/DiabetesPodiatryAssessmentGrade'
+              $ref: '#/components/schemas/DiabetesPodiatryAssessmentGradeCreate'
       responses:
         '200':
           description: The newly created DiabetesPodiatryAssessmentGrade
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/DiabetesPodiatryAssessmentGrade'
+              $ref: '#/components/schemas/DiabetesPodiatryAssessmentGradePatch'
       responses:
         '200':
           description: The updated DiabetesPodiatryAssessmentGrade
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/DiabetesPodiatryAssessmentGrade'
+              $ref: '#/components/schemas/DiabetesPodiatryAssessmentGradeCreate'
       responses:
         '200':
           description: The updated DiabetesPodiatryAssessmentGrade
@@ -1113,7 +1113,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/DiabetesPodiatryAssessment'
+              $ref: '#/components/schemas/DiabetesPodiatryAssessmentCreate'
       responses:
         '200':
           description: The newly created DiabetesPodiatryAssessment
@@ -1197,7 +1197,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/DiabetesPodiatryAssessment'
+              $ref: '#/components/schemas/DiabetesPodiatryAssessmentPatch'
       responses:
         '200':
           description: The updated DiabetesPodiatryAssessment
@@ -1244,7 +1244,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/DiabetesPodiatryAssessment'
+              $ref: '#/components/schemas/DiabetesPodiatryAssessmentCreate'
       responses:
         '200':
           description: The updated DiabetesPodiatryAssessment
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -1657,6 +1657,129 @@ components:
       - registrationNumber
       description: Clinician identifying information for the professional who performed the diabetic foot
         risk assessment.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Assessor full name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - podiatrist
+          - diabetes-specialist-nurse
+          - physician
+          - orthotist
+          - vascular-specialist
+          - other
+          - ''
+          description: 'Assessor role: podiatrist, diabetes-specialist-nurse, physician, orthotist, vascular-specialist,
+            or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Assessor full name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - podiatrist
+          - diabetes-specialist-nurse
+          - physician
+          - orthotist
+          - vascular-specialist
+          - other
+          - ''
+          description: 'Assessor role: podiatrist, diabetes-specialist-nurse, physician, orthotist, vascular-specialist,
+            or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
     DiabetesPodiatryAssessment:
       type: object
       properties:
@@ -1954,6 +2077,288 @@ components:
       description: 'Main diabetes-podiatry-assessment record for one diabetic foot risk-screening episode:
         assessment context, patient-wide risk factors, and the right-foot and left-foot examination blocks.
         The per-foot and overall risk classification, fired rules, and flags live in child tables.'
+    DiabetesPodiatryAssessmentCreate:
+      type: object
+      description: Writable fields to create or replace a DiabetesPodiatryAssessment (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient this assessment documents (restrict delete).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the assessing clinician (restrict delete); optional.
+        assessedAt:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the assessment was performed; drives the review-overdue comparison.
+        assessmentSetting:
+          type: string
+          enum:
+          - annual-review
+          - foot-protection-clinic
+          - hospital-admission
+          - pre-discharge
+          - other
+          - ''
+          description: 'Setting: annual-review, foot-protection-clinic, hospital-admission, pre-discharge,
+            or other.'
+        diabetesType:
+          type: string
+          enum:
+          - type-1
+          - type-2
+          - other
+          - unknown
+          - ''
+          description: 'Diabetes type: type-1, type-2, other, or unknown.'
+        yearsSinceDiagnosis:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Years since diabetes diagnosis.
+        onRenalReplacementTherapy:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether the patient is on renal replacement therapy (dialysis): yes or no; yes
+            is an automatic high-risk factor per NICE NG19.'
+        visualAcuityImpairment:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether the patient has a visual acuity impairment that limits foot self-inspection:
+            yes or no.'
+        selfCareAbility:
+          type: string
+          enum:
+          - independent
+          - partial
+          - unable
+          - ''
+          description: 'Patient''s ability to self-inspect and self-care for their feet: independent,
+            partial, or unable.'
+        footwearAppropriate:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether current footwear is appropriate for the patient''s risk level: yes or
+            no.'
+        rightNeuropathyStatus:
+          type: string
+          enum:
+          - sensate
+          - insensate
+          - not-tested
+          - ''
+          description: 'Right-foot sensory neuropathy test result (e.g. 10g monofilament): sensate, insensate,
+            or not-tested.'
+        rightPulsesStatus:
+          type: string
+          enum:
+          - normal
+          - diminished
+          - absent
+          - not-tested
+          - ''
+          description: 'Right-foot pedal pulses (dorsalis pedis / posterior tibial): normal, diminished,
+            absent, or not-tested.'
+        rightDeformity:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Right-foot structural deformity present (e.g. claw toes, bunion, prominent metatarsal
+            heads): yes or no.'
+        rightCallus:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Right-foot callus present: yes or no.'
+        rightSkinBreakdown:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Right-foot skin breakdown / fissure present (short of an active ulcer): yes or
+            no.'
+        rightActiveUlcer:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Right-foot active ulceration present: yes or no.'
+        rightUlcerSeverity:
+          type: string
+          enum:
+          - superficial
+          - deep
+          - infected
+          - critical-ischaemia
+          - ''
+          description: 'Right-foot active ulcer severity when present: superficial, deep, infected, or
+            critical-ischaemia.'
+        rightPreviousUlcer:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'History of previous right-foot ulceration: yes or no; yes is an automatic high-risk
+            factor.'
+        rightPreviousAmputation:
+          type: string
+          enum:
+          - none
+          - minor
+          - major
+          - ''
+          description: 'History of previous right-foot amputation: none, minor (toe / partial foot), or
+            major (below / above knee).'
+        rightSuspectedCharcot:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Suspected acute Charcot foot on the right (unexplained hot, red, swollen foot,
+            with or without deformity or pain): yes or no; yes requires urgent same-day / next-working-day
+            referral.'
+        leftNeuropathyStatus:
+          type: string
+          enum:
+          - sensate
+          - insensate
+          - not-tested
+          - ''
+          description: 'Left-foot sensory neuropathy test result (e.g. 10g monofilament): sensate, insensate,
+            or not-tested.'
+        leftPulsesStatus:
+          type: string
+          enum:
+          - normal
+          - diminished
+          - absent
+          - not-tested
+          - ''
+          description: 'Left-foot pedal pulses (dorsalis pedis / posterior tibial): normal, diminished,
+            absent, or not-tested.'
+        leftDeformity:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Left-foot structural deformity present (e.g. claw toes, bunion, prominent metatarsal
+            heads): yes or no.'
+        leftCallus:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Left-foot callus present: yes or no.'
+        leftSkinBreakdown:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Left-foot skin breakdown / fissure present (short of an active ulcer): yes or
+            no.'
+        leftActiveUlcer:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Left-foot active ulceration present: yes or no.'
+        leftUlcerSeverity:
+          type: string
+          enum:
+          - superficial
+          - deep
+          - infected
+          - critical-ischaemia
+          - ''
+          description: 'Left-foot active ulcer severity when present: superficial, deep, infected, or
+            critical-ischaemia.'
+        leftPreviousUlcer:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'History of previous left-foot ulceration: yes or no; yes is an automatic high-risk
+            factor.'
+        leftPreviousAmputation:
+          type: string
+          enum:
+          - none
+          - minor
+          - major
+          - ''
+          description: 'History of previous left-foot amputation: none, minor (toe / partial foot), or
+            major (below / above knee).'
+        leftSuspectedCharcot:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Suspected acute Charcot foot on the left (unexplained hot, red, swollen foot,
+            with or without deformity or pain): yes or no; yes requires urgent same-day / next-working-day
+            referral.'
+        clinicalContext:
+          type: string
+          description: Optional free-text clinical context shown in the summary.
+      required:
+      - patientId
+      - assessmentSetting
+      - diabetesType
+      - onRenalReplacementTherapy
+      - visualAcuityImpairment
+      - selfCareAbility
+      - footwearAppropriate
+      - rightNeuropathyStatus
+      - rightPulsesStatus
+      - rightDeformity
+      - rightCallus
+      - rightSkinBreakdown
+      - rightActiveUlcer
+      - rightUlcerSeverity
+      - rightPreviousUlcer
+      - rightPreviousAmputation
+      - rightSuspectedCharcot
+      - leftNeuropathyStatus
+      - leftPulsesStatus
+      - leftDeformity
+      - leftCallus
+      - leftSkinBreakdown
+      - leftActiveUlcer
+      - leftUlcerSeverity
+      - leftPreviousUlcer
+      - leftPreviousAmputation
+      - leftSuspectedCharcot
+      - clinicalContext
     DiabetesPodiatryAssessmentGrade:
       type: object
       properties:
@@ -2057,6 +2462,94 @@ components:
       description: 'Computed per-foot and overall diabetic foot risk classification for a diabetes-podiatry-assessment
         record: per-foot risk, overall risk, review pathway, referral, review interval, and completeness
         status.'
+    DiabetesPodiatryAssessmentGradeCreate:
+      type: object
+      description: Writable fields to create or replace a DiabetesPodiatryAssessmentGrade (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        diabetesPodiatryAssessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent diabetes-podiatry-assessment record (unique, 1:1).
+        rightFootRisk:
+          type: string
+          enum:
+          - low
+          - moderate
+          - high
+          - active-urgent
+          - ''
+          description: 'Right-foot risk category from its own examination findings: low, moderate, high,
+            or active-urgent.'
+        leftFootRisk:
+          type: string
+          enum:
+          - low
+          - moderate
+          - high
+          - active-urgent
+          - ''
+          description: 'Left-foot risk category from its own examination findings: low, moderate, high,
+            or active-urgent.'
+        overallRisk:
+          type: string
+          enum:
+          - low
+          - moderate
+          - high
+          - active-urgent
+          - ''
+          description: 'Overall risk category: the worse of the two feet, raised to high by patient-wide
+            factors (previous ulcer/amputation, dialysis) or to active-urgent by an active ulcer or suspected
+            Charcot foot on either foot.'
+        reviewPathway:
+          type: string
+          enum:
+          - urgent-mdt-referral
+          - high-risk-review
+          - moderate-risk-review
+          - annual-review
+          - ''
+          description: 'Review / referral pathway (most urgent wins): urgent-mdt-referral, high-risk-review,
+            moderate-risk-review, or annual-review.'
+        referral:
+          type: string
+          enum:
+          - none
+          - foot-protection-service
+          - multidisciplinary-foot-team
+          - urgent-mdt
+          - ''
+          description: 'Referral destination derived from the pathway: none, foot-protection-service,
+            multidisciplinary-foot-team, or urgent-mdt.'
+        reviewIntervalMonths:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Recommended review interval in months (1, 2, 6, or 12); null for the urgent-mdt-referral
+            pathway, which has no routine interval.
+        status:
+          type: string
+          enum:
+          - complete
+          - incomplete
+          - ''
+          description: 'Completeness status: complete when both feet are fully examined and the renal
+            replacement therapy question is answered; otherwise incomplete.'
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.
+      required:
+      - diabetesPodiatryAssessmentId
+      - rightFootRisk
+      - leftFootRisk
+      - overallRisk
+      - reviewPathway
+      - referral
+      - status
+      - gradedAt
     DiabetesPodiatryAssessmentGradeFlag:
       type: object
       properties:
@@ -2124,6 +2617,184 @@ components:
       - suggestedAction
       description: Flagged issues that fire independently of the review pathway, with priority and a suggested
         action for the assessor or foot care service.
+    DiabetesPodiatryAssessmentGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a DiabetesPodiatryAssessmentGradeFlag (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        diabetesPodiatryAssessmentGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-ACTIVE-ULCER-001).
+        category:
+          type: string
+          enum:
+          - active-ulcer
+          - suspected-charcot
+          - critical-ischaemia
+          - previous-major-amputation
+          - renal-replacement-therapy
+          - combined-risk-factors
+          - footwear
+          - self-care
+          - incomplete
+          - other
+          - ''
+          description: 'Flag category: active-ulcer, suspected-charcot, critical-ischaemia, previous-major-amputation,
+            renal-replacement-therapy, combined-risk-factors, footwear, self-care, incomplete, or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical or service action (e.g. "urgent same/next-working-day referral
+            to multidisciplinary foot care team").
+      required:
+      - diabetesPodiatryAssessmentGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    DiabetesPodiatryAssessmentGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a DiabetesPodiatryAssessmentGradeFlag (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        diabetesPodiatryAssessmentGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-ACTIVE-ULCER-001).
+        category:
+          type: string
+          enum:
+          - active-ulcer
+          - suspected-charcot
+          - critical-ischaemia
+          - previous-major-amputation
+          - renal-replacement-therapy
+          - combined-risk-factors
+          - footwear
+          - self-care
+          - incomplete
+          - other
+          - ''
+          description: 'Flag category: active-ulcer, suspected-charcot, critical-ischaemia, previous-major-amputation,
+            renal-replacement-therapy, combined-risk-factors, footwear, self-care, incomplete, or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical or service action (e.g. "urgent same/next-working-day referral
+            to multidisciplinary foot care team").
+    DiabetesPodiatryAssessmentGradePatch:
+      type: object
+      description: Partial merge-patch fields for a DiabetesPodiatryAssessmentGrade (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        diabetesPodiatryAssessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent diabetes-podiatry-assessment record (unique, 1:1).
+        rightFootRisk:
+          type: string
+          enum:
+          - low
+          - moderate
+          - high
+          - active-urgent
+          - ''
+          description: 'Right-foot risk category from its own examination findings: low, moderate, high,
+            or active-urgent.'
+        leftFootRisk:
+          type: string
+          enum:
+          - low
+          - moderate
+          - high
+          - active-urgent
+          - ''
+          description: 'Left-foot risk category from its own examination findings: low, moderate, high,
+            or active-urgent.'
+        overallRisk:
+          type: string
+          enum:
+          - low
+          - moderate
+          - high
+          - active-urgent
+          - ''
+          description: 'Overall risk category: the worse of the two feet, raised to high by patient-wide
+            factors (previous ulcer/amputation, dialysis) or to active-urgent by an active ulcer or suspected
+            Charcot foot on either foot.'
+        reviewPathway:
+          type: string
+          enum:
+          - urgent-mdt-referral
+          - high-risk-review
+          - moderate-risk-review
+          - annual-review
+          - ''
+          description: 'Review / referral pathway (most urgent wins): urgent-mdt-referral, high-risk-review,
+            moderate-risk-review, or annual-review.'
+        referral:
+          type: string
+          enum:
+          - none
+          - foot-protection-service
+          - multidisciplinary-foot-team
+          - urgent-mdt
+          - ''
+          description: 'Referral destination derived from the pathway: none, foot-protection-service,
+            multidisciplinary-foot-team, or urgent-mdt.'
+        reviewIntervalMonths:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Recommended review interval in months (1, 2, 6, or 12); null for the urgent-mdt-referral
+            pathway, which has no routine interval.
+        status:
+          type: string
+          enum:
+          - complete
+          - incomplete
+          - ''
+          description: 'Completeness status: complete when both feet are fully examined and the renal
+            replacement therapy question is answered; otherwise incomplete.'
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.
     DiabetesPodiatryAssessmentGradeRule:
       type: object
       properties:
@@ -2176,6 +2847,329 @@ components:
       - description
       description: 'Audit trail of every classification rule that fired during grading: pathway stage,
         category, and description.'
+    DiabetesPodiatryAssessmentGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a DiabetesPodiatryAssessmentGradeRule (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        diabetesPodiatryAssessmentGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-OVERALL-ACTIVE-ULCER-01).
+        stage:
+          type: string
+          enum:
+          - per-foot
+          - patient-wide
+          - urgent-override
+          - review
+          - completeness
+          - ''
+          description: 'Pathway stage the rule concerns: per-foot, patient-wide, urgent-override, review,
+            or completeness.'
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. gate, classification, conditional-requirement).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - diabetesPodiatryAssessmentGradeId
+      - ruleId
+      - stage
+      - category
+      - description
+    DiabetesPodiatryAssessmentGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a DiabetesPodiatryAssessmentGradeRule (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        diabetesPodiatryAssessmentGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-OVERALL-ACTIVE-ULCER-01).
+        stage:
+          type: string
+          enum:
+          - per-foot
+          - patient-wide
+          - urgent-override
+          - review
+          - completeness
+          - ''
+          description: 'Pathway stage the rule concerns: per-foot, patient-wide, urgent-override, review,
+            or completeness.'
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. gate, classification, conditional-requirement).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    DiabetesPodiatryAssessmentPatch:
+      type: object
+      description: Partial merge-patch fields for a DiabetesPodiatryAssessment (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient this assessment documents (restrict delete).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the assessing clinician (restrict delete); optional.
+        assessedAt:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the assessment was performed; drives the review-overdue comparison.
+        assessmentSetting:
+          type: string
+          enum:
+          - annual-review
+          - foot-protection-clinic
+          - hospital-admission
+          - pre-discharge
+          - other
+          - ''
+          description: 'Setting: annual-review, foot-protection-clinic, hospital-admission, pre-discharge,
+            or other.'
+        diabetesType:
+          type: string
+          enum:
+          - type-1
+          - type-2
+          - other
+          - unknown
+          - ''
+          description: 'Diabetes type: type-1, type-2, other, or unknown.'
+        yearsSinceDiagnosis:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Years since diabetes diagnosis.
+        onRenalReplacementTherapy:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether the patient is on renal replacement therapy (dialysis): yes or no; yes
+            is an automatic high-risk factor per NICE NG19.'
+        visualAcuityImpairment:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether the patient has a visual acuity impairment that limits foot self-inspection:
+            yes or no.'
+        selfCareAbility:
+          type: string
+          enum:
+          - independent
+          - partial
+          - unable
+          - ''
+          description: 'Patient''s ability to self-inspect and self-care for their feet: independent,
+            partial, or unable.'
+        footwearAppropriate:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether current footwear is appropriate for the patient''s risk level: yes or
+            no.'
+        rightNeuropathyStatus:
+          type: string
+          enum:
+          - sensate
+          - insensate
+          - not-tested
+          - ''
+          description: 'Right-foot sensory neuropathy test result (e.g. 10g monofilament): sensate, insensate,
+            or not-tested.'
+        rightPulsesStatus:
+          type: string
+          enum:
+          - normal
+          - diminished
+          - absent
+          - not-tested
+          - ''
+          description: 'Right-foot pedal pulses (dorsalis pedis / posterior tibial): normal, diminished,
+            absent, or not-tested.'
+        rightDeformity:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Right-foot structural deformity present (e.g. claw toes, bunion, prominent metatarsal
+            heads): yes or no.'
+        rightCallus:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Right-foot callus present: yes or no.'
+        rightSkinBreakdown:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Right-foot skin breakdown / fissure present (short of an active ulcer): yes or
+            no.'
+        rightActiveUlcer:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Right-foot active ulceration present: yes or no.'
+        rightUlcerSeverity:
+          type: string
+          enum:
+          - superficial
+          - deep
+          - infected
+          - critical-ischaemia
+          - ''
+          description: 'Right-foot active ulcer severity when present: superficial, deep, infected, or
+            critical-ischaemia.'
+        rightPreviousUlcer:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'History of previous right-foot ulceration: yes or no; yes is an automatic high-risk
+            factor.'
+        rightPreviousAmputation:
+          type: string
+          enum:
+          - none
+          - minor
+          - major
+          - ''
+          description: 'History of previous right-foot amputation: none, minor (toe / partial foot), or
+            major (below / above knee).'
+        rightSuspectedCharcot:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Suspected acute Charcot foot on the right (unexplained hot, red, swollen foot,
+            with or without deformity or pain): yes or no; yes requires urgent same-day / next-working-day
+            referral.'
+        leftNeuropathyStatus:
+          type: string
+          enum:
+          - sensate
+          - insensate
+          - not-tested
+          - ''
+          description: 'Left-foot sensory neuropathy test result (e.g. 10g monofilament): sensate, insensate,
+            or not-tested.'
+        leftPulsesStatus:
+          type: string
+          enum:
+          - normal
+          - diminished
+          - absent
+          - not-tested
+          - ''
+          description: 'Left-foot pedal pulses (dorsalis pedis / posterior tibial): normal, diminished,
+            absent, or not-tested.'
+        leftDeformity:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Left-foot structural deformity present (e.g. claw toes, bunion, prominent metatarsal
+            heads): yes or no.'
+        leftCallus:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Left-foot callus present: yes or no.'
+        leftSkinBreakdown:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Left-foot skin breakdown / fissure present (short of an active ulcer): yes or
+            no.'
+        leftActiveUlcer:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Left-foot active ulceration present: yes or no.'
+        leftUlcerSeverity:
+          type: string
+          enum:
+          - superficial
+          - deep
+          - infected
+          - critical-ischaemia
+          - ''
+          description: 'Left-foot active ulcer severity when present: superficial, deep, infected, or
+            critical-ischaemia.'
+        leftPreviousUlcer:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'History of previous left-foot ulceration: yes or no; yes is an automatic high-risk
+            factor.'
+        leftPreviousAmputation:
+          type: string
+          enum:
+          - none
+          - minor
+          - major
+          - ''
+          description: 'History of previous left-foot amputation: none, minor (toe / partial foot), or
+            major (below / above knee).'
+        leftSuspectedCharcot:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Suspected acute Charcot foot on the left (unexplained hot, red, swollen foot,
+            with or without deformity or pain): yes or no; yes requires urgent same-day / next-working-day
+            referral.'
+        clinicalContext:
+          type: string
+          description: Optional free-text clinical context shown in the summary.
     Patient:
       type: object
       properties:
@@ -2275,6 +3269,173 @@ components:
       - sex
       - allergiesSummary
       description: Patient demographic information used by the diabetes-podiatry-assessment record.
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
+      required:
+      - name
+      - birthDate
+      - sex
+      - allergiesSummary
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
     Problem:
       type: object
       description: RFC 9457 problem details

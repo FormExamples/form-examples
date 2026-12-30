@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/OccupationalVaccinations"
+              $ref: "#/components/schemas/OccupationalVaccinationsCreate"
       responses:
         "200":
           description: The newly created OccupationalVaccinations
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/OccupationalVaccinations"
+              $ref: "#/components/schemas/OccupationalVaccinationsPatch"
       responses:
         "200":
           description: The updated OccupationalVaccinations
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/OccupationalVaccinations"
+              $ref: "#/components/schemas/OccupationalVaccinationsCreate"
       responses:
         "200":
           description: The updated OccupationalVaccinations
@@ -348,3 +348,77 @@ components:
         - occupation
         - healthcare_worker
       description: Occupational vaccination status including healthcare worker screening. One-to-one child of assessment.
+    OccupationalVaccinationsCreate:
+      type: object
+      description: Writable fields to create or replace a OccupationalVaccinations (server-managed id, created_at, and updated_at omitted).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        occupation:
+          type: string
+          maxLength: 255
+          description: Occupation.
+        healthcare_worker:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Healthcare worker. One of: yes, no."
+        hepatitis_b_occupational:
+          type: [integer, 'null']
+          format: int32
+          description: Hepatitis b occupational.
+        influenza_occupational:
+          type: [integer, 'null']
+          format: int32
+          description: Influenza occupational.
+        varicella:
+          type: [integer, 'null']
+          format: int32
+          description: Varicella.
+        bcg_tuberculosis:
+          type: [integer, 'null']
+          format: int32
+          description: Bcg tuberculosis.
+      required:
+        - assessment_id
+        - occupation
+        - healthcare_worker
+    OccupationalVaccinationsPatch:
+      type: object
+      description: Partial merge-patch fields for a OccupationalVaccinations (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        occupation:
+          type: string
+          maxLength: 255
+          description: Occupation.
+        healthcare_worker:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Healthcare worker. One of: yes, no."
+        hepatitis_b_occupational:
+          type: [integer, 'null']
+          format: int32
+          description: Hepatitis b occupational.
+        influenza_occupational:
+          type: [integer, 'null']
+          format: int32
+          description: Influenza occupational.
+        varicella:
+          type: [integer, 'null']
+          format: int32
+          description: Varicella.
+        bcg_tuberculosis:
+          type: [integer, 'null']
+          format: int32
+          description: Bcg tuberculosis.

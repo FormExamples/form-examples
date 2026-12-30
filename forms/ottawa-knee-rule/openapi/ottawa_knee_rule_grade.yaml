@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/OttawaKneeRuleGrade"
+              $ref: "#/components/schemas/OttawaKneeRuleGradeCreate"
       responses:
         "200":
           description: The newly created OttawaKneeRuleGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/OttawaKneeRuleGrade"
+              $ref: "#/components/schemas/OttawaKneeRuleGradePatch"
       responses:
         "200":
           description: The updated OttawaKneeRuleGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/OttawaKneeRuleGrade"
+              $ref: "#/components/schemas/OttawaKneeRuleGradeCreate"
       responses:
         "200":
           description: The updated OttawaKneeRuleGrade
@@ -344,3 +344,67 @@ components:
         - recommended_action
         - graded_at
       description: "Computed Ottawa Knee Rule grading result: the binary imaging decision (xray_indicated) and decision label. One-to-one with the parent assessment."
+    OttawaKneeRuleGradeCreate:
+      type: object
+      description: Writable fields to create or replace a OttawaKneeRuleGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        ottawa_knee_rule_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        xray_indicated:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether a knee radiograph is indicated: yes when any one criterion fires, no when all five are absent."
+        decision:
+          type: string
+          enum:
+            - xray-indicated
+            - xray-not-indicated
+            - ""
+          description: "Decision label: xray-indicated or xray-not-indicated."
+        recommended_action:
+          type: string
+          description: "Recommended action: obtain a knee radiograph per local protocol when indicated, otherwise imaging is not required by the rule."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+      required:
+        - ottawa_knee_rule_id
+        - xray_indicated
+        - decision
+        - recommended_action
+        - graded_at
+    OttawaKneeRuleGradePatch:
+      type: object
+      description: Partial merge-patch fields for a OttawaKneeRuleGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        ottawa_knee_rule_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        xray_indicated:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether a knee radiograph is indicated: yes when any one criterion fires, no when all five are absent."
+        decision:
+          type: string
+          enum:
+            - xray-indicated
+            - xray-not-indicated
+            - ""
+          description: "Decision label: xray-indicated or xray-not-indicated."
+        recommended_action:
+          type: string
+          description: "Recommended action: obtain a knee radiograph per local protocol when indicated, otherwise imaging is not required by the rule."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.

@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/EdinburghPostnatalDepressionScaleGrade"
+              $ref: "#/components/schemas/EdinburghPostnatalDepressionScaleGradeCreate"
       responses:
         "200":
           description: The newly created EdinburghPostnatalDepressionScaleGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/EdinburghPostnatalDepressionScaleGrade"
+              $ref: "#/components/schemas/EdinburghPostnatalDepressionScaleGradePatch"
       responses:
         "200":
           description: The updated EdinburghPostnatalDepressionScaleGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/EdinburghPostnatalDepressionScaleGrade"
+              $ref: "#/components/schemas/EdinburghPostnatalDepressionScaleGradeCreate"
       responses:
         "200":
           description: The updated EdinburghPostnatalDepressionScaleGrade
@@ -349,3 +349,78 @@ components:
         - self_harm_flag
         - graded_at
       description: "Computed EPDS grading result: summed total (0-30), interpretation band (lower/possible/likely), item 10 self-harm score, and mandatory self-harm flag."
+    EdinburghPostnatalDepressionScaleGradeCreate:
+      type: object
+      description: Writable fields to create or replace a EdinburghPostnatalDepressionScaleGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        edinburgh_postnatal_depression_scale_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        total_score:
+          type: [integer, 'null']
+          format: int32
+          description: Summed EPDS score across the ten items (0-30 when complete; missing items contribute 0).
+        interpretation:
+          type: string
+          enum:
+            - lower
+            - possible
+            - likely
+            - ""
+          description: "Derived interpretation band: lower (< 10), possible (>= 10), or likely (>= 13) depression."
+        item_10_score:
+          type: [integer, 'null']
+          format: int32
+          description: Item 10 (thoughts of self-harm) score 0-3, retained for the safety flag audit.
+        self_harm_flag:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Mandatory self-harm flag: yes when item 10 > 0 (regardless of total), otherwise no."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+      required:
+        - edinburgh_postnatal_depression_scale_id
+        - interpretation
+        - self_harm_flag
+        - graded_at
+    EdinburghPostnatalDepressionScaleGradePatch:
+      type: object
+      description: Partial merge-patch fields for a EdinburghPostnatalDepressionScaleGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        edinburgh_postnatal_depression_scale_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        total_score:
+          type: [integer, 'null']
+          format: int32
+          description: Summed EPDS score across the ten items (0-30 when complete; missing items contribute 0).
+        interpretation:
+          type: string
+          enum:
+            - lower
+            - possible
+            - likely
+            - ""
+          description: "Derived interpretation band: lower (< 10), possible (>= 10), or likely (>= 13) depression."
+        item_10_score:
+          type: [integer, 'null']
+          format: int32
+          description: Item 10 (thoughts of self-harm) score 0-3, retained for the safety flag audit.
+        self_harm_flag:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Mandatory self-harm flag: yes when item 10 > 0 (regardless of total), otherwise no."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.

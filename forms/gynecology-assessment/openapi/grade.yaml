@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradeCreate"
       responses:
         "200":
           description: The newly created Grade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradePatch"
       responses:
         "200":
           description: The updated Grade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradeCreate"
       responses:
         "200":
           description: The updated Grade
@@ -350,3 +350,81 @@ components:
         - severity_level
         - graded_at
       description: Computed gynaecological symptom severity result based on frequency, intensity, and clinical significance. One-to-one child of assessment.
+    GradeCreate:
+      type: object
+      description: Writable fields to create or replace a Grade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        severity_level:
+          type: string
+          enum:
+            - minimal
+            - mild
+            - moderate
+            - severe
+            - ""
+          description: "Overall severity classification: minimal, mild, moderate, or severe. Empty while an answer it needs is missing."
+        total_symptom_score:
+          type: [integer, 'null']
+          format: int32
+          description: Composite symptom severity score across all domains. Null while an answer it needs is missing.
+        menstrual_domain_score:
+          type: [integer, 'null']
+          format: int32
+          description: Sub-score for menstrual symptoms. Null while an answer it needs is missing.
+        pelvic_symptom_score:
+          type: [integer, 'null']
+          format: int32
+          description: Sub-score for pelvic pain and prolapse symptoms. Null while an answer it needs is missing.
+        urogenital_symptom_score:
+          type: [integer, 'null']
+          format: int32
+          description: Sub-score for urogenital and vulval symptoms. Null while an answer it needs is missing.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the grading was computed.
+      required:
+        - assessment_id
+        - severity_level
+        - graded_at
+    GradePatch:
+      type: object
+      description: Partial merge-patch fields for a Grade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        severity_level:
+          type: string
+          enum:
+            - minimal
+            - mild
+            - moderate
+            - severe
+            - ""
+          description: "Overall severity classification: minimal, mild, moderate, or severe. Empty while an answer it needs is missing."
+        total_symptom_score:
+          type: [integer, 'null']
+          format: int32
+          description: Composite symptom severity score across all domains. Null while an answer it needs is missing.
+        menstrual_domain_score:
+          type: [integer, 'null']
+          format: int32
+          description: Sub-score for menstrual symptoms. Null while an answer it needs is missing.
+        pelvic_symptom_score:
+          type: [integer, 'null']
+          format: int32
+          description: Sub-score for pelvic pain and prolapse symptoms. Null while an answer it needs is missing.
+        urogenital_symptom_score:
+          type: [integer, 'null']
+          format: int32
+          description: Sub-score for urogenital and vulval symptoms. Null while an answer it needs is missing.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the grading was computed.

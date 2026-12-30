@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/IssueTrackerGradeRule"
+              $ref: "#/components/schemas/IssueTrackerGradeRuleCreate"
       responses:
         "200":
           description: The newly created IssueTrackerGradeRule
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/IssueTrackerGradeRule"
+              $ref: "#/components/schemas/IssueTrackerGradeRulePatch"
       responses:
         "200":
           description: The updated IssueTrackerGradeRule
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/IssueTrackerGradeRule"
+              $ref: "#/components/schemas/IssueTrackerGradeRuleCreate"
       responses:
         "200":
           description: The updated IssueTrackerGradeRule
@@ -353,3 +353,84 @@ components:
         - category
         - description
       description: Audit trail of every scoring rule that fired for this issue, across the seven scoring instruments plus the composite grader.
+    IssueTrackerGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a IssueTrackerGradeRule (server-managed id, created_at, and updated_at omitted).
+      properties:
+        issue_tracker_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 50
+          description: Stable rule identifier (e.g. R-SEVERITY-5, R-HARM-FATAL).
+        instrument:
+          type: string
+          enum:
+            - priority
+            - severity
+            - magnitude
+            - harm
+            - failure
+            - moscow
+            - frequency
+            - composite
+            - ""
+          description: "Scoring instrument the rule belongs to: priority, severity, magnitude, harm, failure, moscow, frequency, composite."
+        grade:
+          type: string
+          maxLength: 10
+          description: Grade contributed by this rule (e.g. 5 for severity, A for failure-condition, critical for composite).
+        category:
+          type: string
+          maxLength: 50
+          description: Category for grouping rules in the report (e.g. user-facing, data-integrity, regulatory).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+        - issue_tracker_grade_id
+        - rule_id
+        - instrument
+        - grade
+        - category
+        - description
+    IssueTrackerGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a IssueTrackerGradeRule (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        issue_tracker_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 50
+          description: Stable rule identifier (e.g. R-SEVERITY-5, R-HARM-FATAL).
+        instrument:
+          type: string
+          enum:
+            - priority
+            - severity
+            - magnitude
+            - harm
+            - failure
+            - moscow
+            - frequency
+            - composite
+            - ""
+          description: "Scoring instrument the rule belongs to: priority, severity, magnitude, harm, failure, moscow, frequency, composite."
+        grade:
+          type: string
+          maxLength: 10
+          description: Grade contributed by this rule (e.g. 5 for severity, A for failure-condition, critical for composite).
+        category:
+          type: string
+          maxLength: 50
+          description: Category for grouping rules in the report (e.g. user-facing, data-integrity, regulatory).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.

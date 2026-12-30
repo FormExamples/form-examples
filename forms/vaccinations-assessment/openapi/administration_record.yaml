@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AdministrationRecord"
+              $ref: "#/components/schemas/AdministrationRecordCreate"
       responses:
         "200":
           description: The newly created AdministrationRecord
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AdministrationRecord"
+              $ref: "#/components/schemas/AdministrationRecordPatch"
       responses:
         "200":
           description: The updated AdministrationRecord
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AdministrationRecord"
+              $ref: "#/components/schemas/AdministrationRecordCreate"
       responses:
         "200":
           description: The updated AdministrationRecord
@@ -375,3 +375,127 @@ components:
         - dose_number
         - administered_by
       description: Vaccine administration details including batch, site, and route. One-to-one child of assessment.
+    AdministrationRecordCreate:
+      type: object
+      description: Writable fields to create or replace a AdministrationRecord (server-managed id, created_at, and updated_at omitted).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        vaccine_name:
+          type: string
+          maxLength: 255
+          description: Vaccine name.
+        batch_number:
+          type: string
+          maxLength: 50
+          description: Batch number.
+        expiry_date:
+          type: [string, 'null']
+          format: date
+          description: Expiry date.
+        administration_site:
+          type: string
+          enum:
+            - leftDeltoid
+            - rightDeltoid
+            - leftThigh
+            - rightThigh
+            - oral
+            - nasal
+            - ""
+          description: "Administration site. One of: leftDeltoid, rightDeltoid, leftThigh, rightThigh, oral, nasal."
+        administration_route:
+          type: string
+          enum:
+            - intramuscular
+            - subcutaneous
+            - intradermal
+            - oral
+            - nasal
+            - ""
+          description: "Administration route. One of: intramuscular, subcutaneous, intradermal, oral, nasal."
+        dose_number:
+          type: string
+          enum:
+            - "1"
+            - "2"
+            - "3"
+            - booster
+            - ""
+          description: "Dose number. One of: 1, 2, 3, booster."
+        administered_by:
+          type: string
+          maxLength: 255
+          description: Administered by.
+        administration_date:
+          type: [string, 'null']
+          format: date
+          description: Administration date.
+      required:
+        - assessment_id
+        - vaccine_name
+        - batch_number
+        - administration_site
+        - administration_route
+        - dose_number
+        - administered_by
+    AdministrationRecordPatch:
+      type: object
+      description: Partial merge-patch fields for a AdministrationRecord (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        vaccine_name:
+          type: string
+          maxLength: 255
+          description: Vaccine name.
+        batch_number:
+          type: string
+          maxLength: 50
+          description: Batch number.
+        expiry_date:
+          type: [string, 'null']
+          format: date
+          description: Expiry date.
+        administration_site:
+          type: string
+          enum:
+            - leftDeltoid
+            - rightDeltoid
+            - leftThigh
+            - rightThigh
+            - oral
+            - nasal
+            - ""
+          description: "Administration site. One of: leftDeltoid, rightDeltoid, leftThigh, rightThigh, oral, nasal."
+        administration_route:
+          type: string
+          enum:
+            - intramuscular
+            - subcutaneous
+            - intradermal
+            - oral
+            - nasal
+            - ""
+          description: "Administration route. One of: intramuscular, subcutaneous, intradermal, oral, nasal."
+        dose_number:
+          type: string
+          enum:
+            - "1"
+            - "2"
+            - "3"
+            - booster
+            - ""
+          description: "Dose number. One of: 1, 2, 3, booster."
+        administered_by:
+          type: string
+          maxLength: 255
+          description: Administered by.
+        administration_date:
+          type: [string, 'null']
+          format: date
+          description: Administration date.

@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CorrectedCalciumCalculatorGradeFlag'
+              $ref: '#/components/schemas/CorrectedCalciumCalculatorGradeFlagCreate'
       responses:
         '200':
           description: The newly created CorrectedCalciumCalculatorGradeFlag
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CorrectedCalciumCalculatorGradeFlag'
+              $ref: '#/components/schemas/CorrectedCalciumCalculatorGradeFlagPatch'
       responses:
         '200':
           description: The updated CorrectedCalciumCalculatorGradeFlag
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CorrectedCalciumCalculatorGradeFlag'
+              $ref: '#/components/schemas/CorrectedCalciumCalculatorGradeFlagCreate'
       responses:
         '200':
           description: The updated CorrectedCalciumCalculatorGradeFlag
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CorrectedCalciumCalculatorGradeRule'
+              $ref: '#/components/schemas/CorrectedCalciumCalculatorGradeRuleCreate'
       responses:
         '200':
           description: The newly created CorrectedCalciumCalculatorGradeRule
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CorrectedCalciumCalculatorGradeRule'
+              $ref: '#/components/schemas/CorrectedCalciumCalculatorGradeRulePatch'
       responses:
         '200':
           description: The updated CorrectedCalciumCalculatorGradeRule
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CorrectedCalciumCalculatorGradeRule'
+              $ref: '#/components/schemas/CorrectedCalciumCalculatorGradeRuleCreate'
       responses:
         '200':
           description: The updated CorrectedCalciumCalculatorGradeRule
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CorrectedCalciumCalculatorGrade'
+              $ref: '#/components/schemas/CorrectedCalciumCalculatorGradeCreate'
       responses:
         '200':
           description: The newly created CorrectedCalciumCalculatorGrade
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CorrectedCalciumCalculatorGrade'
+              $ref: '#/components/schemas/CorrectedCalciumCalculatorGradePatch'
       responses:
         '200':
           description: The updated CorrectedCalciumCalculatorGrade
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CorrectedCalciumCalculatorGrade'
+              $ref: '#/components/schemas/CorrectedCalciumCalculatorGradeCreate'
       responses:
         '200':
           description: The updated CorrectedCalciumCalculatorGrade
@@ -1113,7 +1113,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CorrectedCalciumCalculator'
+              $ref: '#/components/schemas/CorrectedCalciumCalculatorCreate'
       responses:
         '200':
           description: The newly created CorrectedCalciumCalculator
@@ -1197,7 +1197,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CorrectedCalciumCalculator'
+              $ref: '#/components/schemas/CorrectedCalciumCalculatorPatch'
       responses:
         '200':
           description: The updated CorrectedCalciumCalculator
@@ -1244,7 +1244,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CorrectedCalciumCalculator'
+              $ref: '#/components/schemas/CorrectedCalciumCalculatorCreate'
       responses:
         '200':
           description: The updated CorrectedCalciumCalculator
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -1662,6 +1662,141 @@ components:
       - registrationBody
       - registrationNumber
       description: Clinician identifying information for the staff recording a corrected-calcium calculation.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Clinician full name as recorded in the rota.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - consultant-surgeon
+          - surgical-registrar
+          - foundation-trainee
+          - consultant-anaesthetist
+          - anaesthetic-registrar
+          - odp
+          - scrub-nurse
+          - circulating-nurse
+          - theatre-coordinator
+          - medical-student
+          - other
+          - ''
+          description: 'Primary clinical role: consultant-surgeon, surgical-registrar, foundation-trainee,
+            consultant-anaesthetist, anaesthetic-registrar, odp, scrub-nurse, circulating-nurse, theatre-coordinator,
+            medical-student, or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Clinician full name as recorded in the rota.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - consultant-surgeon
+          - surgical-registrar
+          - foundation-trainee
+          - consultant-anaesthetist
+          - anaesthetic-registrar
+          - odp
+          - scrub-nurse
+          - circulating-nurse
+          - theatre-coordinator
+          - medical-student
+          - other
+          - ''
+          description: 'Primary clinical role: consultant-surgeon, surgical-registrar, foundation-trainee,
+            consultant-anaesthetist, anaesthetic-registrar, odp, scrub-nurse, circulating-nurse, theatre-coordinator,
+            medical-student, or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
     CorrectedCalciumCalculator:
       type: object
       properties:
@@ -1780,6 +1915,110 @@ components:
       - symptomatic
       description: 'Main corrected-calcium calculation record: context and identification, plus the measured
         total calcium and albumin inputs and the symptomatic flag.'
+    CorrectedCalciumCalculatorCreate:
+      type: object
+      description: Writable fields to create or replace a CorrectedCalciumCalculator (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient this calculation is for (restricted delete).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the clinician who recorded the calculation (optional, restricted
+            delete).
+        clinicianName:
+          type: string
+          maxLength: 255
+          description: Assessing clinician name as recorded on the form.
+        clinicianRole:
+          type: string
+          enum:
+          - doctor
+          - nurse
+          - pharmacist
+          - laboratory-staff
+          - other
+          - ''
+          description: 'Assessing clinician role: doctor, nurse, pharmacist, laboratory-staff, or other.'
+        assessedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the calculation was assessed.
+        careSetting:
+          type: string
+          enum:
+          - general-practice
+          - ward
+          - emergency-department
+          - outpatient
+          - laboratory
+          - other
+          - ''
+          description: 'Care setting: general-practice, ward, emergency-department, outpatient, laboratory,
+            or other.'
+        sampleReference:
+          type: string
+          maxLength: 100
+          description: Sample or collection reference for the blood specimen.
+        patientIdentifier:
+          type: string
+          maxLength: 100
+          description: Local patient identifier as recorded on the form.
+        ageBand:
+          type: string
+          enum:
+          - 18-39
+          - 40-64
+          - 65-74
+          - 75-84
+          - 85-plus
+          - ''
+          description: 'Adult age band: 18-39, 40-64, 65-74, 75-84, or 85-plus.'
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Patient sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        totalCalciumMmolL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Measured total serum calcium in mmol/L (null when unanswered).
+        albuminGL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Measured serum albumin in g/L (null when unanswered).
+        symptomatic:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether calcium-related symptoms are present: yes or no.'
+      required:
+      - patientId
+      - clinicianName
+      - clinicianRole
+      - careSetting
+      - sampleReference
+      - patientIdentifier
+      - ageBand
+      - sex
+      - symptomatic
     CorrectedCalciumCalculatorGrade:
       type: object
       properties:
@@ -1828,6 +2067,40 @@ components:
       - gradedAt
       description: 'Computed corrected-calcium result: the albumin-adjusted corrected calcium value and
         its classification against the adult reference range (1:1 with the parent calculation record).'
+    CorrectedCalciumCalculatorGradeCreate:
+      type: object
+      description: Writable fields to create or replace a CorrectedCalciumCalculatorGrade (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        correctedCalciumCalculatorId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent calculation record (unique, 1:1).
+        correctedCalciumMmolL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Albumin-adjusted corrected calcium in mmol/L (null when either input is missing).
+        classification:
+          type: string
+          enum:
+          - hypocalcaemia
+          - normal
+          - hypercalcaemia
+          - unknown
+          - ''
+          description: 'Classification against the adult reference range 2.20-2.60 mmol/L: hypocalcaemia,
+            normal, or hypercalcaemia. Empty while an answer it needs is missing. Rows stored before 2026-12-23
+            may hold unknown.'
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
+      required:
+      - correctedCalciumCalculatorId
+      - classification
+      - gradedAt
     CorrectedCalciumCalculatorGradeFlag:
       type: object
       properties:
@@ -1891,6 +2164,127 @@ components:
       - suggestedAction
       description: Safety-critical flags that fire independently of the classification, with priority
         and a suggested action for the assessing clinician.
+    CorrectedCalciumCalculatorGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a CorrectedCalciumCalculatorGradeFlag (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        correctedCalciumCalculatorGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-SEVERE-HYPERCALCAEMIA-001).
+        category:
+          type: string
+          enum:
+          - severe-hypercalcaemia
+          - severe-hypocalcaemia
+          - symptomatic-hypercalcaemia
+          - hypercalcaemia
+          - hypocalcaemia
+          - incomplete-data
+          - other
+          - ''
+          description: 'Flag category: severe-hypercalcaemia, severe-hypocalcaemia, symptomatic-hypercalcaemia,
+            hypercalcaemia, hypocalcaemia, incomplete-data, or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "seek immediate senior or endocrine review").
+      required:
+      - correctedCalciumCalculatorGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    CorrectedCalciumCalculatorGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a CorrectedCalciumCalculatorGradeFlag (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        correctedCalciumCalculatorGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-SEVERE-HYPERCALCAEMIA-001).
+        category:
+          type: string
+          enum:
+          - severe-hypercalcaemia
+          - severe-hypocalcaemia
+          - symptomatic-hypercalcaemia
+          - hypercalcaemia
+          - hypocalcaemia
+          - incomplete-data
+          - other
+          - ''
+          description: 'Flag category: severe-hypercalcaemia, severe-hypocalcaemia, symptomatic-hypercalcaemia,
+            hypercalcaemia, hypocalcaemia, incomplete-data, or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "seek immediate senior or endocrine review").
+    CorrectedCalciumCalculatorGradePatch:
+      type: object
+      description: Partial merge-patch fields for a CorrectedCalciumCalculatorGrade (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        correctedCalciumCalculatorId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent calculation record (unique, 1:1).
+        correctedCalciumMmolL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Albumin-adjusted corrected calcium in mmol/L (null when either input is missing).
+        classification:
+          type: string
+          enum:
+          - hypocalcaemia
+          - normal
+          - hypercalcaemia
+          - unknown
+          - ''
+          description: 'Classification against the adult reference range 2.20-2.60 mmol/L: hypocalcaemia,
+            normal, or hypercalcaemia. Empty while an answer it needs is missing. Rows stored before 2026-12-23
+            may hold unknown.'
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
     CorrectedCalciumCalculatorGradeRule:
       type: object
       properties:
@@ -1951,6 +2345,185 @@ components:
       - description
       description: 'Audit trail of every rule that fired during corrected-calcium computation: instrument,
         band, category, and description.'
+    CorrectedCalciumCalculatorGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a CorrectedCalciumCalculatorGradeRule (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        correctedCalciumCalculatorGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-CLASSIFY-HYPERCALCAEMIA-01).
+        instrument:
+          type: string
+          enum:
+          - correction
+          - classification
+          - severity
+          - composite
+          description: 'Instrument the rule belongs to: correction, classification, severity, or composite.'
+        band:
+          type: string
+          enum:
+          - hypocalcaemia
+          - normal
+          - hypercalcaemia
+          - unknown
+          - ''
+          description: 'Classification band contributed by this rule: hypocalcaemia, normal, or hypercalcaemia.
+            Empty while an answer it needs is missing. Rows stored before 2026-12-23 may hold unknown.'
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. reference-range, severity-threshold, missing-input).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - correctedCalciumCalculatorGradeId
+      - ruleId
+      - instrument
+      - band
+      - category
+      - description
+    CorrectedCalciumCalculatorGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a CorrectedCalciumCalculatorGradeRule (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        correctedCalciumCalculatorGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-CLASSIFY-HYPERCALCAEMIA-01).
+        instrument:
+          type: string
+          enum:
+          - correction
+          - classification
+          - severity
+          - composite
+          description: 'Instrument the rule belongs to: correction, classification, severity, or composite.'
+        band:
+          type: string
+          enum:
+          - hypocalcaemia
+          - normal
+          - hypercalcaemia
+          - unknown
+          - ''
+          description: 'Classification band contributed by this rule: hypocalcaemia, normal, or hypercalcaemia.
+            Empty while an answer it needs is missing. Rows stored before 2026-12-23 may hold unknown.'
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. reference-range, severity-threshold, missing-input).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    CorrectedCalciumCalculatorPatch:
+      type: object
+      description: Partial merge-patch fields for a CorrectedCalciumCalculator (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient this calculation is for (restricted delete).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the clinician who recorded the calculation (optional, restricted
+            delete).
+        clinicianName:
+          type: string
+          maxLength: 255
+          description: Assessing clinician name as recorded on the form.
+        clinicianRole:
+          type: string
+          enum:
+          - doctor
+          - nurse
+          - pharmacist
+          - laboratory-staff
+          - other
+          - ''
+          description: 'Assessing clinician role: doctor, nurse, pharmacist, laboratory-staff, or other.'
+        assessedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the calculation was assessed.
+        careSetting:
+          type: string
+          enum:
+          - general-practice
+          - ward
+          - emergency-department
+          - outpatient
+          - laboratory
+          - other
+          - ''
+          description: 'Care setting: general-practice, ward, emergency-department, outpatient, laboratory,
+            or other.'
+        sampleReference:
+          type: string
+          maxLength: 100
+          description: Sample or collection reference for the blood specimen.
+        patientIdentifier:
+          type: string
+          maxLength: 100
+          description: Local patient identifier as recorded on the form.
+        ageBand:
+          type: string
+          enum:
+          - 18-39
+          - 40-64
+          - 65-74
+          - 75-84
+          - 85-plus
+          - ''
+          description: 'Adult age band: 18-39, 40-64, 65-74, 75-84, or 85-plus.'
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Patient sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        totalCalciumMmolL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Measured total serum calcium in mmol/L (null when unanswered).
+        albuminGL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Measured serum albumin in g/L (null when unanswered).
+        symptomatic:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether calcium-related symptoms are present: yes or no.'
     Patient:
       type: object
       properties:
@@ -2050,6 +2623,173 @@ components:
       - sex
       - allergiesSummary
       description: Patient demographic information used by the corrected-calcium-calculator record.
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name as recorded on the wristband.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies as recorded at WHO Sign-In.
+      required:
+      - name
+      - birthDate
+      - sex
+      - allergiesSummary
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name as recorded on the wristband.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies as recorded at WHO Sign-In.
     Problem:
       type: object
       description: RFC 9457 problem details

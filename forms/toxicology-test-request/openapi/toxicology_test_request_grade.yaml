@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ToxicologyTestRequestGrade"
+              $ref: "#/components/schemas/ToxicologyTestRequestGradeCreate"
       responses:
         "200":
           description: The newly created ToxicologyTestRequestGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ToxicologyTestRequestGrade"
+              $ref: "#/components/schemas/ToxicologyTestRequestGradePatch"
       responses:
         "200":
           description: The updated ToxicologyTestRequestGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ToxicologyTestRequestGrade"
+              $ref: "#/components/schemas/ToxicologyTestRequestGradeCreate"
       responses:
         "200":
           description: The updated ToxicologyTestRequestGrade
@@ -382,3 +382,140 @@ components:
         - clinician_notes
         - graded_at
       description: "Computed four-axis grading result: appropriateness (1-9 indication match), timing band (ingestion-time validity), request completeness, and triage priority."
+    ToxicologyTestRequestGradeCreate:
+      type: object
+      description: Writable fields to create or replace a ToxicologyTestRequestGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        toxicology_test_request_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent request (unique, 1:1).
+        appropriateness_score:
+          type: [integer, 'null']
+          format: int32
+          description: Appropriateness score (1-9). No single published toxicology-ordering score exists; anchored on TOXBASE / NPIS guidance and indication-to-assay match. Decision support only.
+        appropriateness_band:
+          type: string
+          enum:
+            - usually-appropriate
+            - may-be-appropriate
+            - usually-not-appropriate
+            - ""
+          description: "Appropriateness band: usually-appropriate (7-9), may-be-appropriate (4-6), usually-not-appropriate (1-3)."
+        timing_band:
+          type: string
+          enum:
+            - ok
+            - caution
+            - invalid
+            - ""
+          description: "Timing validity band: ok, caution, invalid. E.g. a paracetamol level taken <4 h post-ingestion is invalid for nomogram interpretation."
+        completeness_percent:
+          type: [integer, 'null']
+          format: int32
+          description: Request completeness as a percentage of mandatory fields (0-100).
+        triage_tier:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - stat
+            - ""
+          description: "Assigned triage tier: routine, urgent, stat."
+        target_timeframe:
+          type: string
+          maxLength: 50
+          description: Target timeframe for the assay implied by the triage tier (deliberate overdose / symptomatic -> stat).
+        recommendation:
+          type: string
+          enum:
+            - accept
+            - query-referrer
+            - redirect
+            - reject
+            - ""
+          description: "Vetting recommendation: accept, query-referrer, redirect, reject."
+        clinician_notes:
+          type: string
+          description: Free-text vetting notes.
+        signed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp of vetting clinician electronic signature.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
+      required:
+        - toxicology_test_request_id
+        - appropriateness_band
+        - timing_band
+        - triage_tier
+        - target_timeframe
+        - recommendation
+        - clinician_notes
+        - graded_at
+    ToxicologyTestRequestGradePatch:
+      type: object
+      description: Partial merge-patch fields for a ToxicologyTestRequestGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        toxicology_test_request_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent request (unique, 1:1).
+        appropriateness_score:
+          type: [integer, 'null']
+          format: int32
+          description: Appropriateness score (1-9). No single published toxicology-ordering score exists; anchored on TOXBASE / NPIS guidance and indication-to-assay match. Decision support only.
+        appropriateness_band:
+          type: string
+          enum:
+            - usually-appropriate
+            - may-be-appropriate
+            - usually-not-appropriate
+            - ""
+          description: "Appropriateness band: usually-appropriate (7-9), may-be-appropriate (4-6), usually-not-appropriate (1-3)."
+        timing_band:
+          type: string
+          enum:
+            - ok
+            - caution
+            - invalid
+            - ""
+          description: "Timing validity band: ok, caution, invalid. E.g. a paracetamol level taken <4 h post-ingestion is invalid for nomogram interpretation."
+        completeness_percent:
+          type: [integer, 'null']
+          format: int32
+          description: Request completeness as a percentage of mandatory fields (0-100).
+        triage_tier:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - stat
+            - ""
+          description: "Assigned triage tier: routine, urgent, stat."
+        target_timeframe:
+          type: string
+          maxLength: 50
+          description: Target timeframe for the assay implied by the triage tier (deliberate overdose / symptomatic -> stat).
+        recommendation:
+          type: string
+          enum:
+            - accept
+            - query-referrer
+            - redirect
+            - reject
+            - ""
+          description: "Vetting recommendation: accept, query-referrer, redirect, reject."
+        clinician_notes:
+          type: string
+          description: Free-text vetting notes.
+        signed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp of vetting clinician electronic signature.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.

@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EyePrescriptionEye'
+              $ref: '#/components/schemas/EyePrescriptionEyeCreate'
       responses:
         '200':
           description: The newly created EyePrescriptionEye
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EyePrescriptionEye'
+              $ref: '#/components/schemas/EyePrescriptionEyePatch'
       responses:
         '200':
           description: The updated EyePrescriptionEye
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EyePrescriptionEye'
+              $ref: '#/components/schemas/EyePrescriptionEyeCreate'
       responses:
         '200':
           description: The updated EyePrescriptionEye
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EyePrescriptionGradeFlag'
+              $ref: '#/components/schemas/EyePrescriptionGradeFlagCreate'
       responses:
         '200':
           description: The newly created EyePrescriptionGradeFlag
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EyePrescriptionGradeFlag'
+              $ref: '#/components/schemas/EyePrescriptionGradeFlagPatch'
       responses:
         '200':
           description: The updated EyePrescriptionGradeFlag
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EyePrescriptionGradeFlag'
+              $ref: '#/components/schemas/EyePrescriptionGradeFlagCreate'
       responses:
         '200':
           description: The updated EyePrescriptionGradeFlag
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EyePrescriptionGradeRule'
+              $ref: '#/components/schemas/EyePrescriptionGradeRuleCreate'
       responses:
         '200':
           description: The newly created EyePrescriptionGradeRule
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EyePrescriptionGradeRule'
+              $ref: '#/components/schemas/EyePrescriptionGradeRulePatch'
       responses:
         '200':
           description: The updated EyePrescriptionGradeRule
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EyePrescriptionGradeRule'
+              $ref: '#/components/schemas/EyePrescriptionGradeRuleCreate'
       responses:
         '200':
           description: The updated EyePrescriptionGradeRule
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EyePrescriptionGrade'
+              $ref: '#/components/schemas/EyePrescriptionGradeCreate'
       responses:
         '200':
           description: The newly created EyePrescriptionGrade
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EyePrescriptionGrade'
+              $ref: '#/components/schemas/EyePrescriptionGradePatch'
       responses:
         '200':
           description: The updated EyePrescriptionGrade
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EyePrescriptionGrade'
+              $ref: '#/components/schemas/EyePrescriptionGradeCreate'
       responses:
         '200':
           description: The updated EyePrescriptionGrade
@@ -1113,7 +1113,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EyePrescriptionLensRecommendation'
+              $ref: '#/components/schemas/EyePrescriptionLensRecommendationCreate'
       responses:
         '200':
           description: The newly created EyePrescriptionLensRecommendation
@@ -1197,7 +1197,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EyePrescriptionLensRecommendation'
+              $ref: '#/components/schemas/EyePrescriptionLensRecommendationPatch'
       responses:
         '200':
           description: The updated EyePrescriptionLensRecommendation
@@ -1244,7 +1244,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EyePrescriptionLensRecommendation'
+              $ref: '#/components/schemas/EyePrescriptionLensRecommendationCreate'
       responses:
         '200':
           description: The updated EyePrescriptionLensRecommendation
@@ -1371,7 +1371,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EyePrescriptionOcularHealthFinding'
+              $ref: '#/components/schemas/EyePrescriptionOcularHealthFindingCreate'
       responses:
         '200':
           description: The newly created EyePrescriptionOcularHealthFinding
@@ -1455,7 +1455,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EyePrescriptionOcularHealthFinding'
+              $ref: '#/components/schemas/EyePrescriptionOcularHealthFindingPatch'
       responses:
         '200':
           description: The updated EyePrescriptionOcularHealthFinding
@@ -1502,7 +1502,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EyePrescriptionOcularHealthFinding'
+              $ref: '#/components/schemas/EyePrescriptionOcularHealthFindingCreate'
       responses:
         '200':
           description: The updated EyePrescriptionOcularHealthFinding
@@ -1629,7 +1629,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EyePrescriptionPupillaryDistance'
+              $ref: '#/components/schemas/EyePrescriptionPupillaryDistanceCreate'
       responses:
         '200':
           description: The newly created EyePrescriptionPupillaryDistance
@@ -1713,7 +1713,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EyePrescriptionPupillaryDistance'
+              $ref: '#/components/schemas/EyePrescriptionPupillaryDistancePatch'
       responses:
         '200':
           description: The updated EyePrescriptionPupillaryDistance
@@ -1760,7 +1760,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EyePrescriptionPupillaryDistance'
+              $ref: '#/components/schemas/EyePrescriptionPupillaryDistanceCreate'
       responses:
         '200':
           description: The updated EyePrescriptionPupillaryDistance
@@ -1887,7 +1887,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EyePrescriptionVisualAcuity'
+              $ref: '#/components/schemas/EyePrescriptionVisualAcuityCreate'
       responses:
         '200':
           description: The newly created EyePrescriptionVisualAcuity
@@ -1971,7 +1971,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EyePrescriptionVisualAcuity'
+              $ref: '#/components/schemas/EyePrescriptionVisualAcuityPatch'
       responses:
         '200':
           description: The updated EyePrescriptionVisualAcuity
@@ -2018,7 +2018,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EyePrescriptionVisualAcuity'
+              $ref: '#/components/schemas/EyePrescriptionVisualAcuityCreate'
       responses:
         '200':
           description: The updated EyePrescriptionVisualAcuity
@@ -2145,7 +2145,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EyePrescription'
+              $ref: '#/components/schemas/EyePrescriptionCreate'
       responses:
         '200':
           description: The newly created EyePrescription
@@ -2229,7 +2229,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EyePrescription'
+              $ref: '#/components/schemas/EyePrescriptionPatch'
       responses:
         '200':
           description: The updated EyePrescription
@@ -2276,7 +2276,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EyePrescription'
+              $ref: '#/components/schemas/EyePrescriptionCreate'
       responses:
         '200':
           description: The updated EyePrescription
@@ -2416,7 +2416,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -2500,7 +2500,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -2547,7 +2547,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -2674,7 +2674,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Prescriber'
+              $ref: '#/components/schemas/PrescriberCreate'
       responses:
         '200':
           description: The newly created Prescriber
@@ -2758,7 +2758,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Prescriber'
+              $ref: '#/components/schemas/PrescriberPatch'
       responses:
         '200':
           description: The updated Prescriber
@@ -2805,7 +2805,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Prescriber'
+              $ref: '#/components/schemas/PrescriberCreate'
       responses:
         '200':
           description: The updated Prescriber
@@ -2962,6 +2962,86 @@ components:
       - priorPrescriptionOnFile
       - notes
       description: Spectacle prescription header; one row per issued prescription.
+    EyePrescriptionCreate:
+      type: object
+      description: Writable fields to create or replace a EyePrescription (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient table.
+        prescriberId:
+          type: string
+          format: uuid
+          description: Foreign key to the prescriber table.
+        status:
+          type: string
+          enum:
+          - draft
+          - active
+          - cancelled
+          - superseded
+          - expired
+          - entered-in-error
+          description: 'Prescription lifecycle status: draft, active, cancelled, superseded, expired,
+            entered-in-error.'
+        examinationDate:
+          type: string
+          format: date
+          description: Date the sight test was performed.
+        examinationTime:
+          type:
+          - string
+          - 'null'
+          format: time
+          description: Time of day the sight test was performed.
+        issueDate:
+          type: string
+          format: date
+          description: Date the prescription was issued (usually same day as examination).
+        expiryDate:
+          type: string
+          format: date
+          description: Date the prescription expires (default issue + 2 years; 1 year if age < 16 or >=
+            70).
+        reasonForSightTest:
+          type: string
+          enum:
+          - routine
+          - symptoms
+          - follow-up
+          - pre-employment
+          - driving-licence
+          - after-pathology
+          - second-opinion
+          - other
+          - ''
+          description: 'Reason for the sight test: routine, symptoms, follow-up, pre-employment, driving-licence,
+            after-pathology, second-opinion, other.'
+        priorPrescriptionOnFile:
+          type: boolean
+          description: Whether a prior prescription is on file for this patient (used to detect significant
+            change).
+        priorPrescriptionDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of the prior prescription, if any.
+        notes:
+          type: string
+          description: Free-text prescriber notes.
+      required:
+      - patientId
+      - prescriberId
+      - status
+      - examinationDate
+      - issueDate
+      - expiryDate
+      - reasonForSightTest
+      - priorPrescriptionOnFile
+      - notes
     EyePrescriptionEye:
       type: object
       properties:
@@ -3053,6 +3133,153 @@ components:
       - baseVertical
       description: Per-eye refractive prescription (sphere, cylinder, axis, addition, prism). One row
         per eye per prescription.
+    EyePrescriptionEyeCreate:
+      type: object
+      description: Writable fields to create or replace a EyePrescriptionEye (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        eyePrescriptionId:
+          type: string
+          format: uuid
+          description: Foreign key to the eye_prescription table.
+        eye:
+          type: string
+          enum:
+          - right
+          - left
+          description: 'Which eye: right (OD) or left (OS).'
+        sphereDiopters:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Sphere power in dioptres. Negative for myopia, positive for hyperopia, range -30.00
+            to +30.00 in 0.25 steps.
+        cylinderDiopters:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Cylinder power in dioptres (minus-cylinder convention). Range -10.00 to 0.00 in
+            0.25 steps.
+        axisDegrees:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Cylinder axis in integer degrees, 1 to 180 (only meaningful when cylinder is non-zero).
+        additionDiopters:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Reading addition in dioptres (always positive). Range 0.00 to +4.00 in 0.25 steps.
+        intermediateAdditionDiopters:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Intermediate addition for trifocal / occupational varifocal use, in dioptres.
+        prismHorizontalDiopters:
+          type: number
+          format: double
+          description: Horizontal prism magnitude in prism dioptres (PD). 0.00 if no horizontal prism.
+        baseHorizontal:
+          type: string
+          enum:
+          - in
+          - out
+          - ''
+          description: 'Horizontal prism base direction: in (toward nose) or out (toward temple). Empty
+            if no horizontal prism.'
+        prismVerticalDiopters:
+          type: number
+          format: double
+          description: Vertical prism magnitude in prism dioptres (PD). 0.00 if no vertical prism.
+        baseVertical:
+          type: string
+          enum:
+          - up
+          - down
+          - ''
+          description: 'Vertical prism base direction: up or down. Empty if no vertical prism.'
+      required:
+      - eyePrescriptionId
+      - eye
+      - prismHorizontalDiopters
+      - baseHorizontal
+      - prismVerticalDiopters
+      - baseVertical
+    EyePrescriptionEyePatch:
+      type: object
+      description: Partial merge-patch fields for a EyePrescriptionEye (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        eyePrescriptionId:
+          type: string
+          format: uuid
+          description: Foreign key to the eye_prescription table.
+        eye:
+          type: string
+          enum:
+          - right
+          - left
+          description: 'Which eye: right (OD) or left (OS).'
+        sphereDiopters:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Sphere power in dioptres. Negative for myopia, positive for hyperopia, range -30.00
+            to +30.00 in 0.25 steps.
+        cylinderDiopters:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Cylinder power in dioptres (minus-cylinder convention). Range -10.00 to 0.00 in
+            0.25 steps.
+        axisDegrees:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Cylinder axis in integer degrees, 1 to 180 (only meaningful when cylinder is non-zero).
+        additionDiopters:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Reading addition in dioptres (always positive). Range 0.00 to +4.00 in 0.25 steps.
+        intermediateAdditionDiopters:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Intermediate addition for trifocal / occupational varifocal use, in dioptres.
+        prismHorizontalDiopters:
+          type: number
+          format: double
+          description: Horizontal prism magnitude in prism dioptres (PD). 0.00 if no horizontal prism.
+        baseHorizontal:
+          type: string
+          enum:
+          - in
+          - out
+          - ''
+          description: 'Horizontal prism base direction: in (toward nose) or out (toward temple). Empty
+            if no horizontal prism.'
+        prismVerticalDiopters:
+          type: number
+          format: double
+          description: Vertical prism magnitude in prism dioptres (PD). 0.00 if no vertical prism.
+        baseVertical:
+          type: string
+          enum:
+          - up
+          - down
+          - ''
+          description: 'Vertical prism base direction: up or down. Empty if no vertical prism.'
     EyePrescriptionGrade:
       type: object
       properties:
@@ -3194,6 +3421,132 @@ components:
       description: Computed and signed-off grading result for the prescription. Captures per-eye refractive
         class, presbyopia, anisometropia, and overall complexity. Stores both computed and final complexity
         with an override reason.
+    EyePrescriptionGradeCreate:
+      type: object
+      description: Writable fields to create or replace a EyePrescriptionGrade (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        eyePrescriptionId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent eye_prescription (unique, 1:1).
+        rightEyeSphereClass:
+          type: string
+          enum:
+          - emmetropia
+          - low-myopia
+          - moderate-myopia
+          - high-myopia
+          - low-hyperopia
+          - moderate-hyperopia
+          - high-hyperopia
+          - ''
+          description: Refractive class for the right eye sphere component.
+        rightEyeCylinderClass:
+          type: string
+          enum:
+          - none
+          - mild-astigmatism
+          - moderate-astigmatism
+          - high-astigmatism
+          - ''
+          description: Refractive class for the right eye cylinder component.
+        leftEyeSphereClass:
+          type: string
+          enum:
+          - emmetropia
+          - low-myopia
+          - moderate-myopia
+          - high-myopia
+          - low-hyperopia
+          - moderate-hyperopia
+          - high-hyperopia
+          - ''
+          description: Refractive class for the left eye sphere component.
+        leftEyeCylinderClass:
+          type: string
+          enum:
+          - none
+          - mild-astigmatism
+          - moderate-astigmatism
+          - high-astigmatism
+          - ''
+          description: Refractive class for the left eye cylinder component.
+        presbyopiaClass:
+          type: string
+          enum:
+          - none
+          - early-presbyopia
+          - established-presbyopia
+          - advanced-presbyopia
+          - ''
+          description: Presbyopia class based on addition power.
+        anisometropiaDiopters:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Absolute difference in sphere between right and left eye in dioptres.
+        anisometropiaSignificant:
+          type: boolean
+          description: Whether anisometropia exceeds the 2.00 D safety-flag threshold.
+        prismPresent:
+          type: boolean
+          description: Whether any prism is prescribed (in either eye, either direction).
+        computedComplexity:
+          type: string
+          enum:
+          - simple
+          - moderate
+          - complex
+          - ''
+          description: 'Complexity grade computed by the engine: simple, moderate, complex.'
+        finalComplexity:
+          type: string
+          enum:
+          - simple
+          - moderate
+          - complex
+          - ''
+          description: Complexity grade signed off by the prescriber (may equal or differ from computed).
+        overrideReason:
+          type: string
+          maxLength: 500
+          description: Reason the prescriber set final differently from computed (mandatory when they
+            differ).
+        followUpIntervalMonths:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Recommended follow-up interval in months (typically 12 or 24).
+        prescriberNotes:
+          type: string
+          description: Free-text prescriber summary notes.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of prescriber electronic signature.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
+      required:
+      - eyePrescriptionId
+      - rightEyeSphereClass
+      - rightEyeCylinderClass
+      - leftEyeSphereClass
+      - leftEyeCylinderClass
+      - presbyopiaClass
+      - anisometropiaSignificant
+      - prismPresent
+      - computedComplexity
+      - finalComplexity
+      - overrideReason
+      - prescriberNotes
+      - gradedAt
     EyePrescriptionGradeFlag:
       type: object
       properties:
@@ -3270,6 +3623,234 @@ components:
       - suggestedAction
       description: Safety-critical flags that fire independently of the complexity grade, with priority
         and a suggested action.
+    EyePrescriptionGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a EyePrescriptionGradeFlag (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        eyePrescriptionGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent eye_prescription_grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-HIGH-MYOPIA-RIGHT-001).
+        category:
+          type: string
+          enum:
+          - high-myopia
+          - high-hyperopia
+          - high-astigmatism
+          - anisometropia
+          - prism-present
+          - presbyopia
+          - paediatric
+          - prescription-expired
+          - significant-change-from-prior
+          - ocular-pathology
+          - refer-ophthalmology
+          - other
+          - ''
+          description: Flag category.
+        eye:
+          type: string
+          enum:
+          - right
+          - left
+          - both
+          - ''
+          description: 'Which eye the flag applies to: right, left, both.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "consider refer for retinal screening").
+      required:
+      - eyePrescriptionGradeId
+      - flagId
+      - category
+      - eye
+      - priority
+      - description
+      - suggestedAction
+    EyePrescriptionGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a EyePrescriptionGradeFlag (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        eyePrescriptionGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent eye_prescription_grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-HIGH-MYOPIA-RIGHT-001).
+        category:
+          type: string
+          enum:
+          - high-myopia
+          - high-hyperopia
+          - high-astigmatism
+          - anisometropia
+          - prism-present
+          - presbyopia
+          - paediatric
+          - prescription-expired
+          - significant-change-from-prior
+          - ocular-pathology
+          - refer-ophthalmology
+          - other
+          - ''
+          description: Flag category.
+        eye:
+          type: string
+          enum:
+          - right
+          - left
+          - both
+          - ''
+          description: 'Which eye the flag applies to: right, left, both.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "consider refer for retinal screening").
+    EyePrescriptionGradePatch:
+      type: object
+      description: Partial merge-patch fields for a EyePrescriptionGrade (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        eyePrescriptionId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent eye_prescription (unique, 1:1).
+        rightEyeSphereClass:
+          type: string
+          enum:
+          - emmetropia
+          - low-myopia
+          - moderate-myopia
+          - high-myopia
+          - low-hyperopia
+          - moderate-hyperopia
+          - high-hyperopia
+          - ''
+          description: Refractive class for the right eye sphere component.
+        rightEyeCylinderClass:
+          type: string
+          enum:
+          - none
+          - mild-astigmatism
+          - moderate-astigmatism
+          - high-astigmatism
+          - ''
+          description: Refractive class for the right eye cylinder component.
+        leftEyeSphereClass:
+          type: string
+          enum:
+          - emmetropia
+          - low-myopia
+          - moderate-myopia
+          - high-myopia
+          - low-hyperopia
+          - moderate-hyperopia
+          - high-hyperopia
+          - ''
+          description: Refractive class for the left eye sphere component.
+        leftEyeCylinderClass:
+          type: string
+          enum:
+          - none
+          - mild-astigmatism
+          - moderate-astigmatism
+          - high-astigmatism
+          - ''
+          description: Refractive class for the left eye cylinder component.
+        presbyopiaClass:
+          type: string
+          enum:
+          - none
+          - early-presbyopia
+          - established-presbyopia
+          - advanced-presbyopia
+          - ''
+          description: Presbyopia class based on addition power.
+        anisometropiaDiopters:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Absolute difference in sphere between right and left eye in dioptres.
+        anisometropiaSignificant:
+          type: boolean
+          description: Whether anisometropia exceeds the 2.00 D safety-flag threshold.
+        prismPresent:
+          type: boolean
+          description: Whether any prism is prescribed (in either eye, either direction).
+        computedComplexity:
+          type: string
+          enum:
+          - simple
+          - moderate
+          - complex
+          - ''
+          description: 'Complexity grade computed by the engine: simple, moderate, complex.'
+        finalComplexity:
+          type: string
+          enum:
+          - simple
+          - moderate
+          - complex
+          - ''
+          description: Complexity grade signed off by the prescriber (may equal or differ from computed).
+        overrideReason:
+          type: string
+          maxLength: 500
+          description: Reason the prescriber set final differently from computed (mandatory when they
+            differ).
+        followUpIntervalMonths:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Recommended follow-up interval in months (typically 12 or 24).
+        prescriberNotes:
+          type: string
+          description: Free-text prescriber summary notes.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of prescriber electronic signature.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
     EyePrescriptionGradeRule:
       type: object
       properties:
@@ -3336,6 +3917,102 @@ components:
       - description
       description: Audit trail of every sphere / cylinder / addition / anisometropia / prism / change
         rule that fired during classification.
+    EyePrescriptionGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a EyePrescriptionGradeRule (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        eyePrescriptionGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent eye_prescription_grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-SPH-MYO-HIGH-01).
+        instrument:
+          type: string
+          enum:
+          - sphere
+          - cylinder
+          - addition
+          - anisometropia
+          - prism
+          - change
+          - ''
+          description: 'Classification instrument: sphere, cylinder, addition, anisometropia, prism, change.'
+        eye:
+          type: string
+          enum:
+          - right
+          - left
+          - both
+          - ''
+          description: 'Which eye the rule applied to: right, left, both.'
+        class:
+          type: string
+          maxLength: 40
+          description: Class contributed by this rule (e.g. high-myopia, mild-astigmatism).
+        category:
+          type: string
+          maxLength: 50
+          description: Risk / classification category (e.g. refraction, alignment).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - eyePrescriptionGradeId
+      - ruleId
+      - instrument
+      - eye
+      - class
+      - category
+      - description
+    EyePrescriptionGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a EyePrescriptionGradeRule (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        eyePrescriptionGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent eye_prescription_grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-SPH-MYO-HIGH-01).
+        instrument:
+          type: string
+          enum:
+          - sphere
+          - cylinder
+          - addition
+          - anisometropia
+          - prism
+          - change
+          - ''
+          description: 'Classification instrument: sphere, cylinder, addition, anisometropia, prism, change.'
+        eye:
+          type: string
+          enum:
+          - right
+          - left
+          - both
+          - ''
+          description: 'Which eye the rule applied to: right, left, both.'
+        class:
+          type: string
+          maxLength: 40
+          description: Class contributed by this rule (e.g. high-myopia, mild-astigmatism).
+        category:
+          type: string
+          maxLength: 50
+          description: Risk / classification category (e.g. refraction, alignment).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
     EyePrescriptionLensRecommendation:
       type: object
       properties:
@@ -3442,6 +4119,178 @@ components:
       - tintDescription
       - dispenserNotes
       description: 'Lens recommendation: design, material, coatings, tint. One row per prescription.'
+    EyePrescriptionLensRecommendationCreate:
+      type: object
+      description: Writable fields to create or replace a EyePrescriptionLensRecommendation (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        eyePrescriptionId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent eye_prescription (unique, 1:1).
+        lensType:
+          type: string
+          enum:
+          - single-vision-distance
+          - single-vision-near
+          - single-vision-intermediate
+          - bifocal
+          - trifocal
+          - varifocal
+          - occupational-varifocal
+          - ''
+          description: 'Lens design: single-vision-distance, single-vision-near, single-vision-intermediate,
+            bifocal, trifocal, varifocal, occupational-varifocal.'
+        material:
+          type: string
+          enum:
+          - cr-39
+          - trivex
+          - polycarbonate
+          - mid-index-1.60
+          - high-index-1.67
+          - high-index-1.74
+          - glass
+          - ''
+          description: 'Lens material: cr-39, trivex, polycarbonate, mid-index-1.60, high-index-1.67,
+            high-index-1.74, glass.'
+        refractiveIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Refractive index of the lens material (1.498 for CR-39, 1.586 for polycarbonate,
+            etc.).
+        aspheric:
+          type: boolean
+          description: Whether an aspheric lens design is recommended.
+        coatingAntiReflective:
+          type: boolean
+          description: Whether anti-reflective coating is recommended.
+        coatingScratchResistant:
+          type: boolean
+          description: Whether scratch-resistant coating is recommended.
+        coatingHydrophobic:
+          type: boolean
+          description: Whether hydrophobic coating is recommended.
+        coatingBlueLight:
+          type: boolean
+          description: Whether blue-light filter coating is recommended.
+        coatingPhotochromic:
+          type: boolean
+          description: Whether photochromic (light-reactive) coating is recommended.
+        coatingPolarised:
+          type: boolean
+          description: Whether polarised coating is recommended.
+        coatingUv400:
+          type: boolean
+          description: Whether UV-400 protection is recommended.
+        tintDescription:
+          type: string
+          maxLength: 50
+          description: Tint description (e.g. "brown", "grey", "G15").
+        tintPercent:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Tint density as a percentage (0 = clear, 85 = sunglass).
+        dispenserNotes:
+          type: string
+          description: Free-text notes for the dispensing optician.
+      required:
+      - eyePrescriptionId
+      - lensType
+      - material
+      - aspheric
+      - coatingAntiReflective
+      - coatingScratchResistant
+      - coatingHydrophobic
+      - coatingBlueLight
+      - coatingPhotochromic
+      - coatingPolarised
+      - coatingUv400
+      - tintDescription
+      - dispenserNotes
+    EyePrescriptionLensRecommendationPatch:
+      type: object
+      description: Partial merge-patch fields for a EyePrescriptionLensRecommendation (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        eyePrescriptionId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent eye_prescription (unique, 1:1).
+        lensType:
+          type: string
+          enum:
+          - single-vision-distance
+          - single-vision-near
+          - single-vision-intermediate
+          - bifocal
+          - trifocal
+          - varifocal
+          - occupational-varifocal
+          - ''
+          description: 'Lens design: single-vision-distance, single-vision-near, single-vision-intermediate,
+            bifocal, trifocal, varifocal, occupational-varifocal.'
+        material:
+          type: string
+          enum:
+          - cr-39
+          - trivex
+          - polycarbonate
+          - mid-index-1.60
+          - high-index-1.67
+          - high-index-1.74
+          - glass
+          - ''
+          description: 'Lens material: cr-39, trivex, polycarbonate, mid-index-1.60, high-index-1.67,
+            high-index-1.74, glass.'
+        refractiveIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Refractive index of the lens material (1.498 for CR-39, 1.586 for polycarbonate,
+            etc.).
+        aspheric:
+          type: boolean
+          description: Whether an aspheric lens design is recommended.
+        coatingAntiReflective:
+          type: boolean
+          description: Whether anti-reflective coating is recommended.
+        coatingScratchResistant:
+          type: boolean
+          description: Whether scratch-resistant coating is recommended.
+        coatingHydrophobic:
+          type: boolean
+          description: Whether hydrophobic coating is recommended.
+        coatingBlueLight:
+          type: boolean
+          description: Whether blue-light filter coating is recommended.
+        coatingPhotochromic:
+          type: boolean
+          description: Whether photochromic (light-reactive) coating is recommended.
+        coatingPolarised:
+          type: boolean
+          description: Whether polarised coating is recommended.
+        coatingUv400:
+          type: boolean
+          description: Whether UV-400 protection is recommended.
+        tintDescription:
+          type: string
+          maxLength: 50
+          description: Tint description (e.g. "brown", "grey", "G15").
+        tintPercent:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Tint density as a percentage (0 = clear, 85 = sunglass).
+        dispenserNotes:
+          type: string
+          description: Free-text notes for the dispensing optician.
     EyePrescriptionOcularHealthFinding:
       type: object
       properties:
@@ -3536,6 +4385,223 @@ components:
       - referralReason
       description: 'Optional ocular health findings recorded during the sight test: slit-lamp, fundus,
         intraocular pressure, OCT, visual fields, pathology flag.'
+    EyePrescriptionOcularHealthFindingCreate:
+      type: object
+      description: Writable fields to create or replace a EyePrescriptionOcularHealthFinding (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        eyePrescriptionId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent eye_prescription (unique, 1:1).
+        slitLampRight:
+          type: string
+          description: Slit-lamp biomicroscopy findings, right eye.
+        slitLampLeft:
+          type: string
+          description: Slit-lamp biomicroscopy findings, left eye.
+        fundusRight:
+          type: string
+          description: Fundus examination findings, right eye.
+        fundusLeft:
+          type: string
+          description: Fundus examination findings, left eye.
+        intraocularPressureRightMmhg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Intraocular pressure, right eye, in mmHg.
+        intraocularPressureLeftMmhg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Intraocular pressure, left eye, in mmHg.
+        cupToDiscRatioRight:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Optic nerve head cup-to-disc ratio, right eye (0.00 to 1.00).
+        cupToDiscRatioLeft:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Optic nerve head cup-to-disc ratio, left eye (0.00 to 1.00).
+        octPerformed:
+          type: boolean
+          description: Whether an OCT scan was performed at this sight test.
+        octFindings:
+          type: string
+          description: OCT (optical coherence tomography) findings.
+        fieldsPerformed:
+          type: boolean
+          description: Whether a visual fields test was performed at this sight test.
+        fieldsFindings:
+          type: string
+          description: Visual fields findings.
+        pathologyFlag:
+          type: boolean
+          description: Whether any ocular pathology was identified (drives the ocular-pathology safety
+            flag).
+        referOphthalmology:
+          type: boolean
+          description: Whether the prescriber recommends referral to ophthalmology.
+        referralReason:
+          type: string
+          description: Reason for ophthalmology referral, if any.
+      required:
+      - eyePrescriptionId
+      - slitLampRight
+      - slitLampLeft
+      - fundusRight
+      - fundusLeft
+      - octPerformed
+      - octFindings
+      - fieldsPerformed
+      - fieldsFindings
+      - pathologyFlag
+      - referOphthalmology
+      - referralReason
+    EyePrescriptionOcularHealthFindingPatch:
+      type: object
+      description: Partial merge-patch fields for a EyePrescriptionOcularHealthFinding (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        eyePrescriptionId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent eye_prescription (unique, 1:1).
+        slitLampRight:
+          type: string
+          description: Slit-lamp biomicroscopy findings, right eye.
+        slitLampLeft:
+          type: string
+          description: Slit-lamp biomicroscopy findings, left eye.
+        fundusRight:
+          type: string
+          description: Fundus examination findings, right eye.
+        fundusLeft:
+          type: string
+          description: Fundus examination findings, left eye.
+        intraocularPressureRightMmhg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Intraocular pressure, right eye, in mmHg.
+        intraocularPressureLeftMmhg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Intraocular pressure, left eye, in mmHg.
+        cupToDiscRatioRight:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Optic nerve head cup-to-disc ratio, right eye (0.00 to 1.00).
+        cupToDiscRatioLeft:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Optic nerve head cup-to-disc ratio, left eye (0.00 to 1.00).
+        octPerformed:
+          type: boolean
+          description: Whether an OCT scan was performed at this sight test.
+        octFindings:
+          type: string
+          description: OCT (optical coherence tomography) findings.
+        fieldsPerformed:
+          type: boolean
+          description: Whether a visual fields test was performed at this sight test.
+        fieldsFindings:
+          type: string
+          description: Visual fields findings.
+        pathologyFlag:
+          type: boolean
+          description: Whether any ocular pathology was identified (drives the ocular-pathology safety
+            flag).
+        referOphthalmology:
+          type: boolean
+          description: Whether the prescriber recommends referral to ophthalmology.
+        referralReason:
+          type: string
+          description: Reason for ophthalmology referral, if any.
+    EyePrescriptionPatch:
+      type: object
+      description: Partial merge-patch fields for a EyePrescription (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient table.
+        prescriberId:
+          type: string
+          format: uuid
+          description: Foreign key to the prescriber table.
+        status:
+          type: string
+          enum:
+          - draft
+          - active
+          - cancelled
+          - superseded
+          - expired
+          - entered-in-error
+          description: 'Prescription lifecycle status: draft, active, cancelled, superseded, expired,
+            entered-in-error.'
+        examinationDate:
+          type: string
+          format: date
+          description: Date the sight test was performed.
+        examinationTime:
+          type:
+          - string
+          - 'null'
+          format: time
+          description: Time of day the sight test was performed.
+        issueDate:
+          type: string
+          format: date
+          description: Date the prescription was issued (usually same day as examination).
+        expiryDate:
+          type: string
+          format: date
+          description: Date the prescription expires (default issue + 2 years; 1 year if age < 16 or >=
+            70).
+        reasonForSightTest:
+          type: string
+          enum:
+          - routine
+          - symptoms
+          - follow-up
+          - pre-employment
+          - driving-licence
+          - after-pathology
+          - second-opinion
+          - other
+          - ''
+          description: 'Reason for the sight test: routine, symptoms, follow-up, pre-employment, driving-licence,
+            after-pathology, second-opinion, other.'
+        priorPrescriptionOnFile:
+          type: boolean
+          description: Whether a prior prescription is on file for this patient (used to detect significant
+            change).
+        priorPrescriptionDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of the prior prescription, if any.
+        notes:
+          type: string
+          description: Free-text prescriber notes.
     EyePrescriptionPupillaryDistance:
       type: object
       properties:
@@ -3613,6 +4679,130 @@ components:
       - eyePrescriptionId
       description: 'Pupillary distance measurements: distance total and monocular, near total and monocular,
         segment height for bifocal / varifocal.'
+    EyePrescriptionPupillaryDistanceCreate:
+      type: object
+      description: Writable fields to create or replace a EyePrescriptionPupillaryDistance (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        eyePrescriptionId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent eye_prescription (unique, 1:1).
+        distanceTotalMm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Total interpupillary distance for distance vision, in mm.
+        distanceRightMm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Monocular pupillary distance, right eye to nose bridge, for distance vision, in
+            mm.
+        distanceLeftMm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Monocular pupillary distance, left eye to nose bridge, for distance vision, in
+            mm.
+        nearTotalMm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Total interpupillary distance for near vision, in mm (typically distance PD - 3
+            mm).
+        nearRightMm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Monocular pupillary distance, right eye to nose bridge, for near vision, in mm.
+        nearLeftMm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Monocular pupillary distance, left eye to nose bridge, for near vision, in mm.
+        segmentHeightRightMm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Segment height for bifocal / varifocal lens, right eye, in mm (typically 16-22
+            mm).
+        segmentHeightLeftMm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Segment height for bifocal / varifocal lens, left eye, in mm.
+      required:
+      - eyePrescriptionId
+    EyePrescriptionPupillaryDistancePatch:
+      type: object
+      description: Partial merge-patch fields for a EyePrescriptionPupillaryDistance (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        eyePrescriptionId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent eye_prescription (unique, 1:1).
+        distanceTotalMm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Total interpupillary distance for distance vision, in mm.
+        distanceRightMm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Monocular pupillary distance, right eye to nose bridge, for distance vision, in
+            mm.
+        distanceLeftMm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Monocular pupillary distance, left eye to nose bridge, for distance vision, in
+            mm.
+        nearTotalMm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Total interpupillary distance for near vision, in mm (typically distance PD - 3
+            mm).
+        nearRightMm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Monocular pupillary distance, right eye to nose bridge, for near vision, in mm.
+        nearLeftMm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Monocular pupillary distance, left eye to nose bridge, for near vision, in mm.
+        segmentHeightRightMm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Segment height for bifocal / varifocal lens, right eye, in mm (typically 16-22
+            mm).
+        segmentHeightLeftMm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Segment height for bifocal / varifocal lens, left eye, in mm.
     EyePrescriptionVisualAcuity:
       type: object
       properties:
@@ -3717,6 +4907,169 @@ components:
       - dominantEye
       description: 'Visual acuity measurements: Snellen distance and near, unaided and corrected, per
         eye and binocular, plus pinhole VA and dominant eye.'
+    EyePrescriptionVisualAcuityCreate:
+      type: object
+      description: Writable fields to create or replace a EyePrescriptionVisualAcuity (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        eyePrescriptionId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent eye_prescription (unique, 1:1).
+        distanceRightUnaided:
+          type: string
+          maxLength: 20
+          description: Snellen distance acuity, right eye, unaided (e.g. "6/12").
+        distanceLeftUnaided:
+          type: string
+          maxLength: 20
+          description: Snellen distance acuity, left eye, unaided.
+        distanceBinocularUnaided:
+          type: string
+          maxLength: 20
+          description: Snellen distance acuity, binocular, unaided.
+        distanceRightCorrected:
+          type: string
+          maxLength: 20
+          description: Snellen distance acuity, right eye, with this prescription.
+        distanceLeftCorrected:
+          type: string
+          maxLength: 20
+          description: Snellen distance acuity, left eye, with this prescription.
+        distanceBinocularCorrected:
+          type: string
+          maxLength: 20
+          description: Snellen distance acuity, binocular, with this prescription.
+        nearRightUnaided:
+          type: string
+          maxLength: 20
+          description: Near acuity, right eye, unaided (e.g. "N6").
+        nearLeftUnaided:
+          type: string
+          maxLength: 20
+          description: Near acuity, left eye, unaided.
+        nearBinocularUnaided:
+          type: string
+          maxLength: 20
+          description: Near acuity, binocular, unaided.
+        nearRightCorrected:
+          type: string
+          maxLength: 20
+          description: Near acuity, right eye, with this prescription.
+        nearLeftCorrected:
+          type: string
+          maxLength: 20
+          description: Near acuity, left eye, with this prescription.
+        nearBinocularCorrected:
+          type: string
+          maxLength: 20
+          description: Near acuity, binocular, with this prescription.
+        pinholeRight:
+          type: string
+          maxLength: 20
+          description: Pinhole visual acuity, right eye.
+        pinholeLeft:
+          type: string
+          maxLength: 20
+          description: Pinhole visual acuity, left eye.
+        dominantEye:
+          type: string
+          enum:
+          - right
+          - left
+          - none
+          - ''
+          description: 'Dominant eye: right, left, none.'
+      required:
+      - eyePrescriptionId
+      - distanceRightUnaided
+      - distanceLeftUnaided
+      - distanceBinocularUnaided
+      - distanceRightCorrected
+      - distanceLeftCorrected
+      - distanceBinocularCorrected
+      - nearRightUnaided
+      - nearLeftUnaided
+      - nearBinocularUnaided
+      - nearRightCorrected
+      - nearLeftCorrected
+      - nearBinocularCorrected
+      - pinholeRight
+      - pinholeLeft
+      - dominantEye
+    EyePrescriptionVisualAcuityPatch:
+      type: object
+      description: Partial merge-patch fields for a EyePrescriptionVisualAcuity (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        eyePrescriptionId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent eye_prescription (unique, 1:1).
+        distanceRightUnaided:
+          type: string
+          maxLength: 20
+          description: Snellen distance acuity, right eye, unaided (e.g. "6/12").
+        distanceLeftUnaided:
+          type: string
+          maxLength: 20
+          description: Snellen distance acuity, left eye, unaided.
+        distanceBinocularUnaided:
+          type: string
+          maxLength: 20
+          description: Snellen distance acuity, binocular, unaided.
+        distanceRightCorrected:
+          type: string
+          maxLength: 20
+          description: Snellen distance acuity, right eye, with this prescription.
+        distanceLeftCorrected:
+          type: string
+          maxLength: 20
+          description: Snellen distance acuity, left eye, with this prescription.
+        distanceBinocularCorrected:
+          type: string
+          maxLength: 20
+          description: Snellen distance acuity, binocular, with this prescription.
+        nearRightUnaided:
+          type: string
+          maxLength: 20
+          description: Near acuity, right eye, unaided (e.g. "N6").
+        nearLeftUnaided:
+          type: string
+          maxLength: 20
+          description: Near acuity, left eye, unaided.
+        nearBinocularUnaided:
+          type: string
+          maxLength: 20
+          description: Near acuity, binocular, unaided.
+        nearRightCorrected:
+          type: string
+          maxLength: 20
+          description: Near acuity, right eye, with this prescription.
+        nearLeftCorrected:
+          type: string
+          maxLength: 20
+          description: Near acuity, left eye, with this prescription.
+        nearBinocularCorrected:
+          type: string
+          maxLength: 20
+          description: Near acuity, binocular, with this prescription.
+        pinholeRight:
+          type: string
+          maxLength: 20
+          description: Pinhole visual acuity, right eye.
+        pinholeLeft:
+          type: string
+          maxLength: 20
+          description: Pinhole visual acuity, left eye.
+        dominantEye:
+          type: string
+          enum:
+          - right
+          - left
+          - none
+          - ''
+          description: 'Dominant eye: right, left, none.'
     Patient:
       type: object
       properties:
@@ -3788,6 +5141,118 @@ components:
       - birthDate
       - sex
       description: Patient demographic record.
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Patient full name as presented for the sight test.
+        birthDate:
+          type: string
+          format: date
+          description: Patient date of birth (used to compute paediatric flag and default expiry).
+        sex:
+          type: string
+          enum:
+          - male
+          - female
+          - other
+          - unknown
+          - ''
+          description: 'Patient sex: male, female, other, unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format (e.g. GB).
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number (10 digits with check digit).
+      required:
+      - name
+      - birthDate
+      - sex
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Patient full name as presented for the sight test.
+        birthDate:
+          type: string
+          format: date
+          description: Patient date of birth (used to compute paediatric flag and default expiry).
+        sex:
+          type: string
+          enum:
+          - male
+          - female
+          - other
+          - unknown
+          - ''
+          description: 'Patient sex: male, female, other, unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format (e.g. GB).
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number (10 digits with check digit).
     Prescriber:
       type: object
       properties:
@@ -3855,6 +5320,108 @@ components:
       - practiceName
       - practiceAddress
       description: GOC-registered prescriber who issued the spectacle prescription.
+    PrescriberCreate:
+      type: object
+      description: Writable fields to create or replace a Prescriber (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Prescriber full name (including title, e.g. "Ms Jane Smith").
+        gocRegistrationNumber:
+          type: string
+          maxLength: 20
+          description: General Optical Council registration number (mandatory).
+        role:
+          type: string
+          enum:
+          - optometrist
+          - dispensing-optician
+          - ophthalmologist
+          - student
+          - ''
+          description: 'Prescriber role: optometrist, dispensing-optician, ophthalmologist, student.'
+        practiceName:
+          type: string
+          description: Name of the practice where the prescription was issued.
+        practiceAddress:
+          type: string
+          description: Practice address as full text.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Practice postcode.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Practice country as ISO 3166-1 alpha-2 (e.g. GB).
+        email:
+          type:
+          - string
+          - 'null'
+          description: Practice contact email.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Practice contact phone.
+      required:
+      - name
+      - gocRegistrationNumber
+      - role
+      - practiceName
+      - practiceAddress
+    PrescriberPatch:
+      type: object
+      description: Partial merge-patch fields for a Prescriber (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Prescriber full name (including title, e.g. "Ms Jane Smith").
+        gocRegistrationNumber:
+          type: string
+          maxLength: 20
+          description: General Optical Council registration number (mandatory).
+        role:
+          type: string
+          enum:
+          - optometrist
+          - dispensing-optician
+          - ophthalmologist
+          - student
+          - ''
+          description: 'Prescriber role: optometrist, dispensing-optician, ophthalmologist, student.'
+        practiceName:
+          type: string
+          description: Name of the practice where the prescription was issued.
+        practiceAddress:
+          type: string
+          description: Practice address as full text.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Practice postcode.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Practice country as ISO 3166-1 alpha-2 (e.g. GB).
+        email:
+          type:
+          - string
+          - 'null'
+          description: Practice contact email.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Practice contact phone.
     Problem:
       type: object
       description: RFC 9457 problem details

@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/InpatientClinicalNoteInvestigation"
+              $ref: "#/components/schemas/InpatientClinicalNoteInvestigationCreate"
       responses:
         "200":
           description: The newly created InpatientClinicalNoteInvestigation
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/InpatientClinicalNoteInvestigation"
+              $ref: "#/components/schemas/InpatientClinicalNoteInvestigationPatch"
       responses:
         "200":
           description: The updated InpatientClinicalNoteInvestigation
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/InpatientClinicalNoteInvestigation"
+              $ref: "#/components/schemas/InpatientClinicalNoteInvestigationCreate"
       responses:
         "200":
           description: The updated InpatientClinicalNoteInvestigation
@@ -375,3 +375,126 @@ components:
         - actioned
         - action_taken
       description: "Investigations-reviewed rows for an inpatient clinical note: one row per result looked at, with whether it was abnormal, whether it was actioned, and the action taken."
+    InpatientClinicalNoteInvestigationCreate:
+      type: object
+      description: Writable fields to create or replace a InpatientClinicalNoteInvestigation (server-managed id, created_at, and updated_at omitted).
+      properties:
+        inpatient_clinical_note_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent inpatient clinical note.
+        sort_order:
+          type: integer
+          format: int32
+          description: Display order of the investigation within the list, ascending.
+        test_name:
+          type: string
+          maxLength: 255
+          description: Name of the test or investigation.
+        category:
+          type: string
+          enum:
+            - haematology
+            - biochemistry
+            - microbiology
+            - imaging
+            - histopathology
+            - physiology
+            - point-of-care
+            - other
+            - ""
+          description: "Investigation category: haematology, biochemistry, microbiology, imaging, histopathology, physiology, point-of-care, or other."
+        requested_date:
+          type: [string, 'null']
+          format: date
+          description: Date the investigation was requested.
+        result_date:
+          type: [string, 'null']
+          format: date
+          description: Date the result became available.
+        result_summary:
+          type: string
+          description: Summary of the result as reviewed by the clinician.
+        abnormal:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the result is abnormal.
+        actioned:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the result has been actioned. An abnormal result that is not actioned raises a high-priority safety flag.
+        action_taken:
+          type: string
+          description: The action taken in response to the result.
+      required:
+        - inpatient_clinical_note_id
+        - sort_order
+        - test_name
+        - category
+        - result_summary
+        - abnormal
+        - actioned
+        - action_taken
+    InpatientClinicalNoteInvestigationPatch:
+      type: object
+      description: Partial merge-patch fields for a InpatientClinicalNoteInvestigation (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        inpatient_clinical_note_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent inpatient clinical note.
+        sort_order:
+          type: integer
+          format: int32
+          description: Display order of the investigation within the list, ascending.
+        test_name:
+          type: string
+          maxLength: 255
+          description: Name of the test or investigation.
+        category:
+          type: string
+          enum:
+            - haematology
+            - biochemistry
+            - microbiology
+            - imaging
+            - histopathology
+            - physiology
+            - point-of-care
+            - other
+            - ""
+          description: "Investigation category: haematology, biochemistry, microbiology, imaging, histopathology, physiology, point-of-care, or other."
+        requested_date:
+          type: [string, 'null']
+          format: date
+          description: Date the investigation was requested.
+        result_date:
+          type: [string, 'null']
+          format: date
+          description: Date the result became available.
+        result_summary:
+          type: string
+          description: Summary of the result as reviewed by the clinician.
+        abnormal:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the result is abnormal.
+        actioned:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the result has been actioned. An abnormal result that is not actioned raises a high-priority safety flag.
+        action_taken:
+          type: string
+          description: The action taken in response to the result.

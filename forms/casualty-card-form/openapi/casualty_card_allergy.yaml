@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CasualtyCardAllergy"
+              $ref: "#/components/schemas/CasualtyCardAllergyCreate"
       responses:
         "200":
           description: The newly created CasualtyCardAllergy
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CasualtyCardAllergy"
+              $ref: "#/components/schemas/CasualtyCardAllergyPatch"
       responses:
         "200":
           description: The updated CasualtyCardAllergy
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CasualtyCardAllergy"
+              $ref: "#/components/schemas/CasualtyCardAllergyCreate"
       responses:
         "200":
           description: The updated CasualtyCardAllergy
@@ -341,3 +341,61 @@ components:
         - severity
         - sort_order
       description: Many-to-one with casualty_card. Each row is one documented allergy.
+    CasualtyCardAllergyCreate:
+      type: object
+      description: Writable fields to create or replace a CasualtyCardAllergy (server-managed id, created_at, and updated_at omitted).
+      properties:
+        casualty_card_id:
+          type: string
+          format: uuid
+          description: FK to casualty_card. One casualty card may have many allergies.
+        allergen:
+          type: string
+          description: Name of the allergen (e.g. Penicillin, Latex).
+        reaction:
+          type: string
+          description: Description of the allergic reaction.
+        severity:
+          type: string
+          enum:
+            - mild
+            - moderate
+            - anaphylaxis
+            - ""
+          description: "Allergy severity: mild, moderate, anaphylaxis, or empty string if unanswered."
+        sort_order:
+          type: integer
+          format: int32
+          description: Display ordering for consistent list rendering.
+      required:
+        - casualty_card_id
+        - allergen
+        - reaction
+        - severity
+        - sort_order
+    CasualtyCardAllergyPatch:
+      type: object
+      description: Partial merge-patch fields for a CasualtyCardAllergy (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        casualty_card_id:
+          type: string
+          format: uuid
+          description: FK to casualty_card. One casualty card may have many allergies.
+        allergen:
+          type: string
+          description: Name of the allergen (e.g. Penicillin, Latex).
+        reaction:
+          type: string
+          description: Description of the allergic reaction.
+        severity:
+          type: string
+          enum:
+            - mild
+            - moderate
+            - anaphylaxis
+            - ""
+          description: "Allergy severity: mild, moderate, anaphylaxis, or empty string if unanswered."
+        sort_order:
+          type: integer
+          format: int32
+          description: Display ordering for consistent list rendering.

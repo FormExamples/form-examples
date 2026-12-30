@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedKingdomCouncilTaxDiscountApplicationGradeFlag"
+              $ref: "#/components/schemas/UnitedKingdomCouncilTaxDiscountApplicationGradeFlagCreate"
       responses:
         "200":
           description: The newly created UnitedKingdomCouncilTaxDiscountApplicationGradeFlag
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedKingdomCouncilTaxDiscountApplicationGradeFlag"
+              $ref: "#/components/schemas/UnitedKingdomCouncilTaxDiscountApplicationGradeFlagPatch"
       responses:
         "200":
           description: The updated UnitedKingdomCouncilTaxDiscountApplicationGradeFlag
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedKingdomCouncilTaxDiscountApplicationGradeFlag"
+              $ref: "#/components/schemas/UnitedKingdomCouncilTaxDiscountApplicationGradeFlagCreate"
       responses:
         "200":
           description: The updated UnitedKingdomCouncilTaxDiscountApplicationGradeFlag
@@ -364,3 +364,106 @@ components:
         - description
         - suggested_action
       description: Flagged issues that fire independently of the eligibility class, with a priority and a suggested action for the applicant or the billing authority.
+    UnitedKingdomCouncilTaxDiscountApplicationGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedKingdomCouncilTaxDiscountApplicationGradeFlag (server-managed id, created_at, and updated_at omitted).
+      properties:
+        united_kingdom_council_tax_discount_application_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flag_id:
+          type: string
+          maxLength: 50
+          description: Stable identifier of the flag.
+        category:
+          type: string
+          enum:
+            - adult-count-mismatch
+            - not-main-residence
+            - student-evidence
+            - smi-evidence
+            - disability-adaptation
+            - disregard-evidence
+            - age-status-mismatch
+            - backdating
+            - care-leaver-age
+            - duty-to-report-changes
+            - fraud-warning
+            - band-a-percentage
+            - means-tested
+            - incomplete-application
+            - other
+            - ""
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Flag priority: low, medium or high."
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of the flagged issue.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: Suggested action to resolve the flag.
+      required:
+        - united_kingdom_council_tax_discount_application_grade_id
+        - flag_id
+        - category
+        - priority
+        - description
+        - suggested_action
+    UnitedKingdomCouncilTaxDiscountApplicationGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedKingdomCouncilTaxDiscountApplicationGradeFlag (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        united_kingdom_council_tax_discount_application_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flag_id:
+          type: string
+          maxLength: 50
+          description: Stable identifier of the flag.
+        category:
+          type: string
+          enum:
+            - adult-count-mismatch
+            - not-main-residence
+            - student-evidence
+            - smi-evidence
+            - disability-adaptation
+            - disregard-evidence
+            - age-status-mismatch
+            - backdating
+            - care-leaver-age
+            - duty-to-report-changes
+            - fraud-warning
+            - band-a-percentage
+            - means-tested
+            - incomplete-application
+            - other
+            - ""
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Flag priority: low, medium or high."
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of the flagged issue.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: Suggested action to resolve the flag.

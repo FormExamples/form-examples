@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Acknowledgment"
+              $ref: "#/components/schemas/AcknowledgmentCreate"
       responses:
         "200":
           description: The newly created Acknowledgment
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Acknowledgment"
+              $ref: "#/components/schemas/AcknowledgmentPatch"
       responses:
         "200":
           description: The updated Acknowledgment
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Acknowledgment"
+              $ref: "#/components/schemas/AcknowledgmentCreate"
       responses:
         "200":
           description: The updated Acknowledgment
@@ -331,3 +331,43 @@ components:
         - confirmed
         - full_name
       description: Patient acknowledgment of the screening program privacy notice.
+    AcknowledgmentCreate:
+      type: object
+      description: Writable fields to create or replace a Acknowledgment (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key referencing the patient who acknowledged the notice.
+        confirmed:
+          type: boolean
+          description: Whether the patient confirmed they have read and understood the privacy notice.
+        full_name:
+          type: string
+          description: Full name typed by the patient as their acknowledgment signature.
+        acknowledged_date:
+          type: [string, 'null']
+          format: date
+          description: Date the patient acknowledged the privacy notice.
+      required:
+        - patient_id
+        - confirmed
+        - full_name
+    AcknowledgmentPatch:
+      type: object
+      description: Partial merge-patch fields for a Acknowledgment (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key referencing the patient who acknowledged the notice.
+        confirmed:
+          type: boolean
+          description: Whether the patient confirmed they have read and understood the privacy notice.
+        full_name:
+          type: string
+          description: Full name typed by the patient as their acknowledgment signature.
+        acknowledged_date:
+          type: [string, 'null']
+          format: date
+          description: Date the patient acknowledged the privacy notice.

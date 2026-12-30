@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/SleepStudyTestRequest"
+              $ref: "#/components/schemas/SleepStudyTestRequestCreate"
       responses:
         "200":
           description: The newly created SleepStudyTestRequest
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/SleepStudyTestRequest"
+              $ref: "#/components/schemas/SleepStudyTestRequestPatch"
       responses:
         "200":
           description: The updated SleepStudyTestRequest
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/SleepStudyTestRequest"
+              $ref: "#/components/schemas/SleepStudyTestRequestCreate"
       responses:
         "200":
           description: The updated SleepStudyTestRequest
@@ -451,3 +451,269 @@ components:
         - requester_contact
         - notes
       description: Sleep study / polysomnography request (referral), mainly for obstructive sleep apnoea. Captures the requested study, the clinical indication and question, Epworth and STOP-BANG scores, anthropometry, symptoms / risk factors, and triage urgency.
+    SleepStudyTestRequestCreate:
+      type: object
+      description: Writable fields to create or replace a SleepStudyTestRequest (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - vetted
+            - scheduled
+            - rejected
+            - ""
+          description: "Request lifecycle status: draft, submitted, vetted, scheduled, rejected."
+        site_name:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+            - outpatient
+            - inpatient
+            - community
+            - home
+            - ""
+          description: "Care setting: outpatient, inpatient, community, home."
+        referral_date:
+          type: [string, 'null']
+          format: date
+          description: Date the referral was made.
+        requested_by_date:
+          type: [string, 'null']
+          format: date
+          description: Date by which the study is requested to be performed.
+        study_type:
+          type: string
+          enum:
+            - home-sleep-apnoea-test
+            - polysomnography
+            - overnight-oximetry
+            - multiple-sleep-latency-test
+            - actigraphy
+            - other
+            - ""
+          description: "Requested study type: home-sleep-apnoea-test, polysomnography, overnight-oximetry, multiple-sleep-latency-test, actigraphy, other."
+        primary_indication:
+          type: string
+          enum:
+            - suspected-osa
+            - snoring
+            - daytime-sleepiness
+            - suspected-narcolepsy
+            - insomnia
+            - restless-legs
+            - copd-overlap
+            - pre-bariatric
+            - driver-assessment
+            - other
+            - ""
+          description: Primary clinical indication, used for appropriateness scoring.
+        clinical_question:
+          type: string
+          maxLength: 1000
+          description: Specific clinical question the study should answer (highest-value field).
+        relevant_history:
+          type: string
+          maxLength: 1000
+          description: Relevant medical, surgical, and sleep history.
+        epworth_score:
+          type: [integer, 'null']
+          format: int32
+          description: Epworth Sleepiness Scale score (0-24); higher indicates greater daytime sleepiness.
+        stop_bang_score:
+          type: [integer, 'null']
+          format: int32
+          description: STOP-BANG questionnaire score (0-8); higher indicates greater OSA risk.
+        body_mass_index:
+          type: [number, 'null']
+          format: double
+          description: Body mass index (BMI), a STOP-BANG and OSA-risk factor.
+        neck_circumference_cm:
+          type: [number, 'null']
+          format: double
+          description: Neck circumference in cm, a STOP-BANG and OSA-risk factor.
+        witnessed_apnoeas:
+          type: boolean
+          description: Whether witnessed apnoeas have been reported.
+        occupational_driver:
+          type: boolean
+          description: Whether the patient is an occupational / vocational driver (DVLA relevance).
+        cardiovascular_disease:
+          type: boolean
+          description: Whether the patient has established cardiovascular disease.
+        screen_complete:
+          type: boolean
+          description: Every question behind the priority band was asked; unticked ones do not apply.
+        urgency:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - ""
+          description: "Requested triage urgency: routine, urgent."
+        supervising_consultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requester_contact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.
+      required:
+        - patient_id
+        - clinician_id
+        - status
+        - site_name
+        - setting
+        - study_type
+        - primary_indication
+        - clinical_question
+        - relevant_history
+        - witnessed_apnoeas
+        - occupational_driver
+        - cardiovascular_disease
+        - screen_complete
+        - urgency
+        - supervising_consultant
+        - requester_contact
+        - notes
+    SleepStudyTestRequestPatch:
+      type: object
+      description: Partial merge-patch fields for a SleepStudyTestRequest (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - vetted
+            - scheduled
+            - rejected
+            - ""
+          description: "Request lifecycle status: draft, submitted, vetted, scheduled, rejected."
+        site_name:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+            - outpatient
+            - inpatient
+            - community
+            - home
+            - ""
+          description: "Care setting: outpatient, inpatient, community, home."
+        referral_date:
+          type: [string, 'null']
+          format: date
+          description: Date the referral was made.
+        requested_by_date:
+          type: [string, 'null']
+          format: date
+          description: Date by which the study is requested to be performed.
+        study_type:
+          type: string
+          enum:
+            - home-sleep-apnoea-test
+            - polysomnography
+            - overnight-oximetry
+            - multiple-sleep-latency-test
+            - actigraphy
+            - other
+            - ""
+          description: "Requested study type: home-sleep-apnoea-test, polysomnography, overnight-oximetry, multiple-sleep-latency-test, actigraphy, other."
+        primary_indication:
+          type: string
+          enum:
+            - suspected-osa
+            - snoring
+            - daytime-sleepiness
+            - suspected-narcolepsy
+            - insomnia
+            - restless-legs
+            - copd-overlap
+            - pre-bariatric
+            - driver-assessment
+            - other
+            - ""
+          description: Primary clinical indication, used for appropriateness scoring.
+        clinical_question:
+          type: string
+          maxLength: 1000
+          description: Specific clinical question the study should answer (highest-value field).
+        relevant_history:
+          type: string
+          maxLength: 1000
+          description: Relevant medical, surgical, and sleep history.
+        epworth_score:
+          type: [integer, 'null']
+          format: int32
+          description: Epworth Sleepiness Scale score (0-24); higher indicates greater daytime sleepiness.
+        stop_bang_score:
+          type: [integer, 'null']
+          format: int32
+          description: STOP-BANG questionnaire score (0-8); higher indicates greater OSA risk.
+        body_mass_index:
+          type: [number, 'null']
+          format: double
+          description: Body mass index (BMI), a STOP-BANG and OSA-risk factor.
+        neck_circumference_cm:
+          type: [number, 'null']
+          format: double
+          description: Neck circumference in cm, a STOP-BANG and OSA-risk factor.
+        witnessed_apnoeas:
+          type: boolean
+          description: Whether witnessed apnoeas have been reported.
+        occupational_driver:
+          type: boolean
+          description: Whether the patient is an occupational / vocational driver (DVLA relevance).
+        cardiovascular_disease:
+          type: boolean
+          description: Whether the patient has established cardiovascular disease.
+        screen_complete:
+          type: boolean
+          description: Every question behind the priority band was asked; unticked ones do not apply.
+        urgency:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - ""
+          description: "Requested triage urgency: routine, urgent."
+        supervising_consultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requester_contact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.

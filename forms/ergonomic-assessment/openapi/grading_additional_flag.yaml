@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/GradingAdditionalFlag"
+              $ref: "#/components/schemas/GradingAdditionalFlagCreate"
       responses:
         "200":
           description: The newly created GradingAdditionalFlag
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/GradingAdditionalFlag"
+              $ref: "#/components/schemas/GradingAdditionalFlagPatch"
       responses:
         "200":
           description: The updated GradingAdditionalFlag
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/GradingAdditionalFlag"
+              $ref: "#/components/schemas/GradingAdditionalFlagCreate"
       responses:
         "200":
           description: The updated GradingAdditionalFlag
@@ -339,3 +339,57 @@ components:
         - message
         - priority
       description: Additional safety flags raised during grading, independent of REBA score. Actionable alerts for clinician review.
+    GradingAdditionalFlagCreate:
+      type: object
+      description: Writable fields to create or replace a GradingAdditionalFlag (server-managed id, created_at, and updated_at omitted).
+      properties:
+        grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the grade table.
+        flag_id:
+          type: string
+          description: Flag identifier, e.g. FLAG-POSTURE-001, FLAG-RSI-001, FLAG-MANUAL-001.
+        category:
+          type: string
+          description: Category of the flag, e.g. Posture, Medical History, Manual Handling, Symptoms, Psychosocial.
+        message:
+          type: string
+          description: Human-readable alert message describing the flagged condition.
+        priority:
+          type: string
+          enum:
+            - high
+            - medium
+            - low
+          description: "Flag priority: high (urgent action), medium (review needed), low (informational)."
+      required:
+        - grade_id
+        - flag_id
+        - category
+        - message
+        - priority
+    GradingAdditionalFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a GradingAdditionalFlag (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the grade table.
+        flag_id:
+          type: string
+          description: Flag identifier, e.g. FLAG-POSTURE-001, FLAG-RSI-001, FLAG-MANUAL-001.
+        category:
+          type: string
+          description: Category of the flag, e.g. Posture, Medical History, Manual Handling, Symptoms, Psychosocial.
+        message:
+          type: string
+          description: Human-readable alert message describing the flagged condition.
+        priority:
+          type: string
+          enum:
+            - high
+            - medium
+            - low
+          description: "Flag priority: high (urgent action), medium (review needed), low (informational)."

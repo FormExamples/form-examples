@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GeneralPractitionerReferralLetterGradeFlag'
+              $ref: '#/components/schemas/GeneralPractitionerReferralLetterGradeFlagCreate'
       responses:
         '200':
           description: The newly created GeneralPractitionerReferralLetterGradeFlag
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GeneralPractitionerReferralLetterGradeFlag'
+              $ref: '#/components/schemas/GeneralPractitionerReferralLetterGradeFlagPatch'
       responses:
         '200':
           description: The updated GeneralPractitionerReferralLetterGradeFlag
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GeneralPractitionerReferralLetterGradeFlag'
+              $ref: '#/components/schemas/GeneralPractitionerReferralLetterGradeFlagCreate'
       responses:
         '200':
           description: The updated GeneralPractitionerReferralLetterGradeFlag
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GeneralPractitionerReferralLetterGradeRule'
+              $ref: '#/components/schemas/GeneralPractitionerReferralLetterGradeRuleCreate'
       responses:
         '200':
           description: The newly created GeneralPractitionerReferralLetterGradeRule
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GeneralPractitionerReferralLetterGradeRule'
+              $ref: '#/components/schemas/GeneralPractitionerReferralLetterGradeRulePatch'
       responses:
         '200':
           description: The updated GeneralPractitionerReferralLetterGradeRule
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GeneralPractitionerReferralLetterGradeRule'
+              $ref: '#/components/schemas/GeneralPractitionerReferralLetterGradeRuleCreate'
       responses:
         '200':
           description: The updated GeneralPractitionerReferralLetterGradeRule
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GeneralPractitionerReferralLetterGrade'
+              $ref: '#/components/schemas/GeneralPractitionerReferralLetterGradeCreate'
       responses:
         '200':
           description: The newly created GeneralPractitionerReferralLetterGrade
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GeneralPractitionerReferralLetterGrade'
+              $ref: '#/components/schemas/GeneralPractitionerReferralLetterGradePatch'
       responses:
         '200':
           description: The updated GeneralPractitionerReferralLetterGrade
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GeneralPractitionerReferralLetterGrade'
+              $ref: '#/components/schemas/GeneralPractitionerReferralLetterGradeCreate'
       responses:
         '200':
           description: The updated GeneralPractitionerReferralLetterGrade
@@ -1113,7 +1113,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GeneralPractitionerReferralLetter'
+              $ref: '#/components/schemas/GeneralPractitionerReferralLetterCreate'
       responses:
         '200':
           description: The newly created GeneralPractitionerReferralLetter
@@ -1197,7 +1197,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GeneralPractitionerReferralLetter'
+              $ref: '#/components/schemas/GeneralPractitionerReferralLetterPatch'
       responses:
         '200':
           description: The updated GeneralPractitionerReferralLetter
@@ -1244,7 +1244,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GeneralPractitionerReferralLetter'
+              $ref: '#/components/schemas/GeneralPractitionerReferralLetterCreate'
       responses:
         '200':
           description: The updated GeneralPractitionerReferralLetter
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -1658,6 +1658,131 @@ components:
       - registrationNumber
       description: Clinician identifying information for the referring clinician who authored the referral
         letter.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Referring clinician full name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - gp
+          - gp-registrar
+          - nurse-practitioner
+          - pharmacist
+          - paramedic
+          - other
+          - ''
+          description: 'Referrer role: gp, gp-registrar, nurse-practitioner, pharmacist, paramedic, or
+            other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number (GMC / NMC / GPhC) issued by the registration
+            body.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Referring clinician full name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - gp
+          - gp-registrar
+          - nurse-practitioner
+          - pharmacist
+          - paramedic
+          - other
+          - ''
+          description: 'Referrer role: gp, gp-registrar, nurse-practitioner, pharmacist, paramedic, or
+            other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number (GMC / NMC / GPhC) issued by the registration
+            body.
     GeneralPractitionerReferralLetter:
       type: object
       properties:
@@ -1815,6 +1940,147 @@ components:
         and history, examination and investigation findings, medications and allergies, and the patient''s
         expectations, consent, and safety-netting, plus patient and referrer identification. Completeness
         grade, fired rules, and flags live in child tables.'
+    GeneralPractitionerReferralLetterCreate:
+      type: object
+      description: Writable fields to create or replace a GeneralPractitionerReferralLetter (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being referred (restrict delete).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the referring clinician (restrict delete); optional.
+        patientIdentifier:
+          type: string
+          maxLength: 100
+          description: NHS number or local patient identifier as recorded on the letter.
+        referrerRole:
+          type: string
+          enum:
+          - gp
+          - gp-registrar
+          - nurse-practitioner
+          - pharmacist
+          - paramedic
+          - other
+          - ''
+          description: 'Referrer role: gp, gp-registrar, nurse-practitioner, pharmacist, paramedic, or
+            other.'
+        referringPractice:
+          type: string
+          description: Referring practice name.
+        referralDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of referral.
+        accessNeeds:
+          type: string
+          description: Interpreter or accessibility needs recorded for the patient.
+        referralSpecialty:
+          type: string
+          description: Specialty or service being referred to (always mandatory).
+        namedClinician:
+          type: string
+          description: Named consultant or team being referred to (optional).
+        receivingOrganisation:
+          type: string
+          description: Receiving hospital, trust, or community provider.
+        urgency:
+          type: string
+          enum:
+          - routine
+          - urgent
+          - two-week-wait
+          - emergency
+          - ''
+          description: 'Urgency classification: routine, urgent, two-week-wait, or emergency (always mandatory).'
+        urgencyReason:
+          type: string
+          description: Why the referral is urgent; mandatory for urgent and two-week-wait.
+        suspectedCancerCriterion:
+          type: string
+          description: Named NICE NG12 criterion; mandatory for two-week-wait.
+        suspectedCancerPathway:
+          type: string
+          description: Tumour-site suspected-cancer pathway; mandatory for two-week-wait.
+        reasonForReferral:
+          type: string
+          description: Primary reason for the referral (always mandatory).
+        relevantHistory:
+          type: string
+          description: Relevant clinical history (always mandatory).
+        presentingProblem:
+          type: string
+          description: Presenting problem.
+        symptomDuration:
+          type: string
+          description: Duration of symptoms.
+        redFlagSymptoms:
+          type: string
+          description: Documented red-flag symptoms; presence drives the emergency-features flag.
+        examinationFindings:
+          type: string
+          description: Examination findings.
+        investigationResults:
+          type: string
+          description: Bloods, imaging, or other investigations already done.
+        currentMedications:
+          type: string
+          description: Current medications.
+        allergies:
+          type: string
+          description: Allergies and reactions.
+        patientExpectations:
+          type: string
+          description: Patient's expectations or question to the specialist.
+        consentToShare:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether consent to share information is documented (yes/no); anything other than
+            yes raises the consent-not-documented flag.
+        safetyNetting:
+          type: string
+          description: Safety-netting advice given to the patient while waiting; absence raises the no-safety-netting
+            flag.
+        clinicalNote:
+          type: string
+          description: Optional free-text note shown in the summary.
+      required:
+      - patientId
+      - patientIdentifier
+      - referrerRole
+      - referringPractice
+      - accessNeeds
+      - referralSpecialty
+      - namedClinician
+      - receivingOrganisation
+      - urgency
+      - urgencyReason
+      - suspectedCancerCriterion
+      - suspectedCancerPathway
+      - reasonForReferral
+      - relevantHistory
+      - presentingProblem
+      - symptomDuration
+      - redFlagSymptoms
+      - examinationFindings
+      - investigationResults
+      - currentMedications
+      - allergies
+      - patientExpectations
+      - consentToShare
+      - safetyNetting
+      - clinicalNote
     GeneralPractitionerReferralLetterGrade:
       type: object
       properties:
@@ -1871,6 +2137,48 @@ components:
       - gradedAt
       description: 'Computed documentation-completeness grading result for a referral letter: status (Complete/Incomplete),
         echoed urgency classification, and completeness percentage.'
+    GeneralPractitionerReferralLetterGradeCreate:
+      type: object
+      description: Writable fields to create or replace a GeneralPractitionerReferralLetterGrade (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        generalPractitionerReferralLetterId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent referral letter (unique, 1:1).
+        status:
+          type: string
+          enum:
+          - Complete
+          - Incomplete
+          - ''
+          description: 'Completeness status: Complete when every mandatory field is present, otherwise
+            Incomplete.'
+        urgency:
+          type: string
+          enum:
+          - routine
+          - urgent
+          - two-week-wait
+          - emergency
+          - ''
+          description: 'Echoed urgency classification: routine, urgent, two-week-wait, or emergency.'
+        completenessPercent:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Completeness percentage (0..100): present mandatory fields / total mandatory fields
+            x 100.'
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+      required:
+      - generalPractitionerReferralLetterId
+      - status
+      - urgency
+      - gradedAt
     GeneralPractitionerReferralLetterGradeFlag:
       type: object
       properties:
@@ -1935,6 +2243,136 @@ components:
       - suggestedAction
       description: Flags that fire independently of the completeness status, with priority and a suggested
         action for the referring clinician.
+    GeneralPractitionerReferralLetterGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a GeneralPractitionerReferralLetterGradeFlag (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        generalPractitionerReferralLetterGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-SUSPECTED-CANCER-PATHWAY-001).
+        category:
+          type: string
+          enum:
+          - suspected-cancer-pathway
+          - emergency-features
+          - mandatory-information-missing
+          - urgency-information-missing
+          - consent-not-documented
+          - no-safety-netting
+          - other
+          - ''
+          description: 'Flag category: suspected-cancer-pathway, emergency-features, mandatory-information-missing,
+            urgency-information-missing, consent-not-documented, no-safety-netting, or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested action (e.g. "name the NICE NG12 criterion and pathway", "arrange same-day
+            assessment").
+      required:
+      - generalPractitionerReferralLetterGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    GeneralPractitionerReferralLetterGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a GeneralPractitionerReferralLetterGradeFlag (omitted
+        fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        generalPractitionerReferralLetterGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-SUSPECTED-CANCER-PATHWAY-001).
+        category:
+          type: string
+          enum:
+          - suspected-cancer-pathway
+          - emergency-features
+          - mandatory-information-missing
+          - urgency-information-missing
+          - consent-not-documented
+          - no-safety-netting
+          - other
+          - ''
+          description: 'Flag category: suspected-cancer-pathway, emergency-features, mandatory-information-missing,
+            urgency-information-missing, consent-not-documented, no-safety-netting, or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested action (e.g. "name the NICE NG12 criterion and pathway", "arrange same-day
+            assessment").
+    GeneralPractitionerReferralLetterGradePatch:
+      type: object
+      description: Partial merge-patch fields for a GeneralPractitionerReferralLetterGrade (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        generalPractitionerReferralLetterId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent referral letter (unique, 1:1).
+        status:
+          type: string
+          enum:
+          - Complete
+          - Incomplete
+          - ''
+          description: 'Completeness status: Complete when every mandatory field is present, otherwise
+            Incomplete.'
+        urgency:
+          type: string
+          enum:
+          - routine
+          - urgent
+          - two-week-wait
+          - emergency
+          - ''
+          description: 'Echoed urgency classification: routine, urgent, two-week-wait, or emergency.'
+        completenessPercent:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Completeness percentage (0..100): present mandatory fields / total mandatory fields
+            x 100.'
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
     GeneralPractitionerReferralLetterGradeRule:
       type: object
       properties:
@@ -1974,6 +2412,168 @@ components:
       - category
       - description
       description: 'Audit trail of every completeness rule that fired during grading: category and description.'
+    GeneralPractitionerReferralLetterGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a GeneralPractitionerReferralLetterGradeRule (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        generalPractitionerReferralLetterGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-MANDATORY-URGENCY-01).
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. mandatory-field, conditional-requirement, urgency-classification).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - generalPractitionerReferralLetterGradeId
+      - ruleId
+      - category
+      - description
+    GeneralPractitionerReferralLetterGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a GeneralPractitionerReferralLetterGradeRule (omitted
+        fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        generalPractitionerReferralLetterGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-MANDATORY-URGENCY-01).
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. mandatory-field, conditional-requirement, urgency-classification).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    GeneralPractitionerReferralLetterPatch:
+      type: object
+      description: Partial merge-patch fields for a GeneralPractitionerReferralLetter (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being referred (restrict delete).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the referring clinician (restrict delete); optional.
+        patientIdentifier:
+          type: string
+          maxLength: 100
+          description: NHS number or local patient identifier as recorded on the letter.
+        referrerRole:
+          type: string
+          enum:
+          - gp
+          - gp-registrar
+          - nurse-practitioner
+          - pharmacist
+          - paramedic
+          - other
+          - ''
+          description: 'Referrer role: gp, gp-registrar, nurse-practitioner, pharmacist, paramedic, or
+            other.'
+        referringPractice:
+          type: string
+          description: Referring practice name.
+        referralDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of referral.
+        accessNeeds:
+          type: string
+          description: Interpreter or accessibility needs recorded for the patient.
+        referralSpecialty:
+          type: string
+          description: Specialty or service being referred to (always mandatory).
+        namedClinician:
+          type: string
+          description: Named consultant or team being referred to (optional).
+        receivingOrganisation:
+          type: string
+          description: Receiving hospital, trust, or community provider.
+        urgency:
+          type: string
+          enum:
+          - routine
+          - urgent
+          - two-week-wait
+          - emergency
+          - ''
+          description: 'Urgency classification: routine, urgent, two-week-wait, or emergency (always mandatory).'
+        urgencyReason:
+          type: string
+          description: Why the referral is urgent; mandatory for urgent and two-week-wait.
+        suspectedCancerCriterion:
+          type: string
+          description: Named NICE NG12 criterion; mandatory for two-week-wait.
+        suspectedCancerPathway:
+          type: string
+          description: Tumour-site suspected-cancer pathway; mandatory for two-week-wait.
+        reasonForReferral:
+          type: string
+          description: Primary reason for the referral (always mandatory).
+        relevantHistory:
+          type: string
+          description: Relevant clinical history (always mandatory).
+        presentingProblem:
+          type: string
+          description: Presenting problem.
+        symptomDuration:
+          type: string
+          description: Duration of symptoms.
+        redFlagSymptoms:
+          type: string
+          description: Documented red-flag symptoms; presence drives the emergency-features flag.
+        examinationFindings:
+          type: string
+          description: Examination findings.
+        investigationResults:
+          type: string
+          description: Bloods, imaging, or other investigations already done.
+        currentMedications:
+          type: string
+          description: Current medications.
+        allergies:
+          type: string
+          description: Allergies and reactions.
+        patientExpectations:
+          type: string
+          description: Patient's expectations or question to the specialist.
+        consentToShare:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether consent to share information is documented (yes/no); anything other than
+            yes raises the consent-not-documented flag.
+        safetyNetting:
+          type: string
+          description: Safety-netting advice given to the patient while waiting; absence raises the no-safety-netting
+            flag.
+        clinicalNote:
+          type: string
+          description: Optional free-text note shown in the summary.
     Patient:
       type: object
       properties:
@@ -2073,6 +2673,173 @@ components:
       - sex
       - allergiesSummary
       description: Patient demographic information used by the general-practitioner referral letter.
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
+      required:
+      - name
+      - birthDate
+      - sex
+      - allergiesSummary
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
     Problem:
       type: object
       description: RFC 9457 problem details

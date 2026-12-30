@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/GeneralPractitionerReferralLetterGradeFlag"
+              $ref: "#/components/schemas/GeneralPractitionerReferralLetterGradeFlagCreate"
       responses:
         "200":
           description: The newly created GeneralPractitionerReferralLetterGradeFlag
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/GeneralPractitionerReferralLetterGradeFlag"
+              $ref: "#/components/schemas/GeneralPractitionerReferralLetterGradeFlagPatch"
       responses:
         "200":
           description: The updated GeneralPractitionerReferralLetterGradeFlag
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/GeneralPractitionerReferralLetterGradeFlag"
+              $ref: "#/components/schemas/GeneralPractitionerReferralLetterGradeFlagCreate"
       responses:
         "200":
           description: The updated GeneralPractitionerReferralLetterGradeFlag
@@ -356,3 +356,90 @@ components:
         - description
         - suggested_action
       description: Flags that fire independently of the completeness status, with priority and a suggested action for the referring clinician.
+    GeneralPractitionerReferralLetterGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a GeneralPractitionerReferralLetterGradeFlag (server-managed id, created_at, and updated_at omitted).
+      properties:
+        general_practitioner_referral_letter_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flag_id:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-SUSPECTED-CANCER-PATHWAY-001).
+        category:
+          type: string
+          enum:
+            - suspected-cancer-pathway
+            - emergency-features
+            - mandatory-information-missing
+            - urgency-information-missing
+            - consent-not-documented
+            - no-safety-netting
+            - other
+            - ""
+          description: "Flag category: suspected-cancer-pathway, emergency-features, mandatory-information-missing, urgency-information-missing, consent-not-documented, no-safety-netting, or other."
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Priority: low, medium, high."
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: "Suggested action (e.g. \"name the NICE NG12 criterion and pathway\", \"arrange same-day assessment\")."
+      required:
+        - general_practitioner_referral_letter_grade_id
+        - flag_id
+        - category
+        - priority
+        - description
+        - suggested_action
+    GeneralPractitionerReferralLetterGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a GeneralPractitionerReferralLetterGradeFlag (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        general_practitioner_referral_letter_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flag_id:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-SUSPECTED-CANCER-PATHWAY-001).
+        category:
+          type: string
+          enum:
+            - suspected-cancer-pathway
+            - emergency-features
+            - mandatory-information-missing
+            - urgency-information-missing
+            - consent-not-documented
+            - no-safety-netting
+            - other
+            - ""
+          description: "Flag category: suspected-cancer-pathway, emergency-features, mandatory-information-missing, urgency-information-missing, consent-not-documented, no-safety-netting, or other."
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Priority: low, medium, high."
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: "Suggested action (e.g. \"name the NICE NG12 criterion and pathway\", \"arrange same-day assessment\")."

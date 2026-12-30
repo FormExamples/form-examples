@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Employer"
+              $ref: "#/components/schemas/EmployerCreate"
       responses:
         "200":
           description: The newly created Employer
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Employer"
+              $ref: "#/components/schemas/EmployerPatch"
       responses:
         "200":
           description: The updated Employer
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Employer"
+              $ref: "#/components/schemas/EmployerCreate"
       responses:
         "200":
           description: The updated Employer
@@ -375,3 +375,127 @@ components:
         - hr_contact_name
         - hr_contact_email
       description: Employer of the patient. Recipient of the Statement of Fitness for Work.
+    EmployerCreate:
+      type: object
+      description: Writable fields to create or replace a Employer (server-managed id, created_at, and updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Registered employer name.
+        industry_sector:
+          type: string
+          enum:
+            - agriculture
+            - construction
+            - education
+            - energy-utilities
+            - finance-insurance
+            - food-hospitality
+            - government
+            - healthcare
+            - information-technology
+            - manufacturing
+            - mining
+            - professional-services
+            - public-safety-emergency
+            - retail
+            - transport-logistics
+            - aviation
+            - rail
+            - maritime
+            - media
+            - other
+            - ""
+          description: Industry sector for risk-assessment and RIDDOR context.
+        postal_address_as_full_text:
+          type: [string, 'null']
+          description: Employer postal address as full text.
+        country_as_iso_3166_1_alpha_2:
+          type: [string, 'null']
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format.
+        postcode:
+          type: [string, 'null']
+          description: Postal code.
+        occupational_health_contact_name:
+          type: string
+          description: Name of the employer occupational-health contact.
+        occupational_health_contact_email:
+          type: string
+          description: Email of the employer occupational-health contact.
+        occupational_health_contact_phone:
+          type: string
+          description: Phone of the employer occupational-health contact.
+        hr_contact_name:
+          type: string
+          description: Name of the employer HR contact.
+        hr_contact_email:
+          type: string
+          description: Email of the employer HR contact.
+      required:
+        - name
+        - industry_sector
+        - occupational_health_contact_name
+        - occupational_health_contact_email
+        - occupational_health_contact_phone
+        - hr_contact_name
+        - hr_contact_email
+    EmployerPatch:
+      type: object
+      description: Partial merge-patch fields for a Employer (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Registered employer name.
+        industry_sector:
+          type: string
+          enum:
+            - agriculture
+            - construction
+            - education
+            - energy-utilities
+            - finance-insurance
+            - food-hospitality
+            - government
+            - healthcare
+            - information-technology
+            - manufacturing
+            - mining
+            - professional-services
+            - public-safety-emergency
+            - retail
+            - transport-logistics
+            - aviation
+            - rail
+            - maritime
+            - media
+            - other
+            - ""
+          description: Industry sector for risk-assessment and RIDDOR context.
+        postal_address_as_full_text:
+          type: [string, 'null']
+          description: Employer postal address as full text.
+        country_as_iso_3166_1_alpha_2:
+          type: [string, 'null']
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format.
+        postcode:
+          type: [string, 'null']
+          description: Postal code.
+        occupational_health_contact_name:
+          type: string
+          description: Name of the employer occupational-health contact.
+        occupational_health_contact_email:
+          type: string
+          description: Email of the employer occupational-health contact.
+        occupational_health_contact_phone:
+          type: string
+          description: Phone of the employer occupational-health contact.
+        hr_contact_name:
+          type: string
+          description: Name of the employer HR contact.
+        hr_contact_email:
+          type: string
+          description: Email of the employer HR contact.

@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ModifiedEarlyWarningScoreGradeRule"
+              $ref: "#/components/schemas/ModifiedEarlyWarningScoreGradeRuleCreate"
       responses:
         "200":
           description: The newly created ModifiedEarlyWarningScoreGradeRule
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ModifiedEarlyWarningScoreGradeRule"
+              $ref: "#/components/schemas/ModifiedEarlyWarningScoreGradeRulePatch"
       responses:
         "200":
           description: The updated ModifiedEarlyWarningScoreGradeRule
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ModifiedEarlyWarningScoreGradeRule"
+              $ref: "#/components/schemas/ModifiedEarlyWarningScoreGradeRuleCreate"
       responses:
         "200":
           description: The updated ModifiedEarlyWarningScoreGradeRule
@@ -359,3 +359,96 @@ components:
         - category
         - description
       description: "Audit trail of every grading rule that fired during MEWS computation: instrument, band, points contributed, category, and description."
+    ModifiedEarlyWarningScoreGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a ModifiedEarlyWarningScoreGradeRule (server-managed id, created_at, and updated_at omitted).
+      properties:
+        modified_early_warning_score_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-SBP-3-LOW-01).
+        instrument:
+          type: string
+          enum:
+            - systolic-blood-pressure
+            - heart-rate
+            - respiratory-rate
+            - temperature
+            - avpu
+            - aggregate
+            - single-parameter
+          description: "Scoring instrument the rule belongs to: systolic-blood-pressure, heart-rate, respiratory-rate, temperature, avpu, aggregate, or single-parameter."
+        band:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Clinical-risk band contributed by this rule: low, medium, or high."
+        points:
+          type: [integer, 'null']
+          format: int32
+          description: Sub-score points contributed by this rule (0-3); NULL for non-scoring rules.
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. hypotension, tachycardia, tachypnoea, hypothermia).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+        - modified_early_warning_score_grade_id
+        - rule_id
+        - instrument
+        - band
+        - category
+        - description
+    ModifiedEarlyWarningScoreGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a ModifiedEarlyWarningScoreGradeRule (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        modified_early_warning_score_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-SBP-3-LOW-01).
+        instrument:
+          type: string
+          enum:
+            - systolic-blood-pressure
+            - heart-rate
+            - respiratory-rate
+            - temperature
+            - avpu
+            - aggregate
+            - single-parameter
+          description: "Scoring instrument the rule belongs to: systolic-blood-pressure, heart-rate, respiratory-rate, temperature, avpu, aggregate, or single-parameter."
+        band:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Clinical-risk band contributed by this rule: low, medium, or high."
+        points:
+          type: [integer, 'null']
+          format: int32
+          description: Sub-score points contributed by this rule (0-3); NULL for non-scoring rules.
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. hypotension, tachycardia, tachypnoea, hypothermia).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.

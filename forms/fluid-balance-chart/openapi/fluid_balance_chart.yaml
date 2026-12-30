@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/FluidBalanceChart"
+              $ref: "#/components/schemas/FluidBalanceChartCreate"
       responses:
         "200":
           description: The newly created FluidBalanceChart
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/FluidBalanceChart"
+              $ref: "#/components/schemas/FluidBalanceChartPatch"
       responses:
         "200":
           description: The updated FluidBalanceChart
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/FluidBalanceChart"
+              $ref: "#/components/schemas/FluidBalanceChartCreate"
       responses:
         "200":
           description: The updated FluidBalanceChart
@@ -361,3 +361,100 @@ components:
         - ward_or_unit
         - clinical_note
       description: "Parent fluid balance chart header: charting context, patient identification, charting period, and patient weight enabling the mL/kg/h urine output rate."
+    FluidBalanceChartCreate:
+      type: object
+      description: Writable fields to create or replace a FluidBalanceChart (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient this chart is for (restricted delete).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the charting clinician (restricted delete); optional.
+        clinician_name:
+          type: string
+          description: Name of the charting clinician as entered on the chart.
+        clinician_role:
+          type: string
+          enum:
+            - nurse
+            - doctor
+            - healthcare-assistant
+            - other
+            - ""
+          description: "Role of the charting clinician: nurse, doctor, healthcare-assistant, or other."
+        patient_identifier:
+          type: string
+          description: Local patient identifier as entered on the chart.
+        ward_or_unit:
+          type: string
+          description: Ward or unit name where the chart is being kept.
+        chart_start_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time the charting period starts.
+        chart_period_hours:
+          type: [number, 'null']
+          format: double
+          description: Charting period in hours (default 24); used to scale balance thresholds and compute the mL/kg/h rate.
+        weight_kg:
+          type: [number, 'null']
+          format: double
+          description: Patient weight in kilograms; enables the urine output rate in mL/kg/h.
+        clinical_note:
+          type: string
+          description: Free-text summary note for the chart.
+      required:
+        - patient_id
+        - clinician_name
+        - clinician_role
+        - patient_identifier
+        - ward_or_unit
+        - clinical_note
+    FluidBalanceChartPatch:
+      type: object
+      description: Partial merge-patch fields for a FluidBalanceChart (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient this chart is for (restricted delete).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the charting clinician (restricted delete); optional.
+        clinician_name:
+          type: string
+          description: Name of the charting clinician as entered on the chart.
+        clinician_role:
+          type: string
+          enum:
+            - nurse
+            - doctor
+            - healthcare-assistant
+            - other
+            - ""
+          description: "Role of the charting clinician: nurse, doctor, healthcare-assistant, or other."
+        patient_identifier:
+          type: string
+          description: Local patient identifier as entered on the chart.
+        ward_or_unit:
+          type: string
+          description: Ward or unit name where the chart is being kept.
+        chart_start_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time the charting period starts.
+        chart_period_hours:
+          type: [number, 'null']
+          format: double
+          description: Charting period in hours (default 24); used to scale balance thresholds and compute the mL/kg/h rate.
+        weight_kg:
+          type: [number, 'null']
+          format: double
+          description: Patient weight in kilograms; enables the urine output rate in mL/kg/h.
+        clinical_note:
+          type: string
+          description: Free-text summary note for the chart.

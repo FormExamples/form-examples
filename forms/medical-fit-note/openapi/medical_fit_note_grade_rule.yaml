@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicalFitNoteGradeRule"
+              $ref: "#/components/schemas/MedicalFitNoteGradeRuleCreate"
       responses:
         "200":
           description: The newly created MedicalFitNoteGradeRule
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicalFitNoteGradeRule"
+              $ref: "#/components/schemas/MedicalFitNoteGradeRulePatch"
       responses:
         "200":
           description: The updated MedicalFitNoteGradeRule
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicalFitNoteGradeRule"
+              $ref: "#/components/schemas/MedicalFitNoteGradeRuleCreate"
       responses:
         "200":
           description: The updated MedicalFitNoteGradeRule
@@ -334,3 +334,48 @@ components:
         - category
         - description
       description: Medical fit note grade rule.
+    MedicalFitNoteGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a MedicalFitNoteGradeRule (server-managed id, created_at, and updated_at omitted).
+      properties:
+        grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the medical_fit_note_grade table.
+        rule_id:
+          type: string
+          maxLength: 30
+          description: Rule ID.
+        category:
+          type: string
+          maxLength: 50
+          description: Category.
+        description:
+          type: string
+          maxLength: 500
+          description: Description.
+      required:
+        - grade_id
+        - rule_id
+        - category
+        - description
+    MedicalFitNoteGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a MedicalFitNoteGradeRule (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the medical_fit_note_grade table.
+        rule_id:
+          type: string
+          maxLength: 30
+          description: Rule ID.
+        category:
+          type: string
+          maxLength: 50
+          description: Category.
+        description:
+          type: string
+          maxLength: 500
+          description: Description.

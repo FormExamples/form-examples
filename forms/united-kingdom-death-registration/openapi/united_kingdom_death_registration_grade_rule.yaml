@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedKingdomDeathRegistrationGradeRule"
+              $ref: "#/components/schemas/UnitedKingdomDeathRegistrationGradeRuleCreate"
       responses:
         "200":
           description: The newly created UnitedKingdomDeathRegistrationGradeRule
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedKingdomDeathRegistrationGradeRule"
+              $ref: "#/components/schemas/UnitedKingdomDeathRegistrationGradeRulePatch"
       responses:
         "200":
           description: The updated UnitedKingdomDeathRegistrationGradeRule
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedKingdomDeathRegistrationGradeRule"
+              $ref: "#/components/schemas/UnitedKingdomDeathRegistrationGradeRuleCreate"
       responses:
         "200":
           description: The updated UnitedKingdomDeathRegistrationGradeRule
@@ -346,3 +346,71 @@ components:
         - category
         - description
       description: "Audit trail of every completeness rule that fired during classification: dimension, category, and description."
+    UnitedKingdomDeathRegistrationGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedKingdomDeathRegistrationGradeRule (server-managed id, created_at, and updated_at omitted).
+      properties:
+        united_kingdom_death_registration_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade (cascade delete).
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier.
+        dimension:
+          type: string
+          enum:
+            - deceased
+            - medical
+            - coroner
+            - informant
+            - timing
+            - classification
+            - ""
+          description: Registration dimension the rule concerns.
+        category:
+          type: string
+          maxLength: 50
+          description: Rule category.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of the rule that fired.
+      required:
+        - united_kingdom_death_registration_grade_id
+        - rule_id
+        - dimension
+        - category
+        - description
+    UnitedKingdomDeathRegistrationGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedKingdomDeathRegistrationGradeRule (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        united_kingdom_death_registration_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade (cascade delete).
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier.
+        dimension:
+          type: string
+          enum:
+            - deceased
+            - medical
+            - coroner
+            - informant
+            - timing
+            - classification
+            - ""
+          description: Registration dimension the rule concerns.
+        category:
+          type: string
+          maxLength: 50
+          description: Rule category.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of the rule that fired.

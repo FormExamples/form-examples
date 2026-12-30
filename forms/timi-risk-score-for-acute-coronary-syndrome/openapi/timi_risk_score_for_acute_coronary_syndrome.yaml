@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/TimiRiskScoreForAcuteCoronarySyndrome"
+              $ref: "#/components/schemas/TimiRiskScoreForAcuteCoronarySyndromeCreate"
       responses:
         "200":
           description: The newly created TimiRiskScoreForAcuteCoronarySyndrome
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/TimiRiskScoreForAcuteCoronarySyndrome"
+              $ref: "#/components/schemas/TimiRiskScoreForAcuteCoronarySyndromePatch"
       responses:
         "200":
           description: The updated TimiRiskScoreForAcuteCoronarySyndrome
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/TimiRiskScoreForAcuteCoronarySyndrome"
+              $ref: "#/components/schemas/TimiRiskScoreForAcuteCoronarySyndromeCreate"
       responses:
         "200":
           description: The updated TimiRiskScoreForAcuteCoronarySyndrome
@@ -436,3 +436,241 @@ components:
         - positive_cardiac_marker
         - clinical_note
       description: "Main TIMI risk-score (UA/NSTEMI) assessment record: assessment context, patient identification, and the seven scored criterion inputs."
+    TimiRiskScoreForAcuteCoronarySyndromeCreate:
+      type: object
+      description: Writable fields to create or replace a TimiRiskScoreForAcuteCoronarySyndrome (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being assessed (delete restricted).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the assessing clinician (optional; delete restricted).
+        clinician_name:
+          type: string
+          maxLength: 255
+          description: Name of the assessing clinician as recorded on the assessment.
+        clinician_role:
+          type: string
+          enum:
+            - physician
+            - cardiologist
+            - nurse-practitioner
+            - other
+            - ""
+          description: "Role of the assessing clinician: physician, cardiologist, nurse-practitioner, or other."
+        assessed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time the assessment was performed.
+        care_setting:
+          type: string
+          enum:
+            - emergency-department
+            - chest-pain-unit
+            - ward
+            - coronary-care
+            - other
+            - ""
+          description: "Care setting: emergency-department, chest-pain-unit, ward, coronary-care, or other."
+        working_diagnosis:
+          type: string
+          enum:
+            - unstable-angina
+            - nstemi
+            - ""
+          description: "Working diagnosis: unstable-angina or nstemi."
+        patient_identifier:
+          type: string
+          maxLength: 100
+          description: Local patient identifier as recorded on the assessment.
+        sex:
+          type: string
+          enum:
+            - female
+            - male
+            - intersex
+            - unknown
+            - ""
+          description: "Patient sex recorded for the assessment: female, male, intersex, or unknown."
+        age_over_65:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Criterion 1 — age >= 65 years (yes/no).
+        three_or_more_cad_risk_factors:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Criterion 2 — >= 3 of five coronary risk factors (hypertension, hypercholesterolaemia, diabetes, current smoking, family history of premature CAD) present (yes/no).
+        known_cad_stenosis:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Criterion 3 — known coronary artery disease with stenosis >= 50% (yes/no).
+        aspirin_use_prior_7_days:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Criterion 4 — aspirin use in the prior 7 days (yes/no).
+        two_or_more_angina_episodes_24h:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Criterion 5 — >= 2 anginal episodes in the prior 24 hours (yes/no).
+        st_deviation:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Criterion 6 — ST deviation >= 0.5 mm on the presenting ECG (yes/no).
+        positive_cardiac_marker:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Criterion 7 — positive cardiac marker, elevated troponin or CK-MB (yes/no).
+        clinical_note:
+          type: string
+          description: Free-text clinical note recorded with the assessment.
+      required:
+        - patient_id
+        - clinician_name
+        - clinician_role
+        - care_setting
+        - working_diagnosis
+        - patient_identifier
+        - sex
+        - age_over_65
+        - three_or_more_cad_risk_factors
+        - known_cad_stenosis
+        - aspirin_use_prior_7_days
+        - two_or_more_angina_episodes_24h
+        - st_deviation
+        - positive_cardiac_marker
+        - clinical_note
+    TimiRiskScoreForAcuteCoronarySyndromePatch:
+      type: object
+      description: Partial merge-patch fields for a TimiRiskScoreForAcuteCoronarySyndrome (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being assessed (delete restricted).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the assessing clinician (optional; delete restricted).
+        clinician_name:
+          type: string
+          maxLength: 255
+          description: Name of the assessing clinician as recorded on the assessment.
+        clinician_role:
+          type: string
+          enum:
+            - physician
+            - cardiologist
+            - nurse-practitioner
+            - other
+            - ""
+          description: "Role of the assessing clinician: physician, cardiologist, nurse-practitioner, or other."
+        assessed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time the assessment was performed.
+        care_setting:
+          type: string
+          enum:
+            - emergency-department
+            - chest-pain-unit
+            - ward
+            - coronary-care
+            - other
+            - ""
+          description: "Care setting: emergency-department, chest-pain-unit, ward, coronary-care, or other."
+        working_diagnosis:
+          type: string
+          enum:
+            - unstable-angina
+            - nstemi
+            - ""
+          description: "Working diagnosis: unstable-angina or nstemi."
+        patient_identifier:
+          type: string
+          maxLength: 100
+          description: Local patient identifier as recorded on the assessment.
+        sex:
+          type: string
+          enum:
+            - female
+            - male
+            - intersex
+            - unknown
+            - ""
+          description: "Patient sex recorded for the assessment: female, male, intersex, or unknown."
+        age_over_65:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Criterion 1 — age >= 65 years (yes/no).
+        three_or_more_cad_risk_factors:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Criterion 2 — >= 3 of five coronary risk factors (hypertension, hypercholesterolaemia, diabetes, current smoking, family history of premature CAD) present (yes/no).
+        known_cad_stenosis:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Criterion 3 — known coronary artery disease with stenosis >= 50% (yes/no).
+        aspirin_use_prior_7_days:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Criterion 4 — aspirin use in the prior 7 days (yes/no).
+        two_or_more_angina_episodes_24h:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Criterion 5 — >= 2 anginal episodes in the prior 24 hours (yes/no).
+        st_deviation:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Criterion 6 — ST deviation >= 0.5 mm on the presenting ECG (yes/no).
+        positive_cardiac_marker:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Criterion 7 — positive cardiac marker, elevated troponin or CK-MB (yes/no).
+        clinical_note:
+          type: string
+          description: Free-text clinical note recorded with the assessment.

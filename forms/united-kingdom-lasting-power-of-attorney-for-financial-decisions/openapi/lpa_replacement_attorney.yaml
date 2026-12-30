@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/LpaReplacementAttorney"
+              $ref: "#/components/schemas/LpaReplacementAttorneyCreate"
       responses:
         "200":
           description: The newly created LpaReplacementAttorney
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/LpaReplacementAttorney"
+              $ref: "#/components/schemas/LpaReplacementAttorneyPatch"
       responses:
         "200":
           description: The updated LpaReplacementAttorney
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/LpaReplacementAttorney"
+              $ref: "#/components/schemas/LpaReplacementAttorneyCreate"
       responses:
         "200":
           description: The updated LpaReplacementAttorney
@@ -333,3 +333,46 @@ components:
         - ordinal
         - replacement_step_in_condition
       description: LPA replacement attorney — join table linking persons appointed as replacement attorneys to an LPA (LP1F section 4).
+    LpaReplacementAttorneyCreate:
+      type: object
+      description: Writable fields to create or replace a LpaReplacementAttorney (server-managed id, created_at, and updated_at omitted).
+      properties:
+        lpa_id:
+          type: string
+          format: uuid
+          description: Foreign key to the lasting_power_of_attorney table; cascades on delete.
+        person_id:
+          type: string
+          format: uuid
+          description: Foreign key to the person table — the appointed replacement attorney.
+        ordinal:
+          type: integer
+          format: int32
+          description: Listing order on the LP1F deed.
+        replacement_step_in_condition:
+          type: string
+          description: "Optional override of when and how this replacement attorney steps in (LP1F section 4 \"when and how\"); continued on LPC sheet 2 if long."
+      required:
+        - lpa_id
+        - person_id
+        - ordinal
+        - replacement_step_in_condition
+    LpaReplacementAttorneyPatch:
+      type: object
+      description: Partial merge-patch fields for a LpaReplacementAttorney (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        lpa_id:
+          type: string
+          format: uuid
+          description: Foreign key to the lasting_power_of_attorney table; cascades on delete.
+        person_id:
+          type: string
+          format: uuid
+          description: Foreign key to the person table — the appointed replacement attorney.
+        ordinal:
+          type: integer
+          format: int32
+          description: Listing order on the LP1F deed.
+        replacement_step_in_condition:
+          type: string
+          description: "Optional override of when and how this replacement attorney steps in (LP1F section 4 \"when and how\"); continued on LPC sheet 2 if long."

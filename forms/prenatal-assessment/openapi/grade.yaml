@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradeCreate"
       responses:
         "200":
           description: The newly created Grade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradePatch"
       responses:
         "200":
           description: The updated Grade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradeCreate"
       responses:
         "200":
           description: The updated Grade
@@ -365,3 +365,108 @@ components:
         - mental_health_risk
         - graded_at
       description: Computed prenatal risk stratification result. Risk level based on obstetric, medical, and mental health factors. One-to-one child of assessment.
+    GradeCreate:
+      type: object
+      description: Writable fields to create or replace a Grade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        risk_level:
+          type: string
+          enum:
+            - low
+            - moderate
+            - high
+            - very-high
+            - ""
+          description: "Overall prenatal risk level: low, moderate, high, or very-high. Empty while an answer it needs is missing."
+        risk_score:
+          type: [integer, 'null']
+          format: int32
+          description: Aggregate risk score across all domains. Null while an answer it needs is missing.
+        obstetric_risk:
+          type: string
+          enum:
+            - low
+            - moderate
+            - high
+            - ""
+          description: "Risk level from obstetric history: low, moderate, high, or empty."
+        medical_risk:
+          type: string
+          enum:
+            - low
+            - moderate
+            - high
+            - ""
+          description: "Risk level from medical history: low, moderate, high, or empty."
+        mental_health_risk:
+          type: string
+          enum:
+            - low
+            - moderate
+            - high
+            - ""
+          description: "Risk level from mental health screening: low, moderate, high, or empty."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the grading was computed.
+      required:
+        - assessment_id
+        - risk_level
+        - obstetric_risk
+        - medical_risk
+        - mental_health_risk
+        - graded_at
+    GradePatch:
+      type: object
+      description: Partial merge-patch fields for a Grade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        risk_level:
+          type: string
+          enum:
+            - low
+            - moderate
+            - high
+            - very-high
+            - ""
+          description: "Overall prenatal risk level: low, moderate, high, or very-high. Empty while an answer it needs is missing."
+        risk_score:
+          type: [integer, 'null']
+          format: int32
+          description: Aggregate risk score across all domains. Null while an answer it needs is missing.
+        obstetric_risk:
+          type: string
+          enum:
+            - low
+            - moderate
+            - high
+            - ""
+          description: "Risk level from obstetric history: low, moderate, high, or empty."
+        medical_risk:
+          type: string
+          enum:
+            - low
+            - moderate
+            - high
+            - ""
+          description: "Risk level from medical history: low, moderate, high, or empty."
+        mental_health_risk:
+          type: string
+          enum:
+            - low
+            - moderate
+            - high
+            - ""
+          description: "Risk level from mental health screening: low, moderate, high, or empty."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the grading was computed.

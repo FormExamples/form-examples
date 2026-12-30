@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/NerveConductionStudyTestResultGradeFlag'
+              $ref: '#/components/schemas/NerveConductionStudyTestResultGradeFlagCreate'
       responses:
         '200':
           description: The newly created NerveConductionStudyTestResultGradeFlag
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/NerveConductionStudyTestResultGradeFlag'
+              $ref: '#/components/schemas/NerveConductionStudyTestResultGradeFlagPatch'
       responses:
         '200':
           description: The updated NerveConductionStudyTestResultGradeFlag
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/NerveConductionStudyTestResultGradeFlag'
+              $ref: '#/components/schemas/NerveConductionStudyTestResultGradeFlagCreate'
       responses:
         '200':
           description: The updated NerveConductionStudyTestResultGradeFlag
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/NerveConductionStudyTestResultGradeRule'
+              $ref: '#/components/schemas/NerveConductionStudyTestResultGradeRuleCreate'
       responses:
         '200':
           description: The newly created NerveConductionStudyTestResultGradeRule
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/NerveConductionStudyTestResultGradeRule'
+              $ref: '#/components/schemas/NerveConductionStudyTestResultGradeRulePatch'
       responses:
         '200':
           description: The updated NerveConductionStudyTestResultGradeRule
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/NerveConductionStudyTestResultGradeRule'
+              $ref: '#/components/schemas/NerveConductionStudyTestResultGradeRuleCreate'
       responses:
         '200':
           description: The updated NerveConductionStudyTestResultGradeRule
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/NerveConductionStudyTestResultGrade'
+              $ref: '#/components/schemas/NerveConductionStudyTestResultGradeCreate'
       responses:
         '200':
           description: The newly created NerveConductionStudyTestResultGrade
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/NerveConductionStudyTestResultGrade'
+              $ref: '#/components/schemas/NerveConductionStudyTestResultGradePatch'
       responses:
         '200':
           description: The updated NerveConductionStudyTestResultGrade
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/NerveConductionStudyTestResultGrade'
+              $ref: '#/components/schemas/NerveConductionStudyTestResultGradeCreate'
       responses:
         '200':
           description: The updated NerveConductionStudyTestResultGrade
@@ -1113,7 +1113,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/NerveConductionStudyTestResult'
+              $ref: '#/components/schemas/NerveConductionStudyTestResultCreate'
       responses:
         '200':
           description: The newly created NerveConductionStudyTestResult
@@ -1197,7 +1197,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/NerveConductionStudyTestResult'
+              $ref: '#/components/schemas/NerveConductionStudyTestResultPatch'
       responses:
         '200':
           description: The updated NerveConductionStudyTestResult
@@ -1244,7 +1244,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/NerveConductionStudyTestResult'
+              $ref: '#/components/schemas/NerveConductionStudyTestResultCreate'
       responses:
         '200':
           description: The updated NerveConductionStudyTestResult
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -1657,6 +1657,129 @@ components:
       - registrationNumber
       description: Reporting clinician (neurologist or clinical neurophysiologist) who performs, interprets,
         and signs the nerve conduction study / EMG result report.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - neurologist
+          - clinical-neurophysiologist
+          - other
+          - ''
+          description: 'Reporting clinician role: neurologist, clinical-neurophysiologist, other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - HCPC
+          - other
+          - ''
+          description: 'Clinician registration body: GMC, HCPC, other.'
+        registrationNumber:
+          type: string
+          description: Clinician registration number.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - neurologist
+          - clinical-neurophysiologist
+          - other
+          - ''
+          description: 'Reporting clinician role: neurologist, clinical-neurophysiologist, other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - HCPC
+          - other
+          - ''
+          description: 'Clinician registration body: GMC, HCPC, other.'
+        registrationNumber:
+          type: string
+          description: Clinician registration number.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
     NerveConductionStudyTestResult:
       type: object
       properties:
@@ -1861,6 +1984,193 @@ components:
         electrodiagnostic conclusions, severity and pattern characterisation, the impression, recommended
         follow-up, and critical-result communication. This is the source-of-truth record that the four-axis
         interpretation grade is computed from.
+    NerveConductionStudyTestResultCreate:
+      type: object
+      description: Writable fields to create or replace a NerveConductionStudyTestResult (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinicianId:
+          type: string
+          format: uuid
+          description: Foreign key to the reporting clinician (neurologist / clinical neurophysiologist).
+        originatingRequestReference:
+          type: string
+          maxLength: 255
+          description: Free-text reference linking this report back to the originating nerve conduction
+            study / EMG request (referral).
+        reportStatus:
+          type: string
+          enum:
+          - preliminary
+          - final
+          - amended
+          - cancelled
+          - ''
+          description: 'Report lifecycle status: preliminary, final, amended, cancelled.'
+        performedDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the electrodiagnostic study was performed.
+        reportedDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the report was authored / signed.
+        studyType:
+          type: string
+          enum:
+          - nerve-conduction
+          - emg
+          - nerve-conduction-and-emg
+          - repetitive-stimulation
+          - other
+          - ''
+          description: 'Performed study type: nerve-conduction, emg, nerve-conduction-and-emg, repetitive-stimulation,
+            other.'
+        region:
+          type: string
+          enum:
+          - upper-limb
+          - lower-limb
+          - all-limbs
+          - cranial
+          - generalised
+          - other
+          - ''
+          description: 'Anatomical region studied: upper-limb, lower-limb, all-limbs, cranial, generalised,
+            other.'
+        laterality:
+          type: string
+          enum:
+          - left
+          - right
+          - bilateral
+          - not-applicable
+          - ''
+          description: 'Laterality studied: left, right, bilateral, not-applicable.'
+        studyAdequacy:
+          type: string
+          enum:
+          - adequate
+          - limited
+          - non-diagnostic
+          - ''
+          description: 'Diagnostic adequacy of the study: adequate, limited, non-diagnostic.'
+        clinicalHistory:
+          type: string
+          maxLength: 1000
+          description: Clinical history and the question the study was performed to answer.
+        comparisonWithPrevious:
+          type: string
+          maxLength: 1000
+          description: Comparison with relevant previous electrodiagnostic studies.
+        nerveConductionFindings:
+          type: string
+          maxLength: 2000
+          description: Narrative description of the nerve-conduction findings (latencies, amplitudes,
+            conduction velocities, conduction block).
+        emgFindings:
+          type: string
+          maxLength: 2000
+          description: Narrative description of the needle-EMG findings (insertional / spontaneous activity,
+            motor-unit morphology, recruitment).
+        carpalTunnelSyndrome:
+          type: boolean
+          description: Whether the study supports carpal tunnel syndrome (median neuropathy at the wrist).
+        peripheralNeuropathy:
+          type: boolean
+          description: Whether the study supports a peripheral neuropathy (e.g. distal symmetric polyneuropathy).
+        radiculopathy:
+          type: boolean
+          description: Whether the study supports a radiculopathy (nerve-root lesion).
+        motorNeuroneDiseaseFeatures:
+          type: boolean
+          description: Whether the study shows features of motor neurone disease / anterior horn cell
+            disease (e.g. widespread active and chronic denervation).
+        myopathy:
+          type: boolean
+          description: Whether the study supports a myopathy (primary muscle disorder).
+        neuromuscularJunctionDisorder:
+          type: boolean
+          description: Whether the study supports a neuromuscular-junction disorder (e.g. decrement on
+            repetitive stimulation).
+        normalStudy:
+          type: boolean
+          description: Whether the study is electrodiagnostically normal.
+        severity:
+          type: string
+          enum:
+          - mild
+          - moderate
+          - severe
+          - not-applicable
+          - ''
+          description: 'Overall severity of the electrodiagnostic abnormality: mild, moderate, severe,
+            not-applicable.'
+        pattern:
+          type: string
+          enum:
+          - demyelinating
+          - axonal
+          - mixed
+          - not-applicable
+          - ''
+          description: 'Predominant pathophysiological pattern: demyelinating, axonal, mixed, not-applicable.'
+        impression:
+          type: string
+          maxLength: 2000
+          description: Summary impression / conclusion answering the clinical question.
+        reportingCategory:
+          type: string
+          maxLength: 100
+          description: Free-text structured-reporting label / diagnostic category for the study (e.g.
+            an AANEM CTS severity grade).
+        recommendedFollowUp:
+          type: string
+          maxLength: 1000
+          description: Recommended follow-up study, referral, or management.
+        criticalResultCommunicated:
+          type: boolean
+          description: Whether a critical or unexpected significant result was communicated directly to
+            the referrer.
+        reportedTo:
+          type: string
+          maxLength: 500
+          description: Who the critical / urgent result was communicated to, with date and time if applicable.
+      required:
+      - patientId
+      - clinicianId
+      - originatingRequestReference
+      - reportStatus
+      - studyType
+      - region
+      - laterality
+      - studyAdequacy
+      - clinicalHistory
+      - comparisonWithPrevious
+      - nerveConductionFindings
+      - emgFindings
+      - carpalTunnelSyndrome
+      - peripheralNeuropathy
+      - radiculopathy
+      - motorNeuroneDiseaseFeatures
+      - myopathy
+      - neuromuscularJunctionDisorder
+      - normalStudy
+      - severity
+      - pattern
+      - impression
+      - reportingCategory
+      - recommendedFollowUp
+      - criticalResultCommunicated
+      - reportedTo
     NerveConductionStudyTestResultGrade:
       type: object
       properties:
@@ -1967,6 +2277,96 @@ components:
         / structured-reporting category, report completeness, and follow-up urgency. A critical result
         (e.g. motor neurone disease features, or a severe acute neuropathy such as a Guillain-Barre syndrome
         pattern) auto-escalates the follow-up urgency to critical-alert regardless of the other axes.'
+    NerveConductionStudyTestResultGradeCreate:
+      type: object
+      description: Writable fields to create or replace a NerveConductionStudyTestResultGrade (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        nerveConductionStudyTestResultId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent result (unique, 1:1).
+        resultClassification:
+          type: string
+          enum:
+          - normal
+          - abnormal
+          - critical
+          - inconclusive
+          - ''
+          description: 'Axis A overall classification: normal, abnormal, critical, inconclusive.'
+        abnormalitySeverity:
+          type: string
+          enum:
+          - none
+          - minor
+          - moderate
+          - major
+          - ''
+          description: 'Axis B abnormality severity: none, minor, moderate, major.'
+        reportingCategory:
+          type: string
+          maxLength: 50
+          description: Axis B structured-reporting score / category label (e.g. an AANEM CTS severity
+            grade or polyneuropathy descriptor).
+        reportCompletenessPercent:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Axis C report completeness as a percentage of mandatory report sections (0-100).
+        followUpUrgency:
+          type: string
+          enum:
+          - routine
+          - recommended
+          - urgent
+          - critical-alert
+          - ''
+          description: 'Axis D follow-up urgency: routine, recommended, urgent, critical-alert.'
+        targetTimeframe:
+          type: string
+          maxLength: 50
+          description: Target timeframe for the recommended follow-up implied by the urgency.
+        recommendedAction:
+          type: string
+          maxLength: 500
+          description: Axis D concise recommended action derived from the urgency.
+        recommendation:
+          type: string
+          enum:
+          - no-action
+          - routine-follow-up
+          - further-imaging
+          - specialist-referral
+          - urgent-review
+          - ''
+          description: 'Overall recommendation: no-action, routine-follow-up, further-imaging, specialist-referral,
+            urgent-review.'
+        clinicianNotes:
+          type: string
+          description: Free-text interpretation / sign-off notes.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of the reporting clinician electronic signature.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
+      required:
+      - nerveConductionStudyTestResultId
+      - resultClassification
+      - abnormalitySeverity
+      - reportingCategory
+      - followUpUrgency
+      - targetTimeframe
+      - recommendedAction
+      - recommendation
+      - clinicianNotes
+      - gradedAt
     NerveConductionStudyTestResultGradeFlag:
       type: object
       properties:
@@ -2032,6 +2432,180 @@ components:
       - suggestedAction
       description: Safety-critical flags that fire independently of the four axes, with priority and a
         suggested action for the reporting / referring team.
+    NerveConductionStudyTestResultGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a NerveConductionStudyTestResultGradeFlag (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        nerveConductionStudyTestResultGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-CRITICAL-RESULT-001).
+        category:
+          type: string
+          enum:
+          - critical-result-alert
+          - incidental-finding
+          - discrepancy-with-request
+          - abnormal-requiring-action
+          - urgent-referral
+          - inadequate-technique
+          - unexpected-finding
+          - missing-impression
+          - missing-measurement
+          - other
+          - ''
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "communicate critical result to referrer and document").
+      required:
+      - nerveConductionStudyTestResultGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    NerveConductionStudyTestResultGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a NerveConductionStudyTestResultGradeFlag (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        nerveConductionStudyTestResultGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-CRITICAL-RESULT-001).
+        category:
+          type: string
+          enum:
+          - critical-result-alert
+          - incidental-finding
+          - discrepancy-with-request
+          - abnormal-requiring-action
+          - urgent-referral
+          - inadequate-technique
+          - unexpected-finding
+          - missing-impression
+          - missing-measurement
+          - other
+          - ''
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "communicate critical result to referrer and document").
+    NerveConductionStudyTestResultGradePatch:
+      type: object
+      description: Partial merge-patch fields for a NerveConductionStudyTestResultGrade (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        nerveConductionStudyTestResultId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent result (unique, 1:1).
+        resultClassification:
+          type: string
+          enum:
+          - normal
+          - abnormal
+          - critical
+          - inconclusive
+          - ''
+          description: 'Axis A overall classification: normal, abnormal, critical, inconclusive.'
+        abnormalitySeverity:
+          type: string
+          enum:
+          - none
+          - minor
+          - moderate
+          - major
+          - ''
+          description: 'Axis B abnormality severity: none, minor, moderate, major.'
+        reportingCategory:
+          type: string
+          maxLength: 50
+          description: Axis B structured-reporting score / category label (e.g. an AANEM CTS severity
+            grade or polyneuropathy descriptor).
+        reportCompletenessPercent:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Axis C report completeness as a percentage of mandatory report sections (0-100).
+        followUpUrgency:
+          type: string
+          enum:
+          - routine
+          - recommended
+          - urgent
+          - critical-alert
+          - ''
+          description: 'Axis D follow-up urgency: routine, recommended, urgent, critical-alert.'
+        targetTimeframe:
+          type: string
+          maxLength: 50
+          description: Target timeframe for the recommended follow-up implied by the urgency.
+        recommendedAction:
+          type: string
+          maxLength: 500
+          description: Axis D concise recommended action derived from the urgency.
+        recommendation:
+          type: string
+          enum:
+          - no-action
+          - routine-follow-up
+          - further-imaging
+          - specialist-referral
+          - urgent-review
+          - ''
+          description: 'Overall recommendation: no-action, routine-follow-up, further-imaging, specialist-referral,
+            urgent-review.'
+        clinicianNotes:
+          type: string
+          description: Free-text interpretation / sign-off notes.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of the reporting clinician electronic signature.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
     NerveConductionStudyTestResultGradeRule:
       type: object
       properties:
@@ -2082,6 +2656,232 @@ components:
       - description
       description: Audit trail of every classification / severity / completeness / follow-up rule that
         fired for this result.
+    NerveConductionStudyTestResultGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a NerveConductionStudyTestResultGradeRule (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        nerveConductionStudyTestResultGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-CLASS-CRITICAL-01).
+        axis:
+          type: string
+          enum:
+          - classification
+          - severity
+          - completeness
+          - follow-up
+          - ''
+          description: 'Scoring axis the rule belongs to: classification, severity, completeness, follow-up.'
+        category:
+          type: string
+          maxLength: 50
+          description: Category or finding the rule relates to.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - nerveConductionStudyTestResultGradeId
+      - ruleId
+      - axis
+      - category
+      - description
+    NerveConductionStudyTestResultGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a NerveConductionStudyTestResultGradeRule (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        nerveConductionStudyTestResultGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-CLASS-CRITICAL-01).
+        axis:
+          type: string
+          enum:
+          - classification
+          - severity
+          - completeness
+          - follow-up
+          - ''
+          description: 'Scoring axis the rule belongs to: classification, severity, completeness, follow-up.'
+        category:
+          type: string
+          maxLength: 50
+          description: Category or finding the rule relates to.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    NerveConductionStudyTestResultPatch:
+      type: object
+      description: Partial merge-patch fields for a NerveConductionStudyTestResult (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinicianId:
+          type: string
+          format: uuid
+          description: Foreign key to the reporting clinician (neurologist / clinical neurophysiologist).
+        originatingRequestReference:
+          type: string
+          maxLength: 255
+          description: Free-text reference linking this report back to the originating nerve conduction
+            study / EMG request (referral).
+        reportStatus:
+          type: string
+          enum:
+          - preliminary
+          - final
+          - amended
+          - cancelled
+          - ''
+          description: 'Report lifecycle status: preliminary, final, amended, cancelled.'
+        performedDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the electrodiagnostic study was performed.
+        reportedDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the report was authored / signed.
+        studyType:
+          type: string
+          enum:
+          - nerve-conduction
+          - emg
+          - nerve-conduction-and-emg
+          - repetitive-stimulation
+          - other
+          - ''
+          description: 'Performed study type: nerve-conduction, emg, nerve-conduction-and-emg, repetitive-stimulation,
+            other.'
+        region:
+          type: string
+          enum:
+          - upper-limb
+          - lower-limb
+          - all-limbs
+          - cranial
+          - generalised
+          - other
+          - ''
+          description: 'Anatomical region studied: upper-limb, lower-limb, all-limbs, cranial, generalised,
+            other.'
+        laterality:
+          type: string
+          enum:
+          - left
+          - right
+          - bilateral
+          - not-applicable
+          - ''
+          description: 'Laterality studied: left, right, bilateral, not-applicable.'
+        studyAdequacy:
+          type: string
+          enum:
+          - adequate
+          - limited
+          - non-diagnostic
+          - ''
+          description: 'Diagnostic adequacy of the study: adequate, limited, non-diagnostic.'
+        clinicalHistory:
+          type: string
+          maxLength: 1000
+          description: Clinical history and the question the study was performed to answer.
+        comparisonWithPrevious:
+          type: string
+          maxLength: 1000
+          description: Comparison with relevant previous electrodiagnostic studies.
+        nerveConductionFindings:
+          type: string
+          maxLength: 2000
+          description: Narrative description of the nerve-conduction findings (latencies, amplitudes,
+            conduction velocities, conduction block).
+        emgFindings:
+          type: string
+          maxLength: 2000
+          description: Narrative description of the needle-EMG findings (insertional / spontaneous activity,
+            motor-unit morphology, recruitment).
+        carpalTunnelSyndrome:
+          type: boolean
+          description: Whether the study supports carpal tunnel syndrome (median neuropathy at the wrist).
+        peripheralNeuropathy:
+          type: boolean
+          description: Whether the study supports a peripheral neuropathy (e.g. distal symmetric polyneuropathy).
+        radiculopathy:
+          type: boolean
+          description: Whether the study supports a radiculopathy (nerve-root lesion).
+        motorNeuroneDiseaseFeatures:
+          type: boolean
+          description: Whether the study shows features of motor neurone disease / anterior horn cell
+            disease (e.g. widespread active and chronic denervation).
+        myopathy:
+          type: boolean
+          description: Whether the study supports a myopathy (primary muscle disorder).
+        neuromuscularJunctionDisorder:
+          type: boolean
+          description: Whether the study supports a neuromuscular-junction disorder (e.g. decrement on
+            repetitive stimulation).
+        normalStudy:
+          type: boolean
+          description: Whether the study is electrodiagnostically normal.
+        severity:
+          type: string
+          enum:
+          - mild
+          - moderate
+          - severe
+          - not-applicable
+          - ''
+          description: 'Overall severity of the electrodiagnostic abnormality: mild, moderate, severe,
+            not-applicable.'
+        pattern:
+          type: string
+          enum:
+          - demyelinating
+          - axonal
+          - mixed
+          - not-applicable
+          - ''
+          description: 'Predominant pathophysiological pattern: demyelinating, axonal, mixed, not-applicable.'
+        impression:
+          type: string
+          maxLength: 2000
+          description: Summary impression / conclusion answering the clinical question.
+        reportingCategory:
+          type: string
+          maxLength: 100
+          description: Free-text structured-reporting label / diagnostic category for the study (e.g.
+            an AANEM CTS severity grade).
+        recommendedFollowUp:
+          type: string
+          maxLength: 1000
+          description: Recommended follow-up study, referral, or management.
+        criticalResultCommunicated:
+          type: boolean
+          description: Whether a critical or unexpected significant result was communicated directly to
+            the referrer.
+        reportedTo:
+          type: string
+          maxLength: 500
+          description: Who the critical / urgent result was communicated to, with date and time if applicable.
     Patient:
       type: object
       properties:
@@ -2180,6 +2980,173 @@ components:
       - name
       - birthDate
       description: Patient
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Name.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        waistAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio
+            (WHR).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating waist-height ratio (WHR).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight as kg.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement.
+        waistHeightRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist-height ratio (WHR) measurement.
+        vo2Max:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: VO2 max measurement.
+      required:
+      - name
+      - birthDate
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Name.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        waistAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio
+            (WHR).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating waist-height ratio (WHR).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight as kg.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement.
+        waistHeightRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist-height ratio (WHR) measurement.
+        vo2Max:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: VO2 max measurement.
     Problem:
       type: object
       description: RFC 9457 problem details

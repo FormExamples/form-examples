@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ChildPughScoreGradeFlag'
+              $ref: '#/components/schemas/ChildPughScoreGradeFlagCreate'
       responses:
         '200':
           description: The newly created ChildPughScoreGradeFlag
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ChildPughScoreGradeFlag'
+              $ref: '#/components/schemas/ChildPughScoreGradeFlagPatch'
       responses:
         '200':
           description: The updated ChildPughScoreGradeFlag
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ChildPughScoreGradeFlag'
+              $ref: '#/components/schemas/ChildPughScoreGradeFlagCreate'
       responses:
         '200':
           description: The updated ChildPughScoreGradeFlag
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ChildPughScoreGradeRule'
+              $ref: '#/components/schemas/ChildPughScoreGradeRuleCreate'
       responses:
         '200':
           description: The newly created ChildPughScoreGradeRule
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ChildPughScoreGradeRule'
+              $ref: '#/components/schemas/ChildPughScoreGradeRulePatch'
       responses:
         '200':
           description: The updated ChildPughScoreGradeRule
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ChildPughScoreGradeRule'
+              $ref: '#/components/schemas/ChildPughScoreGradeRuleCreate'
       responses:
         '200':
           description: The updated ChildPughScoreGradeRule
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ChildPughScoreGrade'
+              $ref: '#/components/schemas/ChildPughScoreGradeCreate'
       responses:
         '200':
           description: The newly created ChildPughScoreGrade
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ChildPughScoreGrade'
+              $ref: '#/components/schemas/ChildPughScoreGradePatch'
       responses:
         '200':
           description: The updated ChildPughScoreGrade
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ChildPughScoreGrade'
+              $ref: '#/components/schemas/ChildPughScoreGradeCreate'
       responses:
         '200':
           description: The updated ChildPughScoreGrade
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ChildPughScore'
+              $ref: '#/components/schemas/ChildPughScoreCreate'
       responses:
         '200':
           description: The newly created ChildPughScore
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ChildPughScore'
+              $ref: '#/components/schemas/ChildPughScorePatch'
       responses:
         '200':
           description: The updated ChildPughScore
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ChildPughScore'
+              $ref: '#/components/schemas/ChildPughScoreCreate'
       responses:
         '200':
           description: The updated ChildPughScore
@@ -1113,7 +1113,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -1197,7 +1197,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -1244,7 +1244,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -1732,6 +1732,144 @@ components:
       description: 'Main Child-Pugh assessment record: assessment context, patient identification, and
         the five scored parameter inputs (total bilirubin, serum albumin, coagulation, ascites, hepatic
         encephalopathy).'
+    ChildPughScoreCreate:
+      type: object
+      description: Writable fields to create or replace a ChildPughScore (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being assessed (delete restricted).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the assessing clinician (optional; delete restricted).
+        clinicianName:
+          type: string
+          maxLength: 255
+          description: Name of the assessing clinician as recorded on the assessment.
+        clinicianRole:
+          type: string
+          enum:
+          - hepatologist
+          - surgeon
+          - anaesthetist
+          - physician
+          - nurse
+          - other
+          - ''
+          description: 'Role of the assessing clinician: hepatologist, surgeon, anaesthetist, physician,
+            nurse, or other.'
+        assessedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the assessment was performed.
+        careSetting:
+          type: string
+          enum:
+          - hepatology-clinic
+          - ward
+          - pre-operative
+          - intensive-care
+          - other
+          - ''
+          description: 'Care setting: hepatology-clinic, ward, pre-operative, intensive-care, or other.'
+        aetiology:
+          type: string
+          enum:
+          - alcohol
+          - viral-hepatitis
+          - nafld
+          - autoimmune
+          - cholestatic
+          - other
+          - ''
+          description: 'Aetiology of liver disease: alcohol, viral-hepatitis, nafld, autoimmune, cholestatic,
+            or other.'
+        patientIdentifier:
+          type: string
+          maxLength: 100
+          description: Local patient identifier as recorded on the assessment.
+        ageBand:
+          type: string
+          enum:
+          - 16-39
+          - 40-59
+          - 60-74
+          - 75-plus
+          - ''
+          description: 'Adult age band: 16-39, 40-59, 60-74, or 75-plus.'
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Patient sex recorded for the assessment: female, male, intersex, or unknown.'
+        totalBilirubinUmolL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Parameter 1 — measured total bilirubin in micromoles per litre (umol/L).
+        serumAlbuminGL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Parameter 2 — measured serum albumin in grams per litre (g/L).
+        inr:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Parameter 3 — International Normalised Ratio (INR); preferred coagulation measure.
+        prothrombinTimeSeconds:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Parameter 3 — prothrombin-time prolongation in seconds; fallback used when INR
+            is unavailable.
+        ascites:
+          type: string
+          enum:
+          - none
+          - mild
+          - moderate-severe
+          - ''
+          description: 'Parameter 4 — clinical ascites grade: none, mild (diuretic-responsive), or moderate-severe
+            (refractory).'
+        hepaticEncephalopathy:
+          type: string
+          enum:
+          - none
+          - grade-1-2
+          - grade-3-4
+          - ''
+          description: 'Parameter 5 — hepatic encephalopathy grade: none, grade-1-2, or grade-3-4.'
+        clinicalNote:
+          type: string
+          description: Free-text clinical note recorded with the assessment.
+      required:
+      - patientId
+      - clinicianName
+      - clinicianRole
+      - careSetting
+      - aetiology
+      - patientIdentifier
+      - ageBand
+      - sex
+      - ascites
+      - hepaticEncephalopathy
+      - clinicalNote
     ChildPughScoreGrade:
       type: object
       properties:
@@ -1826,6 +1964,86 @@ components:
       - gradedAt
       description: 'Computed Child-Pugh grading result: per-parameter points, summed total (5-15), derived
         class (A/B/C), and banded survival and surgical-risk estimates.'
+    ChildPughScoreGradeCreate:
+      type: object
+      description: Writable fields to create or replace a ChildPughScoreGrade (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        childPughScoreId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        bilirubinPoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points (1-3) awarded for parameter 1, total bilirubin.
+        albuminPoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points (1-3) awarded for parameter 2, serum albumin.
+        coagulationPoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points (1-3) awarded for parameter 3, coagulation (INR or prothrombin time).
+        ascitesPoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points (1-3) awarded for parameter 4, ascites.
+        encephalopathyPoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points (1-3) awarded for parameter 5, hepatic encephalopathy.
+        totalScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Summed Child-Pugh score across the five parameters (5-15 when complete).
+        childPughClass:
+          type: string
+          enum:
+          - A
+          - B
+          - C
+          - ''
+          description: 'Derived class: A (5-6), B (7-9), or C (10-15).'
+        oneYearSurvival:
+          type: string
+          maxLength: 20
+          description: Banded one-year survival estimate for the class (e.g. ~100%).
+        twoYearSurvival:
+          type: string
+          maxLength: 20
+          description: Banded two-year survival estimate for the class (e.g. ~85%).
+        surgicalRisk:
+          type: string
+          enum:
+          - low
+          - moderate
+          - high
+          - ''
+          description: 'Banded peri-operative risk for the class: low, moderate, or high.'
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+      required:
+      - childPughScoreId
+      - childPughClass
+      - oneYearSurvival
+      - twoYearSurvival
+      - surgicalRisk
+      - gradedAt
     ChildPughScoreGradeFlag:
       type: object
       properties:
@@ -1887,6 +2105,166 @@ components:
       - suggestedAction
       description: Red-flag issues that fire independently of the total score, with priority and a suggested
         action for the clinical team.
+    ChildPughScoreGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a ChildPughScoreGradeFlag (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        childPughScoreGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-CLASS-C-DECOMPENSATED-001).
+        category:
+          type: string
+          enum:
+          - class-c-decompensated
+          - high-surgical-risk
+          - encephalopathy
+          - refractory-ascites
+          - incomplete-assessment
+          - other
+          - ''
+          description: Flag category (see CHECK constraint for enumeration).
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "refer for transplant assessment").
+      required:
+      - childPughScoreGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    ChildPughScoreGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a ChildPughScoreGradeFlag (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        childPughScoreGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-CLASS-C-DECOMPENSATED-001).
+        category:
+          type: string
+          enum:
+          - class-c-decompensated
+          - high-surgical-risk
+          - encephalopathy
+          - refractory-ascites
+          - incomplete-assessment
+          - other
+          - ''
+          description: Flag category (see CHECK constraint for enumeration).
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "refer for transplant assessment").
+    ChildPughScoreGradePatch:
+      type: object
+      description: Partial merge-patch fields for a ChildPughScoreGrade (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        childPughScoreId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        bilirubinPoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points (1-3) awarded for parameter 1, total bilirubin.
+        albuminPoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points (1-3) awarded for parameter 2, serum albumin.
+        coagulationPoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points (1-3) awarded for parameter 3, coagulation (INR or prothrombin time).
+        ascitesPoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points (1-3) awarded for parameter 4, ascites.
+        encephalopathyPoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points (1-3) awarded for parameter 5, hepatic encephalopathy.
+        totalScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Summed Child-Pugh score across the five parameters (5-15 when complete).
+        childPughClass:
+          type: string
+          enum:
+          - A
+          - B
+          - C
+          - ''
+          description: 'Derived class: A (5-6), B (7-9), or C (10-15).'
+        oneYearSurvival:
+          type: string
+          maxLength: 20
+          description: Banded one-year survival estimate for the class (e.g. ~100%).
+        twoYearSurvival:
+          type: string
+          maxLength: 20
+          description: Banded two-year survival estimate for the class (e.g. ~85%).
+        surgicalRisk:
+          type: string
+          enum:
+          - low
+          - moderate
+          - high
+          - ''
+          description: 'Banded peri-operative risk for the class: low, moderate, or high.'
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
     ChildPughScoreGradeRule:
       type: object
       properties:
@@ -1945,6 +2323,214 @@ components:
       - description
       description: 'Audit trail of every grading rule that fired during Child-Pugh computation: parameter,
         points contributed, category, and description.'
+    ChildPughScoreGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a ChildPughScoreGradeRule (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        childPughScoreGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-BILIRUBIN-3POINT-01).
+        parameter:
+          type: string
+          enum:
+          - bilirubin
+          - albumin
+          - coagulation
+          - ascites
+          - encephalopathy
+          - class
+          description: 'Scored parameter the rule belongs to: bilirubin, albumin, coagulation, ascites,
+            encephalopathy, or class.'
+        points:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points (1-3) contributed by this rule for its parameter.
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. threshold-band, class-band).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - childPughScoreGradeId
+      - ruleId
+      - parameter
+      - category
+      - description
+    ChildPughScoreGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a ChildPughScoreGradeRule (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        childPughScoreGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-BILIRUBIN-3POINT-01).
+        parameter:
+          type: string
+          enum:
+          - bilirubin
+          - albumin
+          - coagulation
+          - ascites
+          - encephalopathy
+          - class
+          description: 'Scored parameter the rule belongs to: bilirubin, albumin, coagulation, ascites,
+            encephalopathy, or class.'
+        points:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points (1-3) contributed by this rule for its parameter.
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. threshold-band, class-band).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    ChildPughScorePatch:
+      type: object
+      description: Partial merge-patch fields for a ChildPughScore (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being assessed (delete restricted).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the assessing clinician (optional; delete restricted).
+        clinicianName:
+          type: string
+          maxLength: 255
+          description: Name of the assessing clinician as recorded on the assessment.
+        clinicianRole:
+          type: string
+          enum:
+          - hepatologist
+          - surgeon
+          - anaesthetist
+          - physician
+          - nurse
+          - other
+          - ''
+          description: 'Role of the assessing clinician: hepatologist, surgeon, anaesthetist, physician,
+            nurse, or other.'
+        assessedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the assessment was performed.
+        careSetting:
+          type: string
+          enum:
+          - hepatology-clinic
+          - ward
+          - pre-operative
+          - intensive-care
+          - other
+          - ''
+          description: 'Care setting: hepatology-clinic, ward, pre-operative, intensive-care, or other.'
+        aetiology:
+          type: string
+          enum:
+          - alcohol
+          - viral-hepatitis
+          - nafld
+          - autoimmune
+          - cholestatic
+          - other
+          - ''
+          description: 'Aetiology of liver disease: alcohol, viral-hepatitis, nafld, autoimmune, cholestatic,
+            or other.'
+        patientIdentifier:
+          type: string
+          maxLength: 100
+          description: Local patient identifier as recorded on the assessment.
+        ageBand:
+          type: string
+          enum:
+          - 16-39
+          - 40-59
+          - 60-74
+          - 75-plus
+          - ''
+          description: 'Adult age band: 16-39, 40-59, 60-74, or 75-plus.'
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Patient sex recorded for the assessment: female, male, intersex, or unknown.'
+        totalBilirubinUmolL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Parameter 1 — measured total bilirubin in micromoles per litre (umol/L).
+        serumAlbuminGL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Parameter 2 — measured serum albumin in grams per litre (g/L).
+        inr:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Parameter 3 — International Normalised Ratio (INR); preferred coagulation measure.
+        prothrombinTimeSeconds:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Parameter 3 — prothrombin-time prolongation in seconds; fallback used when INR
+            is unavailable.
+        ascites:
+          type: string
+          enum:
+          - none
+          - mild
+          - moderate-severe
+          - ''
+          description: 'Parameter 4 — clinical ascites grade: none, mild (diuretic-responsive), or moderate-severe
+            (refractory).'
+        hepaticEncephalopathy:
+          type: string
+          enum:
+          - none
+          - grade-1-2
+          - grade-3-4
+          - ''
+          description: 'Parameter 5 — hepatic encephalopathy grade: none, grade-1-2, or grade-3-4.'
+        clinicalNote:
+          type: string
+          description: Free-text clinical note recorded with the assessment.
     Clinician:
       type: object
       properties:
@@ -2022,6 +2608,129 @@ components:
       - registrationBody
       - registrationNumber
       description: Clinician identifying information for the assessing clinician.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Clinician full name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - hepatologist
+          - surgeon
+          - anaesthetist
+          - physician
+          - nurse
+          - other
+          - ''
+          description: 'Primary clinical role: hepatologist, surgeon, anaesthetist, physician, nurse,
+            or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Clinician full name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - hepatologist
+          - surgeon
+          - anaesthetist
+          - physician
+          - nurse
+          - other
+          - ''
+          description: 'Primary clinical role: hepatologist, surgeon, anaesthetist, physician, nurse,
+            or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
     Patient:
       type: object
       properties:
@@ -2121,6 +2830,173 @@ components:
       - sex
       - allergiesSummary
       description: Patient demographic information used by the Child-Pugh assessment record.
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
+      required:
+      - name
+      - birthDate
+      - sex
+      - allergiesSummary
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
     Problem:
       type: object
       description: RFC 9457 problem details

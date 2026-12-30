@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ChildSafeguardingReferralGrade"
+              $ref: "#/components/schemas/ChildSafeguardingReferralGradeCreate"
       responses:
         "200":
           description: The newly created ChildSafeguardingReferralGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ChildSafeguardingReferralGrade"
+              $ref: "#/components/schemas/ChildSafeguardingReferralGradePatch"
       responses:
         "200":
           description: The updated ChildSafeguardingReferralGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ChildSafeguardingReferralGrade"
+              $ref: "#/components/schemas/ChildSafeguardingReferralGradeCreate"
       responses:
         "200":
           description: The updated ChildSafeguardingReferralGrade
@@ -346,3 +346,72 @@ components:
         - urgency
         - graded_at
       description: "Computed grading result for a child safeguarding referral: completeness/validity status (complete/partial/incomplete), urgency classification (emergency/urgent/standard), and completeness percentage."
+    ChildSafeguardingReferralGradeCreate:
+      type: object
+      description: Writable fields to create or replace a ChildSafeguardingReferralGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        child_safeguarding_referral_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent referral (unique, 1:1).
+        status:
+          type: string
+          enum:
+            - complete
+            - partial
+            - incomplete
+            - ""
+          description: "Completeness/validity status: complete, partial, or incomplete."
+        urgency:
+          type: string
+          enum:
+            - emergency
+            - urgent
+            - standard
+            - ""
+          description: "Urgency classification: emergency (s47 + emergency services), urgent (s47 enquiry), or standard (s17 assessment). Always computed, even when the referral is incomplete."
+        completeness_percent:
+          type: [integer, 'null']
+          format: int32
+          description: "Completeness percentage (0..100): answered mandatory and recommended fields / total mandatory and recommended fields x 100."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+      required:
+        - child_safeguarding_referral_id
+        - status
+        - urgency
+        - graded_at
+    ChildSafeguardingReferralGradePatch:
+      type: object
+      description: Partial merge-patch fields for a ChildSafeguardingReferralGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        child_safeguarding_referral_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent referral (unique, 1:1).
+        status:
+          type: string
+          enum:
+            - complete
+            - partial
+            - incomplete
+            - ""
+          description: "Completeness/validity status: complete, partial, or incomplete."
+        urgency:
+          type: string
+          enum:
+            - emergency
+            - urgent
+            - standard
+            - ""
+          description: "Urgency classification: emergency (s47 + emergency services), urgent (s47 enquiry), or standard (s17 assessment). Always computed, even when the referral is incomplete."
+        completeness_percent:
+          type: [integer, 'null']
+          format: int32
+          description: "Completeness percentage (0..100): answered mandatory and recommended fields / total mandatory and recommended fields x 100."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.

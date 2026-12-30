@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/OutpatientOutcomeClinical"
+              $ref: "#/components/schemas/OutpatientOutcomeClinicalCreate"
       responses:
         "200":
           description: The newly created OutpatientOutcomeClinical
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/OutpatientOutcomeClinical"
+              $ref: "#/components/schemas/OutpatientOutcomeClinicalPatch"
       responses:
         "200":
           description: The updated OutpatientOutcomeClinical
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/OutpatientOutcomeClinical"
+              $ref: "#/components/schemas/OutpatientOutcomeClinicalCreate"
       responses:
         "200":
           description: The updated OutpatientOutcomeClinical
@@ -342,3 +342,63 @@ components:
         - treatment_delivered
         - outcome_classification
       description: "Clinician-rated clinical outcome for this encounter: presenting complaint, diagnosis, treatment, and five-level outcome classification."
+    OutpatientOutcomeClinicalCreate:
+      type: object
+      description: Writable fields to create or replace a OutpatientOutcomeClinical (server-managed id, created_at, and updated_at omitted).
+      properties:
+        outpatient_outcome_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        presenting_complaint:
+          type: string
+          description: Presenting complaint at the outpatient encounter.
+        diagnosis:
+          type: string
+          description: Diagnosis confirmed or updated at this encounter.
+        treatment_delivered:
+          type: string
+          description: Treatment, procedure, or intervention delivered at this encounter.
+        outcome_classification:
+          type: string
+          enum:
+            - resolved
+            - improved
+            - unchanged
+            - worsened
+            - died
+            - ""
+          description: "Clinician-rated outcome: resolved, improved, unchanged, worsened, died, or empty."
+      required:
+        - outpatient_outcome_id
+        - presenting_complaint
+        - diagnosis
+        - treatment_delivered
+        - outcome_classification
+    OutpatientOutcomeClinicalPatch:
+      type: object
+      description: Partial merge-patch fields for a OutpatientOutcomeClinical (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        outpatient_outcome_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        presenting_complaint:
+          type: string
+          description: Presenting complaint at the outpatient encounter.
+        diagnosis:
+          type: string
+          description: Diagnosis confirmed or updated at this encounter.
+        treatment_delivered:
+          type: string
+          description: Treatment, procedure, or intervention delivered at this encounter.
+        outcome_classification:
+          type: string
+          enum:
+            - resolved
+            - improved
+            - unchanged
+            - worsened
+            - died
+            - ""
+          description: "Clinician-rated outcome: resolved, improved, unchanged, worsened, died, or empty."

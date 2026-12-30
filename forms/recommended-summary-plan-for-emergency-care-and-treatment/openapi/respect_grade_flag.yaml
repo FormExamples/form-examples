@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/RespectGradeFlag"
+              $ref: "#/components/schemas/RespectGradeFlagCreate"
       responses:
         "200":
           description: The newly created RespectGradeFlag
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/RespectGradeFlag"
+              $ref: "#/components/schemas/RespectGradeFlagPatch"
       responses:
         "200":
           description: The updated RespectGradeFlag
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/RespectGradeFlag"
+              $ref: "#/components/schemas/RespectGradeFlagCreate"
       responses:
         "200":
           description: The updated RespectGradeFlag
@@ -356,3 +356,90 @@ components:
         - description
         - suggested_action
       description: Safety and governance flags that fire independently of the completeness status, with priority and a suggested action for the clinician or governance team.
+    RespectGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a RespectGradeFlag (server-managed id, created_at, and updated_at omitted).
+      properties:
+        respect_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flag_id:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-CPR-NOT-DOCUMENTED-001).
+        category:
+          type: string
+          enum:
+            - cpr-not-documented
+            - capacity-missing
+            - no-clinician-signature
+            - dnacpr-without-discussion
+            - review-date-passed
+            - health-summary-missing
+            - other
+            - ""
+          description: "Flag category: cpr-not-documented, capacity-missing, no-clinician-signature, dnacpr-without-discussion, review-date-passed, health-summary-missing, or other."
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Priority: low, medium, high."
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: "Suggested clinical or governance action (e.g. \"document a CPR recommendation\", \"obtain a clinician signature\")."
+      required:
+        - respect_grade_id
+        - flag_id
+        - category
+        - priority
+        - description
+        - suggested_action
+    RespectGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a RespectGradeFlag (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        respect_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flag_id:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-CPR-NOT-DOCUMENTED-001).
+        category:
+          type: string
+          enum:
+            - cpr-not-documented
+            - capacity-missing
+            - no-clinician-signature
+            - dnacpr-without-discussion
+            - review-date-passed
+            - health-summary-missing
+            - other
+            - ""
+          description: "Flag category: cpr-not-documented, capacity-missing, no-clinician-signature, dnacpr-without-discussion, review-date-passed, health-summary-missing, or other."
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Priority: low, medium, high."
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: "Suggested clinical or governance action (e.g. \"document a CPR recommendation\", \"obtain a clinician signature\")."

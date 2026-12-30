@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Assessor"
+              $ref: "#/components/schemas/AssessorCreate"
       responses:
         "200":
           description: The newly created Assessor
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Assessor"
+              $ref: "#/components/schemas/AssessorPatch"
       responses:
         "200":
           description: The updated Assessor
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Assessor"
+              $ref: "#/components/schemas/AssessorCreate"
       responses:
         "200":
           description: The updated Assessor
@@ -348,3 +348,75 @@ components:
         - state
         - role
       description: County assessing official who receives and decides the property tax exemption application.
+    AssessorCreate:
+      type: object
+      description: Writable fields to create or replace a Assessor (server-managed id, created_at, and updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Assessing official full name.
+        email:
+          type: [string, 'null']
+          description: Assessor office email address.
+        phone:
+          type: [string, 'null']
+          description: Assessor office telephone number.
+        office_name:
+          type: string
+          description: Name of the assessing office, e.g. a county assessor or appraisal district.
+        county:
+          type: string
+          description: County the office serves.
+        state:
+          type: string
+          maxLength: 2
+          description: Two-letter US state code the office is in.
+        role:
+          type: string
+          enum:
+            - assessor
+            - deputy-assessor
+            - appraiser
+            - clerk
+            - other
+            - ""
+          description: "Role of the official: assessor, deputy-assessor, appraiser, clerk, or other."
+      required:
+        - name
+        - office_name
+        - county
+        - state
+        - role
+    AssessorPatch:
+      type: object
+      description: Partial merge-patch fields for a Assessor (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Assessing official full name.
+        email:
+          type: [string, 'null']
+          description: Assessor office email address.
+        phone:
+          type: [string, 'null']
+          description: Assessor office telephone number.
+        office_name:
+          type: string
+          description: Name of the assessing office, e.g. a county assessor or appraisal district.
+        county:
+          type: string
+          description: County the office serves.
+        state:
+          type: string
+          maxLength: 2
+          description: Two-letter US state code the office is in.
+        role:
+          type: string
+          enum:
+            - assessor
+            - deputy-assessor
+            - appraiser
+            - clerk
+            - other
+            - ""
+          description: "Role of the official: assessor, deputy-assessor, appraiser, clerk, or other."

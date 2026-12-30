@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/NursingCarePlanGoal"
+              $ref: "#/components/schemas/NursingCarePlanGoalCreate"
       responses:
         "200":
           description: The newly created NursingCarePlanGoal
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/NursingCarePlanGoal"
+              $ref: "#/components/schemas/NursingCarePlanGoalPatch"
       responses:
         "200":
           description: The updated NursingCarePlanGoal
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/NursingCarePlanGoal"
+              $ref: "#/components/schemas/NursingCarePlanGoalCreate"
       responses:
         "200":
           description: The updated NursingCarePlanGoal
@@ -337,3 +337,55 @@ components:
         - goal_text
         - met
       description: SMART goals for a nursing problem; cascades from the parent problem.
+    NursingCarePlanGoalCreate:
+      type: object
+      description: Writable fields to create or replace a NursingCarePlanGoal (server-managed id, created_at, and updated_at omitted).
+      properties:
+        nursing_care_plan_problem_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent nursing problem.
+        goal_text:
+          type: string
+          description: The SMART (specific, measurable, achievable, relevant, time-bound) goal.
+        target_date:
+          type: [string, 'null']
+          format: date
+          description: Target or review date for the goal.
+        met:
+          type: string
+          enum:
+            - met
+            - partially-met
+            - not-met
+            - not-evaluated
+            - ""
+          description: "Evaluation of whether the goal was met: met, partially-met, not-met, or not-evaluated."
+      required:
+        - nursing_care_plan_problem_id
+        - goal_text
+        - met
+    NursingCarePlanGoalPatch:
+      type: object
+      description: Partial merge-patch fields for a NursingCarePlanGoal (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        nursing_care_plan_problem_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent nursing problem.
+        goal_text:
+          type: string
+          description: The SMART (specific, measurable, achievable, relevant, time-bound) goal.
+        target_date:
+          type: [string, 'null']
+          format: date
+          description: Target or review date for the goal.
+        met:
+          type: string
+          enum:
+            - met
+            - partially-met
+            - not-met
+            - not-evaluated
+            - ""
+          description: "Evaluation of whether the goal was met: met, partially-met, not-met, or not-evaluated."

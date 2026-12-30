@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Applicant"
+              $ref: "#/components/schemas/ApplicantCreate"
       responses:
         "200":
           description: The newly created Applicant
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Applicant"
+              $ref: "#/components/schemas/ApplicantPatch"
       responses:
         "200":
           description: The updated Applicant
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Applicant"
+              $ref: "#/components/schemas/ApplicantCreate"
       responses:
         "200":
           description: The updated Applicant
@@ -338,3 +338,55 @@ components:
         - postal_address_as_full_text
         - postcode
       description: Applicant who gives notice of marriage or civil partnership and submits the United Kingdom marriage certificate application, with contact details.
+    ApplicantCreate:
+      type: object
+      description: Writable fields to create or replace a Applicant (server-managed id, created_at, and updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Full name of the applicant who submits the application.
+        birth_date:
+          type: [string, 'null']
+          format: date
+          description: Date of birth of the applicant.
+        email:
+          type: string
+          description: Email address of the applicant.
+        phone:
+          type: string
+          description: Telephone number of the applicant.
+        postal_address_as_full_text:
+          type: string
+          description: Postal address of the applicant as full text; a UK contact address if the home address is overseas.
+        postcode:
+          type: string
+          description: Postcode of the applicant.
+      required:
+        - name
+        - email
+        - phone
+        - postal_address_as_full_text
+        - postcode
+    ApplicantPatch:
+      type: object
+      description: Partial merge-patch fields for a Applicant (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Full name of the applicant who submits the application.
+        birth_date:
+          type: [string, 'null']
+          format: date
+          description: Date of birth of the applicant.
+        email:
+          type: string
+          description: Email address of the applicant.
+        phone:
+          type: string
+          description: Telephone number of the applicant.
+        postal_address_as_full_text:
+          type: string
+          description: Postal address of the applicant as full text; a UK contact address if the home address is overseas.
+        postcode:
+          type: string
+          description: Postcode of the applicant.

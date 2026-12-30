@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CentorScoreForStreptococcalPharyngitis'
+              $ref: '#/components/schemas/CentorScoreForStreptococcalPharyngitisCreate'
       responses:
         '200':
           description: The newly created CentorScoreForStreptococcalPharyngitis
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CentorScoreForStreptococcalPharyngitis'
+              $ref: '#/components/schemas/CentorScoreForStreptococcalPharyngitisPatch'
       responses:
         '200':
           description: The updated CentorScoreForStreptococcalPharyngitis
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CentorScoreForStreptococcalPharyngitis'
+              $ref: '#/components/schemas/CentorScoreForStreptococcalPharyngitisCreate'
       responses:
         '200':
           description: The updated CentorScoreForStreptococcalPharyngitis
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CentorScoreForStreptococcalPharyngitisGradeFlag'
+              $ref: '#/components/schemas/CentorScoreForStreptococcalPharyngitisGradeFlagCreate'
       responses:
         '200':
           description: The newly created CentorScoreForStreptococcalPharyngitisGradeFlag
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CentorScoreForStreptococcalPharyngitisGradeFlag'
+              $ref: '#/components/schemas/CentorScoreForStreptococcalPharyngitisGradeFlagPatch'
       responses:
         '200':
           description: The updated CentorScoreForStreptococcalPharyngitisGradeFlag
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CentorScoreForStreptococcalPharyngitisGradeFlag'
+              $ref: '#/components/schemas/CentorScoreForStreptococcalPharyngitisGradeFlagCreate'
       responses:
         '200':
           description: The updated CentorScoreForStreptococcalPharyngitisGradeFlag
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CentorScoreForStreptococcalPharyngitisGradeRule'
+              $ref: '#/components/schemas/CentorScoreForStreptococcalPharyngitisGradeRuleCreate'
       responses:
         '200':
           description: The newly created CentorScoreForStreptococcalPharyngitisGradeRule
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CentorScoreForStreptococcalPharyngitisGradeRule'
+              $ref: '#/components/schemas/CentorScoreForStreptococcalPharyngitisGradeRulePatch'
       responses:
         '200':
           description: The updated CentorScoreForStreptococcalPharyngitisGradeRule
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CentorScoreForStreptococcalPharyngitisGradeRule'
+              $ref: '#/components/schemas/CentorScoreForStreptococcalPharyngitisGradeRuleCreate'
       responses:
         '200':
           description: The updated CentorScoreForStreptococcalPharyngitisGradeRule
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CentorScoreForStreptococcalPharyngitisGrade'
+              $ref: '#/components/schemas/CentorScoreForStreptococcalPharyngitisGradeCreate'
       responses:
         '200':
           description: The newly created CentorScoreForStreptococcalPharyngitisGrade
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CentorScoreForStreptococcalPharyngitisGrade'
+              $ref: '#/components/schemas/CentorScoreForStreptococcalPharyngitisGradePatch'
       responses:
         '200':
           description: The updated CentorScoreForStreptococcalPharyngitisGrade
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CentorScoreForStreptococcalPharyngitisGrade'
+              $ref: '#/components/schemas/CentorScoreForStreptococcalPharyngitisGradeCreate'
       responses:
         '200':
           description: The updated CentorScoreForStreptococcalPharyngitisGrade
@@ -1113,7 +1113,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -1197,7 +1197,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -1244,7 +1244,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -1753,6 +1753,165 @@ components:
       description: 'Main Centor score assessment record: assessment context, patient identification, the
         four Centor criterion inputs, the optional measured temperature, the patient age driving the McIsaac
         modifier, and the airway / quinsy red-flag inputs.'
+    CentorScoreForStreptococcalPharyngitisCreate:
+      type: object
+      description: Writable fields to create or replace a CentorScoreForStreptococcalPharyngitis (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being assessed (delete restricted).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the assessing clinician (optional; delete restricted).
+        clinicianName:
+          type: string
+          maxLength: 255
+          description: Name of the assessing clinician as recorded on the assessment.
+        clinicianRole:
+          type: string
+          enum:
+          - gp
+          - nurse-practitioner
+          - pharmacist
+          - other
+          - ''
+          description: 'Role of the assessing clinician: gp, nurse-practitioner, pharmacist, or other.'
+        assessedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the assessment was performed.
+        careSetting:
+          type: string
+          enum:
+          - general-practice
+          - urgent-care
+          - pharmacy
+          - emergency-department
+          - other
+          - ''
+          description: 'Care setting: general-practice, urgent-care, pharmacy, emergency-department, or
+            other.'
+        patientIdentifier:
+          type: string
+          maxLength: 100
+          description: Local patient identifier as recorded on the assessment.
+        ageYears:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Patient age in whole years; drives the McIsaac age modifier (+1 ages 3-14, 0 ages
+            15-44, -1 ages 45+). Null raises a data-completeness flag and applies a modifier of 0.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Patient sex recorded for the assessment: female, male, intersex, or unknown.'
+        tonsillarExudate:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Centor criterion 1 — tonsillar exudate or swelling present: yes scores 1 point.'
+        tenderAnteriorCervicalNodes:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Centor criterion 2 — tender anterior cervical lymphadenopathy present: yes scores
+            1 point.'
+        feverOver38:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Centor criterion 3 — temperature > 38 C or a history of fever: yes scores 1 point
+            (also set when measured_temperature_celsius exceeds 38).'
+        measuredTemperatureCelsius:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Optional measured temperature in degrees Celsius; a value above 38.0 sets the fever
+            criterion.
+        absenceOfCough:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Centor criterion 4 — cough absent: yes (cough absent) scores 1 point.'
+        stridorOrBreathingDifficulty:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Red-flag input — stridor or difficulty breathing (airway compromise): yes.'
+        droolingOrCannotSwallow:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Red-flag input — drooling or inability to swallow (airway / peritonsillar abscess):
+            yes.'
+        trismus:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Red-flag input — trismus (peritonsillar abscess / quinsy): yes.'
+        muffledVoice:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Red-flag input — muffled ("hot potato") voice (peritonsillar abscess / quinsy):
+            yes.'
+        unilateralNeckSwelling:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Red-flag input — unilateral neck swelling (peritonsillar abscess / quinsy): yes.'
+        clinicalNote:
+          type: string
+          description: Free-text clinical note recorded with the assessment.
+      required:
+      - patientId
+      - clinicianName
+      - clinicianRole
+      - careSetting
+      - patientIdentifier
+      - sex
+      - tonsillarExudate
+      - tenderAnteriorCervicalNodes
+      - feverOver38
+      - absenceOfCough
+      - stridorOrBreathingDifficulty
+      - droolingOrCannotSwallow
+      - trismus
+      - muffledVoice
+      - unilateralNeckSwelling
+      - clinicalNote
     CentorScoreForStreptococcalPharyngitisGrade:
       type: object
       properties:
@@ -1814,6 +1973,53 @@ components:
       - gradedAt
       description: 'Computed Centor / McIsaac grading result: raw Centor total (0-4), age modifier (-1..+1),
         modified McIsaac score (-1..5), derived risk band, and management guidance.'
+    CentorScoreForStreptococcalPharyngitisGradeCreate:
+      type: object
+      description: Writable fields to create or replace a CentorScoreForStreptococcalPharyngitisGrade
+        (server-managed id, created_at, and updated_at omitted).
+      properties:
+        centorScoreForStreptococcalPharyngitisId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        centorScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Raw Centor total across the four criteria (0-4 when complete).
+        ageModifier:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'McIsaac age modifier: +1 for ages 3-14, 0 for ages 15-44, -1 for ages 45+.'
+        mcisaacScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Modified McIsaac score: Centor total plus age modifier (-1..5).'
+        riskBand:
+          type: string
+          enum:
+          - low
+          - moderate
+          - high
+          - ''
+          description: 'Derived risk band from the McIsaac score: low (<=1), moderate (2-3), or high (4-5).'
+        management:
+          type: string
+          description: Free-text testing / antibiotic management guidance for the derived band.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+      required:
+      - centorScoreForStreptococcalPharyngitisId
+      - riskBand
+      - management
+      - gradedAt
     CentorScoreForStreptococcalPharyngitisGradeFlag:
       type: object
       properties:
@@ -1882,6 +2088,149 @@ components:
       - suggestedAction
       description: Red-flag issues that fire independently of the total score, with priority and a suggested
         action for the clinical team.
+    CentorScoreForStreptococcalPharyngitisGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a CentorScoreForStreptococcalPharyngitisGradeFlag
+        (server-managed id, created_at, and updated_at omitted).
+      properties:
+        centorScoreForStreptococcalPharyngitisGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-AIRWAY-RED-FLAG-001).
+        category:
+          type: string
+          enum:
+          - airway-red-flag
+          - quinsy
+          - test-or-antibiotic
+          - stewardship
+          - incomplete
+          - antibiotic-consideration
+          - testing-consideration
+          - antimicrobial-stewardship
+          - incomplete-assessment
+          - out-of-scope
+          - other
+          - ''
+          description: 'Flag category: airway-red-flag, quinsy, test-or-antibiotic, stewardship, incomplete,
+            antibiotic-consideration, testing-consideration, antimicrobial-stewardship, incomplete-assessment,
+            out-of-scope, or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "arrange urgent same-day assessment").
+      required:
+      - centorScoreForStreptococcalPharyngitisGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    CentorScoreForStreptococcalPharyngitisGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a CentorScoreForStreptococcalPharyngitisGradeFlag (omitted
+        fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        centorScoreForStreptococcalPharyngitisGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-AIRWAY-RED-FLAG-001).
+        category:
+          type: string
+          enum:
+          - airway-red-flag
+          - quinsy
+          - test-or-antibiotic
+          - stewardship
+          - incomplete
+          - antibiotic-consideration
+          - testing-consideration
+          - antimicrobial-stewardship
+          - incomplete-assessment
+          - out-of-scope
+          - other
+          - ''
+          description: 'Flag category: airway-red-flag, quinsy, test-or-antibiotic, stewardship, incomplete,
+            antibiotic-consideration, testing-consideration, antimicrobial-stewardship, incomplete-assessment,
+            out-of-scope, or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "arrange urgent same-day assessment").
+    CentorScoreForStreptococcalPharyngitisGradePatch:
+      type: object
+      description: Partial merge-patch fields for a CentorScoreForStreptococcalPharyngitisGrade (omitted
+        fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        centorScoreForStreptococcalPharyngitisId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        centorScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Raw Centor total across the four criteria (0-4 when complete).
+        ageModifier:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'McIsaac age modifier: +1 for ages 3-14, 0 for ages 15-44, -1 for ages 45+.'
+        mcisaacScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Modified McIsaac score: Centor total plus age modifier (-1..5).'
+        riskBand:
+          type: string
+          enum:
+          - low
+          - moderate
+          - high
+          - ''
+          description: 'Derived risk band from the McIsaac score: low (<=1), moderate (2-3), or high (4-5).'
+        management:
+          type: string
+          description: Free-text testing / antibiotic management guidance for the derived band.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
     CentorScoreForStreptococcalPharyngitisGradeRule:
       type: object
       properties:
@@ -1940,6 +2289,230 @@ components:
       - description
       description: 'Audit trail of every grading rule that fired during Centor / McIsaac computation:
         criterion, points contributed, category, and description.'
+    CentorScoreForStreptococcalPharyngitisGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a CentorScoreForStreptococcalPharyngitisGradeRule
+        (server-managed id, created_at, and updated_at omitted).
+      properties:
+        centorScoreForStreptococcalPharyngitisGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-FEVER-01).
+        criterion:
+          type: string
+          enum:
+          - tonsillar-exudate
+          - tender-nodes
+          - fever
+          - cough-absent
+          - age-modifier
+          - band
+          description: 'Scored criterion the rule belongs to: tonsillar-exudate, tender-nodes, fever,
+            cough-absent, age-modifier, or band.'
+        points:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points contributed by this rule (0 or 1 per criterion; -1..+1 for the age modifier).
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. criterion-point, age-band, risk-band).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - centorScoreForStreptococcalPharyngitisGradeId
+      - ruleId
+      - criterion
+      - category
+      - description
+    CentorScoreForStreptococcalPharyngitisGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a CentorScoreForStreptococcalPharyngitisGradeRule (omitted
+        fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        centorScoreForStreptococcalPharyngitisGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-FEVER-01).
+        criterion:
+          type: string
+          enum:
+          - tonsillar-exudate
+          - tender-nodes
+          - fever
+          - cough-absent
+          - age-modifier
+          - band
+          description: 'Scored criterion the rule belongs to: tonsillar-exudate, tender-nodes, fever,
+            cough-absent, age-modifier, or band.'
+        points:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points contributed by this rule (0 or 1 per criterion; -1..+1 for the age modifier).
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. criterion-point, age-band, risk-band).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    CentorScoreForStreptococcalPharyngitisPatch:
+      type: object
+      description: Partial merge-patch fields for a CentorScoreForStreptococcalPharyngitis (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being assessed (delete restricted).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the assessing clinician (optional; delete restricted).
+        clinicianName:
+          type: string
+          maxLength: 255
+          description: Name of the assessing clinician as recorded on the assessment.
+        clinicianRole:
+          type: string
+          enum:
+          - gp
+          - nurse-practitioner
+          - pharmacist
+          - other
+          - ''
+          description: 'Role of the assessing clinician: gp, nurse-practitioner, pharmacist, or other.'
+        assessedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the assessment was performed.
+        careSetting:
+          type: string
+          enum:
+          - general-practice
+          - urgent-care
+          - pharmacy
+          - emergency-department
+          - other
+          - ''
+          description: 'Care setting: general-practice, urgent-care, pharmacy, emergency-department, or
+            other.'
+        patientIdentifier:
+          type: string
+          maxLength: 100
+          description: Local patient identifier as recorded on the assessment.
+        ageYears:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Patient age in whole years; drives the McIsaac age modifier (+1 ages 3-14, 0 ages
+            15-44, -1 ages 45+). Null raises a data-completeness flag and applies a modifier of 0.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Patient sex recorded for the assessment: female, male, intersex, or unknown.'
+        tonsillarExudate:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Centor criterion 1 — tonsillar exudate or swelling present: yes scores 1 point.'
+        tenderAnteriorCervicalNodes:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Centor criterion 2 — tender anterior cervical lymphadenopathy present: yes scores
+            1 point.'
+        feverOver38:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Centor criterion 3 — temperature > 38 C or a history of fever: yes scores 1 point
+            (also set when measured_temperature_celsius exceeds 38).'
+        measuredTemperatureCelsius:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Optional measured temperature in degrees Celsius; a value above 38.0 sets the fever
+            criterion.
+        absenceOfCough:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Centor criterion 4 — cough absent: yes (cough absent) scores 1 point.'
+        stridorOrBreathingDifficulty:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Red-flag input — stridor or difficulty breathing (airway compromise): yes.'
+        droolingOrCannotSwallow:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Red-flag input — drooling or inability to swallow (airway / peritonsillar abscess):
+            yes.'
+        trismus:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Red-flag input — trismus (peritonsillar abscess / quinsy): yes.'
+        muffledVoice:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Red-flag input — muffled ("hot potato") voice (peritonsillar abscess / quinsy):
+            yes.'
+        unilateralNeckSwelling:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Red-flag input — unilateral neck swelling (peritonsillar abscess / quinsy): yes.'
+        clinicalNote:
+          type: string
+          description: Free-text clinical note recorded with the assessment.
     Clinician:
       type: object
       properties:
@@ -2014,6 +2587,123 @@ components:
       - registrationBody
       - registrationNumber
       description: Clinician identifying information for the assessing clinician.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Clinician full name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - gp
+          - nurse-practitioner
+          - pharmacist
+          - other
+          - ''
+          description: 'Primary clinical role: gp, nurse-practitioner, pharmacist, or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Clinician full name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - gp
+          - nurse-practitioner
+          - pharmacist
+          - other
+          - ''
+          description: 'Primary clinical role: gp, nurse-practitioner, pharmacist, or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
     Patient:
       type: object
       properties:
@@ -2113,6 +2803,173 @@ components:
       - sex
       - allergiesSummary
       description: Patient demographic information used by the Centor score assessment record.
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
+      required:
+      - name
+      - birthDate
+      - sex
+      - allergiesSummary
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
     Problem:
       type: object
       description: RFC 9457 problem details

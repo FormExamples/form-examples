@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/WardRoundNoteGrade"
+              $ref: "#/components/schemas/WardRoundNoteGradeCreate"
       responses:
         "200":
           description: The newly created WardRoundNoteGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/WardRoundNoteGrade"
+              $ref: "#/components/schemas/WardRoundNoteGradePatch"
       responses:
         "200":
           description: The updated WardRoundNoteGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/WardRoundNoteGrade"
+              $ref: "#/components/schemas/WardRoundNoteGradeCreate"
       responses:
         "200":
           description: The updated WardRoundNoteGrade
@@ -401,3 +401,175 @@ components:
         - escalation_documented
         - graded_at
       description: "Computed documentation-completeness grading result for a ward-round note: status (complete/partial/incomplete), completeness percentage over the eight required components, and per-component presence flags."
+    WardRoundNoteGradeCreate:
+      type: object
+      description: Writable fields to create or replace a WardRoundNoteGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        ward_round_note_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent ward-round note (unique, 1:1).
+        status:
+          type: string
+          enum:
+            - complete
+            - partial
+            - incomplete
+            - ""
+          description: "Completeness status: complete, partial, or incomplete."
+        completeness_percent:
+          type: [integer, 'null']
+          format: int32
+          description: "Completeness percentage (0..100): documented required components / 8 x 100."
+        header_documented:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the header component is documented (yes/no).
+        problems_documented:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the problems component is documented (yes/no).
+        examination_documented:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the examination component is documented (yes/no).
+        investigations_documented:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the investigations component is documented (yes/no).
+        vte_documented:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the VTE component is documented (yes/no).
+        medication_documented:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the medication component is documented (yes/no).
+        plan_documented:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the plan component is documented (yes/no).
+        escalation_documented:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the escalation component is documented (yes/no).
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+      required:
+        - ward_round_note_id
+        - status
+        - header_documented
+        - problems_documented
+        - examination_documented
+        - investigations_documented
+        - vte_documented
+        - medication_documented
+        - plan_documented
+        - escalation_documented
+        - graded_at
+    WardRoundNoteGradePatch:
+      type: object
+      description: Partial merge-patch fields for a WardRoundNoteGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        ward_round_note_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent ward-round note (unique, 1:1).
+        status:
+          type: string
+          enum:
+            - complete
+            - partial
+            - incomplete
+            - ""
+          description: "Completeness status: complete, partial, or incomplete."
+        completeness_percent:
+          type: [integer, 'null']
+          format: int32
+          description: "Completeness percentage (0..100): documented required components / 8 x 100."
+        header_documented:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the header component is documented (yes/no).
+        problems_documented:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the problems component is documented (yes/no).
+        examination_documented:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the examination component is documented (yes/no).
+        investigations_documented:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the investigations component is documented (yes/no).
+        vte_documented:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the VTE component is documented (yes/no).
+        medication_documented:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the medication component is documented (yes/no).
+        plan_documented:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the plan component is documented (yes/no).
+        escalation_documented:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the escalation component is documented (yes/no).
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.

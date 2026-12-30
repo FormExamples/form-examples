@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentSurgeryItem"
+              $ref: "#/components/schemas/AssessmentSurgeryItemCreate"
       responses:
         "200":
           description: The newly created AssessmentSurgeryItem
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentSurgeryItem"
+              $ref: "#/components/schemas/AssessmentSurgeryItemPatch"
       responses:
         "200":
           description: The updated AssessmentSurgeryItem
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentSurgeryItem"
+              $ref: "#/components/schemas/AssessmentSurgeryItemCreate"
       responses:
         "200":
           description: The updated AssessmentSurgeryItem
@@ -357,3 +357,91 @@ components:
         - outcome_details
         - sort_order
       description: Individual previous orthopedic surgery entry with procedure, date, and outcome.
+    AssessmentSurgeryItemCreate:
+      type: object
+      description: Writable fields to create or replace a AssessmentSurgeryItem (server-managed id, created_at, and updated_at omitted).
+      properties:
+        surgical_history_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment_surgical_history table.
+        procedure_name:
+          type: string
+          maxLength: 255
+          description: Name of the surgical procedure.
+        date_performed:
+          type: [string, 'null']
+          format: date
+          description: Date the surgery was performed.
+        surgeon:
+          type: string
+          maxLength: 255
+          description: Name of the operating surgeon.
+        hospital:
+          type: string
+          maxLength: 255
+          description: Hospital where the surgery was performed.
+        outcome:
+          type: string
+          enum:
+            - good
+            - fair
+            - poor
+            - complication
+            - ""
+          description: "Outcome of the surgery: good, fair, poor, complication, or empty."
+        outcome_details:
+          type: string
+          description: Details of the surgical outcome.
+        sort_order:
+          type: integer
+          format: int32
+          description: Display order of the item within the list.
+      required:
+        - surgical_history_id
+        - procedure_name
+        - surgeon
+        - hospital
+        - outcome
+        - outcome_details
+        - sort_order
+    AssessmentSurgeryItemPatch:
+      type: object
+      description: Partial merge-patch fields for a AssessmentSurgeryItem (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        surgical_history_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment_surgical_history table.
+        procedure_name:
+          type: string
+          maxLength: 255
+          description: Name of the surgical procedure.
+        date_performed:
+          type: [string, 'null']
+          format: date
+          description: Date the surgery was performed.
+        surgeon:
+          type: string
+          maxLength: 255
+          description: Name of the operating surgeon.
+        hospital:
+          type: string
+          maxLength: 255
+          description: Hospital where the surgery was performed.
+        outcome:
+          type: string
+          enum:
+            - good
+            - fair
+            - poor
+            - complication
+            - ""
+          description: "Outcome of the surgery: good, fair, poor, complication, or empty."
+        outcome_details:
+          type: string
+          description: Details of the surgical outcome.
+        sort_order:
+          type: integer
+          format: int32
+          description: Display order of the item within the list.

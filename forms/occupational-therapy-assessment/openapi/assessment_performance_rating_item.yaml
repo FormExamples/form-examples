@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentPerformanceRatingItem"
+              $ref: "#/components/schemas/AssessmentPerformanceRatingItemCreate"
       responses:
         "200":
           description: The newly created AssessmentPerformanceRatingItem
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentPerformanceRatingItem"
+              $ref: "#/components/schemas/AssessmentPerformanceRatingItemPatch"
       responses:
         "200":
           description: The updated AssessmentPerformanceRatingItem
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentPerformanceRatingItem"
+              $ref: "#/components/schemas/AssessmentPerformanceRatingItemCreate"
       responses:
         "200":
           description: The updated AssessmentPerformanceRatingItem
@@ -346,3 +346,72 @@ components:
         - domain
         - sort_order
       description: Individual COPM performance rating for a specific occupational issue identified by the patient.
+    AssessmentPerformanceRatingItemCreate:
+      type: object
+      description: Writable fields to create or replace a AssessmentPerformanceRatingItem (server-managed id, created_at, and updated_at omitted).
+      properties:
+        performance_ratings_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment_performance_ratings table.
+        occupational_issue:
+          type: string
+          maxLength: 255
+          description: Description of the specific occupational performance issue.
+        domain:
+          type: string
+          enum:
+            - self-care
+            - productivity
+            - leisure
+            - ""
+          description: "COPM domain: self-care, productivity, leisure, or empty."
+        importance_score:
+          type: [integer, 'null']
+          format: int32
+          description: Patient-rated importance of this issue (1 = not important, 10 = extremely important).
+        performance_score:
+          type: [integer, 'null']
+          format: int32
+          description: Patient-rated performance score (1 = not able, 10 = able to do extremely well).
+        sort_order:
+          type: integer
+          format: int32
+          description: Display order of the item within the list.
+      required:
+        - performance_ratings_id
+        - occupational_issue
+        - domain
+        - sort_order
+    AssessmentPerformanceRatingItemPatch:
+      type: object
+      description: Partial merge-patch fields for a AssessmentPerformanceRatingItem (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        performance_ratings_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment_performance_ratings table.
+        occupational_issue:
+          type: string
+          maxLength: 255
+          description: Description of the specific occupational performance issue.
+        domain:
+          type: string
+          enum:
+            - self-care
+            - productivity
+            - leisure
+            - ""
+          description: "COPM domain: self-care, productivity, leisure, or empty."
+        importance_score:
+          type: [integer, 'null']
+          format: int32
+          description: Patient-rated importance of this issue (1 = not important, 10 = extremely important).
+        performance_score:
+          type: [integer, 'null']
+          format: int32
+          description: Patient-rated performance score (1 = not able, 10 = able to do extremely well).
+        sort_order:
+          type: integer
+          format: int32
+          description: Display order of the item within the list.

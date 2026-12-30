@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicalFitNote"
+              $ref: "#/components/schemas/MedicalFitNoteCreate"
       responses:
         "200":
           description: The newly created MedicalFitNote
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicalFitNote"
+              $ref: "#/components/schemas/MedicalFitNotePatch"
       responses:
         "200":
           description: The updated MedicalFitNote
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicalFitNote"
+              $ref: "#/components/schemas/MedicalFitNoteCreate"
       responses:
         "200":
           description: The updated MedicalFitNote
@@ -445,3 +445,258 @@ components:
         - employee_consent_to_share
         - clinician_declaration
       description: Medical fit note.
+    MedicalFitNoteCreate:
+      type: object
+      description: Writable fields to create or replace a MedicalFitNote (server-managed id, created_at, and updated_at omitted).
+      properties:
+        employee_id:
+          type: string
+          format: uuid
+          description: Foreign key to the employee table.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the clinician table.
+        status:
+          type: string
+          enum:
+            - draft
+            - signed
+            - issued
+            - cancelled
+          description: Lifecycle status of this row.
+        assessment_date:
+          type: [string, 'null']
+          format: date
+          description: Assessment date.
+        assessment_method:
+          type: string
+          enum:
+            - face-to-face
+            - video
+            - telephone
+            - records-review
+            - ""
+          description: "Assessment method. One of: face-to-face, video, telephone, records-review."
+        diagnosis_primary:
+          type: string
+          maxLength: 255
+          description: Diagnosis primary.
+        diagnosis_additional:
+          type: string
+          maxLength: 500
+          description: Diagnosis additional.
+        fitness_advice:
+          type: string
+          enum:
+            - not-fit-for-work
+            - may-be-fit-for-work
+            - ""
+          description: "Fitness advice. One of: not-fit-for-work, may-be-fit-for-work."
+        period_from:
+          type: [string, 'null']
+          format: date
+          description: Period from.
+        period_to:
+          type: [string, 'null']
+          format: date
+          description: Period to.
+        period_duration_days:
+          type: [integer, 'null']
+          format: int32
+          description: Period duration days.
+        reassessment_required:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Reassessment required. One of: yes, no."
+        adjustment_phased_return:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Adjustment phased return. One of: yes, no."
+        adjustment_altered_hours:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Adjustment altered hours. One of: yes, no."
+        adjustment_amended_duties:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Adjustment amended duties. One of: yes, no."
+        adjustment_workplace_adaptations:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Adjustment workplace adaptations. One of: yes, no."
+        functional_effects:
+          type: string
+          description: Functional effects.
+        comments:
+          type: string
+          description: Comments.
+        employee_consent_to_share:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Employee consent to share. One of: yes, no."
+        clinician_declaration:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Clinician declaration. One of: yes, no."
+        signed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Signed at.
+      required:
+        - employee_id
+        - clinician_id
+        - status
+        - assessment_method
+        - diagnosis_primary
+        - diagnosis_additional
+        - fitness_advice
+        - reassessment_required
+        - adjustment_phased_return
+        - adjustment_altered_hours
+        - adjustment_amended_duties
+        - adjustment_workplace_adaptations
+        - functional_effects
+        - comments
+        - employee_consent_to_share
+        - clinician_declaration
+    MedicalFitNotePatch:
+      type: object
+      description: Partial merge-patch fields for a MedicalFitNote (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        employee_id:
+          type: string
+          format: uuid
+          description: Foreign key to the employee table.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the clinician table.
+        status:
+          type: string
+          enum:
+            - draft
+            - signed
+            - issued
+            - cancelled
+          description: Lifecycle status of this row.
+        assessment_date:
+          type: [string, 'null']
+          format: date
+          description: Assessment date.
+        assessment_method:
+          type: string
+          enum:
+            - face-to-face
+            - video
+            - telephone
+            - records-review
+            - ""
+          description: "Assessment method. One of: face-to-face, video, telephone, records-review."
+        diagnosis_primary:
+          type: string
+          maxLength: 255
+          description: Diagnosis primary.
+        diagnosis_additional:
+          type: string
+          maxLength: 500
+          description: Diagnosis additional.
+        fitness_advice:
+          type: string
+          enum:
+            - not-fit-for-work
+            - may-be-fit-for-work
+            - ""
+          description: "Fitness advice. One of: not-fit-for-work, may-be-fit-for-work."
+        period_from:
+          type: [string, 'null']
+          format: date
+          description: Period from.
+        period_to:
+          type: [string, 'null']
+          format: date
+          description: Period to.
+        period_duration_days:
+          type: [integer, 'null']
+          format: int32
+          description: Period duration days.
+        reassessment_required:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Reassessment required. One of: yes, no."
+        adjustment_phased_return:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Adjustment phased return. One of: yes, no."
+        adjustment_altered_hours:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Adjustment altered hours. One of: yes, no."
+        adjustment_amended_duties:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Adjustment amended duties. One of: yes, no."
+        adjustment_workplace_adaptations:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Adjustment workplace adaptations. One of: yes, no."
+        functional_effects:
+          type: string
+          description: Functional effects.
+        comments:
+          type: string
+          description: Comments.
+        employee_consent_to_share:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Employee consent to share. One of: yes, no."
+        clinician_declaration:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Clinician declaration. One of: yes, no."
+        signed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Signed at.

@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalOperationNoteComplication'
+              $ref: '#/components/schemas/MedicalOperationNoteComplicationCreate'
       responses:
         '200':
           description: The newly created MedicalOperationNoteComplication
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalOperationNoteComplication'
+              $ref: '#/components/schemas/MedicalOperationNoteComplicationPatch'
       responses:
         '200':
           description: The updated MedicalOperationNoteComplication
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalOperationNoteComplication'
+              $ref: '#/components/schemas/MedicalOperationNoteComplicationCreate'
       responses:
         '200':
           description: The updated MedicalOperationNoteComplication
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalOperationNoteDrain'
+              $ref: '#/components/schemas/MedicalOperationNoteDrainCreate'
       responses:
         '200':
           description: The newly created MedicalOperationNoteDrain
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalOperationNoteDrain'
+              $ref: '#/components/schemas/MedicalOperationNoteDrainPatch'
       responses:
         '200':
           description: The updated MedicalOperationNoteDrain
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalOperationNoteDrain'
+              $ref: '#/components/schemas/MedicalOperationNoteDrainCreate'
       responses:
         '200':
           description: The updated MedicalOperationNoteDrain
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalOperationNoteGradeFlag'
+              $ref: '#/components/schemas/MedicalOperationNoteGradeFlagCreate'
       responses:
         '200':
           description: The newly created MedicalOperationNoteGradeFlag
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalOperationNoteGradeFlag'
+              $ref: '#/components/schemas/MedicalOperationNoteGradeFlagPatch'
       responses:
         '200':
           description: The updated MedicalOperationNoteGradeFlag
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalOperationNoteGradeFlag'
+              $ref: '#/components/schemas/MedicalOperationNoteGradeFlagCreate'
       responses:
         '200':
           description: The updated MedicalOperationNoteGradeFlag
@@ -1113,7 +1113,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalOperationNoteGradeRule'
+              $ref: '#/components/schemas/MedicalOperationNoteGradeRuleCreate'
       responses:
         '200':
           description: The newly created MedicalOperationNoteGradeRule
@@ -1197,7 +1197,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalOperationNoteGradeRule'
+              $ref: '#/components/schemas/MedicalOperationNoteGradeRulePatch'
       responses:
         '200':
           description: The updated MedicalOperationNoteGradeRule
@@ -1244,7 +1244,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalOperationNoteGradeRule'
+              $ref: '#/components/schemas/MedicalOperationNoteGradeRuleCreate'
       responses:
         '200':
           description: The updated MedicalOperationNoteGradeRule
@@ -1371,7 +1371,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalOperationNoteGrade'
+              $ref: '#/components/schemas/MedicalOperationNoteGradeCreate'
       responses:
         '200':
           description: The newly created MedicalOperationNoteGrade
@@ -1455,7 +1455,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalOperationNoteGrade'
+              $ref: '#/components/schemas/MedicalOperationNoteGradePatch'
       responses:
         '200':
           description: The updated MedicalOperationNoteGrade
@@ -1502,7 +1502,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalOperationNoteGrade'
+              $ref: '#/components/schemas/MedicalOperationNoteGradeCreate'
       responses:
         '200':
           description: The updated MedicalOperationNoteGrade
@@ -1629,7 +1629,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalOperationNoteImplant'
+              $ref: '#/components/schemas/MedicalOperationNoteImplantCreate'
       responses:
         '200':
           description: The newly created MedicalOperationNoteImplant
@@ -1713,7 +1713,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalOperationNoteImplant'
+              $ref: '#/components/schemas/MedicalOperationNoteImplantPatch'
       responses:
         '200':
           description: The updated MedicalOperationNoteImplant
@@ -1760,7 +1760,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalOperationNoteImplant'
+              $ref: '#/components/schemas/MedicalOperationNoteImplantCreate'
       responses:
         '200':
           description: The updated MedicalOperationNoteImplant
@@ -1887,7 +1887,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalOperationNoteProcedure'
+              $ref: '#/components/schemas/MedicalOperationNoteProcedureCreate'
       responses:
         '200':
           description: The newly created MedicalOperationNoteProcedure
@@ -1971,7 +1971,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalOperationNoteProcedure'
+              $ref: '#/components/schemas/MedicalOperationNoteProcedurePatch'
       responses:
         '200':
           description: The updated MedicalOperationNoteProcedure
@@ -2018,7 +2018,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalOperationNoteProcedure'
+              $ref: '#/components/schemas/MedicalOperationNoteProcedureCreate'
       responses:
         '200':
           description: The updated MedicalOperationNoteProcedure
@@ -2145,7 +2145,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalOperationNoteSpecimen'
+              $ref: '#/components/schemas/MedicalOperationNoteSpecimenCreate'
       responses:
         '200':
           description: The newly created MedicalOperationNoteSpecimen
@@ -2229,7 +2229,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalOperationNoteSpecimen'
+              $ref: '#/components/schemas/MedicalOperationNoteSpecimenPatch'
       responses:
         '200':
           description: The updated MedicalOperationNoteSpecimen
@@ -2276,7 +2276,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalOperationNoteSpecimen'
+              $ref: '#/components/schemas/MedicalOperationNoteSpecimenCreate'
       responses:
         '200':
           description: The updated MedicalOperationNoteSpecimen
@@ -2403,7 +2403,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalOperationNoteStep'
+              $ref: '#/components/schemas/MedicalOperationNoteStepCreate'
       responses:
         '200':
           description: The newly created MedicalOperationNoteStep
@@ -2487,7 +2487,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalOperationNoteStep'
+              $ref: '#/components/schemas/MedicalOperationNoteStepPatch'
       responses:
         '200':
           description: The updated MedicalOperationNoteStep
@@ -2534,7 +2534,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalOperationNoteStep'
+              $ref: '#/components/schemas/MedicalOperationNoteStepCreate'
       responses:
         '200':
           description: The updated MedicalOperationNoteStep
@@ -2661,7 +2661,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalOperationNoteTeamMember'
+              $ref: '#/components/schemas/MedicalOperationNoteTeamMemberCreate'
       responses:
         '200':
           description: The newly created MedicalOperationNoteTeamMember
@@ -2745,7 +2745,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalOperationNoteTeamMember'
+              $ref: '#/components/schemas/MedicalOperationNoteTeamMemberPatch'
       responses:
         '200':
           description: The updated MedicalOperationNoteTeamMember
@@ -2792,7 +2792,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalOperationNoteTeamMember'
+              $ref: '#/components/schemas/MedicalOperationNoteTeamMemberCreate'
       responses:
         '200':
           description: The updated MedicalOperationNoteTeamMember
@@ -2919,7 +2919,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalOperationNote'
+              $ref: '#/components/schemas/MedicalOperationNoteCreate'
       responses:
         '200':
           description: The newly created MedicalOperationNote
@@ -3003,7 +3003,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalOperationNote'
+              $ref: '#/components/schemas/MedicalOperationNotePatch'
       responses:
         '200':
           description: The updated MedicalOperationNote
@@ -3050,7 +3050,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalOperationNote'
+              $ref: '#/components/schemas/MedicalOperationNoteCreate'
       responses:
         '200':
           description: The updated MedicalOperationNote
@@ -3190,7 +3190,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -3274,7 +3274,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -3321,7 +3321,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -3468,6 +3468,141 @@ components:
       - registrationBody
       - registrationNumber
       description: Clinician identifying information for members of the operating team.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Clinician full name as recorded in the rota.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - consultant-surgeon
+          - surgical-registrar
+          - foundation-trainee
+          - consultant-anaesthetist
+          - anaesthetic-registrar
+          - odp
+          - scrub-nurse
+          - circulating-nurse
+          - theatre-coordinator
+          - medical-student
+          - other
+          - ''
+          description: 'Primary clinical role: consultant-surgeon, surgical-registrar, foundation-trainee,
+            consultant-anaesthetist, anaesthetic-registrar, odp, scrub-nurse, circulating-nurse, theatre-coordinator,
+            medical-student, or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Clinician full name as recorded in the rota.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - consultant-surgeon
+          - surgical-registrar
+          - foundation-trainee
+          - consultant-anaesthetist
+          - anaesthetic-registrar
+          - odp
+          - scrub-nurse
+          - circulating-nurse
+          - theatre-coordinator
+          - medical-student
+          - other
+          - ''
+          description: 'Primary clinical role: consultant-surgeon, surgical-registrar, foundation-trainee,
+            consultant-anaesthetist, anaesthetic-registrar, odp, scrub-nurse, circulating-nurse, theatre-coordinator,
+            medical-student, or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
     MedicalOperationNote:
       type: object
       properties:
@@ -4212,6 +4347,790 @@ components:
       - reportedToGovernance
       description: Intra-operative complications classified by Clavien-Dindo with description, action
         taken, and governance reporting status.
+    MedicalOperationNoteComplicationCreate:
+      type: object
+      description: Writable fields to create or replace a MedicalOperationNoteComplication (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        medicalOperationNoteId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent operation note.
+        category:
+          type: string
+          enum:
+          - haemorrhage
+          - visceral-injury
+          - vascular-injury
+          - nerve-injury
+          - cardiac-arrhythmia
+          - cardiac-arrest
+          - respiratory-arrest
+          - anaesthetic
+          - positioning-pressure
+          - infection-suspected
+          - equipment-failure
+          - medication-error
+          - other
+          - ''
+          description: 'Complication category: haemorrhage, visceral-injury, vascular-injury, nerve-injury,
+            cardiac-arrhythmia, cardiac-arrest, respiratory-arrest, anaesthetic, positioning-pressure,
+            infection-suspected, equipment-failure, medication-error, or other.'
+        description:
+          type: string
+          description: Free-text description of the complication.
+        clavienDindoGrade:
+          type: string
+          enum:
+          - '0'
+          - I
+          - II
+          - IIIa
+          - IIIb
+          - IVa
+          - IVb
+          - V
+          - ''
+          description: 'Clavien-Dindo classification grade: 0, I, II, IIIa, IIIb, IVa, IVb, or V.'
+        onsetAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp the complication was identified.
+        actionTaken:
+          type: string
+          description: Action taken to manage the complication.
+        resolvedInTheatre:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the complication was resolved before the patient left theatre.
+        reportedToGovernance:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the complication has been entered into the clinical governance / Datix
+            system.
+      required:
+      - medicalOperationNoteId
+      - category
+      - description
+      - clavienDindoGrade
+      - actionTaken
+      - resolvedInTheatre
+      - reportedToGovernance
+    MedicalOperationNoteComplicationPatch:
+      type: object
+      description: Partial merge-patch fields for a MedicalOperationNoteComplication (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        medicalOperationNoteId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent operation note.
+        category:
+          type: string
+          enum:
+          - haemorrhage
+          - visceral-injury
+          - vascular-injury
+          - nerve-injury
+          - cardiac-arrhythmia
+          - cardiac-arrest
+          - respiratory-arrest
+          - anaesthetic
+          - positioning-pressure
+          - infection-suspected
+          - equipment-failure
+          - medication-error
+          - other
+          - ''
+          description: 'Complication category: haemorrhage, visceral-injury, vascular-injury, nerve-injury,
+            cardiac-arrhythmia, cardiac-arrest, respiratory-arrest, anaesthetic, positioning-pressure,
+            infection-suspected, equipment-failure, medication-error, or other.'
+        description:
+          type: string
+          description: Free-text description of the complication.
+        clavienDindoGrade:
+          type: string
+          enum:
+          - '0'
+          - I
+          - II
+          - IIIa
+          - IIIb
+          - IVa
+          - IVb
+          - V
+          - ''
+          description: 'Clavien-Dindo classification grade: 0, I, II, IIIa, IIIb, IVa, IVb, or V.'
+        onsetAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp the complication was identified.
+        actionTaken:
+          type: string
+          description: Action taken to manage the complication.
+        resolvedInTheatre:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the complication was resolved before the patient left theatre.
+        reportedToGovernance:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the complication has been entered into the clinical governance / Datix
+            system.
+    MedicalOperationNoteCreate:
+      type: object
+      description: Writable fields to create or replace a MedicalOperationNote (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient who underwent the procedure.
+        leadSurgeonId:
+          type: string
+          format: uuid
+          description: Foreign key to the lead operating surgeon (primary author of the note).
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - amended
+          - signed
+          - urgent
+          description: 'Lifecycle status: draft, submitted, amended, signed, or urgent.'
+        hospitalName:
+          type: string
+          maxLength: 255
+          description: Hospital or site where the procedure was performed.
+        theatreNumber:
+          type: string
+          maxLength: 20
+          description: Operating theatre or OR identifier.
+        listType:
+          type: string
+          enum:
+          - elective
+          - cepod
+          - trauma
+          - obstetric
+          - day-case
+          - endoscopy
+          - ''
+          description: 'Theatre list type: elective, cepod, trauma, obstetric, day-case, or endoscopy.'
+        caseStartAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp the patient arrived in theatre.
+        anaesthesiaStartAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp anaesthesia induction began.
+        knifeToSkinAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of first surgical incision.
+        endOfSurgeryAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of last surgical action (closure complete).
+        caseEndAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp the patient left theatre.
+        consentStatus:
+          type: string
+          enum:
+          - written
+          - verbal
+          - lasting-power-of-attorney
+          - emergency-no-consent
+          - declined
+          - ''
+          description: 'Consent status at WHO Sign-In: written, verbal, lasting-power-of-attorney, emergency-no-consent,
+            or declined.'
+        sideMarked:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - na
+          - ''
+          description: 'Whether the operative side was marked pre-induction: yes, no, or na.'
+        signInCompleted:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the WHO Sign-In checklist was completed.
+        asaPhysicalStatus:
+          type: string
+          enum:
+          - I
+          - II
+          - III
+          - IV
+          - V
+          - VI
+          - ''
+          description: ASA Physical Status carried over from pre-op assessment (I-VI).
+        preOperativeDiagnosis:
+          type: string
+          description: Pre-operative diagnosis or working diagnosis.
+        postOperativeDiagnosis:
+          type: string
+          description: Post-operative diagnosis or revised diagnosis after operative findings.
+        indication:
+          type: string
+          description: Clinical indication for the procedure.
+        urgency:
+          type: string
+          enum:
+          - elective
+          - expedited
+          - urgent
+          - emergency
+          - immediate
+          - ''
+          description: 'NCEPOD Classification of Intervention: elective, expedited, urgent, emergency,
+            or immediate.'
+        laterality:
+          type: string
+          enum:
+          - left
+          - right
+          - bilateral
+          - midline
+          - na
+          - ''
+          description: 'Operative side: left, right, bilateral, midline, or na.'
+        anaesthesiaType:
+          type: string
+          enum:
+          - general
+          - regional
+          - neuraxial
+          - sedation
+          - mac
+          - local
+          - combined-ga-regional
+          - ''
+          description: Primary anaesthetic technique used.
+        airwayManagement:
+          type: string
+          enum:
+          - face-mask
+          - supraglottic
+          - ett
+          - awake-fibreoptic
+          - surgical-airway
+          - none
+          - ''
+          description: 'Airway management used: face-mask, supraglottic, ett, awake-fibreoptic, surgical-airway,
+            or none.'
+        inductionAgent:
+          type: string
+          maxLength: 255
+          description: Anaesthetic induction agent(s) used.
+        maintenanceAgent:
+          type: string
+          maxLength: 255
+          description: Anaesthetic maintenance agent(s) used.
+        neuromuscularBlockade:
+          type: string
+          maxLength: 255
+          description: Neuromuscular blocking agent(s) used.
+        regionalBlockDescription:
+          type: string
+          maxLength: 500
+          description: Regional or neuraxial block details, if performed.
+        invasiveMonitoring:
+          type: string
+          description: 'Invasive monitoring lines: arterial, CVC, PA, cardiac output, others.'
+        intraopCrystalloidMl:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Intra-operative crystalloid given in mL.
+        intraopColloidMl:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Intra-operative colloid given in mL.
+        intraopBloodMl:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Intra-operative blood products given in mL (sum across components).
+        intraopUrineMl:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Intra-operative urine output in mL.
+        anaestheticEvent:
+          type: string
+          enum:
+          - none
+          - failed-intubation
+          - awareness
+          - anaphylaxis
+          - malignant-hyperthermia
+          - suxamethonium-apnoea
+          - hypoxia
+          - arrhythmia
+          - hypotension
+          - other
+          - ''
+          description: Most significant intra-operative anaesthetic event, if any.
+        anaestheticEventDescription:
+          type: string
+          description: Free-text description of the anaesthetic event.
+        patientPosition:
+          type: string
+          enum:
+          - supine
+          - prone
+          - lateral-left
+          - lateral-right
+          - lithotomy
+          - sitting
+          - lloyd-davies
+          - jackknife
+          - other
+          - ''
+          description: Patient position on the operating table.
+        pressureAreaProtectionNotes:
+          type: string
+          description: Notes on pressure-area protection and padding used.
+        prepSolution:
+          type: string
+          enum:
+          - chlorhexidine-alcohol
+          - povidone-iodine
+          - aqueous-chlorhexidine
+          - aqueous-iodine
+          - other
+          - ''
+          description: Skin preparation solution used.
+        drapeType:
+          type: string
+          maxLength: 255
+          description: Drape type and arrangement used.
+        surgicalApproach:
+          type: string
+          enum:
+          - open
+          - laparoscopic
+          - robotic
+          - endoscopic
+          - arthroscopic
+          - thoracoscopic
+          - percutaneous
+          - transluminal
+          - other
+          - ''
+          description: 'Surgical approach: open, laparoscopic, robotic, endoscopic, arthroscopic, thoracoscopic,
+            percutaneous, transluminal, or other.'
+        incisionType:
+          type: string
+          maxLength: 255
+          description: Incision type and location (e.g. midline laparotomy, Pfannenstiel, lateral).
+        incisionLengthCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Incision length in centimetres.
+        tableTilt:
+          type: string
+          enum:
+          - neutral
+          - trendelenburg
+          - reverse-trendelenburg
+          - lateral-left
+          - lateral-right
+          - other
+          - ''
+          description: Table tilt used during the procedure.
+        tourniquetUsed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a tourniquet was used.
+        tourniquetSite:
+          type: string
+          maxLength: 60
+          description: Tourniquet site on the limb.
+        tourniquetPressureMmhg:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Tourniquet inflation pressure in mmHg.
+        tourniquetOnAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp tourniquet was inflated.
+        tourniquetOffAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp tourniquet was deflated.
+        convertedToOpen:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a minimally-invasive case was converted to open.
+        conversionReason:
+          type: string
+          description: Reason a minimally-invasive case was converted to open.
+        operativeFindingsSummary:
+          type: string
+          description: Free-text summary of operative findings (the narrative; numbered steps are in medical_operation_note_step).
+        pathologyFound:
+          type: string
+          description: Significant pathology encountered intra-operatively.
+        anatomicalAnomalies:
+          type: string
+          description: Anatomical anomalies encountered intra-operatively.
+        intraopPhotographsTaken:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether intra-operative photographs were taken for the record.
+        frozenSectionRequested:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a frozen-section histology request was made.
+        swabCountFirstAgreed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the first (initial) swab count was agreed between scrub and circulating
+            staff.
+        swabCountFinalAgreed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the final (closing) swab count was agreed.
+        needleCountFirstAgreed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the first needle count was agreed.
+        needleCountFinalAgreed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the final needle count was agreed.
+        instrumentCountFirstAgreed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the first instrument count was agreed.
+        instrumentCountFinalAgreed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the final instrument count was agreed.
+        countDiscrepancyResolution:
+          type: string
+          description: Free-text record of how any count discrepancy was investigated and resolved.
+        estimatedBloodLossMl:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Estimated intra-operative blood loss in millilitres.
+        transfusionGiven:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether any blood product transfusion was given intra-operatively.
+        prbcUnits:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Units of packed red blood cells transfused.
+        ffpUnits:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Units of fresh frozen plasma transfused.
+        plateletUnits:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Units of platelets transfused.
+        cryoprecipitateUnits:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Units of cryoprecipitate transfused.
+        cellSalvageMl:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Volume of cell-salvaged blood returned to the patient in millilitres.
+        massiveHaemorrhageProtocolActivated:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the hospital massive haemorrhage protocol was activated.
+        neverEventFlagged:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a never-event candidate (wrong site, wrong procedure, wrong implant, retained
+            foreign object) was flagged.
+        neverEventDescription:
+          type: string
+          description: Free-text description of the never-event candidate.
+        equipmentProblem:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether an equipment failure or sterility breach occurred.
+        equipmentProblemDescription:
+          type: string
+          description: Free-text description of the equipment problem.
+        recoveryDestination:
+          type: string
+          enum:
+          - pacu
+          - ward
+          - enhanced-care
+          - hdu
+          - icu
+          - day-case-discharge
+          - ''
+          description: 'Post-operative destination: pacu, ward, enhanced-care, hdu, icu, or day-case-discharge.'
+        monitoringFrequency:
+          type: string
+          maxLength: 60
+          description: Post-operative monitoring frequency instructions.
+        ivFluidsPlan:
+          type: string
+          maxLength: 255
+          description: Post-operative IV fluid prescription (type and rate).
+        analgesiaPlan:
+          type: string
+          description: Post-operative analgesia plan.
+        antibioticPlan:
+          type: string
+          maxLength: 255
+          description: Post-operative antibiotic plan.
+        vteProphylaxisPlan:
+          type: string
+          maxLength: 255
+          description: Post-operative venous thromboembolism prophylaxis plan.
+        dietPlan:
+          type: string
+          enum:
+          - nbm
+          - sips
+          - fluids
+          - soft
+          - normal
+          - as-tolerated
+          - ''
+          description: 'Post-operative diet plan: nbm, sips, fluids, soft, normal, or as-tolerated.'
+        mobilisationPlan:
+          type: string
+          maxLength: 255
+          description: Post-operative mobilisation instructions.
+        woundCarePlan:
+          type: string
+          description: Wound care, dressing change, and suture removal plan.
+        followUpPlan:
+          type: string
+          description: Outpatient follow-up plan.
+        specialInstructions:
+          type: string
+          description: Free-text special instructions for the receiving team.
+        signOutCompleted:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the WHO Sign-Out was completed before the team left theatre.
+        debriefCompleted:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a team debrief was held at the end of the case.
+        surgeonOverrideGrade:
+          type: string
+          enum:
+          - routine
+          - complicated
+          - high-risk
+          - critical
+          - ''
+          description: Lead surgeon override of the computed composite risk grade, if applied.
+        surgeonOverrideReason:
+          type: string
+          description: Reason for the surgeon override of the computed composite risk grade.
+        attestationText:
+          type: string
+          description: Final attestation statement entered by the surgeon at sign-off.
+        electronicSignature:
+          type: string
+          description: Electronic signature string for the signed note.
+        dictatedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp the note was dictated.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp the note was electronically signed.
+      required:
+      - patientId
+      - leadSurgeonId
+      - status
+      - hospitalName
+      - theatreNumber
+      - listType
+      - consentStatus
+      - sideMarked
+      - signInCompleted
+      - asaPhysicalStatus
+      - preOperativeDiagnosis
+      - postOperativeDiagnosis
+      - indication
+      - urgency
+      - laterality
+      - anaesthesiaType
+      - airwayManagement
+      - inductionAgent
+      - maintenanceAgent
+      - neuromuscularBlockade
+      - regionalBlockDescription
+      - invasiveMonitoring
+      - anaestheticEvent
+      - anaestheticEventDescription
+      - patientPosition
+      - pressureAreaProtectionNotes
+      - prepSolution
+      - drapeType
+      - surgicalApproach
+      - incisionType
+      - tableTilt
+      - tourniquetUsed
+      - tourniquetSite
+      - convertedToOpen
+      - conversionReason
+      - operativeFindingsSummary
+      - pathologyFound
+      - anatomicalAnomalies
+      - intraopPhotographsTaken
+      - frozenSectionRequested
+      - swabCountFirstAgreed
+      - swabCountFinalAgreed
+      - needleCountFirstAgreed
+      - needleCountFinalAgreed
+      - instrumentCountFirstAgreed
+      - instrumentCountFinalAgreed
+      - countDiscrepancyResolution
+      - transfusionGiven
+      - massiveHaemorrhageProtocolActivated
+      - neverEventFlagged
+      - neverEventDescription
+      - equipmentProblem
+      - equipmentProblemDescription
+      - recoveryDestination
+      - monitoringFrequency
+      - ivFluidsPlan
+      - analgesiaPlan
+      - antibioticPlan
+      - vteProphylaxisPlan
+      - dietPlan
+      - mobilisationPlan
+      - woundCarePlan
+      - followUpPlan
+      - specialInstructions
+      - signOutCompleted
+      - debriefCompleted
+      - surgeonOverrideGrade
+      - surgeonOverrideReason
+      - attestationText
+      - electronicSignature
     MedicalOperationNoteDrain:
       type: object
       properties:
@@ -4300,6 +5219,144 @@ components:
       - notes
       description: Drains, packs, urinary catheters, NG tubes, and other devices left in situ at the end
         of the procedure.
+    MedicalOperationNoteDrainCreate:
+      type: object
+      description: Writable fields to create or replace a MedicalOperationNoteDrain (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        medicalOperationNoteId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent operation note.
+        deviceType:
+          type: string
+          enum:
+          - closed-suction
+          - open-corrugated
+          - jackson-pratt
+          - penrose
+          - redivac
+          - chest-drain
+          - pack
+          - urinary-catheter
+          - suprapubic-catheter
+          - ng-tube
+          - rectal-tube
+          - biliary-drain
+          - pigtail
+          - other
+          - ''
+          description: 'Device type: closed-suction, open-corrugated, jackson-pratt, penrose, redivac,
+            chest-drain, pack, urinary-catheter, suprapubic-catheter, ng-tube, rectal-tube, biliary-drain,
+            pigtail, or other.'
+        name:
+          type: string
+          maxLength: 255
+          description: Device product name or short description.
+        site:
+          type: string
+          maxLength: 255
+          description: Anatomical site or insertion location.
+        sizeOrGauge:
+          type: string
+          maxLength: 60
+          description: Device size, French gauge, or dimensions.
+        outputTarget:
+          type: string
+          maxLength: 255
+          description: Expected output character (serous, sanguineous, biliary, faecal, urine) and volume
+            range.
+        removalPlan:
+          type: string
+          maxLength: 255
+          description: Planned criteria for removal (e.g. "remove when < 30 mL/24h").
+        removalByDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date by which the device should be removed (e.g. pack removal-by deadline).
+        quantity:
+          type: integer
+          format: int32
+          description: Quantity of devices placed (positive integer).
+        notes:
+          type: string
+          description: Free-text notes about the device.
+      required:
+      - medicalOperationNoteId
+      - deviceType
+      - name
+      - site
+      - sizeOrGauge
+      - outputTarget
+      - removalPlan
+      - quantity
+      - notes
+    MedicalOperationNoteDrainPatch:
+      type: object
+      description: Partial merge-patch fields for a MedicalOperationNoteDrain (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        medicalOperationNoteId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent operation note.
+        deviceType:
+          type: string
+          enum:
+          - closed-suction
+          - open-corrugated
+          - jackson-pratt
+          - penrose
+          - redivac
+          - chest-drain
+          - pack
+          - urinary-catheter
+          - suprapubic-catheter
+          - ng-tube
+          - rectal-tube
+          - biliary-drain
+          - pigtail
+          - other
+          - ''
+          description: 'Device type: closed-suction, open-corrugated, jackson-pratt, penrose, redivac,
+            chest-drain, pack, urinary-catheter, suprapubic-catheter, ng-tube, rectal-tube, biliary-drain,
+            pigtail, or other.'
+        name:
+          type: string
+          maxLength: 255
+          description: Device product name or short description.
+        site:
+          type: string
+          maxLength: 255
+          description: Anatomical site or insertion location.
+        sizeOrGauge:
+          type: string
+          maxLength: 60
+          description: Device size, French gauge, or dimensions.
+        outputTarget:
+          type: string
+          maxLength: 255
+          description: Expected output character (serous, sanguineous, biliary, faecal, urine) and volume
+            range.
+        removalPlan:
+          type: string
+          maxLength: 255
+          description: Planned criteria for removal (e.g. "remove when < 30 mL/24h").
+        removalByDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date by which the device should be removed (e.g. pack removal-by deadline).
+        quantity:
+          type: integer
+          format: int32
+          description: Quantity of devices placed (positive integer).
+        notes:
+          type: string
+          description: Free-text notes about the device.
     MedicalOperationNoteGrade:
       type: object
       properties:
@@ -4431,6 +5488,123 @@ components:
       - gradedAt
       description: Computed and signed-off operative-risk grading result. Stores both the engine-computed
         composite risk grade and the surgeon-final grade with an override reason.
+    MedicalOperationNoteGradeCreate:
+      type: object
+      description: Writable fields to create or replace a MedicalOperationNoteGrade (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        medicalOperationNoteId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent operation note (unique, 1:1).
+        computedCompositeRisk:
+          type: string
+          enum:
+          - routine
+          - complicated
+          - high-risk
+          - critical
+          - ''
+          description: Composite operative risk computed by the engine from operative-team data.
+        finalCompositeRisk:
+          type: string
+          enum:
+          - routine
+          - complicated
+          - high-risk
+          - critical
+          - ''
+          description: Composite operative risk signed off by the surgeon (may equal or differ from computed).
+        overrideReason:
+          type: string
+          maxLength: 500
+          description: Reason the surgeon set final differently from computed (mandatory when they differ).
+        worstClavienDindoGrade:
+          type: string
+          enum:
+          - '0'
+          - I
+          - II
+          - IIIa
+          - IIIb
+          - IVa
+          - IVb
+          - V
+          - ''
+          description: Worst Clavien-Dindo grade across all complications recorded for this case.
+        asaPhysicalStatus:
+          type: string
+          enum:
+          - I
+          - II
+          - III
+          - IV
+          - V
+          - VI
+          - ''
+          description: ASA Physical Status carried over from pre-op assessment.
+        bloodLossBand:
+          type: string
+          enum:
+          - minimal
+          - mild
+          - moderate
+          - severe
+          - massive
+          - ''
+          description: 'Blood loss band: minimal (<= 100 mL), mild (101-500 mL), moderate (501-1500 mL),
+            severe (1501-3000 mL), massive (> 3000 mL).'
+        countsAgreed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether swab, needle, and instrument final counts were all agreed.
+        neverEventSuspected:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether any never-event candidate is suspected.
+        recommendation:
+          type: string
+          enum:
+          - routine-recovery
+          - enhanced-monitoring
+          - critical-care
+          - urgent-review
+          - datix-required
+          - ''
+          description: 'Overall recommendation: routine-recovery, enhanced-monitoring, critical-care,
+            urgent-review, or datix-required.'
+        surgeonNotes:
+          type: string
+          description: Free-text surgeon summary notes for the report.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of surgeon electronic signature on the grade.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+      required:
+      - medicalOperationNoteId
+      - computedCompositeRisk
+      - finalCompositeRisk
+      - overrideReason
+      - worstClavienDindoGrade
+      - asaPhysicalStatus
+      - bloodLossBand
+      - countsAgreed
+      - neverEventSuspected
+      - recommendation
+      - surgeonNotes
+      - gradedAt
     MedicalOperationNoteGradeFlag:
       type: object
       properties:
@@ -4507,6 +5681,227 @@ components:
       - suggestedAction
       description: Safety-critical flags that fire independently of the composite-risk grade, with priority
         and a suggested action for the recovery and governance team.
+    MedicalOperationNoteGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a MedicalOperationNoteGradeFlag (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        medicalOperationNoteGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-RETAINED-FOREIGN-BODY-001).
+        category:
+          type: string
+          enum:
+          - incorrect-count
+          - retained-foreign-body
+          - never-event
+          - wrong-site
+          - wrong-side
+          - wrong-patient
+          - wrong-procedure
+          - wrong-implant
+          - unplanned-icu-admission
+          - massive-haemorrhage
+          - massive-transfusion
+          - conversion-to-open
+          - intra-operative-arrest
+          - anaesthetic-incident
+          - implant-registry-pending
+          - specimen-labelling-issue
+          - equipment-problem
+          - documentation-gap
+          - governance-report-required
+          - other
+          - ''
+          description: Flag category (see CHECK constraint for enumeration).
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical or governance action (e.g. "submit Datix report", "x-ray to
+            exclude retained item").
+      required:
+      - medicalOperationNoteGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    MedicalOperationNoteGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a MedicalOperationNoteGradeFlag (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        medicalOperationNoteGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-RETAINED-FOREIGN-BODY-001).
+        category:
+          type: string
+          enum:
+          - incorrect-count
+          - retained-foreign-body
+          - never-event
+          - wrong-site
+          - wrong-side
+          - wrong-patient
+          - wrong-procedure
+          - wrong-implant
+          - unplanned-icu-admission
+          - massive-haemorrhage
+          - massive-transfusion
+          - conversion-to-open
+          - intra-operative-arrest
+          - anaesthetic-incident
+          - implant-registry-pending
+          - specimen-labelling-issue
+          - equipment-problem
+          - documentation-gap
+          - governance-report-required
+          - other
+          - ''
+          description: Flag category (see CHECK constraint for enumeration).
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical or governance action (e.g. "submit Datix report", "x-ray to
+            exclude retained item").
+    MedicalOperationNoteGradePatch:
+      type: object
+      description: Partial merge-patch fields for a MedicalOperationNoteGrade (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        medicalOperationNoteId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent operation note (unique, 1:1).
+        computedCompositeRisk:
+          type: string
+          enum:
+          - routine
+          - complicated
+          - high-risk
+          - critical
+          - ''
+          description: Composite operative risk computed by the engine from operative-team data.
+        finalCompositeRisk:
+          type: string
+          enum:
+          - routine
+          - complicated
+          - high-risk
+          - critical
+          - ''
+          description: Composite operative risk signed off by the surgeon (may equal or differ from computed).
+        overrideReason:
+          type: string
+          maxLength: 500
+          description: Reason the surgeon set final differently from computed (mandatory when they differ).
+        worstClavienDindoGrade:
+          type: string
+          enum:
+          - '0'
+          - I
+          - II
+          - IIIa
+          - IIIb
+          - IVa
+          - IVb
+          - V
+          - ''
+          description: Worst Clavien-Dindo grade across all complications recorded for this case.
+        asaPhysicalStatus:
+          type: string
+          enum:
+          - I
+          - II
+          - III
+          - IV
+          - V
+          - VI
+          - ''
+          description: ASA Physical Status carried over from pre-op assessment.
+        bloodLossBand:
+          type: string
+          enum:
+          - minimal
+          - mild
+          - moderate
+          - severe
+          - massive
+          - ''
+          description: 'Blood loss band: minimal (<= 100 mL), mild (101-500 mL), moderate (501-1500 mL),
+            severe (1501-3000 mL), massive (> 3000 mL).'
+        countsAgreed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether swab, needle, and instrument final counts were all agreed.
+        neverEventSuspected:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether any never-event candidate is suspected.
+        recommendation:
+          type: string
+          enum:
+          - routine-recovery
+          - enhanced-monitoring
+          - critical-care
+          - urgent-review
+          - datix-required
+          - ''
+          description: 'Overall recommendation: routine-recovery, enhanced-monitoring, critical-care,
+            urgent-review, or datix-required.'
+        surgeonNotes:
+          type: string
+          description: Free-text surgeon summary notes for the report.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of surgeon electronic signature on the grade.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
     MedicalOperationNoteGradeRule:
       type: object
       properties:
@@ -4573,6 +5968,103 @@ components:
       - description
       description: 'Audit trail of every grading rule that fired during composite-risk computation: instrument,
         band, category, and description.'
+    MedicalOperationNoteGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a MedicalOperationNoteGradeRule (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        medicalOperationNoteGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-BLOOD-LOSS-MASSIVE-01).
+        instrument:
+          type: string
+          enum:
+          - blood-loss
+          - transfusion
+          - clavien-dindo
+          - counts
+          - never-event
+          - anaesthetic-event
+          - conversion
+          - asa
+          - composite
+          description: 'Scoring instrument the rule belongs to: blood-loss, transfusion, clavien-dindo,
+            counts, never-event, anaesthetic-event, conversion, asa, or composite.'
+        band:
+          type: string
+          enum:
+          - routine
+          - complicated
+          - high-risk
+          - critical
+          - ''
+          description: 'Composite-risk band contributed by this rule: routine, complicated, high-risk,
+            or critical.'
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. haemorrhage, count-discrepancy, anaesthetic-incident).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - medicalOperationNoteGradeId
+      - ruleId
+      - instrument
+      - band
+      - category
+      - description
+    MedicalOperationNoteGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a MedicalOperationNoteGradeRule (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        medicalOperationNoteGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-BLOOD-LOSS-MASSIVE-01).
+        instrument:
+          type: string
+          enum:
+          - blood-loss
+          - transfusion
+          - clavien-dindo
+          - counts
+          - never-event
+          - anaesthetic-event
+          - conversion
+          - asa
+          - composite
+          description: 'Scoring instrument the rule belongs to: blood-loss, transfusion, clavien-dindo,
+            counts, never-event, anaesthetic-event, conversion, asa, or composite.'
+        band:
+          type: string
+          enum:
+          - routine
+          - complicated
+          - high-risk
+          - critical
+          - ''
+          description: 'Composite-risk band contributed by this rule: routine, complicated, high-risk,
+            or critical.'
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. haemorrhage, count-discrepancy, anaesthetic-incident).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
     MedicalOperationNoteImplant:
       type: object
       properties:
@@ -4696,6 +6188,776 @@ components:
       - notes
       description: Implants, prostheses, sutures, and other materials applied to or left in the patient
         during a procedure, with regulatory traceability.
+    MedicalOperationNoteImplantCreate:
+      type: object
+      description: Writable fields to create or replace a MedicalOperationNoteImplant (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        medicalOperationNoteId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent operation note.
+        category:
+          type: string
+          enum:
+          - suture
+          - staple
+          - clip
+          - mesh
+          - screw
+          - plate
+          - rod
+          - pin
+          - wire
+          - prosthetic-joint
+          - cardiac-device
+          - vascular-graft
+          - stent
+          - lens
+          - cochlear-implant
+          - breast-implant
+          - pacemaker
+          - icd
+          - other
+          - ''
+          description: 'Implant or material category: suture, staple, clip, mesh, screw, plate, rod, pin,
+            wire, prosthetic-joint, cardiac-device, vascular-graft, stent, lens, cochlear-implant, breast-implant,
+            pacemaker, icd, or other.'
+        name:
+          type: string
+          maxLength: 255
+          description: Item product name.
+        sizeOrGauge:
+          type: string
+          maxLength: 60
+          description: Item size, gauge, or dimensions.
+        quantity:
+          type: integer
+          format: int32
+          description: Quantity used (positive integer).
+        manufacturer:
+          type: string
+          maxLength: 255
+          description: Item manufacturer.
+        lotNumber:
+          type: string
+          maxLength: 60
+          description: Manufacturer lot number for traceability.
+        serialNumber:
+          type: string
+          maxLength: 60
+          description: Manufacturer serial number for unique-instance traceability.
+        batchNumber:
+          type: string
+          maxLength: 60
+          description: Manufacturer batch number.
+        expiryDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Item expiry date.
+        udiDi:
+          type: string
+          maxLength: 120
+          description: Unique Device Identifier (UDI-DI) for regulated medical devices.
+        implantSite:
+          type: string
+          maxLength: 255
+          description: Anatomical site where the implant was placed.
+        registryRequired:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether submission to a national implant registry (e.g. NJR, BCIS) is required.
+        registrySubmitted:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether registry submission has been completed.
+        notes:
+          type: string
+          description: Free-text notes about the implant or its placement.
+      required:
+      - medicalOperationNoteId
+      - category
+      - name
+      - sizeOrGauge
+      - quantity
+      - manufacturer
+      - lotNumber
+      - serialNumber
+      - batchNumber
+      - udiDi
+      - implantSite
+      - registryRequired
+      - registrySubmitted
+      - notes
+    MedicalOperationNoteImplantPatch:
+      type: object
+      description: Partial merge-patch fields for a MedicalOperationNoteImplant (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        medicalOperationNoteId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent operation note.
+        category:
+          type: string
+          enum:
+          - suture
+          - staple
+          - clip
+          - mesh
+          - screw
+          - plate
+          - rod
+          - pin
+          - wire
+          - prosthetic-joint
+          - cardiac-device
+          - vascular-graft
+          - stent
+          - lens
+          - cochlear-implant
+          - breast-implant
+          - pacemaker
+          - icd
+          - other
+          - ''
+          description: 'Implant or material category: suture, staple, clip, mesh, screw, plate, rod, pin,
+            wire, prosthetic-joint, cardiac-device, vascular-graft, stent, lens, cochlear-implant, breast-implant,
+            pacemaker, icd, or other.'
+        name:
+          type: string
+          maxLength: 255
+          description: Item product name.
+        sizeOrGauge:
+          type: string
+          maxLength: 60
+          description: Item size, gauge, or dimensions.
+        quantity:
+          type: integer
+          format: int32
+          description: Quantity used (positive integer).
+        manufacturer:
+          type: string
+          maxLength: 255
+          description: Item manufacturer.
+        lotNumber:
+          type: string
+          maxLength: 60
+          description: Manufacturer lot number for traceability.
+        serialNumber:
+          type: string
+          maxLength: 60
+          description: Manufacturer serial number for unique-instance traceability.
+        batchNumber:
+          type: string
+          maxLength: 60
+          description: Manufacturer batch number.
+        expiryDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Item expiry date.
+        udiDi:
+          type: string
+          maxLength: 120
+          description: Unique Device Identifier (UDI-DI) for regulated medical devices.
+        implantSite:
+          type: string
+          maxLength: 255
+          description: Anatomical site where the implant was placed.
+        registryRequired:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether submission to a national implant registry (e.g. NJR, BCIS) is required.
+        registrySubmitted:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether registry submission has been completed.
+        notes:
+          type: string
+          description: Free-text notes about the implant or its placement.
+    MedicalOperationNotePatch:
+      type: object
+      description: Partial merge-patch fields for a MedicalOperationNote (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient who underwent the procedure.
+        leadSurgeonId:
+          type: string
+          format: uuid
+          description: Foreign key to the lead operating surgeon (primary author of the note).
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - amended
+          - signed
+          - urgent
+          description: 'Lifecycle status: draft, submitted, amended, signed, or urgent.'
+        hospitalName:
+          type: string
+          maxLength: 255
+          description: Hospital or site where the procedure was performed.
+        theatreNumber:
+          type: string
+          maxLength: 20
+          description: Operating theatre or OR identifier.
+        listType:
+          type: string
+          enum:
+          - elective
+          - cepod
+          - trauma
+          - obstetric
+          - day-case
+          - endoscopy
+          - ''
+          description: 'Theatre list type: elective, cepod, trauma, obstetric, day-case, or endoscopy.'
+        caseStartAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp the patient arrived in theatre.
+        anaesthesiaStartAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp anaesthesia induction began.
+        knifeToSkinAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of first surgical incision.
+        endOfSurgeryAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of last surgical action (closure complete).
+        caseEndAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp the patient left theatre.
+        consentStatus:
+          type: string
+          enum:
+          - written
+          - verbal
+          - lasting-power-of-attorney
+          - emergency-no-consent
+          - declined
+          - ''
+          description: 'Consent status at WHO Sign-In: written, verbal, lasting-power-of-attorney, emergency-no-consent,
+            or declined.'
+        sideMarked:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - na
+          - ''
+          description: 'Whether the operative side was marked pre-induction: yes, no, or na.'
+        signInCompleted:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the WHO Sign-In checklist was completed.
+        asaPhysicalStatus:
+          type: string
+          enum:
+          - I
+          - II
+          - III
+          - IV
+          - V
+          - VI
+          - ''
+          description: ASA Physical Status carried over from pre-op assessment (I-VI).
+        preOperativeDiagnosis:
+          type: string
+          description: Pre-operative diagnosis or working diagnosis.
+        postOperativeDiagnosis:
+          type: string
+          description: Post-operative diagnosis or revised diagnosis after operative findings.
+        indication:
+          type: string
+          description: Clinical indication for the procedure.
+        urgency:
+          type: string
+          enum:
+          - elective
+          - expedited
+          - urgent
+          - emergency
+          - immediate
+          - ''
+          description: 'NCEPOD Classification of Intervention: elective, expedited, urgent, emergency,
+            or immediate.'
+        laterality:
+          type: string
+          enum:
+          - left
+          - right
+          - bilateral
+          - midline
+          - na
+          - ''
+          description: 'Operative side: left, right, bilateral, midline, or na.'
+        anaesthesiaType:
+          type: string
+          enum:
+          - general
+          - regional
+          - neuraxial
+          - sedation
+          - mac
+          - local
+          - combined-ga-regional
+          - ''
+          description: Primary anaesthetic technique used.
+        airwayManagement:
+          type: string
+          enum:
+          - face-mask
+          - supraglottic
+          - ett
+          - awake-fibreoptic
+          - surgical-airway
+          - none
+          - ''
+          description: 'Airway management used: face-mask, supraglottic, ett, awake-fibreoptic, surgical-airway,
+            or none.'
+        inductionAgent:
+          type: string
+          maxLength: 255
+          description: Anaesthetic induction agent(s) used.
+        maintenanceAgent:
+          type: string
+          maxLength: 255
+          description: Anaesthetic maintenance agent(s) used.
+        neuromuscularBlockade:
+          type: string
+          maxLength: 255
+          description: Neuromuscular blocking agent(s) used.
+        regionalBlockDescription:
+          type: string
+          maxLength: 500
+          description: Regional or neuraxial block details, if performed.
+        invasiveMonitoring:
+          type: string
+          description: 'Invasive monitoring lines: arterial, CVC, PA, cardiac output, others.'
+        intraopCrystalloidMl:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Intra-operative crystalloid given in mL.
+        intraopColloidMl:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Intra-operative colloid given in mL.
+        intraopBloodMl:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Intra-operative blood products given in mL (sum across components).
+        intraopUrineMl:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Intra-operative urine output in mL.
+        anaestheticEvent:
+          type: string
+          enum:
+          - none
+          - failed-intubation
+          - awareness
+          - anaphylaxis
+          - malignant-hyperthermia
+          - suxamethonium-apnoea
+          - hypoxia
+          - arrhythmia
+          - hypotension
+          - other
+          - ''
+          description: Most significant intra-operative anaesthetic event, if any.
+        anaestheticEventDescription:
+          type: string
+          description: Free-text description of the anaesthetic event.
+        patientPosition:
+          type: string
+          enum:
+          - supine
+          - prone
+          - lateral-left
+          - lateral-right
+          - lithotomy
+          - sitting
+          - lloyd-davies
+          - jackknife
+          - other
+          - ''
+          description: Patient position on the operating table.
+        pressureAreaProtectionNotes:
+          type: string
+          description: Notes on pressure-area protection and padding used.
+        prepSolution:
+          type: string
+          enum:
+          - chlorhexidine-alcohol
+          - povidone-iodine
+          - aqueous-chlorhexidine
+          - aqueous-iodine
+          - other
+          - ''
+          description: Skin preparation solution used.
+        drapeType:
+          type: string
+          maxLength: 255
+          description: Drape type and arrangement used.
+        surgicalApproach:
+          type: string
+          enum:
+          - open
+          - laparoscopic
+          - robotic
+          - endoscopic
+          - arthroscopic
+          - thoracoscopic
+          - percutaneous
+          - transluminal
+          - other
+          - ''
+          description: 'Surgical approach: open, laparoscopic, robotic, endoscopic, arthroscopic, thoracoscopic,
+            percutaneous, transluminal, or other.'
+        incisionType:
+          type: string
+          maxLength: 255
+          description: Incision type and location (e.g. midline laparotomy, Pfannenstiel, lateral).
+        incisionLengthCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Incision length in centimetres.
+        tableTilt:
+          type: string
+          enum:
+          - neutral
+          - trendelenburg
+          - reverse-trendelenburg
+          - lateral-left
+          - lateral-right
+          - other
+          - ''
+          description: Table tilt used during the procedure.
+        tourniquetUsed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a tourniquet was used.
+        tourniquetSite:
+          type: string
+          maxLength: 60
+          description: Tourniquet site on the limb.
+        tourniquetPressureMmhg:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Tourniquet inflation pressure in mmHg.
+        tourniquetOnAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp tourniquet was inflated.
+        tourniquetOffAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp tourniquet was deflated.
+        convertedToOpen:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a minimally-invasive case was converted to open.
+        conversionReason:
+          type: string
+          description: Reason a minimally-invasive case was converted to open.
+        operativeFindingsSummary:
+          type: string
+          description: Free-text summary of operative findings (the narrative; numbered steps are in medical_operation_note_step).
+        pathologyFound:
+          type: string
+          description: Significant pathology encountered intra-operatively.
+        anatomicalAnomalies:
+          type: string
+          description: Anatomical anomalies encountered intra-operatively.
+        intraopPhotographsTaken:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether intra-operative photographs were taken for the record.
+        frozenSectionRequested:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a frozen-section histology request was made.
+        swabCountFirstAgreed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the first (initial) swab count was agreed between scrub and circulating
+            staff.
+        swabCountFinalAgreed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the final (closing) swab count was agreed.
+        needleCountFirstAgreed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the first needle count was agreed.
+        needleCountFinalAgreed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the final needle count was agreed.
+        instrumentCountFirstAgreed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the first instrument count was agreed.
+        instrumentCountFinalAgreed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the final instrument count was agreed.
+        countDiscrepancyResolution:
+          type: string
+          description: Free-text record of how any count discrepancy was investigated and resolved.
+        estimatedBloodLossMl:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Estimated intra-operative blood loss in millilitres.
+        transfusionGiven:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether any blood product transfusion was given intra-operatively.
+        prbcUnits:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Units of packed red blood cells transfused.
+        ffpUnits:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Units of fresh frozen plasma transfused.
+        plateletUnits:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Units of platelets transfused.
+        cryoprecipitateUnits:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Units of cryoprecipitate transfused.
+        cellSalvageMl:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Volume of cell-salvaged blood returned to the patient in millilitres.
+        massiveHaemorrhageProtocolActivated:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the hospital massive haemorrhage protocol was activated.
+        neverEventFlagged:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a never-event candidate (wrong site, wrong procedure, wrong implant, retained
+            foreign object) was flagged.
+        neverEventDescription:
+          type: string
+          description: Free-text description of the never-event candidate.
+        equipmentProblem:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether an equipment failure or sterility breach occurred.
+        equipmentProblemDescription:
+          type: string
+          description: Free-text description of the equipment problem.
+        recoveryDestination:
+          type: string
+          enum:
+          - pacu
+          - ward
+          - enhanced-care
+          - hdu
+          - icu
+          - day-case-discharge
+          - ''
+          description: 'Post-operative destination: pacu, ward, enhanced-care, hdu, icu, or day-case-discharge.'
+        monitoringFrequency:
+          type: string
+          maxLength: 60
+          description: Post-operative monitoring frequency instructions.
+        ivFluidsPlan:
+          type: string
+          maxLength: 255
+          description: Post-operative IV fluid prescription (type and rate).
+        analgesiaPlan:
+          type: string
+          description: Post-operative analgesia plan.
+        antibioticPlan:
+          type: string
+          maxLength: 255
+          description: Post-operative antibiotic plan.
+        vteProphylaxisPlan:
+          type: string
+          maxLength: 255
+          description: Post-operative venous thromboembolism prophylaxis plan.
+        dietPlan:
+          type: string
+          enum:
+          - nbm
+          - sips
+          - fluids
+          - soft
+          - normal
+          - as-tolerated
+          - ''
+          description: 'Post-operative diet plan: nbm, sips, fluids, soft, normal, or as-tolerated.'
+        mobilisationPlan:
+          type: string
+          maxLength: 255
+          description: Post-operative mobilisation instructions.
+        woundCarePlan:
+          type: string
+          description: Wound care, dressing change, and suture removal plan.
+        followUpPlan:
+          type: string
+          description: Outpatient follow-up plan.
+        specialInstructions:
+          type: string
+          description: Free-text special instructions for the receiving team.
+        signOutCompleted:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the WHO Sign-Out was completed before the team left theatre.
+        debriefCompleted:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a team debrief was held at the end of the case.
+        surgeonOverrideGrade:
+          type: string
+          enum:
+          - routine
+          - complicated
+          - high-risk
+          - critical
+          - ''
+          description: Lead surgeon override of the computed composite risk grade, if applied.
+        surgeonOverrideReason:
+          type: string
+          description: Reason for the surgeon override of the computed composite risk grade.
+        attestationText:
+          type: string
+          description: Final attestation statement entered by the surgeon at sign-off.
+        electronicSignature:
+          type: string
+          description: Electronic signature string for the signed note.
+        dictatedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp the note was dictated.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp the note was electronically signed.
     MedicalOperationNoteProcedure:
       type: object
       properties:
@@ -4763,6 +7025,104 @@ components:
       - sequenceIndex
       description: Planned and performed procedures linked to an operation note, with OPCS-4 coding and
         role (primary, secondary, unplanned).
+    MedicalOperationNoteProcedureCreate:
+      type: object
+      description: Writable fields to create or replace a MedicalOperationNoteProcedure (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        medicalOperationNoteId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent operation note.
+        role:
+          type: string
+          enum:
+          - planned-primary
+          - planned-secondary
+          - performed-primary
+          - performed-secondary
+          - unplanned
+          - ''
+          description: 'Procedure role: planned-primary, planned-secondary, performed-primary, performed-secondary,
+            or unplanned.'
+        opcs4Code:
+          type: string
+          maxLength: 10
+          description: NHS Digital OPCS-4 procedure classification code.
+        name:
+          type: string
+          maxLength: 255
+          description: Short procedure name.
+        description:
+          type: string
+          description: Free-text procedure description.
+        laterality:
+          type: string
+          enum:
+          - left
+          - right
+          - bilateral
+          - midline
+          - na
+          - ''
+          description: 'Procedure laterality: left, right, bilateral, midline, or na.'
+        sequenceIndex:
+          type: integer
+          format: int32
+          description: Sequence order within the case (0-based).
+      required:
+      - medicalOperationNoteId
+      - role
+      - opcs4Code
+      - name
+      - description
+      - laterality
+      - sequenceIndex
+    MedicalOperationNoteProcedurePatch:
+      type: object
+      description: Partial merge-patch fields for a MedicalOperationNoteProcedure (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        medicalOperationNoteId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent operation note.
+        role:
+          type: string
+          enum:
+          - planned-primary
+          - planned-secondary
+          - performed-primary
+          - performed-secondary
+          - unplanned
+          - ''
+          description: 'Procedure role: planned-primary, planned-secondary, performed-primary, performed-secondary,
+            or unplanned.'
+        opcs4Code:
+          type: string
+          maxLength: 10
+          description: NHS Digital OPCS-4 procedure classification code.
+        name:
+          type: string
+          maxLength: 255
+          description: Short procedure name.
+        description:
+          type: string
+          description: Free-text procedure description.
+        laterality:
+          type: string
+          enum:
+          - left
+          - right
+          - bilateral
+          - midline
+          - na
+          - ''
+          description: 'Procedure laterality: left, right, bilateral, midline, or na.'
+        sequenceIndex:
+          type: integer
+          format: int32
+          description: Sequence order within the case (0-based).
     MedicalOperationNoteSpecimen:
       type: object
       properties:
@@ -4888,6 +7248,216 @@ components:
       - notes
       description: Specimens sent from theatre with container, fixative, destination, urgency, and labelling/chain-of-custody
         status.
+    MedicalOperationNoteSpecimenCreate:
+      type: object
+      description: Writable fields to create or replace a MedicalOperationNoteSpecimen (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        medicalOperationNoteId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent operation note.
+        label:
+          type: string
+          maxLength: 255
+          description: Specimen label as written on the container.
+        specimenType:
+          type: string
+          enum:
+          - tissue
+          - fluid
+          - pus
+          - swab
+          - bone
+          - stone
+          - foreign-body
+          - biopsy
+          - resection
+          - other
+          - ''
+          description: 'Specimen type: tissue, fluid, pus, swab, bone, stone, foreign-body, biopsy, resection,
+            or other.'
+        anatomicalSite:
+          type: string
+          maxLength: 255
+          description: Anatomical site of origin.
+        container:
+          type: string
+          enum:
+          - histology-pot
+          - csf-bottle
+          - sterile-pot
+          - culture-bottle
+          - cytology-fluid
+          - frozen-section-bag
+          - biobank-tube
+          - other
+          - ''
+          description: 'Container: histology-pot, csf-bottle, sterile-pot, culture-bottle, cytology-fluid,
+            frozen-section-bag, biobank-tube, or other.'
+        fixative:
+          type: string
+          enum:
+          - formalin
+          - saline
+          - rpmi
+          - cytology-fixative
+          - none-fresh
+          - liquid-nitrogen
+          - other
+          - ''
+          description: 'Fixative: formalin, saline, rpmi, cytology-fixative, none-fresh, liquid-nitrogen,
+            or other.'
+        destination:
+          type: string
+          enum:
+          - histopathology
+          - microbiology
+          - cytology
+          - frozen-section
+          - biobank
+          - research
+          - other
+          - ''
+          description: 'Destination laboratory: histopathology, microbiology, cytology, frozen-section,
+            biobank, research, or other.'
+        urgency:
+          type: string
+          enum:
+          - routine
+          - urgent
+          - frozen-section
+          - mdt
+          - ''
+          description: 'Specimen urgency: routine, urgent, frozen-section, or mdt.'
+        labelVerified:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the label was read back and verified at the trolley before leaving theatre.
+        chainOfCustodyDocumented:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the chain-of-custody paperwork was completed.
+        notes:
+          type: string
+          description: Free-text notes about the specimen or its handling.
+      required:
+      - medicalOperationNoteId
+      - label
+      - specimenType
+      - anatomicalSite
+      - container
+      - fixative
+      - destination
+      - urgency
+      - labelVerified
+      - chainOfCustodyDocumented
+      - notes
+    MedicalOperationNoteSpecimenPatch:
+      type: object
+      description: Partial merge-patch fields for a MedicalOperationNoteSpecimen (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        medicalOperationNoteId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent operation note.
+        label:
+          type: string
+          maxLength: 255
+          description: Specimen label as written on the container.
+        specimenType:
+          type: string
+          enum:
+          - tissue
+          - fluid
+          - pus
+          - swab
+          - bone
+          - stone
+          - foreign-body
+          - biopsy
+          - resection
+          - other
+          - ''
+          description: 'Specimen type: tissue, fluid, pus, swab, bone, stone, foreign-body, biopsy, resection,
+            or other.'
+        anatomicalSite:
+          type: string
+          maxLength: 255
+          description: Anatomical site of origin.
+        container:
+          type: string
+          enum:
+          - histology-pot
+          - csf-bottle
+          - sterile-pot
+          - culture-bottle
+          - cytology-fluid
+          - frozen-section-bag
+          - biobank-tube
+          - other
+          - ''
+          description: 'Container: histology-pot, csf-bottle, sterile-pot, culture-bottle, cytology-fluid,
+            frozen-section-bag, biobank-tube, or other.'
+        fixative:
+          type: string
+          enum:
+          - formalin
+          - saline
+          - rpmi
+          - cytology-fixative
+          - none-fresh
+          - liquid-nitrogen
+          - other
+          - ''
+          description: 'Fixative: formalin, saline, rpmi, cytology-fixative, none-fresh, liquid-nitrogen,
+            or other.'
+        destination:
+          type: string
+          enum:
+          - histopathology
+          - microbiology
+          - cytology
+          - frozen-section
+          - biobank
+          - research
+          - other
+          - ''
+          description: 'Destination laboratory: histopathology, microbiology, cytology, frozen-section,
+            biobank, research, or other.'
+        urgency:
+          type: string
+          enum:
+          - routine
+          - urgent
+          - frozen-section
+          - mdt
+          - ''
+          description: 'Specimen urgency: routine, urgent, frozen-section, or mdt.'
+        labelVerified:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the label was read back and verified at the trolley before leaving theatre.
+        chainOfCustodyDocumented:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the chain-of-custody paperwork was completed.
+        notes:
+          type: string
+          description: Free-text notes about the specimen or its handling.
     MedicalOperationNoteStep:
       type: object
       properties:
@@ -4926,6 +7496,51 @@ components:
       - title
       - description
       description: Numbered free-text operative technique steps for an operation note.
+    MedicalOperationNoteStepCreate:
+      type: object
+      description: Writable fields to create or replace a MedicalOperationNoteStep (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        medicalOperationNoteId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent operation note.
+        stepNumber:
+          type: integer
+          format: int32
+          description: Step ordinal within the case (1-based).
+        title:
+          type: string
+          maxLength: 255
+          description: Short step title (e.g. "Incision", "Mobilisation", "Closure").
+        description:
+          type: string
+          description: Free-text description of what was done at this step.
+      required:
+      - medicalOperationNoteId
+      - stepNumber
+      - title
+      - description
+    MedicalOperationNoteStepPatch:
+      type: object
+      description: Partial merge-patch fields for a MedicalOperationNoteStep (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        medicalOperationNoteId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent operation note.
+        stepNumber:
+          type: integer
+          format: int32
+          description: Step ordinal within the case (1-based).
+        title:
+          type: string
+          maxLength: 255
+          description: Short step title (e.g. "Incision", "Mobilisation", "Closure").
+        description:
+          type: string
+          description: Free-text description of what was done at this step.
     MedicalOperationNoteTeamMember:
       type: object
       properties:
@@ -4991,6 +7606,103 @@ components:
       - notes
       description: 'Members of the operating team for an operation note: clinician plus team role and
         time present.'
+    MedicalOperationNoteTeamMemberCreate:
+      type: object
+      description: Writable fields to create or replace a MedicalOperationNoteTeamMember (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        medicalOperationNoteId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent operation note.
+        clinicianId:
+          type: string
+          format: uuid
+          description: Foreign key to the clinician filling this team role.
+        teamRole:
+          type: string
+          enum:
+          - lead-surgeon
+          - first-assistant
+          - second-assistant
+          - lead-anaesthetist
+          - anaesthetic-assistant
+          - odp
+          - scrub-nurse
+          - circulating-nurse
+          - theatre-coordinator
+          - medical-student
+          - observer
+          - ''
+          description: 'Role of this clinician on this case: lead-surgeon, first-assistant, second-assistant,
+            lead-anaesthetist, anaesthetic-assistant, odp, scrub-nurse, circulating-nurse, theatre-coordinator,
+            medical-student, or observer.'
+        arrivedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp the team member arrived in theatre for this case.
+        leftAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp the team member left theatre for this case (e.g. shift change).
+        notes:
+          type: string
+          description: Free-text notes (e.g. handover details, supervision arrangement).
+      required:
+      - medicalOperationNoteId
+      - clinicianId
+      - teamRole
+      - notes
+    MedicalOperationNoteTeamMemberPatch:
+      type: object
+      description: Partial merge-patch fields for a MedicalOperationNoteTeamMember (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        medicalOperationNoteId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent operation note.
+        clinicianId:
+          type: string
+          format: uuid
+          description: Foreign key to the clinician filling this team role.
+        teamRole:
+          type: string
+          enum:
+          - lead-surgeon
+          - first-assistant
+          - second-assistant
+          - lead-anaesthetist
+          - anaesthetic-assistant
+          - odp
+          - scrub-nurse
+          - circulating-nurse
+          - theatre-coordinator
+          - medical-student
+          - observer
+          - ''
+          description: 'Role of this clinician on this case: lead-surgeon, first-assistant, second-assistant,
+            lead-anaesthetist, anaesthetic-assistant, odp, scrub-nurse, circulating-nurse, theatre-coordinator,
+            medical-student, or observer.'
+        arrivedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp the team member arrived in theatre for this case.
+        leftAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp the team member left theatre for this case (e.g. shift change).
+        notes:
+          type: string
+          description: Free-text notes (e.g. handover details, supervision arrangement).
     Patient:
       type: object
       properties:
@@ -5095,6 +7807,182 @@ components:
       - sex
       - allergiesSummary
       description: Patient demographic information used by the operation-note record.
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        givenName:
+          type: string
+          maxLength: 255
+          description: Given name or names. Blank if not recorded, or if the person has only one name.
+        familyName:
+          type: string
+          maxLength: 255
+          description: Family name, or the whole name if the person has only one name.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies as recorded at WHO Sign-In.
+      required:
+      - givenName
+      - familyName
+      - birthDate
+      - sex
+      - allergiesSummary
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        givenName:
+          type: string
+          maxLength: 255
+          description: Given name or names. Blank if not recorded, or if the person has only one name.
+        familyName:
+          type: string
+          maxLength: 255
+          description: Family name, or the whole name if the person has only one name.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies as recorded at WHO Sign-In.
     Problem:
       type: object
       description: RFC 9457 problem details

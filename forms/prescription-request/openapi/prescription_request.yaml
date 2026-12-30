@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PrescriptionRequest"
+              $ref: "#/components/schemas/PrescriptionRequestCreate"
       responses:
         "200":
           description: The newly created PrescriptionRequest
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PrescriptionRequest"
+              $ref: "#/components/schemas/PrescriptionRequestPatch"
       responses:
         "200":
           description: The updated PrescriptionRequest
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PrescriptionRequest"
+              $ref: "#/components/schemas/PrescriptionRequestCreate"
       responses:
         "200":
           description: The updated PrescriptionRequest
@@ -334,3 +334,49 @@ components:
         - clinician_id
         - status
       description: Top-level prescription request linking patient and clinician. Parent entity for all prescription sections.
+    PrescriptionRequestCreate:
+      type: object
+      description: Writable fields to create or replace a PrescriptionRequest (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient requesting the prescription.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the prescribing clinician.
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - reviewed
+            - approved
+            - rejected
+          description: "Lifecycle status: draft, submitted, reviewed, approved, or rejected."
+      required:
+        - patient_id
+        - clinician_id
+        - status
+    PrescriptionRequestPatch:
+      type: object
+      description: Partial merge-patch fields for a PrescriptionRequest (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient requesting the prescription.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the prescribing clinician.
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - reviewed
+            - approved
+            - rejected
+          description: "Lifecycle status: draft, submitted, reviewed, approved, or rejected."

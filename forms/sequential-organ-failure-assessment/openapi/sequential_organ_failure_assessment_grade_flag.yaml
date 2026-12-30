@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/SequentialOrganFailureAssessmentGradeFlag"
+              $ref: "#/components/schemas/SequentialOrganFailureAssessmentGradeFlagCreate"
       responses:
         "200":
           description: The newly created SequentialOrganFailureAssessmentGradeFlag
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/SequentialOrganFailureAssessmentGradeFlag"
+              $ref: "#/components/schemas/SequentialOrganFailureAssessmentGradeFlagPatch"
       responses:
         "200":
           description: The updated SequentialOrganFailureAssessmentGradeFlag
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/SequentialOrganFailureAssessmentGradeFlag"
+              $ref: "#/components/schemas/SequentialOrganFailureAssessmentGradeFlagCreate"
       responses:
         "200":
           description: The updated SequentialOrganFailureAssessmentGradeFlag
@@ -357,3 +357,92 @@ components:
         - description
         - suggested_action
       description: Red-flag issues that fire independently of the total score, with priority and a suggested action for the clinical team.
+    SequentialOrganFailureAssessmentGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a SequentialOrganFailureAssessmentGradeFlag (server-managed id, created_at, and updated_at omitted).
+      properties:
+        sequential_organ_failure_assessment_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flag_id:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-MULTI-ORGAN-FAILURE-001).
+        category:
+          type: string
+          enum:
+            - severe-single-organ-failure
+            - multi-organ-failure
+            - rising-sofa
+            - marked-deterioration
+            - high-mortality-risk
+            - improving-trajectory
+            - incomplete-assessment
+            - other
+            - ""
+          description: Flag category (see CHECK constraint for enumeration).
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Priority: low, medium, high."
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: "Suggested clinical action (e.g. \"commence sepsis six and escalate to critical care\")."
+      required:
+        - sequential_organ_failure_assessment_grade_id
+        - flag_id
+        - category
+        - priority
+        - description
+        - suggested_action
+    SequentialOrganFailureAssessmentGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a SequentialOrganFailureAssessmentGradeFlag (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        sequential_organ_failure_assessment_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flag_id:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-MULTI-ORGAN-FAILURE-001).
+        category:
+          type: string
+          enum:
+            - severe-single-organ-failure
+            - multi-organ-failure
+            - rising-sofa
+            - marked-deterioration
+            - high-mortality-risk
+            - improving-trajectory
+            - incomplete-assessment
+            - other
+            - ""
+          description: Flag category (see CHECK constraint for enumeration).
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Priority: low, medium, high."
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: "Suggested clinical action (e.g. \"commence sepsis six and escalate to critical care\")."

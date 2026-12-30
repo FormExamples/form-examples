@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentPolypharmacyReviewMedication"
+              $ref: "#/components/schemas/AssessmentPolypharmacyReviewMedicationCreate"
       responses:
         "200":
           description: The newly created AssessmentPolypharmacyReviewMedication
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentPolypharmacyReviewMedication"
+              $ref: "#/components/schemas/AssessmentPolypharmacyReviewMedicationPatch"
       responses:
         "200":
           description: The updated AssessmentPolypharmacyReviewMedication
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentPolypharmacyReviewMedication"
+              $ref: "#/components/schemas/AssessmentPolypharmacyReviewMedicationCreate"
       responses:
         "200":
           description: The updated AssessmentPolypharmacyReviewMedication
@@ -364,3 +364,104 @@ components:
         - is_prn
         - sort_order
       description: Individual medication entry within the polypharmacy review.
+    AssessmentPolypharmacyReviewMedicationCreate:
+      type: object
+      description: Writable fields to create or replace a AssessmentPolypharmacyReviewMedication (server-managed id, created_at, and updated_at omitted).
+      properties:
+        polypharmacy_review_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment_polypharmacy_review table.
+        medication_name:
+          type: string
+          maxLength: 255
+          description: Name of the medication.
+        dose:
+          type: string
+          maxLength: 100
+          description: Dose and strength (e.g. 5mg, 10mg/5ml).
+        frequency:
+          type: string
+          maxLength: 100
+          description: Dosing frequency (e.g. once daily, twice daily, PRN).
+        route:
+          type: string
+          enum:
+            - oral
+            - topical
+            - inhaled
+            - injectable
+            - patch
+            - other
+            - ""
+          description: "Route of administration: oral, topical, inhaled, injectable, patch, other, or empty string."
+        indication:
+          type: string
+          maxLength: 255
+          description: Clinical indication for the medication.
+        is_prn:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether this is a PRN (as-needed) medication: yes, no, or empty string."
+        sort_order:
+          type: integer
+          format: int32
+          description: Display order within the medication list.
+      required:
+        - polypharmacy_review_id
+        - medication_name
+        - dose
+        - frequency
+        - route
+        - indication
+        - is_prn
+        - sort_order
+    AssessmentPolypharmacyReviewMedicationPatch:
+      type: object
+      description: Partial merge-patch fields for a AssessmentPolypharmacyReviewMedication (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        polypharmacy_review_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment_polypharmacy_review table.
+        medication_name:
+          type: string
+          maxLength: 255
+          description: Name of the medication.
+        dose:
+          type: string
+          maxLength: 100
+          description: Dose and strength (e.g. 5mg, 10mg/5ml).
+        frequency:
+          type: string
+          maxLength: 100
+          description: Dosing frequency (e.g. once daily, twice daily, PRN).
+        route:
+          type: string
+          enum:
+            - oral
+            - topical
+            - inhaled
+            - injectable
+            - patch
+            - other
+            - ""
+          description: "Route of administration: oral, topical, inhaled, injectable, patch, other, or empty string."
+        indication:
+          type: string
+          maxLength: 255
+          description: Clinical indication for the medication.
+        is_prn:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether this is a PRN (as-needed) medication: yes, no, or empty string."
+        sort_order:
+          type: integer
+          format: int32
+          description: Display order within the medication list.

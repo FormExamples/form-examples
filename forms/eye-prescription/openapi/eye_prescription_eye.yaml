@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/EyePrescriptionEye"
+              $ref: "#/components/schemas/EyePrescriptionEyeCreate"
       responses:
         "200":
           description: The newly created EyePrescriptionEye
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/EyePrescriptionEye"
+              $ref: "#/components/schemas/EyePrescriptionEyePatch"
       responses:
         "200":
           description: The updated EyePrescriptionEye
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/EyePrescriptionEye"
+              $ref: "#/components/schemas/EyePrescriptionEyeCreate"
       responses:
         "200":
           description: The updated EyePrescriptionEye
@@ -372,3 +372,122 @@ components:
         - prism_vertical_diopters
         - base_vertical
       description: Per-eye refractive prescription (sphere, cylinder, axis, addition, prism). One row per eye per prescription.
+    EyePrescriptionEyeCreate:
+      type: object
+      description: Writable fields to create or replace a EyePrescriptionEye (server-managed id, created_at, and updated_at omitted).
+      properties:
+        eye_prescription_id:
+          type: string
+          format: uuid
+          description: Foreign key to the eye_prescription table.
+        eye:
+          type: string
+          enum:
+            - right
+            - left
+          description: "Which eye: right (OD) or left (OS)."
+        sphere_diopters:
+          type: [number, 'null']
+          format: double
+          description: Sphere power in dioptres. Negative for myopia, positive for hyperopia, range -30.00 to +30.00 in 0.25 steps.
+        cylinder_diopters:
+          type: [number, 'null']
+          format: double
+          description: Cylinder power in dioptres (minus-cylinder convention). Range -10.00 to 0.00 in 0.25 steps.
+        axis_degrees:
+          type: [integer, 'null']
+          format: int32
+          description: Cylinder axis in integer degrees, 1 to 180 (only meaningful when cylinder is non-zero).
+        addition_diopters:
+          type: [number, 'null']
+          format: double
+          description: Reading addition in dioptres (always positive). Range 0.00 to +4.00 in 0.25 steps.
+        intermediate_addition_diopters:
+          type: [number, 'null']
+          format: double
+          description: Intermediate addition for trifocal / occupational varifocal use, in dioptres.
+        prism_horizontal_diopters:
+          type: number
+          format: double
+          description: Horizontal prism magnitude in prism dioptres (PD). 0.00 if no horizontal prism.
+        base_horizontal:
+          type: string
+          enum:
+            - in
+            - out
+            - ""
+          description: "Horizontal prism base direction: in (toward nose) or out (toward temple). Empty if no horizontal prism."
+        prism_vertical_diopters:
+          type: number
+          format: double
+          description: Vertical prism magnitude in prism dioptres (PD). 0.00 if no vertical prism.
+        base_vertical:
+          type: string
+          enum:
+            - up
+            - down
+            - ""
+          description: "Vertical prism base direction: up or down. Empty if no vertical prism."
+      required:
+        - eye_prescription_id
+        - eye
+        - prism_horizontal_diopters
+        - base_horizontal
+        - prism_vertical_diopters
+        - base_vertical
+    EyePrescriptionEyePatch:
+      type: object
+      description: Partial merge-patch fields for a EyePrescriptionEye (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        eye_prescription_id:
+          type: string
+          format: uuid
+          description: Foreign key to the eye_prescription table.
+        eye:
+          type: string
+          enum:
+            - right
+            - left
+          description: "Which eye: right (OD) or left (OS)."
+        sphere_diopters:
+          type: [number, 'null']
+          format: double
+          description: Sphere power in dioptres. Negative for myopia, positive for hyperopia, range -30.00 to +30.00 in 0.25 steps.
+        cylinder_diopters:
+          type: [number, 'null']
+          format: double
+          description: Cylinder power in dioptres (minus-cylinder convention). Range -10.00 to 0.00 in 0.25 steps.
+        axis_degrees:
+          type: [integer, 'null']
+          format: int32
+          description: Cylinder axis in integer degrees, 1 to 180 (only meaningful when cylinder is non-zero).
+        addition_diopters:
+          type: [number, 'null']
+          format: double
+          description: Reading addition in dioptres (always positive). Range 0.00 to +4.00 in 0.25 steps.
+        intermediate_addition_diopters:
+          type: [number, 'null']
+          format: double
+          description: Intermediate addition for trifocal / occupational varifocal use, in dioptres.
+        prism_horizontal_diopters:
+          type: number
+          format: double
+          description: Horizontal prism magnitude in prism dioptres (PD). 0.00 if no horizontal prism.
+        base_horizontal:
+          type: string
+          enum:
+            - in
+            - out
+            - ""
+          description: "Horizontal prism base direction: in (toward nose) or out (toward temple). Empty if no horizontal prism."
+        prism_vertical_diopters:
+          type: number
+          format: double
+          description: Vertical prism magnitude in prism dioptres (PD). 0.00 if no vertical prism.
+        base_vertical:
+          type: string
+          enum:
+            - up
+            - down
+            - ""
+          description: "Vertical prism base direction: up or down. Empty if no vertical prism."

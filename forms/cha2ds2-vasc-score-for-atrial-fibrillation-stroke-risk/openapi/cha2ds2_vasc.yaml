@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Cha2ds2Vasc"
+              $ref: "#/components/schemas/Cha2ds2VascCreate"
       responses:
         "200":
           description: The newly created Cha2ds2Vasc
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Cha2ds2Vasc"
+              $ref: "#/components/schemas/Cha2ds2VascPatch"
       responses:
         "200":
           description: The updated Cha2ds2Vasc
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Cha2ds2Vasc"
+              $ref: "#/components/schemas/Cha2ds2VascCreate"
       responses:
         "200":
           description: The updated Cha2ds2Vasc
@@ -425,3 +425,221 @@ components:
         - vascular_disease
         - clinical_note
       description: "Main CHA2DS2-VASc assessment record: assessment context, patient identification, and the weighted criterion inputs (congestive heart failure, hypertension, age, diabetes, prior stroke/TIA/thromboembolism, vascular disease, and sex category)."
+    Cha2ds2VascCreate:
+      type: object
+      description: Writable fields to create or replace a Cha2ds2Vasc (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being assessed (delete restricted).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the assessing clinician (optional; delete restricted).
+        clinician_name:
+          type: string
+          maxLength: 255
+          description: Name of the assessing clinician as recorded on the assessment.
+        clinician_role:
+          type: string
+          enum:
+            - doctor
+            - nurse
+            - pharmacist
+            - other
+            - ""
+          description: "Role of the assessing clinician: doctor, nurse, pharmacist, or other."
+        assessed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time the assessment was performed.
+        care_setting:
+          type: string
+          enum:
+            - primary-care
+            - cardiology
+            - anticoagulation-clinic
+            - emergency-department
+            - other
+            - ""
+          description: "Care setting: primary-care, cardiology, anticoagulation-clinic, emergency-department, or other."
+        atrial_fibrillation_type:
+          type: string
+          enum:
+            - paroxysmal
+            - persistent
+            - permanent
+            - flutter
+            - ""
+          description: "Type of atrial fibrillation: paroxysmal, persistent, permanent, or flutter."
+        patient_identifier:
+          type: string
+          maxLength: 100
+          description: Local patient identifier as recorded on the assessment.
+        age_years:
+          type: [integer, 'null']
+          format: int32
+          description: Patient age in years; drives the age criterion (>= 75 scores 2, 65-74 scores 1). NULL when unanswered.
+        sex:
+          type: string
+          enum:
+            - female
+            - male
+            - other
+            - ""
+          description: "Patient sex driving the sex-category point (female scores 1): female, male, or other."
+        congestive_heart_failure:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Criterion C — congestive heart failure or left-ventricular dysfunction (scores 1 when yes): yes or no."
+        hypertension:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Criterion H — hypertension, treated or with blood pressure > 140/90 (scores 1 when yes): yes or no."
+        diabetes:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Criterion D — diabetes mellitus (scores 1 when yes): yes or no."
+        stroke_tia_thromboembolism:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Criterion S2 — prior stroke, transient ischaemic attack, or thromboembolism (scores 2 when yes): yes or no."
+        vascular_disease:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Criterion V — vascular disease (prior MI, peripheral arterial disease, or aortic plaque; scores 1 when yes): yes or no."
+        clinical_note:
+          type: string
+          description: Free-text clinical note recorded with the assessment.
+      required:
+        - patient_id
+        - clinician_name
+        - clinician_role
+        - care_setting
+        - atrial_fibrillation_type
+        - patient_identifier
+        - sex
+        - congestive_heart_failure
+        - hypertension
+        - diabetes
+        - stroke_tia_thromboembolism
+        - vascular_disease
+        - clinical_note
+    Cha2ds2VascPatch:
+      type: object
+      description: Partial merge-patch fields for a Cha2ds2Vasc (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being assessed (delete restricted).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the assessing clinician (optional; delete restricted).
+        clinician_name:
+          type: string
+          maxLength: 255
+          description: Name of the assessing clinician as recorded on the assessment.
+        clinician_role:
+          type: string
+          enum:
+            - doctor
+            - nurse
+            - pharmacist
+            - other
+            - ""
+          description: "Role of the assessing clinician: doctor, nurse, pharmacist, or other."
+        assessed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time the assessment was performed.
+        care_setting:
+          type: string
+          enum:
+            - primary-care
+            - cardiology
+            - anticoagulation-clinic
+            - emergency-department
+            - other
+            - ""
+          description: "Care setting: primary-care, cardiology, anticoagulation-clinic, emergency-department, or other."
+        atrial_fibrillation_type:
+          type: string
+          enum:
+            - paroxysmal
+            - persistent
+            - permanent
+            - flutter
+            - ""
+          description: "Type of atrial fibrillation: paroxysmal, persistent, permanent, or flutter."
+        patient_identifier:
+          type: string
+          maxLength: 100
+          description: Local patient identifier as recorded on the assessment.
+        age_years:
+          type: [integer, 'null']
+          format: int32
+          description: Patient age in years; drives the age criterion (>= 75 scores 2, 65-74 scores 1). NULL when unanswered.
+        sex:
+          type: string
+          enum:
+            - female
+            - male
+            - other
+            - ""
+          description: "Patient sex driving the sex-category point (female scores 1): female, male, or other."
+        congestive_heart_failure:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Criterion C — congestive heart failure or left-ventricular dysfunction (scores 1 when yes): yes or no."
+        hypertension:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Criterion H — hypertension, treated or with blood pressure > 140/90 (scores 1 when yes): yes or no."
+        diabetes:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Criterion D — diabetes mellitus (scores 1 when yes): yes or no."
+        stroke_tia_thromboembolism:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Criterion S2 — prior stroke, transient ischaemic attack, or thromboembolism (scores 2 when yes): yes or no."
+        vascular_disease:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Criterion V — vascular disease (prior MI, peripheral arterial disease, or aortic plaque; scores 1 when yes): yes or no."
+        clinical_note:
+          type: string
+          description: Free-text clinical note recorded with the assessment.

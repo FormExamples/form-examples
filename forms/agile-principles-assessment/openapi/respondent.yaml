@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Respondent"
+              $ref: "#/components/schemas/RespondentCreate"
       responses:
         "200":
           description: The newly created Respondent
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Respondent"
+              $ref: "#/components/schemas/RespondentPatch"
       responses:
         "200":
           description: The updated Respondent
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Respondent"
+              $ref: "#/components/schemas/RespondentCreate"
       responses:
         "200":
           description: The updated Respondent
@@ -352,3 +352,83 @@ components:
         - team_name
         - organisation_name
       description: A single person completing an agile-principles assessment. One respondent may submit multiple assessments over time.
+    RespondentCreate:
+      type: object
+      description: Writable fields to create or replace a Respondent (server-managed id, created_at, and updated_at omitted).
+      properties:
+        full_name:
+          type: string
+          maxLength: 255
+          description: Full name of the respondent.
+        email:
+          type: string
+          maxLength: 255
+          description: Contact email address.
+        role:
+          type: string
+          enum:
+            - individual-contributor
+            - team-lead
+            - scrum-master
+            - product-owner
+            - engineering-manager
+            - agile-coach
+            - executive-sponsor
+            - other
+            - ""
+          description: "Job role: individual-contributor, team-lead, scrum-master, product-owner, engineering-manager, agile-coach, executive-sponsor, or other."
+        team_name:
+          type: string
+          maxLength: 255
+          description: Name of the team being assessed.
+        organisation_name:
+          type: string
+          maxLength: 255
+          description: Name of the broader organisation, division, or programme.
+        years_in_agile:
+          type: [integer, 'null']
+          format: int32
+          description: Number of years the respondent has worked in agile environments.
+      required:
+        - full_name
+        - email
+        - role
+        - team_name
+        - organisation_name
+    RespondentPatch:
+      type: object
+      description: Partial merge-patch fields for a Respondent (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        full_name:
+          type: string
+          maxLength: 255
+          description: Full name of the respondent.
+        email:
+          type: string
+          maxLength: 255
+          description: Contact email address.
+        role:
+          type: string
+          enum:
+            - individual-contributor
+            - team-lead
+            - scrum-master
+            - product-owner
+            - engineering-manager
+            - agile-coach
+            - executive-sponsor
+            - other
+            - ""
+          description: "Job role: individual-contributor, team-lead, scrum-master, product-owner, engineering-manager, agile-coach, executive-sponsor, or other."
+        team_name:
+          type: string
+          maxLength: 255
+          description: Name of the team being assessed.
+        organisation_name:
+          type: string
+          maxLength: 255
+          description: Name of the broader organisation, division, or programme.
+        years_in_agile:
+          type: [integer, 'null']
+          format: int32
+          description: Number of years the respondent has worked in agile environments.

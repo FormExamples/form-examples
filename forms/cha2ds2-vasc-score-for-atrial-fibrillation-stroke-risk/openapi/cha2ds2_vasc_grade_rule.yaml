@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Cha2ds2VascGradeRule"
+              $ref: "#/components/schemas/Cha2ds2VascGradeRuleCreate"
       responses:
         "200":
           description: The newly created Cha2ds2VascGradeRule
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Cha2ds2VascGradeRule"
+              $ref: "#/components/schemas/Cha2ds2VascGradeRulePatch"
       responses:
         "200":
           description: The updated Cha2ds2VascGradeRule
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Cha2ds2VascGradeRule"
+              $ref: "#/components/schemas/Cha2ds2VascGradeRuleCreate"
       responses:
         "200":
           description: The updated Cha2ds2VascGradeRule
@@ -351,3 +351,81 @@ components:
         - category
         - description
       description: "Audit trail of every grading rule that fired during CHA2DS2-VASc computation: criterion, points contributed, category, and description."
+    Cha2ds2VascGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a Cha2ds2VascGradeRule (server-managed id, created_at, and updated_at omitted).
+      properties:
+        cha2ds2_vasc_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-STROKE-2POINT-01).
+        criterion:
+          type: string
+          enum:
+            - congestive-heart-failure
+            - hypertension
+            - age
+            - diabetes
+            - stroke
+            - vascular-disease
+            - sex
+            - risk-band
+          description: "Scored criterion the rule belongs to: congestive-heart-failure, hypertension, age, diabetes, stroke, vascular-disease, sex, or risk-band."
+        points:
+          type: [integer, 'null']
+          format: int32
+          description: Points contributed by this rule for its criterion.
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. criterion-fired, risk-band).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+        - cha2ds2_vasc_grade_id
+        - rule_id
+        - criterion
+        - category
+        - description
+    Cha2ds2VascGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a Cha2ds2VascGradeRule (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        cha2ds2_vasc_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-STROKE-2POINT-01).
+        criterion:
+          type: string
+          enum:
+            - congestive-heart-failure
+            - hypertension
+            - age
+            - diabetes
+            - stroke
+            - vascular-disease
+            - sex
+            - risk-band
+          description: "Scored criterion the rule belongs to: congestive-heart-failure, hypertension, age, diabetes, stroke, vascular-disease, sex, or risk-band."
+        points:
+          type: [integer, 'null']
+          format: int32
+          description: Points contributed by this rule for its criterion.
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. criterion-fired, risk-band).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.

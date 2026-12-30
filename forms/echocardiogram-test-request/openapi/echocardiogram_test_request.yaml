@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/EchocardiogramTestRequest"
+              $ref: "#/components/schemas/EchocardiogramTestRequestCreate"
       responses:
         "200":
           description: The newly created EchocardiogramTestRequest
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/EchocardiogramTestRequest"
+              $ref: "#/components/schemas/EchocardiogramTestRequestPatch"
       responses:
         "200":
           description: The updated EchocardiogramTestRequest
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/EchocardiogramTestRequest"
+              $ref: "#/components/schemas/EchocardiogramTestRequestCreate"
       responses:
         "200":
           description: The updated EchocardiogramTestRequest
@@ -511,3 +511,378 @@ components:
         - requester_contact
         - notes
       description: Cardiac echocardiogram request (referral). Captures the requested echo type, clinical indication and question, relevant history, symptoms, NYHA class, ECG and natriuretic-peptide findings, prior echo, cardiotoxic-chemotherapy status, and triage urgency.
+    EchocardiogramTestRequestCreate:
+      type: object
+      description: Writable fields to create or replace a EchocardiogramTestRequest (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - vetted
+            - scheduled
+            - rejected
+            - ""
+          description: "Request lifecycle status: draft, submitted, vetted, scheduled, rejected."
+        site_name:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+            - outpatient
+            - inpatient
+            - community
+            - emergency
+            - ""
+          description: "Care setting: outpatient, inpatient, community, emergency."
+        referral_date:
+          type: [string, 'null']
+          format: date
+          description: Date the referral was made.
+        requested_by_date:
+          type: [string, 'null']
+          format: date
+          description: Date by which the echocardiogram is requested to be performed.
+        echo_type:
+          type: string
+          enum:
+            - transthoracic-tte
+            - transoesophageal-toe
+            - stress-echo
+            - contrast-echo
+            - other
+            - ""
+          description: "Requested echocardiogram type: transthoracic-tte, transoesophageal-toe, stress-echo, contrast-echo, other."
+        primary_indication:
+          type: string
+          enum:
+            - heart-failure
+            - murmur
+            - suspected-valve-disease
+            - breathlessness
+            - palpitations
+            - chest-pain
+            - hypertension
+            - cardiomyopathy
+            - endocarditis
+            - post-mi
+            - pulmonary-hypertension
+            - pre-chemotherapy
+            - stroke-tia-source
+            - congenital
+            - surveillance-known-disease
+            - other
+            - ""
+          description: Primary clinical indication, used for appropriateness scoring.
+        clinical_question:
+          type: string
+          maxLength: 1000
+          description: Specific clinical question the echocardiogram should answer (highest-value field).
+        relevant_history:
+          type: string
+          maxLength: 1000
+          description: Relevant cardiac, medical, and surgical history.
+        breathlessness:
+          type: boolean
+          description: Whether the patient reports breathlessness (dyspnoea).
+        chest_pain:
+          type: boolean
+          description: Whether the patient reports chest pain.
+        palpitations:
+          type: boolean
+          description: Whether the patient reports palpitations.
+        syncope:
+          type: boolean
+          description: Whether the patient reports syncope (transient loss of consciousness).
+        oedema:
+          type: boolean
+          description: Whether the patient has peripheral oedema.
+        nyha_class:
+          type: string
+          enum:
+            - i
+            - ii
+            - iii
+            - iv
+            - ""
+          description: "New York Heart Association functional class: i, ii, iii, iv."
+        ecg_findings:
+          type: string
+          maxLength: 1000
+          description: Relevant electrocardiogram (ECG) findings.
+        bnp_or_nt_probnp:
+          type: [number, 'null']
+          format: double
+          description: Natriuretic peptide level (BNP or NT-proBNP), in ng/L, used for heart-failure priority.
+        known_murmur:
+          type: boolean
+          description: Whether a cardiac murmur has been auscultated.
+        previous_echo:
+          type: string
+          enum:
+            - none
+            - normal
+            - abnormal
+            - unknown
+            - ""
+          description: "Result of any previous echocardiogram: none, normal, abnormal, unknown."
+        previous_echo_date:
+          type: [string, 'null']
+          format: date
+          description: Date of the most recent previous echocardiogram.
+        ejection_fraction_known:
+          type: [number, 'null']
+          format: double
+          description: Known left-ventricular ejection fraction (%) from a prior study, if available.
+        on_cardiotoxic_chemotherapy:
+          type: boolean
+          description: Whether the patient is on, or about to start, cardiotoxic chemotherapy (e.g. anthracyclines, trastuzumab).
+        relevant_medications:
+          type: string
+          maxLength: 1000
+          description: Relevant cardiac and other medications.
+        suspected_endocarditis:
+          type: boolean
+          description: Whether infective endocarditis is suspected.
+        severe_symptomatic_valve:
+          type: boolean
+          description: Whether the patient has severe symptomatic valve disease.
+        acute_heart_failure:
+          type: boolean
+          description: Whether the patient has acute heart failure.
+        screen_complete:
+          type: boolean
+          description: Every question behind the clinical-priority band was asked; unticked ones do not apply.
+        urgency:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - emergency
+            - ""
+          description: "Requested triage urgency: routine, urgent, emergency."
+        supervising_consultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requester_contact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.
+      required:
+        - patient_id
+        - clinician_id
+        - status
+        - site_name
+        - setting
+        - echo_type
+        - primary_indication
+        - clinical_question
+        - relevant_history
+        - breathlessness
+        - chest_pain
+        - palpitations
+        - syncope
+        - oedema
+        - nyha_class
+        - ecg_findings
+        - known_murmur
+        - previous_echo
+        - on_cardiotoxic_chemotherapy
+        - relevant_medications
+        - suspected_endocarditis
+        - severe_symptomatic_valve
+        - acute_heart_failure
+        - screen_complete
+        - urgency
+        - supervising_consultant
+        - requester_contact
+        - notes
+    EchocardiogramTestRequestPatch:
+      type: object
+      description: Partial merge-patch fields for a EchocardiogramTestRequest (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - vetted
+            - scheduled
+            - rejected
+            - ""
+          description: "Request lifecycle status: draft, submitted, vetted, scheduled, rejected."
+        site_name:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+            - outpatient
+            - inpatient
+            - community
+            - emergency
+            - ""
+          description: "Care setting: outpatient, inpatient, community, emergency."
+        referral_date:
+          type: [string, 'null']
+          format: date
+          description: Date the referral was made.
+        requested_by_date:
+          type: [string, 'null']
+          format: date
+          description: Date by which the echocardiogram is requested to be performed.
+        echo_type:
+          type: string
+          enum:
+            - transthoracic-tte
+            - transoesophageal-toe
+            - stress-echo
+            - contrast-echo
+            - other
+            - ""
+          description: "Requested echocardiogram type: transthoracic-tte, transoesophageal-toe, stress-echo, contrast-echo, other."
+        primary_indication:
+          type: string
+          enum:
+            - heart-failure
+            - murmur
+            - suspected-valve-disease
+            - breathlessness
+            - palpitations
+            - chest-pain
+            - hypertension
+            - cardiomyopathy
+            - endocarditis
+            - post-mi
+            - pulmonary-hypertension
+            - pre-chemotherapy
+            - stroke-tia-source
+            - congenital
+            - surveillance-known-disease
+            - other
+            - ""
+          description: Primary clinical indication, used for appropriateness scoring.
+        clinical_question:
+          type: string
+          maxLength: 1000
+          description: Specific clinical question the echocardiogram should answer (highest-value field).
+        relevant_history:
+          type: string
+          maxLength: 1000
+          description: Relevant cardiac, medical, and surgical history.
+        breathlessness:
+          type: boolean
+          description: Whether the patient reports breathlessness (dyspnoea).
+        chest_pain:
+          type: boolean
+          description: Whether the patient reports chest pain.
+        palpitations:
+          type: boolean
+          description: Whether the patient reports palpitations.
+        syncope:
+          type: boolean
+          description: Whether the patient reports syncope (transient loss of consciousness).
+        oedema:
+          type: boolean
+          description: Whether the patient has peripheral oedema.
+        nyha_class:
+          type: string
+          enum:
+            - i
+            - ii
+            - iii
+            - iv
+            - ""
+          description: "New York Heart Association functional class: i, ii, iii, iv."
+        ecg_findings:
+          type: string
+          maxLength: 1000
+          description: Relevant electrocardiogram (ECG) findings.
+        bnp_or_nt_probnp:
+          type: [number, 'null']
+          format: double
+          description: Natriuretic peptide level (BNP or NT-proBNP), in ng/L, used for heart-failure priority.
+        known_murmur:
+          type: boolean
+          description: Whether a cardiac murmur has been auscultated.
+        previous_echo:
+          type: string
+          enum:
+            - none
+            - normal
+            - abnormal
+            - unknown
+            - ""
+          description: "Result of any previous echocardiogram: none, normal, abnormal, unknown."
+        previous_echo_date:
+          type: [string, 'null']
+          format: date
+          description: Date of the most recent previous echocardiogram.
+        ejection_fraction_known:
+          type: [number, 'null']
+          format: double
+          description: Known left-ventricular ejection fraction (%) from a prior study, if available.
+        on_cardiotoxic_chemotherapy:
+          type: boolean
+          description: Whether the patient is on, or about to start, cardiotoxic chemotherapy (e.g. anthracyclines, trastuzumab).
+        relevant_medications:
+          type: string
+          maxLength: 1000
+          description: Relevant cardiac and other medications.
+        suspected_endocarditis:
+          type: boolean
+          description: Whether infective endocarditis is suspected.
+        severe_symptomatic_valve:
+          type: boolean
+          description: Whether the patient has severe symptomatic valve disease.
+        acute_heart_failure:
+          type: boolean
+          description: Whether the patient has acute heart failure.
+        screen_complete:
+          type: boolean
+          description: Every question behind the clinical-priority band was asked; unticked ones do not apply.
+        urgency:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - emergency
+            - ""
+          description: "Requested triage urgency: routine, urgent, emergency."
+        supervising_consultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requester_contact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.

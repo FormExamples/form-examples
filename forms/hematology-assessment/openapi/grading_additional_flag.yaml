@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/GradingAdditionalFlag"
+              $ref: "#/components/schemas/GradingAdditionalFlagCreate"
       responses:
         "200":
           description: The newly created GradingAdditionalFlag
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/GradingAdditionalFlag"
+              $ref: "#/components/schemas/GradingAdditionalFlagPatch"
       responses:
         "200":
           description: The updated GradingAdditionalFlag
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/GradingAdditionalFlag"
+              $ref: "#/components/schemas/GradingAdditionalFlagCreate"
       responses:
         "200":
           description: The updated GradingAdditionalFlag
@@ -339,3 +339,57 @@ components:
         - message
         - priority
       description: Many-to-one with grade. Safety-critical alerts detected by the flagged issues engine.
+    GradingAdditionalFlagCreate:
+      type: object
+      description: Writable fields to create or replace a GradingAdditionalFlag (server-managed id, created_at, and updated_at omitted).
+      properties:
+        grade_id:
+          type: string
+          format: uuid
+          description: FK to grade. One result may have many flags.
+        flag_id:
+          type: string
+          description: Application-side flag identifier (e.g. FLAG-CBC-001, FLAG-COAG-001).
+        category:
+          type: string
+          description: Flag category (e.g. Blood Count, Coagulation, Iron Studies, Blood Film, Hemoglobinopathy, Transfusion, Clinical).
+        message:
+          type: string
+          description: Human-readable alert message for the clinician.
+        priority:
+          type: string
+          enum:
+            - high
+            - medium
+            - low
+          description: "Alert priority: high, medium, or low."
+      required:
+        - grade_id
+        - flag_id
+        - category
+        - message
+        - priority
+    GradingAdditionalFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a GradingAdditionalFlag (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        grade_id:
+          type: string
+          format: uuid
+          description: FK to grade. One result may have many flags.
+        flag_id:
+          type: string
+          description: Application-side flag identifier (e.g. FLAG-CBC-001, FLAG-COAG-001).
+        category:
+          type: string
+          description: Flag category (e.g. Blood Count, Coagulation, Iron Studies, Blood Film, Hemoglobinopathy, Transfusion, Clinical).
+        message:
+          type: string
+          description: Human-readable alert message for the clinician.
+        priority:
+          type: string
+          enum:
+            - high
+            - medium
+            - low
+          description: "Alert priority: high, medium, or low."

@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MentalStateExaminationGradeFlag'
+              $ref: '#/components/schemas/MentalStateExaminationGradeFlagCreate'
       responses:
         '200':
           description: The newly created MentalStateExaminationGradeFlag
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MentalStateExaminationGradeFlag'
+              $ref: '#/components/schemas/MentalStateExaminationGradeFlagPatch'
       responses:
         '200':
           description: The updated MentalStateExaminationGradeFlag
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MentalStateExaminationGradeFlag'
+              $ref: '#/components/schemas/MentalStateExaminationGradeFlagCreate'
       responses:
         '200':
           description: The updated MentalStateExaminationGradeFlag
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MentalStateExaminationGradeRule'
+              $ref: '#/components/schemas/MentalStateExaminationGradeRuleCreate'
       responses:
         '200':
           description: The newly created MentalStateExaminationGradeRule
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MentalStateExaminationGradeRule'
+              $ref: '#/components/schemas/MentalStateExaminationGradeRulePatch'
       responses:
         '200':
           description: The updated MentalStateExaminationGradeRule
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MentalStateExaminationGradeRule'
+              $ref: '#/components/schemas/MentalStateExaminationGradeRuleCreate'
       responses:
         '200':
           description: The updated MentalStateExaminationGradeRule
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MentalStateExaminationGrade'
+              $ref: '#/components/schemas/MentalStateExaminationGradeCreate'
       responses:
         '200':
           description: The newly created MentalStateExaminationGrade
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MentalStateExaminationGrade'
+              $ref: '#/components/schemas/MentalStateExaminationGradePatch'
       responses:
         '200':
           description: The updated MentalStateExaminationGrade
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MentalStateExaminationGrade'
+              $ref: '#/components/schemas/MentalStateExaminationGradeCreate'
       responses:
         '200':
           description: The updated MentalStateExaminationGrade
@@ -1113,7 +1113,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MentalStateExamination'
+              $ref: '#/components/schemas/MentalStateExaminationCreate'
       responses:
         '200':
           description: The newly created MentalStateExamination
@@ -1197,7 +1197,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MentalStateExamination'
+              $ref: '#/components/schemas/MentalStateExaminationPatch'
       responses:
         '200':
           description: The updated MentalStateExamination
@@ -1244,7 +1244,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MentalStateExamination'
+              $ref: '#/components/schemas/MentalStateExaminationCreate'
       responses:
         '200':
           description: The updated MentalStateExamination
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -1655,6 +1655,125 @@ components:
       - registrationNumber
       description: Clinician identifying information for the clinician who performed the mental state
         examination.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Clinician full name as recorded in the rota.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - psychiatrist
+          - mental-health-nurse
+          - gp
+          - liaison
+          - other
+          - ''
+          description: 'Primary clinical role: psychiatrist, mental-health-nurse, gp, liaison, or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Clinician full name as recorded in the rota.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - psychiatrist
+          - mental-health-nurse
+          - gp
+          - liaison
+          - other
+          - ''
+          description: 'Primary clinical role: psychiatrist, mental-health-nurse, gp, liaison, or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
     MentalStateExamination:
       type: object
       properties:
@@ -2088,6 +2207,423 @@ components:
         identification, and the seven ASEPTIC domains (appearance and behaviour, speech, emotion, perception,
         thought, insight and judgement, cognition). Completeness-and-risk grade, fired rules, and flags
         live in child tables.'
+    MentalStateExaminationCreate:
+      type: object
+      description: Writable fields to create or replace a MentalStateExamination (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient this examination documents (restrict delete).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the assessing clinician (restrict delete); optional.
+        clinicianName:
+          type: string
+          description: Name of the assessing clinician as recorded on the examination.
+        clinicianRole:
+          type: string
+          enum:
+          - psychiatrist
+          - mental-health-nurse
+          - gp
+          - liaison
+          - other
+          - ''
+          description: 'Assessing clinician role: psychiatrist, mental-health-nurse, gp, liaison, or other.'
+        assessedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the mental state examination was performed.
+        careSetting:
+          type: string
+          enum:
+          - outpatient
+          - inpatient
+          - liaison
+          - crisis
+          - primary-care
+          - other
+          - ''
+          description: 'Care setting: outpatient, inpatient, liaison, crisis, primary-care, or other.'
+        assessmentReason:
+          type: string
+          description: Reason for assessment or referral.
+        patientIdentifier:
+          type: string
+          maxLength: 100
+          description: Local patient or encounter identifier as recorded on the examination.
+        ageBand:
+          type: string
+          enum:
+          - under-18
+          - 18-25
+          - 26-39
+          - 40-64
+          - 65-plus
+          - ''
+          description: 'Patient age band: under-18, 18-25, 26-39, 40-64, or 65-plus.'
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Patient sex: female, male, intersex, or unknown.'
+        appearanceGrooming:
+          type: string
+          enum:
+          - well-kempt
+          - dishevelled
+          - other
+          - ''
+          description: 'Domain 1 (appearance and behaviour): grooming — well-kempt, dishevelled, or other.'
+        appearanceEyeContact:
+          type: string
+          enum:
+          - normal
+          - reduced
+          - intense
+          - avoidant
+          - ''
+          description: 'Domain 1: eye contact — normal, reduced, intense, or avoidant.'
+        appearanceRapport:
+          type: string
+          enum:
+          - good
+          - guarded
+          - hostile
+          - withdrawn
+          - ''
+          description: 'Domain 1: rapport — good, guarded, hostile, or withdrawn.'
+        appearancePsychomotor:
+          type: string
+          enum:
+          - normal
+          - agitation
+          - retardation
+          - ''
+          description: 'Domain 1: psychomotor activity — normal, agitation, or retardation; agitation
+            drives the agitation flag.'
+        appearanceAbnormalMovements:
+          type: string
+          description: 'Domain 1: abnormal movements (tics, tremor, dystonia, etc.); free text.'
+        appearanceNotes:
+          type: string
+          description: 'Domain 1: free-text notes on appearance and behaviour.'
+        speechRate:
+          type: string
+          enum:
+          - normal
+          - slow
+          - rapid
+          - pressured
+          - ''
+          description: 'Domain 2 (speech): rate — normal, slow, rapid, or pressured.'
+        speechVolume:
+          type: string
+          enum:
+          - normal
+          - quiet
+          - loud
+          - ''
+          description: 'Domain 2: volume — normal, quiet, or loud.'
+        speechQuantity:
+          type: string
+          enum:
+          - normal
+          - poverty
+          - excessive
+          - ''
+          description: 'Domain 2: quantity — normal, poverty, or excessive.'
+        speechFluency:
+          type: string
+          enum:
+          - fluent
+          - hesitant
+          - dysarthric
+          - mute
+          - ''
+          description: 'Domain 2: fluency — fluent, hesitant, dysarthric, or mute.'
+        speechNotes:
+          type: string
+          description: 'Domain 2: free-text notes on speech.'
+        moodSubjective:
+          type: string
+          description: 'Domain 3 (emotion): subjective mood in the patient''s own words; free text.'
+        moodDescriptor:
+          type: string
+          enum:
+          - euthymic
+          - low
+          - elevated
+          - anxious
+          - irritable
+          - other
+          - ''
+          description: 'Domain 3: objective mood descriptor — euthymic, low, elevated, anxious, irritable,
+            or other; low drives the low-mood flag.'
+        affectRange:
+          type: string
+          enum:
+          - full
+          - restricted
+          - blunted
+          - flat
+          - ''
+          description: 'Domain 3: affect range — full, restricted, blunted, or flat.'
+        affectCongruence:
+          type: string
+          enum:
+          - congruent
+          - incongruent
+          - ''
+          description: 'Domain 3: affect congruence — congruent or incongruent.'
+        affectReactivity:
+          type: string
+          enum:
+          - reactive
+          - non-reactive
+          - ''
+          description: 'Domain 3: affect reactivity — reactive or non-reactive.'
+        emotionNotes:
+          type: string
+          description: 'Domain 3: free-text notes on mood and affect.'
+        hallucinationsPresent:
+          type: string
+          enum:
+          - none
+          - auditory
+          - visual
+          - olfactory
+          - gustatory
+          - tactile
+          - multiple
+          - ''
+          description: 'Domain 4 (perception): hallucination modality — none, auditory, visual, olfactory,
+            gustatory, tactile, or multiple; contributes to the psychosis-with-risk flag.'
+        commandHallucinations:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - not-applicable
+          - ''
+          description: 'Domain 4: command hallucinations — yes, no, or not-applicable; yes drives the
+            command-hallucinations flag.'
+        illusions:
+          type: string
+          enum:
+          - present
+          - absent
+          - ''
+          description: 'Domain 4: illusions — present or absent.'
+        depersonalisation:
+          type: string
+          enum:
+          - present
+          - absent
+          - ''
+          description: 'Domain 4: depersonalisation — present or absent.'
+        derealisation:
+          type: string
+          enum:
+          - present
+          - absent
+          - ''
+          description: 'Domain 4: derealisation — present or absent.'
+        perceptionNotes:
+          type: string
+          description: 'Domain 4: free-text notes on perception.'
+        thoughtForm:
+          type: string
+          enum:
+          - linear
+          - circumstantial
+          - tangential
+          - flight-of-ideas
+          - thought-block
+          - loosening
+          - ''
+          description: 'Domain 5 (thought): thought form — linear, circumstantial, tangential, flight-of-ideas,
+            thought-block, or loosening.'
+        delusions:
+          type: string
+          enum:
+          - none
+          - persecutory
+          - grandiose
+          - reference
+          - nihilistic
+          - other
+          - ''
+          description: 'Domain 5: delusional content — none, persecutory, grandiose, reference, nihilistic,
+            or other; any value other than none drives the delusional-content flag.'
+        obsessions:
+          type: string
+          enum:
+          - present
+          - absent
+          - ''
+          description: 'Domain 5: obsessions — present or absent.'
+        suicidalIdeation:
+          type: string
+          enum:
+          - none
+          - passive
+          - active-no-plan
+          - active-with-plan
+          - ''
+          description: 'Domain 5: suicidal ideation — none, passive, active-no-plan, or active-with-plan;
+            active values drive the suicidal-ideation flag, passive the thoughts-of-self-harm flag.'
+        homicidalIdeation:
+          type: string
+          enum:
+          - none
+          - thoughts
+          - intent
+          - ''
+          description: 'Domain 5: homicidal ideation — none, thoughts, or intent; thoughts or intent drive
+            the homicidal-ideation flag.'
+        selfHarmThoughts:
+          type: string
+          enum:
+          - none
+          - thoughts
+          - recent-acts
+          - ''
+          description: 'Domain 5: self-harm — none, thoughts, or recent-acts; recent-acts drives the recent-self-harm
+            flag, thoughts the thoughts-of-self-harm flag.'
+        thoughtNotes:
+          type: string
+          description: 'Domain 5: free-text notes on thought form and content.'
+        insightLevel:
+          type: string
+          enum:
+          - full
+          - partial
+          - none
+          - ''
+          description: 'Domain 6 (insight and judgement): insight level — full, partial, or none; none
+            contributes to the lack-of-insight-with-risk flag.'
+        treatmentUnderstanding:
+          type: string
+          enum:
+          - accepts
+          - ambivalent
+          - refuses
+          - ''
+          description: 'Domain 6: understanding of and attitude to treatment — accepts, ambivalent, or
+            refuses; refuses contributes to the lack-of-insight-with-risk flag.'
+        judgement:
+          type: string
+          enum:
+          - intact
+          - impaired
+          - ''
+          description: 'Domain 6: judgement — intact or impaired.'
+        insightNotes:
+          type: string
+          description: 'Domain 6: free-text notes on insight and judgement.'
+        orientation:
+          type: string
+          enum:
+          - orientated
+          - disorientated-time
+          - disorientated-place
+          - disorientated-person
+          - global
+          - ''
+          description: 'Domain 7 (cognition): orientation — orientated, disorientated-time, disorientated-place,
+            disorientated-person, or global; global contributes to the cognitive-impairment flag.'
+        attention:
+          type: string
+          enum:
+          - normal
+          - impaired
+          - ''
+          description: 'Domain 7: attention — normal or impaired.'
+        memory:
+          type: string
+          enum:
+          - intact
+          - short-term-impaired
+          - long-term-impaired
+          - global-impairment
+          - ''
+          description: 'Domain 7: memory — intact, short-term-impaired, long-term-impaired, or global-impairment.'
+        cognitiveImpression:
+          type: string
+          enum:
+          - no-concern
+          - mild-concern
+          - significant-concern
+          - ''
+          description: 'Domain 7: overall cognitive impression — no-concern, mild-concern, or significant-concern;
+            significant-concern contributes to the cognitive-impairment flag.'
+        cognitionNotes:
+          type: string
+          description: 'Domain 7: free-text notes on cognition.'
+        clinicalFormulation:
+          type: string
+          description: 'Summary: free-text clinical formulation drawing the domains together.'
+      required:
+      - patientId
+      - clinicianName
+      - clinicianRole
+      - careSetting
+      - assessmentReason
+      - patientIdentifier
+      - ageBand
+      - sex
+      - appearanceGrooming
+      - appearanceEyeContact
+      - appearanceRapport
+      - appearancePsychomotor
+      - appearanceAbnormalMovements
+      - appearanceNotes
+      - speechRate
+      - speechVolume
+      - speechQuantity
+      - speechFluency
+      - speechNotes
+      - moodSubjective
+      - moodDescriptor
+      - affectRange
+      - affectCongruence
+      - affectReactivity
+      - emotionNotes
+      - hallucinationsPresent
+      - commandHallucinations
+      - illusions
+      - depersonalisation
+      - derealisation
+      - perceptionNotes
+      - thoughtForm
+      - delusions
+      - obsessions
+      - suicidalIdeation
+      - homicidalIdeation
+      - selfHarmThoughts
+      - thoughtNotes
+      - insightLevel
+      - treatmentUnderstanding
+      - judgement
+      - insightNotes
+      - orientation
+      - attention
+      - memory
+      - cognitiveImpression
+      - cognitionNotes
+      - clinicalFormulation
     MentalStateExaminationGrade:
       type: object
       properties:
@@ -2200,6 +2736,103 @@ components:
       description: 'Computed documentation-completeness and risk grading result for a mental state examination:
         status (complete/partial), risk level (none/low/moderate/high), completeness percentage, and per-domain
         documented flags.'
+    MentalStateExaminationGradeCreate:
+      type: object
+      description: Writable fields to create or replace a MentalStateExaminationGrade (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        mentalStateExaminationId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent mental state examination (unique, 1:1).
+        status:
+          type: string
+          enum:
+          - complete
+          - partial
+          - ''
+          description: 'Completeness status: complete (all seven domains documented) or partial.'
+        riskLevel:
+          type: string
+          enum:
+          - none
+          - low
+          - moderate
+          - high
+          - ''
+          description: 'Risk level derived from the highest-priority flag raised: none, low, moderate,
+            or high.'
+        completenessPercent:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Completeness percentage (0..100): documented domains / 7 x 100.'
+        appearanceBehaviourDocumented:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether Domain 1 (appearance and behaviour) has any non-blank finding (yes/no).
+        speechDocumented:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether Domain 2 (speech) has any non-blank finding (yes/no).
+        emotionDocumented:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether Domain 3 (emotion) has any non-blank finding (yes/no).
+        perceptionDocumented:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether Domain 4 (perception) has any non-blank finding (yes/no).
+        thoughtDocumented:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether Domain 5 (thought) has any non-blank finding (yes/no).
+        insightDocumented:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether Domain 6 (insight and judgement) has any non-blank finding (yes/no).
+        cognitionDocumented:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether Domain 7 (cognition) has any non-blank finding (yes/no).
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+      required:
+      - mentalStateExaminationId
+      - status
+      - riskLevel
+      - appearanceBehaviourDocumented
+      - speechDocumented
+      - emotionDocumented
+      - perceptionDocumented
+      - thoughtDocumented
+      - insightDocumented
+      - cognitionDocumented
+      - gradedAt
     MentalStateExaminationGradeFlag:
       type: object
       properties:
@@ -2268,6 +2901,190 @@ components:
       description: Safety flags that fire independently of the completeness status, with priority and
         a suggested action for the clinician or crisis / safeguarding team. The risk level on the grade
         is the highest priority present here.
+    MentalStateExaminationGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a MentalStateExaminationGradeFlag (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        mentalStateExaminationGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-SUICIDAL-IDEATION-001).
+        category:
+          type: string
+          enum:
+          - suicidal-ideation
+          - homicidal-ideation
+          - command-hallucinations
+          - self-harm
+          - psychosis-with-risk
+          - lack-of-insight-with-risk
+          - cognitive-impairment
+          - incomplete
+          - other
+          - ''
+          description: 'Flag category: suicidal-ideation, homicidal-ideation, command-hallucinations,
+            self-harm, psychosis-with-risk, lack-of-insight-with-risk, cognitive-impairment, incomplete,
+            or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - moderate
+          - high
+          - ''
+          description: 'Priority: low, moderate, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical or safeguarding action (e.g. "complete a full risk assessment
+            and escalate").
+      required:
+      - mentalStateExaminationGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    MentalStateExaminationGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a MentalStateExaminationGradeFlag (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        mentalStateExaminationGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-SUICIDAL-IDEATION-001).
+        category:
+          type: string
+          enum:
+          - suicidal-ideation
+          - homicidal-ideation
+          - command-hallucinations
+          - self-harm
+          - psychosis-with-risk
+          - lack-of-insight-with-risk
+          - cognitive-impairment
+          - incomplete
+          - other
+          - ''
+          description: 'Flag category: suicidal-ideation, homicidal-ideation, command-hallucinations,
+            self-harm, psychosis-with-risk, lack-of-insight-with-risk, cognitive-impairment, incomplete,
+            or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - moderate
+          - high
+          - ''
+          description: 'Priority: low, moderate, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical or safeguarding action (e.g. "complete a full risk assessment
+            and escalate").
+    MentalStateExaminationGradePatch:
+      type: object
+      description: Partial merge-patch fields for a MentalStateExaminationGrade (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        mentalStateExaminationId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent mental state examination (unique, 1:1).
+        status:
+          type: string
+          enum:
+          - complete
+          - partial
+          - ''
+          description: 'Completeness status: complete (all seven domains documented) or partial.'
+        riskLevel:
+          type: string
+          enum:
+          - none
+          - low
+          - moderate
+          - high
+          - ''
+          description: 'Risk level derived from the highest-priority flag raised: none, low, moderate,
+            or high.'
+        completenessPercent:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Completeness percentage (0..100): documented domains / 7 x 100.'
+        appearanceBehaviourDocumented:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether Domain 1 (appearance and behaviour) has any non-blank finding (yes/no).
+        speechDocumented:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether Domain 2 (speech) has any non-blank finding (yes/no).
+        emotionDocumented:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether Domain 3 (emotion) has any non-blank finding (yes/no).
+        perceptionDocumented:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether Domain 4 (perception) has any non-blank finding (yes/no).
+        thoughtDocumented:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether Domain 5 (thought) has any non-blank finding (yes/no).
+        insightDocumented:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether Domain 6 (insight and judgement) has any non-blank finding (yes/no).
+        cognitionDocumented:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether Domain 7 (cognition) has any non-blank finding (yes/no).
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
     MentalStateExaminationGradeRule:
       type: object
       properties:
@@ -2324,6 +3141,452 @@ components:
       - description
       description: 'Audit trail of every completeness-and-risk rule that fired during grading: domain,
         category, and description.'
+    MentalStateExaminationGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a MentalStateExaminationGradeRule (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        mentalStateExaminationGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-THOUGHT-DOCUMENTED-01).
+        domain:
+          type: string
+          enum:
+          - appearance-behaviour
+          - speech
+          - emotion
+          - perception
+          - thought
+          - insight
+          - cognition
+          - completeness
+          - risk
+          - ''
+          description: 'ASEPTIC domain the rule concerns: appearance-behaviour, speech, emotion, perception,
+            thought, insight, cognition, or the cross-cutting completeness or risk.'
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. domain-documented, risk-flag, completeness).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - mentalStateExaminationGradeId
+      - ruleId
+      - domain
+      - category
+      - description
+    MentalStateExaminationGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a MentalStateExaminationGradeRule (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        mentalStateExaminationGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-THOUGHT-DOCUMENTED-01).
+        domain:
+          type: string
+          enum:
+          - appearance-behaviour
+          - speech
+          - emotion
+          - perception
+          - thought
+          - insight
+          - cognition
+          - completeness
+          - risk
+          - ''
+          description: 'ASEPTIC domain the rule concerns: appearance-behaviour, speech, emotion, perception,
+            thought, insight, cognition, or the cross-cutting completeness or risk.'
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. domain-documented, risk-flag, completeness).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    MentalStateExaminationPatch:
+      type: object
+      description: Partial merge-patch fields for a MentalStateExamination (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient this examination documents (restrict delete).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the assessing clinician (restrict delete); optional.
+        clinicianName:
+          type: string
+          description: Name of the assessing clinician as recorded on the examination.
+        clinicianRole:
+          type: string
+          enum:
+          - psychiatrist
+          - mental-health-nurse
+          - gp
+          - liaison
+          - other
+          - ''
+          description: 'Assessing clinician role: psychiatrist, mental-health-nurse, gp, liaison, or other.'
+        assessedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the mental state examination was performed.
+        careSetting:
+          type: string
+          enum:
+          - outpatient
+          - inpatient
+          - liaison
+          - crisis
+          - primary-care
+          - other
+          - ''
+          description: 'Care setting: outpatient, inpatient, liaison, crisis, primary-care, or other.'
+        assessmentReason:
+          type: string
+          description: Reason for assessment or referral.
+        patientIdentifier:
+          type: string
+          maxLength: 100
+          description: Local patient or encounter identifier as recorded on the examination.
+        ageBand:
+          type: string
+          enum:
+          - under-18
+          - 18-25
+          - 26-39
+          - 40-64
+          - 65-plus
+          - ''
+          description: 'Patient age band: under-18, 18-25, 26-39, 40-64, or 65-plus.'
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Patient sex: female, male, intersex, or unknown.'
+        appearanceGrooming:
+          type: string
+          enum:
+          - well-kempt
+          - dishevelled
+          - other
+          - ''
+          description: 'Domain 1 (appearance and behaviour): grooming — well-kempt, dishevelled, or other.'
+        appearanceEyeContact:
+          type: string
+          enum:
+          - normal
+          - reduced
+          - intense
+          - avoidant
+          - ''
+          description: 'Domain 1: eye contact — normal, reduced, intense, or avoidant.'
+        appearanceRapport:
+          type: string
+          enum:
+          - good
+          - guarded
+          - hostile
+          - withdrawn
+          - ''
+          description: 'Domain 1: rapport — good, guarded, hostile, or withdrawn.'
+        appearancePsychomotor:
+          type: string
+          enum:
+          - normal
+          - agitation
+          - retardation
+          - ''
+          description: 'Domain 1: psychomotor activity — normal, agitation, or retardation; agitation
+            drives the agitation flag.'
+        appearanceAbnormalMovements:
+          type: string
+          description: 'Domain 1: abnormal movements (tics, tremor, dystonia, etc.); free text.'
+        appearanceNotes:
+          type: string
+          description: 'Domain 1: free-text notes on appearance and behaviour.'
+        speechRate:
+          type: string
+          enum:
+          - normal
+          - slow
+          - rapid
+          - pressured
+          - ''
+          description: 'Domain 2 (speech): rate — normal, slow, rapid, or pressured.'
+        speechVolume:
+          type: string
+          enum:
+          - normal
+          - quiet
+          - loud
+          - ''
+          description: 'Domain 2: volume — normal, quiet, or loud.'
+        speechQuantity:
+          type: string
+          enum:
+          - normal
+          - poverty
+          - excessive
+          - ''
+          description: 'Domain 2: quantity — normal, poverty, or excessive.'
+        speechFluency:
+          type: string
+          enum:
+          - fluent
+          - hesitant
+          - dysarthric
+          - mute
+          - ''
+          description: 'Domain 2: fluency — fluent, hesitant, dysarthric, or mute.'
+        speechNotes:
+          type: string
+          description: 'Domain 2: free-text notes on speech.'
+        moodSubjective:
+          type: string
+          description: 'Domain 3 (emotion): subjective mood in the patient''s own words; free text.'
+        moodDescriptor:
+          type: string
+          enum:
+          - euthymic
+          - low
+          - elevated
+          - anxious
+          - irritable
+          - other
+          - ''
+          description: 'Domain 3: objective mood descriptor — euthymic, low, elevated, anxious, irritable,
+            or other; low drives the low-mood flag.'
+        affectRange:
+          type: string
+          enum:
+          - full
+          - restricted
+          - blunted
+          - flat
+          - ''
+          description: 'Domain 3: affect range — full, restricted, blunted, or flat.'
+        affectCongruence:
+          type: string
+          enum:
+          - congruent
+          - incongruent
+          - ''
+          description: 'Domain 3: affect congruence — congruent or incongruent.'
+        affectReactivity:
+          type: string
+          enum:
+          - reactive
+          - non-reactive
+          - ''
+          description: 'Domain 3: affect reactivity — reactive or non-reactive.'
+        emotionNotes:
+          type: string
+          description: 'Domain 3: free-text notes on mood and affect.'
+        hallucinationsPresent:
+          type: string
+          enum:
+          - none
+          - auditory
+          - visual
+          - olfactory
+          - gustatory
+          - tactile
+          - multiple
+          - ''
+          description: 'Domain 4 (perception): hallucination modality — none, auditory, visual, olfactory,
+            gustatory, tactile, or multiple; contributes to the psychosis-with-risk flag.'
+        commandHallucinations:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - not-applicable
+          - ''
+          description: 'Domain 4: command hallucinations — yes, no, or not-applicable; yes drives the
+            command-hallucinations flag.'
+        illusions:
+          type: string
+          enum:
+          - present
+          - absent
+          - ''
+          description: 'Domain 4: illusions — present or absent.'
+        depersonalisation:
+          type: string
+          enum:
+          - present
+          - absent
+          - ''
+          description: 'Domain 4: depersonalisation — present or absent.'
+        derealisation:
+          type: string
+          enum:
+          - present
+          - absent
+          - ''
+          description: 'Domain 4: derealisation — present or absent.'
+        perceptionNotes:
+          type: string
+          description: 'Domain 4: free-text notes on perception.'
+        thoughtForm:
+          type: string
+          enum:
+          - linear
+          - circumstantial
+          - tangential
+          - flight-of-ideas
+          - thought-block
+          - loosening
+          - ''
+          description: 'Domain 5 (thought): thought form — linear, circumstantial, tangential, flight-of-ideas,
+            thought-block, or loosening.'
+        delusions:
+          type: string
+          enum:
+          - none
+          - persecutory
+          - grandiose
+          - reference
+          - nihilistic
+          - other
+          - ''
+          description: 'Domain 5: delusional content — none, persecutory, grandiose, reference, nihilistic,
+            or other; any value other than none drives the delusional-content flag.'
+        obsessions:
+          type: string
+          enum:
+          - present
+          - absent
+          - ''
+          description: 'Domain 5: obsessions — present or absent.'
+        suicidalIdeation:
+          type: string
+          enum:
+          - none
+          - passive
+          - active-no-plan
+          - active-with-plan
+          - ''
+          description: 'Domain 5: suicidal ideation — none, passive, active-no-plan, or active-with-plan;
+            active values drive the suicidal-ideation flag, passive the thoughts-of-self-harm flag.'
+        homicidalIdeation:
+          type: string
+          enum:
+          - none
+          - thoughts
+          - intent
+          - ''
+          description: 'Domain 5: homicidal ideation — none, thoughts, or intent; thoughts or intent drive
+            the homicidal-ideation flag.'
+        selfHarmThoughts:
+          type: string
+          enum:
+          - none
+          - thoughts
+          - recent-acts
+          - ''
+          description: 'Domain 5: self-harm — none, thoughts, or recent-acts; recent-acts drives the recent-self-harm
+            flag, thoughts the thoughts-of-self-harm flag.'
+        thoughtNotes:
+          type: string
+          description: 'Domain 5: free-text notes on thought form and content.'
+        insightLevel:
+          type: string
+          enum:
+          - full
+          - partial
+          - none
+          - ''
+          description: 'Domain 6 (insight and judgement): insight level — full, partial, or none; none
+            contributes to the lack-of-insight-with-risk flag.'
+        treatmentUnderstanding:
+          type: string
+          enum:
+          - accepts
+          - ambivalent
+          - refuses
+          - ''
+          description: 'Domain 6: understanding of and attitude to treatment — accepts, ambivalent, or
+            refuses; refuses contributes to the lack-of-insight-with-risk flag.'
+        judgement:
+          type: string
+          enum:
+          - intact
+          - impaired
+          - ''
+          description: 'Domain 6: judgement — intact or impaired.'
+        insightNotes:
+          type: string
+          description: 'Domain 6: free-text notes on insight and judgement.'
+        orientation:
+          type: string
+          enum:
+          - orientated
+          - disorientated-time
+          - disorientated-place
+          - disorientated-person
+          - global
+          - ''
+          description: 'Domain 7 (cognition): orientation — orientated, disorientated-time, disorientated-place,
+            disorientated-person, or global; global contributes to the cognitive-impairment flag.'
+        attention:
+          type: string
+          enum:
+          - normal
+          - impaired
+          - ''
+          description: 'Domain 7: attention — normal or impaired.'
+        memory:
+          type: string
+          enum:
+          - intact
+          - short-term-impaired
+          - long-term-impaired
+          - global-impairment
+          - ''
+          description: 'Domain 7: memory — intact, short-term-impaired, long-term-impaired, or global-impairment.'
+        cognitiveImpression:
+          type: string
+          enum:
+          - no-concern
+          - mild-concern
+          - significant-concern
+          - ''
+          description: 'Domain 7: overall cognitive impression — no-concern, mild-concern, or significant-concern;
+            significant-concern contributes to the cognitive-impairment flag.'
+        cognitionNotes:
+          type: string
+          description: 'Domain 7: free-text notes on cognition.'
+        clinicalFormulation:
+          type: string
+          description: 'Summary: free-text clinical formulation drawing the domains together.'
     Patient:
       type: object
       properties:
@@ -2423,6 +3686,173 @@ components:
       - sex
       - allergiesSummary
       description: Patient demographic information used by the mental state examination record.
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
+      required:
+      - name
+      - birthDate
+      - sex
+      - allergiesSummary
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
     Problem:
       type: object
       description: RFC 9457 problem details

@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Patient"
+              $ref: "#/components/schemas/PatientCreate"
       responses:
         "200":
           description: The newly created Patient
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Patient"
+              $ref: "#/components/schemas/PatientPatch"
       responses:
         "200":
           description: The updated Patient
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Patient"
+              $ref: "#/components/schemas/PatientCreate"
       responses:
         "200":
           description: The updated Patient
@@ -370,3 +370,117 @@ components:
         - national_health_identifier
         - medical_record_number
       description: Patient.
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and updated_at omitted).
+      properties:
+        family_name:
+          type: string
+          maxLength: 255
+          description: Family name (surname).
+        given_name:
+          type: string
+          maxLength: 255
+          description: Given names (forenames).
+        previous_name:
+          type: string
+          maxLength: 255
+          description: Previous name, if any; aids identity matching.
+        birth_date:
+          type: string
+          format: date
+          description: Birth date.
+        sex:
+          type: string
+          enum:
+            - female
+            - male
+            - other
+            - unknown
+            - ""
+          description: "Sex recorded: female, male, other, unknown."
+        national_health_identifier:
+          type: string
+          maxLength: 40
+          description: National health identifier issued by the person's health system, as free text.
+        medical_record_number:
+          type: string
+          maxLength: 40
+          description: Hospital or institution medical record number.
+        email:
+          type: [string, 'null']
+          description: Email address.
+        phone:
+          type: [string, 'null']
+          description: Phone number.
+        postal_address_as_full_text:
+          type: [string, 'null']
+          description: Postal address as full text.
+        country_as_iso_3166_1_alpha_2:
+          type: [string, 'null']
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type: [string, 'null']
+          description: Postal code, such as for validating the postal address.
+      required:
+        - family_name
+        - given_name
+        - previous_name
+        - birth_date
+        - sex
+        - national_health_identifier
+        - medical_record_number
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        family_name:
+          type: string
+          maxLength: 255
+          description: Family name (surname).
+        given_name:
+          type: string
+          maxLength: 255
+          description: Given names (forenames).
+        previous_name:
+          type: string
+          maxLength: 255
+          description: Previous name, if any; aids identity matching.
+        birth_date:
+          type: string
+          format: date
+          description: Birth date.
+        sex:
+          type: string
+          enum:
+            - female
+            - male
+            - other
+            - unknown
+            - ""
+          description: "Sex recorded: female, male, other, unknown."
+        national_health_identifier:
+          type: string
+          maxLength: 40
+          description: National health identifier issued by the person's health system, as free text.
+        medical_record_number:
+          type: string
+          maxLength: 40
+          description: Hospital or institution medical record number.
+        email:
+          type: [string, 'null']
+          description: Email address.
+        phone:
+          type: [string, 'null']
+          description: Phone number.
+        postal_address_as_full_text:
+          type: [string, 'null']
+          description: Postal address as full text.
+        country_as_iso_3166_1_alpha_2:
+          type: [string, 'null']
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type: [string, 'null']
+          description: Postal code, such as for validating the postal address.

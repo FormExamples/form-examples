@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AuthorizedRecipient"
+              $ref: "#/components/schemas/AuthorizedRecipientCreate"
       responses:
         "200":
           description: The newly created AuthorizedRecipient
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AuthorizedRecipient"
+              $ref: "#/components/schemas/AuthorizedRecipientPatch"
       responses:
         "200":
           description: The updated AuthorizedRecipient
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AuthorizedRecipient"
+              $ref: "#/components/schemas/AuthorizedRecipientCreate"
       responses:
         "200":
           description: The updated AuthorizedRecipient
@@ -363,3 +363,102 @@ components:
         - recipient_email
         - recipient_relationship_to_patient
       description: Person(s) or class of persons to whom the disclosure may be made. One-to-one child of hipaa_authorization. Required by 45 CFR § 164.508(c)(1)(iii).
+    AuthorizedRecipientCreate:
+      type: object
+      description: Writable fields to create or replace a AuthorizedRecipient (server-managed id, created_at, and updated_at omitted).
+      properties:
+        hipaa_authorization_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent HIPAA authorization (unique, enforcing 1:1).
+        recipient_name:
+          type: string
+          maxLength: 255
+          description: Full name of the authorized recipient (individual or organisation contact).
+        recipient_organization:
+          type: string
+          maxLength: 255
+          description: "Organisation the recipient belongs to (e.g. \"Tennessee Department of Human Services\")."
+        recipient_role:
+          type: string
+          maxLength: 255
+          description: Professional role or title of the recipient.
+        recipient_address:
+          type: string
+          description: Postal address of the recipient.
+        recipient_phone:
+          type: string
+          maxLength: 30
+          description: Phone number of the recipient.
+        recipient_email:
+          type: string
+          maxLength: 255
+          description: Email address of the recipient.
+        recipient_relationship_to_patient:
+          type: string
+          enum:
+            - ""
+            - health-plan
+            - state-agency
+            - employer
+            - attorney
+            - researcher
+            - family-member
+            - self
+            - health-care-provider
+            - other
+          description: "Recipient relationship: health-plan, state-agency, employer, attorney, researcher, family-member, self, health-care-provider, other, or empty."
+      required:
+        - hipaa_authorization_id
+        - recipient_name
+        - recipient_organization
+        - recipient_role
+        - recipient_address
+        - recipient_phone
+        - recipient_email
+        - recipient_relationship_to_patient
+    AuthorizedRecipientPatch:
+      type: object
+      description: Partial merge-patch fields for a AuthorizedRecipient (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        hipaa_authorization_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent HIPAA authorization (unique, enforcing 1:1).
+        recipient_name:
+          type: string
+          maxLength: 255
+          description: Full name of the authorized recipient (individual or organisation contact).
+        recipient_organization:
+          type: string
+          maxLength: 255
+          description: "Organisation the recipient belongs to (e.g. \"Tennessee Department of Human Services\")."
+        recipient_role:
+          type: string
+          maxLength: 255
+          description: Professional role or title of the recipient.
+        recipient_address:
+          type: string
+          description: Postal address of the recipient.
+        recipient_phone:
+          type: string
+          maxLength: 30
+          description: Phone number of the recipient.
+        recipient_email:
+          type: string
+          maxLength: 255
+          description: Email address of the recipient.
+        recipient_relationship_to_patient:
+          type: string
+          enum:
+            - ""
+            - health-plan
+            - state-agency
+            - employer
+            - attorney
+            - researcher
+            - family-member
+            - self
+            - health-care-provider
+            - other
+          description: "Recipient relationship: health-plan, state-agency, employer, attorney, researcher, family-member, self, health-care-provider, other, or empty."

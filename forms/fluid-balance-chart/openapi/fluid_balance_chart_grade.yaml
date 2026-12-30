@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/FluidBalanceChartGrade"
+              $ref: "#/components/schemas/FluidBalanceChartGradeCreate"
       responses:
         "200":
           description: The newly created FluidBalanceChartGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/FluidBalanceChartGrade"
+              $ref: "#/components/schemas/FluidBalanceChartGradePatch"
       responses:
         "200":
           description: The updated FluidBalanceChartGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/FluidBalanceChartGrade"
+              $ref: "#/components/schemas/FluidBalanceChartGradeCreate"
       responses:
         "200":
           description: The updated FluidBalanceChartGrade
@@ -366,3 +366,109 @@ components:
         - fluid_status
         - graded_at
       description: "Computed grading result for a fluid balance chart: intake/output totals, net balance, urine output rate, and the classified fluid status; 1:1 with the chart."
+    FluidBalanceChartGradeCreate:
+      type: object
+      description: Writable fields to create or replace a FluidBalanceChartGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        fluid_balance_chart_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent fluid balance chart (unique, 1:1).
+        total_intake_ml:
+          type: number
+          format: double
+          description: Sum of all recorded intake volumes in millilitres.
+        total_output_ml:
+          type: number
+          format: double
+          description: Sum of all recorded output volumes in millilitres.
+        net_balance_ml:
+          type: number
+          format: double
+          description: Net balance in millilitres (total intake minus total output); positive is a net gain.
+        urine_output_ml:
+          type: number
+          format: double
+          description: Total urine output in millilitres (sum of output entries with category urine).
+        hours_observed:
+          type: [number, 'null']
+          format: double
+          description: Hours over which the chart was observed (chart period, or the span of entries); null when unknown.
+        weight_kg:
+          type: [number, 'null']
+          format: double
+          description: Patient weight in kilograms used for the mL/kg/h calculation; null when unknown.
+        urine_output_ml_kg_h:
+          type: [number, 'null']
+          format: double
+          description: Urine output rate in millilitres per kilogram per hour; null when weight or hours are unknown.
+        fluid_status:
+          type: string
+          enum:
+            - balanced
+            - positive
+            - negative
+            - oliguria
+            - ""
+          description: "Classified fluid status: balanced, positive, negative, or oliguria."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+      required:
+        - fluid_balance_chart_id
+        - total_intake_ml
+        - total_output_ml
+        - net_balance_ml
+        - urine_output_ml
+        - fluid_status
+        - graded_at
+    FluidBalanceChartGradePatch:
+      type: object
+      description: Partial merge-patch fields for a FluidBalanceChartGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        fluid_balance_chart_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent fluid balance chart (unique, 1:1).
+        total_intake_ml:
+          type: number
+          format: double
+          description: Sum of all recorded intake volumes in millilitres.
+        total_output_ml:
+          type: number
+          format: double
+          description: Sum of all recorded output volumes in millilitres.
+        net_balance_ml:
+          type: number
+          format: double
+          description: Net balance in millilitres (total intake minus total output); positive is a net gain.
+        urine_output_ml:
+          type: number
+          format: double
+          description: Total urine output in millilitres (sum of output entries with category urine).
+        hours_observed:
+          type: [number, 'null']
+          format: double
+          description: Hours over which the chart was observed (chart period, or the span of entries); null when unknown.
+        weight_kg:
+          type: [number, 'null']
+          format: double
+          description: Patient weight in kilograms used for the mL/kg/h calculation; null when unknown.
+        urine_output_ml_kg_h:
+          type: [number, 'null']
+          format: double
+          description: Urine output rate in millilitres per kilogram per hour; null when weight or hours are unknown.
+        fluid_status:
+          type: string
+          enum:
+            - balanced
+            - positive
+            - negative
+            - oliguria
+            - ""
+          description: "Classified fluid status: balanced, positive, negative, or oliguria."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.

@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UltrasoundTestRequest"
+              $ref: "#/components/schemas/UltrasoundTestRequestCreate"
       responses:
         "200":
           description: The newly created UltrasoundTestRequest
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UltrasoundTestRequest"
+              $ref: "#/components/schemas/UltrasoundTestRequestPatch"
       responses:
         "200":
           description: The updated UltrasoundTestRequest
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UltrasoundTestRequest"
+              $ref: "#/components/schemas/UltrasoundTestRequestCreate"
       responses:
         "200":
           description: The updated UltrasoundTestRequest
@@ -447,3 +447,262 @@ components:
         - requester_contact
         - notes
       description: General (non-obstetric) diagnostic ultrasound request (referral). Captures the requested examination (body region, laterality), the clinical indication and question, relevant history, preparation requirements, and triage urgency.
+    UltrasoundTestRequestCreate:
+      type: object
+      description: Writable fields to create or replace a UltrasoundTestRequest (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - vetted
+            - scheduled
+            - rejected
+            - ""
+          description: "Request lifecycle status: draft, submitted, vetted, scheduled, rejected."
+        site_name:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+            - outpatient
+            - inpatient
+            - community
+            - emergency
+            - ""
+          description: "Care setting: outpatient, inpatient, community, emergency."
+        referral_date:
+          type: [string, 'null']
+          format: date
+          description: Date the referral was made.
+        requested_by_date:
+          type: [string, 'null']
+          format: date
+          description: Date by which the scan is requested to be performed.
+        body_region:
+          type: string
+          enum:
+            - abdomen
+            - pelvis
+            - renal-tract
+            - liver-biliary
+            - thyroid-neck
+            - scrotum-testes
+            - breast
+            - soft-tissue
+            - vascular-doppler
+            - dvt-leg
+            - carotid
+            - msk-joint
+            - other
+            - ""
+          description: "Requested body region: abdomen, pelvis, renal-tract, liver-biliary, thyroid-neck, scrotum-testes, breast, soft-tissue, vascular-doppler, dvt-leg, carotid, msk-joint, other."
+        laterality:
+          type: string
+          enum:
+            - left
+            - right
+            - bilateral
+            - not-applicable
+            - ""
+          description: "Laterality of the requested examination: left, right, bilateral, not-applicable."
+        primary_indication:
+          type: string
+          enum:
+            - abdominal-pain
+            - suspected-gallstones
+            - abnormal-lfts
+            - renal-impairment
+            - haematuria
+            - palpable-mass
+            - suspected-dvt
+            - suspected-aaa
+            - thyroid-nodule
+            - testicular-pain
+            - follow-up
+            - other
+            - ""
+          description: Primary clinical indication, used for appropriateness scoring.
+        clinical_question:
+          type: string
+          maxLength: 1000
+          description: Specific clinical question the scan should answer (highest-value field).
+        relevant_history:
+          type: string
+          maxLength: 1000
+          description: Relevant medical, surgical, and clinical history.
+        fasting_required:
+          type: boolean
+          description: Whether fasting is required for the examination (e.g. upper-abdominal / biliary scans).
+        full_bladder_required:
+          type: boolean
+          description: Whether a full bladder is required for the examination (e.g. pelvic / lower-urinary-tract scans).
+        urgency:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - emergency
+            - ""
+          description: "Requested triage urgency: routine, urgent, emergency."
+        supervising_consultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requester_contact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.
+      required:
+        - patient_id
+        - clinician_id
+        - status
+        - site_name
+        - setting
+        - body_region
+        - laterality
+        - primary_indication
+        - clinical_question
+        - relevant_history
+        - fasting_required
+        - full_bladder_required
+        - urgency
+        - supervising_consultant
+        - requester_contact
+        - notes
+    UltrasoundTestRequestPatch:
+      type: object
+      description: Partial merge-patch fields for a UltrasoundTestRequest (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - vetted
+            - scheduled
+            - rejected
+            - ""
+          description: "Request lifecycle status: draft, submitted, vetted, scheduled, rejected."
+        site_name:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+            - outpatient
+            - inpatient
+            - community
+            - emergency
+            - ""
+          description: "Care setting: outpatient, inpatient, community, emergency."
+        referral_date:
+          type: [string, 'null']
+          format: date
+          description: Date the referral was made.
+        requested_by_date:
+          type: [string, 'null']
+          format: date
+          description: Date by which the scan is requested to be performed.
+        body_region:
+          type: string
+          enum:
+            - abdomen
+            - pelvis
+            - renal-tract
+            - liver-biliary
+            - thyroid-neck
+            - scrotum-testes
+            - breast
+            - soft-tissue
+            - vascular-doppler
+            - dvt-leg
+            - carotid
+            - msk-joint
+            - other
+            - ""
+          description: "Requested body region: abdomen, pelvis, renal-tract, liver-biliary, thyroid-neck, scrotum-testes, breast, soft-tissue, vascular-doppler, dvt-leg, carotid, msk-joint, other."
+        laterality:
+          type: string
+          enum:
+            - left
+            - right
+            - bilateral
+            - not-applicable
+            - ""
+          description: "Laterality of the requested examination: left, right, bilateral, not-applicable."
+        primary_indication:
+          type: string
+          enum:
+            - abdominal-pain
+            - suspected-gallstones
+            - abnormal-lfts
+            - renal-impairment
+            - haematuria
+            - palpable-mass
+            - suspected-dvt
+            - suspected-aaa
+            - thyroid-nodule
+            - testicular-pain
+            - follow-up
+            - other
+            - ""
+          description: Primary clinical indication, used for appropriateness scoring.
+        clinical_question:
+          type: string
+          maxLength: 1000
+          description: Specific clinical question the scan should answer (highest-value field).
+        relevant_history:
+          type: string
+          maxLength: 1000
+          description: Relevant medical, surgical, and clinical history.
+        fasting_required:
+          type: boolean
+          description: Whether fasting is required for the examination (e.g. upper-abdominal / biliary scans).
+        full_bladder_required:
+          type: boolean
+          description: Whether a full bladder is required for the examination (e.g. pelvic / lower-urinary-tract scans).
+        urgency:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - emergency
+            - ""
+          description: "Requested triage urgency: routine, urgent, emergency."
+        supervising_consultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requester_contact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.

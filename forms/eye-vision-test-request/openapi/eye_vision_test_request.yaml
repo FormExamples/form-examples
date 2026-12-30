@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/EyeVisionTestRequest"
+              $ref: "#/components/schemas/EyeVisionTestRequestCreate"
       responses:
         "200":
           description: The newly created EyeVisionTestRequest
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/EyeVisionTestRequest"
+              $ref: "#/components/schemas/EyeVisionTestRequestPatch"
       responses:
         "200":
           description: The updated EyeVisionTestRequest
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/EyeVisionTestRequest"
+              $ref: "#/components/schemas/EyeVisionTestRequestCreate"
       responses:
         "200":
           description: The updated EyeVisionTestRequest
@@ -467,3 +467,296 @@ components:
         - requester_contact
         - notes
       description: Eye vision test request (ophthalmic / optometric examination referral). Captures the requested test, laterality, the clinical indication and question, relevant history, symptoms / red flags, risk factors, and triage urgency.
+    EyeVisionTestRequestCreate:
+      type: object
+      description: Writable fields to create or replace a EyeVisionTestRequest (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - vetted
+            - scheduled
+            - rejected
+            - ""
+          description: "Request lifecycle status: draft, submitted, vetted, scheduled, rejected."
+        site_name:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+            - outpatient
+            - inpatient
+            - community
+            - emergency
+            - ""
+          description: "Care setting: outpatient, inpatient, community, emergency."
+        referral_date:
+          type: [string, 'null']
+          format: date
+          description: Date the referral was made.
+        requested_by_date:
+          type: [string, 'null']
+          format: date
+          description: Date by which the examination is requested to be performed.
+        test_type:
+          type: string
+          enum:
+            - visual-acuity
+            - visual-fields
+            - refraction
+            - fundus-examination
+            - optical-coherence-tomography
+            - fluorescein-angiography
+            - tonometry
+            - slit-lamp
+            - orthoptic-assessment
+            - other
+            - ""
+          description: "Requested ophthalmic test type, used for appropriateness scoring: visual-acuity, visual-fields, refraction, fundus-examination, optical-coherence-tomography, fluorescein-angiography, tonometry, slit-lamp, orthoptic-assessment, other."
+        laterality:
+          type: string
+          enum:
+            - left
+            - right
+            - bilateral
+            - not-applicable
+            - ""
+          description: "Eye(s) to be examined: left, right, bilateral, not-applicable."
+        primary_indication:
+          type: string
+          enum:
+            - reduced-vision
+            - suspected-glaucoma
+            - diabetic-retinopathy-screening
+            - sudden-visual-loss
+            - flashes-floaters
+            - red-eye
+            - childhood-squint
+            - visual-field-defect
+            - cataract-assessment
+            - headache-visual-symptoms
+            - other
+            - ""
+          description: "Primary clinical indication, used for appropriateness scoring: reduced-vision, suspected-glaucoma, diabetic-retinopathy-screening, sudden-visual-loss, flashes-floaters, red-eye, childhood-squint, visual-field-defect, cataract-assessment, headache-visual-symptoms, other."
+        clinical_question:
+          type: string
+          maxLength: 1000
+          description: Specific clinical question the examination should answer (highest-value field).
+        relevant_history:
+          type: string
+          maxLength: 1000
+          description: Relevant ocular, medical, and family history.
+        symptom_reduced_vision:
+          type: boolean
+          description: Whether the patient reports reduced vision.
+        symptom_sudden_loss:
+          type: boolean
+          description: Whether the patient reports sudden visual loss (red flag).
+        symptom_flashes_floaters:
+          type: boolean
+          description: Whether the patient reports flashes and/or floaters (retinal-detachment red flag).
+        symptom_eye_pain:
+          type: boolean
+          description: Whether the patient reports eye pain (red flag in combination with red eye).
+        symptom_red_eye:
+          type: boolean
+          description: Whether the patient reports a red eye.
+        diabetes:
+          type: boolean
+          description: Whether the patient has diabetes (diabetic retinopathy risk).
+        known_glaucoma:
+          type: boolean
+          description: Whether the patient has known or treated glaucoma.
+        screen_complete:
+          type: boolean
+          description: Every question behind the clinical-priority band was asked; unticked ones do not apply.
+        urgency:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - emergency
+            - ""
+          description: "Requested triage urgency: routine, urgent, emergency."
+        supervising_consultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requester_contact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.
+      required:
+        - patient_id
+        - clinician_id
+        - status
+        - site_name
+        - setting
+        - test_type
+        - laterality
+        - primary_indication
+        - clinical_question
+        - relevant_history
+        - symptom_reduced_vision
+        - symptom_sudden_loss
+        - symptom_flashes_floaters
+        - symptom_eye_pain
+        - symptom_red_eye
+        - diabetes
+        - known_glaucoma
+        - screen_complete
+        - urgency
+        - supervising_consultant
+        - requester_contact
+        - notes
+    EyeVisionTestRequestPatch:
+      type: object
+      description: Partial merge-patch fields for a EyeVisionTestRequest (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - vetted
+            - scheduled
+            - rejected
+            - ""
+          description: "Request lifecycle status: draft, submitted, vetted, scheduled, rejected."
+        site_name:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+            - outpatient
+            - inpatient
+            - community
+            - emergency
+            - ""
+          description: "Care setting: outpatient, inpatient, community, emergency."
+        referral_date:
+          type: [string, 'null']
+          format: date
+          description: Date the referral was made.
+        requested_by_date:
+          type: [string, 'null']
+          format: date
+          description: Date by which the examination is requested to be performed.
+        test_type:
+          type: string
+          enum:
+            - visual-acuity
+            - visual-fields
+            - refraction
+            - fundus-examination
+            - optical-coherence-tomography
+            - fluorescein-angiography
+            - tonometry
+            - slit-lamp
+            - orthoptic-assessment
+            - other
+            - ""
+          description: "Requested ophthalmic test type, used for appropriateness scoring: visual-acuity, visual-fields, refraction, fundus-examination, optical-coherence-tomography, fluorescein-angiography, tonometry, slit-lamp, orthoptic-assessment, other."
+        laterality:
+          type: string
+          enum:
+            - left
+            - right
+            - bilateral
+            - not-applicable
+            - ""
+          description: "Eye(s) to be examined: left, right, bilateral, not-applicable."
+        primary_indication:
+          type: string
+          enum:
+            - reduced-vision
+            - suspected-glaucoma
+            - diabetic-retinopathy-screening
+            - sudden-visual-loss
+            - flashes-floaters
+            - red-eye
+            - childhood-squint
+            - visual-field-defect
+            - cataract-assessment
+            - headache-visual-symptoms
+            - other
+            - ""
+          description: "Primary clinical indication, used for appropriateness scoring: reduced-vision, suspected-glaucoma, diabetic-retinopathy-screening, sudden-visual-loss, flashes-floaters, red-eye, childhood-squint, visual-field-defect, cataract-assessment, headache-visual-symptoms, other."
+        clinical_question:
+          type: string
+          maxLength: 1000
+          description: Specific clinical question the examination should answer (highest-value field).
+        relevant_history:
+          type: string
+          maxLength: 1000
+          description: Relevant ocular, medical, and family history.
+        symptom_reduced_vision:
+          type: boolean
+          description: Whether the patient reports reduced vision.
+        symptom_sudden_loss:
+          type: boolean
+          description: Whether the patient reports sudden visual loss (red flag).
+        symptom_flashes_floaters:
+          type: boolean
+          description: Whether the patient reports flashes and/or floaters (retinal-detachment red flag).
+        symptom_eye_pain:
+          type: boolean
+          description: Whether the patient reports eye pain (red flag in combination with red eye).
+        symptom_red_eye:
+          type: boolean
+          description: Whether the patient reports a red eye.
+        diabetes:
+          type: boolean
+          description: Whether the patient has diabetes (diabetic retinopathy risk).
+        known_glaucoma:
+          type: boolean
+          description: Whether the patient has known or treated glaucoma.
+        screen_complete:
+          type: boolean
+          description: Every question behind the clinical-priority band was asked; unticked ones do not apply.
+        urgency:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - emergency
+            - ""
+          description: "Requested triage urgency: routine, urgent, emergency."
+        supervising_consultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requester_contact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.

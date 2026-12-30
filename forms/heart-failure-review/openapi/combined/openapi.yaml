@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HeartFailureReviewGradeFlag'
+              $ref: '#/components/schemas/HeartFailureReviewGradeFlagCreate'
       responses:
         '200':
           description: The newly created HeartFailureReviewGradeFlag
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HeartFailureReviewGradeFlag'
+              $ref: '#/components/schemas/HeartFailureReviewGradeFlagPatch'
       responses:
         '200':
           description: The updated HeartFailureReviewGradeFlag
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HeartFailureReviewGradeFlag'
+              $ref: '#/components/schemas/HeartFailureReviewGradeFlagCreate'
       responses:
         '200':
           description: The updated HeartFailureReviewGradeFlag
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HeartFailureReviewGradeRule'
+              $ref: '#/components/schemas/HeartFailureReviewGradeRuleCreate'
       responses:
         '200':
           description: The newly created HeartFailureReviewGradeRule
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HeartFailureReviewGradeRule'
+              $ref: '#/components/schemas/HeartFailureReviewGradeRulePatch'
       responses:
         '200':
           description: The updated HeartFailureReviewGradeRule
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HeartFailureReviewGradeRule'
+              $ref: '#/components/schemas/HeartFailureReviewGradeRuleCreate'
       responses:
         '200':
           description: The updated HeartFailureReviewGradeRule
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HeartFailureReviewGrade'
+              $ref: '#/components/schemas/HeartFailureReviewGradeCreate'
       responses:
         '200':
           description: The newly created HeartFailureReviewGrade
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HeartFailureReviewGrade'
+              $ref: '#/components/schemas/HeartFailureReviewGradePatch'
       responses:
         '200':
           description: The updated HeartFailureReviewGrade
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HeartFailureReviewGrade'
+              $ref: '#/components/schemas/HeartFailureReviewGradeCreate'
       responses:
         '200':
           description: The updated HeartFailureReviewGrade
@@ -1113,7 +1113,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HeartFailureReview'
+              $ref: '#/components/schemas/HeartFailureReviewCreate'
       responses:
         '200':
           description: The newly created HeartFailureReview
@@ -1197,7 +1197,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HeartFailureReview'
+              $ref: '#/components/schemas/HeartFailureReviewPatch'
       responses:
         '200':
           description: The updated HeartFailureReview
@@ -1244,7 +1244,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HeartFailureReview'
+              $ref: '#/components/schemas/HeartFailureReviewCreate'
       responses:
         '200':
           description: The updated HeartFailureReview
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -1656,6 +1656,127 @@ components:
       - registrationNumber
       description: Clinician identifying information for the clinician who conducted the heart-failure
         annual review.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Clinician full name as recorded in the rota.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - gp
+          - practice-nurse
+          - hf-nurse
+          - pharmacist
+          - cardiologist
+          - other
+          - ''
+          description: 'Primary clinical role of the reviewer: gp, practice-nurse, hf-nurse (heart-failure
+            specialist nurse), pharmacist, cardiologist, or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Clinician full name as recorded in the rota.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - gp
+          - practice-nurse
+          - hf-nurse
+          - pharmacist
+          - cardiologist
+          - other
+          - ''
+          description: 'Primary clinical role of the reviewer: gp, practice-nurse, hf-nurse (heart-failure
+            specialist nurse), pharmacist, cardiologist, or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
     HeartFailureReview:
       type: object
       properties:
@@ -2266,6 +2387,599 @@ components:
         monitoring bloods, the four pillars of guideline-directed medical therapy plus loop diuretic and
         other medications, devices, vaccinations, and self-management. The computed functional status,
         medication-optimisation status, completeness grade, fired rules, and flags live in child tables.'
+    HeartFailureReviewCreate:
+      type: object
+      description: Writable fields to create or replace a HeartFailureReview (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient this review documents (restrict delete).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the reviewing clinician (restrict delete); optional.
+        clinicianName:
+          type: string
+          maxLength: 255
+          description: Name of the reviewing clinician as recorded on the review.
+        clinicianRole:
+          type: string
+          enum:
+          - gp
+          - practice-nurse
+          - hf-nurse
+          - pharmacist
+          - cardiologist
+          - other
+          - ''
+          description: 'Reviewing clinician role: gp, practice-nurse, hf-nurse, pharmacist, cardiologist,
+            or other.'
+        reviewDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date this annual review was conducted.
+        careSetting:
+          type: string
+          enum:
+          - general-practice
+          - community-hf-service
+          - hospital-clinic
+          - other
+          - ''
+          description: 'Care setting of the review: general-practice, community-hf-service, hospital-clinic,
+            or other.'
+        reviewType:
+          type: string
+          enum:
+          - routine-annual
+          - post-discharge
+          - medication-titration
+          - ''
+          description: 'Type of review: routine-annual, post-discharge, or medication-titration.'
+        lastReviewDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of the previous review, used to assess change over time.
+        patientIdentifier:
+          type: string
+          maxLength: 100
+          description: NHS number or local patient identifier as recorded on the review.
+        ageBand:
+          type: string
+          enum:
+          - 18-39
+          - 40-59
+          - 60-79
+          - '>=80'
+          - ''
+          description: 'Adult age band: 18-39, 40-59, 60-79, or >=80.'
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Patient sex: female, male, intersex, or unknown.'
+        yearOfDiagnosis:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Calendar year the heart failure was diagnosed.
+        heartFailureType:
+          type: string
+          enum:
+          - reduced
+          - mildly-reduced
+          - preserved
+          - unknown
+          - ''
+          description: 'Heart-failure subtype by ejection fraction: reduced (HFrEF), mildly-reduced (HFmrEF),
+            preserved (HFpEF), or unknown. Drives the indicated medication-pillar set.'
+        latestLvef:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Most recent left-ventricular ejection fraction as a percentage.
+        lastEchoDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of the last echocardiogram.
+        aetiology:
+          type: string
+          enum:
+          - ischaemic
+          - hypertensive
+          - valvular
+          - other
+          - unknown
+          - ''
+          description: 'Underlying aetiology: ischaemic, hypertensive, valvular, other, or unknown.'
+        nyhaClass:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: New York Heart Association functional class 1-4 (null if not assessed); drives
+            the functional-status classification.
+        breathlessness:
+          type: string
+          enum:
+          - none
+          - on-exertion
+          - at-rest
+          - ''
+          description: 'Breathlessness severity: none, on-exertion, or at-rest.'
+        orthopnoea:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether orthopnoea is present (yes/no).
+        paroxysmalNocturnalDyspnoea:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether paroxysmal nocturnal dyspnoea is present (yes/no).
+        fatigue:
+          type: string
+          enum:
+          - none
+          - mild
+          - moderate
+          - severe
+          - ''
+          description: 'Fatigue severity: none, mild, moderate, or severe.'
+        changeSinceLastReview:
+          type: string
+          enum:
+          - improved
+          - unchanged
+          - worse
+          - ''
+          description: 'Overall change in symptoms since the last review: improved, unchanged, or worse.'
+        decompensation:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a documented decompensation has occurred since the last review (yes/no).
+        weightKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Current body weight in kilograms.
+        weightChangeKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Change in weight in kilograms since the last review (positive = gain).
+        peripheralOedema:
+          type: string
+          enum:
+          - none
+          - mild
+          - moderate
+          - severe
+          - ''
+          description: 'Peripheral oedema severity: none, mild, moderate, or severe.'
+        raisedJvp:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the jugular venous pressure is raised (yes/no).
+        lungCrackles:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether pulmonary crackles are present on auscultation (yes/no).
+        systolicBloodPressure:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Systolic blood pressure in mmHg.
+        diastolicBloodPressure:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Diastolic blood pressure in mmHg.
+        heartRate:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Heart rate in beats per minute.
+        heartRhythm:
+          type: string
+          enum:
+          - sinus
+          - atrial-fibrillation
+          - paced
+          - other
+          - ''
+          description: 'Heart rhythm: sinus, atrial-fibrillation, paced, or other.'
+        ntProBnp:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: NT-proBNP natriuretic peptide in ng/L.
+        sodium:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Serum sodium in mmol/L (U&E).
+        potassium:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Serum potassium in mmol/L (U&E); RAAS-inhibitor / MRA monitoring value.
+        urea:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Serum urea in mmol/L (U&E).
+        creatinine:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Serum creatinine in micromol/L (U&E).
+        egfr:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Estimated glomerular filtration rate in mL/min/1.73m^2; RAAS-inhibitor / MRA safety
+            value.
+        haemoglobin:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Haemoglobin in g/L.
+        ferritin:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Serum ferritin in micrograms/L (iron status).
+        transferrinSaturation:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Transferrin saturation as a percentage (iron status).
+        hba1c:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: HbA1c in mmol/mol (glycaemic control).
+        bloodsDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the monitoring bloods were taken.
+        raasInhibitorStatus:
+          type: string
+          enum:
+          - prescribed
+          - not-prescribed
+          - contraindicated
+          - not-tolerated
+          - ''
+          description: 'RAAS-inhibitor (ACEi/ARB/ARNI) pillar prescribing status: prescribed, not-prescribed,
+            contraindicated, or not-tolerated.'
+        raasInhibitorAgent:
+          type: string
+          maxLength: 100
+          description: RAAS-inhibitor agent name.
+        raasInhibitorDose:
+          type: string
+          maxLength: 100
+          description: RAAS-inhibitor current dose.
+        raasInhibitorAtTargetDose:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the RAAS inhibitor is at guideline target dose (yes/no).
+        raasInhibitorAdherence:
+          type: string
+          enum:
+          - good
+          - partial
+          - poor
+          - ''
+          description: 'RAAS-inhibitor self-reported adherence: good, partial, or poor.'
+        betaBlockerStatus:
+          type: string
+          enum:
+          - prescribed
+          - not-prescribed
+          - contraindicated
+          - not-tolerated
+          - ''
+          description: 'Beta-blocker pillar prescribing status: prescribed, not-prescribed, contraindicated,
+            or not-tolerated.'
+        betaBlockerAgent:
+          type: string
+          maxLength: 100
+          description: Beta-blocker agent name.
+        betaBlockerDose:
+          type: string
+          maxLength: 100
+          description: Beta-blocker current dose.
+        betaBlockerAtTargetDose:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the beta-blocker is at guideline target dose (yes/no).
+        betaBlockerAdherence:
+          type: string
+          enum:
+          - good
+          - partial
+          - poor
+          - ''
+          description: 'Beta-blocker self-reported adherence: good, partial, or poor.'
+        mraStatus:
+          type: string
+          enum:
+          - prescribed
+          - not-prescribed
+          - contraindicated
+          - not-tolerated
+          - ''
+          description: 'MRA (mineralocorticoid-receptor antagonist) pillar prescribing status: prescribed,
+            not-prescribed, contraindicated, or not-tolerated.'
+        mraAgent:
+          type: string
+          maxLength: 100
+          description: MRA agent name.
+        mraDose:
+          type: string
+          maxLength: 100
+          description: MRA current dose.
+        mraAtTargetDose:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the MRA is at guideline target dose (yes/no).
+        mraAdherence:
+          type: string
+          enum:
+          - good
+          - partial
+          - poor
+          - ''
+          description: 'MRA self-reported adherence: good, partial, or poor.'
+        sglt2InhibitorStatus:
+          type: string
+          enum:
+          - prescribed
+          - not-prescribed
+          - contraindicated
+          - not-tolerated
+          - ''
+          description: 'SGLT2-inhibitor pillar prescribing status: prescribed, not-prescribed, contraindicated,
+            or not-tolerated.'
+        sglt2InhibitorAgent:
+          type: string
+          maxLength: 100
+          description: SGLT2-inhibitor agent name.
+        sglt2InhibitorDose:
+          type: string
+          maxLength: 100
+          description: SGLT2-inhibitor current dose.
+        sglt2InhibitorAtTargetDose:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the SGLT2 inhibitor is at guideline target dose (yes/no).
+        sglt2InhibitorAdherence:
+          type: string
+          enum:
+          - good
+          - partial
+          - poor
+          - ''
+          description: 'SGLT2-inhibitor self-reported adherence: good, partial, or poor.'
+        loopDiureticAgent:
+          type: string
+          maxLength: 100
+          description: Loop-diuretic agent name (symptom control, not a disease-modifying pillar).
+        loopDiureticDose:
+          type: string
+          maxLength: 100
+          description: Loop-diuretic current dose.
+        otherMedications:
+          type: string
+          description: Free-text list of other relevant medications.
+        icd:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has an implantable cardioverter-defibrillator (yes/no).
+        crt:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has cardiac resynchronisation therapy (yes/no).
+        pacemaker:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has a pacemaker (yes/no).
+        deviceCheckStatus:
+          type: string
+          enum:
+          - up-to-date
+          - overdue
+          - not-applicable
+          - ''
+          description: 'Cardiac-device check status: up-to-date, overdue, or not-applicable.'
+        influenzaVaccination:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether seasonal influenza vaccination is up to date (yes/no).
+        pneumococcalVaccination:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether pneumococcal vaccination is up to date (yes/no).
+        covidVaccination:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether COVID-19 vaccination is up to date (yes/no).
+        smokingStatus:
+          type: string
+          enum:
+          - never
+          - ex
+          - current
+          - ''
+          description: 'Smoking status: never, ex, or current.'
+        alcoholStatus:
+          type: string
+          enum:
+          - none
+          - within-limits
+          - above-limits
+          - ''
+          description: 'Alcohol use: none, within-limits, or above-limits.'
+        dailyWeights:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient monitors daily weights (yes/no).
+        selfManagementPlan:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a self-management plan is documented and in place (yes/no).
+        cardiacRehab:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has attended or been referred to cardiac rehabilitation (yes/no).
+        reviewContext:
+          type: string
+          description: Optional free-text review context or narrative shown in the summary.
+      required:
+      - patientId
+      - clinicianName
+      - clinicianRole
+      - careSetting
+      - reviewType
+      - patientIdentifier
+      - ageBand
+      - sex
+      - heartFailureType
+      - aetiology
+      - breathlessness
+      - orthopnoea
+      - paroxysmalNocturnalDyspnoea
+      - fatigue
+      - changeSinceLastReview
+      - decompensation
+      - peripheralOedema
+      - raisedJvp
+      - lungCrackles
+      - heartRhythm
+      - raasInhibitorStatus
+      - raasInhibitorAgent
+      - raasInhibitorDose
+      - raasInhibitorAtTargetDose
+      - raasInhibitorAdherence
+      - betaBlockerStatus
+      - betaBlockerAgent
+      - betaBlockerDose
+      - betaBlockerAtTargetDose
+      - betaBlockerAdherence
+      - mraStatus
+      - mraAgent
+      - mraDose
+      - mraAtTargetDose
+      - mraAdherence
+      - sglt2InhibitorStatus
+      - sglt2InhibitorAgent
+      - sglt2InhibitorDose
+      - sglt2InhibitorAtTargetDose
+      - sglt2InhibitorAdherence
+      - loopDiureticAgent
+      - loopDiureticDose
+      - otherMedications
+      - icd
+      - crt
+      - pacemaker
+      - deviceCheckStatus
+      - influenzaVaccination
+      - pneumococcalVaccination
+      - covidVaccination
+      - smokingStatus
+      - alcoholStatus
+      - dailyWeights
+      - selfManagementPlan
+      - cardiacRehab
+      - reviewContext
     HeartFailureReviewGrade:
       type: object
       properties:
@@ -2354,6 +3068,78 @@ components:
         review: NYHA functional status, medication-optimisation status against the indicated pillar set,
         review-completeness status and score, and the indicated / prescribed / missing pillar breakdown.
         1:1 with the parent review.'
+    HeartFailureReviewGradeCreate:
+      type: object
+      description: Writable fields to create or replace a HeartFailureReviewGrade (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        heartFailureReviewId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent heart-failure review (unique, 1:1).
+        nyhaStatus:
+          type: string
+          enum:
+          - stable
+          - symptomatic
+          - advanced
+          - unknown
+          - ''
+          description: 'NYHA functional status: stable (NYHA I-II), symptomatic (NYHA III), advanced (NYHA
+            IV), or unknown (class not recorded).'
+        medicationOptimisationStatus:
+          type: string
+          enum:
+          - optimised
+          - partial
+          - suboptimal
+          - not-applicable
+          - ''
+          description: 'Medication-optimisation status against the indicated pillar set: optimised, partial,
+            suboptimal, or not-applicable.'
+        reviewStatus:
+          type: string
+          enum:
+          - complete
+          - partial
+          - incomplete
+          - ''
+          description: 'Review completeness: complete, partial, or incomplete.'
+        indicatedPillars:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Count of medication pillars indicated for this heart-failure subtype (4 for HFrEF,
+            1 for HFmrEF/HFpEF, 0 for unknown).
+        prescribedPillars:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Count of indicated pillars whose status is prescribed.
+        missingPillars:
+          type: string
+          maxLength: 200
+          description: Comma-separated list of indicated pillars documented as not-prescribed without
+            a contraindication.
+        completenessScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Review-completeness score 0-100 (round of 100 * documented domains / 6).
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+      required:
+      - heartFailureReviewId
+      - nyhaStatus
+      - medicationOptimisationStatus
+      - reviewStatus
+      - missingPillars
+      - gradedAt
     HeartFailureReviewGradeFlag:
       type: object
       properties:
@@ -2418,6 +3204,164 @@ components:
       - suggestedAction
       description: Flags that fire independently of the classification and completeness status, with priority
         and a suggested action for the clinician or governance team.
+    HeartFailureReviewGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a HeartFailureReviewGradeFlag (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        heartFailureReviewGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-URGENT-REVIEW-001).
+        category:
+          type: string
+          enum:
+          - urgent-review
+          - optimisation-gap
+          - deranged-u-e-hyperkalaemia
+          - fluid-overload
+          - missing-monitoring
+          - incomplete
+          - other
+          - ''
+          description: 'Flag category: urgent-review, optimisation-gap, deranged-u-e-hyperkalaemia, fluid-overload,
+            missing-monitoring, incomplete, or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical or governance action (e.g. "arrange prompt clinical review",
+            "review RAAS inhibitor and MRA dosing").
+      required:
+      - heartFailureReviewGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    HeartFailureReviewGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a HeartFailureReviewGradeFlag (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        heartFailureReviewGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-URGENT-REVIEW-001).
+        category:
+          type: string
+          enum:
+          - urgent-review
+          - optimisation-gap
+          - deranged-u-e-hyperkalaemia
+          - fluid-overload
+          - missing-monitoring
+          - incomplete
+          - other
+          - ''
+          description: 'Flag category: urgent-review, optimisation-gap, deranged-u-e-hyperkalaemia, fluid-overload,
+            missing-monitoring, incomplete, or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical or governance action (e.g. "arrange prompt clinical review",
+            "review RAAS inhibitor and MRA dosing").
+    HeartFailureReviewGradePatch:
+      type: object
+      description: Partial merge-patch fields for a HeartFailureReviewGrade (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        heartFailureReviewId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent heart-failure review (unique, 1:1).
+        nyhaStatus:
+          type: string
+          enum:
+          - stable
+          - symptomatic
+          - advanced
+          - unknown
+          - ''
+          description: 'NYHA functional status: stable (NYHA I-II), symptomatic (NYHA III), advanced (NYHA
+            IV), or unknown (class not recorded).'
+        medicationOptimisationStatus:
+          type: string
+          enum:
+          - optimised
+          - partial
+          - suboptimal
+          - not-applicable
+          - ''
+          description: 'Medication-optimisation status against the indicated pillar set: optimised, partial,
+            suboptimal, or not-applicable.'
+        reviewStatus:
+          type: string
+          enum:
+          - complete
+          - partial
+          - incomplete
+          - ''
+          description: 'Review completeness: complete, partial, or incomplete.'
+        indicatedPillars:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Count of medication pillars indicated for this heart-failure subtype (4 for HFrEF,
+            1 for HFmrEF/HFpEF, 0 for unknown).
+        prescribedPillars:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Count of indicated pillars whose status is prescribed.
+        missingPillars:
+          type: string
+          maxLength: 200
+          description: Comma-separated list of indicated pillars documented as not-prescribed without
+            a contraindication.
+        completenessScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Review-completeness score 0-100 (round of 100 * documented domains / 6).
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
     HeartFailureReviewGradeRule:
       type: object
       properties:
@@ -2467,6 +3411,606 @@ components:
       - description
       description: 'Audit trail of every classification or completeness rule that fired during grading:
         section, category, and description.'
+    HeartFailureReviewGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a HeartFailureReviewGradeRule (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        heartFailureReviewGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-FUNCTIONAL-NYHA-III-01).
+        section:
+          type: string
+          enum:
+          - functional
+          - medication
+          - completeness
+          - ''
+          description: 'Section the rule concerns: functional, medication, or completeness.'
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. functional-status, optimisation-status, required-domain).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - heartFailureReviewGradeId
+      - ruleId
+      - section
+      - category
+      - description
+    HeartFailureReviewGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a HeartFailureReviewGradeRule (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        heartFailureReviewGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-FUNCTIONAL-NYHA-III-01).
+        section:
+          type: string
+          enum:
+          - functional
+          - medication
+          - completeness
+          - ''
+          description: 'Section the rule concerns: functional, medication, or completeness.'
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. functional-status, optimisation-status, required-domain).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    HeartFailureReviewPatch:
+      type: object
+      description: Partial merge-patch fields for a HeartFailureReview (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient this review documents (restrict delete).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the reviewing clinician (restrict delete); optional.
+        clinicianName:
+          type: string
+          maxLength: 255
+          description: Name of the reviewing clinician as recorded on the review.
+        clinicianRole:
+          type: string
+          enum:
+          - gp
+          - practice-nurse
+          - hf-nurse
+          - pharmacist
+          - cardiologist
+          - other
+          - ''
+          description: 'Reviewing clinician role: gp, practice-nurse, hf-nurse, pharmacist, cardiologist,
+            or other.'
+        reviewDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date this annual review was conducted.
+        careSetting:
+          type: string
+          enum:
+          - general-practice
+          - community-hf-service
+          - hospital-clinic
+          - other
+          - ''
+          description: 'Care setting of the review: general-practice, community-hf-service, hospital-clinic,
+            or other.'
+        reviewType:
+          type: string
+          enum:
+          - routine-annual
+          - post-discharge
+          - medication-titration
+          - ''
+          description: 'Type of review: routine-annual, post-discharge, or medication-titration.'
+        lastReviewDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of the previous review, used to assess change over time.
+        patientIdentifier:
+          type: string
+          maxLength: 100
+          description: NHS number or local patient identifier as recorded on the review.
+        ageBand:
+          type: string
+          enum:
+          - 18-39
+          - 40-59
+          - 60-79
+          - '>=80'
+          - ''
+          description: 'Adult age band: 18-39, 40-59, 60-79, or >=80.'
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Patient sex: female, male, intersex, or unknown.'
+        yearOfDiagnosis:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Calendar year the heart failure was diagnosed.
+        heartFailureType:
+          type: string
+          enum:
+          - reduced
+          - mildly-reduced
+          - preserved
+          - unknown
+          - ''
+          description: 'Heart-failure subtype by ejection fraction: reduced (HFrEF), mildly-reduced (HFmrEF),
+            preserved (HFpEF), or unknown. Drives the indicated medication-pillar set.'
+        latestLvef:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Most recent left-ventricular ejection fraction as a percentage.
+        lastEchoDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of the last echocardiogram.
+        aetiology:
+          type: string
+          enum:
+          - ischaemic
+          - hypertensive
+          - valvular
+          - other
+          - unknown
+          - ''
+          description: 'Underlying aetiology: ischaemic, hypertensive, valvular, other, or unknown.'
+        nyhaClass:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: New York Heart Association functional class 1-4 (null if not assessed); drives
+            the functional-status classification.
+        breathlessness:
+          type: string
+          enum:
+          - none
+          - on-exertion
+          - at-rest
+          - ''
+          description: 'Breathlessness severity: none, on-exertion, or at-rest.'
+        orthopnoea:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether orthopnoea is present (yes/no).
+        paroxysmalNocturnalDyspnoea:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether paroxysmal nocturnal dyspnoea is present (yes/no).
+        fatigue:
+          type: string
+          enum:
+          - none
+          - mild
+          - moderate
+          - severe
+          - ''
+          description: 'Fatigue severity: none, mild, moderate, or severe.'
+        changeSinceLastReview:
+          type: string
+          enum:
+          - improved
+          - unchanged
+          - worse
+          - ''
+          description: 'Overall change in symptoms since the last review: improved, unchanged, or worse.'
+        decompensation:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a documented decompensation has occurred since the last review (yes/no).
+        weightKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Current body weight in kilograms.
+        weightChangeKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Change in weight in kilograms since the last review (positive = gain).
+        peripheralOedema:
+          type: string
+          enum:
+          - none
+          - mild
+          - moderate
+          - severe
+          - ''
+          description: 'Peripheral oedema severity: none, mild, moderate, or severe.'
+        raisedJvp:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the jugular venous pressure is raised (yes/no).
+        lungCrackles:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether pulmonary crackles are present on auscultation (yes/no).
+        systolicBloodPressure:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Systolic blood pressure in mmHg.
+        diastolicBloodPressure:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Diastolic blood pressure in mmHg.
+        heartRate:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Heart rate in beats per minute.
+        heartRhythm:
+          type: string
+          enum:
+          - sinus
+          - atrial-fibrillation
+          - paced
+          - other
+          - ''
+          description: 'Heart rhythm: sinus, atrial-fibrillation, paced, or other.'
+        ntProBnp:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: NT-proBNP natriuretic peptide in ng/L.
+        sodium:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Serum sodium in mmol/L (U&E).
+        potassium:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Serum potassium in mmol/L (U&E); RAAS-inhibitor / MRA monitoring value.
+        urea:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Serum urea in mmol/L (U&E).
+        creatinine:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Serum creatinine in micromol/L (U&E).
+        egfr:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Estimated glomerular filtration rate in mL/min/1.73m^2; RAAS-inhibitor / MRA safety
+            value.
+        haemoglobin:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Haemoglobin in g/L.
+        ferritin:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Serum ferritin in micrograms/L (iron status).
+        transferrinSaturation:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Transferrin saturation as a percentage (iron status).
+        hba1c:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: HbA1c in mmol/mol (glycaemic control).
+        bloodsDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the monitoring bloods were taken.
+        raasInhibitorStatus:
+          type: string
+          enum:
+          - prescribed
+          - not-prescribed
+          - contraindicated
+          - not-tolerated
+          - ''
+          description: 'RAAS-inhibitor (ACEi/ARB/ARNI) pillar prescribing status: prescribed, not-prescribed,
+            contraindicated, or not-tolerated.'
+        raasInhibitorAgent:
+          type: string
+          maxLength: 100
+          description: RAAS-inhibitor agent name.
+        raasInhibitorDose:
+          type: string
+          maxLength: 100
+          description: RAAS-inhibitor current dose.
+        raasInhibitorAtTargetDose:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the RAAS inhibitor is at guideline target dose (yes/no).
+        raasInhibitorAdherence:
+          type: string
+          enum:
+          - good
+          - partial
+          - poor
+          - ''
+          description: 'RAAS-inhibitor self-reported adherence: good, partial, or poor.'
+        betaBlockerStatus:
+          type: string
+          enum:
+          - prescribed
+          - not-prescribed
+          - contraindicated
+          - not-tolerated
+          - ''
+          description: 'Beta-blocker pillar prescribing status: prescribed, not-prescribed, contraindicated,
+            or not-tolerated.'
+        betaBlockerAgent:
+          type: string
+          maxLength: 100
+          description: Beta-blocker agent name.
+        betaBlockerDose:
+          type: string
+          maxLength: 100
+          description: Beta-blocker current dose.
+        betaBlockerAtTargetDose:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the beta-blocker is at guideline target dose (yes/no).
+        betaBlockerAdherence:
+          type: string
+          enum:
+          - good
+          - partial
+          - poor
+          - ''
+          description: 'Beta-blocker self-reported adherence: good, partial, or poor.'
+        mraStatus:
+          type: string
+          enum:
+          - prescribed
+          - not-prescribed
+          - contraindicated
+          - not-tolerated
+          - ''
+          description: 'MRA (mineralocorticoid-receptor antagonist) pillar prescribing status: prescribed,
+            not-prescribed, contraindicated, or not-tolerated.'
+        mraAgent:
+          type: string
+          maxLength: 100
+          description: MRA agent name.
+        mraDose:
+          type: string
+          maxLength: 100
+          description: MRA current dose.
+        mraAtTargetDose:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the MRA is at guideline target dose (yes/no).
+        mraAdherence:
+          type: string
+          enum:
+          - good
+          - partial
+          - poor
+          - ''
+          description: 'MRA self-reported adherence: good, partial, or poor.'
+        sglt2InhibitorStatus:
+          type: string
+          enum:
+          - prescribed
+          - not-prescribed
+          - contraindicated
+          - not-tolerated
+          - ''
+          description: 'SGLT2-inhibitor pillar prescribing status: prescribed, not-prescribed, contraindicated,
+            or not-tolerated.'
+        sglt2InhibitorAgent:
+          type: string
+          maxLength: 100
+          description: SGLT2-inhibitor agent name.
+        sglt2InhibitorDose:
+          type: string
+          maxLength: 100
+          description: SGLT2-inhibitor current dose.
+        sglt2InhibitorAtTargetDose:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the SGLT2 inhibitor is at guideline target dose (yes/no).
+        sglt2InhibitorAdherence:
+          type: string
+          enum:
+          - good
+          - partial
+          - poor
+          - ''
+          description: 'SGLT2-inhibitor self-reported adherence: good, partial, or poor.'
+        loopDiureticAgent:
+          type: string
+          maxLength: 100
+          description: Loop-diuretic agent name (symptom control, not a disease-modifying pillar).
+        loopDiureticDose:
+          type: string
+          maxLength: 100
+          description: Loop-diuretic current dose.
+        otherMedications:
+          type: string
+          description: Free-text list of other relevant medications.
+        icd:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has an implantable cardioverter-defibrillator (yes/no).
+        crt:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has cardiac resynchronisation therapy (yes/no).
+        pacemaker:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has a pacemaker (yes/no).
+        deviceCheckStatus:
+          type: string
+          enum:
+          - up-to-date
+          - overdue
+          - not-applicable
+          - ''
+          description: 'Cardiac-device check status: up-to-date, overdue, or not-applicable.'
+        influenzaVaccination:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether seasonal influenza vaccination is up to date (yes/no).
+        pneumococcalVaccination:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether pneumococcal vaccination is up to date (yes/no).
+        covidVaccination:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether COVID-19 vaccination is up to date (yes/no).
+        smokingStatus:
+          type: string
+          enum:
+          - never
+          - ex
+          - current
+          - ''
+          description: 'Smoking status: never, ex, or current.'
+        alcoholStatus:
+          type: string
+          enum:
+          - none
+          - within-limits
+          - above-limits
+          - ''
+          description: 'Alcohol use: none, within-limits, or above-limits.'
+        dailyWeights:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient monitors daily weights (yes/no).
+        selfManagementPlan:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a self-management plan is documented and in place (yes/no).
+        cardiacRehab:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has attended or been referred to cardiac rehabilitation (yes/no).
+        reviewContext:
+          type: string
+          description: Optional free-text review context or narrative shown in the summary.
     Patient:
       type: object
       properties:
@@ -2566,6 +4110,173 @@ components:
       - sex
       - allergiesSummary
       description: Patient demographic information used by the heart-failure annual-review record.
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
+      required:
+      - name
+      - birthDate
+      - sex
+      - allergiesSummary
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
     Problem:
       type: object
       description: RFC 9457 problem details

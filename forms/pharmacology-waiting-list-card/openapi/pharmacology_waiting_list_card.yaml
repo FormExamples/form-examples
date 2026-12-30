@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PharmacologyWaitingListCard"
+              $ref: "#/components/schemas/PharmacologyWaitingListCardCreate"
       responses:
         "200":
           description: The newly created PharmacologyWaitingListCard
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PharmacologyWaitingListCard"
+              $ref: "#/components/schemas/PharmacologyWaitingListCardPatch"
       responses:
         "200":
           description: The updated PharmacologyWaitingListCard
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PharmacologyWaitingListCard"
+              $ref: "#/components/schemas/PharmacologyWaitingListCardCreate"
       responses:
         "200":
           description: The updated PharmacologyWaitingListCard
@@ -468,3 +468,300 @@ components:
         - communication_notes
         - additional_notes
       description: Top-level record placing a patient on a pharmacology waiting list. Parent of appointment(s) and grading result.
+    PharmacologyWaitingListCardCreate:
+      type: object
+      description: Writable fields to create or replace a PharmacologyWaitingListCard (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient placed on the list.
+        practitioner_id:
+          type: string
+          format: uuid
+          description: Foreign key to the practitioner who placed the patient on the list.
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - reviewed
+            - closed
+          description: "Lifecycle status: draft, submitted, reviewed, or closed."
+        entry_date:
+          type: [string, 'null']
+          format: date
+          description: Date the practitioner entered the card.
+        entry_time:
+          type: [string, 'null']
+          format: time
+          description: Time the practitioner entered the card.
+        referral_source:
+          type: string
+          enum:
+            - gp
+            - consultant
+            - a-and-e
+            - self
+            - community
+            - screening
+            - other
+            - ""
+          description: "Where the referral originated: gp, consultant, a-and-e, self, community, screening, other."
+        referral_date:
+          type: [string, 'null']
+          format: date
+          description: Date the referral was made.
+        referral_letter_reference:
+          type: string
+          maxLength: 100
+          description: Reference number / identifier for the originating referral letter.
+        reason_for_referral:
+          type: string
+          description: Free-text reason for referral.
+        presenting_condition:
+          type: string
+          description: Free-text presenting condition / clinical summary.
+        icd_10_code:
+          type: string
+          maxLength: 20
+          description: ICD-10 diagnostic code for the presenting condition.
+        snomed_ct_code:
+          type: string
+          maxLength: 30
+          description: SNOMED CT clinical concept code for the presenting condition.
+        suspected_cancer:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether this is a suspected-cancer (two-week wait) referral.
+        list_name:
+          type: string
+          maxLength: 255
+          description: "Display name for the waiting list (e.g. \"Orthopaedic — knee replacement\")."
+        specialty:
+          type: string
+          maxLength: 100
+          description: "NHS specialty (e.g. \"Trauma & Orthopaedics\")."
+        sub_specialty:
+          type: string
+          maxLength: 100
+          description: "NHS sub-specialty (e.g. \"Knee surgery\")."
+        procedure_description:
+          type: string
+          description: Plain-language description of what the patient is waiting to do.
+        opcs_4_code:
+          type: string
+          maxLength: 20
+          description: OPCS-4 procedure code if a specific procedure is planned.
+        clinical_priority:
+          type: string
+          enum:
+            - P1a
+            - P1b
+            - P2
+            - P3
+            - P4
+            - P5
+            - P6
+            - ""
+          description: "NHS England clinical priority: P1a, P1b, P2, P3, P4, P5, P6."
+        rtt_clock_start_date:
+          type: [string, 'null']
+          format: date
+          description: Referral to Treatment (RTT) clock-start date. The date the patient joined the list.
+        expected_procedure_type:
+          type: string
+          enum:
+            - first-outpatient-appointment
+            - follow-up-appointment
+            - day-case-procedure
+            - inpatient-procedure
+            - diagnostic
+            - therapy
+            - multi-disciplinary-team-review
+            - other
+            - ""
+          description: Expected next event for the patient.
+        expected_wait_weeks:
+          type: [integer, 'null']
+          format: int32
+          description: Expected wait, in weeks, communicated to the patient at entry.
+        consent_to_reminders:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the patient has consented to appointment reminders.
+        communication_notes:
+          type: string
+          description: Free-text communication preferences and notes.
+        additional_notes:
+          type: string
+          description: Free-text practitioner sign-off notes.
+        signed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp of practitioner electronic signature.
+      required:
+        - patient_id
+        - practitioner_id
+        - status
+        - referral_source
+        - referral_letter_reference
+        - reason_for_referral
+        - presenting_condition
+        - icd_10_code
+        - snomed_ct_code
+        - suspected_cancer
+        - list_name
+        - specialty
+        - sub_specialty
+        - procedure_description
+        - opcs_4_code
+        - clinical_priority
+        - expected_procedure_type
+        - consent_to_reminders
+        - communication_notes
+        - additional_notes
+    PharmacologyWaitingListCardPatch:
+      type: object
+      description: Partial merge-patch fields for a PharmacologyWaitingListCard (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient placed on the list.
+        practitioner_id:
+          type: string
+          format: uuid
+          description: Foreign key to the practitioner who placed the patient on the list.
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - reviewed
+            - closed
+          description: "Lifecycle status: draft, submitted, reviewed, or closed."
+        entry_date:
+          type: [string, 'null']
+          format: date
+          description: Date the practitioner entered the card.
+        entry_time:
+          type: [string, 'null']
+          format: time
+          description: Time the practitioner entered the card.
+        referral_source:
+          type: string
+          enum:
+            - gp
+            - consultant
+            - a-and-e
+            - self
+            - community
+            - screening
+            - other
+            - ""
+          description: "Where the referral originated: gp, consultant, a-and-e, self, community, screening, other."
+        referral_date:
+          type: [string, 'null']
+          format: date
+          description: Date the referral was made.
+        referral_letter_reference:
+          type: string
+          maxLength: 100
+          description: Reference number / identifier for the originating referral letter.
+        reason_for_referral:
+          type: string
+          description: Free-text reason for referral.
+        presenting_condition:
+          type: string
+          description: Free-text presenting condition / clinical summary.
+        icd_10_code:
+          type: string
+          maxLength: 20
+          description: ICD-10 diagnostic code for the presenting condition.
+        snomed_ct_code:
+          type: string
+          maxLength: 30
+          description: SNOMED CT clinical concept code for the presenting condition.
+        suspected_cancer:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether this is a suspected-cancer (two-week wait) referral.
+        list_name:
+          type: string
+          maxLength: 255
+          description: "Display name for the waiting list (e.g. \"Orthopaedic — knee replacement\")."
+        specialty:
+          type: string
+          maxLength: 100
+          description: "NHS specialty (e.g. \"Trauma & Orthopaedics\")."
+        sub_specialty:
+          type: string
+          maxLength: 100
+          description: "NHS sub-specialty (e.g. \"Knee surgery\")."
+        procedure_description:
+          type: string
+          description: Plain-language description of what the patient is waiting to do.
+        opcs_4_code:
+          type: string
+          maxLength: 20
+          description: OPCS-4 procedure code if a specific procedure is planned.
+        clinical_priority:
+          type: string
+          enum:
+            - P1a
+            - P1b
+            - P2
+            - P3
+            - P4
+            - P5
+            - P6
+            - ""
+          description: "NHS England clinical priority: P1a, P1b, P2, P3, P4, P5, P6."
+        rtt_clock_start_date:
+          type: [string, 'null']
+          format: date
+          description: Referral to Treatment (RTT) clock-start date. The date the patient joined the list.
+        expected_procedure_type:
+          type: string
+          enum:
+            - first-outpatient-appointment
+            - follow-up-appointment
+            - day-case-procedure
+            - inpatient-procedure
+            - diagnostic
+            - therapy
+            - multi-disciplinary-team-review
+            - other
+            - ""
+          description: Expected next event for the patient.
+        expected_wait_weeks:
+          type: [integer, 'null']
+          format: int32
+          description: Expected wait, in weeks, communicated to the patient at entry.
+        consent_to_reminders:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the patient has consented to appointment reminders.
+        communication_notes:
+          type: string
+          description: Free-text communication preferences and notes.
+        additional_notes:
+          type: string
+          description: Free-text practitioner sign-off notes.
+        signed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp of practitioner electronic signature.

@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CageAlcoholQuestionnaireGradeFlag'
+              $ref: '#/components/schemas/CageAlcoholQuestionnaireGradeFlagCreate'
       responses:
         '200':
           description: The newly created CageAlcoholQuestionnaireGradeFlag
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CageAlcoholQuestionnaireGradeFlag'
+              $ref: '#/components/schemas/CageAlcoholQuestionnaireGradeFlagPatch'
       responses:
         '200':
           description: The updated CageAlcoholQuestionnaireGradeFlag
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CageAlcoholQuestionnaireGradeFlag'
+              $ref: '#/components/schemas/CageAlcoholQuestionnaireGradeFlagCreate'
       responses:
         '200':
           description: The updated CageAlcoholQuestionnaireGradeFlag
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CageAlcoholQuestionnaireGradeRule'
+              $ref: '#/components/schemas/CageAlcoholQuestionnaireGradeRuleCreate'
       responses:
         '200':
           description: The newly created CageAlcoholQuestionnaireGradeRule
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CageAlcoholQuestionnaireGradeRule'
+              $ref: '#/components/schemas/CageAlcoholQuestionnaireGradeRulePatch'
       responses:
         '200':
           description: The updated CageAlcoholQuestionnaireGradeRule
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CageAlcoholQuestionnaireGradeRule'
+              $ref: '#/components/schemas/CageAlcoholQuestionnaireGradeRuleCreate'
       responses:
         '200':
           description: The updated CageAlcoholQuestionnaireGradeRule
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CageAlcoholQuestionnaireGrade'
+              $ref: '#/components/schemas/CageAlcoholQuestionnaireGradeCreate'
       responses:
         '200':
           description: The newly created CageAlcoholQuestionnaireGrade
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CageAlcoholQuestionnaireGrade'
+              $ref: '#/components/schemas/CageAlcoholQuestionnaireGradePatch'
       responses:
         '200':
           description: The updated CageAlcoholQuestionnaireGrade
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CageAlcoholQuestionnaireGrade'
+              $ref: '#/components/schemas/CageAlcoholQuestionnaireGradeCreate'
       responses:
         '200':
           description: The updated CageAlcoholQuestionnaireGrade
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CageAlcoholQuestionnaire'
+              $ref: '#/components/schemas/CageAlcoholQuestionnaireCreate'
       responses:
         '200':
           description: The newly created CageAlcoholQuestionnaire
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CageAlcoholQuestionnaire'
+              $ref: '#/components/schemas/CageAlcoholQuestionnairePatch'
       responses:
         '200':
           description: The updated CageAlcoholQuestionnaire
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CageAlcoholQuestionnaire'
+              $ref: '#/components/schemas/CageAlcoholQuestionnaireCreate'
       responses:
         '200':
           description: The updated CageAlcoholQuestionnaire
@@ -1113,7 +1113,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -1197,7 +1197,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -1244,7 +1244,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -1707,6 +1707,120 @@ components:
       - clinicalNote
       description: 'Main CAGE alcohol questionnaire record: assessment context, patient identification,
         and the four scored criterion inputs (cut down, annoyed, guilty, eye-opener).'
+    CageAlcoholQuestionnaireCreate:
+      type: object
+      description: Writable fields to create or replace a CageAlcoholQuestionnaire (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being screened (delete restricted).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the screening clinician (optional; delete restricted).
+        clinicianName:
+          type: string
+          maxLength: 255
+          description: Name of the screening clinician as recorded on the assessment.
+        clinicianRole:
+          type: string
+          enum:
+          - doctor
+          - nurse
+          - midwife
+          - other
+          - ''
+          description: 'Role of the screening clinician: doctor, nurse, midwife, or other.'
+        assessedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the assessment was performed.
+        careSetting:
+          type: string
+          enum:
+          - primary-care
+          - ward
+          - emergency-department
+          - antenatal
+          - other
+          - ''
+          description: 'Care setting: primary-care, ward, emergency-department, antenatal, or other.'
+        patientIdentifier:
+          type: string
+          maxLength: 100
+          description: Local patient identifier as recorded on the assessment.
+        ageBand:
+          type: string
+          enum:
+          - 16-39
+          - 40-59
+          - 60-74
+          - 75-plus
+          - ''
+          description: 'Adult age band: 16-39, 40-59, 60-74, or 75-plus.'
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Patient sex recorded for the assessment: female, male, intersex, or unknown.'
+        cutDown:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Criterion C — has the patient felt they should cut down on their drinking: yes,
+            no, or unanswered.'
+        annoyed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Criterion A — have people annoyed the patient by criticising their drinking: yes,
+            no, or unanswered.'
+        guilty:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Criterion G — has the patient felt bad or guilty about their drinking: yes, no,
+            or unanswered.'
+        eyeOpener:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Criterion E — has the patient had a morning drink to steady nerves or cure a hangover
+            (eye-opener): yes, no, or unanswered.'
+        clinicalNote:
+          type: string
+          description: Free-text clinical note recorded with the assessment.
+      required:
+      - patientId
+      - clinicianName
+      - clinicianRole
+      - careSetting
+      - patientIdentifier
+      - ageBand
+      - sex
+      - cutDown
+      - annoyed
+      - guilty
+      - eyeOpener
+      - clinicalNote
     CageAlcoholQuestionnaireGrade:
       type: object
       properties:
@@ -1777,6 +1891,62 @@ components:
       - gradedAt
       description: 'Computed CAGE grading result: per-criterion points, summed total (0-4), and derived
         binary interpretation (negative/positive) against the >= 2 cut-off.'
+    CageAlcoholQuestionnaireGradeCreate:
+      type: object
+      description: Writable fields to create or replace a CageAlcoholQuestionnaireGrade (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        cageAlcoholQuestionnaireId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        cutDownPoint:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Point (0-1) awarded for criterion C, cut down.
+        annoyedPoint:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Point (0-1) awarded for criterion A, annoyed.
+        guiltyPoint:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Point (0-1) awarded for criterion G, guilty.
+        eyeOpenerPoint:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Point (0-1) awarded for criterion E, eye-opener.
+        totalScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Summed CAGE score across the four criteria (0-4).
+        interpretation:
+          type: string
+          enum:
+          - negative
+          - low
+          - positive
+          - ''
+          description: 'Derived interpretation: negative (total 0), low (total 1), or positive (total
+            >= 2). Empty while an answer it needs is missing.'
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+      required:
+      - cageAlcoholQuestionnaireId
+      - interpretation
+      - gradedAt
     CageAlcoholQuestionnaireGradeFlag:
       type: object
       properties:
@@ -1837,6 +2007,143 @@ components:
       - suggestedAction
       description: Red-flag issues that fire independently of the total score, with priority and a suggested
         action for the clinical team.
+    CageAlcoholQuestionnaireGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a CageAlcoholQuestionnaireGradeFlag (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        cageAlcoholQuestionnaireGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-POSITIVE-SCREEN-001).
+        category:
+          type: string
+          enum:
+          - positive-screen
+          - eye-opener-dependence-marker
+          - further-assessment
+          - incomplete
+          - other
+          - ''
+          description: Flag category (see CHECK constraint for enumeration).
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "undertake a fuller assessment of drinking").
+      required:
+      - cageAlcoholQuestionnaireGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    CageAlcoholQuestionnaireGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a CageAlcoholQuestionnaireGradeFlag (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        cageAlcoholQuestionnaireGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-POSITIVE-SCREEN-001).
+        category:
+          type: string
+          enum:
+          - positive-screen
+          - eye-opener-dependence-marker
+          - further-assessment
+          - incomplete
+          - other
+          - ''
+          description: Flag category (see CHECK constraint for enumeration).
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "undertake a fuller assessment of drinking").
+    CageAlcoholQuestionnaireGradePatch:
+      type: object
+      description: Partial merge-patch fields for a CageAlcoholQuestionnaireGrade (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        cageAlcoholQuestionnaireId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        cutDownPoint:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Point (0-1) awarded for criterion C, cut down.
+        annoyedPoint:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Point (0-1) awarded for criterion A, annoyed.
+        guiltyPoint:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Point (0-1) awarded for criterion G, guilty.
+        eyeOpenerPoint:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Point (0-1) awarded for criterion E, eye-opener.
+        totalScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Summed CAGE score across the four criteria (0-4).
+        interpretation:
+          type: string
+          enum:
+          - negative
+          - low
+          - positive
+          - ''
+          description: 'Derived interpretation: negative (total 0), low (total 1), or positive (total
+            >= 2). Empty while an answer it needs is missing.'
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
     CageAlcoholQuestionnaireGradeRule:
       type: object
       properties:
@@ -1894,6 +2201,187 @@ components:
       - description
       description: 'Audit trail of every grading rule that fired during CAGE computation: criterion, point
         contributed, category, and description.'
+    CageAlcoholQuestionnaireGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a CageAlcoholQuestionnaireGradeRule (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        cageAlcoholQuestionnaireGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-EYE-OPENER-1POINT-01).
+        parameter:
+          type: string
+          enum:
+          - cut-down
+          - annoyed
+          - guilty
+          - eye-opener
+          - total
+          description: 'Scored criterion the rule belongs to: cut-down, annoyed, guilty, eye-opener, or
+            total.'
+        points:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Point (0-1) contributed by this rule for its criterion.
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. criterion-positive, total-band).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - cageAlcoholQuestionnaireGradeId
+      - ruleId
+      - parameter
+      - category
+      - description
+    CageAlcoholQuestionnaireGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a CageAlcoholQuestionnaireGradeRule (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        cageAlcoholQuestionnaireGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-EYE-OPENER-1POINT-01).
+        parameter:
+          type: string
+          enum:
+          - cut-down
+          - annoyed
+          - guilty
+          - eye-opener
+          - total
+          description: 'Scored criterion the rule belongs to: cut-down, annoyed, guilty, eye-opener, or
+            total.'
+        points:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Point (0-1) contributed by this rule for its criterion.
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. criterion-positive, total-band).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    CageAlcoholQuestionnairePatch:
+      type: object
+      description: Partial merge-patch fields for a CageAlcoholQuestionnaire (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being screened (delete restricted).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the screening clinician (optional; delete restricted).
+        clinicianName:
+          type: string
+          maxLength: 255
+          description: Name of the screening clinician as recorded on the assessment.
+        clinicianRole:
+          type: string
+          enum:
+          - doctor
+          - nurse
+          - midwife
+          - other
+          - ''
+          description: 'Role of the screening clinician: doctor, nurse, midwife, or other.'
+        assessedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the assessment was performed.
+        careSetting:
+          type: string
+          enum:
+          - primary-care
+          - ward
+          - emergency-department
+          - antenatal
+          - other
+          - ''
+          description: 'Care setting: primary-care, ward, emergency-department, antenatal, or other.'
+        patientIdentifier:
+          type: string
+          maxLength: 100
+          description: Local patient identifier as recorded on the assessment.
+        ageBand:
+          type: string
+          enum:
+          - 16-39
+          - 40-59
+          - 60-74
+          - 75-plus
+          - ''
+          description: 'Adult age band: 16-39, 40-59, 60-74, or 75-plus.'
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Patient sex recorded for the assessment: female, male, intersex, or unknown.'
+        cutDown:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Criterion C — has the patient felt they should cut down on their drinking: yes,
+            no, or unanswered.'
+        annoyed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Criterion A — have people annoyed the patient by criticising their drinking: yes,
+            no, or unanswered.'
+        guilty:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Criterion G — has the patient felt bad or guilty about their drinking: yes, no,
+            or unanswered.'
+        eyeOpener:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Criterion E — has the patient had a morning drink to steady nerves or cure a hangover
+            (eye-opener): yes, no, or unanswered.'
+        clinicalNote:
+          type: string
+          description: Free-text clinical note recorded with the assessment.
     Clinician:
       type: object
       properties:
@@ -1968,6 +2456,123 @@ components:
       - registrationBody
       - registrationNumber
       description: Clinician identifying information for the screening clinician.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Clinician full name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - doctor
+          - nurse
+          - midwife
+          - other
+          - ''
+          description: 'Primary clinical role: doctor, nurse, midwife, or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Clinician full name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - doctor
+          - nurse
+          - midwife
+          - other
+          - ''
+          description: 'Primary clinical role: doctor, nurse, midwife, or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
     Patient:
       type: object
       properties:
@@ -2067,6 +2672,173 @@ components:
       - sex
       - allergiesSummary
       description: Patient demographic information used by the CAGE alcohol questionnaire record.
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
+      required:
+      - name
+      - birthDate
+      - sex
+      - allergiesSummary
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
     Problem:
       type: object
       description: RFC 9457 problem details

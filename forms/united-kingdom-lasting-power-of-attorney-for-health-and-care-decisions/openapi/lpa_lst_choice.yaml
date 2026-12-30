@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/LpaLstChoice"
+              $ref: "#/components/schemas/LpaLstChoiceCreate"
       responses:
         "200":
           description: The newly created LpaLstChoice
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/LpaLstChoice"
+              $ref: "#/components/schemas/LpaLstChoicePatch"
       responses:
         "200":
           description: The updated LpaLstChoice
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/LpaLstChoice"
+              $ref: "#/components/schemas/LpaLstChoiceCreate"
       responses:
         "200":
           description: The updated LpaLstChoice
@@ -339,3 +339,59 @@ components:
         - lst_choice
         - donor_initialled
       description: Donor election under MCA 2005 s.11(7) on life-sustaining treatment authority for attorneys.
+    LpaLstChoiceCreate:
+      type: object
+      description: Writable fields to create or replace a LpaLstChoice (server-managed id, created_at, and updated_at omitted).
+      properties:
+        lpa_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent LPA (unique, 1:1).
+        lst_choice:
+          type: string
+          enum:
+            - option-a
+            - option-b
+            - ""
+          description: "option-a: attorneys may decide; option-b: donor reserves the decision. Empty until donor selects (R-MCA-LST-CHOICE fires fatal until set)."
+        donor_initialled:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the donor has personally initialled the chosen option as required by the statutory form.
+        initialled_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp when the donor initialled the option.
+      required:
+        - lpa_id
+        - lst_choice
+        - donor_initialled
+    LpaLstChoicePatch:
+      type: object
+      description: Partial merge-patch fields for a LpaLstChoice (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        lpa_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent LPA (unique, 1:1).
+        lst_choice:
+          type: string
+          enum:
+            - option-a
+            - option-b
+            - ""
+          description: "option-a: attorneys may decide; option-b: donor reserves the decision. Empty until donor selects (R-MCA-LST-CHOICE fires fatal until set)."
+        donor_initialled:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the donor has personally initialled the chosen option as required by the statutory form.
+        initialled_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp when the donor initialled the option.

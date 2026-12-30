@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/InpatientClinicalNoteMedicationChange"
+              $ref: "#/components/schemas/InpatientClinicalNoteMedicationChangeCreate"
       responses:
         "200":
           description: The newly created InpatientClinicalNoteMedicationChange
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/InpatientClinicalNoteMedicationChange"
+              $ref: "#/components/schemas/InpatientClinicalNoteMedicationChangePatch"
       responses:
         "200":
           description: The updated InpatientClinicalNoteMedicationChange
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/InpatientClinicalNoteMedicationChange"
+              $ref: "#/components/schemas/InpatientClinicalNoteMedicationChangeCreate"
       responses:
         "200":
           description: The updated InpatientClinicalNoteMedicationChange
@@ -397,3 +397,167 @@ components:
         - dmd_code
         - notes
       description: "Prescribing-change rows for an inpatient clinical note: one row per drug started, stopped, dose-changed, held, switched, or explicitly continued, with indication, route, and review date."
+    InpatientClinicalNoteMedicationChangeCreate:
+      type: object
+      description: Writable fields to create or replace a InpatientClinicalNoteMedicationChange (server-managed id, created_at, and updated_at omitted).
+      properties:
+        inpatient_clinical_note_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent inpatient clinical note.
+        sort_order:
+          type: integer
+          format: int32
+          description: Display order of the change within the list, ascending.
+        drug_name:
+          type: string
+          maxLength: 255
+          description: Drug name, generic where possible.
+        action:
+          type: string
+          enum:
+            - started
+            - stopped
+            - dose-changed
+            - held
+            - continued
+            - switched
+            - ""
+          description: "Prescribing action: started, stopped, dose-changed, held, continued, or switched."
+        dose:
+          type: string
+          maxLength: 60
+          description: Dose as prescribed.
+        route:
+          type: string
+          enum:
+            - oral
+            - intravenous
+            - intramuscular
+            - subcutaneous
+            - topical
+            - inhaled
+            - rectal
+            - nasogastric
+            - sublingual
+            - other
+            - ""
+          description: "Route of administration: oral, intravenous, intramuscular, subcutaneous, topical, inhaled, rectal, nasogastric, sublingual, or other."
+        frequency:
+          type: string
+          maxLength: 60
+          description: Dosing frequency as prescribed.
+        indication:
+          type: string
+          maxLength: 255
+          description: Indication for the drug. Required by NICE NG15 for every antimicrobial.
+        is_antimicrobial:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the drug is an antimicrobial, which brings it under the NICE NG15 stewardship review requirement.
+        review_date:
+          type: [string, 'null']
+          format: date
+          description: Date the prescription falls due for review.
+        stop_date:
+          type: [string, 'null']
+          format: date
+          description: Planned stop date, where a course length is defined.
+        dmd_code:
+          type: string
+          maxLength: 30
+          description: Dictionary of Medicines and Devices (dm+d) code, where coded.
+        notes:
+          type: string
+          description: Free-text notes on the change, including the reason for it.
+      required:
+        - inpatient_clinical_note_id
+        - sort_order
+        - drug_name
+        - action
+        - dose
+        - route
+        - frequency
+        - indication
+        - is_antimicrobial
+        - dmd_code
+        - notes
+    InpatientClinicalNoteMedicationChangePatch:
+      type: object
+      description: Partial merge-patch fields for a InpatientClinicalNoteMedicationChange (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        inpatient_clinical_note_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent inpatient clinical note.
+        sort_order:
+          type: integer
+          format: int32
+          description: Display order of the change within the list, ascending.
+        drug_name:
+          type: string
+          maxLength: 255
+          description: Drug name, generic where possible.
+        action:
+          type: string
+          enum:
+            - started
+            - stopped
+            - dose-changed
+            - held
+            - continued
+            - switched
+            - ""
+          description: "Prescribing action: started, stopped, dose-changed, held, continued, or switched."
+        dose:
+          type: string
+          maxLength: 60
+          description: Dose as prescribed.
+        route:
+          type: string
+          enum:
+            - oral
+            - intravenous
+            - intramuscular
+            - subcutaneous
+            - topical
+            - inhaled
+            - rectal
+            - nasogastric
+            - sublingual
+            - other
+            - ""
+          description: "Route of administration: oral, intravenous, intramuscular, subcutaneous, topical, inhaled, rectal, nasogastric, sublingual, or other."
+        frequency:
+          type: string
+          maxLength: 60
+          description: Dosing frequency as prescribed.
+        indication:
+          type: string
+          maxLength: 255
+          description: Indication for the drug. Required by NICE NG15 for every antimicrobial.
+        is_antimicrobial:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the drug is an antimicrobial, which brings it under the NICE NG15 stewardship review requirement.
+        review_date:
+          type: [string, 'null']
+          format: date
+          description: Date the prescription falls due for review.
+        stop_date:
+          type: [string, 'null']
+          format: date
+          description: Planned stop date, where a course length is defined.
+        dmd_code:
+          type: string
+          maxLength: 30
+          description: Dictionary of Medicines and Devices (dm+d) code, where coded.
+        notes:
+          type: string
+          description: Free-text notes on the change, including the reason for it.

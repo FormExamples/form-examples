@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradeCreate"
       responses:
         "200":
           description: The newly created Grade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradePatch"
       responses:
         "200":
           description: The updated Grade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradeCreate"
       responses:
         "200":
           description: The updated Grade
@@ -351,3 +351,80 @@ components:
         - better_eye_va
         - graded_at
       description: Computed visual acuity grading result for the ophthalmology assessment. One-to-one child of assessment.
+    GradeCreate:
+      type: object
+      description: Writable fields to create or replace a Grade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        visual_acuity_grade:
+          type: string
+          enum:
+            - normal
+            - mild
+            - moderate
+            - severe
+            - near-blindness
+            - blindness
+            - ""
+          description: "Overall visual acuity grade: normal, mild, moderate, severe, or blindness. Empty while an answer it needs is missing. Rows stored before 2026-12-23 may hold near-blindness."
+        best_corrected_va_right:
+          type: string
+          maxLength: 20
+          description: Best corrected visual acuity of the right eye used for grading.
+        best_corrected_va_left:
+          type: string
+          maxLength: 20
+          description: Best corrected visual acuity of the left eye used for grading.
+        better_eye_va:
+          type: string
+          maxLength: 20
+          description: Visual acuity of the better eye used for overall grading.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the visual acuity grading was computed.
+      required:
+        - assessment_id
+        - visual_acuity_grade
+        - best_corrected_va_right
+        - best_corrected_va_left
+        - better_eye_va
+        - graded_at
+    GradePatch:
+      type: object
+      description: Partial merge-patch fields for a Grade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        visual_acuity_grade:
+          type: string
+          enum:
+            - normal
+            - mild
+            - moderate
+            - severe
+            - near-blindness
+            - blindness
+            - ""
+          description: "Overall visual acuity grade: normal, mild, moderate, severe, or blindness. Empty while an answer it needs is missing. Rows stored before 2026-12-23 may hold near-blindness."
+        best_corrected_va_right:
+          type: string
+          maxLength: 20
+          description: Best corrected visual acuity of the right eye used for grading.
+        best_corrected_va_left:
+          type: string
+          maxLength: 20
+          description: Best corrected visual acuity of the left eye used for grading.
+        better_eye_va:
+          type: string
+          maxLength: 20
+          description: Visual acuity of the better eye used for overall grading.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the visual acuity grading was computed.

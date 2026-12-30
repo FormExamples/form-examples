@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Applicant'
+              $ref: '#/components/schemas/ApplicantCreate'
       responses:
         '200':
           description: The newly created Applicant
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Applicant'
+              $ref: '#/components/schemas/ApplicantPatch'
       responses:
         '200':
           description: The updated Applicant
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Applicant'
+              $ref: '#/components/schemas/ApplicantCreate'
       responses:
         '200':
           description: The updated Applicant
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Keeper'
+              $ref: '#/components/schemas/KeeperCreate'
       responses:
         '200':
           description: The newly created Keeper
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Keeper'
+              $ref: '#/components/schemas/KeeperPatch'
       responses:
         '200':
           description: The updated Keeper
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Keeper'
+              $ref: '#/components/schemas/KeeperCreate'
       responses:
         '200':
           description: The updated Keeper
@@ -611,7 +611,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomVehicleRegistrationApplicationGradeFlag'
+              $ref: '#/components/schemas/UnitedKingdomVehicleRegistrationApplicationGradeFlagCreate'
       responses:
         '200':
           description: The newly created UnitedKingdomVehicleRegistrationApplicationGradeFlag
@@ -695,7 +695,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomVehicleRegistrationApplicationGradeFlag'
+              $ref: '#/components/schemas/UnitedKingdomVehicleRegistrationApplicationGradeFlagPatch'
       responses:
         '200':
           description: The updated UnitedKingdomVehicleRegistrationApplicationGradeFlag
@@ -742,7 +742,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomVehicleRegistrationApplicationGradeFlag'
+              $ref: '#/components/schemas/UnitedKingdomVehicleRegistrationApplicationGradeFlagCreate'
       responses:
         '200':
           description: The updated UnitedKingdomVehicleRegistrationApplicationGradeFlag
@@ -870,7 +870,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomVehicleRegistrationApplicationGradeRule'
+              $ref: '#/components/schemas/UnitedKingdomVehicleRegistrationApplicationGradeRuleCreate'
       responses:
         '200':
           description: The newly created UnitedKingdomVehicleRegistrationApplicationGradeRule
@@ -954,7 +954,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomVehicleRegistrationApplicationGradeRule'
+              $ref: '#/components/schemas/UnitedKingdomVehicleRegistrationApplicationGradeRulePatch'
       responses:
         '200':
           description: The updated UnitedKingdomVehicleRegistrationApplicationGradeRule
@@ -1001,7 +1001,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomVehicleRegistrationApplicationGradeRule'
+              $ref: '#/components/schemas/UnitedKingdomVehicleRegistrationApplicationGradeRuleCreate'
       responses:
         '200':
           description: The updated UnitedKingdomVehicleRegistrationApplicationGradeRule
@@ -1128,7 +1128,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomVehicleRegistrationApplicationGrade'
+              $ref: '#/components/schemas/UnitedKingdomVehicleRegistrationApplicationGradeCreate'
       responses:
         '200':
           description: The newly created UnitedKingdomVehicleRegistrationApplicationGrade
@@ -1212,7 +1212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomVehicleRegistrationApplicationGrade'
+              $ref: '#/components/schemas/UnitedKingdomVehicleRegistrationApplicationGradePatch'
       responses:
         '200':
           description: The updated UnitedKingdomVehicleRegistrationApplicationGrade
@@ -1259,7 +1259,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomVehicleRegistrationApplicationGrade'
+              $ref: '#/components/schemas/UnitedKingdomVehicleRegistrationApplicationGradeCreate'
       responses:
         '200':
           description: The updated UnitedKingdomVehicleRegistrationApplicationGrade
@@ -1386,7 +1386,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomVehicleRegistrationApplication'
+              $ref: '#/components/schemas/UnitedKingdomVehicleRegistrationApplicationCreate'
       responses:
         '200':
           description: The newly created UnitedKingdomVehicleRegistrationApplication
@@ -1470,7 +1470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomVehicleRegistrationApplication'
+              $ref: '#/components/schemas/UnitedKingdomVehicleRegistrationApplicationPatch'
       responses:
         '200':
           description: The updated UnitedKingdomVehicleRegistrationApplication
@@ -1517,7 +1517,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomVehicleRegistrationApplication'
+              $ref: '#/components/schemas/UnitedKingdomVehicleRegistrationApplicationCreate'
       responses:
         '200':
           description: The updated UnitedKingdomVehicleRegistrationApplication
@@ -1666,6 +1666,142 @@ components:
       - addressDocumentType
       description: 'Applicant (person making the application to the DVLA) for a vehicle registration application:
         name, date of birth, address, and identity documents supplied.'
+    ApplicantCreate:
+      type: object
+      description: Writable fields to create or replace a Applicant (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full name of the applicant as it appears on their identity document.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth of the applicant.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        drivingLicenceNumber:
+          type: string
+          maxLength: 20
+          description: Great Britain driving licence number (16 characters) when the applicant holds a
+            photocard licence, else empty.
+        identityDocumentType:
+          type: string
+          enum:
+          - photocard-driving-licence
+          - passport
+          - other-name-document
+          - none
+          - ''
+          description: 'Identity document supplied: photocard-driving-licence, passport, other-name-document,
+            or none.'
+        addressDocumentType:
+          type: string
+          enum:
+          - photocard-driving-licence
+          - utility-bill
+          - bank-statement
+          - council-tax-bill
+          - none
+          - ''
+          description: 'Proof-of-address document supplied: photocard-driving-licence, utility-bill, bank-statement,
+            council-tax-bill, or none.'
+      required:
+      - name
+      - birthDate
+      - drivingLicenceNumber
+      - identityDocumentType
+      - addressDocumentType
+    ApplicantPatch:
+      type: object
+      description: Partial merge-patch fields for a Applicant (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full name of the applicant as it appears on their identity document.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth of the applicant.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        drivingLicenceNumber:
+          type: string
+          maxLength: 20
+          description: Great Britain driving licence number (16 characters) when the applicant holds a
+            photocard licence, else empty.
+        identityDocumentType:
+          type: string
+          enum:
+          - photocard-driving-licence
+          - passport
+          - other-name-document
+          - none
+          - ''
+          description: 'Identity document supplied: photocard-driving-licence, passport, other-name-document,
+            or none.'
+        addressDocumentType:
+          type: string
+          enum:
+          - photocard-driving-licence
+          - utility-bill
+          - bank-statement
+          - council-tax-bill
+          - none
+          - ''
+          description: 'Proof-of-address document supplied: photocard-driving-licence, utility-bill, bank-statement,
+            council-tax-bill, or none.'
     Keeper:
       type: object
       properties:
@@ -1732,6 +1868,106 @@ components:
       - companyRegistrationNumber
       description: 'Registered keeper of the vehicle: the person or organization responsible for registering
         and taxing it, who may differ from the applicant and the owner.'
+    KeeperCreate:
+      type: object
+      description: Writable fields to create or replace a Keeper (server-managed id, created_at, and updated_at
+        omitted).
+      properties:
+        name:
+          type: string
+          description: Registered keeper full name, or the organization name for a company keeper.
+        keeperType:
+          type: string
+          enum:
+          - individual
+          - company
+          - organization
+          - trade
+          - other
+          - ''
+          description: 'Kind of keeper: individual, company, organization, trade, or other.'
+        companyRegistrationNumber:
+          type: string
+          maxLength: 20
+          description: Companies House registration number for a company keeper, else empty.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+      required:
+      - name
+      - keeperType
+      - companyRegistrationNumber
+    KeeperPatch:
+      type: object
+      description: Partial merge-patch fields for a Keeper (omitted fields keep their stored values; explicit
+        null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Registered keeper full name, or the organization name for a company keeper.
+        keeperType:
+          type: string
+          enum:
+          - individual
+          - company
+          - organization
+          - trade
+          - other
+          - ''
+          description: 'Kind of keeper: individual, company, organization, trade, or other.'
+        companyRegistrationNumber:
+          type: string
+          maxLength: 20
+          description: Companies House registration number for a company keeper, else empty.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
     Problem:
       type: object
       description: RFC 9457 problem details
@@ -2056,6 +2292,286 @@ components:
       description: 'Main vehicle registration application record: V62 replacement V5C, V55/4 or V55/5
         first registration, imported vehicle, or V627/1 rebuilt or kit vehicle, with keeper, vehicle identity,
         supporting evidence, fee, and declaration.'
+    UnitedKingdomVehicleRegistrationApplicationCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedKingdomVehicleRegistrationApplication
+        (server-managed id, created_at, and updated_at omitted).
+      properties:
+        applicantId:
+          type: string
+          format: uuid
+          description: Foreign key to the applicant.
+        keeperId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the registered keeper when different from the applicant.
+        applicationType:
+          type: string
+          enum:
+          - v62-replacement-v5c
+          - v62-acquired-without-v5c
+          - v55-4-new-vehicle
+          - v55-5-used-vehicle
+          - imported-vehicle
+          - v627-1-rebuilt-or-kit
+          - ''
+          description: 'Application variant: v62-replacement-v5c, v62-acquired-without-v5c, v55-4-new-vehicle,
+            v55-5-used-vehicle, imported-vehicle, or v627-1-rebuilt-or-kit.'
+        applicationDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the application was completed.
+        v5cStatus:
+          type: string
+          enum:
+          - lost
+          - stolen
+          - destroyed
+          - not-received
+          - damaged
+          - never-had
+          - has-v5c
+          - ''
+          description: 'Why a V5C is needed: lost, stolen, destroyed, not-received, damaged, never-had
+            (acquired without one), or has-v5c.'
+        weeksSinceChangeOfKeeper:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Whole weeks since the keeper change, used for the 6-week not-received replacement
+            window.
+        newKeeperSlipProvided:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the green new-keeper slip from the most recent V5C is enclosed (yes/no);
+            it waives the V62 fee.
+        ownerDiffersFromKeeper:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the legal owner differs from the registered keeper (yes/no).
+        ownerName:
+          type: string
+          description: Name of the owner when the owner differs from the keeper.
+        keeperAddressInNorthernIreland:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the keeper address is in Northern Ireland (yes/no); insurance and a 4-year
+            MOT threshold apply.
+        registrationNumber:
+          type: string
+          maxLength: 12
+          description: Vehicle registration mark (number plate), blank for a first registration where
+            the DVLA assigns one.
+        vehicleIdentificationNumber:
+          type: string
+          maxLength: 30
+          description: Vehicle identification number (VIN, chassis number).
+        engineNumber:
+          type: string
+          maxLength: 30
+          description: Engine number as stamped on the engine.
+        make:
+          type: string
+          description: Vehicle make (manufacturer).
+        model:
+          type: string
+          description: Vehicle model.
+        colour:
+          type: string
+          description: Vehicle colour.
+        vehicleCategory:
+          type: string
+          enum:
+          - car
+          - motorcycle
+          - light-goods
+          - heavy-goods
+          - bus
+          - other
+          - ''
+          description: 'Vehicle category: car, motorcycle, light-goods, heavy-goods, bus, or other.'
+        fuelType:
+          type: string
+          enum:
+          - petrol
+          - diesel
+          - electric
+          - hybrid
+          - lpg
+          - other
+          - ''
+          description: 'Fuel type: petrol, diesel, electric, hybrid, lpg, or other.'
+        engineCapacityAsCc:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Engine capacity in cubic centimetres, null for electric vehicles.
+        dateOfManufacture:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the vehicle was manufactured.
+        dateFirstUsed:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the vehicle was first used, anywhere.
+        seriouslyDamaged:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the vehicle is seriously damaged and cannot be repaired (yes/no); such
+            a vehicle cannot be registered.
+        certificateOfNewnessProvided:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a certificate of newness (or declaration for imports) is enclosed (yes/no).
+        typeApproval:
+          type: string
+          enum:
+          - ecwvta
+          - gb-type-approval
+          - ni-type-approval
+          - iva
+          - msva
+          - exempt-over-10-years
+          - none
+          - ''
+          description: 'Type approval evidence: ecwvta, gb-type-approval, ni-type-approval, iva, msva,
+            exempt-over-10-years, or none.'
+        motStatus:
+          type: string
+          enum:
+          - valid
+          - not-required
+          - missing
+          - ''
+          description: 'MOT evidence: valid, not-required, or missing.'
+        insuranceStatus:
+          type: string
+          enum:
+          - in-force
+          - none
+          - ''
+          description: 'Insurance evidence: in-force or none.'
+        countryOfExport:
+          type: string
+          description: Country the vehicle was imported from.
+        importDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the vehicle arrived in Great Britain.
+        novaStatus:
+          type: string
+          enum:
+          - notified
+          - not-notified
+          - not-applicable
+          - ''
+          description: 'HMRC Notification of Vehicle Arrivals (NOVA) status: notified, not-notified, or
+            not-applicable.'
+        novaReference:
+          type: string
+          maxLength: 40
+          description: NOVA reference given by HMRC.
+        buildEvidenceProvided:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether receipts and build evidence for a rebuilt or kit vehicle are enclosed (yes/no).
+        donorVehicleCount:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of donor vehicles whose parts were used, for a rebuilt vehicle.
+        feePaymentMethod:
+          type: string
+          enum:
+          - cheque
+          - postal-order
+          - post-office-card
+          - online-card
+          - none
+          - ''
+          description: 'Payment method for the fee: cheque, postal-order, post-office-card, online-card,
+            or none.'
+        feePaidAsPence:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Fee enclosed or paid, in pence.
+        declarationSigned:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the applicant signed the declaration (yes/no).
+        declarationDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the declaration was signed.
+        applicantNote:
+          type: string
+          description: Free-text note from the applicant.
+      required:
+      - applicantId
+      - applicationType
+      - v5cStatus
+      - newKeeperSlipProvided
+      - ownerDiffersFromKeeper
+      - ownerName
+      - keeperAddressInNorthernIreland
+      - registrationNumber
+      - vehicleIdentificationNumber
+      - engineNumber
+      - make
+      - model
+      - colour
+      - vehicleCategory
+      - fuelType
+      - seriouslyDamaged
+      - certificateOfNewnessProvided
+      - typeApproval
+      - motStatus
+      - insuranceStatus
+      - countryOfExport
+      - novaStatus
+      - novaReference
+      - buildEvidenceProvided
+      - feePaymentMethod
+      - declarationSigned
+      - applicantNote
     UnitedKingdomVehicleRegistrationApplicationGrade:
       type: object
       properties:
@@ -2108,6 +2624,43 @@ components:
       description: Computed completeness and validity classification for a vehicle registration application
         (ready-to-submit, incomplete, needs-supporting-documents), the fee due, and the count of missing
         items.
+    UnitedKingdomVehicleRegistrationApplicationGradeCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedKingdomVehicleRegistrationApplicationGrade
+        (server-managed id, created_at, and updated_at omitted).
+      properties:
+        unitedKingdomVehicleRegistrationApplicationId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent application (unique, 1:1).
+        validityClass:
+          type: string
+          enum:
+          - ready-to-submit
+          - incomplete
+          - needs-supporting-documents
+          - ''
+          description: 'Validity classification: ready-to-submit, incomplete, or needs-supporting-documents
+            (incomplete takes precedence).'
+        feeDueAsPence:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Fee the DVLA requires for this application, in pence.
+        missingItemCount:
+          type: integer
+          format: int32
+          description: Number of missing data items and documents found.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.
+      required:
+      - unitedKingdomVehicleRegistrationApplicationId
+      - validityClass
+      - missingItemCount
+      - gradedAt
     UnitedKingdomVehicleRegistrationApplicationGradeFlag:
       type: object
       properties:
@@ -2179,6 +2732,145 @@ components:
       - suggestedAction
       description: Flagged issues that fire independently of the validity class, with priority and a suggested
         action for the applicant.
+    UnitedKingdomVehicleRegistrationApplicationGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedKingdomVehicleRegistrationApplicationGradeFlag
+        (server-managed id, created_at, and updated_at omitted).
+      properties:
+        unitedKingdomVehicleRegistrationApplicationGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-NOVA-MISSING-001).
+        category:
+          type: string
+          enum:
+          - identity-evidence-missing
+          - entitlement-missing
+          - mot-missing
+          - type-approval-missing
+          - insurance-missing
+          - fee-incorrect
+          - keeper-owner-mismatch
+          - v5c-lost-stolen-destroyed
+          - nova-missing
+          - vin-invalid
+          - registration-number-invalid
+          - seriously-damaged
+          - declaration-unsigned
+          - other
+          - ''
+          description: 'Flag category: identity-evidence-missing, entitlement-missing, mot-missing, type-approval-missing,
+            insurance-missing, fee-incorrect, keeper-owner-mismatch, v5c-lost-stolen-destroyed, nova-missing,
+            vin-invalid, registration-number-invalid, seriously-damaged, declaration-unsigned, or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested action for the applicant before posting the application to the DVLA.
+      required:
+      - unitedKingdomVehicleRegistrationApplicationGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    UnitedKingdomVehicleRegistrationApplicationGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedKingdomVehicleRegistrationApplicationGradeFlag
+        (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        unitedKingdomVehicleRegistrationApplicationGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-NOVA-MISSING-001).
+        category:
+          type: string
+          enum:
+          - identity-evidence-missing
+          - entitlement-missing
+          - mot-missing
+          - type-approval-missing
+          - insurance-missing
+          - fee-incorrect
+          - keeper-owner-mismatch
+          - v5c-lost-stolen-destroyed
+          - nova-missing
+          - vin-invalid
+          - registration-number-invalid
+          - seriously-damaged
+          - declaration-unsigned
+          - other
+          - ''
+          description: 'Flag category: identity-evidence-missing, entitlement-missing, mot-missing, type-approval-missing,
+            insurance-missing, fee-incorrect, keeper-owner-mismatch, v5c-lost-stolen-destroyed, nova-missing,
+            vin-invalid, registration-number-invalid, seriously-damaged, declaration-unsigned, or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested action for the applicant before posting the application to the DVLA.
+    UnitedKingdomVehicleRegistrationApplicationGradePatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedKingdomVehicleRegistrationApplicationGrade (omitted
+        fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        unitedKingdomVehicleRegistrationApplicationId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent application (unique, 1:1).
+        validityClass:
+          type: string
+          enum:
+          - ready-to-submit
+          - incomplete
+          - needs-supporting-documents
+          - ''
+          description: 'Validity classification: ready-to-submit, incomplete, or needs-supporting-documents
+            (incomplete takes precedence).'
+        feeDueAsPence:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Fee the DVLA requires for this application, in pence.
+        missingItemCount:
+          type: integer
+          format: int32
+          description: Number of missing data items and documents found.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.
     UnitedKingdomVehicleRegistrationApplicationGradeRule:
       type: object
       properties:
@@ -2233,3 +2925,329 @@ components:
       - description
       description: 'Audit trail of every validity rule that fired during classification: application dimension,
         category, and description.'
+    UnitedKingdomVehicleRegistrationApplicationGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedKingdomVehicleRegistrationApplicationGradeRule
+        (server-managed id, created_at, and updated_at omitted).
+      properties:
+        unitedKingdomVehicleRegistrationApplicationGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-MISSING-VIN-01).
+        dimension:
+          type: string
+          enum:
+          - applicant
+          - keeper
+          - vehicle
+          - documents
+          - fee
+          - import
+          - classification
+          - ''
+          description: 'Application dimension the rule concerns: applicant, keeper, vehicle, documents,
+            fee, import, or classification.'
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. required-field, evidence, fee).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - unitedKingdomVehicleRegistrationApplicationGradeId
+      - ruleId
+      - dimension
+      - category
+      - description
+    UnitedKingdomVehicleRegistrationApplicationGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedKingdomVehicleRegistrationApplicationGradeRule
+        (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        unitedKingdomVehicleRegistrationApplicationGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-MISSING-VIN-01).
+        dimension:
+          type: string
+          enum:
+          - applicant
+          - keeper
+          - vehicle
+          - documents
+          - fee
+          - import
+          - classification
+          - ''
+          description: 'Application dimension the rule concerns: applicant, keeper, vehicle, documents,
+            fee, import, or classification.'
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. required-field, evidence, fee).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    UnitedKingdomVehicleRegistrationApplicationPatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedKingdomVehicleRegistrationApplication (omitted
+        fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        applicantId:
+          type: string
+          format: uuid
+          description: Foreign key to the applicant.
+        keeperId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the registered keeper when different from the applicant.
+        applicationType:
+          type: string
+          enum:
+          - v62-replacement-v5c
+          - v62-acquired-without-v5c
+          - v55-4-new-vehicle
+          - v55-5-used-vehicle
+          - imported-vehicle
+          - v627-1-rebuilt-or-kit
+          - ''
+          description: 'Application variant: v62-replacement-v5c, v62-acquired-without-v5c, v55-4-new-vehicle,
+            v55-5-used-vehicle, imported-vehicle, or v627-1-rebuilt-or-kit.'
+        applicationDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the application was completed.
+        v5cStatus:
+          type: string
+          enum:
+          - lost
+          - stolen
+          - destroyed
+          - not-received
+          - damaged
+          - never-had
+          - has-v5c
+          - ''
+          description: 'Why a V5C is needed: lost, stolen, destroyed, not-received, damaged, never-had
+            (acquired without one), or has-v5c.'
+        weeksSinceChangeOfKeeper:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Whole weeks since the keeper change, used for the 6-week not-received replacement
+            window.
+        newKeeperSlipProvided:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the green new-keeper slip from the most recent V5C is enclosed (yes/no);
+            it waives the V62 fee.
+        ownerDiffersFromKeeper:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the legal owner differs from the registered keeper (yes/no).
+        ownerName:
+          type: string
+          description: Name of the owner when the owner differs from the keeper.
+        keeperAddressInNorthernIreland:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the keeper address is in Northern Ireland (yes/no); insurance and a 4-year
+            MOT threshold apply.
+        registrationNumber:
+          type: string
+          maxLength: 12
+          description: Vehicle registration mark (number plate), blank for a first registration where
+            the DVLA assigns one.
+        vehicleIdentificationNumber:
+          type: string
+          maxLength: 30
+          description: Vehicle identification number (VIN, chassis number).
+        engineNumber:
+          type: string
+          maxLength: 30
+          description: Engine number as stamped on the engine.
+        make:
+          type: string
+          description: Vehicle make (manufacturer).
+        model:
+          type: string
+          description: Vehicle model.
+        colour:
+          type: string
+          description: Vehicle colour.
+        vehicleCategory:
+          type: string
+          enum:
+          - car
+          - motorcycle
+          - light-goods
+          - heavy-goods
+          - bus
+          - other
+          - ''
+          description: 'Vehicle category: car, motorcycle, light-goods, heavy-goods, bus, or other.'
+        fuelType:
+          type: string
+          enum:
+          - petrol
+          - diesel
+          - electric
+          - hybrid
+          - lpg
+          - other
+          - ''
+          description: 'Fuel type: petrol, diesel, electric, hybrid, lpg, or other.'
+        engineCapacityAsCc:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Engine capacity in cubic centimetres, null for electric vehicles.
+        dateOfManufacture:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the vehicle was manufactured.
+        dateFirstUsed:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the vehicle was first used, anywhere.
+        seriouslyDamaged:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the vehicle is seriously damaged and cannot be repaired (yes/no); such
+            a vehicle cannot be registered.
+        certificateOfNewnessProvided:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a certificate of newness (or declaration for imports) is enclosed (yes/no).
+        typeApproval:
+          type: string
+          enum:
+          - ecwvta
+          - gb-type-approval
+          - ni-type-approval
+          - iva
+          - msva
+          - exempt-over-10-years
+          - none
+          - ''
+          description: 'Type approval evidence: ecwvta, gb-type-approval, ni-type-approval, iva, msva,
+            exempt-over-10-years, or none.'
+        motStatus:
+          type: string
+          enum:
+          - valid
+          - not-required
+          - missing
+          - ''
+          description: 'MOT evidence: valid, not-required, or missing.'
+        insuranceStatus:
+          type: string
+          enum:
+          - in-force
+          - none
+          - ''
+          description: 'Insurance evidence: in-force or none.'
+        countryOfExport:
+          type: string
+          description: Country the vehicle was imported from.
+        importDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the vehicle arrived in Great Britain.
+        novaStatus:
+          type: string
+          enum:
+          - notified
+          - not-notified
+          - not-applicable
+          - ''
+          description: 'HMRC Notification of Vehicle Arrivals (NOVA) status: notified, not-notified, or
+            not-applicable.'
+        novaReference:
+          type: string
+          maxLength: 40
+          description: NOVA reference given by HMRC.
+        buildEvidenceProvided:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether receipts and build evidence for a rebuilt or kit vehicle are enclosed (yes/no).
+        donorVehicleCount:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of donor vehicles whose parts were used, for a rebuilt vehicle.
+        feePaymentMethod:
+          type: string
+          enum:
+          - cheque
+          - postal-order
+          - post-office-card
+          - online-card
+          - none
+          - ''
+          description: 'Payment method for the fee: cheque, postal-order, post-office-card, online-card,
+            or none.'
+        feePaidAsPence:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Fee enclosed or paid, in pence.
+        declarationSigned:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the applicant signed the declaration (yes/no).
+        declarationDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the declaration was signed.
+        applicantNote:
+          type: string
+          description: Free-text note from the applicant.

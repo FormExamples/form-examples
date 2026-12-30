@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/EncounterSatisfaction"
+              $ref: "#/components/schemas/EncounterSatisfactionCreate"
       responses:
         "200":
           description: The newly created EncounterSatisfaction
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/EncounterSatisfaction"
+              $ref: "#/components/schemas/EncounterSatisfactionPatch"
       responses:
         "200":
           description: The updated EncounterSatisfaction
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/EncounterSatisfaction"
+              $ref: "#/components/schemas/EncounterSatisfactionCreate"
       responses:
         "200":
           description: The updated EncounterSatisfaction
@@ -328,3 +328,38 @@ components:
         - patient_id
         - status
       description: A single encounter satisfaction survey record. Child tables hold section-specific data.
+    EncounterSatisfactionCreate:
+      type: object
+      description: Writable fields to create or replace a EncounterSatisfaction (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: FK to patient. One patient may have many surveys.
+        status:
+          type: string
+          enum:
+            - in_progress
+            - completed
+            - reviewed
+            - ""
+          description: "Workflow status: in_progress, completed, reviewed, or empty string if unanswered."
+      required:
+        - patient_id
+        - status
+    EncounterSatisfactionPatch:
+      type: object
+      description: Partial merge-patch fields for a EncounterSatisfaction (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: FK to patient. One patient may have many surveys.
+        status:
+          type: string
+          enum:
+            - in_progress
+            - completed
+            - reviewed
+            - ""
+          description: "Workflow status: in_progress, completed, reviewed, or empty string if unanswered."

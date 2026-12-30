@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MicrobiologyCultureTestRequestGradeFlag'
+              $ref: '#/components/schemas/MicrobiologyCultureTestRequestGradeFlagCreate'
       responses:
         '200':
           description: The newly created MicrobiologyCultureTestRequestGradeFlag
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MicrobiologyCultureTestRequestGradeFlag'
+              $ref: '#/components/schemas/MicrobiologyCultureTestRequestGradeFlagPatch'
       responses:
         '200':
           description: The updated MicrobiologyCultureTestRequestGradeFlag
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MicrobiologyCultureTestRequestGradeFlag'
+              $ref: '#/components/schemas/MicrobiologyCultureTestRequestGradeFlagCreate'
       responses:
         '200':
           description: The updated MicrobiologyCultureTestRequestGradeFlag
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MicrobiologyCultureTestRequestGradeRule'
+              $ref: '#/components/schemas/MicrobiologyCultureTestRequestGradeRuleCreate'
       responses:
         '200':
           description: The newly created MicrobiologyCultureTestRequestGradeRule
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MicrobiologyCultureTestRequestGradeRule'
+              $ref: '#/components/schemas/MicrobiologyCultureTestRequestGradeRulePatch'
       responses:
         '200':
           description: The updated MicrobiologyCultureTestRequestGradeRule
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MicrobiologyCultureTestRequestGradeRule'
+              $ref: '#/components/schemas/MicrobiologyCultureTestRequestGradeRuleCreate'
       responses:
         '200':
           description: The updated MicrobiologyCultureTestRequestGradeRule
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MicrobiologyCultureTestRequestGrade'
+              $ref: '#/components/schemas/MicrobiologyCultureTestRequestGradeCreate'
       responses:
         '200':
           description: The newly created MicrobiologyCultureTestRequestGrade
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MicrobiologyCultureTestRequestGrade'
+              $ref: '#/components/schemas/MicrobiologyCultureTestRequestGradePatch'
       responses:
         '200':
           description: The updated MicrobiologyCultureTestRequestGrade
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MicrobiologyCultureTestRequestGrade'
+              $ref: '#/components/schemas/MicrobiologyCultureTestRequestGradeCreate'
       responses:
         '200':
           description: The updated MicrobiologyCultureTestRequestGrade
@@ -1113,7 +1113,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MicrobiologyCultureTestRequest'
+              $ref: '#/components/schemas/MicrobiologyCultureTestRequestCreate'
       responses:
         '200':
           description: The newly created MicrobiologyCultureTestRequest
@@ -1197,7 +1197,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MicrobiologyCultureTestRequest'
+              $ref: '#/components/schemas/MicrobiologyCultureTestRequestPatch'
       responses:
         '200':
           description: The updated MicrobiologyCultureTestRequest
@@ -1244,7 +1244,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MicrobiologyCultureTestRequest'
+              $ref: '#/components/schemas/MicrobiologyCultureTestRequestCreate'
       responses:
         '200':
           description: The updated MicrobiologyCultureTestRequest
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -1659,6 +1659,135 @@ components:
       - registrationBody
       - registrationNumber
       description: Requesting clinician (referrer) who completes the microbiology culture request.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - gp
+          - hospital-doctor
+          - nurse
+          - microbiologist
+          - other
+          - ''
+          description: 'Clinician role: gp, hospital-doctor, nurse, microbiologist, other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - other
+          - ''
+          description: 'Clinician registration body: GMC, NMC, HCPC, other.'
+        registrationNumber:
+          type: string
+          description: Clinician registration number.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - gp
+          - hospital-doctor
+          - nurse
+          - microbiologist
+          - other
+          - ''
+          description: 'Clinician role: gp, hospital-doctor, nurse, microbiologist, other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - other
+          - ''
+          description: 'Clinician registration body: GMC, NMC, HCPC, other.'
+        registrationNumber:
+          type: string
+          description: Clinician registration number.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
     MicrobiologyCultureTestRequest:
       type: object
       properties:
@@ -1864,6 +1993,196 @@ components:
       description: Microbiology specimen culture / MC&S request (referral). Captures the specimen, the
         requested tests (booleans), the clinical indication and details, pre-analytical / specimen handling,
         patient-safety factors, and triage urgency.
+    MicrobiologyCultureTestRequestCreate:
+      type: object
+      description: Writable fields to create or replace a MicrobiologyCultureTestRequest (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinicianId:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - vetted
+          - scheduled
+          - rejected
+          - ''
+          description: 'Request lifecycle status: draft, submitted, vetted, scheduled, rejected.'
+        siteName:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+          - outpatient
+          - inpatient
+          - community
+          - emergency
+          - ''
+          description: 'Care setting: outpatient, inpatient, community, emergency.'
+        referralDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the referral was made.
+        requestedByDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date by which the test is requested to be processed.
+        specimenType:
+          type: string
+          enum:
+          - blood-culture
+          - urine
+          - wound-swab
+          - sputum
+          - throat-swab
+          - stool
+          - csf
+          - tissue
+          - catheter-tip
+          - genital-swab
+          - other
+          - ''
+          description: 'Specimen type: blood-culture, urine, wound-swab, sputum, throat-swab, stool, csf,
+            tissue, catheter-tip, genital-swab, other.'
+        specimenSiteDetail:
+          type: string
+          maxLength: 255
+          description: Free-text detail of the anatomical specimen site (e.g. left leg ulcer, midstream
+            urine).
+        testCultureAndSensitivity:
+          type: boolean
+          description: Whether culture and antibiotic sensitivity (MC&S) is requested.
+        testGramStain:
+          type: boolean
+          description: Whether a Gram stain / direct microscopy is requested.
+        testAcidFastBacilliTb:
+          type: boolean
+          description: Whether acid-fast bacilli (AFB) / TB culture is requested.
+        testFungalCulture:
+          type: boolean
+          description: Whether fungal (mycology) culture is requested.
+        testPcrMolecular:
+          type: boolean
+          description: Whether PCR / molecular detection is requested.
+        testCDifficileToxin:
+          type: boolean
+          description: Whether Clostridioides difficile toxin testing is requested.
+        testMrsaScreen:
+          type: boolean
+          description: Whether MRSA colonisation screening is requested.
+        primaryIndication:
+          type: string
+          enum:
+          - suspected-sepsis
+          - urinary-tract-infection
+          - wound-infection
+          - respiratory-infection
+          - gastroenteritis
+          - meningitis
+          - sti-screen
+          - pyrexia-unknown-origin
+          - infection-screening
+          - other
+          - ''
+          description: Primary clinical indication, used for appropriateness scoring.
+        clinicalDetails:
+          type: string
+          maxLength: 1000
+          description: Clinical details / relevant history supporting the request.
+        fever:
+          type: boolean
+          description: Whether the patient has fever / pyrexia.
+        currentAntibiotics:
+          type: boolean
+          description: Whether the patient is currently on antibiotics (affects yield).
+        antibioticName:
+          type: string
+          maxLength: 255
+          description: Name(s) of current antibiotic(s), if any.
+        recentTravel:
+          type: boolean
+          description: Whether the patient has relevant recent travel history.
+        immunocompromised:
+          type: boolean
+          description: Whether the patient is immunocompromised.
+        screenComplete:
+          type: boolean
+          description: Every question behind the pre-analytical band was asked; unticked ones do not apply.
+        specimenCollected:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether the specimen has already been collected: yes, no.'
+        collectionDatetime:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the specimen was collected (pre-analytical transport clock).
+        urgency:
+          type: string
+          enum:
+          - routine
+          - urgent
+          - stat
+          - ''
+          description: 'Requested triage urgency: routine, urgent, stat.'
+        supervisingConsultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requesterContact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.
+      required:
+      - patientId
+      - clinicianId
+      - status
+      - siteName
+      - setting
+      - specimenType
+      - specimenSiteDetail
+      - testCultureAndSensitivity
+      - testGramStain
+      - testAcidFastBacilliTb
+      - testFungalCulture
+      - testPcrMolecular
+      - testCDifficileToxin
+      - testMrsaScreen
+      - primaryIndication
+      - clinicalDetails
+      - fever
+      - currentAntibiotics
+      - antibioticName
+      - recentTravel
+      - immunocompromised
+      - screenComplete
+      - specimenCollected
+      - urgency
+      - supervisingConsultant
+      - requesterContact
+      - notes
     MicrobiologyCultureTestRequestGrade:
       type: object
       properties:
@@ -1963,6 +2282,91 @@ components:
       - gradedAt
       description: 'Computed four-axis grading result: appropriateness (1-9 anchored on UKHSA SMI specimen
         / indication match), pre-analytical / specimen safety, request completeness, and triage priority.'
+    MicrobiologyCultureTestRequestGradeCreate:
+      type: object
+      description: Writable fields to create or replace a MicrobiologyCultureTestRequestGrade (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        microbiologyCultureTestRequestId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent request (unique, 1:1).
+        appropriatenessScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Appropriateness score (1-9) anchored on UKHSA SMI specimen / indication match.
+            No single published microbiology 1-9 score exists; this anchors on specimen-and-indication
+            appropriateness analogous to the ACR scale.
+        appropriatenessBand:
+          type: string
+          enum:
+          - usually-appropriate
+          - may-be-appropriate
+          - usually-not-appropriate
+          - ''
+          description: 'Appropriateness band: usually-appropriate (7-9), may-be-appropriate (4-6), usually-not-appropriate
+            (1-3).'
+        preanalyticalBand:
+          type: string
+          enum:
+          - ok
+          - caution
+          - reject-risk
+          - ''
+          description: 'Pre-analytical / specimen safety band: ok, caution, reject-risk (specimen type/timing/transport
+            correct? sampled before antibiotics? collected?).'
+        completenessPercent:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Request completeness as a percentage of mandatory fields (0-100).
+        triageTier:
+          type: string
+          enum:
+          - routine
+          - urgent
+          - stat
+          - ''
+          description: 'Assigned triage tier: routine, urgent, stat.'
+        targetTimeframe:
+          type: string
+          maxLength: 50
+          description: Target timeframe for processing implied by the triage tier (e.g. suspected sepsis
+            -> stat / within the hour).
+        recommendation:
+          type: string
+          enum:
+          - accept
+          - query-referrer
+          - redirect
+          - reject
+          - ''
+          description: 'Vetting recommendation: accept, query-referrer, redirect, reject.'
+        clinicianNotes:
+          type: string
+          description: Free-text vetting notes.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of vetting clinician electronic signature.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
+      required:
+      - microbiologyCultureTestRequestId
+      - appropriatenessBand
+      - preanalyticalBand
+      - triageTier
+      - targetTimeframe
+      - recommendation
+      - clinicianNotes
+      - gradedAt
     MicrobiologyCultureTestRequestGradeFlag:
       type: object
       properties:
@@ -2025,6 +2429,171 @@ components:
       - suggestedAction
       description: Safety-critical flags that fire independently of the four axes, with priority and a
         suggested action for the laboratory team.
+    MicrobiologyCultureTestRequestGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a MicrobiologyCultureTestRequestGradeFlag (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        microbiologyCultureTestRequestGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-SUSPECTED-SEPSIS-STAT-001).
+        category:
+          type: string
+          enum:
+          - suspected-sepsis-stat
+          - blood-culture-before-antibiotics
+          - specimen-not-collected
+          - missing-clinical-details
+          - missing-indication
+          - no-test-selected
+          - other
+          - ''
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "take blood cultures before first antibiotic dose").
+      required:
+      - microbiologyCultureTestRequestGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    MicrobiologyCultureTestRequestGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a MicrobiologyCultureTestRequestGradeFlag (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        microbiologyCultureTestRequestGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-SUSPECTED-SEPSIS-STAT-001).
+        category:
+          type: string
+          enum:
+          - suspected-sepsis-stat
+          - blood-culture-before-antibiotics
+          - specimen-not-collected
+          - missing-clinical-details
+          - missing-indication
+          - no-test-selected
+          - other
+          - ''
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "take blood cultures before first antibiotic dose").
+    MicrobiologyCultureTestRequestGradePatch:
+      type: object
+      description: Partial merge-patch fields for a MicrobiologyCultureTestRequestGrade (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        microbiologyCultureTestRequestId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent request (unique, 1:1).
+        appropriatenessScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Appropriateness score (1-9) anchored on UKHSA SMI specimen / indication match.
+            No single published microbiology 1-9 score exists; this anchors on specimen-and-indication
+            appropriateness analogous to the ACR scale.
+        appropriatenessBand:
+          type: string
+          enum:
+          - usually-appropriate
+          - may-be-appropriate
+          - usually-not-appropriate
+          - ''
+          description: 'Appropriateness band: usually-appropriate (7-9), may-be-appropriate (4-6), usually-not-appropriate
+            (1-3).'
+        preanalyticalBand:
+          type: string
+          enum:
+          - ok
+          - caution
+          - reject-risk
+          - ''
+          description: 'Pre-analytical / specimen safety band: ok, caution, reject-risk (specimen type/timing/transport
+            correct? sampled before antibiotics? collected?).'
+        completenessPercent:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Request completeness as a percentage of mandatory fields (0-100).
+        triageTier:
+          type: string
+          enum:
+          - routine
+          - urgent
+          - stat
+          - ''
+          description: 'Assigned triage tier: routine, urgent, stat.'
+        targetTimeframe:
+          type: string
+          maxLength: 50
+          description: Target timeframe for processing implied by the triage tier (e.g. suspected sepsis
+            -> stat / within the hour).
+        recommendation:
+          type: string
+          enum:
+          - accept
+          - query-referrer
+          - redirect
+          - reject
+          - ''
+          description: 'Vetting recommendation: accept, query-referrer, redirect, reject.'
+        clinicianNotes:
+          type: string
+          description: Free-text vetting notes.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of vetting clinician electronic signature.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
     MicrobiologyCultureTestRequestGradeRule:
       type: object
       properties:
@@ -2076,6 +2645,236 @@ components:
       - description
       description: Audit trail of every appropriateness / preanalytical / completeness / triage rule that
         fired for this request.
+    MicrobiologyCultureTestRequestGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a MicrobiologyCultureTestRequestGradeRule (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        microbiologyCultureTestRequestGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 80
+          description: Stable rule identifier (e.g. R-APPROP-SEPSIS-01).
+        axis:
+          type: string
+          enum:
+          - appropriateness
+          - preanalytical
+          - completeness
+          - triage
+          - ''
+          description: 'Scoring axis the rule belongs to: appropriateness, preanalytical, completeness,
+            triage.'
+        category:
+          type: string
+          maxLength: 50
+          description: Category or indication the rule relates to.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - microbiologyCultureTestRequestGradeId
+      - ruleId
+      - axis
+      - category
+      - description
+    MicrobiologyCultureTestRequestGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a MicrobiologyCultureTestRequestGradeRule (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        microbiologyCultureTestRequestGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 80
+          description: Stable rule identifier (e.g. R-APPROP-SEPSIS-01).
+        axis:
+          type: string
+          enum:
+          - appropriateness
+          - preanalytical
+          - completeness
+          - triage
+          - ''
+          description: 'Scoring axis the rule belongs to: appropriateness, preanalytical, completeness,
+            triage.'
+        category:
+          type: string
+          maxLength: 50
+          description: Category or indication the rule relates to.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    MicrobiologyCultureTestRequestPatch:
+      type: object
+      description: Partial merge-patch fields for a MicrobiologyCultureTestRequest (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinicianId:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - vetted
+          - scheduled
+          - rejected
+          - ''
+          description: 'Request lifecycle status: draft, submitted, vetted, scheduled, rejected.'
+        siteName:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+          - outpatient
+          - inpatient
+          - community
+          - emergency
+          - ''
+          description: 'Care setting: outpatient, inpatient, community, emergency.'
+        referralDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the referral was made.
+        requestedByDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date by which the test is requested to be processed.
+        specimenType:
+          type: string
+          enum:
+          - blood-culture
+          - urine
+          - wound-swab
+          - sputum
+          - throat-swab
+          - stool
+          - csf
+          - tissue
+          - catheter-tip
+          - genital-swab
+          - other
+          - ''
+          description: 'Specimen type: blood-culture, urine, wound-swab, sputum, throat-swab, stool, csf,
+            tissue, catheter-tip, genital-swab, other.'
+        specimenSiteDetail:
+          type: string
+          maxLength: 255
+          description: Free-text detail of the anatomical specimen site (e.g. left leg ulcer, midstream
+            urine).
+        testCultureAndSensitivity:
+          type: boolean
+          description: Whether culture and antibiotic sensitivity (MC&S) is requested.
+        testGramStain:
+          type: boolean
+          description: Whether a Gram stain / direct microscopy is requested.
+        testAcidFastBacilliTb:
+          type: boolean
+          description: Whether acid-fast bacilli (AFB) / TB culture is requested.
+        testFungalCulture:
+          type: boolean
+          description: Whether fungal (mycology) culture is requested.
+        testPcrMolecular:
+          type: boolean
+          description: Whether PCR / molecular detection is requested.
+        testCDifficileToxin:
+          type: boolean
+          description: Whether Clostridioides difficile toxin testing is requested.
+        testMrsaScreen:
+          type: boolean
+          description: Whether MRSA colonisation screening is requested.
+        primaryIndication:
+          type: string
+          enum:
+          - suspected-sepsis
+          - urinary-tract-infection
+          - wound-infection
+          - respiratory-infection
+          - gastroenteritis
+          - meningitis
+          - sti-screen
+          - pyrexia-unknown-origin
+          - infection-screening
+          - other
+          - ''
+          description: Primary clinical indication, used for appropriateness scoring.
+        clinicalDetails:
+          type: string
+          maxLength: 1000
+          description: Clinical details / relevant history supporting the request.
+        fever:
+          type: boolean
+          description: Whether the patient has fever / pyrexia.
+        currentAntibiotics:
+          type: boolean
+          description: Whether the patient is currently on antibiotics (affects yield).
+        antibioticName:
+          type: string
+          maxLength: 255
+          description: Name(s) of current antibiotic(s), if any.
+        recentTravel:
+          type: boolean
+          description: Whether the patient has relevant recent travel history.
+        immunocompromised:
+          type: boolean
+          description: Whether the patient is immunocompromised.
+        screenComplete:
+          type: boolean
+          description: Every question behind the pre-analytical band was asked; unticked ones do not apply.
+        specimenCollected:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether the specimen has already been collected: yes, no.'
+        collectionDatetime:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the specimen was collected (pre-analytical transport clock).
+        urgency:
+          type: string
+          enum:
+          - routine
+          - urgent
+          - stat
+          - ''
+          description: 'Requested triage urgency: routine, urgent, stat.'
+        supervisingConsultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requesterContact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.
     Patient:
       type: object
       properties:
@@ -2179,6 +2978,182 @@ components:
       - familyName
       - birthDate
       description: Patient
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        givenName:
+          type: string
+          maxLength: 255
+          description: Given name or names. Blank if not recorded, or if the person has only one name.
+        familyName:
+          type: string
+          maxLength: 255
+          description: Family name, or the whole name if the person has only one name.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        waistAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio
+            (WHR).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating waist-height ratio (WHR).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight as kg.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement.
+        waistHeightRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist-height ratio (WHR) measurement.
+        vo2Max:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: VO2 max measurement.
+      required:
+      - givenName
+      - familyName
+      - birthDate
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        givenName:
+          type: string
+          maxLength: 255
+          description: Given name or names. Blank if not recorded, or if the person has only one name.
+        familyName:
+          type: string
+          maxLength: 255
+          description: Family name, or the whole name if the person has only one name.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        waistAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio
+            (WHR).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating waist-height ratio (WHR).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight as kg.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement.
+        waistHeightRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist-height ratio (WHR) measurement.
+        vo2Max:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: VO2 max measurement.
     Problem:
       type: object
       description: RFC 9457 problem details

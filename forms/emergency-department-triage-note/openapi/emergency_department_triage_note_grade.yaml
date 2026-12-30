@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/EmergencyDepartmentTriageNoteGrade"
+              $ref: "#/components/schemas/EmergencyDepartmentTriageNoteGradeCreate"
       responses:
         "200":
           description: The newly created EmergencyDepartmentTriageNoteGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/EmergencyDepartmentTriageNoteGrade"
+              $ref: "#/components/schemas/EmergencyDepartmentTriageNoteGradePatch"
       responses:
         "200":
           description: The updated EmergencyDepartmentTriageNoteGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/EmergencyDepartmentTriageNoteGrade"
+              $ref: "#/components/schemas/EmergencyDepartmentTriageNoteGradeCreate"
       responses:
         "200":
           description: The updated EmergencyDepartmentTriageNoteGrade
@@ -366,3 +366,111 @@ components:
         - priority_name
         - graded_at
       description: "Computed triage classification result (1:1 with the triage note): supporting NEWS2 aggregate, the selected MTS priority level, and the fixed colour, name, and target time derived from that level."
+    EmergencyDepartmentTriageNoteGradeCreate:
+      type: object
+      description: Writable fields to create or replace a EmergencyDepartmentTriageNoteGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        emergency_department_triage_note_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent triage note (unique, 1:1).
+        news2_total:
+          type: [integer, 'null']
+          format: int32
+          description: Supporting NEWS2 aggregate computed from the recorded vital signs; NULL when not computed.
+        news2_any_parameter_three:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether any single NEWS2 parameter scored 3 (drives escalation to at least Level 2).
+        priority_level:
+          type: [integer, 'null']
+          format: int32
+          description: "Selected MTS priority level: 1 (most urgent) to 5 (least urgent); NULL when not classified."
+        priority_colour:
+          type: string
+          enum:
+            - red
+            - orange
+            - yellow
+            - green
+            - blue
+            - ""
+          description: "Colour derived from the level: red (1), orange (2), yellow (3), green (4), blue (5)."
+        priority_name:
+          type: string
+          enum:
+            - Immediate
+            - Very urgent
+            - Urgent
+            - Standard
+            - Non-urgent
+            - ""
+          description: "Name derived from the level: Immediate, Very urgent, Urgent, Standard, or Non-urgent."
+        target_minutes:
+          type: [integer, 'null']
+          format: int32
+          description: "Target minutes to first clinical assessment derived from the level: 0, 10, 60, 120, or 240."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.
+      required:
+        - emergency_department_triage_note_id
+        - news2_any_parameter_three
+        - priority_colour
+        - priority_name
+        - graded_at
+    EmergencyDepartmentTriageNoteGradePatch:
+      type: object
+      description: Partial merge-patch fields for a EmergencyDepartmentTriageNoteGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        emergency_department_triage_note_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent triage note (unique, 1:1).
+        news2_total:
+          type: [integer, 'null']
+          format: int32
+          description: Supporting NEWS2 aggregate computed from the recorded vital signs; NULL when not computed.
+        news2_any_parameter_three:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether any single NEWS2 parameter scored 3 (drives escalation to at least Level 2).
+        priority_level:
+          type: [integer, 'null']
+          format: int32
+          description: "Selected MTS priority level: 1 (most urgent) to 5 (least urgent); NULL when not classified."
+        priority_colour:
+          type: string
+          enum:
+            - red
+            - orange
+            - yellow
+            - green
+            - blue
+            - ""
+          description: "Colour derived from the level: red (1), orange (2), yellow (3), green (4), blue (5)."
+        priority_name:
+          type: string
+          enum:
+            - Immediate
+            - Very urgent
+            - Urgent
+            - Standard
+            - Non-urgent
+            - ""
+          description: "Name derived from the level: Immediate, Very urgent, Urgent, Standard, or Non-urgent."
+        target_minutes:
+          type: [integer, 'null']
+          format: int32
+          description: "Target minutes to first clinical assessment derived from the level: 0, 10, 60, 120, or 240."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.

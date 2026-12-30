@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ActionItem"
+              $ref: "#/components/schemas/ActionItemCreate"
       responses:
         "200":
           description: The newly created ActionItem
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ActionItem"
+              $ref: "#/components/schemas/ActionItemPatch"
       responses:
         "200":
           description: The updated ActionItem
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ActionItem"
+              $ref: "#/components/schemas/ActionItemCreate"
       responses:
         "200":
           description: The updated ActionItem
@@ -376,3 +376,127 @@ components:
         - status
         - external_reference
       description: A task assigned during the meeting to a named owner with a due date, priority, and status.
+    ActionItemCreate:
+      type: object
+      description: Writable fields to create or replace a ActionItem (server-managed id, created_at, and updated_at omitted).
+      properties:
+        meeting_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent meeting.
+        position:
+          type: integer
+          format: int32
+          description: Zero-based ordinal of the action item in the list.
+        title:
+          type: string
+          maxLength: 255
+          description: Short imperative title of the action.
+        description:
+          type: string
+          description: Free-text description, acceptance criteria, or context for the action.
+        owner_name:
+          type: string
+          maxLength: 255
+          description: Name of the person responsible for completing the action.
+        owner_email:
+          type: string
+          maxLength: 320
+          description: Email address of the owner for follow-up.
+        due_date:
+          type: [string, 'null']
+          format: date
+          description: Date by which the action should be completed.
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - urgent
+            - ""
+          description: "Priority: low, medium, high, urgent."
+        status:
+          type: string
+          enum:
+            - open
+            - in-progress
+            - blocked
+            - done
+            - cancelled
+          description: "Workflow status: open, in-progress, blocked, done, cancelled."
+        completed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp the action was marked done.
+        external_reference:
+          type: string
+          maxLength: 255
+          description: External ticket or issue reference (e.g. JIRA-1234, GH-456).
+      required:
+        - meeting_id
+        - position
+        - title
+        - description
+        - owner_name
+        - owner_email
+        - priority
+        - status
+        - external_reference
+    ActionItemPatch:
+      type: object
+      description: Partial merge-patch fields for a ActionItem (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        meeting_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent meeting.
+        position:
+          type: integer
+          format: int32
+          description: Zero-based ordinal of the action item in the list.
+        title:
+          type: string
+          maxLength: 255
+          description: Short imperative title of the action.
+        description:
+          type: string
+          description: Free-text description, acceptance criteria, or context for the action.
+        owner_name:
+          type: string
+          maxLength: 255
+          description: Name of the person responsible for completing the action.
+        owner_email:
+          type: string
+          maxLength: 320
+          description: Email address of the owner for follow-up.
+        due_date:
+          type: [string, 'null']
+          format: date
+          description: Date by which the action should be completed.
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - urgent
+            - ""
+          description: "Priority: low, medium, high, urgent."
+        status:
+          type: string
+          enum:
+            - open
+            - in-progress
+            - blocked
+            - done
+            - cancelled
+          description: "Workflow status: open, in-progress, blocked, done, cancelled."
+        completed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp the action was marked done.
+        external_reference:
+          type: string
+          maxLength: 255
+          description: External ticket or issue reference (e.g. JIRA-1234, GH-456).

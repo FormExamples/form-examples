@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EdinburghPostnatalDepressionScaleGradeFlag'
+              $ref: '#/components/schemas/EdinburghPostnatalDepressionScaleGradeFlagCreate'
       responses:
         '200':
           description: The newly created EdinburghPostnatalDepressionScaleGradeFlag
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EdinburghPostnatalDepressionScaleGradeFlag'
+              $ref: '#/components/schemas/EdinburghPostnatalDepressionScaleGradeFlagPatch'
       responses:
         '200':
           description: The updated EdinburghPostnatalDepressionScaleGradeFlag
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EdinburghPostnatalDepressionScaleGradeFlag'
+              $ref: '#/components/schemas/EdinburghPostnatalDepressionScaleGradeFlagCreate'
       responses:
         '200':
           description: The updated EdinburghPostnatalDepressionScaleGradeFlag
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EdinburghPostnatalDepressionScaleGradeRule'
+              $ref: '#/components/schemas/EdinburghPostnatalDepressionScaleGradeRuleCreate'
       responses:
         '200':
           description: The newly created EdinburghPostnatalDepressionScaleGradeRule
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EdinburghPostnatalDepressionScaleGradeRule'
+              $ref: '#/components/schemas/EdinburghPostnatalDepressionScaleGradeRulePatch'
       responses:
         '200':
           description: The updated EdinburghPostnatalDepressionScaleGradeRule
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EdinburghPostnatalDepressionScaleGradeRule'
+              $ref: '#/components/schemas/EdinburghPostnatalDepressionScaleGradeRuleCreate'
       responses:
         '200':
           description: The updated EdinburghPostnatalDepressionScaleGradeRule
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EdinburghPostnatalDepressionScaleGrade'
+              $ref: '#/components/schemas/EdinburghPostnatalDepressionScaleGradeCreate'
       responses:
         '200':
           description: The newly created EdinburghPostnatalDepressionScaleGrade
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EdinburghPostnatalDepressionScaleGrade'
+              $ref: '#/components/schemas/EdinburghPostnatalDepressionScaleGradePatch'
       responses:
         '200':
           description: The updated EdinburghPostnatalDepressionScaleGrade
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EdinburghPostnatalDepressionScaleGrade'
+              $ref: '#/components/schemas/EdinburghPostnatalDepressionScaleGradeCreate'
       responses:
         '200':
           description: The updated EdinburghPostnatalDepressionScaleGrade
@@ -1113,7 +1113,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EdinburghPostnatalDepressionScale'
+              $ref: '#/components/schemas/EdinburghPostnatalDepressionScaleCreate'
       responses:
         '200':
           description: The newly created EdinburghPostnatalDepressionScale
@@ -1197,7 +1197,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EdinburghPostnatalDepressionScale'
+              $ref: '#/components/schemas/EdinburghPostnatalDepressionScalePatch'
       responses:
         '200':
           description: The updated EdinburghPostnatalDepressionScale
@@ -1244,7 +1244,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EdinburghPostnatalDepressionScale'
+              $ref: '#/components/schemas/EdinburghPostnatalDepressionScaleCreate'
       responses:
         '200':
           description: The updated EdinburghPostnatalDepressionScale
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -1654,6 +1654,125 @@ components:
       - registrationBody
       - registrationNumber
       description: Clinician identifying information for the clinician who administered the EPDS.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Clinician full name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - midwife
+          - health-visitor
+          - gp
+          - perinatal-mh
+          - other
+          - ''
+          description: 'Primary clinical role: midwife, health-visitor, gp, perinatal-mh, or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Clinician full name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - midwife
+          - health-visitor
+          - gp
+          - perinatal-mh
+          - other
+          - ''
+          description: 'Primary clinical role: midwife, health-visitor, gp, perinatal-mh, or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
     EdinburghPostnatalDepressionScale:
       type: object
       properties:
@@ -1828,6 +1947,166 @@ components:
       - clinicalNote
       description: 'Main EPDS assessment record: assessment context, respondent identification, and the
         ten already-reverse-corrected item responses (0-3 each, higher = more symptomatic).'
+    EdinburghPostnatalDepressionScaleCreate:
+      type: object
+      description: Writable fields to create or replace a EdinburghPostnatalDepressionScale (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being assessed (delete restricted).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the administering clinician (optional; delete restricted).
+        clinicianName:
+          type: string
+          maxLength: 255
+          description: Name of the administering clinician as recorded on the assessment.
+        clinicianRole:
+          type: string
+          enum:
+          - midwife
+          - health-visitor
+          - gp
+          - perinatal-mh
+          - other
+          - ''
+          description: 'Role of the administering clinician: midwife, health-visitor, gp, perinatal-mh,
+            or other.'
+        careSetting:
+          type: string
+          enum:
+          - maternity
+          - community
+          - general-practice
+          - perinatal-mh
+          - other
+          - ''
+          description: 'Care setting: maternity, community, general-practice, perinatal-mh, or other.'
+        assessedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the assessment was performed.
+        perinatalStage:
+          type: string
+          enum:
+          - antenatal
+          - postnatal
+          - ''
+          description: 'Perinatal stage at assessment: antenatal or postnatal.'
+        perinatalWeek:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Gestational week (antenatal) or postnatal week at assessment.
+        respondentIdentifier:
+          type: string
+          maxLength: 100
+          description: Local respondent identifier as recorded on the assessment.
+        ageBand:
+          type: string
+          enum:
+          - under-20
+          - 20-29
+          - 30-39
+          - 40-plus
+          - ''
+          description: 'Respondent age band: under-20, 20-29, 30-39, or 40-plus.'
+        preferredLanguage:
+          type: string
+          maxLength: 100
+          description: Language the EPDS was completed in.
+        assistanceNeeded:
+          type: string
+          enum:
+          - none
+          - interpreter
+          - clinician-read
+          - other
+          - ''
+          description: 'Assistance used to complete the EPDS: none, interpreter, clinician-read, or other.'
+        item1:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Item 1 (able to laugh, normal-scored) response 0-3; NULL when unanswered.
+        item2:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Item 2 (looked forward with enjoyment, normal-scored) response 0-3; NULL when unanswered.
+        item3:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Item 3 (blamed myself unnecessarily, reverse-scored) response 0-3; NULL when unanswered.
+        item4:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Item 4 (anxious or worried, normal-scored) response 0-3; NULL when unanswered.
+        item5:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Item 5 (scared or panicky, reverse-scored) response 0-3; NULL when unanswered.
+        item6:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Item 6 (things getting on top of me, reverse-scored) response 0-3; NULL when unanswered.
+        item7:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Item 7 (unhappy, difficulty sleeping, reverse-scored) response 0-3; NULL when unanswered.
+        item8:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Item 8 (sad or miserable, reverse-scored) response 0-3; NULL when unanswered.
+        item9:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Item 9 (so unhappy, crying, reverse-scored) response 0-3; NULL when unanswered.
+        item10:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Item 10 (thoughts of self-harm, reverse-scored) response 0-3; any value > 0 raises
+            the mandatory self-harm safety flag. NULL when unanswered.
+        clinicalNote:
+          type: string
+          description: Free-text clinical note recorded with the assessment.
+      required:
+      - patientId
+      - clinicianName
+      - clinicianRole
+      - careSetting
+      - perinatalStage
+      - respondentIdentifier
+      - ageBand
+      - preferredLanguage
+      - assistanceNeeded
+      - clinicalNote
     EdinburghPostnatalDepressionScaleGrade:
       type: object
       properties:
@@ -1890,6 +2169,54 @@ components:
       - gradedAt
       description: 'Computed EPDS grading result: summed total (0-30), interpretation band (lower/possible/likely),
         item 10 self-harm score, and mandatory self-harm flag.'
+    EdinburghPostnatalDepressionScaleGradeCreate:
+      type: object
+      description: Writable fields to create or replace a EdinburghPostnatalDepressionScaleGrade (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        edinburghPostnatalDepressionScaleId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        totalScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Summed EPDS score across the ten items (0-30 when complete; missing items contribute
+            0).
+        interpretation:
+          type: string
+          enum:
+          - lower
+          - possible
+          - likely
+          - ''
+          description: 'Derived interpretation band: lower (< 10), possible (>= 10), or likely (>= 13)
+            depression.'
+        item10Score:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Item 10 (thoughts of self-harm) score 0-3, retained for the safety flag audit.
+        selfHarmFlag:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Mandatory self-harm flag: yes when item 10 > 0 (regardless of total), otherwise
+            no.'
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+      required:
+      - edinburghPostnatalDepressionScaleId
+      - interpretation
+      - selfHarmFlag
+      - gradedAt
     EdinburghPostnatalDepressionScaleGradeFlag:
       type: object
       properties:
@@ -1952,6 +2279,138 @@ components:
       - suggestedAction
       description: Red-flag issues that fire independently of the band, with priority and a suggested
         action for the clinical team.
+    EdinburghPostnatalDepressionScaleGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a EdinburghPostnatalDepressionScaleGradeFlag (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        edinburghPostnatalDepressionScaleGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-SELF-HARM-URGENT-001).
+        category:
+          type: string
+          enum:
+          - self-harm-urgent
+          - likely-depression
+          - possible-depression
+          - elevated-anxiety
+          - incomplete
+          - other
+          - ''
+          description: Flag category (see CHECK constraint for enumeration).
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - urgent
+          - ''
+          description: 'Priority: low, medium, high, or urgent (self-harm overrides all bands).'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "perform an immediate self-harm risk assessment").
+      required:
+      - edinburghPostnatalDepressionScaleGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    EdinburghPostnatalDepressionScaleGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a EdinburghPostnatalDepressionScaleGradeFlag (omitted
+        fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        edinburghPostnatalDepressionScaleGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-SELF-HARM-URGENT-001).
+        category:
+          type: string
+          enum:
+          - self-harm-urgent
+          - likely-depression
+          - possible-depression
+          - elevated-anxiety
+          - incomplete
+          - other
+          - ''
+          description: Flag category (see CHECK constraint for enumeration).
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - urgent
+          - ''
+          description: 'Priority: low, medium, high, or urgent (self-harm overrides all bands).'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "perform an immediate self-harm risk assessment").
+    EdinburghPostnatalDepressionScaleGradePatch:
+      type: object
+      description: Partial merge-patch fields for a EdinburghPostnatalDepressionScaleGrade (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        edinburghPostnatalDepressionScaleId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        totalScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Summed EPDS score across the ten items (0-30 when complete; missing items contribute
+            0).
+        interpretation:
+          type: string
+          enum:
+          - lower
+          - possible
+          - likely
+          - ''
+          description: 'Derived interpretation band: lower (< 10), possible (>= 10), or likely (>= 13)
+            depression.'
+        item10Score:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Item 10 (thoughts of self-harm) score 0-3, retained for the safety flag audit.
+        selfHarmFlag:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Mandatory self-harm flag: yes when item 10 > 0 (regardless of total), otherwise
+            no.'
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
     EdinburghPostnatalDepressionScaleGradeRule:
       type: object
       properties:
@@ -2011,6 +2470,239 @@ components:
       - description
       description: 'Audit trail of every grading rule that fired during EPDS computation: parameter, points
         contributed, category, and description.'
+    EdinburghPostnatalDepressionScaleGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a EdinburghPostnatalDepressionScaleGradeRule (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        edinburghPostnatalDepressionScaleGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-ITEM-10-SCORE-01).
+        parameter:
+          type: string
+          enum:
+          - item
+          - total
+          - band
+          - self-harm
+          - anxiety-subscale
+          - other
+          - ''
+          description: 'Aspect the rule belongs to: item, total, band, self-harm, anxiety-subscale, or
+            other.'
+        points:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points (0-3) contributed by this rule, where applicable.
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. item-score, band-threshold, safety).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - edinburghPostnatalDepressionScaleGradeId
+      - ruleId
+      - parameter
+      - category
+      - description
+    EdinburghPostnatalDepressionScaleGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a EdinburghPostnatalDepressionScaleGradeRule (omitted
+        fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        edinburghPostnatalDepressionScaleGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-ITEM-10-SCORE-01).
+        parameter:
+          type: string
+          enum:
+          - item
+          - total
+          - band
+          - self-harm
+          - anxiety-subscale
+          - other
+          - ''
+          description: 'Aspect the rule belongs to: item, total, band, self-harm, anxiety-subscale, or
+            other.'
+        points:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points (0-3) contributed by this rule, where applicable.
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. item-score, band-threshold, safety).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    EdinburghPostnatalDepressionScalePatch:
+      type: object
+      description: Partial merge-patch fields for a EdinburghPostnatalDepressionScale (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being assessed (delete restricted).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the administering clinician (optional; delete restricted).
+        clinicianName:
+          type: string
+          maxLength: 255
+          description: Name of the administering clinician as recorded on the assessment.
+        clinicianRole:
+          type: string
+          enum:
+          - midwife
+          - health-visitor
+          - gp
+          - perinatal-mh
+          - other
+          - ''
+          description: 'Role of the administering clinician: midwife, health-visitor, gp, perinatal-mh,
+            or other.'
+        careSetting:
+          type: string
+          enum:
+          - maternity
+          - community
+          - general-practice
+          - perinatal-mh
+          - other
+          - ''
+          description: 'Care setting: maternity, community, general-practice, perinatal-mh, or other.'
+        assessedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the assessment was performed.
+        perinatalStage:
+          type: string
+          enum:
+          - antenatal
+          - postnatal
+          - ''
+          description: 'Perinatal stage at assessment: antenatal or postnatal.'
+        perinatalWeek:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Gestational week (antenatal) or postnatal week at assessment.
+        respondentIdentifier:
+          type: string
+          maxLength: 100
+          description: Local respondent identifier as recorded on the assessment.
+        ageBand:
+          type: string
+          enum:
+          - under-20
+          - 20-29
+          - 30-39
+          - 40-plus
+          - ''
+          description: 'Respondent age band: under-20, 20-29, 30-39, or 40-plus.'
+        preferredLanguage:
+          type: string
+          maxLength: 100
+          description: Language the EPDS was completed in.
+        assistanceNeeded:
+          type: string
+          enum:
+          - none
+          - interpreter
+          - clinician-read
+          - other
+          - ''
+          description: 'Assistance used to complete the EPDS: none, interpreter, clinician-read, or other.'
+        item1:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Item 1 (able to laugh, normal-scored) response 0-3; NULL when unanswered.
+        item2:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Item 2 (looked forward with enjoyment, normal-scored) response 0-3; NULL when unanswered.
+        item3:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Item 3 (blamed myself unnecessarily, reverse-scored) response 0-3; NULL when unanswered.
+        item4:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Item 4 (anxious or worried, normal-scored) response 0-3; NULL when unanswered.
+        item5:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Item 5 (scared or panicky, reverse-scored) response 0-3; NULL when unanswered.
+        item6:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Item 6 (things getting on top of me, reverse-scored) response 0-3; NULL when unanswered.
+        item7:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Item 7 (unhappy, difficulty sleeping, reverse-scored) response 0-3; NULL when unanswered.
+        item8:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Item 8 (sad or miserable, reverse-scored) response 0-3; NULL when unanswered.
+        item9:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Item 9 (so unhappy, crying, reverse-scored) response 0-3; NULL when unanswered.
+        item10:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Item 10 (thoughts of self-harm, reverse-scored) response 0-3; any value > 0 raises
+            the mandatory self-harm safety flag. NULL when unanswered.
+        clinicalNote:
+          type: string
+          description: Free-text clinical note recorded with the assessment.
     Patient:
       type: object
       properties:
@@ -2111,6 +2803,173 @@ components:
       - allergiesSummary
       description: Patient demographic information used by the Edinburgh Postnatal Depression Scale assessment
         record.
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
+      required:
+      - name
+      - birthDate
+      - sex
+      - allergiesSummary
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
     Problem:
       type: object
       description: RFC 9457 problem details

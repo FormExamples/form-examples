@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/LpaPersonToNotify"
+              $ref: "#/components/schemas/LpaPersonToNotifyCreate"
       responses:
         "200":
           description: The newly created LpaPersonToNotify
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/LpaPersonToNotify"
+              $ref: "#/components/schemas/LpaPersonToNotifyPatch"
       responses:
         "200":
           description: The updated LpaPersonToNotify
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/LpaPersonToNotify"
+              $ref: "#/components/schemas/LpaPersonToNotifyCreate"
       responses:
         "200":
           description: The updated LpaPersonToNotify
@@ -329,3 +329,39 @@ components:
         - person_id
         - ordinal
       description: LPA person to notify — up to five persons who receive an LP3 notice on registration (LP1F section 6).
+    LpaPersonToNotifyCreate:
+      type: object
+      description: Writable fields to create or replace a LpaPersonToNotify (server-managed id, created_at, and updated_at omitted).
+      properties:
+        lpa_id:
+          type: string
+          format: uuid
+          description: Foreign key to the lasting_power_of_attorney table; cascades on delete.
+        person_id:
+          type: string
+          format: uuid
+          description: Foreign key to the person table — the person who will be notified.
+        ordinal:
+          type: integer
+          format: int32
+          description: Position on the LP1F deed, from 1 to 5; the statutory maximum is five (LP1F section 6).
+      required:
+        - lpa_id
+        - person_id
+        - ordinal
+    LpaPersonToNotifyPatch:
+      type: object
+      description: Partial merge-patch fields for a LpaPersonToNotify (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        lpa_id:
+          type: string
+          format: uuid
+          description: Foreign key to the lasting_power_of_attorney table; cascades on delete.
+        person_id:
+          type: string
+          format: uuid
+          description: Foreign key to the person table — the person who will be notified.
+        ordinal:
+          type: integer
+          format: int32
+          description: Position on the LP1F deed, from 1 to 5; the statutory maximum is five (LP1F section 6).

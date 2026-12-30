@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentFamilyPedigreeMember"
+              $ref: "#/components/schemas/AssessmentFamilyPedigreeMemberCreate"
       responses:
         "200":
           description: The newly created AssessmentFamilyPedigreeMember
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentFamilyPedigreeMember"
+              $ref: "#/components/schemas/AssessmentFamilyPedigreeMemberPatch"
       responses:
         "200":
           description: The updated AssessmentFamilyPedigreeMember
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentFamilyPedigreeMember"
+              $ref: "#/components/schemas/AssessmentFamilyPedigreeMemberCreate"
       responses:
         "200":
           description: The updated AssessmentFamilyPedigreeMember
@@ -363,3 +363,103 @@ components:
         - medical_conditions
         - sort_order
       description: Individual family member within the pedigree.
+    AssessmentFamilyPedigreeMemberCreate:
+      type: object
+      description: Writable fields to create or replace a AssessmentFamilyPedigreeMember (server-managed id, created_at, and updated_at omitted).
+      properties:
+        family_pedigree_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment_family_pedigree table.
+        relationship:
+          type: string
+          maxLength: 50
+          description: Relationship to the patient (e.g. mother, paternal grandfather).
+        sex:
+          type: string
+          enum:
+            - male
+            - female
+            - other
+            - ""
+          description: "Sex: male, female, other, or empty string."
+        age:
+          type: [integer, 'null']
+          format: int32
+          description: Current age in years, NULL if unknown.
+        alive:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the relative is alive: yes, no, or empty string."
+        age_at_death:
+          type: [integer, 'null']
+          format: int32
+          description: Age at death in years, NULL if alive or unknown.
+        cause_of_death:
+          type: string
+          maxLength: 255
+          description: Cause of death if deceased.
+        medical_conditions:
+          type: string
+          description: Free-text list of medical conditions relevant to genetics.
+        sort_order:
+          type: integer
+          format: int32
+          description: Display order within the pedigree list.
+      required:
+        - family_pedigree_id
+        - relationship
+        - sex
+        - alive
+        - cause_of_death
+        - medical_conditions
+        - sort_order
+    AssessmentFamilyPedigreeMemberPatch:
+      type: object
+      description: Partial merge-patch fields for a AssessmentFamilyPedigreeMember (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        family_pedigree_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment_family_pedigree table.
+        relationship:
+          type: string
+          maxLength: 50
+          description: Relationship to the patient (e.g. mother, paternal grandfather).
+        sex:
+          type: string
+          enum:
+            - male
+            - female
+            - other
+            - ""
+          description: "Sex: male, female, other, or empty string."
+        age:
+          type: [integer, 'null']
+          format: int32
+          description: Current age in years, NULL if unknown.
+        alive:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the relative is alive: yes, no, or empty string."
+        age_at_death:
+          type: [integer, 'null']
+          format: int32
+          description: Age at death in years, NULL if alive or unknown.
+        cause_of_death:
+          type: string
+          maxLength: 255
+          description: Cause of death if deceased.
+        medical_conditions:
+          type: string
+          description: Free-text list of medical conditions relevant to genetics.
+        sort_order:
+          type: integer
+          format: int32
+          description: Display order within the pedigree list.

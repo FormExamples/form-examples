@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/KneeReplacementSurgeryEvaluationGradeFlag'
+              $ref: '#/components/schemas/KneeReplacementSurgeryEvaluationGradeFlagCreate'
       responses:
         '200':
           description: The newly created KneeReplacementSurgeryEvaluationGradeFlag
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/KneeReplacementSurgeryEvaluationGradeFlag'
+              $ref: '#/components/schemas/KneeReplacementSurgeryEvaluationGradeFlagPatch'
       responses:
         '200':
           description: The updated KneeReplacementSurgeryEvaluationGradeFlag
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/KneeReplacementSurgeryEvaluationGradeFlag'
+              $ref: '#/components/schemas/KneeReplacementSurgeryEvaluationGradeFlagCreate'
       responses:
         '200':
           description: The updated KneeReplacementSurgeryEvaluationGradeFlag
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/KneeReplacementSurgeryEvaluationGrade'
+              $ref: '#/components/schemas/KneeReplacementSurgeryEvaluationGradeCreate'
       responses:
         '200':
           description: The newly created KneeReplacementSurgeryEvaluationGrade
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/KneeReplacementSurgeryEvaluationGrade'
+              $ref: '#/components/schemas/KneeReplacementSurgeryEvaluationGradePatch'
       responses:
         '200':
           description: The updated KneeReplacementSurgeryEvaluationGrade
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/KneeReplacementSurgeryEvaluationGrade'
+              $ref: '#/components/schemas/KneeReplacementSurgeryEvaluationGradeCreate'
       responses:
         '200':
           description: The updated KneeReplacementSurgeryEvaluationGrade
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/KneeReplacementSurgeryEvaluation'
+              $ref: '#/components/schemas/KneeReplacementSurgeryEvaluationCreate'
       responses:
         '200':
           description: The newly created KneeReplacementSurgeryEvaluation
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/KneeReplacementSurgeryEvaluation'
+              $ref: '#/components/schemas/KneeReplacementSurgeryEvaluationPatch'
       responses:
         '200':
           description: The updated KneeReplacementSurgeryEvaluation
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/KneeReplacementSurgeryEvaluation'
+              $ref: '#/components/schemas/KneeReplacementSurgeryEvaluationCreate'
       responses:
         '200':
           description: The updated KneeReplacementSurgeryEvaluation
@@ -1126,7 +1126,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -1210,7 +1210,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -1257,7 +1257,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -1405,6 +1405,140 @@ components:
       - employer
       description: Clinician, i.e. the orthopaedic surgeon or extended-scope physiotherapist who conducts
         the knee-replacement surgery evaluation.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - orthopaedic-surgeon
+          - extended-scope-physiotherapist
+          - other
+          - ''
+          description: Clinician role within the joint-replacement pathway.
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - HCPC
+          - other
+          - ''
+          description: Professional registration body, such as GMC for a doctor or HCPC for a physiotherapist
+            in the United Kingdom.
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body, such as the GMC
+            number.
+        employer:
+          type: string
+          description: Employer, such as the NHS trust, health board, or private practice.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+      - employer
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - orthopaedic-surgeon
+          - extended-scope-physiotherapist
+          - other
+          - ''
+          description: Clinician role within the joint-replacement pathway.
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - HCPC
+          - other
+          - ''
+          description: Professional registration body, such as GMC for a doctor or HCPC for a physiotherapist
+            in the United Kingdom.
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body, such as the GMC
+            number.
+        employer:
+          type: string
+          description: Employer, such as the NHS trust, health board, or private practice.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
     KneeReplacementSurgeryEvaluation:
       type: object
       properties:
@@ -2057,6 +2191,642 @@ components:
         covering presenting history, the Oxford Knee Score, physical examination, diagnostic imaging,
         conservative-treatment audit, general health screen, pre-operative bloods checklist, shared decision-making,
         and the management plan.'
+    KneeReplacementSurgeryEvaluationCreate:
+      type: object
+      description: Writable fields to create or replace a KneeReplacementSurgeryEvaluation (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient table.
+        clinicianId:
+          type: string
+          format: uuid
+          description: Foreign key to the clinician table.
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - reviewed
+          - urgent
+          description: 'Evaluation lifecycle status: draft, submitted, reviewed, or urgent.'
+        siteName:
+          type: string
+          maxLength: 255
+          description: Site or clinic name where the evaluation took place.
+        assessmentDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the evaluation was carried out.
+        assessmentTime:
+          type:
+          - string
+          - 'null'
+          format: time
+          description: Time the evaluation was carried out.
+        kneeSide:
+          type: string
+          enum:
+          - left
+          - right
+          - bilateral
+          - ''
+          description: 'Affected knee: left, right, or bilateral. Bilateral drives the bilateral-symptomatic
+            safety flag.'
+        symptomDurationMonths:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Duration of knee symptoms in months.
+        painAtRest0To10:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Pain severity at rest, 0 (none) to 10 (worst possible).
+        painOnActivity0To10:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Pain severity on activity, 0 (none) to 10 (worst possible).
+        nightPain:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether pain wakes the patient at night.
+        priorKneeSurgery:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has had prior surgery to the affected knee.
+        priorKneeSurgeryType:
+          type: string
+          enum:
+          - arthroscopy
+          - ligament-repair
+          - previous-partial-replacement
+          - other
+          - ''
+          description: 'Type of prior knee surgery: arthroscopy, ligament repair, previous partial replacement,
+            or other.'
+        priorKneeSurgeryDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of the most recent prior knee surgery.
+        priorInjury:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has had a prior injury to the affected knee.
+        priorInjuryDetail:
+          type: string
+          description: Free-text description of the prior knee injury.
+        oksPainSeverity:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Oxford Knee Score item 1: usual knee pain severity, 0 (worst) to 4 (best).'
+        oksWashingAndDrying:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Oxford Knee Score item 2: difficulty washing and drying, 0 (worst) to 4 (best).'
+        oksTransport:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Oxford Knee Score item 3: difficulty getting in or out of a car, or using public
+            transport, 0 (worst) to 4 (best).'
+        oksWalkingDistance:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Oxford Knee Score item 4: walking distance before knee pain becomes severe, 0
+            (worst) to 4 (best).'
+        oksStandingFromChair:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Oxford Knee Score item 5: how painful it is to stand up from a chair after a meal
+            because of your knee, 0 (worst) to 4 (best).'
+        oksLimping:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Oxford Knee Score item 6: limping when walking, 0 (worst) to 4 (best).'
+        oksKneeling:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Oxford Knee Score item 7: difficulty kneeling, 0 (worst) to 4 (best).'
+        oksNightPainFrequency:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Oxford Knee Score item 8: night pain frequency, 0 (worst) to 4 (best).'
+        oksPainInterferingWithWork:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Oxford Knee Score item 9: pain interfering with usual work (including housework),
+            0 (worst) to 4 (best).'
+        oksGivingWay:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Oxford Knee Score item 10: feeling the knee might suddenly "give way" or let the
+            patient down, 0 (worst) to 4 (best).'
+        oksShopping:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Oxford Knee Score item 11: ability to do the household shopping alone, 0 (worst)
+            to 4 (best).'
+        oksStairs:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Oxford Knee Score item 12: ability to walk down a flight of stairs, 0 (worst)
+            to 4 (best).'
+        walkingDistanceBeforePain:
+          type: string
+          enum:
+          - unlimited
+          - over-1km
+          - 100m-to-1km
+          - under-100m
+          - housebound
+          - ''
+          description: 'Walking distance before pain: unlimited, over 1km, 100m to 1km, under 100m, or
+            housebound.'
+        stairClimbingAbility:
+          type: string
+          enum:
+          - normal
+          - with-rail
+          - one-step-at-a-time
+          - unable
+          - ''
+          description: 'Stair-climbing ability: normal, with a rail, one step at a time, or unable.'
+        standFromChairUnaided:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient can stand from a chair unaided.
+        walkingAid:
+          type: string
+          enum:
+          - none
+          - stick
+          - frame
+          - wheelchair
+          - ''
+          description: 'Walking aid in use: none, stick, frame, or wheelchair.'
+        flexionDegrees:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Active knee flexion in degrees, measured on examination.
+        extensionDeficitDegrees:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Extension deficit in degrees; 0 indicates full extension.
+        fixedFlexionDeformityPresent:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a fixed flexion deformity is present on examination.
+        fixedFlexionDeformityDegrees:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Fixed flexion deformity in degrees; above 15 degrees fires the fixed-flexion-deformity
+            safety flag because it affects surgical planning.
+        coronalDeformityType:
+          type: string
+          enum:
+          - none
+          - varus
+          - valgus
+          - ''
+          description: 'Coronal-plane deformity type: none, varus (bow-legged), or valgus (knock-kneed).'
+        coronalDeformitySeverity:
+          type: string
+          enum:
+          - none
+          - mild
+          - moderate
+          - severe
+          - ''
+          description: 'Coronal-plane deformity severity: none, mild, moderate, or severe.'
+        ligamentAcl:
+          type: string
+          enum:
+          - stable
+          - lax
+          - ''
+          description: 'Anterior cruciate ligament stability on examination: stable or lax.'
+        ligamentPcl:
+          type: string
+          enum:
+          - stable
+          - lax
+          - ''
+          description: 'Posterior cruciate ligament stability on examination: stable or lax.'
+        ligamentMcl:
+          type: string
+          enum:
+          - stable
+          - lax
+          - ''
+          description: 'Medial collateral ligament stability on examination: stable or lax.'
+        ligamentLcl:
+          type: string
+          enum:
+          - stable
+          - lax
+          - ''
+          description: 'Lateral collateral ligament stability on examination: stable or lax.'
+        patellarTracking:
+          type: string
+          enum:
+          - normal
+          - maltracking
+          - ''
+          description: 'Patellar tracking on examination: normal or maltracking.'
+        quadricepsStrengthMrc:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Quadriceps strength on the Medical Research Council (MRC) 0 to 5 scale.
+        effusionPresent:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a joint effusion is present on examination.
+        crepitusPresent:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether crepitus is present on examination.
+        weightBearingXrayPerformed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a weight-bearing X-ray of the knee has been performed.
+        kellgrenLawrenceGradeMedial:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Kellgren-Lawrence radiographic osteoarthritis grade of the medial compartment,
+            0 to 4.
+        kellgrenLawrenceGradeLateral:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Kellgren-Lawrence radiographic osteoarthritis grade of the lateral compartment,
+            0 to 4.
+        kellgrenLawrenceGradePatellofemoral:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Kellgren-Lawrence radiographic osteoarthritis grade of the patellofemoral compartment,
+            0 to 4.
+        mriPerformed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether an MRI scan has been performed.
+        mriFindings:
+          type: string
+          description: Free-text summary of MRI findings.
+        ctPerformed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a CT scan has been performed.
+        ctIndication:
+          type: string
+          enum:
+          - robotic-assisted-planning
+          - bone-loss-assessment
+          - other
+          - ''
+          description: 'Indication for the CT scan: robotic-assisted surgical planning, bone-loss assessment,
+            or other.'
+        physiotherapyTried:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether physiotherapy has been tried as a conservative measure.
+        physiotherapyDurationWeeks:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Duration of physiotherapy in weeks.
+        weightManagementAdviceGiven:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether weight-management advice has been given as a conservative measure.
+        injectionGiven:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether an intra-articular injection (corticosteroid or hyaluronic acid) has been
+            given.
+        injectionType:
+          type: string
+          enum:
+          - corticosteroid
+          - hyaluronic-acid
+          - both
+          - other
+          - ''
+          description: 'Type of intra-articular injection given: corticosteroid, hyaluronic acid, both,
+            or other.'
+        injectionCount:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of intra-articular injections given.
+        injectionResponse:
+          type: string
+          enum:
+          - good
+          - partial
+          - none
+          - ''
+          description: 'Response to the intra-articular injection: good, partial, or none.'
+        nsaidAnalgesicTrial:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether an NSAID or analgesic trial has been undertaken as a conservative measure.
+        nsaidAnalgesicResponse:
+          type: string
+          enum:
+          - good
+          - partial
+          - none
+          - ''
+          description: 'Response to the NSAID or analgesic trial: good, partial, or none.'
+        walkingAidTrial:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a walking-aid trial has been undertaken as a conservative measure.
+        conservativeMeasuresExhausted:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether all appropriate conservative measures have been exhausted. Drives the computed-candidacy
+            recommendation and the conservative-treatment-not-exhausted safety flag.
+        diabetesControlled:
+          type: string
+          enum:
+          - not-diabetic
+          - well-controlled
+          - poorly-controlled
+          - ''
+          description: 'Diabetes control status: not diabetic, well controlled, or poorly controlled.'
+        cardiacDisease:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether cardiac disease is present.
+        bleedingDisorderOrAnticoagulant:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a bleeding disorder is present or the patient is taking an anticoagulant.
+        smokingStatus:
+          type: string
+          enum:
+          - never
+          - ex-smoker
+          - current
+          - ''
+          description: 'Smoking status: never, ex-smoker, or current.'
+        generalFitnessNote:
+          type: string
+          description: Free-text general-fitness note. This is a high-level screen only; it does not grade
+            ASA physical status, which belongs to the ASA-grading pre-operative sibling forms.
+        fbcDone:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a full blood count (FBC) has been done.
+        renalFunctionDone:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether renal function tests have been done.
+        clottingDone:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether clotting or INR tests have been done.
+        ecgDone:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether an electrocardiogram (ECG) has been done.
+        mrsaScreenDone:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether an MRSA screen has been done.
+        urinalysisDone:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether urinalysis has been done.
+        risksBenefitsDiscussed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the risks and benefits of surgery have been discussed with the patient.
+        realisticExpectationsDiscussed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether realistic expectations of surgical outcome have been discussed with the
+            patient.
+        patientDecisionAidGiven:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a patient decision aid has been given.
+        interpreterRequired:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether an interpreter was required for the shared decision-making discussion.
+        planRecommendation:
+          type: string
+          enum:
+          - total-knee-replacement
+          - partial-knee-replacement
+          - continue-conservative-management
+          - mdt-review
+          - not-currently-a-candidate
+          - ''
+          description: 'Clinician recommendation: total knee replacement, partial knee replacement, continue
+            conservative management, MDT review, or not currently a candidate.'
+        targetListDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Target date to add the patient to the surgical waiting list, if applicable.
+        responsibleSurgeon:
+          type: string
+          maxLength: 255
+          description: Name of the surgeon responsible for the operation, if a surgical recommendation
+            is made.
+      required:
+      - patientId
+      - clinicianId
+      - status
+      - siteName
+      - kneeSide
+      - nightPain
+      - priorKneeSurgery
+      - priorKneeSurgeryType
+      - priorInjury
+      - priorInjuryDetail
+      - walkingDistanceBeforePain
+      - stairClimbingAbility
+      - standFromChairUnaided
+      - walkingAid
+      - fixedFlexionDeformityPresent
+      - coronalDeformityType
+      - coronalDeformitySeverity
+      - ligamentAcl
+      - ligamentPcl
+      - ligamentMcl
+      - ligamentLcl
+      - patellarTracking
+      - effusionPresent
+      - crepitusPresent
+      - weightBearingXrayPerformed
+      - mriPerformed
+      - mriFindings
+      - ctPerformed
+      - ctIndication
+      - physiotherapyTried
+      - weightManagementAdviceGiven
+      - injectionGiven
+      - injectionType
+      - injectionResponse
+      - nsaidAnalgesicTrial
+      - nsaidAnalgesicResponse
+      - walkingAidTrial
+      - conservativeMeasuresExhausted
+      - diabetesControlled
+      - cardiacDisease
+      - bleedingDisorderOrAnticoagulant
+      - smokingStatus
+      - generalFitnessNote
+      - fbcDone
+      - renalFunctionDone
+      - clottingDone
+      - ecgDone
+      - mrsaScreenDone
+      - urinalysisDone
+      - risksBenefitsDiscussed
+      - realisticExpectationsDiscussed
+      - patientDecisionAidGiven
+      - interpreterRequired
+      - planRecommendation
+      - responsibleSurgeon
     KneeReplacementSurgeryEvaluationGrade:
       type: object
       properties:
@@ -2169,6 +2939,104 @@ components:
       - gradedAt
       description: Computed and signed-off grading result for one knee replacement surgery evaluation.
         Stores both the engine-computed values and the clinician-final values with an override reason.
+    KneeReplacementSurgeryEvaluationGradeCreate:
+      type: object
+      description: Writable fields to create or replace a KneeReplacementSurgeryEvaluationGrade (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        kneeReplacementSurgeryEvaluationId:
+          type: string
+          format: uuid
+          description: Foreign key to the knee_replacement_surgery_evaluation table, unique because grading
+            is one-to-one with the evaluation.
+        oksTotal:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Oxford Knee Score total, 0 to 48, being the sum of the twelve item scores. 48 is
+            the best possible outcome.
+        computedOksCategory:
+          type: string
+          enum:
+          - severe
+          - moderate
+          - mild-to-moderate
+          - satisfactory
+          - ''
+          description: 'Oxford Knee Score category computed by the engine: severe (0-19), moderate (20-29),
+            mild-to-moderate (30-39), or satisfactory (40-48).'
+        finalOksCategory:
+          type: string
+          enum:
+          - severe
+          - moderate
+          - mild-to-moderate
+          - satisfactory
+          - ''
+          description: Oxford Knee Score category signed off by the clinician, which may equal or differ
+            from the computed value.
+        maxKellgrenLawrenceGrade:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Highest Kellgren-Lawrence radiographic grade across the medial, lateral, and patellofemoral
+            compartments, 0 to 4.
+        computedCandidacy:
+          type: string
+          enum:
+          - strong-candidate
+          - candidate
+          - continue-conservative
+          - not-indicated
+          - mdt-review
+          - ''
+          description: 'Surgical candidacy recommendation computed by the engine: strong-candidate, candidate,
+            continue-conservative, not-indicated, or mdt-review.'
+        finalCandidacy:
+          type: string
+          enum:
+          - strong-candidate
+          - candidate
+          - continue-conservative
+          - not-indicated
+          - mdt-review
+          - ''
+          description: Surgical candidacy recommendation signed off by the clinician, which may equal
+            or differ from the computed value.
+        overrideReason:
+          type: string
+          maxLength: 500
+          description: Reason the clinician set a final candidacy differently from the computed value,
+            mandatory when they differ.
+        clinicianNotes:
+          type: string
+          description: Free-text clinician summary notes.
+        signedByName:
+          type: string
+          maxLength: 255
+          description: Name of the clinician who signed the evaluation.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of the clinician electronic signature.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
+      required:
+      - kneeReplacementSurgeryEvaluationId
+      - computedOksCategory
+      - finalOksCategory
+      - computedCandidacy
+      - finalCandidacy
+      - overrideReason
+      - clinicianNotes
+      - signedByName
+      - gradedAt
     KneeReplacementSurgeryEvaluationGradeFlag:
       type: object
       properties:
@@ -2232,6 +3100,765 @@ components:
       - suggestedAction
       description: Safety-critical flags that fire independently of the OKS score and the clinician candidacy
         override, with a priority and a suggested action for the joint-replacement multidisciplinary team.
+    KneeReplacementSurgeryEvaluationGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a KneeReplacementSurgeryEvaluationGradeFlag (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        kneeReplacementSurgeryEvaluationGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent knee_replacement_surgery_evaluation_grade table.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier, such as F-FIXED-FLEXION-DEFORMITY-001.
+        category:
+          type: string
+          enum:
+          - conservative-treatment-not-exhausted
+          - high-bmi-surgical-risk
+          - pre-op-bloods-incomplete
+          - fixed-flexion-deformity
+          - bilateral-symptomatic
+          - paediatric
+          - other
+          - ''
+          description: Flag category, such as conservative-treatment-not-exhausted or high-bmi-surgical-risk.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, or high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action, such as "complete the pre-operative bloods checklist
+            before listing for surgery".
+      required:
+      - kneeReplacementSurgeryEvaluationGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    KneeReplacementSurgeryEvaluationGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a KneeReplacementSurgeryEvaluationGradeFlag (omitted
+        fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        kneeReplacementSurgeryEvaluationGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent knee_replacement_surgery_evaluation_grade table.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier, such as F-FIXED-FLEXION-DEFORMITY-001.
+        category:
+          type: string
+          enum:
+          - conservative-treatment-not-exhausted
+          - high-bmi-surgical-risk
+          - pre-op-bloods-incomplete
+          - fixed-flexion-deformity
+          - bilateral-symptomatic
+          - paediatric
+          - other
+          - ''
+          description: Flag category, such as conservative-treatment-not-exhausted or high-bmi-surgical-risk.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, or high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action, such as "complete the pre-operative bloods checklist
+            before listing for surgery".
+    KneeReplacementSurgeryEvaluationGradePatch:
+      type: object
+      description: Partial merge-patch fields for a KneeReplacementSurgeryEvaluationGrade (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        kneeReplacementSurgeryEvaluationId:
+          type: string
+          format: uuid
+          description: Foreign key to the knee_replacement_surgery_evaluation table, unique because grading
+            is one-to-one with the evaluation.
+        oksTotal:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Oxford Knee Score total, 0 to 48, being the sum of the twelve item scores. 48 is
+            the best possible outcome.
+        computedOksCategory:
+          type: string
+          enum:
+          - severe
+          - moderate
+          - mild-to-moderate
+          - satisfactory
+          - ''
+          description: 'Oxford Knee Score category computed by the engine: severe (0-19), moderate (20-29),
+            mild-to-moderate (30-39), or satisfactory (40-48).'
+        finalOksCategory:
+          type: string
+          enum:
+          - severe
+          - moderate
+          - mild-to-moderate
+          - satisfactory
+          - ''
+          description: Oxford Knee Score category signed off by the clinician, which may equal or differ
+            from the computed value.
+        maxKellgrenLawrenceGrade:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Highest Kellgren-Lawrence radiographic grade across the medial, lateral, and patellofemoral
+            compartments, 0 to 4.
+        computedCandidacy:
+          type: string
+          enum:
+          - strong-candidate
+          - candidate
+          - continue-conservative
+          - not-indicated
+          - mdt-review
+          - ''
+          description: 'Surgical candidacy recommendation computed by the engine: strong-candidate, candidate,
+            continue-conservative, not-indicated, or mdt-review.'
+        finalCandidacy:
+          type: string
+          enum:
+          - strong-candidate
+          - candidate
+          - continue-conservative
+          - not-indicated
+          - mdt-review
+          - ''
+          description: Surgical candidacy recommendation signed off by the clinician, which may equal
+            or differ from the computed value.
+        overrideReason:
+          type: string
+          maxLength: 500
+          description: Reason the clinician set a final candidacy differently from the computed value,
+            mandatory when they differ.
+        clinicianNotes:
+          type: string
+          description: Free-text clinician summary notes.
+        signedByName:
+          type: string
+          maxLength: 255
+          description: Name of the clinician who signed the evaluation.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of the clinician electronic signature.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
+    KneeReplacementSurgeryEvaluationPatch:
+      type: object
+      description: Partial merge-patch fields for a KneeReplacementSurgeryEvaluation (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient table.
+        clinicianId:
+          type: string
+          format: uuid
+          description: Foreign key to the clinician table.
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - reviewed
+          - urgent
+          description: 'Evaluation lifecycle status: draft, submitted, reviewed, or urgent.'
+        siteName:
+          type: string
+          maxLength: 255
+          description: Site or clinic name where the evaluation took place.
+        assessmentDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the evaluation was carried out.
+        assessmentTime:
+          type:
+          - string
+          - 'null'
+          format: time
+          description: Time the evaluation was carried out.
+        kneeSide:
+          type: string
+          enum:
+          - left
+          - right
+          - bilateral
+          - ''
+          description: 'Affected knee: left, right, or bilateral. Bilateral drives the bilateral-symptomatic
+            safety flag.'
+        symptomDurationMonths:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Duration of knee symptoms in months.
+        painAtRest0To10:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Pain severity at rest, 0 (none) to 10 (worst possible).
+        painOnActivity0To10:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Pain severity on activity, 0 (none) to 10 (worst possible).
+        nightPain:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether pain wakes the patient at night.
+        priorKneeSurgery:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has had prior surgery to the affected knee.
+        priorKneeSurgeryType:
+          type: string
+          enum:
+          - arthroscopy
+          - ligament-repair
+          - previous-partial-replacement
+          - other
+          - ''
+          description: 'Type of prior knee surgery: arthroscopy, ligament repair, previous partial replacement,
+            or other.'
+        priorKneeSurgeryDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of the most recent prior knee surgery.
+        priorInjury:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has had a prior injury to the affected knee.
+        priorInjuryDetail:
+          type: string
+          description: Free-text description of the prior knee injury.
+        oksPainSeverity:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Oxford Knee Score item 1: usual knee pain severity, 0 (worst) to 4 (best).'
+        oksWashingAndDrying:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Oxford Knee Score item 2: difficulty washing and drying, 0 (worst) to 4 (best).'
+        oksTransport:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Oxford Knee Score item 3: difficulty getting in or out of a car, or using public
+            transport, 0 (worst) to 4 (best).'
+        oksWalkingDistance:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Oxford Knee Score item 4: walking distance before knee pain becomes severe, 0
+            (worst) to 4 (best).'
+        oksStandingFromChair:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Oxford Knee Score item 5: how painful it is to stand up from a chair after a meal
+            because of your knee, 0 (worst) to 4 (best).'
+        oksLimping:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Oxford Knee Score item 6: limping when walking, 0 (worst) to 4 (best).'
+        oksKneeling:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Oxford Knee Score item 7: difficulty kneeling, 0 (worst) to 4 (best).'
+        oksNightPainFrequency:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Oxford Knee Score item 8: night pain frequency, 0 (worst) to 4 (best).'
+        oksPainInterferingWithWork:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Oxford Knee Score item 9: pain interfering with usual work (including housework),
+            0 (worst) to 4 (best).'
+        oksGivingWay:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Oxford Knee Score item 10: feeling the knee might suddenly "give way" or let the
+            patient down, 0 (worst) to 4 (best).'
+        oksShopping:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Oxford Knee Score item 11: ability to do the household shopping alone, 0 (worst)
+            to 4 (best).'
+        oksStairs:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Oxford Knee Score item 12: ability to walk down a flight of stairs, 0 (worst)
+            to 4 (best).'
+        walkingDistanceBeforePain:
+          type: string
+          enum:
+          - unlimited
+          - over-1km
+          - 100m-to-1km
+          - under-100m
+          - housebound
+          - ''
+          description: 'Walking distance before pain: unlimited, over 1km, 100m to 1km, under 100m, or
+            housebound.'
+        stairClimbingAbility:
+          type: string
+          enum:
+          - normal
+          - with-rail
+          - one-step-at-a-time
+          - unable
+          - ''
+          description: 'Stair-climbing ability: normal, with a rail, one step at a time, or unable.'
+        standFromChairUnaided:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient can stand from a chair unaided.
+        walkingAid:
+          type: string
+          enum:
+          - none
+          - stick
+          - frame
+          - wheelchair
+          - ''
+          description: 'Walking aid in use: none, stick, frame, or wheelchair.'
+        flexionDegrees:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Active knee flexion in degrees, measured on examination.
+        extensionDeficitDegrees:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Extension deficit in degrees; 0 indicates full extension.
+        fixedFlexionDeformityPresent:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a fixed flexion deformity is present on examination.
+        fixedFlexionDeformityDegrees:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Fixed flexion deformity in degrees; above 15 degrees fires the fixed-flexion-deformity
+            safety flag because it affects surgical planning.
+        coronalDeformityType:
+          type: string
+          enum:
+          - none
+          - varus
+          - valgus
+          - ''
+          description: 'Coronal-plane deformity type: none, varus (bow-legged), or valgus (knock-kneed).'
+        coronalDeformitySeverity:
+          type: string
+          enum:
+          - none
+          - mild
+          - moderate
+          - severe
+          - ''
+          description: 'Coronal-plane deformity severity: none, mild, moderate, or severe.'
+        ligamentAcl:
+          type: string
+          enum:
+          - stable
+          - lax
+          - ''
+          description: 'Anterior cruciate ligament stability on examination: stable or lax.'
+        ligamentPcl:
+          type: string
+          enum:
+          - stable
+          - lax
+          - ''
+          description: 'Posterior cruciate ligament stability on examination: stable or lax.'
+        ligamentMcl:
+          type: string
+          enum:
+          - stable
+          - lax
+          - ''
+          description: 'Medial collateral ligament stability on examination: stable or lax.'
+        ligamentLcl:
+          type: string
+          enum:
+          - stable
+          - lax
+          - ''
+          description: 'Lateral collateral ligament stability on examination: stable or lax.'
+        patellarTracking:
+          type: string
+          enum:
+          - normal
+          - maltracking
+          - ''
+          description: 'Patellar tracking on examination: normal or maltracking.'
+        quadricepsStrengthMrc:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Quadriceps strength on the Medical Research Council (MRC) 0 to 5 scale.
+        effusionPresent:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a joint effusion is present on examination.
+        crepitusPresent:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether crepitus is present on examination.
+        weightBearingXrayPerformed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a weight-bearing X-ray of the knee has been performed.
+        kellgrenLawrenceGradeMedial:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Kellgren-Lawrence radiographic osteoarthritis grade of the medial compartment,
+            0 to 4.
+        kellgrenLawrenceGradeLateral:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Kellgren-Lawrence radiographic osteoarthritis grade of the lateral compartment,
+            0 to 4.
+        kellgrenLawrenceGradePatellofemoral:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Kellgren-Lawrence radiographic osteoarthritis grade of the patellofemoral compartment,
+            0 to 4.
+        mriPerformed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether an MRI scan has been performed.
+        mriFindings:
+          type: string
+          description: Free-text summary of MRI findings.
+        ctPerformed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a CT scan has been performed.
+        ctIndication:
+          type: string
+          enum:
+          - robotic-assisted-planning
+          - bone-loss-assessment
+          - other
+          - ''
+          description: 'Indication for the CT scan: robotic-assisted surgical planning, bone-loss assessment,
+            or other.'
+        physiotherapyTried:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether physiotherapy has been tried as a conservative measure.
+        physiotherapyDurationWeeks:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Duration of physiotherapy in weeks.
+        weightManagementAdviceGiven:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether weight-management advice has been given as a conservative measure.
+        injectionGiven:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether an intra-articular injection (corticosteroid or hyaluronic acid) has been
+            given.
+        injectionType:
+          type: string
+          enum:
+          - corticosteroid
+          - hyaluronic-acid
+          - both
+          - other
+          - ''
+          description: 'Type of intra-articular injection given: corticosteroid, hyaluronic acid, both,
+            or other.'
+        injectionCount:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of intra-articular injections given.
+        injectionResponse:
+          type: string
+          enum:
+          - good
+          - partial
+          - none
+          - ''
+          description: 'Response to the intra-articular injection: good, partial, or none.'
+        nsaidAnalgesicTrial:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether an NSAID or analgesic trial has been undertaken as a conservative measure.
+        nsaidAnalgesicResponse:
+          type: string
+          enum:
+          - good
+          - partial
+          - none
+          - ''
+          description: 'Response to the NSAID or analgesic trial: good, partial, or none.'
+        walkingAidTrial:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a walking-aid trial has been undertaken as a conservative measure.
+        conservativeMeasuresExhausted:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether all appropriate conservative measures have been exhausted. Drives the computed-candidacy
+            recommendation and the conservative-treatment-not-exhausted safety flag.
+        diabetesControlled:
+          type: string
+          enum:
+          - not-diabetic
+          - well-controlled
+          - poorly-controlled
+          - ''
+          description: 'Diabetes control status: not diabetic, well controlled, or poorly controlled.'
+        cardiacDisease:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether cardiac disease is present.
+        bleedingDisorderOrAnticoagulant:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a bleeding disorder is present or the patient is taking an anticoagulant.
+        smokingStatus:
+          type: string
+          enum:
+          - never
+          - ex-smoker
+          - current
+          - ''
+          description: 'Smoking status: never, ex-smoker, or current.'
+        generalFitnessNote:
+          type: string
+          description: Free-text general-fitness note. This is a high-level screen only; it does not grade
+            ASA physical status, which belongs to the ASA-grading pre-operative sibling forms.
+        fbcDone:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a full blood count (FBC) has been done.
+        renalFunctionDone:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether renal function tests have been done.
+        clottingDone:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether clotting or INR tests have been done.
+        ecgDone:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether an electrocardiogram (ECG) has been done.
+        mrsaScreenDone:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether an MRSA screen has been done.
+        urinalysisDone:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether urinalysis has been done.
+        risksBenefitsDiscussed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the risks and benefits of surgery have been discussed with the patient.
+        realisticExpectationsDiscussed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether realistic expectations of surgical outcome have been discussed with the
+            patient.
+        patientDecisionAidGiven:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a patient decision aid has been given.
+        interpreterRequired:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether an interpreter was required for the shared decision-making discussion.
+        planRecommendation:
+          type: string
+          enum:
+          - total-knee-replacement
+          - partial-knee-replacement
+          - continue-conservative-management
+          - mdt-review
+          - not-currently-a-candidate
+          - ''
+          description: 'Clinician recommendation: total knee replacement, partial knee replacement, continue
+            conservative management, MDT review, or not currently a candidate.'
+        targetListDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Target date to add the patient to the surgical waiting list, if applicable.
+        responsibleSurgeon:
+          type: string
+          maxLength: 255
+          description: Name of the surgeon responsible for the operation, if a surgical recommendation
+            is made.
     Patient:
       type: object
       properties:
@@ -2328,6 +3955,169 @@ components:
       - name
       - sex
       description: Patient.
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Name.
+        birthDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Birth date, such as for calculating age and for the paediatric safety flag.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - prefer-not-to-say
+          - ''
+          description: Sex.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating body mass index (BMI).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight measurement in kg, such as for calculating body mass index (BMI).
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement, i.e. weight in kg divided by the square of height
+            in metres, such as for the high-bmi-surgical-risk safety flag at BMI 40 or above.
+        preferredLanguage:
+          type:
+          - string
+          - 'null'
+          description: Preferred language, such as for deciding whether an interpreter is required.
+      required:
+      - name
+      - sex
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Name.
+        birthDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Birth date, such as for calculating age and for the paediatric safety flag.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - prefer-not-to-say
+          - ''
+          description: Sex.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating body mass index (BMI).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight measurement in kg, such as for calculating body mass index (BMI).
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement, i.e. weight in kg divided by the square of height
+            in metres, such as for the high-bmi-surgical-risk safety flag at BMI 40 or above.
+        preferredLanguage:
+          type:
+          - string
+          - 'null'
+          description: Preferred language, such as for deciding whether an interpreter is required.
     Problem:
       type: object
       description: RFC 9457 problem details

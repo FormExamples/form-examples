@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradeCreate"
       responses:
         "200":
           description: The newly created Grade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradePatch"
       responses:
         "200":
           description: The updated Grade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradeCreate"
       responses:
         "200":
           description: The updated Grade
@@ -347,3 +347,74 @@ components:
         - overall_risk_level
         - graded_at
       description: "Computed organ donation eligibility grading result. Eligibility: suitable, conditionally-suitable, unsuitable. Risk: low, moderate, high, critical. One-to-one child of assessment."
+    GradeCreate:
+      type: object
+      description: Writable fields to create or replace a Grade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        eligibility:
+          type: string
+          enum:
+            - suitable
+            - conditionally-suitable
+            - unsuitable
+            - ""
+          description: "Donor eligibility: suitable, conditionally-suitable, unsuitable, or empty."
+        overall_risk_level:
+          type: string
+          enum:
+            - low
+            - moderate
+            - high
+            - critical
+            - ""
+          description: "Overall donor risk level: low, moderate, high, critical, or empty."
+        donor_risk_index:
+          type: [number, 'null']
+          format: double
+          description: Optional externally supplied donor risk index. The example engines leave this field unset.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the grading was computed.
+      required:
+        - assessment_id
+        - eligibility
+        - overall_risk_level
+        - graded_at
+    GradePatch:
+      type: object
+      description: Partial merge-patch fields for a Grade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        eligibility:
+          type: string
+          enum:
+            - suitable
+            - conditionally-suitable
+            - unsuitable
+            - ""
+          description: "Donor eligibility: suitable, conditionally-suitable, unsuitable, or empty."
+        overall_risk_level:
+          type: string
+          enum:
+            - low
+            - moderate
+            - high
+            - critical
+            - ""
+          description: "Overall donor risk level: low, moderate, high, critical, or empty."
+        donor_risk_index:
+          type: [number, 'null']
+          format: double
+          description: Optional externally supplied donor risk index. The example engines leave this field unset.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the grading was computed.

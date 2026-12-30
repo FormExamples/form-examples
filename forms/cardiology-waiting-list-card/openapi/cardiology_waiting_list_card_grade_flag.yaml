@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CardiologyWaitingListCardGradeFlag"
+              $ref: "#/components/schemas/CardiologyWaitingListCardGradeFlagCreate"
       responses:
         "200":
           description: The newly created CardiologyWaitingListCardGradeFlag
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CardiologyWaitingListCardGradeFlag"
+              $ref: "#/components/schemas/CardiologyWaitingListCardGradeFlagPatch"
       responses:
         "200":
           description: The updated CardiologyWaitingListCardGradeFlag
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CardiologyWaitingListCardGradeFlag"
+              $ref: "#/components/schemas/CardiologyWaitingListCardGradeFlagCreate"
       responses:
         "200":
           description: The updated CardiologyWaitingListCardGradeFlag
@@ -358,3 +358,94 @@ components:
         - description
         - suggested_action
       description: Safety / operational flags that fire independently of the Waiting Time Status, with priority and a suggested action for the booking team.
+    CardiologyWaitingListCardGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a CardiologyWaitingListCardGradeFlag (server-managed id, created_at, and updated_at omitted).
+      properties:
+        cardiology_waiting_list_card_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade row.
+        flag_id:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-BREACH-RISK-001).
+        category:
+          type: string
+          enum:
+            - breach-risk
+            - long-waiter-52-week
+            - priority-1-escalation
+            - two-week-wait-cancer
+            - missing-appointment
+            - accessibility-unmet
+            - interpreter-required
+            - contact-details-missing
+            - other
+            - ""
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Priority: low, medium, high."
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: "Suggested action (e.g. \"contact patient to confirm next appointment\")."
+      required:
+        - cardiology_waiting_list_card_grade_id
+        - flag_id
+        - category
+        - priority
+        - description
+        - suggested_action
+    CardiologyWaitingListCardGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a CardiologyWaitingListCardGradeFlag (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        cardiology_waiting_list_card_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade row.
+        flag_id:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-BREACH-RISK-001).
+        category:
+          type: string
+          enum:
+            - breach-risk
+            - long-waiter-52-week
+            - priority-1-escalation
+            - two-week-wait-cancer
+            - missing-appointment
+            - accessibility-unmet
+            - interpreter-required
+            - contact-details-missing
+            - other
+            - ""
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Priority: low, medium, high."
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: "Suggested action (e.g. \"contact patient to confirm next appointment\")."

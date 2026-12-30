@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ColumbiaSuicideSeverityRatingScaleGradeFlag'
+              $ref: '#/components/schemas/ColumbiaSuicideSeverityRatingScaleGradeFlagCreate'
       responses:
         '200':
           description: The newly created ColumbiaSuicideSeverityRatingScaleGradeFlag
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ColumbiaSuicideSeverityRatingScaleGradeFlag'
+              $ref: '#/components/schemas/ColumbiaSuicideSeverityRatingScaleGradeFlagPatch'
       responses:
         '200':
           description: The updated ColumbiaSuicideSeverityRatingScaleGradeFlag
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ColumbiaSuicideSeverityRatingScaleGradeFlag'
+              $ref: '#/components/schemas/ColumbiaSuicideSeverityRatingScaleGradeFlagCreate'
       responses:
         '200':
           description: The updated ColumbiaSuicideSeverityRatingScaleGradeFlag
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ColumbiaSuicideSeverityRatingScaleGradeRule'
+              $ref: '#/components/schemas/ColumbiaSuicideSeverityRatingScaleGradeRuleCreate'
       responses:
         '200':
           description: The newly created ColumbiaSuicideSeverityRatingScaleGradeRule
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ColumbiaSuicideSeverityRatingScaleGradeRule'
+              $ref: '#/components/schemas/ColumbiaSuicideSeverityRatingScaleGradeRulePatch'
       responses:
         '200':
           description: The updated ColumbiaSuicideSeverityRatingScaleGradeRule
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ColumbiaSuicideSeverityRatingScaleGradeRule'
+              $ref: '#/components/schemas/ColumbiaSuicideSeverityRatingScaleGradeRuleCreate'
       responses:
         '200':
           description: The updated ColumbiaSuicideSeverityRatingScaleGradeRule
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ColumbiaSuicideSeverityRatingScaleGrade'
+              $ref: '#/components/schemas/ColumbiaSuicideSeverityRatingScaleGradeCreate'
       responses:
         '200':
           description: The newly created ColumbiaSuicideSeverityRatingScaleGrade
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ColumbiaSuicideSeverityRatingScaleGrade'
+              $ref: '#/components/schemas/ColumbiaSuicideSeverityRatingScaleGradePatch'
       responses:
         '200':
           description: The updated ColumbiaSuicideSeverityRatingScaleGrade
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ColumbiaSuicideSeverityRatingScaleGrade'
+              $ref: '#/components/schemas/ColumbiaSuicideSeverityRatingScaleGradeCreate'
       responses:
         '200':
           description: The updated ColumbiaSuicideSeverityRatingScaleGrade
@@ -1113,7 +1113,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ColumbiaSuicideSeverityRatingScale'
+              $ref: '#/components/schemas/ColumbiaSuicideSeverityRatingScaleCreate'
       responses:
         '200':
           description: The newly created ColumbiaSuicideSeverityRatingScale
@@ -1197,7 +1197,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ColumbiaSuicideSeverityRatingScale'
+              $ref: '#/components/schemas/ColumbiaSuicideSeverityRatingScalePatch'
       responses:
         '200':
           description: The updated ColumbiaSuicideSeverityRatingScale
@@ -1244,7 +1244,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ColumbiaSuicideSeverityRatingScale'
+              $ref: '#/components/schemas/ColumbiaSuicideSeverityRatingScaleCreate'
       responses:
         '200':
           description: The updated ColumbiaSuicideSeverityRatingScale
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -1656,6 +1656,127 @@ components:
       - registrationNumber
       description: Clinician identifying information for the member of staff who performed the C-SSRS
         suicide-risk assessment.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Clinician full name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - clinician
+          - nurse
+          - mental-health-practitioner
+          - crisis-worker
+          - other
+          - ''
+          description: 'Assessing role: clinician, nurse, mental-health-practitioner, crisis-worker, or
+            other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Clinician full name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - clinician
+          - nurse
+          - mental-health-practitioner
+          - crisis-worker
+          - other
+          - ''
+          description: 'Assessing role: clinician, nurse, mental-health-practitioner, crisis-worker, or
+            other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
     ColumbiaSuicideSeverityRatingScale:
       type: object
       properties:
@@ -1941,6 +2062,276 @@ components:
       description: 'Main C-SSRS assessment record: context, patient identification, the five ordinal ideation
         items, optional ideation-intensity sub-items, categorical behaviour items with recency, and lethality
         and means inputs.'
+    ColumbiaSuicideSeverityRatingScaleCreate:
+      type: object
+      description: Writable fields to create or replace a ColumbiaSuicideSeverityRatingScale (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being assessed (delete restricted).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the assessing clinician (optional; delete restricted).
+        clinicianName:
+          type: string
+          maxLength: 255
+          description: Name of the assessing clinician as recorded on the assessment.
+        clinicianRole:
+          type: string
+          enum:
+          - clinician
+          - nurse
+          - mental-health-practitioner
+          - crisis-worker
+          - other
+          - ''
+          description: 'Role of the assessing clinician: clinician, nurse, mental-health-practitioner,
+            crisis-worker, or other.'
+        assessedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the assessment was performed.
+        careSetting:
+          type: string
+          enum:
+          - mental-health
+          - emergency-department
+          - primary-care
+          - crisis-service
+          - inpatient
+          - other
+          - ''
+          description: 'Care setting: mental-health, emergency-department, primary-care, crisis-service,
+            inpatient, or other.'
+        scaleVersion:
+          type: string
+          enum:
+          - screener
+          - full
+          - ''
+          description: 'C-SSRS version used: screener (triage) or full (clinical).'
+        reasonForAssessment:
+          type: string
+          description: Free-text trigger or reason for performing the screen.
+        patientIdentifier:
+          type: string
+          maxLength: 100
+          description: Local patient identifier as recorded on the assessment.
+        ageBand:
+          type: string
+          enum:
+          - adolescent
+          - adult
+          - ''
+          description: 'Age band: adolescent or adult.'
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Patient sex recorded for the assessment: female, male, intersex, or unknown.'
+        wishToBeDead:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Ideation Q1 (level 1) — passive wish to be dead (yes/no).
+        nonSpecificActiveThoughts:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Ideation Q2 (level 2) — non-specific active suicidal thoughts, no method, intent,
+            or plan (yes/no).
+        activeIdeationMethods:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Ideation Q3 (level 3) — active ideation with any methods but no specific plan or
+            intent (yes/no).
+        activeIdeationIntent:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Ideation Q4 (level 4) — active ideation with some intent to act, without a fully
+            worked-out plan (yes/no).
+        activeIdeationPlan:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Ideation Q5 (level 5) — active ideation with a specific plan and intent to act
+            (yes/no).
+        ideationTimeframe:
+          type: string
+          enum:
+          - past-month
+          - lifetime-worst
+          - ''
+          description: 'Reference timeframe for the ideation items: past-month or lifetime-worst.'
+        ideationFrequency:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Ideation-intensity sub-item (0-5) — frequency of the most severe ideation; full
+            version only.
+        ideationDuration:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Ideation-intensity sub-item (0-5) — duration of the most severe ideation; full
+            version only.
+        ideationControllability:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Ideation-intensity sub-item (0-5) — controllability of the most severe ideation;
+            full version only.
+        ideationDeterrents:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Ideation-intensity sub-item (0-5) — deterrents against acting on the ideation;
+            full version only.
+        ideationReasons:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Ideation-intensity sub-item (0-5) — reasons for the ideation; full version only.
+        actualAttempt:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Suicidal behaviour — actual attempt, a potentially self-injurious act with at least
+            some intent to die (yes/no).
+        interruptedAttempt:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Suicidal behaviour — interrupted attempt, stopped by an outside circumstance before
+            self-harm begins (yes/no).
+        abortedAttempt:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Suicidal behaviour — aborted or self-interrupted attempt, the person stops before
+            beginning the act (yes/no).
+        preparatoryActs:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Suicidal behaviour — preparatory acts or behaviour, e.g. acquiring means or writing
+            a note (yes/no).
+        nonSuicidalSelfInjury:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Non-suicidal self-injury (NSSI) — self-injury without intent to die; tracked separately
+            and does not count as suicidal behaviour (yes/no).
+        behaviourRecency:
+          type: string
+          enum:
+          - within-3-months
+          - over-3-months
+          - ''
+          description: 'Recency of the most recent suicidal behaviour: within-3-months or over-3-months
+            (lifetime).'
+        lifetimeAttemptCount:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Total number of lifetime actual attempts.
+        mostRecentAttemptDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of the most recent actual attempt.
+        actualLethality:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Actual lethality / medical damage of the most recent actual attempt, ordinal 0-5
+            (0 = no physical damage, 5 = death).
+        potentialLethality:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Potential lethality, ordinal 0-2, coded only when actual lethality is 0.
+        accessToLethalMeans:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - unknown
+          - ''
+          description: 'Access to lethal means: yes, no, or unknown.'
+        protectiveFactors:
+          type: string
+          description: Free-text note describing protective factors.
+        clinicalNote:
+          type: string
+          description: Free-text clinical note recorded with the assessment.
+      required:
+      - patientId
+      - clinicianName
+      - clinicianRole
+      - careSetting
+      - scaleVersion
+      - reasonForAssessment
+      - patientIdentifier
+      - ageBand
+      - sex
+      - wishToBeDead
+      - nonSpecificActiveThoughts
+      - activeIdeationMethods
+      - activeIdeationIntent
+      - activeIdeationPlan
+      - ideationTimeframe
+      - actualAttempt
+      - interruptedAttempt
+      - abortedAttempt
+      - preparatoryActs
+      - nonSuicidalSelfInjury
+      - behaviourRecency
+      - accessToLethalMeans
+      - protectiveFactors
+      - clinicalNote
     ColumbiaSuicideSeverityRatingScaleGrade:
       type: object
       properties:
@@ -2014,6 +2405,64 @@ components:
       description: 'Computed C-SSRS risk classification result: derived ideation level (0-5), behaviour-present
         and recent-behaviour flags, Low / Moderate / High risk tier, positive-features summary, and management
         recommendation.'
+    ColumbiaSuicideSeverityRatingScaleGradeCreate:
+      type: object
+      description: Writable fields to create or replace a ColumbiaSuicideSeverityRatingScaleGrade (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        columbiaSuicideSeverityRatingScaleId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        ideationLevel:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Derived ordinal ideation level 0-5: the highest affirmative ideation item (0 when
+            none present).'
+        anyBehaviour:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether any suicidal behaviour is present (actual, interrupted, aborted attempt,
+            or preparatory acts; NSSI excluded).
+        recentBehaviour:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether suicidal behaviour is present and occurred within the past 3 months.
+        riskTier:
+          type: string
+          enum:
+          - low
+          - moderate
+          - high
+          - ''
+          description: 'Derived risk tier: low, moderate, or high.'
+        positiveFeatures:
+          type: string
+          description: Human-readable summary of the positive features (fired criteria) that drove the
+            risk tier.
+        managementRecommendation:
+          type: string
+          description: Proportionate management recommendation for the derived risk tier.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.
+      required:
+      - columbiaSuicideSeverityRatingScaleId
+      - anyBehaviour
+      - recentBehaviour
+      - riskTier
+      - positiveFeatures
+      - managementRecommendation
+      - gradedAt
     ColumbiaSuicideSeverityRatingScaleGradeFlag:
       type: object
       properties:
@@ -2080,6 +2529,153 @@ components:
       - suggestedAction
       description: Red-flag issues that fire independently of the risk tier, with priority and a suggested
         action for the clinical or crisis team.
+    ColumbiaSuicideSeverityRatingScaleGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a ColumbiaSuicideSeverityRatingScaleGradeFlag
+        (server-managed id, created_at, and updated_at omitted).
+      properties:
+        columbiaSuicideSeverityRatingScaleGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-HIGH-RISK-CRISIS-RESPONSE-001).
+        category:
+          type: string
+          enum:
+          - high-risk-crisis-response
+          - active-plan-and-intent
+          - recent-attempt
+          - high-lethality-attempt
+          - access-to-means
+          - preparatory-acts
+          - non-suicidal-self-injury
+          - safety-plan-needed
+          - incomplete
+          - other
+          - ''
+          description: Flag category (see CHECK constraint for enumeration).
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical or crisis-response action (e.g. "arrange emergency mental-health
+            evaluation; do not leave the person alone").
+      required:
+      - columbiaSuicideSeverityRatingScaleGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    ColumbiaSuicideSeverityRatingScaleGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a ColumbiaSuicideSeverityRatingScaleGradeFlag (omitted
+        fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        columbiaSuicideSeverityRatingScaleGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-HIGH-RISK-CRISIS-RESPONSE-001).
+        category:
+          type: string
+          enum:
+          - high-risk-crisis-response
+          - active-plan-and-intent
+          - recent-attempt
+          - high-lethality-attempt
+          - access-to-means
+          - preparatory-acts
+          - non-suicidal-self-injury
+          - safety-plan-needed
+          - incomplete
+          - other
+          - ''
+          description: Flag category (see CHECK constraint for enumeration).
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical or crisis-response action (e.g. "arrange emergency mental-health
+            evaluation; do not leave the person alone").
+    ColumbiaSuicideSeverityRatingScaleGradePatch:
+      type: object
+      description: Partial merge-patch fields for a ColumbiaSuicideSeverityRatingScaleGrade (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        columbiaSuicideSeverityRatingScaleId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        ideationLevel:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Derived ordinal ideation level 0-5: the highest affirmative ideation item (0 when
+            none present).'
+        anyBehaviour:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether any suicidal behaviour is present (actual, interrupted, aborted attempt,
+            or preparatory acts; NSSI excluded).
+        recentBehaviour:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether suicidal behaviour is present and occurred within the past 3 months.
+        riskTier:
+          type: string
+          enum:
+          - low
+          - moderate
+          - high
+          - ''
+          description: 'Derived risk tier: low, moderate, or high.'
+        positiveFeatures:
+          type: string
+          description: Human-readable summary of the positive features (fired criteria) that drove the
+            risk tier.
+        managementRecommendation:
+          type: string
+          description: Proportionate management recommendation for the derived risk tier.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.
     ColumbiaSuicideSeverityRatingScaleGradeRule:
       type: object
       properties:
@@ -2140,6 +2736,336 @@ components:
       - description
       description: 'Audit trail of every classification rule that fired during C-SSRS risk-tier computation:
         dimension, contributed tier, category, and description.'
+    ColumbiaSuicideSeverityRatingScaleGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a ColumbiaSuicideSeverityRatingScaleGradeRule
+        (server-managed id, created_at, and updated_at omitted).
+      properties:
+        columbiaSuicideSeverityRatingScaleGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-IDEATION-LEVEL5-01).
+        dimension:
+          type: string
+          enum:
+          - ideation
+          - behaviour
+          - lethality
+          - means
+          - tier
+          description: 'Assessment dimension the rule belongs to: ideation, behaviour, lethality, means,
+            or tier.'
+        tier:
+          type: string
+          enum:
+          - low
+          - moderate
+          - high
+          - ''
+          description: 'Risk tier contributed by this rule: low, moderate, or high.'
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. ideation-level, recent-behaviour, high-lethality).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - columbiaSuicideSeverityRatingScaleGradeId
+      - ruleId
+      - dimension
+      - tier
+      - category
+      - description
+    ColumbiaSuicideSeverityRatingScaleGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a ColumbiaSuicideSeverityRatingScaleGradeRule (omitted
+        fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        columbiaSuicideSeverityRatingScaleGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-IDEATION-LEVEL5-01).
+        dimension:
+          type: string
+          enum:
+          - ideation
+          - behaviour
+          - lethality
+          - means
+          - tier
+          description: 'Assessment dimension the rule belongs to: ideation, behaviour, lethality, means,
+            or tier.'
+        tier:
+          type: string
+          enum:
+          - low
+          - moderate
+          - high
+          - ''
+          description: 'Risk tier contributed by this rule: low, moderate, or high.'
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. ideation-level, recent-behaviour, high-lethality).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    ColumbiaSuicideSeverityRatingScalePatch:
+      type: object
+      description: Partial merge-patch fields for a ColumbiaSuicideSeverityRatingScale (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being assessed (delete restricted).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the assessing clinician (optional; delete restricted).
+        clinicianName:
+          type: string
+          maxLength: 255
+          description: Name of the assessing clinician as recorded on the assessment.
+        clinicianRole:
+          type: string
+          enum:
+          - clinician
+          - nurse
+          - mental-health-practitioner
+          - crisis-worker
+          - other
+          - ''
+          description: 'Role of the assessing clinician: clinician, nurse, mental-health-practitioner,
+            crisis-worker, or other.'
+        assessedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the assessment was performed.
+        careSetting:
+          type: string
+          enum:
+          - mental-health
+          - emergency-department
+          - primary-care
+          - crisis-service
+          - inpatient
+          - other
+          - ''
+          description: 'Care setting: mental-health, emergency-department, primary-care, crisis-service,
+            inpatient, or other.'
+        scaleVersion:
+          type: string
+          enum:
+          - screener
+          - full
+          - ''
+          description: 'C-SSRS version used: screener (triage) or full (clinical).'
+        reasonForAssessment:
+          type: string
+          description: Free-text trigger or reason for performing the screen.
+        patientIdentifier:
+          type: string
+          maxLength: 100
+          description: Local patient identifier as recorded on the assessment.
+        ageBand:
+          type: string
+          enum:
+          - adolescent
+          - adult
+          - ''
+          description: 'Age band: adolescent or adult.'
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Patient sex recorded for the assessment: female, male, intersex, or unknown.'
+        wishToBeDead:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Ideation Q1 (level 1) — passive wish to be dead (yes/no).
+        nonSpecificActiveThoughts:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Ideation Q2 (level 2) — non-specific active suicidal thoughts, no method, intent,
+            or plan (yes/no).
+        activeIdeationMethods:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Ideation Q3 (level 3) — active ideation with any methods but no specific plan or
+            intent (yes/no).
+        activeIdeationIntent:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Ideation Q4 (level 4) — active ideation with some intent to act, without a fully
+            worked-out plan (yes/no).
+        activeIdeationPlan:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Ideation Q5 (level 5) — active ideation with a specific plan and intent to act
+            (yes/no).
+        ideationTimeframe:
+          type: string
+          enum:
+          - past-month
+          - lifetime-worst
+          - ''
+          description: 'Reference timeframe for the ideation items: past-month or lifetime-worst.'
+        ideationFrequency:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Ideation-intensity sub-item (0-5) — frequency of the most severe ideation; full
+            version only.
+        ideationDuration:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Ideation-intensity sub-item (0-5) — duration of the most severe ideation; full
+            version only.
+        ideationControllability:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Ideation-intensity sub-item (0-5) — controllability of the most severe ideation;
+            full version only.
+        ideationDeterrents:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Ideation-intensity sub-item (0-5) — deterrents against acting on the ideation;
+            full version only.
+        ideationReasons:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Ideation-intensity sub-item (0-5) — reasons for the ideation; full version only.
+        actualAttempt:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Suicidal behaviour — actual attempt, a potentially self-injurious act with at least
+            some intent to die (yes/no).
+        interruptedAttempt:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Suicidal behaviour — interrupted attempt, stopped by an outside circumstance before
+            self-harm begins (yes/no).
+        abortedAttempt:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Suicidal behaviour — aborted or self-interrupted attempt, the person stops before
+            beginning the act (yes/no).
+        preparatoryActs:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Suicidal behaviour — preparatory acts or behaviour, e.g. acquiring means or writing
+            a note (yes/no).
+        nonSuicidalSelfInjury:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Non-suicidal self-injury (NSSI) — self-injury without intent to die; tracked separately
+            and does not count as suicidal behaviour (yes/no).
+        behaviourRecency:
+          type: string
+          enum:
+          - within-3-months
+          - over-3-months
+          - ''
+          description: 'Recency of the most recent suicidal behaviour: within-3-months or over-3-months
+            (lifetime).'
+        lifetimeAttemptCount:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Total number of lifetime actual attempts.
+        mostRecentAttemptDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of the most recent actual attempt.
+        actualLethality:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Actual lethality / medical damage of the most recent actual attempt, ordinal 0-5
+            (0 = no physical damage, 5 = death).
+        potentialLethality:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Potential lethality, ordinal 0-2, coded only when actual lethality is 0.
+        accessToLethalMeans:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - unknown
+          - ''
+          description: 'Access to lethal means: yes, no, or unknown.'
+        protectiveFactors:
+          type: string
+          description: Free-text note describing protective factors.
+        clinicalNote:
+          type: string
+          description: Free-text clinical note recorded with the assessment.
     Patient:
       type: object
       properties:
@@ -2239,6 +3165,173 @@ components:
       - sex
       - allergiesSummary
       description: Patient demographic information used by the C-SSRS suicide-risk assessment record.
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
+      required:
+      - name
+      - birthDate
+      - sex
+      - allergiesSummary
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
     Problem:
       type: object
       description: RFC 9457 problem details

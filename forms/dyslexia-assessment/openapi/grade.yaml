@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradeCreate"
       responses:
         "200":
           description: The newly created Grade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradePatch"
       responses:
         "200":
           description: The updated Grade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradeCreate"
       responses:
         "200":
           description: The updated Grade
@@ -353,3 +353,85 @@ components:
         - overall_risk_level
         - graded_at
       description: "Computed dyslexia severity grading result. Severity: none (85-115), mild (70-84), moderate (55-69), severe (<55). One-to-one child of assessment."
+    GradeCreate:
+      type: object
+      description: Writable fields to create or replace a Grade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        severity_level:
+          type: string
+          enum:
+            - none
+            - mild
+            - moderate
+            - severe
+            - ""
+          description: "Dyslexia severity level: none, mild, moderate, severe, or empty."
+        lowest_domain_score:
+          type: [integer, 'null']
+          format: int32
+          description: The lowest standardised score across all assessed domains.
+        lowest_domain_name:
+          type: string
+          maxLength: 100
+          description: Name of the domain with the lowest standardised score.
+        overall_risk_level:
+          type: string
+          enum:
+            - low
+            - moderate
+            - high
+            - critical
+            - ""
+          description: "Overall risk level: low, moderate, high, critical, or empty."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the grading was computed.
+      required:
+        - assessment_id
+        - severity_level
+        - lowest_domain_name
+        - overall_risk_level
+        - graded_at
+    GradePatch:
+      type: object
+      description: Partial merge-patch fields for a Grade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        severity_level:
+          type: string
+          enum:
+            - none
+            - mild
+            - moderate
+            - severe
+            - ""
+          description: "Dyslexia severity level: none, mild, moderate, severe, or empty."
+        lowest_domain_score:
+          type: [integer, 'null']
+          format: int32
+          description: The lowest standardised score across all assessed domains.
+        lowest_domain_name:
+          type: string
+          maxLength: 100
+          description: Name of the domain with the lowest standardised score.
+        overall_risk_level:
+          type: string
+          enum:
+            - low
+            - moderate
+            - high
+            - critical
+            - ""
+          description: "Overall risk level: low, moderate, high, critical, or empty."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the grading was computed.

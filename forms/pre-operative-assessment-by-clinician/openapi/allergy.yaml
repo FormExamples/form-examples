@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Allergy"
+              $ref: "#/components/schemas/AllergyCreate"
       responses:
         "200":
           description: The newly created Allergy
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Allergy"
+              $ref: "#/components/schemas/AllergyPatch"
       responses:
         "200":
           description: The updated Allergy
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Allergy"
+              $ref: "#/components/schemas/AllergyCreate"
       responses:
         "200":
           description: The updated Allergy
@@ -330,3 +330,40 @@ components:
         - united_states_name
         - cosmetic_name
       description: Allergy
+    AllergyCreate:
+      type: object
+      description: Writable fields to create or replace a Allergy (server-managed id, created_at, and updated_at omitted).
+      properties:
+        scientific_name:
+          type: string
+          description: Scientific name of the allergen, following WHO/IUIS taxonomy (e.g. Betula pendula for birch pollen).
+        european_union_name:
+          type: string
+          description: European Union name of the allergen, following EU FSA major food allergen list (e.g. wheat).
+        united_states_name:
+          type: string
+          description: United States name of the allergen, following US FDA major food allergen list (e.g. wheat).
+        cosmetic_name:
+          type: string
+          description: Cosmetic name of the allergen, following cosmetic ingredient regulations (e.g. Limonene).
+      required:
+        - scientific_name
+        - european_union_name
+        - united_states_name
+        - cosmetic_name
+    AllergyPatch:
+      type: object
+      description: Partial merge-patch fields for a Allergy (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        scientific_name:
+          type: string
+          description: Scientific name of the allergen, following WHO/IUIS taxonomy (e.g. Betula pendula for birch pollen).
+        european_union_name:
+          type: string
+          description: European Union name of the allergen, following EU FSA major food allergen list (e.g. wheat).
+        united_states_name:
+          type: string
+          description: United States name of the allergen, following US FDA major food allergen list (e.g. wheat).
+        cosmetic_name:
+          type: string
+          description: Cosmetic name of the allergen, following cosmetic ingredient regulations (e.g. Limonene).

@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CasualtyCardMedication"
+              $ref: "#/components/schemas/CasualtyCardMedicationCreate"
       responses:
         "200":
           description: The newly created CasualtyCardMedication
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CasualtyCardMedication"
+              $ref: "#/components/schemas/CasualtyCardMedicationPatch"
       responses:
         "200":
           description: The updated CasualtyCardMedication
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CasualtyCardMedication"
+              $ref: "#/components/schemas/CasualtyCardMedicationCreate"
       responses:
         "200":
           description: The updated CasualtyCardMedication
@@ -336,3 +336,51 @@ components:
         - frequency
         - sort_order
       description: Many-to-one with casualty_card. Each row is one current medication the patient takes.
+    CasualtyCardMedicationCreate:
+      type: object
+      description: Writable fields to create or replace a CasualtyCardMedication (server-managed id, created_at, and updated_at omitted).
+      properties:
+        casualty_card_id:
+          type: string
+          format: uuid
+          description: FK to casualty_card. One casualty card may have many medications.
+        name:
+          type: string
+          description: Medication name (e.g. Metformin, Warfarin).
+        dose:
+          type: string
+          description: Dose (e.g. 500mg, 5mg).
+        frequency:
+          type: string
+          description: Frequency (e.g. once daily, twice daily, PRN).
+        sort_order:
+          type: integer
+          format: int32
+          description: Display ordering for consistent list rendering.
+      required:
+        - casualty_card_id
+        - name
+        - dose
+        - frequency
+        - sort_order
+    CasualtyCardMedicationPatch:
+      type: object
+      description: Partial merge-patch fields for a CasualtyCardMedication (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        casualty_card_id:
+          type: string
+          format: uuid
+          description: FK to casualty_card. One casualty card may have many medications.
+        name:
+          type: string
+          description: Medication name (e.g. Metformin, Warfarin).
+        dose:
+          type: string
+          description: Dose (e.g. 500mg, 5mg).
+        frequency:
+          type: string
+          description: Frequency (e.g. once daily, twice daily, PRN).
+        sort_order:
+          type: integer
+          format: int32
+          description: Display ordering for consistent list rendering.

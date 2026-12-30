@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MicrobiologyCultureTestRequest"
+              $ref: "#/components/schemas/MicrobiologyCultureTestRequestCreate"
       responses:
         "200":
           description: The newly created MicrobiologyCultureTestRequest
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MicrobiologyCultureTestRequest"
+              $ref: "#/components/schemas/MicrobiologyCultureTestRequestPatch"
       responses:
         "200":
           description: The updated MicrobiologyCultureTestRequest
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MicrobiologyCultureTestRequest"
+              $ref: "#/components/schemas/MicrobiologyCultureTestRequestCreate"
       responses:
         "200":
           description: The updated MicrobiologyCultureTestRequest
@@ -490,3 +490,337 @@ components:
         - requester_contact
         - notes
       description: Microbiology specimen culture / MC&S request (referral). Captures the specimen, the requested tests (booleans), the clinical indication and details, pre-analytical / specimen handling, patient-safety factors, and triage urgency.
+    MicrobiologyCultureTestRequestCreate:
+      type: object
+      description: Writable fields to create or replace a MicrobiologyCultureTestRequest (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - vetted
+            - scheduled
+            - rejected
+            - ""
+          description: "Request lifecycle status: draft, submitted, vetted, scheduled, rejected."
+        site_name:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+            - outpatient
+            - inpatient
+            - community
+            - emergency
+            - ""
+          description: "Care setting: outpatient, inpatient, community, emergency."
+        referral_date:
+          type: [string, 'null']
+          format: date
+          description: Date the referral was made.
+        requested_by_date:
+          type: [string, 'null']
+          format: date
+          description: Date by which the test is requested to be processed.
+        specimen_type:
+          type: string
+          enum:
+            - blood-culture
+            - urine
+            - wound-swab
+            - sputum
+            - throat-swab
+            - stool
+            - csf
+            - tissue
+            - catheter-tip
+            - genital-swab
+            - other
+            - ""
+          description: "Specimen type: blood-culture, urine, wound-swab, sputum, throat-swab, stool, csf, tissue, catheter-tip, genital-swab, other."
+        specimen_site_detail:
+          type: string
+          maxLength: 255
+          description: Free-text detail of the anatomical specimen site (e.g. left leg ulcer, midstream urine).
+        test_culture_and_sensitivity:
+          type: boolean
+          description: Whether culture and antibiotic sensitivity (MC&S) is requested.
+        test_gram_stain:
+          type: boolean
+          description: Whether a Gram stain / direct microscopy is requested.
+        test_acid_fast_bacilli_tb:
+          type: boolean
+          description: Whether acid-fast bacilli (AFB) / TB culture is requested.
+        test_fungal_culture:
+          type: boolean
+          description: Whether fungal (mycology) culture is requested.
+        test_pcr_molecular:
+          type: boolean
+          description: Whether PCR / molecular detection is requested.
+        test_c_difficile_toxin:
+          type: boolean
+          description: Whether Clostridioides difficile toxin testing is requested.
+        test_mrsa_screen:
+          type: boolean
+          description: Whether MRSA colonisation screening is requested.
+        primary_indication:
+          type: string
+          enum:
+            - suspected-sepsis
+            - urinary-tract-infection
+            - wound-infection
+            - respiratory-infection
+            - gastroenteritis
+            - meningitis
+            - sti-screen
+            - pyrexia-unknown-origin
+            - infection-screening
+            - other
+            - ""
+          description: Primary clinical indication, used for appropriateness scoring.
+        clinical_details:
+          type: string
+          maxLength: 1000
+          description: Clinical details / relevant history supporting the request.
+        fever:
+          type: boolean
+          description: Whether the patient has fever / pyrexia.
+        current_antibiotics:
+          type: boolean
+          description: Whether the patient is currently on antibiotics (affects yield).
+        antibiotic_name:
+          type: string
+          maxLength: 255
+          description: Name(s) of current antibiotic(s), if any.
+        recent_travel:
+          type: boolean
+          description: Whether the patient has relevant recent travel history.
+        immunocompromised:
+          type: boolean
+          description: Whether the patient is immunocompromised.
+        screen_complete:
+          type: boolean
+          description: Every question behind the pre-analytical band was asked; unticked ones do not apply.
+        specimen_collected:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the specimen has already been collected: yes, no."
+        collection_datetime:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time the specimen was collected (pre-analytical transport clock).
+        urgency:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - stat
+            - ""
+          description: "Requested triage urgency: routine, urgent, stat."
+        supervising_consultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requester_contact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.
+      required:
+        - patient_id
+        - clinician_id
+        - status
+        - site_name
+        - setting
+        - specimen_type
+        - specimen_site_detail
+        - test_culture_and_sensitivity
+        - test_gram_stain
+        - test_acid_fast_bacilli_tb
+        - test_fungal_culture
+        - test_pcr_molecular
+        - test_c_difficile_toxin
+        - test_mrsa_screen
+        - primary_indication
+        - clinical_details
+        - fever
+        - current_antibiotics
+        - antibiotic_name
+        - recent_travel
+        - immunocompromised
+        - screen_complete
+        - specimen_collected
+        - urgency
+        - supervising_consultant
+        - requester_contact
+        - notes
+    MicrobiologyCultureTestRequestPatch:
+      type: object
+      description: Partial merge-patch fields for a MicrobiologyCultureTestRequest (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - vetted
+            - scheduled
+            - rejected
+            - ""
+          description: "Request lifecycle status: draft, submitted, vetted, scheduled, rejected."
+        site_name:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+            - outpatient
+            - inpatient
+            - community
+            - emergency
+            - ""
+          description: "Care setting: outpatient, inpatient, community, emergency."
+        referral_date:
+          type: [string, 'null']
+          format: date
+          description: Date the referral was made.
+        requested_by_date:
+          type: [string, 'null']
+          format: date
+          description: Date by which the test is requested to be processed.
+        specimen_type:
+          type: string
+          enum:
+            - blood-culture
+            - urine
+            - wound-swab
+            - sputum
+            - throat-swab
+            - stool
+            - csf
+            - tissue
+            - catheter-tip
+            - genital-swab
+            - other
+            - ""
+          description: "Specimen type: blood-culture, urine, wound-swab, sputum, throat-swab, stool, csf, tissue, catheter-tip, genital-swab, other."
+        specimen_site_detail:
+          type: string
+          maxLength: 255
+          description: Free-text detail of the anatomical specimen site (e.g. left leg ulcer, midstream urine).
+        test_culture_and_sensitivity:
+          type: boolean
+          description: Whether culture and antibiotic sensitivity (MC&S) is requested.
+        test_gram_stain:
+          type: boolean
+          description: Whether a Gram stain / direct microscopy is requested.
+        test_acid_fast_bacilli_tb:
+          type: boolean
+          description: Whether acid-fast bacilli (AFB) / TB culture is requested.
+        test_fungal_culture:
+          type: boolean
+          description: Whether fungal (mycology) culture is requested.
+        test_pcr_molecular:
+          type: boolean
+          description: Whether PCR / molecular detection is requested.
+        test_c_difficile_toxin:
+          type: boolean
+          description: Whether Clostridioides difficile toxin testing is requested.
+        test_mrsa_screen:
+          type: boolean
+          description: Whether MRSA colonisation screening is requested.
+        primary_indication:
+          type: string
+          enum:
+            - suspected-sepsis
+            - urinary-tract-infection
+            - wound-infection
+            - respiratory-infection
+            - gastroenteritis
+            - meningitis
+            - sti-screen
+            - pyrexia-unknown-origin
+            - infection-screening
+            - other
+            - ""
+          description: Primary clinical indication, used for appropriateness scoring.
+        clinical_details:
+          type: string
+          maxLength: 1000
+          description: Clinical details / relevant history supporting the request.
+        fever:
+          type: boolean
+          description: Whether the patient has fever / pyrexia.
+        current_antibiotics:
+          type: boolean
+          description: Whether the patient is currently on antibiotics (affects yield).
+        antibiotic_name:
+          type: string
+          maxLength: 255
+          description: Name(s) of current antibiotic(s), if any.
+        recent_travel:
+          type: boolean
+          description: Whether the patient has relevant recent travel history.
+        immunocompromised:
+          type: boolean
+          description: Whether the patient is immunocompromised.
+        screen_complete:
+          type: boolean
+          description: Every question behind the pre-analytical band was asked; unticked ones do not apply.
+        specimen_collected:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the specimen has already been collected: yes, no."
+        collection_datetime:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time the specimen was collected (pre-analytical transport clock).
+        urgency:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - stat
+            - ""
+          description: "Requested triage urgency: routine, urgent, stat."
+        supervising_consultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requester_contact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.

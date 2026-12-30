@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Patient"
+              $ref: "#/components/schemas/PatientCreate"
       responses:
         "200":
           description: The newly created Patient
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Patient"
+              $ref: "#/components/schemas/PatientPatch"
       responses:
         "200":
           description: The updated Patient
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Patient"
+              $ref: "#/components/schemas/PatientCreate"
       responses:
         "200":
           description: The updated Patient
@@ -365,3 +365,111 @@ components:
         - birth_date
         - sex_at_birth
       description: Patient
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Name.
+        birth_date:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type: [string, 'null']
+          description: Email address.
+        phone:
+          type: [string, 'null']
+          description: Phone number.
+        postal_address_as_full_text:
+          type: [string, 'null']
+          description: Postal address as full text.
+        country_as_iso_3166_1_alpha_2:
+          type: [string, 'null']
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type: [string, 'null']
+          description: Postal code, such as for validating the postal address.
+        united_kingdom_nhs_number:
+          type: [string, 'null']
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        sex_at_birth:
+          type: string
+          enum:
+            - female
+            - male
+            - other
+            - ""
+          description: "Sex at birth: female, male, other. Required for lung-function reference equations (GLI) used to derive percent-predicted and z-scores."
+        height_as_cm:
+          type: [number, 'null']
+          format: double
+          description: Standing height measurement in cm, required for lung-function reference equations.
+        weight_as_kg:
+          type: [number, 'null']
+          format: double
+          description: Weight as kg.
+        body_mass_index:
+          type: [number, 'null']
+          format: double
+          description: Body mass index (BMI) measurement.
+      required:
+        - name
+        - birth_date
+        - sex_at_birth
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Name.
+        birth_date:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type: [string, 'null']
+          description: Email address.
+        phone:
+          type: [string, 'null']
+          description: Phone number.
+        postal_address_as_full_text:
+          type: [string, 'null']
+          description: Postal address as full text.
+        country_as_iso_3166_1_alpha_2:
+          type: [string, 'null']
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type: [string, 'null']
+          description: Postal code, such as for validating the postal address.
+        united_kingdom_nhs_number:
+          type: [string, 'null']
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        sex_at_birth:
+          type: string
+          enum:
+            - female
+            - male
+            - other
+            - ""
+          description: "Sex at birth: female, male, other. Required for lung-function reference equations (GLI) used to derive percent-predicted and z-scores."
+        height_as_cm:
+          type: [number, 'null']
+          format: double
+          description: Standing height measurement in cm, required for lung-function reference equations.
+        weight_as_kg:
+          type: [number, 'null']
+          format: double
+          description: Weight as kg.
+        body_mass_index:
+          type: [number, 'null']
+          format: double
+          description: Body mass index (BMI) measurement.

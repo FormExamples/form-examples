@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AuthorizedRecipient'
+              $ref: '#/components/schemas/AuthorizedRecipientCreate'
       responses:
         '200':
           description: The newly created AuthorizedRecipient
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AuthorizedRecipient'
+              $ref: '#/components/schemas/AuthorizedRecipientPatch'
       responses:
         '200':
           description: The updated AuthorizedRecipient
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AuthorizedRecipient'
+              $ref: '#/components/schemas/AuthorizedRecipientCreate'
       responses:
         '200':
           description: The updated AuthorizedRecipient
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/DisclosingSource'
+              $ref: '#/components/schemas/DisclosingSourceCreate'
       responses:
         '200':
           description: The newly created DisclosingSource
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/DisclosingSource'
+              $ref: '#/components/schemas/DisclosingSourcePatch'
       responses:
         '200':
           description: The updated DisclosingSource
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/DisclosingSource'
+              $ref: '#/components/schemas/DisclosingSourceCreate'
       responses:
         '200':
           description: The updated DisclosingSource
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Expiration'
+              $ref: '#/components/schemas/ExpirationCreate'
       responses:
         '200':
           description: The newly created Expiration
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Expiration'
+              $ref: '#/components/schemas/ExpirationPatch'
       responses:
         '200':
           description: The updated Expiration
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Expiration'
+              $ref: '#/components/schemas/ExpirationCreate'
       responses:
         '200':
           description: The updated Expiration
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HipaaAuthorization'
+              $ref: '#/components/schemas/HipaaAuthorizationCreate'
       responses:
         '200':
           description: The newly created HipaaAuthorization
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HipaaAuthorization'
+              $ref: '#/components/schemas/HipaaAuthorizationPatch'
       responses:
         '200':
           description: The updated HipaaAuthorization
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HipaaAuthorization'
+              $ref: '#/components/schemas/HipaaAuthorizationCreate'
       responses:
         '200':
           description: The updated HipaaAuthorization
@@ -1126,7 +1126,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PatientRightsAcknowledgement'
+              $ref: '#/components/schemas/PatientRightsAcknowledgementCreate'
       responses:
         '200':
           description: The newly created PatientRightsAcknowledgement
@@ -1210,7 +1210,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PatientRightsAcknowledgement'
+              $ref: '#/components/schemas/PatientRightsAcknowledgementPatch'
       responses:
         '200':
           description: The updated PatientRightsAcknowledgement
@@ -1257,7 +1257,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PatientRightsAcknowledgement'
+              $ref: '#/components/schemas/PatientRightsAcknowledgementCreate'
       responses:
         '200':
           description: The updated PatientRightsAcknowledgement
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -1642,7 +1642,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PurposeOfDisclosure'
+              $ref: '#/components/schemas/PurposeOfDisclosureCreate'
       responses:
         '200':
           description: The newly created PurposeOfDisclosure
@@ -1726,7 +1726,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PurposeOfDisclosure'
+              $ref: '#/components/schemas/PurposeOfDisclosurePatch'
       responses:
         '200':
           description: The updated PurposeOfDisclosure
@@ -1773,7 +1773,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PurposeOfDisclosure'
+              $ref: '#/components/schemas/PurposeOfDisclosureCreate'
       responses:
         '200':
           description: The updated PurposeOfDisclosure
@@ -1900,7 +1900,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/RecordsToDisclose'
+              $ref: '#/components/schemas/RecordsToDiscloseCreate'
       responses:
         '200':
           description: The newly created RecordsToDisclose
@@ -1984,7 +1984,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/RecordsToDisclose'
+              $ref: '#/components/schemas/RecordsToDisclosePatch'
       responses:
         '200':
           description: The updated RecordsToDisclose
@@ -2031,7 +2031,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/RecordsToDisclose'
+              $ref: '#/components/schemas/RecordsToDiscloseCreate'
       responses:
         '200':
           description: The updated RecordsToDisclose
@@ -2158,7 +2158,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/SignatureWitness'
+              $ref: '#/components/schemas/SignatureWitnessCreate'
       responses:
         '200':
           description: The newly created SignatureWitness
@@ -2242,7 +2242,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/SignatureWitness'
+              $ref: '#/components/schemas/SignatureWitnessPatch'
       responses:
         '200':
           description: The updated SignatureWitness
@@ -2289,7 +2289,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/SignatureWitness'
+              $ref: '#/components/schemas/SignatureWitnessCreate'
       responses:
         '200':
           description: The updated SignatureWitness
@@ -2416,7 +2416,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Signer'
+              $ref: '#/components/schemas/SignerCreate'
       responses:
         '200':
           description: The newly created Signer
@@ -2500,7 +2500,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Signer'
+              $ref: '#/components/schemas/SignerPatch'
       responses:
         '200':
           description: The updated Signer
@@ -2547,7 +2547,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Signer'
+              $ref: '#/components/schemas/SignerCreate'
       responses:
         '200':
           description: The updated Signer
@@ -2674,7 +2674,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ValidationAdditionalFlag'
+              $ref: '#/components/schemas/ValidationAdditionalFlagCreate'
       responses:
         '200':
           description: The newly created ValidationAdditionalFlag
@@ -2758,7 +2758,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ValidationAdditionalFlag'
+              $ref: '#/components/schemas/ValidationAdditionalFlagPatch'
       responses:
         '200':
           description: The updated ValidationAdditionalFlag
@@ -2805,7 +2805,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ValidationAdditionalFlag'
+              $ref: '#/components/schemas/ValidationAdditionalFlagCreate'
       responses:
         '200':
           description: The updated ValidationAdditionalFlag
@@ -2932,7 +2932,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ValidationFiredRule'
+              $ref: '#/components/schemas/ValidationFiredRuleCreate'
       responses:
         '200':
           description: The newly created ValidationFiredRule
@@ -3016,7 +3016,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ValidationFiredRule'
+              $ref: '#/components/schemas/ValidationFiredRulePatch'
       responses:
         '200':
           description: The updated ValidationFiredRule
@@ -3063,7 +3063,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ValidationFiredRule'
+              $ref: '#/components/schemas/ValidationFiredRuleCreate'
       responses:
         '200':
           description: The updated ValidationFiredRule
@@ -3190,7 +3190,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ValidationResult'
+              $ref: '#/components/schemas/ValidationResultCreate'
       responses:
         '200':
           description: The newly created ValidationResult
@@ -3274,7 +3274,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ValidationResult'
+              $ref: '#/components/schemas/ValidationResultPatch'
       responses:
         '200':
           description: The updated ValidationResult
@@ -3321,7 +3321,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ValidationResult'
+              $ref: '#/components/schemas/ValidationResultCreate'
       responses:
         '200':
           description: The updated ValidationResult
@@ -3455,6 +3455,109 @@ components:
       - recipientRelationshipToPatient
       description: Person(s) or class of persons to whom the disclosure may be made. One-to-one child
         of hipaa_authorization. Required by 45 CFR § 164.508(c)(1)(iii).
+    AuthorizedRecipientCreate:
+      type: object
+      description: Writable fields to create or replace a AuthorizedRecipient (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        hipaaAuthorizationId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent HIPAA authorization (unique, enforcing 1:1).
+        recipientName:
+          type: string
+          maxLength: 255
+          description: Full name of the authorized recipient (individual or organisation contact).
+        recipientOrganization:
+          type: string
+          maxLength: 255
+          description: Organisation the recipient belongs to (e.g. "Tennessee Department of Human Services").
+        recipientRole:
+          type: string
+          maxLength: 255
+          description: Professional role or title of the recipient.
+        recipientAddress:
+          type: string
+          description: Postal address of the recipient.
+        recipientPhone:
+          type: string
+          maxLength: 30
+          description: Phone number of the recipient.
+        recipientEmail:
+          type: string
+          maxLength: 255
+          description: Email address of the recipient.
+        recipientRelationshipToPatient:
+          type: string
+          enum:
+          - ''
+          - health-plan
+          - state-agency
+          - employer
+          - attorney
+          - researcher
+          - family-member
+          - self
+          - health-care-provider
+          - other
+          description: 'Recipient relationship: health-plan, state-agency, employer, attorney, researcher,
+            family-member, self, health-care-provider, other, or empty.'
+      required:
+      - hipaaAuthorizationId
+      - recipientName
+      - recipientOrganization
+      - recipientRole
+      - recipientAddress
+      - recipientPhone
+      - recipientEmail
+      - recipientRelationshipToPatient
+    AuthorizedRecipientPatch:
+      type: object
+      description: Partial merge-patch fields for a AuthorizedRecipient (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        hipaaAuthorizationId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent HIPAA authorization (unique, enforcing 1:1).
+        recipientName:
+          type: string
+          maxLength: 255
+          description: Full name of the authorized recipient (individual or organisation contact).
+        recipientOrganization:
+          type: string
+          maxLength: 255
+          description: Organisation the recipient belongs to (e.g. "Tennessee Department of Human Services").
+        recipientRole:
+          type: string
+          maxLength: 255
+          description: Professional role or title of the recipient.
+        recipientAddress:
+          type: string
+          description: Postal address of the recipient.
+        recipientPhone:
+          type: string
+          maxLength: 30
+          description: Phone number of the recipient.
+        recipientEmail:
+          type: string
+          maxLength: 255
+          description: Email address of the recipient.
+        recipientRelationshipToPatient:
+          type: string
+          enum:
+          - ''
+          - health-plan
+          - state-agency
+          - employer
+          - attorney
+          - researcher
+          - family-member
+          - self
+          - health-care-provider
+          - other
+          description: 'Recipient relationship: health-plan, state-agency, employer, attorney, researcher,
+            family-member, self, health-care-provider, other, or empty.'
     DisclosingSource:
       type: object
       properties:
@@ -3517,6 +3620,95 @@ components:
       - isPart2Program
       description: Person(s) or class of persons authorized to make the disclosure. One-to-one child of
         hipaa_authorization. Required by 45 CFR § 164.508(c)(1)(ii).
+    DisclosingSourceCreate:
+      type: object
+      description: Writable fields to create or replace a DisclosingSource (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        hipaaAuthorizationId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent HIPAA authorization (unique, enforcing 1:1).
+        identificationMode:
+          type: string
+          enum:
+          - ''
+          - specific
+          - class
+          description: 'Whether the disclosing source is identified specifically or as a class: specific,
+            class, or empty.'
+        specificPersonsOrOrganizations:
+          type: string
+          description: Free-text list of the specific persons or organizations holding the records. Used
+            when identification_mode is specific.
+        classDescription:
+          type: string
+          description: Free-text description of the class of persons (e.g. "doctors, hospitals, clinics,
+            nursing homes, …"). Used when identification_mode is class.
+        isVaFacility:
+          type: string
+          enum:
+          - ''
+          - 'yes'
+          - 'no'
+          description: 'Whether the disclosing source is a US Department of Veterans Affairs facility:
+            yes, no, or empty. Triggers the 38 U.S.C. § 7332 rule when yes.'
+        isPart2Program:
+          type: string
+          enum:
+          - ''
+          - 'yes'
+          - 'no'
+          description: 'Whether the disclosing source is a federally assisted substance-use-disorder program
+            subject to 42 CFR Part 2: yes, no, or empty.'
+      required:
+      - hipaaAuthorizationId
+      - identificationMode
+      - specificPersonsOrOrganizations
+      - classDescription
+      - isVaFacility
+      - isPart2Program
+    DisclosingSourcePatch:
+      type: object
+      description: Partial merge-patch fields for a DisclosingSource (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        hipaaAuthorizationId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent HIPAA authorization (unique, enforcing 1:1).
+        identificationMode:
+          type: string
+          enum:
+          - ''
+          - specific
+          - class
+          description: 'Whether the disclosing source is identified specifically or as a class: specific,
+            class, or empty.'
+        specificPersonsOrOrganizations:
+          type: string
+          description: Free-text list of the specific persons or organizations holding the records. Used
+            when identification_mode is specific.
+        classDescription:
+          type: string
+          description: Free-text description of the class of persons (e.g. "doctors, hospitals, clinics,
+            nursing homes, …"). Used when identification_mode is class.
+        isVaFacility:
+          type: string
+          enum:
+          - ''
+          - 'yes'
+          - 'no'
+          description: 'Whether the disclosing source is a US Department of Veterans Affairs facility:
+            yes, no, or empty. Triggers the 38 U.S.C. § 7332 rule when yes.'
+        isPart2Program:
+          type: string
+          enum:
+          - ''
+          - 'yes'
+          - 'no'
+          description: 'Whether the disclosing source is a federally assisted substance-use-disorder program
+            subject to 42 CFR Part 2: yes, no, or empty.'
     Expiration:
       type: object
       properties:
@@ -3573,6 +3765,85 @@ components:
       - durationLabel
       description: Expiration date or expiration event for the authorization. One-to-one child of hipaa_authorization.
         Required by 45 CFR § 164.508(c)(1)(v); the string "none" is not permitted (except for research).
+    ExpirationCreate:
+      type: object
+      description: Writable fields to create or replace a Expiration (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        hipaaAuthorizationId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent HIPAA authorization (unique, enforcing 1:1).
+        kind:
+          type: string
+          enum:
+          - ''
+          - date
+          - event
+          - duration
+          description: 'Expiration mechanism: date, event, duration, or empty if unanswered.'
+        expirationDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Calendar expiration date (used when kind is date).
+        expirationEvent:
+          type: string
+          description: Free-text expiration event (e.g. "upon conclusion of my claim"). Used when kind
+            is event. Cannot be the string "none".
+        durationMonths:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Validity duration in months from signature (e.g. 12). Used when kind is duration.
+        durationLabel:
+          type: string
+          maxLength: 80
+          description: Human-readable duration label (e.g. "12 months from signature").
+      required:
+      - hipaaAuthorizationId
+      - kind
+      - expirationEvent
+      - durationLabel
+    ExpirationPatch:
+      type: object
+      description: Partial merge-patch fields for a Expiration (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        hipaaAuthorizationId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent HIPAA authorization (unique, enforcing 1:1).
+        kind:
+          type: string
+          enum:
+          - ''
+          - date
+          - event
+          - duration
+          description: 'Expiration mechanism: date, event, duration, or empty if unanswered.'
+        expirationDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Calendar expiration date (used when kind is date).
+        expirationEvent:
+          type: string
+          description: Free-text expiration event (e.g. "upon conclusion of my claim"). Used when kind
+            is event. Cannot be the string "none".
+        durationMonths:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Validity duration in months from signature (e.g. 12). Used when kind is duration.
+        durationLabel:
+          type: string
+          maxLength: 80
+          description: Human-readable duration label (e.g. "12 months from signature").
     HipaaAuthorization:
       type: object
       properties:
@@ -3635,6 +3906,97 @@ components:
       - revocationMethod
       description: Parent entity for a single HIPAA authorization document. Every other section table
         is a one-to-one or one-to-many child.
+    HipaaAuthorizationCreate:
+      type: object
+      description: Writable fields to create or replace a HipaaAuthorization (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient who is authorising the disclosure.
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - valid
+          - invalid
+          - expired
+          - revoked
+          description: 'Lifecycle status: draft, submitted, valid, invalid, expired, or revoked.'
+        stateTemplate:
+          type: string
+          enum:
+          - ''
+          - tn-hs-2557
+          - pa-hs-1549
+          - hhs-ocr-sample
+          - custom
+          description: Source state template the authorization was generated from. Empty when not derived
+            from a known template.
+        revokedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp when the patient revoked the authorization (NULL if not revoked).
+        revocationMethod:
+          type: string
+          enum:
+          - ''
+          - written
+          - electronic
+          - in-person
+          description: 'Method of revocation: written, electronic, in-person, or empty if not revoked.'
+      required:
+      - patientId
+      - status
+      - stateTemplate
+      - revocationMethod
+    HipaaAuthorizationPatch:
+      type: object
+      description: Partial merge-patch fields for a HipaaAuthorization (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient who is authorising the disclosure.
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - valid
+          - invalid
+          - expired
+          - revoked
+          description: 'Lifecycle status: draft, submitted, valid, invalid, expired, or revoked.'
+        stateTemplate:
+          type: string
+          enum:
+          - ''
+          - tn-hs-2557
+          - pa-hs-1549
+          - hhs-ocr-sample
+          - custom
+          description: Source state template the authorization was generated from. Empty when not derived
+            from a known template.
+        revokedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp when the patient revoked the authorization (NULL if not revoked).
+        revocationMethod:
+          type: string
+          enum:
+          - ''
+          - written
+          - electronic
+          - in-person
+          description: 'Method of revocation: written, electronic, in-person, or empty if not revoked.'
     Patient:
       type: object
       properties:
@@ -3701,6 +4063,103 @@ components:
       - phone
       - email
       description: Patient identification fields for the HIPAA authorization form.
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Patient print name, as it appears on the signed authorization.
+        birthDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of birth. Required by 45 CFR § 164.508(c)(1)(vi) for identity-binding the
+            signature.
+        socialSecurityNumber:
+          type: string
+          maxLength: 11
+          description: Social Security Number, optional. State templates such as TN HS-2557 mark this
+            as "not required". Format NNN-NN-NNNN.
+        streetAddress:
+          type: string
+          description: Street address line.
+        city:
+          type: string
+          maxLength: 120
+          description: City.
+        state:
+          type: string
+          maxLength: 2
+          description: US state two-letter abbreviation (e.g. TN, PA, CA).
+        zipCode:
+          type: string
+          maxLength: 10
+          description: US ZIP code (5 or 9 digit).
+        phone:
+          type: string
+          maxLength: 30
+          description: Phone number including area code.
+        email:
+          type: string
+          maxLength: 255
+          description: Email address, optional.
+      required:
+      - name
+      - socialSecurityNumber
+      - streetAddress
+      - city
+      - state
+      - zipCode
+      - phone
+      - email
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Patient print name, as it appears on the signed authorization.
+        birthDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of birth. Required by 45 CFR § 164.508(c)(1)(vi) for identity-binding the
+            signature.
+        socialSecurityNumber:
+          type: string
+          maxLength: 11
+          description: Social Security Number, optional. State templates such as TN HS-2557 mark this
+            as "not required". Format NNN-NN-NNNN.
+        streetAddress:
+          type: string
+          description: Street address line.
+        city:
+          type: string
+          maxLength: 120
+          description: City.
+        state:
+          type: string
+          maxLength: 2
+          description: US state two-letter abbreviation (e.g. TN, PA, CA).
+        zipCode:
+          type: string
+          maxLength: 10
+          description: US ZIP code (5 or 9 digit).
+        phone:
+          type: string
+          maxLength: 30
+          description: Phone number including area code.
+        email:
+          type: string
+          maxLength: 255
+          description: Email address, optional.
     PatientRightsAcknowledgement:
       type: object
       properties:
@@ -3780,6 +4239,128 @@ components:
       - acknowledgedRightToInspectDisclosed
       description: Patient acknowledgement of HIPAA-required statements. One-to-one child of hipaa_authorization.
         Required by 45 CFR § 164.508(c)(2).
+    PatientRightsAcknowledgementCreate:
+      type: object
+      description: Writable fields to create or replace a PatientRightsAcknowledgement (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        hipaaAuthorizationId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent HIPAA authorization (unique, enforcing 1:1).
+        acknowledgedRightToRevoke:
+          type: string
+          enum:
+          - ''
+          - 'yes'
+          - 'no'
+          description: 'Patient acknowledged the right to revoke the authorization in writing per § 164.508(c)(2)(i):
+            yes, no, or empty.'
+        acknowledgedRevocationProcedure:
+          type: string
+          enum:
+          - ''
+          - 'yes'
+          - 'no'
+          description: 'Patient acknowledged the procedure for revocation and any exceptions: yes, no,
+            or empty.'
+        acknowledgedNoConditioning:
+          type: string
+          enum:
+          - ''
+          - 'yes'
+          - 'no'
+          description: 'Patient acknowledged that treatment, payment, enrolment, or eligibility are not
+            conditioned on signing per § 164.508(c)(2)(ii): yes, no, or empty.'
+        acknowledgedRedisclosureWarning:
+          type: string
+          enum:
+          - ''
+          - 'yes'
+          - 'no'
+          description: 'Patient acknowledged the potential for the disclosed information to be re-disclosed
+            and no longer protected per § 164.508(c)(2)(iii): yes, no, or empty.'
+        acknowledgedRightToCopy:
+          type: string
+          enum:
+          - ''
+          - 'yes'
+          - 'no'
+          description: 'Patient acknowledged the right to receive a copy of the signed authorization per
+            § 164.508(c)(4): yes, no, or empty.'
+        acknowledgedRightToInspectDisclosed:
+          type: string
+          enum:
+          - ''
+          - 'yes'
+          - 'no'
+          description: 'Patient acknowledged the right to inspect and copy the information that is disclosed:
+            yes, no, or empty.'
+      required:
+      - hipaaAuthorizationId
+      - acknowledgedRightToRevoke
+      - acknowledgedRevocationProcedure
+      - acknowledgedNoConditioning
+      - acknowledgedRedisclosureWarning
+      - acknowledgedRightToCopy
+      - acknowledgedRightToInspectDisclosed
+    PatientRightsAcknowledgementPatch:
+      type: object
+      description: Partial merge-patch fields for a PatientRightsAcknowledgement (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        hipaaAuthorizationId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent HIPAA authorization (unique, enforcing 1:1).
+        acknowledgedRightToRevoke:
+          type: string
+          enum:
+          - ''
+          - 'yes'
+          - 'no'
+          description: 'Patient acknowledged the right to revoke the authorization in writing per § 164.508(c)(2)(i):
+            yes, no, or empty.'
+        acknowledgedRevocationProcedure:
+          type: string
+          enum:
+          - ''
+          - 'yes'
+          - 'no'
+          description: 'Patient acknowledged the procedure for revocation and any exceptions: yes, no,
+            or empty.'
+        acknowledgedNoConditioning:
+          type: string
+          enum:
+          - ''
+          - 'yes'
+          - 'no'
+          description: 'Patient acknowledged that treatment, payment, enrolment, or eligibility are not
+            conditioned on signing per § 164.508(c)(2)(ii): yes, no, or empty.'
+        acknowledgedRedisclosureWarning:
+          type: string
+          enum:
+          - ''
+          - 'yes'
+          - 'no'
+          description: 'Patient acknowledged the potential for the disclosed information to be re-disclosed
+            and no longer protected per § 164.508(c)(2)(iii): yes, no, or empty.'
+        acknowledgedRightToCopy:
+          type: string
+          enum:
+          - ''
+          - 'yes'
+          - 'no'
+          description: 'Patient acknowledged the right to receive a copy of the signed authorization per
+            § 164.508(c)(4): yes, no, or empty.'
+        acknowledgedRightToInspectDisclosed:
+          type: string
+          enum:
+          - ''
+          - 'yes'
+          - 'no'
+          description: 'Patient acknowledged the right to inspect and copy the information that is disclosed:
+            yes, no, or empty.'
     Problem:
       type: object
       description: RFC 9457 problem details
@@ -3861,6 +4442,77 @@ components:
       - otherDetails
       description: Description of each purpose of the requested use or disclosure. One-to-one child of
         hipaa_authorization. Required by 45 CFR § 164.508(c)(1)(iv).
+    PurposeOfDisclosureCreate:
+      type: object
+      description: Writable fields to create or replace a PurposeOfDisclosure (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        hipaaAuthorizationId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent HIPAA authorization (unique, enforcing 1:1).
+        purposes:
+          type: string
+          description: Array of purpose identifiers (multiple purposes are permitted).
+        primaryPurpose:
+          type: string
+          enum:
+          - ''
+          - eligibility-determination
+          - continuing-treatment
+          - insurance-claim
+          - legal-proceeding
+          - disability-application
+          - personal-use
+          - research
+          - employment
+          - at-the-request-of-the-individual
+          - other
+          description: 'Primary purpose: eligibility-determination, continuing-treatment, insurance-claim,
+            legal-proceeding, disability-application, personal-use, research, employment, at-the-request-of-the-individual,
+            other, or empty.'
+        otherDetails:
+          type: string
+          description: Free-text details when primary_purpose is other. Must not be empty when primary_purpose
+            is other.
+      required:
+      - hipaaAuthorizationId
+      - purposes
+      - primaryPurpose
+      - otherDetails
+    PurposeOfDisclosurePatch:
+      type: object
+      description: Partial merge-patch fields for a PurposeOfDisclosure (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        hipaaAuthorizationId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent HIPAA authorization (unique, enforcing 1:1).
+        purposes:
+          type: string
+          description: Array of purpose identifiers (multiple purposes are permitted).
+        primaryPurpose:
+          type: string
+          enum:
+          - ''
+          - eligibility-determination
+          - continuing-treatment
+          - insurance-claim
+          - legal-proceeding
+          - disability-application
+          - personal-use
+          - research
+          - employment
+          - at-the-request-of-the-individual
+          - other
+          description: 'Primary purpose: eligibility-determination, continuing-treatment, insurance-claim,
+            legal-proceeding, disability-application, personal-use, research, employment, at-the-request-of-the-individual,
+            other, or empty.'
+        otherDetails:
+          type: string
+          description: Free-text details when primary_purpose is other. Must not be empty when primary_purpose
+            is other.
     RecordsToDisclose:
       type: object
       properties:
@@ -4019,6 +4671,276 @@ components:
       - otherDescription
       description: Specific and meaningful description of the PHI to be disclosed. One-to-one child of
         hipaa_authorization. Required by 45 CFR § 164.508(c)(1)(i).
+    RecordsToDiscloseCreate:
+      type: object
+      description: Writable fields to create or replace a RecordsToDisclose (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        hipaaAuthorizationId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent HIPAA authorization (unique, enforcing 1:1).
+        includeMedicalHealth:
+          type: string
+          enum:
+          - ''
+          - 'yes'
+          - 'no'
+          description: 'Include general medical / health records: yes, no, or empty.'
+        medicalHealthInitials:
+          type: string
+          maxLength: 8
+          description: Patient initials authorising release of general medical / health records.
+        includeMentalHealth:
+          type: string
+          enum:
+          - ''
+          - 'yes'
+          - 'no'
+          description: 'Include mental-health records: yes, no, or empty.'
+        mentalHealthInitials:
+          type: string
+          maxLength: 8
+          description: Patient initials authorising release of mental-health records.
+        includeSubstanceUse:
+          type: string
+          enum:
+          - ''
+          - 'yes'
+          - 'no'
+          description: 'Include drug or alcohol treatment / referral records: yes, no, or empty.'
+        substanceUseInitials:
+          type: string
+          maxLength: 8
+          description: Patient initials authorising release of substance-use records.
+        part2RedisclosureNoticeIncluded:
+          type: string
+          enum:
+          - ''
+          - 'yes'
+          - 'no'
+          description: 'Whether the 42 CFR Part 2 prohibition-on-redisclosure notice is included with
+            the disclosure: yes, no, or empty.'
+        includeHivAids:
+          type: string
+          enum:
+          - ''
+          - 'yes'
+          - 'no'
+          description: 'Include HIV / AIDS test or treatment records: yes, no, or empty.'
+        hivAidsInitials:
+          type: string
+          maxLength: 8
+          description: Patient initials authorising release of HIV / AIDS records.
+        hivAidsStateConsentIncluded:
+          type: string
+          enum:
+          - ''
+          - 'yes'
+          - 'no'
+          description: 'Whether the state-specific HIV / AIDS consent language is included: yes, no, or
+            empty.'
+        includePsychotherapyNotes:
+          type: string
+          enum:
+          - ''
+          - 'yes'
+          - 'no'
+          description: 'Include psychotherapy notes: yes, no, or empty. § 164.508(a)(2) requires these
+            to be authorised on a separate form.'
+        includeGeneticInformation:
+          type: string
+          enum:
+          - ''
+          - 'yes'
+          - 'no'
+          description: 'Include genetic information: yes, no, or empty. Subject to GINA downstream-use
+            restrictions.'
+        includeReproductiveHealth:
+          type: string
+          enum:
+          - ''
+          - 'yes'
+          - 'no'
+          description: 'Include reproductive-health-care records: yes, no, or empty. Subject to the HHS
+            2024 reproductive-health-privacy rule.'
+        section7332NoticeIncluded:
+          type: string
+          enum:
+          - ''
+          - 'yes'
+          - 'no'
+          description: 'Whether the 38 U.S.C. § 7332 notice is included (for VA records): yes, no, or
+            empty.'
+        dateRangeSpecified:
+          type: string
+          enum:
+          - ''
+          - 'yes'
+          - 'no'
+          description: 'Whether the patient has restricted disclosure to a specific date range: yes, no,
+            or empty.'
+        dateFrom:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Start date of the disclosed records (NULL if no date range).
+        dateTo:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: End date of the disclosed records (NULL if no date range). Must be >= date_from
+            when both are set.
+        otherDescription:
+          type: string
+          description: Free-text description of any other PHI to be disclosed. Required to be specific
+            enough to satisfy § 164.508(c)(1)(i).
+      required:
+      - hipaaAuthorizationId
+      - includeMedicalHealth
+      - medicalHealthInitials
+      - includeMentalHealth
+      - mentalHealthInitials
+      - includeSubstanceUse
+      - substanceUseInitials
+      - part2RedisclosureNoticeIncluded
+      - includeHivAids
+      - hivAidsInitials
+      - hivAidsStateConsentIncluded
+      - includePsychotherapyNotes
+      - includeGeneticInformation
+      - includeReproductiveHealth
+      - section7332NoticeIncluded
+      - dateRangeSpecified
+      - otherDescription
+    RecordsToDisclosePatch:
+      type: object
+      description: Partial merge-patch fields for a RecordsToDisclose (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        hipaaAuthorizationId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent HIPAA authorization (unique, enforcing 1:1).
+        includeMedicalHealth:
+          type: string
+          enum:
+          - ''
+          - 'yes'
+          - 'no'
+          description: 'Include general medical / health records: yes, no, or empty.'
+        medicalHealthInitials:
+          type: string
+          maxLength: 8
+          description: Patient initials authorising release of general medical / health records.
+        includeMentalHealth:
+          type: string
+          enum:
+          - ''
+          - 'yes'
+          - 'no'
+          description: 'Include mental-health records: yes, no, or empty.'
+        mentalHealthInitials:
+          type: string
+          maxLength: 8
+          description: Patient initials authorising release of mental-health records.
+        includeSubstanceUse:
+          type: string
+          enum:
+          - ''
+          - 'yes'
+          - 'no'
+          description: 'Include drug or alcohol treatment / referral records: yes, no, or empty.'
+        substanceUseInitials:
+          type: string
+          maxLength: 8
+          description: Patient initials authorising release of substance-use records.
+        part2RedisclosureNoticeIncluded:
+          type: string
+          enum:
+          - ''
+          - 'yes'
+          - 'no'
+          description: 'Whether the 42 CFR Part 2 prohibition-on-redisclosure notice is included with
+            the disclosure: yes, no, or empty.'
+        includeHivAids:
+          type: string
+          enum:
+          - ''
+          - 'yes'
+          - 'no'
+          description: 'Include HIV / AIDS test or treatment records: yes, no, or empty.'
+        hivAidsInitials:
+          type: string
+          maxLength: 8
+          description: Patient initials authorising release of HIV / AIDS records.
+        hivAidsStateConsentIncluded:
+          type: string
+          enum:
+          - ''
+          - 'yes'
+          - 'no'
+          description: 'Whether the state-specific HIV / AIDS consent language is included: yes, no, or
+            empty.'
+        includePsychotherapyNotes:
+          type: string
+          enum:
+          - ''
+          - 'yes'
+          - 'no'
+          description: 'Include psychotherapy notes: yes, no, or empty. § 164.508(a)(2) requires these
+            to be authorised on a separate form.'
+        includeGeneticInformation:
+          type: string
+          enum:
+          - ''
+          - 'yes'
+          - 'no'
+          description: 'Include genetic information: yes, no, or empty. Subject to GINA downstream-use
+            restrictions.'
+        includeReproductiveHealth:
+          type: string
+          enum:
+          - ''
+          - 'yes'
+          - 'no'
+          description: 'Include reproductive-health-care records: yes, no, or empty. Subject to the HHS
+            2024 reproductive-health-privacy rule.'
+        section7332NoticeIncluded:
+          type: string
+          enum:
+          - ''
+          - 'yes'
+          - 'no'
+          description: 'Whether the 38 U.S.C. § 7332 notice is included (for VA records): yes, no, or
+            empty.'
+        dateRangeSpecified:
+          type: string
+          enum:
+          - ''
+          - 'yes'
+          - 'no'
+          description: 'Whether the patient has restricted disclosure to a specific date range: yes, no,
+            or empty.'
+        dateFrom:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Start date of the disclosed records (NULL if no date range).
+        dateTo:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: End date of the disclosed records (NULL if no date range). Must be >= date_from
+            when both are set.
+        otherDescription:
+          type: string
+          description: Free-text description of any other PHI to be disclosed. Required to be specific
+            enough to satisfy § 164.508(c)(1)(i).
     SignatureWitness:
       type: object
       properties:
@@ -4119,6 +5041,167 @@ components:
       - witnessRole
       description: Signature, date, and witness fields. One-to-one child of hipaa_authorization. Required
         by 45 CFR § 164.508(c)(1)(vi).
+    SignatureWitnessCreate:
+      type: object
+      description: Writable fields to create or replace a SignatureWitness (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        hipaaAuthorizationId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent HIPAA authorization (unique, enforcing 1:1).
+        individualSignatureConfirmed:
+          type: string
+          enum:
+          - ''
+          - 'yes'
+          - 'no'
+          description: 'Whether the individual (or their authorized representative) has confirmed the
+            signature: yes, no, or empty.'
+        individualSignatureImageUri:
+          type: string
+          description: URI of the captured electronic signature image (SVG or PNG data URI).
+        signatureDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the individual signed the authorization. Required by § 164.508(c)(1)(vi).
+        signedAtLocation:
+          type: string
+          description: Optional location where the signature was captured (state, facility, or virtual).
+        parentGuardianCoSignatureRequired:
+          type: string
+          enum:
+          - ''
+          - 'yes'
+          - 'no'
+          description: 'Whether a parent or guardian co-signature is required by state law: yes, no, or
+            empty.'
+        parentGuardianName:
+          type: string
+          maxLength: 255
+          description: Name of parent or guardian co-signing where required.
+        parentGuardianSignatureConfirmed:
+          type: string
+          enum:
+          - ''
+          - 'yes'
+          - 'no'
+          description: 'Whether the parent / guardian has confirmed their co-signature: yes, no, or empty.'
+        parentGuardianSignatureDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the parent / guardian co-signed.
+        witnessName:
+          type: string
+          maxLength: 255
+          description: Name of the witness, when required by state law.
+        witnessSignatureConfirmed:
+          type: string
+          enum:
+          - ''
+          - 'yes'
+          - 'no'
+          description: 'Whether the witness has confirmed their signature: yes, no, or empty.'
+        witnessDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the witness signed.
+        witnessRole:
+          type: string
+          maxLength: 120
+          description: Role of the witness (e.g. notary, agency representative, healthcare professional).
+      required:
+      - hipaaAuthorizationId
+      - individualSignatureConfirmed
+      - individualSignatureImageUri
+      - signedAtLocation
+      - parentGuardianCoSignatureRequired
+      - parentGuardianName
+      - parentGuardianSignatureConfirmed
+      - witnessName
+      - witnessSignatureConfirmed
+      - witnessRole
+    SignatureWitnessPatch:
+      type: object
+      description: Partial merge-patch fields for a SignatureWitness (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        hipaaAuthorizationId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent HIPAA authorization (unique, enforcing 1:1).
+        individualSignatureConfirmed:
+          type: string
+          enum:
+          - ''
+          - 'yes'
+          - 'no'
+          description: 'Whether the individual (or their authorized representative) has confirmed the
+            signature: yes, no, or empty.'
+        individualSignatureImageUri:
+          type: string
+          description: URI of the captured electronic signature image (SVG or PNG data URI).
+        signatureDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the individual signed the authorization. Required by § 164.508(c)(1)(vi).
+        signedAtLocation:
+          type: string
+          description: Optional location where the signature was captured (state, facility, or virtual).
+        parentGuardianCoSignatureRequired:
+          type: string
+          enum:
+          - ''
+          - 'yes'
+          - 'no'
+          description: 'Whether a parent or guardian co-signature is required by state law: yes, no, or
+            empty.'
+        parentGuardianName:
+          type: string
+          maxLength: 255
+          description: Name of parent or guardian co-signing where required.
+        parentGuardianSignatureConfirmed:
+          type: string
+          enum:
+          - ''
+          - 'yes'
+          - 'no'
+          description: 'Whether the parent / guardian has confirmed their co-signature: yes, no, or empty.'
+        parentGuardianSignatureDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the parent / guardian co-signed.
+        witnessName:
+          type: string
+          maxLength: 255
+          description: Name of the witness, when required by state law.
+        witnessSignatureConfirmed:
+          type: string
+          enum:
+          - ''
+          - 'yes'
+          - 'no'
+          description: 'Whether the witness has confirmed their signature: yes, no, or empty.'
+        witnessDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the witness signed.
+        witnessRole:
+          type: string
+          maxLength: 120
+          description: Role of the witness (e.g. notary, agency representative, healthcare professional).
     Signer:
       type: object
       properties:
@@ -4177,6 +5260,88 @@ components:
       - representativeAuthorityProofAttached
       description: Identification of the individual who signs the HIPAA authorization. One-to-one child
         of hipaa_authorization. Required by 45 CFR § 164.508(c)(1)(vi).
+    SignerCreate:
+      type: object
+      description: Writable fields to create or replace a Signer (server-managed id, created_at, and updated_at
+        omitted).
+      properties:
+        hipaaAuthorizationId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent HIPAA authorization (unique, enforcing 1:1).
+        relationship:
+          type: string
+          enum:
+          - ''
+          - self
+          - parent-of-minor
+          - guardian
+          - conservator
+          - power-of-attorney
+          - executor
+          - other-authorized-representative
+          description: 'Signer relationship to patient: self, parent-of-minor, guardian, conservator,
+            power-of-attorney, executor, other-authorized-representative, or empty if unanswered.'
+        representativeName:
+          type: string
+          maxLength: 255
+          description: Print name of the authorized representative (empty when relationship is self).
+        representativeAuthorityDescription:
+          type: string
+          description: Free-text description of the representative's authority to act. Required by § 164.508(c)(1)(vi)(B)
+            when signed by a representative.
+        representativeAuthorityProofAttached:
+          type: string
+          enum:
+          - ''
+          - 'yes'
+          - 'no'
+          description: 'Whether proof of legal authority is attached (e.g. POA, guardianship order): yes,
+            no, or empty.'
+      required:
+      - hipaaAuthorizationId
+      - relationship
+      - representativeName
+      - representativeAuthorityDescription
+      - representativeAuthorityProofAttached
+    SignerPatch:
+      type: object
+      description: Partial merge-patch fields for a Signer (omitted fields keep their stored values; explicit
+        null clears nullable fields).
+      properties:
+        hipaaAuthorizationId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent HIPAA authorization (unique, enforcing 1:1).
+        relationship:
+          type: string
+          enum:
+          - ''
+          - self
+          - parent-of-minor
+          - guardian
+          - conservator
+          - power-of-attorney
+          - executor
+          - other-authorized-representative
+          description: 'Signer relationship to patient: self, parent-of-minor, guardian, conservator,
+            power-of-attorney, executor, other-authorized-representative, or empty if unanswered.'
+        representativeName:
+          type: string
+          maxLength: 255
+          description: Print name of the authorized representative (empty when relationship is self).
+        representativeAuthorityDescription:
+          type: string
+          description: Free-text description of the representative's authority to act. Required by § 164.508(c)(1)(vi)(B)
+            when signed by a representative.
+        representativeAuthorityProofAttached:
+          type: string
+          enum:
+          - ''
+          - 'yes'
+          - 'no'
+          description: 'Whether proof of legal authority is attached (e.g. POA, guardianship order): yes,
+            no, or empty.'
     ValidationAdditionalFlag:
       type: object
       properties:
@@ -4233,6 +5398,84 @@ components:
       - priority
       description: Additional flags raised during HIPAA-authorization validation. Many-to-one child of
         validation_result.
+    ValidationAdditionalFlagCreate:
+      type: object
+      description: Writable fields to create or replace a ValidationAdditionalFlag (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        validationResultId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent validation result.
+        flagId:
+          type: string
+          maxLength: 60
+          description: Identifier of the additional flag.
+        category:
+          type: string
+          enum:
+          - ''
+          - sensitive-category
+          - state-law
+          - representative
+          - minor
+          - language
+          - audit
+          - reproductive-health
+          description: 'Flag category: sensitive-category, state-law, representative, minor, language,
+            audit, reproductive-health, or empty.'
+        message:
+          type: string
+          description: Human-readable message describing the flag.
+        priority:
+          type: string
+          enum:
+          - high
+          - medium
+          - low
+          description: 'Flag priority: high, medium, or low.'
+      required:
+      - validationResultId
+      - flagId
+      - category
+      - message
+      - priority
+    ValidationAdditionalFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a ValidationAdditionalFlag (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        validationResultId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent validation result.
+        flagId:
+          type: string
+          maxLength: 60
+          description: Identifier of the additional flag.
+        category:
+          type: string
+          enum:
+          - ''
+          - sensitive-category
+          - state-law
+          - representative
+          - minor
+          - language
+          - audit
+          - reproductive-health
+          description: 'Flag category: sensitive-category, state-law, representative, minor, language,
+            audit, reproductive-health, or empty.'
+        message:
+          type: string
+          description: Human-readable message describing the flag.
+        priority:
+          type: string
+          enum:
+          - high
+          - medium
+          - low
+          description: 'Flag priority: high, medium, or low.'
     ValidationFiredRule:
       type: object
       properties:
@@ -4293,6 +5536,91 @@ components:
       - priority
       description: Validation rules that fired during the HIPAA-authorization check. Many-to-one child
         of validation_result.
+    ValidationFiredRuleCreate:
+      type: object
+      description: Writable fields to create or replace a ValidationFiredRule (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        validationResultId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent validation result.
+        ruleId:
+          type: string
+          maxLength: 60
+          description: Identifier of the validation rule that fired (e.g. phi-description-specific).
+        citation:
+          type: string
+          maxLength: 80
+          description: Regulatory citation backing the rule (e.g. 45 CFR § 164.508(c)(1)(i)).
+        domain:
+          type: string
+          enum:
+          - ''
+          - core-element
+          - required-statement
+          - sensitive-category
+          - compound
+          - expiration
+          - representative
+          description: 'Rule domain: core-element, required-statement, sensitive-category, compound, expiration,
+            representative, or empty.'
+        description:
+          type: string
+          description: Human-readable description of what the rule checks.
+        priority:
+          type: string
+          enum:
+          - high
+          - medium
+          - low
+          description: 'Rule priority: high, medium, or low.'
+      required:
+      - validationResultId
+      - ruleId
+      - citation
+      - domain
+      - description
+      - priority
+    ValidationFiredRulePatch:
+      type: object
+      description: Partial merge-patch fields for a ValidationFiredRule (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        validationResultId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent validation result.
+        ruleId:
+          type: string
+          maxLength: 60
+          description: Identifier of the validation rule that fired (e.g. phi-description-specific).
+        citation:
+          type: string
+          maxLength: 80
+          description: Regulatory citation backing the rule (e.g. 45 CFR § 164.508(c)(1)(i)).
+        domain:
+          type: string
+          enum:
+          - ''
+          - core-element
+          - required-statement
+          - sensitive-category
+          - compound
+          - expiration
+          - representative
+          description: 'Rule domain: core-element, required-statement, sensitive-category, compound, expiration,
+            representative, or empty.'
+        description:
+          type: string
+          description: Human-readable description of what the rule checks.
+        priority:
+          type: string
+          enum:
+          - high
+          - medium
+          - low
+          description: 'Rule priority: high, medium, or low.'
     ValidationResult:
       type: object
       properties:
@@ -4350,3 +5678,85 @@ components:
       - completenessStatus
       - validatorVersion
       description: Result of the HIPAA-authorization validity engine. One-to-one child of hipaa_authorization.
+    ValidationResultCreate:
+      type: object
+      description: Writable fields to create or replace a ValidationResult (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        hipaaAuthorizationId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent HIPAA authorization (unique, enforcing 1:1).
+        validityStatus:
+          type: string
+          enum:
+          - ''
+          - valid
+          - invalid
+          description: 'Overall validity: valid, invalid, or empty if not yet run.'
+        completenessScore:
+          type: integer
+          format: int32
+          description: Completeness score 0..100 (ratio of filled to required fields).
+        completenessStatus:
+          type: string
+          enum:
+          - ''
+          - complete
+          - partial
+          - empty
+          description: 'Human-readable completeness band: complete, partial, empty, or empty if not run.'
+        validatedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp when the validation was last run.
+        validatorVersion:
+          type: string
+          maxLength: 20
+          description: Engine version string (semver) recorded for reproducibility.
+      required:
+      - hipaaAuthorizationId
+      - validityStatus
+      - completenessScore
+      - completenessStatus
+      - validatorVersion
+    ValidationResultPatch:
+      type: object
+      description: Partial merge-patch fields for a ValidationResult (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        hipaaAuthorizationId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent HIPAA authorization (unique, enforcing 1:1).
+        validityStatus:
+          type: string
+          enum:
+          - ''
+          - valid
+          - invalid
+          description: 'Overall validity: valid, invalid, or empty if not yet run.'
+        completenessScore:
+          type: integer
+          format: int32
+          description: Completeness score 0..100 (ratio of filled to required fields).
+        completenessStatus:
+          type: string
+          enum:
+          - ''
+          - complete
+          - partial
+          - empty
+          description: 'Human-readable completeness band: complete, partial, empty, or empty if not run.'
+        validatedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp when the validation was last run.
+        validatorVersion:
+          type: string
+          maxLength: 20
+          description: Engine version string (semver) recorded for reproducibility.

@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PartogramObservation"
+              $ref: "#/components/schemas/PartogramObservationCreate"
       responses:
         "200":
           description: The newly created PartogramObservation
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PartogramObservation"
+              $ref: "#/components/schemas/PartogramObservationPatch"
       responses:
         "200":
           description: The updated PartogramObservation
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PartogramObservation"
+              $ref: "#/components/schemas/PartogramObservationCreate"
       responses:
         "200":
           description: The updated PartogramObservation
@@ -439,3 +439,253 @@ components:
         - urine_glucose
         - drugs_and_fluids
       description: "Timed intrapartum observation rows for a partogram: labour progress, contractions, fetal heart rate, liquor and moulding, maternal vitals, urine, and drugs / oxytocin."
+    PartogramObservationCreate:
+      type: object
+      description: Writable fields to create or replace a PartogramObservation (server-managed id, created_at, and updated_at omitted).
+      properties:
+        partogram_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent partogram labour record.
+        observed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Wall-clock date and time the observation was taken.
+        cervical_dilatation_cm:
+          type: [number, 'null']
+          format: double
+          description: Cervical dilatation in centimetres (0-10), plotted against the alert and action lines.
+        descent_fifths:
+          type: [number, 'null']
+          format: double
+          description: Descent of the fetal head in fifths palpable above the pelvic brim (5 down to 0).
+        contractions_per_10_min:
+          type: [number, 'null']
+          format: double
+          description: "Uterine contraction frequency: number of contractions in 10 minutes."
+        contraction_duration_band:
+          type: string
+          enum:
+            - <20s
+            - 20-40s
+            - ">40s"
+            - ""
+          description: "Contraction duration band: <20s, 20-40s, or >40s."
+        contraction_strength:
+          type: string
+          enum:
+            - mild
+            - moderate
+            - strong
+            - ""
+          description: "Contraction strength on palpation: mild, moderate, or strong."
+        fetal_heart_rate:
+          type: [integer, 'null']
+          format: int32
+          description: Fetal heart rate in beats per minute.
+        liquor_state:
+          type: string
+          enum:
+            - intact
+            - clear
+            - meconium
+            - blood-stained
+            - absent
+            - ""
+          description: "Amniotic fluid (liquor) state: intact, clear, meconium, blood-stained, or absent."
+        moulding:
+          type: string
+          enum:
+            - "0"
+            - +
+            - ++
+            - +++
+            - ""
+          description: "Degree of fetal skull moulding: 0, +, ++, or +++."
+        systolic_blood_pressure:
+          type: [integer, 'null']
+          format: int32
+          description: Maternal systolic blood pressure in mmHg.
+        diastolic_blood_pressure:
+          type: [integer, 'null']
+          format: int32
+          description: Maternal diastolic blood pressure in mmHg.
+        pulse:
+          type: [integer, 'null']
+          format: int32
+          description: Maternal pulse in beats per minute.
+        temperature:
+          type: [number, 'null']
+          format: double
+          description: Maternal temperature in degrees Celsius.
+        urine_volume_ml:
+          type: [number, 'null']
+          format: double
+          description: Volume of urine passed in millilitres.
+        urine_protein:
+          type: string
+          enum:
+            - negative
+            - trace
+            - +
+            - ++
+            - +++
+            - ""
+          description: "Urine protein dipstick: negative, trace, +, ++, or +++."
+        urine_ketones:
+          type: string
+          enum:
+            - negative
+            - trace
+            - +
+            - ++
+            - +++
+            - ""
+          description: "Urine ketones (acetone) dipstick: negative, trace, +, ++, or +++."
+        urine_glucose:
+          type: string
+          enum:
+            - negative
+            - trace
+            - +
+            - ++
+            - +++
+            - ""
+          description: "Urine glucose dipstick: negative, trace, +, ++, or +++."
+        oxytocin_rate:
+          type: [number, 'null']
+          format: double
+          description: Oxytocin infusion rate (drops per minute or mU/min).
+        drugs_and_fluids:
+          type: string
+          description: Free-text record of other drugs and intravenous fluids given.
+      required:
+        - partogram_id
+        - contraction_duration_band
+        - contraction_strength
+        - liquor_state
+        - moulding
+        - urine_protein
+        - urine_ketones
+        - urine_glucose
+        - drugs_and_fluids
+    PartogramObservationPatch:
+      type: object
+      description: Partial merge-patch fields for a PartogramObservation (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        partogram_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent partogram labour record.
+        observed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Wall-clock date and time the observation was taken.
+        cervical_dilatation_cm:
+          type: [number, 'null']
+          format: double
+          description: Cervical dilatation in centimetres (0-10), plotted against the alert and action lines.
+        descent_fifths:
+          type: [number, 'null']
+          format: double
+          description: Descent of the fetal head in fifths palpable above the pelvic brim (5 down to 0).
+        contractions_per_10_min:
+          type: [number, 'null']
+          format: double
+          description: "Uterine contraction frequency: number of contractions in 10 minutes."
+        contraction_duration_band:
+          type: string
+          enum:
+            - <20s
+            - 20-40s
+            - ">40s"
+            - ""
+          description: "Contraction duration band: <20s, 20-40s, or >40s."
+        contraction_strength:
+          type: string
+          enum:
+            - mild
+            - moderate
+            - strong
+            - ""
+          description: "Contraction strength on palpation: mild, moderate, or strong."
+        fetal_heart_rate:
+          type: [integer, 'null']
+          format: int32
+          description: Fetal heart rate in beats per minute.
+        liquor_state:
+          type: string
+          enum:
+            - intact
+            - clear
+            - meconium
+            - blood-stained
+            - absent
+            - ""
+          description: "Amniotic fluid (liquor) state: intact, clear, meconium, blood-stained, or absent."
+        moulding:
+          type: string
+          enum:
+            - "0"
+            - +
+            - ++
+            - +++
+            - ""
+          description: "Degree of fetal skull moulding: 0, +, ++, or +++."
+        systolic_blood_pressure:
+          type: [integer, 'null']
+          format: int32
+          description: Maternal systolic blood pressure in mmHg.
+        diastolic_blood_pressure:
+          type: [integer, 'null']
+          format: int32
+          description: Maternal diastolic blood pressure in mmHg.
+        pulse:
+          type: [integer, 'null']
+          format: int32
+          description: Maternal pulse in beats per minute.
+        temperature:
+          type: [number, 'null']
+          format: double
+          description: Maternal temperature in degrees Celsius.
+        urine_volume_ml:
+          type: [number, 'null']
+          format: double
+          description: Volume of urine passed in millilitres.
+        urine_protein:
+          type: string
+          enum:
+            - negative
+            - trace
+            - +
+            - ++
+            - +++
+            - ""
+          description: "Urine protein dipstick: negative, trace, +, ++, or +++."
+        urine_ketones:
+          type: string
+          enum:
+            - negative
+            - trace
+            - +
+            - ++
+            - +++
+            - ""
+          description: "Urine ketones (acetone) dipstick: negative, trace, +, ++, or +++."
+        urine_glucose:
+          type: string
+          enum:
+            - negative
+            - trace
+            - +
+            - ++
+            - +++
+            - ""
+          description: "Urine glucose dipstick: negative, trace, +, ++, or +++."
+        oxytocin_rate:
+          type: [number, 'null']
+          format: double
+          description: Oxytocin infusion rate (drops per minute or mU/min).
+        drugs_and_fluids:
+          type: string
+          description: Free-text record of other drugs and intravenous fluids given.

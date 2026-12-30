@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradeCreate"
       responses:
         "200":
           description: The newly created Grade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradePatch"
       responses:
         "200":
           description: The updated Grade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradeCreate"
       responses:
         "200":
           description: The updated Grade
@@ -336,3 +336,53 @@ components:
         - screening_result
         - graded_at
       description: "Computed ASRS v1.1 screening result. Part A: 4+ darkly shaded responses = highly consistent with ADHD diagnosis. One-to-one child of assessment."
+    GradeCreate:
+      type: object
+      description: Writable fields to create or replace a Grade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        part_a_darkly_shaded_count:
+          type: [integer, 'null']
+          format: int32
+          description: Number of Part A responses falling in the darkly shaded (clinically significant) range (0-6). NULL if incomplete.
+        screening_result:
+          type: string
+          enum:
+            - unlikely
+            - highly-consistent
+            - ""
+          description: "ASRS screening outcome: highly-consistent (4 or more shaded) or unlikely (fewer than 4). Empty while an answer it needs is missing."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the ASRS grading was computed.
+      required:
+        - assessment_id
+        - screening_result
+        - graded_at
+    GradePatch:
+      type: object
+      description: Partial merge-patch fields for a Grade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        part_a_darkly_shaded_count:
+          type: [integer, 'null']
+          format: int32
+          description: Number of Part A responses falling in the darkly shaded (clinically significant) range (0-6). NULL if incomplete.
+        screening_result:
+          type: string
+          enum:
+            - unlikely
+            - highly-consistent
+            - ""
+          description: "ASRS screening outcome: highly-consistent (4 or more shaded) or unlikely (fewer than 4). Empty while an answer it needs is missing."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the ASRS grading was computed.

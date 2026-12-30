@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -352,7 +352,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -436,7 +436,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -483,7 +483,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -610,7 +610,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PregnancyUltrasoundTestRequestGradeFlag'
+              $ref: '#/components/schemas/PregnancyUltrasoundTestRequestGradeFlagCreate'
       responses:
         '200':
           description: The newly created PregnancyUltrasoundTestRequestGradeFlag
@@ -694,7 +694,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PregnancyUltrasoundTestRequestGradeFlag'
+              $ref: '#/components/schemas/PregnancyUltrasoundTestRequestGradeFlagPatch'
       responses:
         '200':
           description: The updated PregnancyUltrasoundTestRequestGradeFlag
@@ -741,7 +741,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PregnancyUltrasoundTestRequestGradeFlag'
+              $ref: '#/components/schemas/PregnancyUltrasoundTestRequestGradeFlagCreate'
       responses:
         '200':
           description: The updated PregnancyUltrasoundTestRequestGradeFlag
@@ -868,7 +868,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PregnancyUltrasoundTestRequestGradeRule'
+              $ref: '#/components/schemas/PregnancyUltrasoundTestRequestGradeRuleCreate'
       responses:
         '200':
           description: The newly created PregnancyUltrasoundTestRequestGradeRule
@@ -952,7 +952,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PregnancyUltrasoundTestRequestGradeRule'
+              $ref: '#/components/schemas/PregnancyUltrasoundTestRequestGradeRulePatch'
       responses:
         '200':
           description: The updated PregnancyUltrasoundTestRequestGradeRule
@@ -999,7 +999,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PregnancyUltrasoundTestRequestGradeRule'
+              $ref: '#/components/schemas/PregnancyUltrasoundTestRequestGradeRuleCreate'
       responses:
         '200':
           description: The updated PregnancyUltrasoundTestRequestGradeRule
@@ -1126,7 +1126,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PregnancyUltrasoundTestRequestGrade'
+              $ref: '#/components/schemas/PregnancyUltrasoundTestRequestGradeCreate'
       responses:
         '200':
           description: The newly created PregnancyUltrasoundTestRequestGrade
@@ -1210,7 +1210,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PregnancyUltrasoundTestRequestGrade'
+              $ref: '#/components/schemas/PregnancyUltrasoundTestRequestGradePatch'
       responses:
         '200':
           description: The updated PregnancyUltrasoundTestRequestGrade
@@ -1257,7 +1257,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PregnancyUltrasoundTestRequestGrade'
+              $ref: '#/components/schemas/PregnancyUltrasoundTestRequestGradeCreate'
       responses:
         '200':
           description: The updated PregnancyUltrasoundTestRequestGrade
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PregnancyUltrasoundTestRequest'
+              $ref: '#/components/schemas/PregnancyUltrasoundTestRequestCreate'
       responses:
         '200':
           description: The newly created PregnancyUltrasoundTestRequest
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PregnancyUltrasoundTestRequest'
+              $ref: '#/components/schemas/PregnancyUltrasoundTestRequestPatch'
       responses:
         '200':
           description: The updated PregnancyUltrasoundTestRequest
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PregnancyUltrasoundTestRequest'
+              $ref: '#/components/schemas/PregnancyUltrasoundTestRequestCreate'
       responses:
         '200':
           description: The updated PregnancyUltrasoundTestRequest
@@ -1663,6 +1663,143 @@ components:
       - registrationBody
       - registrationNumber
       description: Requesting clinician (referrer) who completes the ultrasound request.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - obstetrician
+          - midwife
+          - gp
+          - sonographer
+          - fetal-medicine-specialist
+          - gynaecologist
+          - nurse
+          - other
+          - ''
+          description: 'Clinician role: obstetrician, midwife, gp, sonographer, fetal-medicine-specialist,
+            gynaecologist, nurse, other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - other
+          - ''
+          description: 'Clinician registration body: GMC, NMC, HCPC, other.'
+        registrationNumber:
+          type: string
+          description: Clinician registration number.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - obstetrician
+          - midwife
+          - gp
+          - sonographer
+          - fetal-medicine-specialist
+          - gynaecologist
+          - nurse
+          - other
+          - ''
+          description: 'Clinician role: obstetrician, midwife, gp, sonographer, fetal-medicine-specialist,
+            gynaecologist, nurse, other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - other
+          - ''
+          description: 'Clinician registration body: GMC, NMC, HCPC, other.'
+        registrationNumber:
+          type: string
+          description: Clinician registration number.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
     Patient:
       type: object
       properties:
@@ -1766,6 +1903,182 @@ components:
       - familyName
       - birthDate
       description: Patient
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        givenName:
+          type: string
+          maxLength: 255
+          description: Given name or names. Blank if not recorded, or if the person has only one name.
+        familyName:
+          type: string
+          maxLength: 255
+          description: Family name, or the whole name if the person has only one name.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        waistAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio
+            (WHR).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating waist-height ratio (WHR).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight as kg.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement.
+        waistHeightRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist-height ratio (WHR) measurement.
+        vo2Max:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: VO2 max measurement.
+      required:
+      - givenName
+      - familyName
+      - birthDate
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        givenName:
+          type: string
+          maxLength: 255
+          description: Given name or names. Blank if not recorded, or if the person has only one name.
+        familyName:
+          type: string
+          maxLength: 255
+          description: Family name, or the whole name if the person has only one name.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        waistAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio
+            (WHR).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating waist-height ratio (WHR).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight as kg.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement.
+        waistHeightRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist-height ratio (WHR) measurement.
+        vo2Max:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: VO2 max measurement.
     PregnancyUltrasoundTestRequest:
       type: object
       properties:
@@ -2089,6 +2402,314 @@ components:
       description: Obstetric ultrasound scan request (referral). Captures pregnancy dating, obstetric
         history, the requested examination, the clinical indication and question, symptoms / red flags,
         risk factors, and triage urgency.
+    PregnancyUltrasoundTestRequestCreate:
+      type: object
+      description: Writable fields to create or replace a PregnancyUltrasoundTestRequest (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinicianId:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - vetted
+          - scheduled
+          - rejected
+          - ''
+          description: 'Request lifecycle status: draft, submitted, vetted, scheduled, rejected.'
+        siteName:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+          - outpatient
+          - inpatient
+          - community
+          - emergency
+          - ''
+          description: 'Care setting: outpatient, inpatient, community, emergency.'
+        referralDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the referral was made.
+        requestedByDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date by which the scan is requested to be performed.
+        lastMenstrualPeriodDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: First day of the last menstrual period (LMP).
+        lastMenstrualPeriodReliability:
+          type: string
+          enum:
+          - reliable
+          - uncertain
+          - unknown
+          - ''
+          description: 'Reliability of the LMP: reliable, uncertain, unknown.'
+        estimatedDueDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Estimated due date (EDD).
+        estimatedDueDateMethod:
+          type: string
+          enum:
+          - lmp
+          - ultrasound
+          - ivf
+          - unknown
+          - ''
+          description: 'How the EDD was derived: lmp, ultrasound, ivf, unknown.'
+        gestationalAgeWeeks:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Completed gestational weeks at the time of request (0-45).
+        gestationalAgeDays:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Additional gestational days beyond completed weeks (0-6).
+        gravida:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Gravida: total number of pregnancies.'
+        para:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Para: number of births beyond 24 weeks.'
+        plurality:
+          type: string
+          enum:
+          - singleton
+          - twin
+          - triplet
+          - higher-order
+          - unknown
+          - ''
+          description: 'Plurality: singleton, twin, triplet, higher-order, unknown.'
+        chorionicity:
+          type: string
+          enum:
+          - dichorionic-diamniotic
+          - monochorionic-diamniotic
+          - monochorionic-monoamniotic
+          - not-applicable
+          - unknown
+          - ''
+          description: Chorionicity for multiple pregnancy, if known.
+        conceptionMethod:
+          type: string
+          enum:
+          - spontaneous
+          - ivf
+          - iui
+          - ovulation-induction
+          - unknown
+          - ''
+          description: 'Conception method: spontaneous, ivf, iui, ovulation-induction, unknown.'
+        rhesusStatus:
+          type: string
+          enum:
+          - positive
+          - negative
+          - unknown
+          - ''
+          description: 'Maternal rhesus status: positive, negative, unknown.'
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Maternal body mass index (BMI), affecting image quality and technique.
+        requestedScanType:
+          type: string
+          enum:
+          - viability
+          - dating
+          - nuchal-translucency
+          - anomaly
+          - growth
+          - doppler
+          - presentation
+          - cervical-length
+          - placental-location
+          - liquor-volume
+          - reassurance
+          - other
+          - ''
+          description: Requested scan type, used for gestational-age-window appropriateness.
+        primaryIndication:
+          type: string
+          enum:
+          - dating
+          - viability
+          - exclude-ectopic
+          - bleeding
+          - pain
+          - aneuploidy-screening
+          - anomaly-screening
+          - suspected-anomaly
+          - growth-restriction
+          - large-for-dates
+          - reduced-fetal-movements
+          - multiple-pregnancy
+          - placental-location
+          - liquor-assessment
+          - presentation
+          - cervical-assessment
+          - antepartum-haemorrhage
+          - maternal-condition
+          - doppler-surveillance
+          - follow-up
+          - other
+          - ''
+          description: Primary clinical indication, used for appropriateness scoring.
+        clinicalQuestion:
+          type: string
+          maxLength: 1000
+          description: Specific clinical question the scan should answer (highest-value field).
+        relevantHistory:
+          type: string
+          maxLength: 1000
+          description: Relevant medical, surgical, and obstetric history.
+        previousScanFinding:
+          type: string
+          maxLength: 1000
+          description: Finding from a previous scan being followed up.
+        previousScanDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of the previous scan being followed up.
+        vaginalBleeding:
+          type: string
+          enum:
+          - none
+          - light
+          - moderate
+          - heavy
+          - ''
+          description: 'Vaginal bleeding severity: none, light, moderate, heavy.'
+        abdominalPain:
+          type: string
+          enum:
+          - none
+          - mild
+          - moderate
+          - severe
+          - ''
+          description: 'Abdominal pain severity: none, mild, moderate, severe.'
+        reducedFetalMovements:
+          type: boolean
+          description: Whether the patient reports reduced fetal movements (red flag).
+        suspectedEctopic:
+          type: boolean
+          description: Whether ectopic pregnancy is suspected (red flag).
+        haemodynamicallyUnstable:
+          type: boolean
+          description: Whether the patient is haemodynamically unstable (red flag).
+        hypertension:
+          type: boolean
+          description: Whether the patient has hypertension.
+        diabetes:
+          type: boolean
+          description: Whether the patient has diabetes.
+        previousGrowthRestriction:
+          type: boolean
+          description: Whether the patient had a previous SGA / growth-restricted pregnancy.
+        previousPretermBirth:
+          type: boolean
+          description: Whether the patient had a previous preterm birth.
+        previousCaesarean:
+          type: boolean
+          description: Whether the patient had a previous caesarean section.
+        smoker:
+          type: boolean
+          description: Whether the patient is a current smoker.
+        urgency:
+          type: string
+          enum:
+          - routine
+          - soon
+          - urgent
+          - emergency
+          - ''
+          description: 'Requested triage urgency: routine, soon, urgent, emergency.'
+        supervisingConsultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requesterContact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        interpreterRequired:
+          type: boolean
+          description: Whether an interpreter is required.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.
+      required:
+      - patientId
+      - clinicianId
+      - status
+      - siteName
+      - setting
+      - lastMenstrualPeriodReliability
+      - estimatedDueDateMethod
+      - plurality
+      - chorionicity
+      - conceptionMethod
+      - rhesusStatus
+      - requestedScanType
+      - primaryIndication
+      - clinicalQuestion
+      - relevantHistory
+      - previousScanFinding
+      - vaginalBleeding
+      - abdominalPain
+      - reducedFetalMovements
+      - suspectedEctopic
+      - haemodynamicallyUnstable
+      - hypertension
+      - diabetes
+      - previousGrowthRestriction
+      - previousPretermBirth
+      - previousCaesarean
+      - smoker
+      - urgency
+      - supervisingConsultant
+      - requesterContact
+      - interpreterRequired
+      - notes
     PregnancyUltrasoundTestRequestGrade:
       type: object
       properties:
@@ -2191,6 +2812,94 @@ components:
       - gradedAt
       description: 'Computed four-axis grading result: appropriateness (ACR 1-9), gestational-age window
         fit, request completeness, and triage priority.'
+    PregnancyUltrasoundTestRequestGradeCreate:
+      type: object
+      description: Writable fields to create or replace a PregnancyUltrasoundTestRequestGrade (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        pregnancyUltrasoundTestRequestId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent request (unique, 1:1).
+        appropriatenessScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: ACR Appropriateness Criteria score (1-9).
+        appropriatenessBand:
+          type: string
+          enum:
+          - usually-appropriate
+          - may-be-appropriate
+          - usually-not-appropriate
+          - ''
+          description: 'Appropriateness band: usually-appropriate (7-9), may-be-appropriate (4-6), usually-not-appropriate
+            (1-3).'
+        gestationalAgeWindowFit:
+          type: string
+          enum:
+          - appropriate
+          - borderline
+          - outside-window
+          - ''
+          description: 'Whether the requested scan type fits the evidence-based gestational-age window:
+            appropriate, borderline, outside-window.'
+        recommendedScanType:
+          type: string
+          maxLength: 30
+          description: Recommended scan type when the requested type is outside its window.
+        completenessPercent:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Request completeness as a percentage of mandatory fields (0-100).
+        triageTier:
+          type: string
+          enum:
+          - routine
+          - soon
+          - urgent
+          - emergency
+          - ''
+          description: 'Assigned triage tier: routine, soon, urgent, emergency.'
+        targetTimeframe:
+          type: string
+          maxLength: 50
+          description: Target timeframe for the scan implied by the triage tier.
+        recommendation:
+          type: string
+          enum:
+          - accept
+          - query-referrer
+          - redirect
+          - reject
+          - ''
+          description: 'Vetting recommendation: accept, query-referrer, redirect, reject.'
+        clinicianNotes:
+          type: string
+          description: Free-text vetting notes.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of vetting clinician electronic signature.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
+      required:
+      - pregnancyUltrasoundTestRequestId
+      - appropriatenessBand
+      - gestationalAgeWindowFit
+      - recommendedScanType
+      - triageTier
+      - targetTimeframe
+      - recommendation
+      - clinicianNotes
+      - gradedAt
     PregnancyUltrasoundTestRequestGradeFlag:
       type: object
       properties:
@@ -2259,6 +2968,185 @@ components:
       - suggestedAction
       description: Safety-critical flags that fire independently of the four axes, with priority and a
         suggested action for the imaging team.
+    PregnancyUltrasoundTestRequestGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a PregnancyUltrasoundTestRequestGradeFlag (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        pregnancyUltrasoundTestRequestGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-SUSPECTED-ECTOPIC-001).
+        category:
+          type: string
+          enum:
+          - suspected-ectopic
+          - heavy-bleeding
+          - severe-pain
+          - haemodynamic-instability
+          - reduced-fetal-movements
+          - suspected-praevia
+          - suspected-severe-fgr
+          - pre-eclampsia
+          - missing-indication
+          - missing-clinical-question
+          - window-mismatch
+          - incomplete-dating
+          - other
+          - ''
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "arrange same-day emergency scan").
+      required:
+      - pregnancyUltrasoundTestRequestGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    PregnancyUltrasoundTestRequestGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a PregnancyUltrasoundTestRequestGradeFlag (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        pregnancyUltrasoundTestRequestGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-SUSPECTED-ECTOPIC-001).
+        category:
+          type: string
+          enum:
+          - suspected-ectopic
+          - heavy-bleeding
+          - severe-pain
+          - haemodynamic-instability
+          - reduced-fetal-movements
+          - suspected-praevia
+          - suspected-severe-fgr
+          - pre-eclampsia
+          - missing-indication
+          - missing-clinical-question
+          - window-mismatch
+          - incomplete-dating
+          - other
+          - ''
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "arrange same-day emergency scan").
+    PregnancyUltrasoundTestRequestGradePatch:
+      type: object
+      description: Partial merge-patch fields for a PregnancyUltrasoundTestRequestGrade (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        pregnancyUltrasoundTestRequestId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent request (unique, 1:1).
+        appropriatenessScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: ACR Appropriateness Criteria score (1-9).
+        appropriatenessBand:
+          type: string
+          enum:
+          - usually-appropriate
+          - may-be-appropriate
+          - usually-not-appropriate
+          - ''
+          description: 'Appropriateness band: usually-appropriate (7-9), may-be-appropriate (4-6), usually-not-appropriate
+            (1-3).'
+        gestationalAgeWindowFit:
+          type: string
+          enum:
+          - appropriate
+          - borderline
+          - outside-window
+          - ''
+          description: 'Whether the requested scan type fits the evidence-based gestational-age window:
+            appropriate, borderline, outside-window.'
+        recommendedScanType:
+          type: string
+          maxLength: 30
+          description: Recommended scan type when the requested type is outside its window.
+        completenessPercent:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Request completeness as a percentage of mandatory fields (0-100).
+        triageTier:
+          type: string
+          enum:
+          - routine
+          - soon
+          - urgent
+          - emergency
+          - ''
+          description: 'Assigned triage tier: routine, soon, urgent, emergency.'
+        targetTimeframe:
+          type: string
+          maxLength: 50
+          description: Target timeframe for the scan implied by the triage tier.
+        recommendation:
+          type: string
+          enum:
+          - accept
+          - query-referrer
+          - redirect
+          - reject
+          - ''
+          description: 'Vetting recommendation: accept, query-referrer, redirect, reject.'
+        clinicianNotes:
+          type: string
+          description: Free-text vetting notes.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of vetting clinician electronic signature.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
     PregnancyUltrasoundTestRequestGradeRule:
       type: object
       properties:
@@ -2309,6 +3197,347 @@ components:
       - description
       description: Audit trail of every appropriateness / window / completeness / triage rule that fired
         for this request.
+    PregnancyUltrasoundTestRequestGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a PregnancyUltrasoundTestRequestGradeRule (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        pregnancyUltrasoundTestRequestGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 80
+          description: Stable rule identifier (e.g. R-APPROP-DATING-01).
+        axis:
+          type: string
+          enum:
+          - appropriateness
+          - window
+          - completeness
+          - triage
+          - ''
+          description: 'Scoring axis the rule belongs to: appropriateness, window, completeness, triage.'
+        category:
+          type: string
+          maxLength: 50
+          description: Category or indication the rule relates to.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - pregnancyUltrasoundTestRequestGradeId
+      - ruleId
+      - axis
+      - category
+      - description
+    PregnancyUltrasoundTestRequestGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a PregnancyUltrasoundTestRequestGradeRule (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        pregnancyUltrasoundTestRequestGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 80
+          description: Stable rule identifier (e.g. R-APPROP-DATING-01).
+        axis:
+          type: string
+          enum:
+          - appropriateness
+          - window
+          - completeness
+          - triage
+          - ''
+          description: 'Scoring axis the rule belongs to: appropriateness, window, completeness, triage.'
+        category:
+          type: string
+          maxLength: 50
+          description: Category or indication the rule relates to.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    PregnancyUltrasoundTestRequestPatch:
+      type: object
+      description: Partial merge-patch fields for a PregnancyUltrasoundTestRequest (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinicianId:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - vetted
+          - scheduled
+          - rejected
+          - ''
+          description: 'Request lifecycle status: draft, submitted, vetted, scheduled, rejected.'
+        siteName:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+          - outpatient
+          - inpatient
+          - community
+          - emergency
+          - ''
+          description: 'Care setting: outpatient, inpatient, community, emergency.'
+        referralDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the referral was made.
+        requestedByDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date by which the scan is requested to be performed.
+        lastMenstrualPeriodDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: First day of the last menstrual period (LMP).
+        lastMenstrualPeriodReliability:
+          type: string
+          enum:
+          - reliable
+          - uncertain
+          - unknown
+          - ''
+          description: 'Reliability of the LMP: reliable, uncertain, unknown.'
+        estimatedDueDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Estimated due date (EDD).
+        estimatedDueDateMethod:
+          type: string
+          enum:
+          - lmp
+          - ultrasound
+          - ivf
+          - unknown
+          - ''
+          description: 'How the EDD was derived: lmp, ultrasound, ivf, unknown.'
+        gestationalAgeWeeks:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Completed gestational weeks at the time of request (0-45).
+        gestationalAgeDays:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Additional gestational days beyond completed weeks (0-6).
+        gravida:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Gravida: total number of pregnancies.'
+        para:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Para: number of births beyond 24 weeks.'
+        plurality:
+          type: string
+          enum:
+          - singleton
+          - twin
+          - triplet
+          - higher-order
+          - unknown
+          - ''
+          description: 'Plurality: singleton, twin, triplet, higher-order, unknown.'
+        chorionicity:
+          type: string
+          enum:
+          - dichorionic-diamniotic
+          - monochorionic-diamniotic
+          - monochorionic-monoamniotic
+          - not-applicable
+          - unknown
+          - ''
+          description: Chorionicity for multiple pregnancy, if known.
+        conceptionMethod:
+          type: string
+          enum:
+          - spontaneous
+          - ivf
+          - iui
+          - ovulation-induction
+          - unknown
+          - ''
+          description: 'Conception method: spontaneous, ivf, iui, ovulation-induction, unknown.'
+        rhesusStatus:
+          type: string
+          enum:
+          - positive
+          - negative
+          - unknown
+          - ''
+          description: 'Maternal rhesus status: positive, negative, unknown.'
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Maternal body mass index (BMI), affecting image quality and technique.
+        requestedScanType:
+          type: string
+          enum:
+          - viability
+          - dating
+          - nuchal-translucency
+          - anomaly
+          - growth
+          - doppler
+          - presentation
+          - cervical-length
+          - placental-location
+          - liquor-volume
+          - reassurance
+          - other
+          - ''
+          description: Requested scan type, used for gestational-age-window appropriateness.
+        primaryIndication:
+          type: string
+          enum:
+          - dating
+          - viability
+          - exclude-ectopic
+          - bleeding
+          - pain
+          - aneuploidy-screening
+          - anomaly-screening
+          - suspected-anomaly
+          - growth-restriction
+          - large-for-dates
+          - reduced-fetal-movements
+          - multiple-pregnancy
+          - placental-location
+          - liquor-assessment
+          - presentation
+          - cervical-assessment
+          - antepartum-haemorrhage
+          - maternal-condition
+          - doppler-surveillance
+          - follow-up
+          - other
+          - ''
+          description: Primary clinical indication, used for appropriateness scoring.
+        clinicalQuestion:
+          type: string
+          maxLength: 1000
+          description: Specific clinical question the scan should answer (highest-value field).
+        relevantHistory:
+          type: string
+          maxLength: 1000
+          description: Relevant medical, surgical, and obstetric history.
+        previousScanFinding:
+          type: string
+          maxLength: 1000
+          description: Finding from a previous scan being followed up.
+        previousScanDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of the previous scan being followed up.
+        vaginalBleeding:
+          type: string
+          enum:
+          - none
+          - light
+          - moderate
+          - heavy
+          - ''
+          description: 'Vaginal bleeding severity: none, light, moderate, heavy.'
+        abdominalPain:
+          type: string
+          enum:
+          - none
+          - mild
+          - moderate
+          - severe
+          - ''
+          description: 'Abdominal pain severity: none, mild, moderate, severe.'
+        reducedFetalMovements:
+          type: boolean
+          description: Whether the patient reports reduced fetal movements (red flag).
+        suspectedEctopic:
+          type: boolean
+          description: Whether ectopic pregnancy is suspected (red flag).
+        haemodynamicallyUnstable:
+          type: boolean
+          description: Whether the patient is haemodynamically unstable (red flag).
+        hypertension:
+          type: boolean
+          description: Whether the patient has hypertension.
+        diabetes:
+          type: boolean
+          description: Whether the patient has diabetes.
+        previousGrowthRestriction:
+          type: boolean
+          description: Whether the patient had a previous SGA / growth-restricted pregnancy.
+        previousPretermBirth:
+          type: boolean
+          description: Whether the patient had a previous preterm birth.
+        previousCaesarean:
+          type: boolean
+          description: Whether the patient had a previous caesarean section.
+        smoker:
+          type: boolean
+          description: Whether the patient is a current smoker.
+        urgency:
+          type: string
+          enum:
+          - routine
+          - soon
+          - urgent
+          - emergency
+          - ''
+          description: 'Requested triage urgency: routine, soon, urgent, emergency.'
+        supervisingConsultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requesterContact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        interpreterRequired:
+          type: boolean
+          description: Whether an interpreter is required.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.
     Problem:
       type: object
       description: RFC 9457 problem details

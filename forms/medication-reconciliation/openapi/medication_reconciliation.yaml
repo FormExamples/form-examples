@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicationReconciliation"
+              $ref: "#/components/schemas/MedicationReconciliationCreate"
       responses:
         "200":
           description: The newly created MedicationReconciliation
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicationReconciliation"
+              $ref: "#/components/schemas/MedicationReconciliationPatch"
       responses:
         "200":
           description: The updated MedicationReconciliation
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicationReconciliation"
+              $ref: "#/components/schemas/MedicationReconciliationCreate"
       responses:
         "200":
           description: The updated MedicationReconciliation
@@ -398,3 +398,171 @@ components:
         - sex
         - allergy_status
       description: "Parent medication-reconciliation header: transition-of-care context, care setting, reconciling clinician, patient identification, and patient-level allergy status."
+    MedicationReconciliationCreate:
+      type: object
+      description: Writable fields to create or replace a MedicationReconciliation (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient this reconciliation is for (restricted delete).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the reconciling clinician (restricted delete); optional.
+        reconciliation_type:
+          type: string
+          enum:
+            - admission
+            - transfer
+            - discharge
+            - ""
+          description: "Transition of care at which the reconciliation is performed: admission, transfer, or discharge."
+        care_setting:
+          type: string
+          enum:
+            - emergency-department
+            - acute-medical-unit
+            - surgical-admissions
+            - ward
+            - critical-care
+            - other
+            - ""
+          description: "Care setting: emergency-department, acute-medical-unit, surgical-admissions, ward, critical-care, or other."
+        reconciled_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time the reconciliation was carried out.
+        clinician_name:
+          type: string
+          description: Name of the reconciling clinician as entered on the form.
+        clinician_role:
+          type: string
+          enum:
+            - pharmacist
+            - pharmacy-technician
+            - prescriber
+            - nurse
+            - other
+            - ""
+          description: "Role of the reconciling clinician: pharmacist, pharmacy-technician, prescriber, nurse, or other."
+        patient_identifier:
+          type: string
+          description: Local patient identifier as entered on the form.
+        age_band:
+          type: string
+          enum:
+            - adult
+            - paediatric
+            - ""
+          description: "Patient age band for dosing context: adult or paediatric."
+        sex:
+          type: string
+          enum:
+            - female
+            - male
+            - intersex
+            - unknown
+            - ""
+          description: "Patient sex: female, male, intersex, or unknown."
+        weight_kg:
+          type: [number, 'null']
+          format: double
+          description: Patient weight in kilograms for weight-based dosing (nullable).
+        allergy_status:
+          type: string
+          enum:
+            - documented
+            - no-known-drug-allergies
+            - not-documented
+            - ""
+          description: "Patient allergy status: documented, no-known-drug-allergies, or not-documented."
+      required:
+        - patient_id
+        - reconciliation_type
+        - care_setting
+        - clinician_name
+        - clinician_role
+        - patient_identifier
+        - age_band
+        - sex
+        - allergy_status
+    MedicationReconciliationPatch:
+      type: object
+      description: Partial merge-patch fields for a MedicationReconciliation (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient this reconciliation is for (restricted delete).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the reconciling clinician (restricted delete); optional.
+        reconciliation_type:
+          type: string
+          enum:
+            - admission
+            - transfer
+            - discharge
+            - ""
+          description: "Transition of care at which the reconciliation is performed: admission, transfer, or discharge."
+        care_setting:
+          type: string
+          enum:
+            - emergency-department
+            - acute-medical-unit
+            - surgical-admissions
+            - ward
+            - critical-care
+            - other
+            - ""
+          description: "Care setting: emergency-department, acute-medical-unit, surgical-admissions, ward, critical-care, or other."
+        reconciled_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time the reconciliation was carried out.
+        clinician_name:
+          type: string
+          description: Name of the reconciling clinician as entered on the form.
+        clinician_role:
+          type: string
+          enum:
+            - pharmacist
+            - pharmacy-technician
+            - prescriber
+            - nurse
+            - other
+            - ""
+          description: "Role of the reconciling clinician: pharmacist, pharmacy-technician, prescriber, nurse, or other."
+        patient_identifier:
+          type: string
+          description: Local patient identifier as entered on the form.
+        age_band:
+          type: string
+          enum:
+            - adult
+            - paediatric
+            - ""
+          description: "Patient age band for dosing context: adult or paediatric."
+        sex:
+          type: string
+          enum:
+            - female
+            - male
+            - intersex
+            - unknown
+            - ""
+          description: "Patient sex: female, male, intersex, or unknown."
+        weight_kg:
+          type: [number, 'null']
+          format: double
+          description: Patient weight in kilograms for weight-based dosing (nullable).
+        allergy_status:
+          type: string
+          enum:
+            - documented
+            - no-known-drug-allergies
+            - not-documented
+            - ""
+          description: "Patient allergy status: documented, no-known-drug-allergies, or not-documented."

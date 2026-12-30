@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/NursingCarePlanGoal'
+              $ref: '#/components/schemas/NursingCarePlanGoalCreate'
       responses:
         '200':
           description: The newly created NursingCarePlanGoal
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/NursingCarePlanGoal'
+              $ref: '#/components/schemas/NursingCarePlanGoalPatch'
       responses:
         '200':
           description: The updated NursingCarePlanGoal
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/NursingCarePlanGoal'
+              $ref: '#/components/schemas/NursingCarePlanGoalCreate'
       responses:
         '200':
           description: The updated NursingCarePlanGoal
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/NursingCarePlanGradeFlag'
+              $ref: '#/components/schemas/NursingCarePlanGradeFlagCreate'
       responses:
         '200':
           description: The newly created NursingCarePlanGradeFlag
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/NursingCarePlanGradeFlag'
+              $ref: '#/components/schemas/NursingCarePlanGradeFlagPatch'
       responses:
         '200':
           description: The updated NursingCarePlanGradeFlag
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/NursingCarePlanGradeFlag'
+              $ref: '#/components/schemas/NursingCarePlanGradeFlagCreate'
       responses:
         '200':
           description: The updated NursingCarePlanGradeFlag
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/NursingCarePlanGradeRule'
+              $ref: '#/components/schemas/NursingCarePlanGradeRuleCreate'
       responses:
         '200':
           description: The newly created NursingCarePlanGradeRule
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/NursingCarePlanGradeRule'
+              $ref: '#/components/schemas/NursingCarePlanGradeRulePatch'
       responses:
         '200':
           description: The updated NursingCarePlanGradeRule
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/NursingCarePlanGradeRule'
+              $ref: '#/components/schemas/NursingCarePlanGradeRuleCreate'
       responses:
         '200':
           description: The updated NursingCarePlanGradeRule
@@ -1113,7 +1113,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/NursingCarePlanGrade'
+              $ref: '#/components/schemas/NursingCarePlanGradeCreate'
       responses:
         '200':
           description: The newly created NursingCarePlanGrade
@@ -1197,7 +1197,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/NursingCarePlanGrade'
+              $ref: '#/components/schemas/NursingCarePlanGradePatch'
       responses:
         '200':
           description: The updated NursingCarePlanGrade
@@ -1244,7 +1244,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/NursingCarePlanGrade'
+              $ref: '#/components/schemas/NursingCarePlanGradeCreate'
       responses:
         '200':
           description: The updated NursingCarePlanGrade
@@ -1371,7 +1371,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/NursingCarePlanIntervention'
+              $ref: '#/components/schemas/NursingCarePlanInterventionCreate'
       responses:
         '200':
           description: The newly created NursingCarePlanIntervention
@@ -1455,7 +1455,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/NursingCarePlanIntervention'
+              $ref: '#/components/schemas/NursingCarePlanInterventionPatch'
       responses:
         '200':
           description: The updated NursingCarePlanIntervention
@@ -1502,7 +1502,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/NursingCarePlanIntervention'
+              $ref: '#/components/schemas/NursingCarePlanInterventionCreate'
       responses:
         '200':
           description: The updated NursingCarePlanIntervention
@@ -1629,7 +1629,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/NursingCarePlanProblem'
+              $ref: '#/components/schemas/NursingCarePlanProblemCreate'
       responses:
         '200':
           description: The newly created NursingCarePlanProblem
@@ -1713,7 +1713,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/NursingCarePlanProblem'
+              $ref: '#/components/schemas/NursingCarePlanProblemPatch'
       responses:
         '200':
           description: The updated NursingCarePlanProblem
@@ -1760,7 +1760,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/NursingCarePlanProblem'
+              $ref: '#/components/schemas/NursingCarePlanProblemCreate'
       responses:
         '200':
           description: The updated NursingCarePlanProblem
@@ -1887,7 +1887,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/NursingCarePlan'
+              $ref: '#/components/schemas/NursingCarePlanCreate'
       responses:
         '200':
           description: The newly created NursingCarePlan
@@ -1971,7 +1971,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/NursingCarePlan'
+              $ref: '#/components/schemas/NursingCarePlanPatch'
       responses:
         '200':
           description: The updated NursingCarePlan
@@ -2018,7 +2018,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/NursingCarePlan'
+              $ref: '#/components/schemas/NursingCarePlanCreate'
       responses:
         '200':
           description: The updated NursingCarePlan
@@ -2158,7 +2158,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -2242,7 +2242,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -2289,7 +2289,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -2431,6 +2431,131 @@ components:
       - registrationBody
       - registrationNumber
       description: Clinician identifying information for the authoring nurse and contributing professionals.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Clinician full name as recorded in the rota.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - registered-nurse
+          - nursing-associate
+          - student-nurse
+          - ward-manager
+          - matron
+          - healthcare-assistant
+          - other
+          - ''
+          description: 'Primary clinical role: registered-nurse, nursing-associate, student-nurse, ward-manager,
+            matron, healthcare-assistant, or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Clinician full name as recorded in the rota.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - registered-nurse
+          - nursing-associate
+          - student-nurse
+          - ward-manager
+          - matron
+          - healthcare-assistant
+          - other
+          - ''
+          description: 'Primary clinical role: registered-nurse, nursing-associate, student-nurse, ward-manager,
+            matron, healthcare-assistant, or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
     NursingCarePlan:
       type: object
       properties:
@@ -2680,6 +2805,241 @@ components:
       - nutritionRiskActioned
       description: 'Parent nursing care plan header: authoring context, patient identification, nursing
         model, plan-level review date, handover summary, and the four referenced risk-assessment groups.'
+    NursingCarePlanCreate:
+      type: object
+      description: Writable fields to create or replace a NursingCarePlan (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient this care plan is for (restricted delete).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the authoring clinician (restricted delete); optional.
+        nurseName:
+          type: string
+          description: Name of the authoring nurse.
+        nurseRole:
+          type: string
+          enum:
+          - registered-nurse
+          - nursing-associate
+          - student
+          - ''
+          description: 'Role of the authoring nurse: registered-nurse, nursing-associate, or student.'
+        nmcNumber:
+          type: string
+          description: Professional registration number (NMC PIN) of the authoring nurse.
+        authoredAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the care plan was authored.
+        careSetting:
+          type: string
+          enum:
+          - ward
+          - community
+          - care-home
+          - hospice
+          - other
+          - ''
+          description: 'Care setting: ward, community, care-home, hospice, or other.'
+        planType:
+          type: string
+          enum:
+          - admission
+          - ongoing
+          - discharge
+          - ''
+          description: 'Plan type: admission, ongoing, or discharge.'
+        modelUsed:
+          type: string
+          enum:
+          - roper-logan-tierney
+          - orem
+          - activities-of-living
+          - other
+          - ''
+          description: 'Nursing model underpinning the plan: roper-logan-tierney, orem, activities-of-living,
+            or other.'
+        patientIdentifier:
+          type: string
+          description: Local patient identifier as entered on the plan.
+        patientName:
+          type: string
+          description: Patient name as entered on the plan.
+        dateOfBirth:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Patient date of birth as entered on the plan.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Patient sex: female, male, intersex, or unknown.'
+        wardLocation:
+          type: string
+          description: Ward or location where care is delivered.
+        handoverNote:
+          type: string
+          description: Free-text handover summary for the care plan.
+        reviewDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Plan-level date the whole care plan is next due for review.
+        fallsRiskDone:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether a falls risk assessment has been completed: yes or no.'
+        fallsRiskLevel:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Falls risk level: low, medium, or high.'
+        fallsRiskAssessedOn:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the falls risk assessment was carried out.
+        fallsRiskActioned:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether the falls risk has been actioned with an intervention: yes or no.'
+        pressureUlcerRiskDone:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether a pressure ulcer risk assessment has been completed: yes or no.'
+        pressureUlcerRiskLevel:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Pressure ulcer risk level: low, medium, or high.'
+        pressureUlcerRiskAssessedOn:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the pressure ulcer risk assessment was carried out.
+        pressureUlcerRiskActioned:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether the pressure ulcer risk has been actioned with an intervention: yes or
+            no.'
+        vteRiskDone:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether a venous thromboembolism (VTE) risk assessment has been completed: yes
+            or no.'
+        vteRiskLevel:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'VTE risk level: low, medium, or high.'
+        vteRiskAssessedOn:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the VTE risk assessment was carried out.
+        vteRiskActioned:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether the VTE risk has been actioned with an intervention: yes or no.'
+        nutritionRiskDone:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether a nutrition (MUST) risk assessment has been completed: yes or no.'
+        nutritionRiskLevel:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Nutrition risk level: low, medium, or high.'
+        nutritionRiskAssessedOn:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the nutrition risk assessment was carried out.
+        nutritionRiskActioned:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether the nutrition risk has been actioned with an intervention: yes or no.'
+      required:
+      - patientId
+      - nurseName
+      - nurseRole
+      - nmcNumber
+      - careSetting
+      - planType
+      - modelUsed
+      - patientIdentifier
+      - patientName
+      - sex
+      - wardLocation
+      - handoverNote
+      - fallsRiskDone
+      - fallsRiskLevel
+      - fallsRiskActioned
+      - pressureUlcerRiskDone
+      - pressureUlcerRiskLevel
+      - pressureUlcerRiskActioned
+      - vteRiskDone
+      - vteRiskLevel
+      - vteRiskActioned
+      - nutritionRiskDone
+      - nutritionRiskLevel
+      - nutritionRiskActioned
     NursingCarePlanGoal:
       type: object
       properties:
@@ -2724,6 +3084,64 @@ components:
       - goalText
       - met
       description: SMART goals for a nursing problem; cascades from the parent problem.
+    NursingCarePlanGoalCreate:
+      type: object
+      description: Writable fields to create or replace a NursingCarePlanGoal (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        nursingCarePlanProblemId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent nursing problem.
+        goalText:
+          type: string
+          description: The SMART (specific, measurable, achievable, relevant, time-bound) goal.
+        targetDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Target or review date for the goal.
+        met:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-evaluated
+          - ''
+          description: 'Evaluation of whether the goal was met: met, partially-met, not-met, or not-evaluated.'
+      required:
+      - nursingCarePlanProblemId
+      - goalText
+      - met
+    NursingCarePlanGoalPatch:
+      type: object
+      description: Partial merge-patch fields for a NursingCarePlanGoal (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        nursingCarePlanProblemId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent nursing problem.
+        goalText:
+          type: string
+          description: The SMART (specific, measurable, achievable, relevant, time-bound) goal.
+        targetDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Target or review date for the goal.
+        met:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-evaluated
+          - ''
+          description: 'Evaluation of whether the goal was met: met, partially-met, not-met, or not-evaluated.'
     NursingCarePlanGrade:
       type: object
       properties:
@@ -2769,6 +3187,37 @@ components:
       - gradedAt
       description: 'Computed completeness grading result for a nursing care plan: overall status and completeness
         percent.'
+    NursingCarePlanGradeCreate:
+      type: object
+      description: Writable fields to create or replace a NursingCarePlanGrade (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        nursingCarePlanId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent nursing care plan (unique, 1:1).
+        status:
+          type: string
+          enum:
+          - complete
+          - partial
+          - incomplete
+          - ''
+          description: 'Overall completeness status: complete, partial, or incomplete.'
+        completenessPercent:
+          type: integer
+          format: int32
+          description: Proportion (0-100) of the three required elements (goal, intervention, evaluation)
+            present across all problems.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+      required:
+      - nursingCarePlanId
+      - status
+      - completenessPercent
+      - gradedAt
     NursingCarePlanGradeFlag:
       type: object
       properties:
@@ -2837,6 +3286,133 @@ components:
       - suggestedAction
       description: Flagged issues raised independently of the completeness status, with priority and a
         suggested action for the nursing team.
+    NursingCarePlanGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a NursingCarePlanGradeFlag (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        nursingCarePlanGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-RISK-WITHOUT-INTERVENTION-001).
+        category:
+          type: string
+          enum:
+          - risk-without-intervention
+          - high-risk-not-actioned
+          - missing-evaluation
+          - unmet-goal-overdue
+          - no-review-date
+          - incomplete-problem
+          - Risk assessment
+          - Evaluation
+          - Review
+          - Completeness
+          - other
+          - ''
+          description: 'Flag category: risk-without-intervention, high-risk-not-actioned, missing-evaluation,
+            unmet-goal-overdue, no-review-date, incomplete-problem, Risk assessment, Evaluation, Review,
+            Completeness, or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested nursing action (e.g. "add an intervention for the high falls risk").
+      required:
+      - nursingCarePlanGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    NursingCarePlanGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a NursingCarePlanGradeFlag (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        nursingCarePlanGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-RISK-WITHOUT-INTERVENTION-001).
+        category:
+          type: string
+          enum:
+          - risk-without-intervention
+          - high-risk-not-actioned
+          - missing-evaluation
+          - unmet-goal-overdue
+          - no-review-date
+          - incomplete-problem
+          - Risk assessment
+          - Evaluation
+          - Review
+          - Completeness
+          - other
+          - ''
+          description: 'Flag category: risk-without-intervention, high-risk-not-actioned, missing-evaluation,
+            unmet-goal-overdue, no-review-date, incomplete-problem, Risk assessment, Evaluation, Review,
+            Completeness, or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested nursing action (e.g. "add an intervention for the high falls risk").
+    NursingCarePlanGradePatch:
+      type: object
+      description: Partial merge-patch fields for a NursingCarePlanGrade (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        nursingCarePlanId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent nursing care plan (unique, 1:1).
+        status:
+          type: string
+          enum:
+          - complete
+          - partial
+          - incomplete
+          - ''
+          description: 'Overall completeness status: complete, partial, or incomplete.'
+        completenessPercent:
+          type: integer
+          format: int32
+          description: Proportion (0-100) of the three required elements (goal, intervention, evaluation)
+            present across all problems.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
     NursingCarePlanGradeRule:
       type: object
       properties:
@@ -2876,6 +3452,53 @@ components:
       - category
       - description
       description: 'Audit trail of every completeness rule that fired during grading: category and description.'
+    NursingCarePlanGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a NursingCarePlanGradeRule (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        nursingCarePlanGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-PROBLEM-COMPLETE-01).
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. problem-completeness, plan-status).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - nursingCarePlanGradeId
+      - ruleId
+      - category
+      - description
+    NursingCarePlanGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a NursingCarePlanGradeRule (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        nursingCarePlanGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-PROBLEM-COMPLETE-01).
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. problem-completeness, plan-status).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
     NursingCarePlanIntervention:
       type: object
       properties:
@@ -2913,6 +3536,260 @@ components:
       - interventionText
       - carriedOut
       description: Planned nursing interventions for a problem; cascades from the parent problem.
+    NursingCarePlanInterventionCreate:
+      type: object
+      description: Writable fields to create or replace a NursingCarePlanIntervention (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        nursingCarePlanProblemId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent nursing problem.
+        interventionText:
+          type: string
+          description: The planned nursing action.
+        carriedOut:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - partial
+          - ''
+          description: 'Whether the intervention was carried out: yes, no, or partial.'
+      required:
+      - nursingCarePlanProblemId
+      - interventionText
+      - carriedOut
+    NursingCarePlanInterventionPatch:
+      type: object
+      description: Partial merge-patch fields for a NursingCarePlanIntervention (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        nursingCarePlanProblemId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent nursing problem.
+        interventionText:
+          type: string
+          description: The planned nursing action.
+        carriedOut:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - partial
+          - ''
+          description: 'Whether the intervention was carried out: yes, no, or partial.'
+    NursingCarePlanPatch:
+      type: object
+      description: Partial merge-patch fields for a NursingCarePlan (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient this care plan is for (restricted delete).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the authoring clinician (restricted delete); optional.
+        nurseName:
+          type: string
+          description: Name of the authoring nurse.
+        nurseRole:
+          type: string
+          enum:
+          - registered-nurse
+          - nursing-associate
+          - student
+          - ''
+          description: 'Role of the authoring nurse: registered-nurse, nursing-associate, or student.'
+        nmcNumber:
+          type: string
+          description: Professional registration number (NMC PIN) of the authoring nurse.
+        authoredAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the care plan was authored.
+        careSetting:
+          type: string
+          enum:
+          - ward
+          - community
+          - care-home
+          - hospice
+          - other
+          - ''
+          description: 'Care setting: ward, community, care-home, hospice, or other.'
+        planType:
+          type: string
+          enum:
+          - admission
+          - ongoing
+          - discharge
+          - ''
+          description: 'Plan type: admission, ongoing, or discharge.'
+        modelUsed:
+          type: string
+          enum:
+          - roper-logan-tierney
+          - orem
+          - activities-of-living
+          - other
+          - ''
+          description: 'Nursing model underpinning the plan: roper-logan-tierney, orem, activities-of-living,
+            or other.'
+        patientIdentifier:
+          type: string
+          description: Local patient identifier as entered on the plan.
+        patientName:
+          type: string
+          description: Patient name as entered on the plan.
+        dateOfBirth:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Patient date of birth as entered on the plan.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Patient sex: female, male, intersex, or unknown.'
+        wardLocation:
+          type: string
+          description: Ward or location where care is delivered.
+        handoverNote:
+          type: string
+          description: Free-text handover summary for the care plan.
+        reviewDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Plan-level date the whole care plan is next due for review.
+        fallsRiskDone:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether a falls risk assessment has been completed: yes or no.'
+        fallsRiskLevel:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Falls risk level: low, medium, or high.'
+        fallsRiskAssessedOn:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the falls risk assessment was carried out.
+        fallsRiskActioned:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether the falls risk has been actioned with an intervention: yes or no.'
+        pressureUlcerRiskDone:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether a pressure ulcer risk assessment has been completed: yes or no.'
+        pressureUlcerRiskLevel:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Pressure ulcer risk level: low, medium, or high.'
+        pressureUlcerRiskAssessedOn:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the pressure ulcer risk assessment was carried out.
+        pressureUlcerRiskActioned:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether the pressure ulcer risk has been actioned with an intervention: yes or
+            no.'
+        vteRiskDone:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether a venous thromboembolism (VTE) risk assessment has been completed: yes
+            or no.'
+        vteRiskLevel:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'VTE risk level: low, medium, or high.'
+        vteRiskAssessedOn:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the VTE risk assessment was carried out.
+        vteRiskActioned:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether the VTE risk has been actioned with an intervention: yes or no.'
+        nutritionRiskDone:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether a nutrition (MUST) risk assessment has been completed: yes or no.'
+        nutritionRiskLevel:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Nutrition risk level: low, medium, or high.'
+        nutritionRiskAssessedOn:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the nutrition risk assessment was carried out.
+        nutritionRiskActioned:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether the nutrition risk has been actioned with an intervention: yes or no.'
     NursingCarePlanProblem:
       type: object
       properties:
@@ -3007,6 +3884,157 @@ components:
       - goalMet
       description: 'Nursing problems / needs identified for a care plan: RLT activity category, actual/potential,
         assessment data, linked risk, and inline evaluation.'
+    NursingCarePlanProblemCreate:
+      type: object
+      description: Writable fields to create or replace a NursingCarePlanProblem (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        nursingCarePlanId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent nursing care plan.
+        problemStatement:
+          type: string
+          description: The identified nursing problem or need.
+        adlCategory:
+          type: string
+          enum:
+          - safe-environment
+          - communication
+          - breathing
+          - eating-drinking
+          - elimination
+          - personal-cleansing-dressing
+          - body-temperature
+          - mobilising
+          - working-playing
+          - expressing-sexuality
+          - sleeping
+          - dying
+          - other
+          - ''
+          description: Roper-Logan-Tierney activity of living the problem relates to (e.g. breathing,
+            eating-drinking, mobilising, elimination).
+        actualOrPotential:
+          type: string
+          enum:
+          - actual
+          - potential
+          - ''
+          description: Whether the problem is actual (present) or potential (at risk).
+        assessmentData:
+          type: string
+          description: Supporting observation or assessment data for the problem.
+        linkedRisk:
+          type: string
+          enum:
+          - none
+          - falls
+          - pressure-ulcer
+          - vte
+          - nutrition
+          - ''
+          description: 'Referenced risk assessment linked to this problem: none, falls, pressure-ulcer,
+            vte, or nutrition.'
+        evaluationNote:
+          type: string
+          description: Inline evaluation note (the E of ADPIE).
+        goalMet:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-evaluated
+          - ''
+          description: 'Overall evaluation of whether the problem goal was met: met, partially-met, not-met,
+            or not-evaluated.'
+        nextReviewDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date this problem is next due for review.
+      required:
+      - nursingCarePlanId
+      - problemStatement
+      - adlCategory
+      - actualOrPotential
+      - assessmentData
+      - linkedRisk
+      - evaluationNote
+      - goalMet
+    NursingCarePlanProblemPatch:
+      type: object
+      description: Partial merge-patch fields for a NursingCarePlanProblem (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        nursingCarePlanId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent nursing care plan.
+        problemStatement:
+          type: string
+          description: The identified nursing problem or need.
+        adlCategory:
+          type: string
+          enum:
+          - safe-environment
+          - communication
+          - breathing
+          - eating-drinking
+          - elimination
+          - personal-cleansing-dressing
+          - body-temperature
+          - mobilising
+          - working-playing
+          - expressing-sexuality
+          - sleeping
+          - dying
+          - other
+          - ''
+          description: Roper-Logan-Tierney activity of living the problem relates to (e.g. breathing,
+            eating-drinking, mobilising, elimination).
+        actualOrPotential:
+          type: string
+          enum:
+          - actual
+          - potential
+          - ''
+          description: Whether the problem is actual (present) or potential (at risk).
+        assessmentData:
+          type: string
+          description: Supporting observation or assessment data for the problem.
+        linkedRisk:
+          type: string
+          enum:
+          - none
+          - falls
+          - pressure-ulcer
+          - vte
+          - nutrition
+          - ''
+          description: 'Referenced risk assessment linked to this problem: none, falls, pressure-ulcer,
+            vte, or nutrition.'
+        evaluationNote:
+          type: string
+          description: Inline evaluation note (the E of ADPIE).
+        goalMet:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-evaluated
+          - ''
+          description: 'Overall evaluation of whether the problem goal was met: met, partially-met, not-met,
+            or not-evaluated.'
+        nextReviewDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date this problem is next due for review.
     Patient:
       type: object
       properties:
@@ -3106,6 +4134,173 @@ components:
       - sex
       - allergiesSummary
       description: Patient demographic information used by the nursing care plan record.
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name as recorded on the wristband.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
+      required:
+      - name
+      - birthDate
+      - sex
+      - allergiesSummary
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name as recorded on the wristband.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
     Problem:
       type: object
       description: RFC 9457 problem details

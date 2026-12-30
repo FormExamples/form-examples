@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentSatisfactionRatingItem"
+              $ref: "#/components/schemas/AssessmentSatisfactionRatingItemCreate"
       responses:
         "200":
           description: The newly created AssessmentSatisfactionRatingItem
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentSatisfactionRatingItem"
+              $ref: "#/components/schemas/AssessmentSatisfactionRatingItemPatch"
       responses:
         "200":
           description: The updated AssessmentSatisfactionRatingItem
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentSatisfactionRatingItem"
+              $ref: "#/components/schemas/AssessmentSatisfactionRatingItemCreate"
       responses:
         "200":
           description: The updated AssessmentSatisfactionRatingItem
@@ -342,3 +342,64 @@ components:
         - domain
         - sort_order
       description: Individual COPM satisfaction rating for a specific occupational issue identified by the patient.
+    AssessmentSatisfactionRatingItemCreate:
+      type: object
+      description: Writable fields to create or replace a AssessmentSatisfactionRatingItem (server-managed id, created_at, and updated_at omitted).
+      properties:
+        satisfaction_ratings_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment_satisfaction_ratings table.
+        occupational_issue:
+          type: string
+          maxLength: 255
+          description: Description of the specific occupational performance issue.
+        domain:
+          type: string
+          enum:
+            - self-care
+            - productivity
+            - leisure
+            - ""
+          description: "COPM domain: self-care, productivity, leisure, or empty."
+        satisfaction_score:
+          type: [integer, 'null']
+          format: int32
+          description: Patient-rated satisfaction score (1 = not satisfied, 10 = extremely satisfied).
+        sort_order:
+          type: integer
+          format: int32
+          description: Display order of the item within the list.
+      required:
+        - satisfaction_ratings_id
+        - occupational_issue
+        - domain
+        - sort_order
+    AssessmentSatisfactionRatingItemPatch:
+      type: object
+      description: Partial merge-patch fields for a AssessmentSatisfactionRatingItem (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        satisfaction_ratings_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment_satisfaction_ratings table.
+        occupational_issue:
+          type: string
+          maxLength: 255
+          description: Description of the specific occupational performance issue.
+        domain:
+          type: string
+          enum:
+            - self-care
+            - productivity
+            - leisure
+            - ""
+          description: "COPM domain: self-care, productivity, leisure, or empty."
+        satisfaction_score:
+          type: [integer, 'null']
+          format: int32
+          description: Patient-rated satisfaction score (1 = not satisfied, 10 = extremely satisfied).
+        sort_order:
+          type: integer
+          format: int32
+          description: Display order of the item within the list.

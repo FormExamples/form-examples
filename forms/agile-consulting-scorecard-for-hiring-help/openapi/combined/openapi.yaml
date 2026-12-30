@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AgileConsultingScorecardForHiringHelpGradeFlag'
+              $ref: '#/components/schemas/AgileConsultingScorecardForHiringHelpGradeFlagCreate'
       responses:
         '200':
           description: The newly created AgileConsultingScorecardForHiringHelpGradeFlag
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AgileConsultingScorecardForHiringHelpGradeFlag'
+              $ref: '#/components/schemas/AgileConsultingScorecardForHiringHelpGradeFlagPatch'
       responses:
         '200':
           description: The updated AgileConsultingScorecardForHiringHelpGradeFlag
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AgileConsultingScorecardForHiringHelpGradeFlag'
+              $ref: '#/components/schemas/AgileConsultingScorecardForHiringHelpGradeFlagCreate'
       responses:
         '200':
           description: The updated AgileConsultingScorecardForHiringHelpGradeFlag
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AgileConsultingScorecardForHiringHelpGradeRule'
+              $ref: '#/components/schemas/AgileConsultingScorecardForHiringHelpGradeRuleCreate'
       responses:
         '200':
           description: The newly created AgileConsultingScorecardForHiringHelpGradeRule
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AgileConsultingScorecardForHiringHelpGradeRule'
+              $ref: '#/components/schemas/AgileConsultingScorecardForHiringHelpGradeRulePatch'
       responses:
         '200':
           description: The updated AgileConsultingScorecardForHiringHelpGradeRule
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AgileConsultingScorecardForHiringHelpGradeRule'
+              $ref: '#/components/schemas/AgileConsultingScorecardForHiringHelpGradeRuleCreate'
       responses:
         '200':
           description: The updated AgileConsultingScorecardForHiringHelpGradeRule
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AgileConsultingScorecardForHiringHelpGrade'
+              $ref: '#/components/schemas/AgileConsultingScorecardForHiringHelpGradeCreate'
       responses:
         '200':
           description: The newly created AgileConsultingScorecardForHiringHelpGrade
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AgileConsultingScorecardForHiringHelpGrade'
+              $ref: '#/components/schemas/AgileConsultingScorecardForHiringHelpGradePatch'
       responses:
         '200':
           description: The updated AgileConsultingScorecardForHiringHelpGrade
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AgileConsultingScorecardForHiringHelpGrade'
+              $ref: '#/components/schemas/AgileConsultingScorecardForHiringHelpGradeCreate'
       responses:
         '200':
           description: The updated AgileConsultingScorecardForHiringHelpGrade
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AgileConsultingScorecardForHiringHelp'
+              $ref: '#/components/schemas/AgileConsultingScorecardForHiringHelpCreate'
       responses:
         '200':
           description: The newly created AgileConsultingScorecardForHiringHelp
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AgileConsultingScorecardForHiringHelp'
+              $ref: '#/components/schemas/AgileConsultingScorecardForHiringHelpPatch'
       responses:
         '200':
           description: The updated AgileConsultingScorecardForHiringHelp
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AgileConsultingScorecardForHiringHelp'
+              $ref: '#/components/schemas/AgileConsultingScorecardForHiringHelpCreate'
       responses:
         '200':
           description: The updated AgileConsultingScorecardForHiringHelp
@@ -1126,7 +1126,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Organization'
+              $ref: '#/components/schemas/OrganizationCreate'
       responses:
         '200':
           description: The newly created Organization
@@ -1210,7 +1210,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Organization'
+              $ref: '#/components/schemas/OrganizationPatch'
       responses:
         '200':
           description: The updated Organization
@@ -1257,7 +1257,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Organization'
+              $ref: '#/components/schemas/OrganizationCreate'
       responses:
         '200':
           description: The updated Organization
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Respondent'
+              $ref: '#/components/schemas/RespondentCreate'
       responses:
         '200':
           description: The newly created Respondent
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Respondent'
+              $ref: '#/components/schemas/RespondentPatch'
       responses:
         '200':
           description: The updated Respondent
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Respondent'
+              $ref: '#/components/schemas/RespondentCreate'
       responses:
         '200':
           description: The updated Respondent
@@ -1797,6 +1797,209 @@ components:
       description: A single agile-consulting readiness scorecard for an organization, captured via a 6-step
         single-page wizard. Holds organization/respondent FKs, the 16 yes/no items (4 manifesto + 12 principles),
         and per-item evidence text. Computed scores live in the *_grade child table.
+    AgileConsultingScorecardForHiringHelpCreate:
+      type: object
+      description: Writable fields to create or replace a AgileConsultingScorecardForHiringHelp (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        organizationId:
+          type: string
+          format: uuid
+          description: Foreign key to the organization being assessed.
+        respondentId:
+          type: string
+          format: uuid
+          description: Foreign key to the respondent who filled out the scorecard.
+        status:
+          type: string
+          enum:
+          - draft
+          - in-progress
+          - submitted
+          - finalized
+          - cancelled
+          description: 'Lifecycle status: draft, in-progress, submitted, finalized, cancelled.'
+        assessmentDate:
+          type: string
+          format: date
+          description: Date the scorecard was completed (defaults to today).
+        submittedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp the respondent submitted the scorecard.
+        finalizedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp the scorecard was finalized (signed off).
+        m1Done:
+          type:
+          - boolean
+          - 'null'
+          description: 'Manifesto 1 (Individuals and interactions): every leader is in conversation with
+            customers >=1 hour/week, with weekly results radiated to stakeholders. NULL = unanswered.'
+        m1Evidence:
+          type: string
+          description: 'Manifesto 1: free-text evidence supporting the answer.'
+        m2Done:
+          type:
+          - boolean
+          - 'null'
+          description: 'Manifesto 2 (Working software): the team has launched a brand-new "hello world"
+            program to production and discussed the experience. NULL = unanswered.'
+        m2Evidence:
+          type: string
+          description: 'Manifesto 2: free-text evidence supporting the answer.'
+        m3Done:
+          type:
+          - boolean
+          - 'null'
+          description: 'Manifesto 3 (Customer collaboration): the organization has bought copies of the
+            customer''s favourite book and shared with the team (org spend, not personal). NULL = unanswered.'
+        m3Evidence:
+          type: string
+          description: 'Manifesto 3: free-text evidence supporting the answer.'
+        m4Done:
+          type:
+          - boolean
+          - 'null'
+          description: 'Manifesto 4 (Responding to change): every senior leader (BoD/CXO/VP/Dir) has read
+            one agile change-management book and shared three takeaways. NULL = unanswered.'
+        m4Evidence:
+          type: string
+          description: 'Manifesto 4: free-text evidence supporting the answer.'
+        p1Done:
+          type:
+          - boolean
+          - 'null'
+          description: 'Principle 1 (Customer satisfaction): every product lead measures customer Net
+            Promoter Score (NPS). NULL = unanswered.'
+        p1Evidence:
+          type: string
+          description: 'Principle 1: free-text evidence supporting the answer.'
+        p2Done:
+          type:
+          - boolean
+          - 'null'
+          description: 'Principle 2 (Welcome change): the "hello world" program has been internationalized
+            to >=1 additional language using the user locale. NULL = unanswered.'
+        p2Evidence:
+          type: string
+          description: 'Principle 2: free-text evidence supporting the answer.'
+        p3Done:
+          type:
+          - boolean
+          - 'null'
+          description: 'Principle 3 (Deliver frequently): the internationalized "hello world" version
+            has been launched to production and verified by a native speaker. NULL = unanswered.'
+        p3Evidence:
+          type: string
+          description: 'Principle 3: free-text evidence supporting the answer.'
+        p4Done:
+          type:
+          - boolean
+          - 'null'
+          description: 'Principle 4 (Business and developers together): commitment is in place from every
+            product/project/programme/practice lead. NULL = unanswered.'
+        p4Evidence:
+          type: string
+          description: 'Principle 4: free-text evidence supporting the answer.'
+        p5Done:
+          type:
+          - boolean
+          - 'null'
+          description: 'Principle 5 (Motivated individuals): a 3-amigos team (business+dev+test) has shipped
+            a real new MVP within 30 days and on budget. NULL = unanswered.'
+        p5Evidence:
+          type: string
+          description: 'Principle 5: free-text evidence supporting the answer.'
+        p6Done:
+          type:
+          - boolean
+          - 'null'
+          description: 'Principle 6 (Face-to-face): every product owner has committed to >=50% face-to-face
+            time (or weekly-video equivalent for remote teams). NULL = unanswered.'
+        p6Evidence:
+          type: string
+          description: 'Principle 6: free-text evidence supporting the answer.'
+        p7Done:
+          type:
+          - boolean
+          - 'null'
+          description: 'Principle 7 (Working software is primary measure): a new "fizz buzz" program has
+            been created and shipped to production. NULL = unanswered.'
+        p7Evidence:
+          type: string
+          description: 'Principle 7: free-text evidence supporting the answer.'
+        p8Done:
+          type:
+          - boolean
+          - 'null'
+          description: 'Principle 8 (Sustainable pace): all staff have a sustaining budget for >=1 year
+            secured. NULL = unanswered.'
+        p8Evidence:
+          type: string
+          description: 'Principle 8: free-text evidence supporting the answer.'
+        p9Done:
+          type:
+          - boolean
+          - 'null'
+          description: 'Principle 9 (Technical excellence): quality-attribute metrics are wired into pre-commit
+            hooks and CI. NULL = unanswered.'
+        p9Evidence:
+          type: string
+          description: 'Principle 9: free-text evidence supporting the answer.'
+        p10Done:
+          type:
+          - boolean
+          - 'null'
+          description: 'Principle 10 (Simplicity): every product team has >=2 people with process-improvement
+            skills (Lean/Six Sigma/VSM/TPS/TPC). NULL = unanswered.'
+        p10Evidence:
+          type: string
+          description: 'Principle 10: free-text evidence supporting the answer.'
+        p11Done:
+          type:
+          - boolean
+          - 'null'
+          description: 'Principle 11 (Self-organizing teams): a 5-point Likert "our team is self-organizing"
+            averages "Agree" or better. NULL = unanswered.'
+        p11Evidence:
+          type: string
+          description: 'Principle 11: free-text evidence supporting the answer.'
+        p12Done:
+          type:
+          - boolean
+          - 'null'
+          description: 'Principle 12 (Reflection): every leader has shared their previous 2 retrospectives
+            with all stakeholders. NULL = unanswered.'
+        p12Evidence:
+          type: string
+          description: 'Principle 12: free-text evidence supporting the answer.'
+      required:
+      - organizationId
+      - respondentId
+      - status
+      - assessmentDate
+      - m1Evidence
+      - m2Evidence
+      - m3Evidence
+      - m4Evidence
+      - p1Evidence
+      - p2Evidence
+      - p3Evidence
+      - p4Evidence
+      - p5Evidence
+      - p6Evidence
+      - p7Evidence
+      - p8Evidence
+      - p9Evidence
+      - p10Evidence
+      - p11Evidence
+      - p12Evidence
     AgileConsultingScorecardForHiringHelpGrade:
       type: object
       properties:
@@ -1907,6 +2110,100 @@ components:
         with agile_consulting_scorecard_for_hiring_help. Stores total score (0-16), manifesto subtotal
         (0-4), principles subtotal (0-12), the engine-computed and respondent-final readiness bands (low/borderline/medium/high),
         and a recommendation.
+    AgileConsultingScorecardForHiringHelpGradeCreate:
+      type: object
+      description: Writable fields to create or replace a AgileConsultingScorecardForHiringHelpGrade (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        agileConsultingScorecardId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent agile_consulting_scorecard_for_hiring_help row (unique,
+            1:1).
+        scoreTotal:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Total points across all 16 items, 0 to 16. One point per "yes" answer.
+        manifestoSubtotal:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Subtotal across the four Manifesto items (m1..m4), 0 to 4.
+        principlesSubtotal:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Subtotal across the twelve Principles items (p1..p12), 0 to 12.
+        computedBand:
+          type: string
+          enum:
+          - low
+          - borderline
+          - medium
+          - high
+          - ''
+          description: 'Readiness band computed by the engine: low (0-4), borderline (5), medium (6-10),
+            high (11-16).'
+        finalBand:
+          type: string
+          enum:
+          - low
+          - borderline
+          - medium
+          - high
+          - ''
+          description: Readiness band signed off by the respondent or sponsor (may equal or differ from
+            computed).
+        overrideReason:
+          type: string
+          maxLength: 500
+          description: Reason the final band differs from the computed band (mandatory when they differ).
+        recommendation:
+          type: string
+          enum:
+          - do-not-hire-yet
+          - do-homework-first
+          - trial-engagement
+          - hire-with-focus-areas
+          - reassess-in-3-months
+          - ''
+          description: 'Procurement recommendation: do-not-hire-yet, do-homework-first, trial-engagement,
+            hire-with-focus-areas, reassess-in-3-months.'
+        recommendedFocusAreas:
+          type: string
+          description: Free-text list of focus areas the consultant should prioritize, derived from any
+            flags that fired.
+        reviewNotes:
+          type: string
+          description: Free-text reviewer summary notes.
+        signedBy:
+          type: string
+          maxLength: 255
+          description: Name or identifier of the person who signed off the grade.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of the electronic signature.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
+      required:
+      - agileConsultingScorecardId
+      - computedBand
+      - finalBand
+      - overrideReason
+      - recommendation
+      - recommendedFocusAreas
+      - reviewNotes
+      - signedBy
+      - gradedAt
     AgileConsultingScorecardForHiringHelpGradeFlag:
       type: object
       properties:
@@ -1971,6 +2268,183 @@ components:
       - suggestedAction
       description: 'Readiness flags that fire independently of the band: each identifies a specific gap
         that would block a successful consulting engagement until addressed.'
+    AgileConsultingScorecardForHiringHelpGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a AgileConsultingScorecardForHiringHelpGradeFlag
+        (server-managed id, created_at, and updated_at omitted).
+      properties:
+        agileConsultingScorecardGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-NO-SENIOR-LEADERSHIP-BUYIN-001).
+        category:
+          type: string
+          enum:
+          - no-senior-leadership-buyin
+          - no-customer-contact
+          - no-working-software
+          - no-sustainable-budget
+          - no-self-organization
+          - no-reflection-culture
+          - other
+          - ''
+          description: 'Flag category: no-senior-leadership-buyin, no-customer-contact, no-working-software,
+            no-sustainable-budget, no-self-organization, no-reflection-culture.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Flag priority: low, medium, or high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested action for the buyer-side reviewer to address the flagged gap before
+            hiring.
+      required:
+      - agileConsultingScorecardGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    AgileConsultingScorecardForHiringHelpGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a AgileConsultingScorecardForHiringHelpGradeFlag (omitted
+        fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        agileConsultingScorecardGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-NO-SENIOR-LEADERSHIP-BUYIN-001).
+        category:
+          type: string
+          enum:
+          - no-senior-leadership-buyin
+          - no-customer-contact
+          - no-working-software
+          - no-sustainable-budget
+          - no-self-organization
+          - no-reflection-culture
+          - other
+          - ''
+          description: 'Flag category: no-senior-leadership-buyin, no-customer-contact, no-working-software,
+            no-sustainable-budget, no-self-organization, no-reflection-culture.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Flag priority: low, medium, or high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested action for the buyer-side reviewer to address the flagged gap before
+            hiring.
+    AgileConsultingScorecardForHiringHelpGradePatch:
+      type: object
+      description: Partial merge-patch fields for a AgileConsultingScorecardForHiringHelpGrade (omitted
+        fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        agileConsultingScorecardId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent agile_consulting_scorecard_for_hiring_help row (unique,
+            1:1).
+        scoreTotal:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Total points across all 16 items, 0 to 16. One point per "yes" answer.
+        manifestoSubtotal:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Subtotal across the four Manifesto items (m1..m4), 0 to 4.
+        principlesSubtotal:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Subtotal across the twelve Principles items (p1..p12), 0 to 12.
+        computedBand:
+          type: string
+          enum:
+          - low
+          - borderline
+          - medium
+          - high
+          - ''
+          description: 'Readiness band computed by the engine: low (0-4), borderline (5), medium (6-10),
+            high (11-16).'
+        finalBand:
+          type: string
+          enum:
+          - low
+          - borderline
+          - medium
+          - high
+          - ''
+          description: Readiness band signed off by the respondent or sponsor (may equal or differ from
+            computed).
+        overrideReason:
+          type: string
+          maxLength: 500
+          description: Reason the final band differs from the computed band (mandatory when they differ).
+        recommendation:
+          type: string
+          enum:
+          - do-not-hire-yet
+          - do-homework-first
+          - trial-engagement
+          - hire-with-focus-areas
+          - reassess-in-3-months
+          - ''
+          description: 'Procurement recommendation: do-not-hire-yet, do-homework-first, trial-engagement,
+            hire-with-focus-areas, reassess-in-3-months.'
+        recommendedFocusAreas:
+          type: string
+          description: Free-text list of focus areas the consultant should prioritize, derived from any
+            flags that fired.
+        reviewNotes:
+          type: string
+          description: Free-text reviewer summary notes.
+        signedBy:
+          type: string
+          maxLength: 255
+          description: Name or identifier of the person who signed off the grade.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of the electronic signature.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
     AgileConsultingScorecardForHiringHelpGradeRule:
       type: object
       properties:
@@ -2042,6 +2516,294 @@ components:
       - description
       description: Audit trail of every scoring rule that fired for an agile-consulting scorecard. Typically
         16 rows per grade (one per item) plus optional composite rows for the band determination.
+    AgileConsultingScorecardForHiringHelpGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a AgileConsultingScorecardForHiringHelpGradeRule
+        (server-managed id, created_at, and updated_at omitted).
+      properties:
+        agileConsultingScorecardGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 50
+          description: Stable rule identifier (e.g. R-MANIFESTO-1, R-PRINCIPLES-7, R-COMPOSITE-BAND).
+        instrument:
+          type: string
+          enum:
+          - manifesto
+          - principles
+          - composite
+          - ''
+          description: 'Scoring instrument: manifesto (items 1-4), principles (items 5-16), or composite
+            (band determination).'
+        itemNumber:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Item number 1-16; NULL for composite rules.
+        grade:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - unanswered
+          - ''
+          description: 'Answer recorded for this item: yes, no, or unanswered.'
+        pointsAwarded:
+          type: integer
+          format: int32
+          description: 'Points awarded by this rule: 0 or 1.'
+        category:
+          type: string
+          maxLength: 50
+          description: Category for grouping rules in the report (e.g. customer-contact, working-software,
+            leadership-buyin).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of the rule and why it fired.
+      required:
+      - agileConsultingScorecardGradeId
+      - ruleId
+      - instrument
+      - grade
+      - pointsAwarded
+      - category
+      - description
+    AgileConsultingScorecardForHiringHelpGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a AgileConsultingScorecardForHiringHelpGradeRule (omitted
+        fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        agileConsultingScorecardGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 50
+          description: Stable rule identifier (e.g. R-MANIFESTO-1, R-PRINCIPLES-7, R-COMPOSITE-BAND).
+        instrument:
+          type: string
+          enum:
+          - manifesto
+          - principles
+          - composite
+          - ''
+          description: 'Scoring instrument: manifesto (items 1-4), principles (items 5-16), or composite
+            (band determination).'
+        itemNumber:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Item number 1-16; NULL for composite rules.
+        grade:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - unanswered
+          - ''
+          description: 'Answer recorded for this item: yes, no, or unanswered.'
+        pointsAwarded:
+          type: integer
+          format: int32
+          description: 'Points awarded by this rule: 0 or 1.'
+        category:
+          type: string
+          maxLength: 50
+          description: Category for grouping rules in the report (e.g. customer-contact, working-software,
+            leadership-buyin).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of the rule and why it fired.
+    AgileConsultingScorecardForHiringHelpPatch:
+      type: object
+      description: Partial merge-patch fields for a AgileConsultingScorecardForHiringHelp (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        organizationId:
+          type: string
+          format: uuid
+          description: Foreign key to the organization being assessed.
+        respondentId:
+          type: string
+          format: uuid
+          description: Foreign key to the respondent who filled out the scorecard.
+        status:
+          type: string
+          enum:
+          - draft
+          - in-progress
+          - submitted
+          - finalized
+          - cancelled
+          description: 'Lifecycle status: draft, in-progress, submitted, finalized, cancelled.'
+        assessmentDate:
+          type: string
+          format: date
+          description: Date the scorecard was completed (defaults to today).
+        submittedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp the respondent submitted the scorecard.
+        finalizedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp the scorecard was finalized (signed off).
+        m1Done:
+          type:
+          - boolean
+          - 'null'
+          description: 'Manifesto 1 (Individuals and interactions): every leader is in conversation with
+            customers >=1 hour/week, with weekly results radiated to stakeholders. NULL = unanswered.'
+        m1Evidence:
+          type: string
+          description: 'Manifesto 1: free-text evidence supporting the answer.'
+        m2Done:
+          type:
+          - boolean
+          - 'null'
+          description: 'Manifesto 2 (Working software): the team has launched a brand-new "hello world"
+            program to production and discussed the experience. NULL = unanswered.'
+        m2Evidence:
+          type: string
+          description: 'Manifesto 2: free-text evidence supporting the answer.'
+        m3Done:
+          type:
+          - boolean
+          - 'null'
+          description: 'Manifesto 3 (Customer collaboration): the organization has bought copies of the
+            customer''s favourite book and shared with the team (org spend, not personal). NULL = unanswered.'
+        m3Evidence:
+          type: string
+          description: 'Manifesto 3: free-text evidence supporting the answer.'
+        m4Done:
+          type:
+          - boolean
+          - 'null'
+          description: 'Manifesto 4 (Responding to change): every senior leader (BoD/CXO/VP/Dir) has read
+            one agile change-management book and shared three takeaways. NULL = unanswered.'
+        m4Evidence:
+          type: string
+          description: 'Manifesto 4: free-text evidence supporting the answer.'
+        p1Done:
+          type:
+          - boolean
+          - 'null'
+          description: 'Principle 1 (Customer satisfaction): every product lead measures customer Net
+            Promoter Score (NPS). NULL = unanswered.'
+        p1Evidence:
+          type: string
+          description: 'Principle 1: free-text evidence supporting the answer.'
+        p2Done:
+          type:
+          - boolean
+          - 'null'
+          description: 'Principle 2 (Welcome change): the "hello world" program has been internationalized
+            to >=1 additional language using the user locale. NULL = unanswered.'
+        p2Evidence:
+          type: string
+          description: 'Principle 2: free-text evidence supporting the answer.'
+        p3Done:
+          type:
+          - boolean
+          - 'null'
+          description: 'Principle 3 (Deliver frequently): the internationalized "hello world" version
+            has been launched to production and verified by a native speaker. NULL = unanswered.'
+        p3Evidence:
+          type: string
+          description: 'Principle 3: free-text evidence supporting the answer.'
+        p4Done:
+          type:
+          - boolean
+          - 'null'
+          description: 'Principle 4 (Business and developers together): commitment is in place from every
+            product/project/programme/practice lead. NULL = unanswered.'
+        p4Evidence:
+          type: string
+          description: 'Principle 4: free-text evidence supporting the answer.'
+        p5Done:
+          type:
+          - boolean
+          - 'null'
+          description: 'Principle 5 (Motivated individuals): a 3-amigos team (business+dev+test) has shipped
+            a real new MVP within 30 days and on budget. NULL = unanswered.'
+        p5Evidence:
+          type: string
+          description: 'Principle 5: free-text evidence supporting the answer.'
+        p6Done:
+          type:
+          - boolean
+          - 'null'
+          description: 'Principle 6 (Face-to-face): every product owner has committed to >=50% face-to-face
+            time (or weekly-video equivalent for remote teams). NULL = unanswered.'
+        p6Evidence:
+          type: string
+          description: 'Principle 6: free-text evidence supporting the answer.'
+        p7Done:
+          type:
+          - boolean
+          - 'null'
+          description: 'Principle 7 (Working software is primary measure): a new "fizz buzz" program has
+            been created and shipped to production. NULL = unanswered.'
+        p7Evidence:
+          type: string
+          description: 'Principle 7: free-text evidence supporting the answer.'
+        p8Done:
+          type:
+          - boolean
+          - 'null'
+          description: 'Principle 8 (Sustainable pace): all staff have a sustaining budget for >=1 year
+            secured. NULL = unanswered.'
+        p8Evidence:
+          type: string
+          description: 'Principle 8: free-text evidence supporting the answer.'
+        p9Done:
+          type:
+          - boolean
+          - 'null'
+          description: 'Principle 9 (Technical excellence): quality-attribute metrics are wired into pre-commit
+            hooks and CI. NULL = unanswered.'
+        p9Evidence:
+          type: string
+          description: 'Principle 9: free-text evidence supporting the answer.'
+        p10Done:
+          type:
+          - boolean
+          - 'null'
+          description: 'Principle 10 (Simplicity): every product team has >=2 people with process-improvement
+            skills (Lean/Six Sigma/VSM/TPS/TPC). NULL = unanswered.'
+        p10Evidence:
+          type: string
+          description: 'Principle 10: free-text evidence supporting the answer.'
+        p11Done:
+          type:
+          - boolean
+          - 'null'
+          description: 'Principle 11 (Self-organizing teams): a 5-point Likert "our team is self-organizing"
+            averages "Agree" or better. NULL = unanswered.'
+        p11Evidence:
+          type: string
+          description: 'Principle 11: free-text evidence supporting the answer.'
+        p12Done:
+          type:
+          - boolean
+          - 'null'
+          description: 'Principle 12 (Reflection): every leader has shared their previous 2 retrospectives
+            with all stakeholders. NULL = unanswered.'
+        p12Evidence:
+          type: string
+          description: 'Principle 12: free-text evidence supporting the answer.'
     Organization:
       type: object
       properties:
@@ -2133,6 +2895,153 @@ components:
       - website
       - notes
       description: Organization being assessed for agile-consulting readiness. The subject of the scorecard.
+    OrganizationCreate:
+      type: object
+      description: Writable fields to create or replace a Organization (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Trading name of the organization.
+        legalName:
+          type: string
+          maxLength: 255
+          description: Registered legal name (may differ from trading name).
+        sector:
+          type: string
+          enum:
+          - healthcare
+          - pharmaceuticals
+          - medtech
+          - public-sector
+          - finance
+          - insurance
+          - retail
+          - manufacturing
+          - logistics
+          - energy
+          - utilities
+          - media
+          - telecommunications
+          - technology
+          - education
+          - charity
+          - agriculture
+          - professional-services
+          - other
+          - ''
+          description: 'Sector: healthcare, pharmaceuticals, medtech, public-sector, finance, insurance,
+            retail, manufacturing, etc.'
+        sizeBand:
+          type: string
+          enum:
+          - micro
+          - small
+          - medium
+          - large
+          - enterprise
+          - ''
+          description: 'Size band: micro (<10), small (10-49), medium (50-249), large (250-999), enterprise
+            (1000+).'
+        headcount:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Approximate number of staff (full-time-equivalent).
+        country:
+          type: string
+          maxLength: 2
+          description: ISO 3166-1 alpha-2 country code (e.g. GB, US, DE).
+        region:
+          type: string
+          maxLength: 255
+          description: Region, state, or sub-national area within the country.
+        website:
+          type: string
+          description: Public website URL.
+        notes:
+          type: string
+          description: Free-text notes about the organization.
+      required:
+      - name
+      - legalName
+      - sector
+      - sizeBand
+      - country
+      - region
+      - website
+      - notes
+    OrganizationPatch:
+      type: object
+      description: Partial merge-patch fields for a Organization (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Trading name of the organization.
+        legalName:
+          type: string
+          maxLength: 255
+          description: Registered legal name (may differ from trading name).
+        sector:
+          type: string
+          enum:
+          - healthcare
+          - pharmaceuticals
+          - medtech
+          - public-sector
+          - finance
+          - insurance
+          - retail
+          - manufacturing
+          - logistics
+          - energy
+          - utilities
+          - media
+          - telecommunications
+          - technology
+          - education
+          - charity
+          - agriculture
+          - professional-services
+          - other
+          - ''
+          description: 'Sector: healthcare, pharmaceuticals, medtech, public-sector, finance, insurance,
+            retail, manufacturing, etc.'
+        sizeBand:
+          type: string
+          enum:
+          - micro
+          - small
+          - medium
+          - large
+          - enterprise
+          - ''
+          description: 'Size band: micro (<10), small (10-49), medium (50-249), large (250-999), enterprise
+            (1000+).'
+        headcount:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Approximate number of staff (full-time-equivalent).
+        country:
+          type: string
+          maxLength: 2
+          description: ISO 3166-1 alpha-2 country code (e.g. GB, US, DE).
+        region:
+          type: string
+          maxLength: 255
+          description: Region, state, or sub-national area within the country.
+        website:
+          type: string
+          description: Public website URL.
+        notes:
+          type: string
+          description: Free-text notes about the organization.
     Problem:
       type: object
       description: RFC 9457 problem details
@@ -2256,3 +3165,153 @@ components:
       - preferredContact
       description: Person who fills out the agile-consulting scorecard on behalf of an organization. Typically
         a buyer-side leader.
+    RespondentCreate:
+      type: object
+      description: Writable fields to create or replace a Respondent (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        organizationId:
+          type: string
+          format: uuid
+          description: Foreign key to the organization this respondent represents.
+        name:
+          type: string
+          maxLength: 255
+          description: Respondent full name.
+        email:
+          type: string
+          description: Respondent email address for follow-up.
+        phone:
+          type: string
+          description: Respondent phone number for follow-up.
+        role:
+          type: string
+          enum:
+          - board-member
+          - cxo
+          - vp
+          - director
+          - head-of-product
+          - head-of-engineering
+          - head-of-delivery
+          - transformation-lead
+          - programme-manager
+          - project-manager
+          - product-manager
+          - engineering-manager
+          - agile-coach
+          - scrum-master
+          - consultant
+          - employee
+          - other
+          - ''
+          description: 'Job role: cxo, vp, director, head-of-product, head-of-engineering, transformation-lead,
+            etc.'
+        department:
+          type: string
+          maxLength: 255
+          description: Department or function within the organization.
+        seniority:
+          type: string
+          enum:
+          - board
+          - executive
+          - senior-leader
+          - middle-manager
+          - team-lead
+          - individual-contributor
+          - ''
+          description: 'Seniority band: board, executive, senior-leader, middle-manager, team-lead, individual-contributor.'
+        timezone:
+          type: string
+          maxLength: 64
+          description: IANA timezone identifier (e.g. Europe/London).
+        preferredContact:
+          type: string
+          enum:
+          - email
+          - phone
+          - chat
+          - in-person
+          - ''
+          description: 'Preferred follow-up channel: email, phone, chat, or in-person.'
+      required:
+      - organizationId
+      - name
+      - email
+      - phone
+      - role
+      - department
+      - seniority
+      - timezone
+      - preferredContact
+    RespondentPatch:
+      type: object
+      description: Partial merge-patch fields for a Respondent (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        organizationId:
+          type: string
+          format: uuid
+          description: Foreign key to the organization this respondent represents.
+        name:
+          type: string
+          maxLength: 255
+          description: Respondent full name.
+        email:
+          type: string
+          description: Respondent email address for follow-up.
+        phone:
+          type: string
+          description: Respondent phone number for follow-up.
+        role:
+          type: string
+          enum:
+          - board-member
+          - cxo
+          - vp
+          - director
+          - head-of-product
+          - head-of-engineering
+          - head-of-delivery
+          - transformation-lead
+          - programme-manager
+          - project-manager
+          - product-manager
+          - engineering-manager
+          - agile-coach
+          - scrum-master
+          - consultant
+          - employee
+          - other
+          - ''
+          description: 'Job role: cxo, vp, director, head-of-product, head-of-engineering, transformation-lead,
+            etc.'
+        department:
+          type: string
+          maxLength: 255
+          description: Department or function within the organization.
+        seniority:
+          type: string
+          enum:
+          - board
+          - executive
+          - senior-leader
+          - middle-manager
+          - team-lead
+          - individual-contributor
+          - ''
+          description: 'Seniority band: board, executive, senior-leader, middle-manager, team-lead, individual-contributor.'
+        timezone:
+          type: string
+          maxLength: 64
+          description: IANA timezone identifier (e.g. Europe/London).
+        preferredContact:
+          type: string
+          enum:
+          - email
+          - phone
+          - chat
+          - in-person
+          - ''
+          description: 'Preferred follow-up channel: email, phone, chat, or in-person.'

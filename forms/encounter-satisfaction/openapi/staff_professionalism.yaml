@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/StaffProfessionalism"
+              $ref: "#/components/schemas/StaffProfessionalismCreate"
       responses:
         "200":
           description: The newly created StaffProfessionalism
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/StaffProfessionalism"
+              $ref: "#/components/schemas/StaffProfessionalismPatch"
       responses:
         "200":
           description: The updated StaffProfessionalism
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/StaffProfessionalism"
+              $ref: "#/components/schemas/StaffProfessionalismCreate"
       responses:
         "200":
           description: The updated StaffProfessionalism
@@ -331,3 +331,45 @@ components:
         - updated_at
         - encounter_satisfaction_id
       description: "1:1 with encounter_satisfaction. Staff & Professionalism domain: 3 Likert-scale satisfaction questions."
+    StaffProfessionalismCreate:
+      type: object
+      description: Writable fields to create or replace a StaffProfessionalism (server-managed id, created_at, and updated_at omitted).
+      properties:
+        encounter_satisfaction_id:
+          type: string
+          format: uuid
+          description: FK to encounter_satisfaction (UNIQUE = 1:1 relationship).
+        reception_courtesy:
+          type: [integer, 'null']
+          format: int32
+          description: Satisfaction with reception staff courtesy (1-5 Likert). NULL if unanswered.
+        nursing_courtesy:
+          type: [integer, 'null']
+          format: int32
+          description: Satisfaction with nursing staff courtesy (1-5 Likert). NULL if unanswered.
+        respect_shown:
+          type: [integer, 'null']
+          format: int32
+          description: Satisfaction with respect shown during visit (1-5 Likert). NULL if unanswered.
+      required:
+        - encounter_satisfaction_id
+    StaffProfessionalismPatch:
+      type: object
+      description: Partial merge-patch fields for a StaffProfessionalism (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        encounter_satisfaction_id:
+          type: string
+          format: uuid
+          description: FK to encounter_satisfaction (UNIQUE = 1:1 relationship).
+        reception_courtesy:
+          type: [integer, 'null']
+          format: int32
+          description: Satisfaction with reception staff courtesy (1-5 Likert). NULL if unanswered.
+        nursing_courtesy:
+          type: [integer, 'null']
+          format: int32
+          description: Satisfaction with nursing staff courtesy (1-5 Likert). NULL if unanswered.
+        respect_shown:
+          type: [integer, 'null']
+          format: int32
+          description: Satisfaction with respect shown during visit (1-5 Likert). NULL if unanswered.

@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/WaterlowPressureUlcerRiskAssessmentGradeRule"
+              $ref: "#/components/schemas/WaterlowPressureUlcerRiskAssessmentGradeRuleCreate"
       responses:
         "200":
           description: The newly created WaterlowPressureUlcerRiskAssessmentGradeRule
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/WaterlowPressureUlcerRiskAssessmentGradeRule"
+              $ref: "#/components/schemas/WaterlowPressureUlcerRiskAssessmentGradeRulePatch"
       responses:
         "200":
           description: The updated WaterlowPressureUlcerRiskAssessmentGradeRule
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/WaterlowPressureUlcerRiskAssessmentGradeRule"
+              $ref: "#/components/schemas/WaterlowPressureUlcerRiskAssessmentGradeRuleCreate"
       responses:
         "200":
           description: The updated WaterlowPressureUlcerRiskAssessmentGradeRule
@@ -355,3 +355,89 @@ components:
         - label
         - description
       description: "Audit trail of every grading rule that fired during Waterlow computation: category, points contributed, label, and description."
+    WaterlowPressureUlcerRiskAssessmentGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a WaterlowPressureUlcerRiskAssessmentGradeRule (server-managed id, created_at, and updated_at omitted).
+      properties:
+        waterlow_pressure_ulcer_risk_assessment_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-MOBILITY-BEDBOUND-01).
+        category:
+          type: string
+          enum:
+            - build
+            - skin
+            - sex
+            - age
+            - continence
+            - mobility
+            - tissue-malnutrition
+            - neurological-deficit
+            - major-surgery-trauma
+            - medication
+            - band
+            - nutrition
+          description: "Scored category the rule belongs to: build, skin, sex, age, continence, mobility, tissue-malnutrition, neurological-deficit, major-surgery-trauma, medication, band, or nutrition."
+        points:
+          type: [integer, 'null']
+          format: int32
+          description: Points contributed by this rule for its category.
+        label:
+          type: string
+          maxLength: 100
+          description: Human-readable label of the selected option that contributed the points.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+        - waterlow_pressure_ulcer_risk_assessment_grade_id
+        - rule_id
+        - category
+        - label
+        - description
+    WaterlowPressureUlcerRiskAssessmentGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a WaterlowPressureUlcerRiskAssessmentGradeRule (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        waterlow_pressure_ulcer_risk_assessment_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-MOBILITY-BEDBOUND-01).
+        category:
+          type: string
+          enum:
+            - build
+            - skin
+            - sex
+            - age
+            - continence
+            - mobility
+            - tissue-malnutrition
+            - neurological-deficit
+            - major-surgery-trauma
+            - medication
+            - band
+            - nutrition
+          description: "Scored category the rule belongs to: build, skin, sex, age, continence, mobility, tissue-malnutrition, neurological-deficit, major-surgery-trauma, medication, band, or nutrition."
+        points:
+          type: [integer, 'null']
+          format: int32
+          description: Points contributed by this rule for its category.
+        label:
+          type: string
+          maxLength: 100
+          description: Human-readable label of the selected option that contributed the points.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.

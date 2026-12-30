@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/BuildingBlock"
+              $ref: "#/components/schemas/BuildingBlockCreate"
       responses:
         "200":
           description: The newly created BuildingBlock
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/BuildingBlock"
+              $ref: "#/components/schemas/BuildingBlockPatch"
       responses:
         "200":
           description: The updated BuildingBlock
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/BuildingBlock"
+              $ref: "#/components/schemas/BuildingBlockCreate"
       responses:
         "200":
           description: The updated BuildingBlock
@@ -340,3 +340,59 @@ components:
         - responsibility
         - interfaces
       description: Building block captured in §5 Building Block View of the arc42 documentation.
+    BuildingBlockCreate:
+      type: object
+      description: Writable fields to create or replace a BuildingBlock (server-managed id, created_at, and updated_at omitted).
+      properties:
+        arc42_documentation_id:
+          type: string
+          format: uuid
+          description: Parent documentation (cascade-deleted).
+        ordinal:
+          type: integer
+          format: int32
+          description: Display/order index within the parent documentation.
+        parent_id:
+          type: [string, 'null']
+          format: uuid
+          description: Self-referential FK to the parent building block; NULL for top-level blocks (cascade-deleted with parent).
+        name:
+          type: string
+          description: Name of the building block (e.g. component, subsystem, or module name).
+        responsibility:
+          type: string
+          description: Single-sentence description of what this building block is responsible for.
+        interfaces:
+          type: string
+          description: Description of the interfaces this building block exposes or consumes.
+      required:
+        - arc42_documentation_id
+        - ordinal
+        - name
+        - responsibility
+        - interfaces
+    BuildingBlockPatch:
+      type: object
+      description: Partial merge-patch fields for a BuildingBlock (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        arc42_documentation_id:
+          type: string
+          format: uuid
+          description: Parent documentation (cascade-deleted).
+        ordinal:
+          type: integer
+          format: int32
+          description: Display/order index within the parent documentation.
+        parent_id:
+          type: [string, 'null']
+          format: uuid
+          description: Self-referential FK to the parent building block; NULL for top-level blocks (cascade-deleted with parent).
+        name:
+          type: string
+          description: Name of the building block (e.g. component, subsystem, or module name).
+        responsibility:
+          type: string
+          description: Single-sentence description of what this building block is responsible for.
+        interfaces:
+          type: string
+          description: Description of the interfaces this building block exposes or consumes.

@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/GeneticTestResultGradeFlag"
+              $ref: "#/components/schemas/GeneticTestResultGradeFlagCreate"
       responses:
         "200":
           description: The newly created GeneticTestResultGradeFlag
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/GeneticTestResultGradeFlag"
+              $ref: "#/components/schemas/GeneticTestResultGradeFlagPatch"
       responses:
         "200":
           description: The updated GeneticTestResultGradeFlag
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/GeneticTestResultGradeFlag"
+              $ref: "#/components/schemas/GeneticTestResultGradeFlagCreate"
       responses:
         "200":
           description: The updated GeneticTestResultGradeFlag
@@ -360,3 +360,98 @@ components:
         - description
         - suggested_action
       description: Safety-critical flags that fire independently of the four axes, with priority and a suggested action for the reporting / referring team.
+    GeneticTestResultGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a GeneticTestResultGradeFlag (server-managed id, created_at, and updated_at omitted).
+      properties:
+        genetic_test_result_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flag_id:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-PATHOGENIC-VARIANT-001).
+        category:
+          type: string
+          enum:
+            - critical-result-alert
+            - pathogenic-variant-found
+            - secondary-finding
+            - variant-uncertain-significance
+            - cascade-testing-recommended
+            - discrepancy-with-request
+            - abnormal-requiring-action
+            - urgent-referral
+            - missing-impression
+            - missing-classification
+            - other
+            - ""
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Priority: low, medium, high."
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: "Suggested clinical action (e.g. \"communicate actionable result to referrer and arrange cascade testing\")."
+      required:
+        - genetic_test_result_grade_id
+        - flag_id
+        - category
+        - priority
+        - description
+        - suggested_action
+    GeneticTestResultGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a GeneticTestResultGradeFlag (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        genetic_test_result_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flag_id:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-PATHOGENIC-VARIANT-001).
+        category:
+          type: string
+          enum:
+            - critical-result-alert
+            - pathogenic-variant-found
+            - secondary-finding
+            - variant-uncertain-significance
+            - cascade-testing-recommended
+            - discrepancy-with-request
+            - abnormal-requiring-action
+            - urgent-referral
+            - missing-impression
+            - missing-classification
+            - other
+            - ""
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Priority: low, medium, high."
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: "Suggested clinical action (e.g. \"communicate actionable result to referrer and arrange cascade testing\")."

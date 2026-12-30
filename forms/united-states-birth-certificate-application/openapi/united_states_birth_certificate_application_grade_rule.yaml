@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedStatesBirthCertificateApplicationGradeRule"
+              $ref: "#/components/schemas/UnitedStatesBirthCertificateApplicationGradeRuleCreate"
       responses:
         "200":
           description: The newly created UnitedStatesBirthCertificateApplicationGradeRule
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedStatesBirthCertificateApplicationGradeRule"
+              $ref: "#/components/schemas/UnitedStatesBirthCertificateApplicationGradeRulePatch"
       responses:
         "200":
           description: The updated UnitedStatesBirthCertificateApplicationGradeRule
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedStatesBirthCertificateApplicationGradeRule"
+              $ref: "#/components/schemas/UnitedStatesBirthCertificateApplicationGradeRuleCreate"
       responses:
         "200":
           description: The updated UnitedStatesBirthCertificateApplicationGradeRule
@@ -347,3 +347,73 @@ components:
         - category
         - description
       description: "Audit trail of every eligibility or completeness rule that fired during classification: dimension, category, and description."
+    UnitedStatesBirthCertificateApplicationGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedStatesBirthCertificateApplicationGradeRule (server-managed id, created_at, and updated_at omitted).
+      properties:
+        united_states_birth_certificate_application_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-INELIGIBLE-REQUESTER-01).
+        dimension:
+          type: string
+          enum:
+            - eligibility
+            - identity
+            - registrant
+            - order
+            - apostille
+            - declaration
+            - classification
+            - ""
+          description: Application dimension the rule concerns.
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. ineligible-requester, missing-id).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+        - united_states_birth_certificate_application_grade_id
+        - rule_id
+        - dimension
+        - category
+        - description
+    UnitedStatesBirthCertificateApplicationGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedStatesBirthCertificateApplicationGradeRule (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        united_states_birth_certificate_application_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-INELIGIBLE-REQUESTER-01).
+        dimension:
+          type: string
+          enum:
+            - eligibility
+            - identity
+            - registrant
+            - order
+            - apostille
+            - declaration
+            - classification
+            - ""
+          description: Application dimension the rule concerns.
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. ineligible-requester, missing-id).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.

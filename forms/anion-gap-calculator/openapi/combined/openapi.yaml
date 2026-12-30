@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AnionGapCalculatorGradeFlag'
+              $ref: '#/components/schemas/AnionGapCalculatorGradeFlagCreate'
       responses:
         '200':
           description: The newly created AnionGapCalculatorGradeFlag
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AnionGapCalculatorGradeFlag'
+              $ref: '#/components/schemas/AnionGapCalculatorGradeFlagPatch'
       responses:
         '200':
           description: The updated AnionGapCalculatorGradeFlag
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AnionGapCalculatorGradeFlag'
+              $ref: '#/components/schemas/AnionGapCalculatorGradeFlagCreate'
       responses:
         '200':
           description: The updated AnionGapCalculatorGradeFlag
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AnionGapCalculatorGradeRule'
+              $ref: '#/components/schemas/AnionGapCalculatorGradeRuleCreate'
       responses:
         '200':
           description: The newly created AnionGapCalculatorGradeRule
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AnionGapCalculatorGradeRule'
+              $ref: '#/components/schemas/AnionGapCalculatorGradeRulePatch'
       responses:
         '200':
           description: The updated AnionGapCalculatorGradeRule
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AnionGapCalculatorGradeRule'
+              $ref: '#/components/schemas/AnionGapCalculatorGradeRuleCreate'
       responses:
         '200':
           description: The updated AnionGapCalculatorGradeRule
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AnionGapCalculatorGrade'
+              $ref: '#/components/schemas/AnionGapCalculatorGradeCreate'
       responses:
         '200':
           description: The newly created AnionGapCalculatorGrade
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AnionGapCalculatorGrade'
+              $ref: '#/components/schemas/AnionGapCalculatorGradePatch'
       responses:
         '200':
           description: The updated AnionGapCalculatorGrade
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AnionGapCalculatorGrade'
+              $ref: '#/components/schemas/AnionGapCalculatorGradeCreate'
       responses:
         '200':
           description: The updated AnionGapCalculatorGrade
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AnionGapCalculator'
+              $ref: '#/components/schemas/AnionGapCalculatorCreate'
       responses:
         '200':
           description: The newly created AnionGapCalculator
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AnionGapCalculator'
+              $ref: '#/components/schemas/AnionGapCalculatorPatch'
       responses:
         '200':
           description: The updated AnionGapCalculator
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AnionGapCalculator'
+              $ref: '#/components/schemas/AnionGapCalculatorCreate'
       responses:
         '200':
           description: The updated AnionGapCalculator
@@ -1113,7 +1113,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -1197,7 +1197,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -1244,7 +1244,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -1715,6 +1715,127 @@ components:
       description: 'Main anion-gap calculation record: context and identification, plus the electrolyte-panel
         inputs (sodium, chloride, bicarbonate, optional potassium) and the optional albumin used for the
         correction.'
+    AnionGapCalculatorCreate:
+      type: object
+      description: Writable fields to create or replace a AnionGapCalculator (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient this calculation is for (restricted delete).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the clinician who recorded the calculation (optional, restricted
+            delete).
+        clinicianName:
+          type: string
+          maxLength: 255
+          description: Assessing clinician name as recorded on the form.
+        clinicianRole:
+          type: string
+          enum:
+          - doctor
+          - nurse
+          - scientist
+          - pharmacist
+          - other
+          - ''
+          description: 'Assessing clinician role: doctor, nurse, scientist, pharmacist, or other.'
+        calculatedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the calculation was performed.
+        careSetting:
+          type: string
+          enum:
+          - emergency-department
+          - ward
+          - intensive-care
+          - laboratory
+          - other
+          - ''
+          description: 'Care setting: emergency-department, ward, intensive-care, laboratory, or other.'
+        clinicalContext:
+          type: string
+          description: Free-text indication or clinical context for the calculation.
+        patientIdentifier:
+          type: string
+          maxLength: 100
+          description: Local patient identifier as recorded on the form.
+        ageBand:
+          type: string
+          enum:
+          - 18-39
+          - 40-64
+          - 65-74
+          - 75-84
+          - 85-plus
+          - ''
+          description: 'Adult age band: 18-39, 40-64, 65-74, 75-84, or 85-plus.'
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Patient sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        sodiumMmolL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Serum sodium in mmol/L; required input (null when unanswered).
+        potassiumMmolL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Serum potassium in mmol/L; optional input that selects the potassium-inclusive
+            formula and reference range (null when unanswered).
+        chlorideMmolL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Serum chloride in mmol/L; required input (null when unanswered).
+        bicarbonateMmolL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Serum bicarbonate (HCO3-) in mmol/L; required input (null when unanswered).
+        albuminGL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Serum albumin in g/L; optional input that enables the albumin correction (null
+            when unanswered).
+        includePotassium:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether potassium is included in the anion-gap formula: yes or no.'
+      required:
+      - patientId
+      - clinicianName
+      - clinicianRole
+      - careSetting
+      - clinicalContext
+      - patientIdentifier
+      - ageBand
+      - sex
+      - includePotassium
     AnionGapCalculatorGrade:
       type: object
       properties:
@@ -1768,6 +1889,45 @@ components:
       - gradedAt
       description: 'Computed anion-gap result: the raw anion gap, the albumin-corrected anion gap, and
         the classification band (low / normal / high / very-high), 1:1 with the parent calculation record.'
+    AnionGapCalculatorGradeCreate:
+      type: object
+      description: Writable fields to create or replace a AnionGapCalculatorGrade (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        anionGapCalculatorId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent calculation record (unique, 1:1).
+        anionGap:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Raw anion gap in mmol/L (null when any required electrolyte is missing).
+        correctedAnionGap:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Albumin-corrected anion gap in mmol/L (null when albumin is missing).
+        classification:
+          type: string
+          enum:
+          - normal
+          - high
+          - very-high
+          - low
+          - ''
+          description: 'Classification band using the corrected gap when available, else the raw gap:
+            low, normal, high, or very-high.'
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
+      required:
+      - anionGapCalculatorId
+      - classification
+      - gradedAt
     AnionGapCalculatorGradeFlag:
       type: object
       properties:
@@ -1831,6 +1991,132 @@ components:
       - suggestedAction
       description: Safety-critical flags that fire independently of the classification, with priority
         and a suggested action for the assessing clinician.
+    AnionGapCalculatorGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a AnionGapCalculatorGradeFlag (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        anionGapCalculatorGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-VERY-HIGH-001).
+        category:
+          type: string
+          enum:
+          - very-high
+          - high-hagma
+          - hypoalbuminaemia-masking
+          - low
+          - incomplete
+          - other
+          - ''
+          description: 'Flag category: very-high, high-hagma, hypoalbuminaemia-masking, low, incomplete,
+            or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - urgent
+          - ''
+          description: 'Priority: low, medium, high, or urgent.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "urgent search for the cause of the metabolic acidosis").
+      required:
+      - anionGapCalculatorGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    AnionGapCalculatorGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a AnionGapCalculatorGradeFlag (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        anionGapCalculatorGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-VERY-HIGH-001).
+        category:
+          type: string
+          enum:
+          - very-high
+          - high-hagma
+          - hypoalbuminaemia-masking
+          - low
+          - incomplete
+          - other
+          - ''
+          description: 'Flag category: very-high, high-hagma, hypoalbuminaemia-masking, low, incomplete,
+            or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - urgent
+          - ''
+          description: 'Priority: low, medium, high, or urgent.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "urgent search for the cause of the metabolic acidosis").
+    AnionGapCalculatorGradePatch:
+      type: object
+      description: Partial merge-patch fields for a AnionGapCalculatorGrade (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        anionGapCalculatorId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent calculation record (unique, 1:1).
+        anionGap:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Raw anion gap in mmol/L (null when any required electrolyte is missing).
+        correctedAnionGap:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Albumin-corrected anion gap in mmol/L (null when albumin is missing).
+        classification:
+          type: string
+          enum:
+          - normal
+          - high
+          - very-high
+          - low
+          - ''
+          description: 'Classification band using the corrected gap when available, else the raw gap:
+            low, normal, high, or very-high.'
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
     AnionGapCalculatorGradeRule:
       type: object
       properties:
@@ -1890,6 +2176,200 @@ components:
       - description
       description: 'Audit trail of every rule that fired during anion-gap computation: instrument, band,
         category, and description.'
+    AnionGapCalculatorGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a AnionGapCalculatorGradeRule (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        anionGapCalculatorGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-CLASSIFY-HIGH-01).
+        instrument:
+          type: string
+          enum:
+          - formula
+          - correction
+          - classification
+          - composite
+          description: 'Instrument the rule belongs to: formula, correction, classification, or composite.'
+        band:
+          type: string
+          enum:
+          - normal
+          - high
+          - very-high
+          - low
+          - ''
+          description: 'Classification band contributed by this rule: normal, high, very-high, or low.'
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. reference-range, albumin-correction, missing-input).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - anionGapCalculatorGradeId
+      - ruleId
+      - instrument
+      - band
+      - category
+      - description
+    AnionGapCalculatorGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a AnionGapCalculatorGradeRule (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        anionGapCalculatorGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-CLASSIFY-HIGH-01).
+        instrument:
+          type: string
+          enum:
+          - formula
+          - correction
+          - classification
+          - composite
+          description: 'Instrument the rule belongs to: formula, correction, classification, or composite.'
+        band:
+          type: string
+          enum:
+          - normal
+          - high
+          - very-high
+          - low
+          - ''
+          description: 'Classification band contributed by this rule: normal, high, very-high, or low.'
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. reference-range, albumin-correction, missing-input).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    AnionGapCalculatorPatch:
+      type: object
+      description: Partial merge-patch fields for a AnionGapCalculator (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient this calculation is for (restricted delete).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the clinician who recorded the calculation (optional, restricted
+            delete).
+        clinicianName:
+          type: string
+          maxLength: 255
+          description: Assessing clinician name as recorded on the form.
+        clinicianRole:
+          type: string
+          enum:
+          - doctor
+          - nurse
+          - scientist
+          - pharmacist
+          - other
+          - ''
+          description: 'Assessing clinician role: doctor, nurse, scientist, pharmacist, or other.'
+        calculatedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the calculation was performed.
+        careSetting:
+          type: string
+          enum:
+          - emergency-department
+          - ward
+          - intensive-care
+          - laboratory
+          - other
+          - ''
+          description: 'Care setting: emergency-department, ward, intensive-care, laboratory, or other.'
+        clinicalContext:
+          type: string
+          description: Free-text indication or clinical context for the calculation.
+        patientIdentifier:
+          type: string
+          maxLength: 100
+          description: Local patient identifier as recorded on the form.
+        ageBand:
+          type: string
+          enum:
+          - 18-39
+          - 40-64
+          - 65-74
+          - 75-84
+          - 85-plus
+          - ''
+          description: 'Adult age band: 18-39, 40-64, 65-74, 75-84, or 85-plus.'
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Patient sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        sodiumMmolL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Serum sodium in mmol/L; required input (null when unanswered).
+        potassiumMmolL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Serum potassium in mmol/L; optional input that selects the potassium-inclusive
+            formula and reference range (null when unanswered).
+        chlorideMmolL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Serum chloride in mmol/L; required input (null when unanswered).
+        bicarbonateMmolL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Serum bicarbonate (HCO3-) in mmol/L; required input (null when unanswered).
+        albuminGL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Serum albumin in g/L; optional input that enables the albumin correction (null
+            when unanswered).
+        includePotassium:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether potassium is included in the anion-gap formula: yes or no.'
     Clinician:
       type: object
       properties:
@@ -1965,6 +2445,125 @@ components:
       - registrationBody
       - registrationNumber
       description: Clinician identifying information for the staff recording an anion-gap calculation.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Clinician full name as recorded in the rota.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - doctor
+          - nurse
+          - scientist
+          - pharmacist
+          - other
+          - ''
+          description: 'Primary clinical role: doctor, nurse, scientist, pharmacist, or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Clinician full name as recorded in the rota.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - doctor
+          - nurse
+          - scientist
+          - pharmacist
+          - other
+          - ''
+          description: 'Primary clinical role: doctor, nurse, scientist, pharmacist, or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
     Patient:
       type: object
       properties:
@@ -2064,6 +2663,173 @@ components:
       - sex
       - allergiesSummary
       description: Patient demographic information used by the anion-gap-calculator record.
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name as recorded on the wristband.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
+      required:
+      - name
+      - birthDate
+      - sex
+      - allergiesSummary
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name as recorded on the wristband.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
     Problem:
       type: object
       description: RFC 9457 problem details

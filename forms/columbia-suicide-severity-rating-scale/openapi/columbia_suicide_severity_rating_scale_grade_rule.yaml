@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ColumbiaSuicideSeverityRatingScaleGradeRule"
+              $ref: "#/components/schemas/ColumbiaSuicideSeverityRatingScaleGradeRuleCreate"
       responses:
         "200":
           description: The newly created ColumbiaSuicideSeverityRatingScaleGradeRule
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ColumbiaSuicideSeverityRatingScaleGradeRule"
+              $ref: "#/components/schemas/ColumbiaSuicideSeverityRatingScaleGradeRulePatch"
       responses:
         "200":
           description: The updated ColumbiaSuicideSeverityRatingScaleGradeRule
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ColumbiaSuicideSeverityRatingScaleGradeRule"
+              $ref: "#/components/schemas/ColumbiaSuicideSeverityRatingScaleGradeRuleCreate"
       responses:
         "200":
           description: The updated ColumbiaSuicideSeverityRatingScaleGradeRule
@@ -353,3 +353,84 @@ components:
         - category
         - description
       description: "Audit trail of every classification rule that fired during C-SSRS risk-tier computation: dimension, contributed tier, category, and description."
+    ColumbiaSuicideSeverityRatingScaleGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a ColumbiaSuicideSeverityRatingScaleGradeRule (server-managed id, created_at, and updated_at omitted).
+      properties:
+        columbia_suicide_severity_rating_scale_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-IDEATION-LEVEL5-01).
+        dimension:
+          type: string
+          enum:
+            - ideation
+            - behaviour
+            - lethality
+            - means
+            - tier
+          description: "Assessment dimension the rule belongs to: ideation, behaviour, lethality, means, or tier."
+        tier:
+          type: string
+          enum:
+            - low
+            - moderate
+            - high
+            - ""
+          description: "Risk tier contributed by this rule: low, moderate, or high."
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. ideation-level, recent-behaviour, high-lethality).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+        - columbia_suicide_severity_rating_scale_grade_id
+        - rule_id
+        - dimension
+        - tier
+        - category
+        - description
+    ColumbiaSuicideSeverityRatingScaleGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a ColumbiaSuicideSeverityRatingScaleGradeRule (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        columbia_suicide_severity_rating_scale_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-IDEATION-LEVEL5-01).
+        dimension:
+          type: string
+          enum:
+            - ideation
+            - behaviour
+            - lethality
+            - means
+            - tier
+          description: "Assessment dimension the rule belongs to: ideation, behaviour, lethality, means, or tier."
+        tier:
+          type: string
+          enum:
+            - low
+            - moderate
+            - high
+            - ""
+          description: "Risk tier contributed by this rule: low, moderate, or high."
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. ideation-level, recent-behaviour, high-lethality).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.

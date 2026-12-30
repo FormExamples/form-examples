@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -352,7 +352,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -436,7 +436,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -483,7 +483,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -610,7 +610,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/StructuredMedicationReviewGradeFlag'
+              $ref: '#/components/schemas/StructuredMedicationReviewGradeFlagCreate'
       responses:
         '200':
           description: The newly created StructuredMedicationReviewGradeFlag
@@ -694,7 +694,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/StructuredMedicationReviewGradeFlag'
+              $ref: '#/components/schemas/StructuredMedicationReviewGradeFlagPatch'
       responses:
         '200':
           description: The updated StructuredMedicationReviewGradeFlag
@@ -741,7 +741,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/StructuredMedicationReviewGradeFlag'
+              $ref: '#/components/schemas/StructuredMedicationReviewGradeFlagCreate'
       responses:
         '200':
           description: The updated StructuredMedicationReviewGradeFlag
@@ -868,7 +868,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/StructuredMedicationReviewGradeRule'
+              $ref: '#/components/schemas/StructuredMedicationReviewGradeRuleCreate'
       responses:
         '200':
           description: The newly created StructuredMedicationReviewGradeRule
@@ -952,7 +952,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/StructuredMedicationReviewGradeRule'
+              $ref: '#/components/schemas/StructuredMedicationReviewGradeRulePatch'
       responses:
         '200':
           description: The updated StructuredMedicationReviewGradeRule
@@ -999,7 +999,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/StructuredMedicationReviewGradeRule'
+              $ref: '#/components/schemas/StructuredMedicationReviewGradeRuleCreate'
       responses:
         '200':
           description: The updated StructuredMedicationReviewGradeRule
@@ -1126,7 +1126,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/StructuredMedicationReviewGrade'
+              $ref: '#/components/schemas/StructuredMedicationReviewGradeCreate'
       responses:
         '200':
           description: The newly created StructuredMedicationReviewGrade
@@ -1210,7 +1210,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/StructuredMedicationReviewGrade'
+              $ref: '#/components/schemas/StructuredMedicationReviewGradePatch'
       responses:
         '200':
           description: The updated StructuredMedicationReviewGrade
@@ -1257,7 +1257,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/StructuredMedicationReviewGrade'
+              $ref: '#/components/schemas/StructuredMedicationReviewGradeCreate'
       responses:
         '200':
           description: The updated StructuredMedicationReviewGrade
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/StructuredMedicationReviewMedicine'
+              $ref: '#/components/schemas/StructuredMedicationReviewMedicineCreate'
       responses:
         '200':
           description: The newly created StructuredMedicationReviewMedicine
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/StructuredMedicationReviewMedicine'
+              $ref: '#/components/schemas/StructuredMedicationReviewMedicinePatch'
       responses:
         '200':
           description: The updated StructuredMedicationReviewMedicine
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/StructuredMedicationReviewMedicine'
+              $ref: '#/components/schemas/StructuredMedicationReviewMedicineCreate'
       responses:
         '200':
           description: The updated StructuredMedicationReviewMedicine
@@ -1642,7 +1642,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/StructuredMedicationReview'
+              $ref: '#/components/schemas/StructuredMedicationReviewCreate'
       responses:
         '200':
           description: The newly created StructuredMedicationReview
@@ -1726,7 +1726,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/StructuredMedicationReview'
+              $ref: '#/components/schemas/StructuredMedicationReviewPatch'
       responses:
         '200':
           description: The updated StructuredMedicationReview
@@ -1773,7 +1773,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/StructuredMedicationReview'
+              $ref: '#/components/schemas/StructuredMedicationReviewCreate'
       responses:
         '200':
           description: The updated StructuredMedicationReview
@@ -1913,6 +1913,125 @@ components:
       - registrationNumber
       description: Clinician identifying information for the professional who carried out the structured
         medication review.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Clinician full name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - clinical-pharmacist
+          - gp
+          - pharmacy-technician
+          - other
+          - ''
+          description: 'Primary role of the reviewing clinician: clinical-pharmacist, gp, pharmacy-technician,
+            or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Clinician full name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - clinical-pharmacist
+          - gp
+          - pharmacy-technician
+          - other
+          - ''
+          description: 'Primary role of the reviewing clinician: clinical-pharmacist, gp, pharmacy-technician,
+            or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
     Patient:
       type: object
       properties:
@@ -2012,6 +2131,173 @@ components:
       - sex
       - allergiesSummary
       description: Patient demographic information used by the structured medication review record.
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies and intolerances.
+      required:
+      - name
+      - birthDate
+      - sex
+      - allergiesSummary
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies and intolerances.
     Problem:
       type: object
       description: RFC 9457 problem details
@@ -2206,6 +2492,156 @@ components:
       description: 'Parent structured medication review header: reviewing context, patient identification
         and frailty context, presenting problems and priorities, monitoring due, and shared decisions
         and follow-up plan.'
+    StructuredMedicationReviewCreate:
+      type: object
+      description: Writable fields to create or replace a StructuredMedicationReview (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient this review is for (restricted delete).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the reviewing clinician (restricted delete); optional.
+        clinicianName:
+          type: string
+          description: Name of the reviewing clinician as entered on the review.
+        clinicianRole:
+          type: string
+          enum:
+          - clinical-pharmacist
+          - gp
+          - pharmacy-technician
+          - other
+          - ''
+          description: 'Role of the reviewing clinician: clinical-pharmacist, gp, pharmacy-technician,
+            or other.'
+        reviewedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the review was carried out.
+        careSetting:
+          type: string
+          enum:
+          - gp-practice
+          - pcn
+          - care-home
+          - community-pharmacy
+          - patient-home
+          - ''
+          description: 'Care setting: gp-practice, pcn, care-home, community-pharmacy, or patient-home.'
+        consultationMode:
+          type: string
+          enum:
+          - face-to-face
+          - telephone
+          - video
+          - home-visit
+          - ''
+          description: 'Consultation mode: face-to-face, telephone, video, or home-visit.'
+        patientIdentifier:
+          type: string
+          description: Local patient identifier as entered on the review.
+        ageBand:
+          type: string
+          enum:
+          - 18-39
+          - 40-64
+          - 65-74
+          - 75-84
+          - 85-plus
+          - ''
+          description: 'Patient adult age band: 18-39, 40-64, 65-74, 75-84, or 85-plus.'
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Patient sex: female, male, intersex, or unknown.'
+        frailtyStatus:
+          type: string
+          enum:
+          - fit
+          - mild
+          - moderate
+          - severe
+          - ''
+          description: 'Patient frailty status: fit, mild, moderate, or severe.'
+        livesInCareHome:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether the patient lives in a care home: yes or no.'
+        longTermConditions:
+          type: string
+          description: Comma-separated list of the patient long-term conditions.
+        presentingProblems:
+          type: string
+          description: Reasons for the review / presenting medication problems.
+        patientReportedIssues:
+          type: string
+          description: Side effects and difficulties reported by the patient.
+        whatMattersToPatient:
+          type: string
+          description: The patient priorities and what matters most to them.
+        sharedDecisions:
+          type: string
+          description: Decisions agreed together with the patient.
+        monitoringDue:
+          type: string
+          description: Tests / bloods due or outstanding for the patient medicines.
+        overdueMonitoringCount:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Count of monitoring items that are overdue; null when unanswered.
+        followUpPlan:
+          type: string
+          description: Agreed follow-up plan and actions.
+        followUpDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the next review is due.
+        reviewCompleted:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether the clinician marked the review as completed: yes or no.'
+      required:
+      - patientId
+      - clinicianName
+      - clinicianRole
+      - careSetting
+      - consultationMode
+      - patientIdentifier
+      - ageBand
+      - sex
+      - frailtyStatus
+      - livesInCareHome
+      - longTermConditions
+      - presentingProblems
+      - patientReportedIssues
+      - whatMattersToPatient
+      - sharedDecisions
+      - monitoringDue
+      - followUpPlan
+      - reviewCompleted
     StructuredMedicationReviewGrade:
       type: object
       properties:
@@ -2287,6 +2723,73 @@ components:
       - gradedAt
       description: 'Computed scoring result for a structured medication review: review status, anticholinergic
         burden score and band, polypharmacy band, composite burden band, and medicine counts.'
+    StructuredMedicationReviewGradeCreate:
+      type: object
+      description: Writable fields to create or replace a StructuredMedicationReviewGrade (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        structuredMedicationReviewId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent structured medication review (unique, 1:1).
+        reviewStatus:
+          type: string
+          enum:
+          - complete
+          - incomplete
+          - ''
+          description: 'Overall review status: complete or incomplete.'
+        anticholinergicBurdenScore:
+          type: integer
+          format: int32
+          description: Sum of the per-medicine anticholinergic burden points (ACB scale).
+        anticholinergicBand:
+          type: string
+          enum:
+          - low
+          - significant
+          - ''
+          description: 'Anticholinergic burden band: low, or significant when the score is 3 or more.'
+        polypharmacyBand:
+          type: string
+          enum:
+          - none
+          - polypharmacy
+          - hyperpolypharmacy
+          - ''
+          description: 'Polypharmacy band from the regular-medicine count: none (< 5), polypharmacy (5-9),
+            or hyperpolypharmacy (>= 10).'
+        burdenBand:
+          type: string
+          enum:
+          - low
+          - moderate
+          - high
+          - ''
+          description: 'Composite burden band (worse of polypharmacy and anticholinergic bands): low,
+            moderate, or high.'
+        medicineCount:
+          type: integer
+          format: int32
+          description: Total count of medicines reviewed.
+        regularMedicineCount:
+          type: integer
+          format: int32
+          description: Count of regular medicines that count toward polypharmacy.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+      required:
+      - structuredMedicationReviewId
+      - reviewStatus
+      - anticholinergicBurdenScore
+      - anticholinergicBand
+      - polypharmacyBand
+      - burdenBand
+      - medicineCount
+      - regularMedicineCount
+      - gradedAt
     StructuredMedicationReviewGradeFlag:
       type: object
       properties:
@@ -2351,6 +2854,156 @@ components:
       - suggestedAction
       description: Flagged issues raised independently of the burden bands, with priority and a suggested
         action for the reviewing clinician.
+    StructuredMedicationReviewGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a StructuredMedicationReviewGradeFlag (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        structuredMedicationReviewGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-HIGH-ACB-001).
+        category:
+          type: string
+          enum:
+          - high-acb
+          - stopp-trigger
+          - start-omission
+          - missing-monitoring
+          - adherence-concern
+          - high-risk-no-indication
+          - incomplete
+          - other
+          - ''
+          description: 'Flag category: high-acb, stopp-trigger, start-omission, missing-monitoring, adherence-concern,
+            high-risk-no-indication, incomplete, or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "review sedating and anticholinergic medicines").
+      required:
+      - structuredMedicationReviewGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    StructuredMedicationReviewGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a StructuredMedicationReviewGradeFlag (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        structuredMedicationReviewGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-HIGH-ACB-001).
+        category:
+          type: string
+          enum:
+          - high-acb
+          - stopp-trigger
+          - start-omission
+          - missing-monitoring
+          - adherence-concern
+          - high-risk-no-indication
+          - incomplete
+          - other
+          - ''
+          description: 'Flag category: high-acb, stopp-trigger, start-omission, missing-monitoring, adherence-concern,
+            high-risk-no-indication, incomplete, or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "review sedating and anticholinergic medicines").
+    StructuredMedicationReviewGradePatch:
+      type: object
+      description: Partial merge-patch fields for a StructuredMedicationReviewGrade (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        structuredMedicationReviewId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent structured medication review (unique, 1:1).
+        reviewStatus:
+          type: string
+          enum:
+          - complete
+          - incomplete
+          - ''
+          description: 'Overall review status: complete or incomplete.'
+        anticholinergicBurdenScore:
+          type: integer
+          format: int32
+          description: Sum of the per-medicine anticholinergic burden points (ACB scale).
+        anticholinergicBand:
+          type: string
+          enum:
+          - low
+          - significant
+          - ''
+          description: 'Anticholinergic burden band: low, or significant when the score is 3 or more.'
+        polypharmacyBand:
+          type: string
+          enum:
+          - none
+          - polypharmacy
+          - hyperpolypharmacy
+          - ''
+          description: 'Polypharmacy band from the regular-medicine count: none (< 5), polypharmacy (5-9),
+            or hyperpolypharmacy (>= 10).'
+        burdenBand:
+          type: string
+          enum:
+          - low
+          - moderate
+          - high
+          - ''
+          description: 'Composite burden band (worse of polypharmacy and anticholinergic bands): low,
+            moderate, or high.'
+        medicineCount:
+          type: integer
+          format: int32
+          description: Total count of medicines reviewed.
+        regularMedicineCount:
+          type: integer
+          format: int32
+          description: Count of regular medicines that count toward polypharmacy.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
     StructuredMedicationReviewGradeRule:
       type: object
       properties:
@@ -2390,6 +3043,53 @@ components:
       - category
       - description
       description: 'Audit trail of every scoring rule that fired during grading: category and description.'
+    StructuredMedicationReviewGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a StructuredMedicationReviewGradeRule (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        structuredMedicationReviewGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-POLYPHARMACY-01).
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. polypharmacy, anticholinergic-burden, review-status).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - structuredMedicationReviewGradeId
+      - ruleId
+      - category
+      - description
+    StructuredMedicationReviewGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a StructuredMedicationReviewGradeRule (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        structuredMedicationReviewGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-POLYPHARMACY-01).
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. polypharmacy, anticholinergic-burden, review-status).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
     StructuredMedicationReviewMedicine:
       type: object
       properties:
@@ -2521,3 +3221,350 @@ components:
       description: 'Medicines reviewed within a structured medication review: name, form and strength,
         dose, indication, regular/high-risk flags, adherence, anticholinergic burden, monitoring, deprescribing
         candidacy, and STOPP/START criteria.'
+    StructuredMedicationReviewMedicineCreate:
+      type: object
+      description: Writable fields to create or replace a StructuredMedicationReviewMedicine (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        structuredMedicationReviewId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent structured medication review.
+        drugName:
+          type: string
+          description: Medicine name.
+        formStrength:
+          type: string
+          description: Form and strength of the medicine (e.g. tablet 5 mg).
+        doseRegimen:
+          type: string
+          description: Dose and frequency (e.g. one tablet twice daily).
+        indication:
+          type: string
+          description: Reason the medicine is prescribed.
+        indicationRecorded:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether an indication is recorded for the medicine: yes or no.'
+        isRegular:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether the medicine is a regular (repeat) medicine that counts toward polypharmacy:
+            yes or no.'
+        isHighRisk:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether the medicine is a high-risk medicine: yes or no.'
+        highRiskClass:
+          type: string
+          enum:
+          - anticoagulant
+          - insulin
+          - opioid
+          - dmard
+          - lithium
+          - methotrexate
+          - other
+          - ''
+          description: 'High-risk medicine class: anticoagulant, insulin, opioid, dmard, lithium, methotrexate,
+            or other.'
+        adherence:
+          type: string
+          enum:
+          - good
+          - partial
+          - poor
+          - unknown
+          - ''
+          description: 'Patient adherence to the medicine: good, partial, poor, or unknown.'
+        anticholinergicBurdenPoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Anticholinergic Cognitive Burden (ACB) points for the medicine, 0-3; null when
+            unanswered (contributes 0 to the sum).
+        monitoringRequired:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether the medicine requires monitoring: yes or no.'
+        monitoringUpToDate:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - na
+          - ''
+          description: 'Whether required monitoring is up to date: yes, no, or na (not applicable).'
+        deprescribingCandidate:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether the medicine is a candidate for deprescribing: yes or no.'
+        stoppCriterion:
+          type: string
+          description: STOPP code / description for a potentially inappropriate medicine, or empty.
+        startCriterion:
+          type: string
+          description: START code / description for a potential prescribing omission, or empty.
+      required:
+      - structuredMedicationReviewId
+      - drugName
+      - formStrength
+      - doseRegimen
+      - indication
+      - indicationRecorded
+      - isRegular
+      - isHighRisk
+      - highRiskClass
+      - adherence
+      - monitoringRequired
+      - monitoringUpToDate
+      - deprescribingCandidate
+      - stoppCriterion
+      - startCriterion
+    StructuredMedicationReviewMedicinePatch:
+      type: object
+      description: Partial merge-patch fields for a StructuredMedicationReviewMedicine (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        structuredMedicationReviewId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent structured medication review.
+        drugName:
+          type: string
+          description: Medicine name.
+        formStrength:
+          type: string
+          description: Form and strength of the medicine (e.g. tablet 5 mg).
+        doseRegimen:
+          type: string
+          description: Dose and frequency (e.g. one tablet twice daily).
+        indication:
+          type: string
+          description: Reason the medicine is prescribed.
+        indicationRecorded:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether an indication is recorded for the medicine: yes or no.'
+        isRegular:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether the medicine is a regular (repeat) medicine that counts toward polypharmacy:
+            yes or no.'
+        isHighRisk:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether the medicine is a high-risk medicine: yes or no.'
+        highRiskClass:
+          type: string
+          enum:
+          - anticoagulant
+          - insulin
+          - opioid
+          - dmard
+          - lithium
+          - methotrexate
+          - other
+          - ''
+          description: 'High-risk medicine class: anticoagulant, insulin, opioid, dmard, lithium, methotrexate,
+            or other.'
+        adherence:
+          type: string
+          enum:
+          - good
+          - partial
+          - poor
+          - unknown
+          - ''
+          description: 'Patient adherence to the medicine: good, partial, poor, or unknown.'
+        anticholinergicBurdenPoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Anticholinergic Cognitive Burden (ACB) points for the medicine, 0-3; null when
+            unanswered (contributes 0 to the sum).
+        monitoringRequired:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether the medicine requires monitoring: yes or no.'
+        monitoringUpToDate:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - na
+          - ''
+          description: 'Whether required monitoring is up to date: yes, no, or na (not applicable).'
+        deprescribingCandidate:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether the medicine is a candidate for deprescribing: yes or no.'
+        stoppCriterion:
+          type: string
+          description: STOPP code / description for a potentially inappropriate medicine, or empty.
+        startCriterion:
+          type: string
+          description: START code / description for a potential prescribing omission, or empty.
+    StructuredMedicationReviewPatch:
+      type: object
+      description: Partial merge-patch fields for a StructuredMedicationReview (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient this review is for (restricted delete).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the reviewing clinician (restricted delete); optional.
+        clinicianName:
+          type: string
+          description: Name of the reviewing clinician as entered on the review.
+        clinicianRole:
+          type: string
+          enum:
+          - clinical-pharmacist
+          - gp
+          - pharmacy-technician
+          - other
+          - ''
+          description: 'Role of the reviewing clinician: clinical-pharmacist, gp, pharmacy-technician,
+            or other.'
+        reviewedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the review was carried out.
+        careSetting:
+          type: string
+          enum:
+          - gp-practice
+          - pcn
+          - care-home
+          - community-pharmacy
+          - patient-home
+          - ''
+          description: 'Care setting: gp-practice, pcn, care-home, community-pharmacy, or patient-home.'
+        consultationMode:
+          type: string
+          enum:
+          - face-to-face
+          - telephone
+          - video
+          - home-visit
+          - ''
+          description: 'Consultation mode: face-to-face, telephone, video, or home-visit.'
+        patientIdentifier:
+          type: string
+          description: Local patient identifier as entered on the review.
+        ageBand:
+          type: string
+          enum:
+          - 18-39
+          - 40-64
+          - 65-74
+          - 75-84
+          - 85-plus
+          - ''
+          description: 'Patient adult age band: 18-39, 40-64, 65-74, 75-84, or 85-plus.'
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Patient sex: female, male, intersex, or unknown.'
+        frailtyStatus:
+          type: string
+          enum:
+          - fit
+          - mild
+          - moderate
+          - severe
+          - ''
+          description: 'Patient frailty status: fit, mild, moderate, or severe.'
+        livesInCareHome:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether the patient lives in a care home: yes or no.'
+        longTermConditions:
+          type: string
+          description: Comma-separated list of the patient long-term conditions.
+        presentingProblems:
+          type: string
+          description: Reasons for the review / presenting medication problems.
+        patientReportedIssues:
+          type: string
+          description: Side effects and difficulties reported by the patient.
+        whatMattersToPatient:
+          type: string
+          description: The patient priorities and what matters most to them.
+        sharedDecisions:
+          type: string
+          description: Decisions agreed together with the patient.
+        monitoringDue:
+          type: string
+          description: Tests / bloods due or outstanding for the patient medicines.
+        overdueMonitoringCount:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Count of monitoring items that are overdue; null when unanswered.
+        followUpPlan:
+          type: string
+          description: Agreed follow-up plan and actions.
+        followUpDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the next review is due.
+        reviewCompleted:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether the clinician marked the review as completed: yes or no.'

@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Applicant'
+              $ref: '#/components/schemas/ApplicantCreate'
       responses:
         '200':
           description: The newly created Applicant
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Applicant'
+              $ref: '#/components/schemas/ApplicantPatch'
       responses:
         '200':
           description: The updated Applicant
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Applicant'
+              $ref: '#/components/schemas/ApplicantCreate'
       responses:
         '200':
           description: The updated Applicant
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Caseworker'
+              $ref: '#/components/schemas/CaseworkerCreate'
       responses:
         '200':
           description: The newly created Caseworker
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Caseworker'
+              $ref: '#/components/schemas/CaseworkerPatch'
       responses:
         '200':
           description: The updated Caseworker
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Caseworker'
+              $ref: '#/components/schemas/CaseworkerCreate'
       responses:
         '200':
           description: The updated Caseworker
@@ -610,7 +610,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomDivorceApplicationGradeFlag'
+              $ref: '#/components/schemas/UnitedKingdomDivorceApplicationGradeFlagCreate'
       responses:
         '200':
           description: The newly created UnitedKingdomDivorceApplicationGradeFlag
@@ -694,7 +694,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomDivorceApplicationGradeFlag'
+              $ref: '#/components/schemas/UnitedKingdomDivorceApplicationGradeFlagPatch'
       responses:
         '200':
           description: The updated UnitedKingdomDivorceApplicationGradeFlag
@@ -741,7 +741,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomDivorceApplicationGradeFlag'
+              $ref: '#/components/schemas/UnitedKingdomDivorceApplicationGradeFlagCreate'
       responses:
         '200':
           description: The updated UnitedKingdomDivorceApplicationGradeFlag
@@ -868,7 +868,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomDivorceApplicationGradeRule'
+              $ref: '#/components/schemas/UnitedKingdomDivorceApplicationGradeRuleCreate'
       responses:
         '200':
           description: The newly created UnitedKingdomDivorceApplicationGradeRule
@@ -952,7 +952,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomDivorceApplicationGradeRule'
+              $ref: '#/components/schemas/UnitedKingdomDivorceApplicationGradeRulePatch'
       responses:
         '200':
           description: The updated UnitedKingdomDivorceApplicationGradeRule
@@ -999,7 +999,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomDivorceApplicationGradeRule'
+              $ref: '#/components/schemas/UnitedKingdomDivorceApplicationGradeRuleCreate'
       responses:
         '200':
           description: The updated UnitedKingdomDivorceApplicationGradeRule
@@ -1126,7 +1126,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomDivorceApplicationGrade'
+              $ref: '#/components/schemas/UnitedKingdomDivorceApplicationGradeCreate'
       responses:
         '200':
           description: The newly created UnitedKingdomDivorceApplicationGrade
@@ -1210,7 +1210,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomDivorceApplicationGrade'
+              $ref: '#/components/schemas/UnitedKingdomDivorceApplicationGradePatch'
       responses:
         '200':
           description: The updated UnitedKingdomDivorceApplicationGrade
@@ -1257,7 +1257,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomDivorceApplicationGrade'
+              $ref: '#/components/schemas/UnitedKingdomDivorceApplicationGradeCreate'
       responses:
         '200':
           description: The updated UnitedKingdomDivorceApplicationGrade
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomDivorceApplication'
+              $ref: '#/components/schemas/UnitedKingdomDivorceApplicationCreate'
       responses:
         '200':
           description: The newly created UnitedKingdomDivorceApplication
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomDivorceApplication'
+              $ref: '#/components/schemas/UnitedKingdomDivorceApplicationPatch'
       responses:
         '200':
           description: The updated UnitedKingdomDivorceApplication
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomDivorceApplication'
+              $ref: '#/components/schemas/UnitedKingdomDivorceApplicationCreate'
       responses:
         '200':
           description: The updated UnitedKingdomDivorceApplication
@@ -1635,6 +1635,87 @@ components:
       - birthDate
       description: 'The applicant: the spouse or civil partner who makes the application (or one of two
         joint applicants).'
+    ApplicantCreate:
+      type: object
+      description: Writable fields to create or replace a Applicant (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full name of the applicant (the person making the application).
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth of the applicant.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+      required:
+      - name
+      - birthDate
+    ApplicantPatch:
+      type: object
+      description: Partial merge-patch fields for a Applicant (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full name of the applicant (the person making the application).
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth of the applicant.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
     Caseworker:
       type: object
       properties:
@@ -1711,6 +1792,125 @@ components:
       - registrationNumber
       description: Caseworker information for the legal adviser or court officer who prepares or checks
         the application.
+    CaseworkerCreate:
+      type: object
+      description: Writable fields to create or replace a Caseworker (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Full name of the caseworker who prepares or checks the application.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - solicitor
+          - legal-adviser
+          - court-officer
+          - mckenzie-friend
+          - other
+          - ''
+          description: 'Role of the caseworker: solicitor, legal-adviser, court-officer, mckenzie-friend,
+            or other.'
+        registrationBody:
+          type: string
+          enum:
+          - SRA
+          - CILEx
+          - BSB
+          - other
+          - ''
+          description: 'Professional regulator: SRA, CILEx, BSB, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number, where the caseworker is regulated.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    CaseworkerPatch:
+      type: object
+      description: Partial merge-patch fields for a Caseworker (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Full name of the caseworker who prepares or checks the application.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - solicitor
+          - legal-adviser
+          - court-officer
+          - mckenzie-friend
+          - other
+          - ''
+          description: 'Role of the caseworker: solicitor, legal-adviser, court-officer, mckenzie-friend,
+            or other.'
+        registrationBody:
+          type: string
+          enum:
+          - SRA
+          - CILEx
+          - BSB
+          - other
+          - ''
+          description: 'Professional regulator: SRA, CILEx, BSB, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number, where the caseworker is regulated.
     Problem:
       type: object
       description: RFC 9457 problem details
@@ -2062,6 +2262,312 @@ components:
         type and stage, marriage and certificate, jurisdiction facts, parties and service address, children
         and financial arrangements, and stage dates. Readiness classification, fired rules, and flags
         live in child tables.'
+    UnitedKingdomDivorceApplicationCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedKingdomDivorceApplication (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        applicantId:
+          type: string
+          format: uuid
+          description: Foreign key to the applicant (restrict delete).
+        caseworkerId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the caseworker (restrict delete); optional.
+        applicationType:
+          type: string
+          enum:
+          - divorce
+          - dissolution
+          - ''
+          description: Whether the application is for a divorce (marriage) or the dissolution of a civil
+            partnership.
+        applicationMode:
+          type: string
+          enum:
+          - sole
+          - joint
+          - ''
+          description: Sole application by one spouse, or joint application by both.
+        stage:
+          type: string
+          enum:
+          - application
+          - conditional-order
+          - final-order
+          - ''
+          description: 'Which stage the user is checking: application (D8 or online), conditional order
+            (D84), or final order (D36).'
+        asOfDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: The date the check is made, against which the time gates are tested.
+        domesticAbuseRisk:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether there is a risk of domestic abuse. A joint application is not suitable
+            where there is (yes/no).
+        marriageDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of the marriage or civil partnership formation.
+        marriagePlace:
+          type: string
+          description: Place where the marriage or civil partnership was formed.
+        marriageCountry:
+          type: string
+          description: Country where the marriage or civil partnership was formed.
+        legallyRecognised:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the marriage or civil partnership is legally recognised in the United Kingdom
+            (yes/no).
+        breakdownConfirmed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the applicant states that the relationship has broken down irretrievably
+            (yes/no).
+        marriageCertificateType:
+          type: string
+          enum:
+          - original
+          - certified-copy
+          - not-held
+          - ''
+          description: 'The marriage certificate held: original, certified-copy, or not-held.'
+        certificateInEnglish:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the marriage certificate is in English (yes/no).
+        certifiedTranslation:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a certified translation of the marriage certificate is held (yes/no).
+        nameChanged:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a name has been changed since the marriage (yes/no).
+        nameChangeProof:
+          type: string
+          enum:
+          - marriage-certificate
+          - deed-poll
+          - none
+          - ''
+          description: 'Proof of the name change: marriage-certificate, deed-poll, or none.'
+        applicantHabitualResident:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the applicant is habitually resident in England and Wales (yes/no).
+        applicantResidenceMonths:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Months the applicant has been habitually resident in England and Wales.
+        applicantDomiciled:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the applicant is domiciled in England and Wales (yes/no).
+        respondentHabitualResident:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the other spouse is habitually resident in England and Wales (yes/no).
+        respondentDomiciled:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the other spouse is domiciled in England and Wales (yes/no).
+        lastHabituallyResidentTogether:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether both were last habitually resident in England and Wales and one still resides
+            there (yes/no).
+        applicantName:
+          type: string
+          description: Full name of the applicant as it appears on the application.
+        applicantAddress:
+          type: string
+          description: Postal address of the applicant.
+        applicantEmail:
+          type: string
+          description: Email address of the applicant.
+        respondentName:
+          type: string
+          description: Full name of the other spouse (the respondent, or the second joint applicant).
+        respondentAddress:
+          type: string
+          description: Postal address of the other spouse; the service address for a sole application.
+        respondentEmail:
+          type: string
+          description: Email address of the other spouse, used to serve papers online.
+        respondentAddressKnown:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the current address of the other spouse is known (yes/no).
+        serviceMethod:
+          type: string
+          enum:
+          - email
+          - post
+          - alternative-service
+          - ''
+          description: 'How the application is served on the other spouse: email, post, or alternative-service.'
+        childrenUnder18:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether there are children of the family under 18 (yes/no).
+        childrenCount:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of children of the family under 18.
+        childrenArrangements:
+          type: string
+          enum:
+          - agreed
+          - not-agreed
+          - undecided
+          - ''
+          description: 'State of the arrangements for the children: agreed, not-agreed, or undecided.'
+        childrenNote:
+          type: string
+          description: Free-text note on the children arrangements.
+        financialOrderIntended:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - undecided
+          - ''
+          description: 'Whether a financial order on money and property is intended: yes, no, or undecided.'
+        financialOrderApplied:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a financial order has been applied for (yes/no).
+        feeStatus:
+          type: string
+          enum:
+          - paid
+          - help-with-fees-approved
+          - help-with-fees-pending
+          - unpaid
+          - ''
+          description: 'Status of the court fee: paid, help-with-fees-approved, help-with-fees-pending,
+            or unpaid.'
+        applicationIssuedDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the court issued the application; the 20-week reflection period runs from
+            it.
+        respondentAcknowledged:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the other spouse has returned the acknowledgement of service (yes/no).
+        conditionalOrderGrantedDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the conditional order was made; the 6 weeks and 1 day wait runs from it.
+        finalOrderDelayExplained:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the reason for waiting more than 12 months to apply for the final order
+            is explained (yes/no).
+      required:
+      - applicantId
+      - applicationType
+      - applicationMode
+      - stage
+      - domesticAbuseRisk
+      - marriagePlace
+      - marriageCountry
+      - legallyRecognised
+      - breakdownConfirmed
+      - marriageCertificateType
+      - certificateInEnglish
+      - certifiedTranslation
+      - nameChanged
+      - nameChangeProof
+      - applicantHabitualResident
+      - applicantDomiciled
+      - respondentHabitualResident
+      - respondentDomiciled
+      - lastHabituallyResidentTogether
+      - applicantName
+      - applicantAddress
+      - applicantEmail
+      - respondentName
+      - respondentAddress
+      - respondentEmail
+      - respondentAddressKnown
+      - serviceMethod
+      - childrenUnder18
+      - childrenArrangements
+      - childrenNote
+      - financialOrderIntended
+      - financialOrderApplied
+      - feeStatus
+      - respondentAcknowledged
+      - finalOrderDelayExplained
     UnitedKingdomDivorceApplicationGrade:
       type: object
       properties:
@@ -2118,6 +2624,47 @@ components:
       description: 'Computed readiness classification for a divorce or dissolution application: application
         class (ready-to-apply/incomplete/not-eligible-yet), earliest eligible date for the stage, and
         whether a jurisdiction ground is met.'
+    UnitedKingdomDivorceApplicationGradeCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedKingdomDivorceApplicationGrade (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        unitedKingdomDivorceApplicationId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent application (unique, 1:1).
+        applicationClass:
+          type: string
+          enum:
+          - ready-to-apply
+          - incomplete
+          - not-eligible-yet
+          - ''
+          description: 'Readiness classification: ready-to-apply, incomplete, or not-eligible-yet (not-eligible-yet
+            takes precedence).'
+        earliestEligibleDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Earliest date the checked stage can be applied for; empty when no time gate applies
+            or the dates are missing.
+        jurisdictionMet:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether at least one England and Wales jurisdiction ground is met (yes/no).
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.
+      required:
+      - unitedKingdomDivorceApplicationId
+      - applicationClass
+      - jurisdictionMet
+      - gradedAt
     UnitedKingdomDivorceApplicationGradeFlag:
       type: object
       properties:
@@ -2189,6 +2736,149 @@ components:
       - suggestedAction
       description: Flagged issues that fire independently of the application class, with priority and
         a suggested action for the applicant or caseworker.
+    UnitedKingdomDivorceApplicationGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedKingdomDivorceApplicationGradeFlag (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        unitedKingdomDivorceApplicationGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-JURISDICTION-NOT-MET-001).
+        category:
+          type: string
+          enum:
+          - jurisdiction
+          - marriage-certificate
+          - translation
+          - service-address
+          - children-arrangements
+          - financial-order
+          - domestic-abuse
+          - timing
+          - final-order-delay
+          - name-change-proof
+          - fee
+          - relationship-status
+          - acknowledgement
+          - other
+          - ''
+          description: 'Flag category: jurisdiction, marriage-certificate, translation, service-address,
+            children-arrangements, financial-order, domestic-abuse, timing, final-order-delay, name-change-proof,
+            fee, relationship-status, acknowledgement, other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority of the flag: low, medium, or high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of the issue.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested action for the applicant or caseworker.
+      required:
+      - unitedKingdomDivorceApplicationGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    UnitedKingdomDivorceApplicationGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedKingdomDivorceApplicationGradeFlag (omitted
+        fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        unitedKingdomDivorceApplicationGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-JURISDICTION-NOT-MET-001).
+        category:
+          type: string
+          enum:
+          - jurisdiction
+          - marriage-certificate
+          - translation
+          - service-address
+          - children-arrangements
+          - financial-order
+          - domestic-abuse
+          - timing
+          - final-order-delay
+          - name-change-proof
+          - fee
+          - relationship-status
+          - acknowledgement
+          - other
+          - ''
+          description: 'Flag category: jurisdiction, marriage-certificate, translation, service-address,
+            children-arrangements, financial-order, domestic-abuse, timing, final-order-delay, name-change-proof,
+            fee, relationship-status, acknowledgement, other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority of the flag: low, medium, or high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of the issue.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested action for the applicant or caseworker.
+    UnitedKingdomDivorceApplicationGradePatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedKingdomDivorceApplicationGrade (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        unitedKingdomDivorceApplicationId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent application (unique, 1:1).
+        applicationClass:
+          type: string
+          enum:
+          - ready-to-apply
+          - incomplete
+          - not-eligible-yet
+          - ''
+          description: 'Readiness classification: ready-to-apply, incomplete, or not-eligible-yet (not-eligible-yet
+            takes precedence).'
+        earliestEligibleDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Earliest date the checked stage can be applied for; empty when no time gate applies
+            or the dates are missing.
+        jurisdictionMet:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether at least one England and Wales jurisdiction ground is met (yes/no).
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.
     UnitedKingdomDivorceApplicationGradeRule:
       type: object
       properties:
@@ -2244,3 +2934,349 @@ components:
       - description
       description: 'Audit trail of every readiness rule that fired during classification: application
         dimension, category, and description.'
+    UnitedKingdomDivorceApplicationGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedKingdomDivorceApplicationGradeRule (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        unitedKingdomDivorceApplicationGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-MARRIAGE-DATE-MISSING-01).
+        dimension:
+          type: string
+          enum:
+          - eligibility
+          - jurisdiction
+          - documents
+          - service
+          - children
+          - finances
+          - timing
+          - classification
+          - ''
+          description: 'Application dimension the rule concerns: eligibility, jurisdiction, documents,
+            service, children, finances, timing, or classification.'
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. required-field, stage-gate, jurisdiction-ground).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - unitedKingdomDivorceApplicationGradeId
+      - ruleId
+      - dimension
+      - category
+      - description
+    UnitedKingdomDivorceApplicationGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedKingdomDivorceApplicationGradeRule (omitted
+        fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        unitedKingdomDivorceApplicationGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-MARRIAGE-DATE-MISSING-01).
+        dimension:
+          type: string
+          enum:
+          - eligibility
+          - jurisdiction
+          - documents
+          - service
+          - children
+          - finances
+          - timing
+          - classification
+          - ''
+          description: 'Application dimension the rule concerns: eligibility, jurisdiction, documents,
+            service, children, finances, timing, or classification.'
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. required-field, stage-gate, jurisdiction-ground).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    UnitedKingdomDivorceApplicationPatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedKingdomDivorceApplication (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        applicantId:
+          type: string
+          format: uuid
+          description: Foreign key to the applicant (restrict delete).
+        caseworkerId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the caseworker (restrict delete); optional.
+        applicationType:
+          type: string
+          enum:
+          - divorce
+          - dissolution
+          - ''
+          description: Whether the application is for a divorce (marriage) or the dissolution of a civil
+            partnership.
+        applicationMode:
+          type: string
+          enum:
+          - sole
+          - joint
+          - ''
+          description: Sole application by one spouse, or joint application by both.
+        stage:
+          type: string
+          enum:
+          - application
+          - conditional-order
+          - final-order
+          - ''
+          description: 'Which stage the user is checking: application (D8 or online), conditional order
+            (D84), or final order (D36).'
+        asOfDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: The date the check is made, against which the time gates are tested.
+        domesticAbuseRisk:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether there is a risk of domestic abuse. A joint application is not suitable
+            where there is (yes/no).
+        marriageDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of the marriage or civil partnership formation.
+        marriagePlace:
+          type: string
+          description: Place where the marriage or civil partnership was formed.
+        marriageCountry:
+          type: string
+          description: Country where the marriage or civil partnership was formed.
+        legallyRecognised:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the marriage or civil partnership is legally recognised in the United Kingdom
+            (yes/no).
+        breakdownConfirmed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the applicant states that the relationship has broken down irretrievably
+            (yes/no).
+        marriageCertificateType:
+          type: string
+          enum:
+          - original
+          - certified-copy
+          - not-held
+          - ''
+          description: 'The marriage certificate held: original, certified-copy, or not-held.'
+        certificateInEnglish:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the marriage certificate is in English (yes/no).
+        certifiedTranslation:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a certified translation of the marriage certificate is held (yes/no).
+        nameChanged:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a name has been changed since the marriage (yes/no).
+        nameChangeProof:
+          type: string
+          enum:
+          - marriage-certificate
+          - deed-poll
+          - none
+          - ''
+          description: 'Proof of the name change: marriage-certificate, deed-poll, or none.'
+        applicantHabitualResident:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the applicant is habitually resident in England and Wales (yes/no).
+        applicantResidenceMonths:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Months the applicant has been habitually resident in England and Wales.
+        applicantDomiciled:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the applicant is domiciled in England and Wales (yes/no).
+        respondentHabitualResident:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the other spouse is habitually resident in England and Wales (yes/no).
+        respondentDomiciled:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the other spouse is domiciled in England and Wales (yes/no).
+        lastHabituallyResidentTogether:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether both were last habitually resident in England and Wales and one still resides
+            there (yes/no).
+        applicantName:
+          type: string
+          description: Full name of the applicant as it appears on the application.
+        applicantAddress:
+          type: string
+          description: Postal address of the applicant.
+        applicantEmail:
+          type: string
+          description: Email address of the applicant.
+        respondentName:
+          type: string
+          description: Full name of the other spouse (the respondent, or the second joint applicant).
+        respondentAddress:
+          type: string
+          description: Postal address of the other spouse; the service address for a sole application.
+        respondentEmail:
+          type: string
+          description: Email address of the other spouse, used to serve papers online.
+        respondentAddressKnown:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the current address of the other spouse is known (yes/no).
+        serviceMethod:
+          type: string
+          enum:
+          - email
+          - post
+          - alternative-service
+          - ''
+          description: 'How the application is served on the other spouse: email, post, or alternative-service.'
+        childrenUnder18:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether there are children of the family under 18 (yes/no).
+        childrenCount:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of children of the family under 18.
+        childrenArrangements:
+          type: string
+          enum:
+          - agreed
+          - not-agreed
+          - undecided
+          - ''
+          description: 'State of the arrangements for the children: agreed, not-agreed, or undecided.'
+        childrenNote:
+          type: string
+          description: Free-text note on the children arrangements.
+        financialOrderIntended:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - undecided
+          - ''
+          description: 'Whether a financial order on money and property is intended: yes, no, or undecided.'
+        financialOrderApplied:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a financial order has been applied for (yes/no).
+        feeStatus:
+          type: string
+          enum:
+          - paid
+          - help-with-fees-approved
+          - help-with-fees-pending
+          - unpaid
+          - ''
+          description: 'Status of the court fee: paid, help-with-fees-approved, help-with-fees-pending,
+            or unpaid.'
+        applicationIssuedDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the court issued the application; the 20-week reflection period runs from
+            it.
+        respondentAcknowledged:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the other spouse has returned the acknowledgement of service (yes/no).
+        conditionalOrderGrantedDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the conditional order was made; the 6 weeks and 1 day wait runs from it.
+        finalOrderDelayExplained:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the reason for waiting more than 12 months to apply for the final order
+            is explained (yes/no).

@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/GradingFiredRule"
+              $ref: "#/components/schemas/GradingFiredRuleCreate"
       responses:
         "200":
           description: The newly created GradingFiredRule
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/GradingFiredRule"
+              $ref: "#/components/schemas/GradingFiredRulePatch"
       responses:
         "200":
           description: The updated GradingFiredRule
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/GradingFiredRule"
+              $ref: "#/components/schemas/GradingFiredRuleCreate"
       responses:
         "200":
           description: The updated GradingFiredRule
@@ -353,3 +353,84 @@ components:
         - subscale
         - severity
       description: Individual DASS-21 grading rules that evaluated to true during psychology grading (e.g. a subscale reaching a severity threshold).
+    GradingFiredRuleCreate:
+      type: object
+      description: Writable fields to create or replace a GradingFiredRule (server-managed id, created_at, and updated_at omitted).
+      properties:
+        grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grading result.
+        rule_id:
+          type: string
+          maxLength: 20
+          description: Identifier of the rule that fired (e.g. DASS-D-SEVERE, DASS-A-MODERATE).
+        category:
+          type: string
+          maxLength: 100
+          description: Category of the rule (e.g. Depression, Anxiety, Stress, Functional Impact).
+        description:
+          type: string
+          description: Human-readable description of the rule condition.
+        subscale:
+          type: string
+          enum:
+            - depression
+            - anxiety
+            - stress
+            - ""
+          description: "DASS-21 subscale this rule pertains to: depression, anxiety, or stress."
+        severity:
+          type: string
+          enum:
+            - normal
+            - mild
+            - moderate
+            - severe
+            - extremely_severe
+            - ""
+          description: "Severity category contributed by this rule: normal, mild, moderate, severe, or extremely_severe."
+      required:
+        - grade_id
+        - rule_id
+        - category
+        - description
+        - subscale
+        - severity
+    GradingFiredRulePatch:
+      type: object
+      description: Partial merge-patch fields for a GradingFiredRule (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grading result.
+        rule_id:
+          type: string
+          maxLength: 20
+          description: Identifier of the rule that fired (e.g. DASS-D-SEVERE, DASS-A-MODERATE).
+        category:
+          type: string
+          maxLength: 100
+          description: Category of the rule (e.g. Depression, Anxiety, Stress, Functional Impact).
+        description:
+          type: string
+          description: Human-readable description of the rule condition.
+        subscale:
+          type: string
+          enum:
+            - depression
+            - anxiety
+            - stress
+            - ""
+          description: "DASS-21 subscale this rule pertains to: depression, anxiety, or stress."
+        severity:
+          type: string
+          enum:
+            - normal
+            - mild
+            - moderate
+            - severe
+            - extremely_severe
+            - ""
+          description: "Severity category contributed by this rule: normal, mild, moderate, severe, or extremely_severe."

@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Application"
+              $ref: "#/components/schemas/ApplicationCreate"
       responses:
         "200":
           description: The newly created Application
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Application"
+              $ref: "#/components/schemas/ApplicationPatch"
       responses:
         "200":
           description: The updated Application
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Application"
+              $ref: "#/components/schemas/ApplicationCreate"
       responses:
         "200":
           description: The updated Application
@@ -395,3 +395,165 @@ components:
         - practitioner_declaration_text
         - notes
       description: FP92A medical exemption application instance.
+    ApplicationCreate:
+      type: object
+      description: Writable fields to create or replace a Application (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the applicant patient.
+        practitioner_id:
+          type: string
+          format: uuid
+          description: Foreign key to the signing practitioner.
+        status:
+          type: string
+          enum:
+            - draft
+            - ready-to-post
+            - posted
+            - issued
+            - rejected
+            - expired
+            - cancelled
+          description: "Lifecycle status: draft, ready-to-post, posted, issued, rejected, expired, cancelled."
+        application_kind:
+          type: string
+          enum:
+            - new
+            - renewal
+            - replacement
+            - ""
+          description: New application, renewal of an expiring certificate, or replacement of a lost certificate.
+        previous_certificate_number:
+          type: string
+          maxLength: 50
+          description: Certificate number of the previous certificate (renewal / replacement).
+        previous_certificate_expiry_date:
+          type: [string, 'null']
+          format: date
+          description: Expiry date of the previous certificate, used for renewal-window checks.
+        completed_date:
+          type: [string, 'null']
+          format: date
+          description: Date the practitioner completed and signed the FP92A.
+        posted_date:
+          type: [string, 'null']
+          format: date
+          description: Date the FP92A was posted to NHSBSA Bridge House.
+        received_by_nhsbsa_date:
+          type: [string, 'null']
+          format: date
+          description: Date the FP92A was acknowledged received by NHSBSA.
+        certificate_number:
+          type: string
+          maxLength: 50
+          description: Issued certificate number (populated once NHSBSA returns the issued certificate).
+        valid_from:
+          type: [string, 'null']
+          format: date
+          description: Date the issued certificate becomes valid.
+        valid_until:
+          type: [string, 'null']
+          format: date
+          description: Date the issued certificate expires (typically valid_from + 5 years).
+        practitioner_signature_present:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the practitioner has signed in ink before posting.
+        practitioner_declaration_text:
+          type: string
+          description: Free-text declaration as captured from the FP92A signature panel.
+        notes:
+          type: string
+          description: Internal notes about the application.
+      required:
+        - patient_id
+        - practitioner_id
+        - status
+        - application_kind
+        - previous_certificate_number
+        - certificate_number
+        - practitioner_signature_present
+        - practitioner_declaration_text
+        - notes
+    ApplicationPatch:
+      type: object
+      description: Partial merge-patch fields for a Application (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the applicant patient.
+        practitioner_id:
+          type: string
+          format: uuid
+          description: Foreign key to the signing practitioner.
+        status:
+          type: string
+          enum:
+            - draft
+            - ready-to-post
+            - posted
+            - issued
+            - rejected
+            - expired
+            - cancelled
+          description: "Lifecycle status: draft, ready-to-post, posted, issued, rejected, expired, cancelled."
+        application_kind:
+          type: string
+          enum:
+            - new
+            - renewal
+            - replacement
+            - ""
+          description: New application, renewal of an expiring certificate, or replacement of a lost certificate.
+        previous_certificate_number:
+          type: string
+          maxLength: 50
+          description: Certificate number of the previous certificate (renewal / replacement).
+        previous_certificate_expiry_date:
+          type: [string, 'null']
+          format: date
+          description: Expiry date of the previous certificate, used for renewal-window checks.
+        completed_date:
+          type: [string, 'null']
+          format: date
+          description: Date the practitioner completed and signed the FP92A.
+        posted_date:
+          type: [string, 'null']
+          format: date
+          description: Date the FP92A was posted to NHSBSA Bridge House.
+        received_by_nhsbsa_date:
+          type: [string, 'null']
+          format: date
+          description: Date the FP92A was acknowledged received by NHSBSA.
+        certificate_number:
+          type: string
+          maxLength: 50
+          description: Issued certificate number (populated once NHSBSA returns the issued certificate).
+        valid_from:
+          type: [string, 'null']
+          format: date
+          description: Date the issued certificate becomes valid.
+        valid_until:
+          type: [string, 'null']
+          format: date
+          description: Date the issued certificate expires (typically valid_from + 5 years).
+        practitioner_signature_present:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the practitioner has signed in ink before posting.
+        practitioner_declaration_text:
+          type: string
+          description: Free-text declaration as captured from the FP92A signature panel.
+        notes:
+          type: string
+          description: Internal notes about the application.

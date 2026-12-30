@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ColonoscopyTestRequestGradeFlag'
+              $ref: '#/components/schemas/ColonoscopyTestRequestGradeFlagCreate'
       responses:
         '200':
           description: The newly created ColonoscopyTestRequestGradeFlag
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ColonoscopyTestRequestGradeFlag'
+              $ref: '#/components/schemas/ColonoscopyTestRequestGradeFlagPatch'
       responses:
         '200':
           description: The updated ColonoscopyTestRequestGradeFlag
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ColonoscopyTestRequestGradeFlag'
+              $ref: '#/components/schemas/ColonoscopyTestRequestGradeFlagCreate'
       responses:
         '200':
           description: The updated ColonoscopyTestRequestGradeFlag
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ColonoscopyTestRequestGradeRule'
+              $ref: '#/components/schemas/ColonoscopyTestRequestGradeRuleCreate'
       responses:
         '200':
           description: The newly created ColonoscopyTestRequestGradeRule
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ColonoscopyTestRequestGradeRule'
+              $ref: '#/components/schemas/ColonoscopyTestRequestGradeRulePatch'
       responses:
         '200':
           description: The updated ColonoscopyTestRequestGradeRule
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ColonoscopyTestRequestGradeRule'
+              $ref: '#/components/schemas/ColonoscopyTestRequestGradeRuleCreate'
       responses:
         '200':
           description: The updated ColonoscopyTestRequestGradeRule
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ColonoscopyTestRequestGrade'
+              $ref: '#/components/schemas/ColonoscopyTestRequestGradeCreate'
       responses:
         '200':
           description: The newly created ColonoscopyTestRequestGrade
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ColonoscopyTestRequestGrade'
+              $ref: '#/components/schemas/ColonoscopyTestRequestGradePatch'
       responses:
         '200':
           description: The updated ColonoscopyTestRequestGrade
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ColonoscopyTestRequestGrade'
+              $ref: '#/components/schemas/ColonoscopyTestRequestGradeCreate'
       responses:
         '200':
           description: The updated ColonoscopyTestRequestGrade
@@ -1113,7 +1113,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ColonoscopyTestRequest'
+              $ref: '#/components/schemas/ColonoscopyTestRequestCreate'
       responses:
         '200':
           description: The newly created ColonoscopyTestRequest
@@ -1197,7 +1197,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ColonoscopyTestRequest'
+              $ref: '#/components/schemas/ColonoscopyTestRequestPatch'
       responses:
         '200':
           description: The updated ColonoscopyTestRequest
@@ -1244,7 +1244,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ColonoscopyTestRequest'
+              $ref: '#/components/schemas/ColonoscopyTestRequestCreate'
       responses:
         '200':
           description: The updated ColonoscopyTestRequest
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -1660,6 +1660,137 @@ components:
       - registrationBody
       - registrationNumber
       description: Requesting clinician (referrer) who completes the colonoscopy request.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - gastroenterologist
+          - colorectal-surgeon
+          - gp
+          - nurse-endoscopist
+          - other
+          - ''
+          description: 'Clinician role: gastroenterologist, colorectal-surgeon, gp, nurse-endoscopist,
+            other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - other
+          - ''
+          description: 'Clinician registration body: GMC, NMC, HCPC, other.'
+        registrationNumber:
+          type: string
+          description: Clinician registration number.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - gastroenterologist
+          - colorectal-surgeon
+          - gp
+          - nurse-endoscopist
+          - other
+          - ''
+          description: 'Clinician role: gastroenterologist, colorectal-surgeon, gp, nurse-endoscopist,
+            other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - other
+          - ''
+          description: 'Clinician registration body: GMC, NMC, HCPC, other.'
+        registrationNumber:
+          type: string
+          description: Clinician registration number.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
     ColonoscopyTestRequest:
       type: object
       properties:
@@ -1880,6 +2011,211 @@ components:
       description: Lower-GI endoscopy (colonoscopy) request (referral). Captures the requested procedure,
         the clinical indication and question, lower-GI red flags, FIT and haemoglobin results, anticoagulant
         / antiplatelet medication, bowel-preparation fitness, renal function, ASA grade, and triage urgency.
+    ColonoscopyTestRequestCreate:
+      type: object
+      description: Writable fields to create or replace a ColonoscopyTestRequest (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinicianId:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - vetted
+          - scheduled
+          - rejected
+          - ''
+          description: 'Request lifecycle status: draft, submitted, vetted, scheduled, rejected.'
+        siteName:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+          - outpatient
+          - inpatient
+          - community
+          - emergency
+          - ''
+          description: 'Care setting: outpatient, inpatient, community, emergency.'
+        referralDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the referral was made.
+        requestedByDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date by which the procedure is requested to be performed.
+        procedure:
+          type: string
+          enum:
+          - colonoscopy
+          - flexible-sigmoidoscopy
+          - ct-colonography
+          - other
+          - ''
+          description: 'Requested procedure: colonoscopy, flexible-sigmoidoscopy, ct-colonography, other.'
+        primaryIndication:
+          type: string
+          enum:
+          - rectal-bleeding
+          - change-in-bowel-habit
+          - iron-deficiency-anaemia
+          - positive-fit
+          - abdominal-mass
+          - ibd-diagnosis
+          - ibd-surveillance
+          - polyp-surveillance
+          - crc-screening
+          - abnormal-imaging
+          - chronic-diarrhoea
+          - other
+          - ''
+          description: Primary clinical indication, used for appropriateness scoring and cancer-pathway
+            triage.
+        clinicalQuestion:
+          type: string
+          maxLength: 1000
+          description: Specific clinical question the procedure should answer (highest-value field).
+        relevantHistory:
+          type: string
+          maxLength: 1000
+          description: Relevant medical, surgical, and GI history.
+        redFlagWeightLoss:
+          type: boolean
+          description: Whether the patient reports unexplained weight loss (lower-GI red flag).
+        redFlagAnaemia:
+          type: boolean
+          description: Whether the patient has iron-deficiency anaemia (lower-GI red flag).
+        redFlagAbdominalMass:
+          type: boolean
+          description: Whether the patient has a palpable abdominal or rectal mass (lower-GI red flag).
+        redFlagRectalBleeding:
+          type: boolean
+          description: Whether the patient reports unexplained rectal bleeding (lower-GI red flag).
+        fitResultUgG:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Quantitative faecal immunochemical test (FIT) result in micrograms of haemoglobin
+            per gram of faeces; >= 10 triggers the suspected-cancer pathway (NICE DG56).
+        haemoglobinGL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Haemoglobin concentration in g/L, used for anaemia assessment.
+        takingAnticoagulant:
+          type: boolean
+          description: Whether the patient is taking an anticoagulant (e.g. warfarin, DOAC).
+        anticoagulantAgent:
+          type: string
+          maxLength: 100
+          description: Name of the anticoagulant agent, if any.
+        takingAntiplatelet:
+          type: boolean
+          description: Whether the patient is taking an antiplatelet agent (e.g. clopidogrel, aspirin).
+        antiplateletAgent:
+          type: string
+          maxLength: 100
+          description: Name of the antiplatelet agent, if any.
+        diabetesMedication:
+          type: string
+          enum:
+          - none
+          - oral
+          - insulin
+          - ''
+          description: 'Diabetes medication category affecting bowel-prep planning: none, oral, insulin.'
+        fitForBowelPrep:
+          type: boolean
+          description: Whether the patient is assessed as fit to take bowel preparation.
+        bowelPrepAgent:
+          type: string
+          maxLength: 100
+          description: Planned bowel-preparation agent, if any.
+        chronicKidneyDisease:
+          type: boolean
+          description: Whether the patient has chronic kidney disease, affecting bowel-prep choice.
+        egfrMlMin:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Estimated glomerular filtration rate (eGFR) in mL/min/1.73m2, affecting bowel-prep
+            choice.
+        asaGrade:
+          type: string
+          enum:
+          - I
+          - II
+          - III
+          - IV
+          - V
+          - ''
+          description: ASA physical-status classification (I-V).
+        urgency:
+          type: string
+          enum:
+          - routine
+          - urgent
+          - two-week-wait
+          - emergency
+          - ''
+          description: 'Requested triage urgency: routine, urgent, two-week-wait, emergency.'
+        supervisingConsultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requesterContact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.
+      required:
+      - patientId
+      - clinicianId
+      - status
+      - siteName
+      - setting
+      - procedure
+      - primaryIndication
+      - clinicalQuestion
+      - relevantHistory
+      - redFlagWeightLoss
+      - redFlagAnaemia
+      - redFlagAbdominalMass
+      - redFlagRectalBleeding
+      - takingAnticoagulant
+      - anticoagulantAgent
+      - takingAntiplatelet
+      - antiplateletAgent
+      - diabetesMedication
+      - fitForBowelPrep
+      - bowelPrepAgent
+      - chronicKidneyDisease
+      - asaGrade
+      - urgency
+      - supervisingConsultant
+      - requesterContact
+      - notes
     ColonoscopyTestRequestGrade:
       type: object
       properties:
@@ -1992,6 +2328,104 @@ components:
       - gradedAt
       description: 'Computed four-axis grading result: appropriateness (ASGE / EPAGE / NICE 1-9), cancer-pathway
         urgency / triage tier, request completeness, and pre-procedure risk.'
+    ColonoscopyTestRequestGradeCreate:
+      type: object
+      description: Writable fields to create or replace a ColonoscopyTestRequestGrade (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        colonoscopyTestRequestId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent request (unique, 1:1).
+        appropriatenessScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Appropriateness score (1-9), ASGE / EPAGE / NICE style.
+        appropriatenessBand:
+          type: string
+          enum:
+          - usually-appropriate
+          - may-be-appropriate
+          - usually-not-appropriate
+          - ''
+          description: 'Appropriateness band: usually-appropriate (7-9), may-be-appropriate (4-6), usually-not-appropriate
+            (1-3).'
+        triageTier:
+          type: string
+          enum:
+          - routine
+          - urgent
+          - two-week-wait
+          - emergency
+          - ''
+          description: 'Assigned triage tier: routine, urgent, two-week-wait, emergency.'
+        targetTimeframe:
+          type: string
+          maxLength: 50
+          description: Target timeframe for the procedure implied by the triage tier (e.g. "<= 14 days
+            (2WW)").
+        twoWeekWaitEligible:
+          type: boolean
+          description: Whether the request meets NICE NG12 / DG56 suspected-cancer two-week-wait criteria.
+        twoWeekWaitRationale:
+          type: string
+          maxLength: 500
+          description: Rationale explaining the two-week-wait eligibility decision.
+        completenessPercent:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Request completeness as a percentage of mandatory fields (0-100).
+        riskBand:
+          type: string
+          enum:
+          - low
+          - moderate
+          - high
+          - ''
+          description: 'Pre-procedure risk band: low, moderate, high.'
+        anticoagulantAction:
+          type: string
+          maxLength: 500
+          description: Recommended anticoagulant / antiplatelet management action per BSG / ESGE periprocedural
+            bleeding-risk stratification.
+        recommendation:
+          type: string
+          enum:
+          - accept
+          - query-referrer
+          - redirect
+          - reject
+          - ''
+          description: 'Vetting recommendation: accept, query-referrer, redirect, reject.'
+        clinicianNotes:
+          type: string
+          description: Free-text vetting notes.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of vetting clinician electronic signature.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
+      required:
+      - colonoscopyTestRequestId
+      - appropriatenessBand
+      - triageTier
+      - targetTimeframe
+      - twoWeekWaitEligible
+      - twoWeekWaitRationale
+      - riskBand
+      - anticoagulantAction
+      - recommendation
+      - clinicianNotes
+      - gradedAt
     ColonoscopyTestRequestGradeFlag:
       type: object
       properties:
@@ -2055,6 +2489,183 @@ components:
       - suggestedAction
       description: Safety-critical flags that fire independently of the four axes, with priority and a
         suggested action for the endoscopy team.
+    ColonoscopyTestRequestGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a ColonoscopyTestRequestGradeFlag (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        colonoscopyTestRequestGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-SUSPECTED-CANCER-2WW-001).
+        category:
+          type: string
+          enum:
+          - suspected-cancer-2ww
+          - high-bleeding-risk-anticoag
+          - unfit-for-prep
+          - asa-iv
+          - missing-fit
+          - missing-indication
+          - missing-clinical-question
+          - other
+          - ''
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "book on suspected-cancer two-week-wait pathway").
+      required:
+      - colonoscopyTestRequestGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    ColonoscopyTestRequestGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a ColonoscopyTestRequestGradeFlag (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        colonoscopyTestRequestGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-SUSPECTED-CANCER-2WW-001).
+        category:
+          type: string
+          enum:
+          - suspected-cancer-2ww
+          - high-bleeding-risk-anticoag
+          - unfit-for-prep
+          - asa-iv
+          - missing-fit
+          - missing-indication
+          - missing-clinical-question
+          - other
+          - ''
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "book on suspected-cancer two-week-wait pathway").
+    ColonoscopyTestRequestGradePatch:
+      type: object
+      description: Partial merge-patch fields for a ColonoscopyTestRequestGrade (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        colonoscopyTestRequestId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent request (unique, 1:1).
+        appropriatenessScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Appropriateness score (1-9), ASGE / EPAGE / NICE style.
+        appropriatenessBand:
+          type: string
+          enum:
+          - usually-appropriate
+          - may-be-appropriate
+          - usually-not-appropriate
+          - ''
+          description: 'Appropriateness band: usually-appropriate (7-9), may-be-appropriate (4-6), usually-not-appropriate
+            (1-3).'
+        triageTier:
+          type: string
+          enum:
+          - routine
+          - urgent
+          - two-week-wait
+          - emergency
+          - ''
+          description: 'Assigned triage tier: routine, urgent, two-week-wait, emergency.'
+        targetTimeframe:
+          type: string
+          maxLength: 50
+          description: Target timeframe for the procedure implied by the triage tier (e.g. "<= 14 days
+            (2WW)").
+        twoWeekWaitEligible:
+          type: boolean
+          description: Whether the request meets NICE NG12 / DG56 suspected-cancer two-week-wait criteria.
+        twoWeekWaitRationale:
+          type: string
+          maxLength: 500
+          description: Rationale explaining the two-week-wait eligibility decision.
+        completenessPercent:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Request completeness as a percentage of mandatory fields (0-100).
+        riskBand:
+          type: string
+          enum:
+          - low
+          - moderate
+          - high
+          - ''
+          description: 'Pre-procedure risk band: low, moderate, high.'
+        anticoagulantAction:
+          type: string
+          maxLength: 500
+          description: Recommended anticoagulant / antiplatelet management action per BSG / ESGE periprocedural
+            bleeding-risk stratification.
+        recommendation:
+          type: string
+          enum:
+          - accept
+          - query-referrer
+          - redirect
+          - reject
+          - ''
+          description: 'Vetting recommendation: accept, query-referrer, redirect, reject.'
+        clinicianNotes:
+          type: string
+          description: Free-text vetting notes.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of vetting clinician electronic signature.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
     ColonoscopyTestRequestGradeRule:
       type: object
       properties:
@@ -2105,6 +2716,250 @@ components:
       - description
       description: Audit trail of every appropriateness / urgency / completeness / risk rule that fired
         for this request.
+    ColonoscopyTestRequestGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a ColonoscopyTestRequestGradeRule (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        colonoscopyTestRequestGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 80
+          description: Stable rule identifier (e.g. R-URGENCY-FIT-2WW-01).
+        axis:
+          type: string
+          enum:
+          - appropriateness
+          - urgency
+          - completeness
+          - risk
+          - ''
+          description: 'Scoring axis the rule belongs to: appropriateness, urgency, completeness, risk.'
+        category:
+          type: string
+          maxLength: 50
+          description: Category or indication the rule relates to.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - colonoscopyTestRequestGradeId
+      - ruleId
+      - axis
+      - category
+      - description
+    ColonoscopyTestRequestGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a ColonoscopyTestRequestGradeRule (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        colonoscopyTestRequestGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 80
+          description: Stable rule identifier (e.g. R-URGENCY-FIT-2WW-01).
+        axis:
+          type: string
+          enum:
+          - appropriateness
+          - urgency
+          - completeness
+          - risk
+          - ''
+          description: 'Scoring axis the rule belongs to: appropriateness, urgency, completeness, risk.'
+        category:
+          type: string
+          maxLength: 50
+          description: Category or indication the rule relates to.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    ColonoscopyTestRequestPatch:
+      type: object
+      description: Partial merge-patch fields for a ColonoscopyTestRequest (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinicianId:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - vetted
+          - scheduled
+          - rejected
+          - ''
+          description: 'Request lifecycle status: draft, submitted, vetted, scheduled, rejected.'
+        siteName:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+          - outpatient
+          - inpatient
+          - community
+          - emergency
+          - ''
+          description: 'Care setting: outpatient, inpatient, community, emergency.'
+        referralDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the referral was made.
+        requestedByDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date by which the procedure is requested to be performed.
+        procedure:
+          type: string
+          enum:
+          - colonoscopy
+          - flexible-sigmoidoscopy
+          - ct-colonography
+          - other
+          - ''
+          description: 'Requested procedure: colonoscopy, flexible-sigmoidoscopy, ct-colonography, other.'
+        primaryIndication:
+          type: string
+          enum:
+          - rectal-bleeding
+          - change-in-bowel-habit
+          - iron-deficiency-anaemia
+          - positive-fit
+          - abdominal-mass
+          - ibd-diagnosis
+          - ibd-surveillance
+          - polyp-surveillance
+          - crc-screening
+          - abnormal-imaging
+          - chronic-diarrhoea
+          - other
+          - ''
+          description: Primary clinical indication, used for appropriateness scoring and cancer-pathway
+            triage.
+        clinicalQuestion:
+          type: string
+          maxLength: 1000
+          description: Specific clinical question the procedure should answer (highest-value field).
+        relevantHistory:
+          type: string
+          maxLength: 1000
+          description: Relevant medical, surgical, and GI history.
+        redFlagWeightLoss:
+          type: boolean
+          description: Whether the patient reports unexplained weight loss (lower-GI red flag).
+        redFlagAnaemia:
+          type: boolean
+          description: Whether the patient has iron-deficiency anaemia (lower-GI red flag).
+        redFlagAbdominalMass:
+          type: boolean
+          description: Whether the patient has a palpable abdominal or rectal mass (lower-GI red flag).
+        redFlagRectalBleeding:
+          type: boolean
+          description: Whether the patient reports unexplained rectal bleeding (lower-GI red flag).
+        fitResultUgG:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Quantitative faecal immunochemical test (FIT) result in micrograms of haemoglobin
+            per gram of faeces; >= 10 triggers the suspected-cancer pathway (NICE DG56).
+        haemoglobinGL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Haemoglobin concentration in g/L, used for anaemia assessment.
+        takingAnticoagulant:
+          type: boolean
+          description: Whether the patient is taking an anticoagulant (e.g. warfarin, DOAC).
+        anticoagulantAgent:
+          type: string
+          maxLength: 100
+          description: Name of the anticoagulant agent, if any.
+        takingAntiplatelet:
+          type: boolean
+          description: Whether the patient is taking an antiplatelet agent (e.g. clopidogrel, aspirin).
+        antiplateletAgent:
+          type: string
+          maxLength: 100
+          description: Name of the antiplatelet agent, if any.
+        diabetesMedication:
+          type: string
+          enum:
+          - none
+          - oral
+          - insulin
+          - ''
+          description: 'Diabetes medication category affecting bowel-prep planning: none, oral, insulin.'
+        fitForBowelPrep:
+          type: boolean
+          description: Whether the patient is assessed as fit to take bowel preparation.
+        bowelPrepAgent:
+          type: string
+          maxLength: 100
+          description: Planned bowel-preparation agent, if any.
+        chronicKidneyDisease:
+          type: boolean
+          description: Whether the patient has chronic kidney disease, affecting bowel-prep choice.
+        egfrMlMin:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Estimated glomerular filtration rate (eGFR) in mL/min/1.73m2, affecting bowel-prep
+            choice.
+        asaGrade:
+          type: string
+          enum:
+          - I
+          - II
+          - III
+          - IV
+          - V
+          - ''
+          description: ASA physical-status classification (I-V).
+        urgency:
+          type: string
+          enum:
+          - routine
+          - urgent
+          - two-week-wait
+          - emergency
+          - ''
+          description: 'Requested triage urgency: routine, urgent, two-week-wait, emergency.'
+        supervisingConsultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requesterContact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.
     Patient:
       type: object
       properties:
@@ -2208,6 +3063,182 @@ components:
       - familyName
       - birthDate
       description: Patient
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        givenName:
+          type: string
+          maxLength: 255
+          description: Given name or names. Blank if not recorded, or if the person has only one name.
+        familyName:
+          type: string
+          maxLength: 255
+          description: Family name, or the whole name if the person has only one name.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        waistAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio
+            (WHR).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating waist-height ratio (WHR).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight as kg.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement.
+        waistHeightRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist-height ratio (WHR) measurement.
+        vo2Max:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: VO2 max measurement.
+      required:
+      - givenName
+      - familyName
+      - birthDate
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        givenName:
+          type: string
+          maxLength: 255
+          description: Given name or names. Blank if not recorded, or if the person has only one name.
+        familyName:
+          type: string
+          maxLength: 255
+          description: Family name, or the whole name if the person has only one name.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        waistAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio
+            (WHR).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating waist-height ratio (WHR).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight as kg.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement.
+        waistHeightRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist-height ratio (WHR) measurement.
+        vo2Max:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: VO2 max measurement.
     Problem:
       type: object
       description: RFC 9457 problem details

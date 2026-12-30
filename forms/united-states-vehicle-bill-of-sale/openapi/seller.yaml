@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Seller"
+              $ref: "#/components/schemas/SellerCreate"
       responses:
         "200":
           description: The newly created Seller
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Seller"
+              $ref: "#/components/schemas/SellerPatch"
       responses:
         "200":
           description: The updated Seller
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Seller"
+              $ref: "#/components/schemas/SellerCreate"
       responses:
         "200":
           description: The updated Seller
@@ -342,3 +342,66 @@ components:
         - name
         - party_type
       description: "Seller (transferor) contact record for a United States vehicle bill of sale: name, contact details, ZIP code, and whether an individual or a business."
+    SellerCreate:
+      type: object
+      description: Writable fields to create or replace a Seller (server-managed id, created_at, and updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Full printed name of the seller as it appears on the certificate of title.
+        email:
+          type: [string, 'null']
+          description: Email address.
+        phone:
+          type: [string, 'null']
+          description: Telephone number.
+        postal_address_as_full_text:
+          type: [string, 'null']
+          description: Full postal address as free text.
+        country_as_iso_3166_1_alpha_2:
+          type: [string, 'null']
+          maxLength: 2
+          description: Country as an ISO 3166-1 alpha-2 code.
+        postcode:
+          type: [string, 'null']
+          description: ZIP or ZIP+4 code.
+        party_type:
+          type: string
+          enum:
+            - individual
+            - business
+            - ""
+          description: Whether the party is an individual or a business.
+      required:
+        - name
+        - party_type
+    SellerPatch:
+      type: object
+      description: Partial merge-patch fields for a Seller (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Full printed name of the seller as it appears on the certificate of title.
+        email:
+          type: [string, 'null']
+          description: Email address.
+        phone:
+          type: [string, 'null']
+          description: Telephone number.
+        postal_address_as_full_text:
+          type: [string, 'null']
+          description: Full postal address as free text.
+        country_as_iso_3166_1_alpha_2:
+          type: [string, 'null']
+          maxLength: 2
+          description: Country as an ISO 3166-1 alpha-2 code.
+        postcode:
+          type: [string, 'null']
+          description: ZIP or ZIP+4 code.
+        party_type:
+          type: string
+          enum:
+            - individual
+            - business
+            - ""
+          description: Whether the party is an individual or a business.

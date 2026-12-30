@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ModelForEndStageLiverDiseaseScore"
+              $ref: "#/components/schemas/ModelForEndStageLiverDiseaseScoreCreate"
       responses:
         "200":
           description: The newly created ModelForEndStageLiverDiseaseScore
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ModelForEndStageLiverDiseaseScore"
+              $ref: "#/components/schemas/ModelForEndStageLiverDiseaseScorePatch"
       responses:
         "200":
           description: The updated ModelForEndStageLiverDiseaseScore
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ModelForEndStageLiverDiseaseScore"
+              $ref: "#/components/schemas/ModelForEndStageLiverDiseaseScoreCreate"
       responses:
         "200":
           description: The updated ModelForEndStageLiverDiseaseScore
@@ -440,3 +440,252 @@ components:
         - cvvhd_24h
         - clinical_note
       description: "Main MELD assessment record: assessment context, patient identification, chosen MELD variant, and the laboratory inputs (total bilirubin, INR, serum creatinine, dialysis history, serum sodium, and serum albumin)."
+    ModelForEndStageLiverDiseaseScoreCreate:
+      type: object
+      description: Writable fields to create or replace a ModelForEndStageLiverDiseaseScore (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being assessed (delete restricted).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the assessing clinician (optional; delete restricted).
+        clinician_name:
+          type: string
+          maxLength: 255
+          description: Name of the assessing clinician as recorded on the assessment.
+        clinician_role:
+          type: string
+          enum:
+            - hepatologist
+            - gastroenterologist
+            - transplant-coordinator
+            - intensivist
+            - other
+            - ""
+          description: "Role of the assessing clinician: hepatologist, gastroenterologist, transplant-coordinator, intensivist, or other."
+        assessed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time the assessment was performed.
+        care_setting:
+          type: string
+          enum:
+            - hepatology-clinic
+            - transplant-unit
+            - intensive-care
+            - ward
+            - other
+            - ""
+          description: "Care setting: hepatology-clinic, transplant-unit, intensive-care, ward, or other."
+        meld_variant:
+          type: string
+          enum:
+            - meld
+            - meld-na
+            - meld-3
+            - ""
+          description: "Chosen MELD variant: meld (original), meld-na (sodium-corrected), or meld-3 (MELD 3.0)."
+        patient_identifier:
+          type: string
+          maxLength: 100
+          description: Local patient identifier as recorded on the assessment.
+        age_band:
+          type: string
+          enum:
+            - 16-39
+            - 40-59
+            - 60-74
+            - 75-plus
+            - ""
+          description: "Adult age band: 16-39, 40-59, 60-74, or 75-plus."
+        sex:
+          type: string
+          enum:
+            - female
+            - male
+            - intersex
+            - unknown
+            - ""
+          description: "Patient sex recorded for the assessment: female, male, intersex, or unknown (the female indicator is used by MELD 3.0)."
+        bilirubin:
+          type: [number, 'null']
+          format: double
+          description: Measured total bilirubin, in the unit given by bilirubin_unit.
+        bilirubin_unit:
+          type: string
+          enum:
+            - mg/dL
+            - umol/L
+            - ""
+          description: "Unit for the bilirubin value: mg/dL or umol/L (converted to mg/dL by the engine)."
+        inr:
+          type: [number, 'null']
+          format: double
+          description: International Normalised Ratio (INR) of prothrombin time.
+        creatinine:
+          type: [number, 'null']
+          format: double
+          description: Measured serum creatinine, in the unit given by creatinine_unit.
+        creatinine_unit:
+          type: string
+          enum:
+            - mg/dL
+            - umol/L
+            - ""
+          description: "Unit for the creatinine value: mg/dL or umol/L (converted to mg/dL by the engine)."
+        dialysis_sessions_past_week:
+          type: [integer, 'null']
+          format: int32
+          description: Count of haemodialysis sessions in the past 7 days; >= 2 triggers the dialysis creatinine rule (creatinine set to 4.0 mg/dL).
+        cvvhd_24h:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the patient received >= 24 h of continuous veno-venous haemodialysis (CVVHD) in the past 7 days; yes triggers the dialysis creatinine rule.
+        sodium:
+          type: [number, 'null']
+          format: double
+          description: Serum sodium in mEq/L; used by the MELD-Na and MELD 3.0 variants (clamped to 125-137).
+        albumin:
+          type: [number, 'null']
+          format: double
+          description: Serum albumin in g/dL; used by the MELD 3.0 variant (clamped to 1.5-3.5).
+        clinical_note:
+          type: string
+          description: Free-text clinical note recorded with the assessment.
+      required:
+        - patient_id
+        - clinician_name
+        - clinician_role
+        - care_setting
+        - meld_variant
+        - patient_identifier
+        - age_band
+        - sex
+        - bilirubin_unit
+        - creatinine_unit
+        - cvvhd_24h
+        - clinical_note
+    ModelForEndStageLiverDiseaseScorePatch:
+      type: object
+      description: Partial merge-patch fields for a ModelForEndStageLiverDiseaseScore (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being assessed (delete restricted).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the assessing clinician (optional; delete restricted).
+        clinician_name:
+          type: string
+          maxLength: 255
+          description: Name of the assessing clinician as recorded on the assessment.
+        clinician_role:
+          type: string
+          enum:
+            - hepatologist
+            - gastroenterologist
+            - transplant-coordinator
+            - intensivist
+            - other
+            - ""
+          description: "Role of the assessing clinician: hepatologist, gastroenterologist, transplant-coordinator, intensivist, or other."
+        assessed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time the assessment was performed.
+        care_setting:
+          type: string
+          enum:
+            - hepatology-clinic
+            - transplant-unit
+            - intensive-care
+            - ward
+            - other
+            - ""
+          description: "Care setting: hepatology-clinic, transplant-unit, intensive-care, ward, or other."
+        meld_variant:
+          type: string
+          enum:
+            - meld
+            - meld-na
+            - meld-3
+            - ""
+          description: "Chosen MELD variant: meld (original), meld-na (sodium-corrected), or meld-3 (MELD 3.0)."
+        patient_identifier:
+          type: string
+          maxLength: 100
+          description: Local patient identifier as recorded on the assessment.
+        age_band:
+          type: string
+          enum:
+            - 16-39
+            - 40-59
+            - 60-74
+            - 75-plus
+            - ""
+          description: "Adult age band: 16-39, 40-59, 60-74, or 75-plus."
+        sex:
+          type: string
+          enum:
+            - female
+            - male
+            - intersex
+            - unknown
+            - ""
+          description: "Patient sex recorded for the assessment: female, male, intersex, or unknown (the female indicator is used by MELD 3.0)."
+        bilirubin:
+          type: [number, 'null']
+          format: double
+          description: Measured total bilirubin, in the unit given by bilirubin_unit.
+        bilirubin_unit:
+          type: string
+          enum:
+            - mg/dL
+            - umol/L
+            - ""
+          description: "Unit for the bilirubin value: mg/dL or umol/L (converted to mg/dL by the engine)."
+        inr:
+          type: [number, 'null']
+          format: double
+          description: International Normalised Ratio (INR) of prothrombin time.
+        creatinine:
+          type: [number, 'null']
+          format: double
+          description: Measured serum creatinine, in the unit given by creatinine_unit.
+        creatinine_unit:
+          type: string
+          enum:
+            - mg/dL
+            - umol/L
+            - ""
+          description: "Unit for the creatinine value: mg/dL or umol/L (converted to mg/dL by the engine)."
+        dialysis_sessions_past_week:
+          type: [integer, 'null']
+          format: int32
+          description: Count of haemodialysis sessions in the past 7 days; >= 2 triggers the dialysis creatinine rule (creatinine set to 4.0 mg/dL).
+        cvvhd_24h:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the patient received >= 24 h of continuous veno-venous haemodialysis (CVVHD) in the past 7 days; yes triggers the dialysis creatinine rule.
+        sodium:
+          type: [number, 'null']
+          format: double
+          description: Serum sodium in mEq/L; used by the MELD-Na and MELD 3.0 variants (clamped to 125-137).
+        albumin:
+          type: [number, 'null']
+          format: double
+          description: Serum albumin in g/dL; used by the MELD 3.0 variant (clamped to 1.5-3.5).
+        clinical_note:
+          type: string
+          description: Free-text clinical note recorded with the assessment.

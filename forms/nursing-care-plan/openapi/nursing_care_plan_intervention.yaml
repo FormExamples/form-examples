@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/NursingCarePlanIntervention"
+              $ref: "#/components/schemas/NursingCarePlanInterventionCreate"
       responses:
         "200":
           description: The newly created NursingCarePlanIntervention
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/NursingCarePlanIntervention"
+              $ref: "#/components/schemas/NursingCarePlanInterventionPatch"
       responses:
         "200":
           description: The updated NursingCarePlanIntervention
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/NursingCarePlanIntervention"
+              $ref: "#/components/schemas/NursingCarePlanInterventionCreate"
       responses:
         "200":
           description: The updated NursingCarePlanIntervention
@@ -332,3 +332,45 @@ components:
         - intervention_text
         - carried_out
       description: Planned nursing interventions for a problem; cascades from the parent problem.
+    NursingCarePlanInterventionCreate:
+      type: object
+      description: Writable fields to create or replace a NursingCarePlanIntervention (server-managed id, created_at, and updated_at omitted).
+      properties:
+        nursing_care_plan_problem_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent nursing problem.
+        intervention_text:
+          type: string
+          description: The planned nursing action.
+        carried_out:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - partial
+            - ""
+          description: "Whether the intervention was carried out: yes, no, or partial."
+      required:
+        - nursing_care_plan_problem_id
+        - intervention_text
+        - carried_out
+    NursingCarePlanInterventionPatch:
+      type: object
+      description: Partial merge-patch fields for a NursingCarePlanIntervention (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        nursing_care_plan_problem_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent nursing problem.
+        intervention_text:
+          type: string
+          description: The planned nursing action.
+        carried_out:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - partial
+            - ""
+          description: "Whether the intervention was carried out: yes, no, or partial."

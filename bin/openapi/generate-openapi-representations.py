@@ -479,7 +479,7 @@ def build_yaml(table_name, columns, form_slug, source_table_names,
     L.append("        content:")
     L.append("          application/json:")
     L.append("            schema:")
-    L.append(f'              $ref: "#/components/schemas/{resource}"')
+    L.append(f'              $ref: "#/components/schemas/{resource}Create"')
     L.append("      responses:")
     L.append('        "200":')
     L.append(f"          description: The newly created {resource}")
@@ -521,7 +521,7 @@ def build_yaml(table_name, columns, form_slug, source_table_names,
     L.append("        content:")
     L.append("          application/json:")
     L.append("            schema:")
-    L.append(f'              $ref: "#/components/schemas/{resource}"')
+    L.append(f'              $ref: "#/components/schemas/{resource}Patch"')
     L.append("      responses:")
     L.append('        "200":')
     L.append(f"          description: The updated {resource}")
@@ -542,7 +542,7 @@ def build_yaml(table_name, columns, form_slug, source_table_names,
     L.append("        content:")
     L.append("          application/json:")
     L.append("            schema:")
-    L.append(f'              $ref: "#/components/schemas/{resource}"')
+    L.append(f'              $ref: "#/components/schemas/{resource}Create"')
     L.append("      responses:")
     L.append('        "200":')
     L.append(f"          description: The updated {resource}")
@@ -563,6 +563,9 @@ def build_yaml(table_name, columns, form_slug, source_table_names,
     L.append(f"          description: {resource} deleted")
     problem_response(L, "404", f"{resource} not found")
     too_many_requests(L)
+    server_managed = {"id", "created_at", "updated_at"}
+    writable = [c for c in columns if c['name'] not in server_managed]
+
     L.append("components:")
     L.append("  schemas:")
     emit_problem_schema(L)
@@ -572,13 +575,34 @@ def build_yaml(table_name, columns, form_slug, source_table_names,
     for col in columns:
         desc = column_comments.get((table_name, col['name']), '')
         emit_property(L, 8, col, desc)
-    # required = NOT NULL except id
-    required = [c['name'] for c in columns if c['not_null'] and c['name'] != 'id']
-    L.append("      required:")
-    for r in required:
-        L.append(f"        - {r}")
+    required = [c['name'] for c in columns if c['not_null']]
+    if required:
+        L.append("      required:")
+        for r in required:
+            L.append(f"        - {r}")
     if schema_description is not None:
         L.append(f"      description: {yaml_quote(schema_description)}")
+
+    L.append(f"    {resource}Create:")
+    L.append("      type: object")
+    L.append(f"      description: {yaml_quote(f'Writable fields to create or replace a {resource} (server-managed id, created_at, and updated_at omitted).')}")
+    L.append("      properties:")
+    for col in writable:
+        desc = column_comments.get((table_name, col['name']), '')
+        emit_property(L, 8, col, desc)
+    create_required = [c['name'] for c in writable if c['not_null']]
+    if create_required:
+        L.append("      required:")
+        for r in create_required:
+            L.append(f"        - {r}")
+
+    L.append(f"    {resource}Patch:")
+    L.append("      type: object")
+    L.append(f"      description: {yaml_quote(f'Partial merge-patch fields for a {resource} (omitted fields keep their stored values; explicit null clears nullable fields).')}")
+    L.append("      properties:")
+    for col in writable:
+        desc = column_comments.get((table_name, col['name']), '')
+        emit_property(L, 8, col, desc)
     return "\n".join(L) + "\n"
 
 

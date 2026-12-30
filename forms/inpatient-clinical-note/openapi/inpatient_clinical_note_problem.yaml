@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/InpatientClinicalNoteProblem"
+              $ref: "#/components/schemas/InpatientClinicalNoteProblemCreate"
       responses:
         "200":
           description: The newly created InpatientClinicalNoteProblem
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/InpatientClinicalNoteProblem"
+              $ref: "#/components/schemas/InpatientClinicalNoteProblemPatch"
       responses:
         "200":
           description: The updated InpatientClinicalNoteProblem
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/InpatientClinicalNoteProblem"
+              $ref: "#/components/schemas/InpatientClinicalNoteProblemCreate"
       responses:
         "200":
           description: The updated InpatientClinicalNoteProblem
@@ -374,3 +374,124 @@ components:
         - snomed_code
         - progress_commentary
       description: "Problem-list rows for an inpatient clinical note: one row per active, resolving, resolved, or chronic problem, with category, priority, onset, and progress commentary."
+    InpatientClinicalNoteProblemCreate:
+      type: object
+      description: Writable fields to create or replace a InpatientClinicalNoteProblem (server-managed id, created_at, and updated_at omitted).
+      properties:
+        inpatient_clinical_note_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent inpatient clinical note.
+        sort_order:
+          type: integer
+          format: int32
+          description: Display order of the problem within the list, ascending.
+        problem:
+          type: string
+          maxLength: 255
+          description: The problem as stated by the clinician.
+        category:
+          type: string
+          enum:
+            - presenting
+            - comorbidity
+            - complication
+            - hospital-acquired
+            - social
+            - psychological
+            - other
+            - ""
+          description: "Problem category: presenting, comorbidity, complication, hospital-acquired, social, psychological, or other."
+        status:
+          type: string
+          enum:
+            - active
+            - resolving
+            - resolved
+            - chronic
+            - ""
+          description: "Problem status: active, resolving, resolved, or chronic."
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Clinical priority: low, medium, or high."
+        onset_date:
+          type: [string, 'null']
+          format: date
+          description: Date the problem began, where known.
+        snomed_code:
+          type: string
+          maxLength: 30
+          description: SNOMED CT concept identifier for the problem, where coded.
+        progress_commentary:
+          type: string
+          description: Commentary on how the problem has progressed since the previous note.
+      required:
+        - inpatient_clinical_note_id
+        - sort_order
+        - problem
+        - category
+        - status
+        - priority
+        - snomed_code
+        - progress_commentary
+    InpatientClinicalNoteProblemPatch:
+      type: object
+      description: Partial merge-patch fields for a InpatientClinicalNoteProblem (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        inpatient_clinical_note_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent inpatient clinical note.
+        sort_order:
+          type: integer
+          format: int32
+          description: Display order of the problem within the list, ascending.
+        problem:
+          type: string
+          maxLength: 255
+          description: The problem as stated by the clinician.
+        category:
+          type: string
+          enum:
+            - presenting
+            - comorbidity
+            - complication
+            - hospital-acquired
+            - social
+            - psychological
+            - other
+            - ""
+          description: "Problem category: presenting, comorbidity, complication, hospital-acquired, social, psychological, or other."
+        status:
+          type: string
+          enum:
+            - active
+            - resolving
+            - resolved
+            - chronic
+            - ""
+          description: "Problem status: active, resolving, resolved, or chronic."
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Clinical priority: low, medium, or high."
+        onset_date:
+          type: [string, 'null']
+          format: date
+          description: Date the problem began, where known.
+        snomed_code:
+          type: string
+          maxLength: 30
+          description: SNOMED CT concept identifier for the problem, where coded.
+        progress_commentary:
+          type: string
+          description: Commentary on how the problem has progressed since the previous note.

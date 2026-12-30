@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ElectroencephalogramTestRequest"
+              $ref: "#/components/schemas/ElectroencephalogramTestRequestCreate"
       responses:
         "200":
           description: The newly created ElectroencephalogramTestRequest
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ElectroencephalogramTestRequest"
+              $ref: "#/components/schemas/ElectroencephalogramTestRequestPatch"
       responses:
         "200":
           description: The updated ElectroencephalogramTestRequest
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ElectroencephalogramTestRequest"
+              $ref: "#/components/schemas/ElectroencephalogramTestRequestCreate"
       responses:
         "200":
           description: The updated ElectroencephalogramTestRequest
@@ -449,3 +449,262 @@ components:
         - requester_contact
         - notes
       description: Electroencephalogram (EEG) test request (referral). Captures the requested EEG type, the clinical indication and question, seizure / epilepsy context, antiepileptic medication, red flags, and triage urgency.
+    ElectroencephalogramTestRequestCreate:
+      type: object
+      description: Writable fields to create or replace a ElectroencephalogramTestRequest (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - vetted
+            - scheduled
+            - rejected
+            - ""
+          description: "Request lifecycle status: draft, submitted, vetted, scheduled, rejected."
+        site_name:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+            - outpatient
+            - inpatient
+            - community
+            - emergency
+            - ""
+          description: "Care setting: outpatient, inpatient, community, emergency."
+        referral_date:
+          type: [string, 'null']
+          format: date
+          description: Date the referral was made.
+        requested_by_date:
+          type: [string, 'null']
+          format: date
+          description: Date by which the EEG is requested to be performed.
+        eeg_type:
+          type: string
+          enum:
+            - routine-awake
+            - sleep-deprived
+            - ambulatory-24h
+            - video-telemetry
+            - other
+            - ""
+          description: "Requested EEG type: routine-awake, sleep-deprived, ambulatory-24h, video-telemetry, other."
+        primary_indication:
+          type: string
+          enum:
+            - suspected-epilepsy
+            - seizure-classification
+            - status-epilepticus
+            - encephalopathy
+            - first-seizure
+            - funny-turns
+            - dementia
+            - pre-surgical-evaluation
+            - medication-review
+            - other
+            - ""
+          description: Primary clinical indication, used for appropriateness scoring.
+        clinical_question:
+          type: string
+          maxLength: 1000
+          description: Specific clinical question the EEG should answer (highest-value field).
+        relevant_history:
+          type: string
+          maxLength: 1000
+          description: Relevant medical, neurological, and seizure history.
+        seizure_frequency:
+          type: string
+          maxLength: 255
+          description: "Reported seizure frequency (free text, e.g. \"2 per week\")."
+        first_seizure:
+          type: boolean
+          description: Whether this is a first unprovoked seizure presentation.
+        known_epilepsy:
+          type: boolean
+          description: Whether the patient has an established diagnosis of epilepsy.
+        current_antiepileptics:
+          type: string
+          maxLength: 1000
+          description: Current antiepileptic drug therapy (free text).
+        recent_seizure:
+          type: boolean
+          description: Whether the patient had a recent seizure relevant to timing of the EEG.
+        suspected_status_epilepticus:
+          type: boolean
+          description: Whether status epilepticus is suspected (red flag).
+        screen_complete:
+          type: boolean
+          description: Every question behind the clinical-priority band was asked; unticked ones do not apply.
+        urgency:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - emergency
+            - ""
+          description: "Requested triage urgency: routine, urgent, emergency."
+        supervising_consultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requester_contact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.
+      required:
+        - patient_id
+        - clinician_id
+        - status
+        - site_name
+        - setting
+        - eeg_type
+        - primary_indication
+        - clinical_question
+        - relevant_history
+        - seizure_frequency
+        - first_seizure
+        - known_epilepsy
+        - current_antiepileptics
+        - recent_seizure
+        - suspected_status_epilepticus
+        - screen_complete
+        - urgency
+        - supervising_consultant
+        - requester_contact
+        - notes
+    ElectroencephalogramTestRequestPatch:
+      type: object
+      description: Partial merge-patch fields for a ElectroencephalogramTestRequest (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - vetted
+            - scheduled
+            - rejected
+            - ""
+          description: "Request lifecycle status: draft, submitted, vetted, scheduled, rejected."
+        site_name:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+            - outpatient
+            - inpatient
+            - community
+            - emergency
+            - ""
+          description: "Care setting: outpatient, inpatient, community, emergency."
+        referral_date:
+          type: [string, 'null']
+          format: date
+          description: Date the referral was made.
+        requested_by_date:
+          type: [string, 'null']
+          format: date
+          description: Date by which the EEG is requested to be performed.
+        eeg_type:
+          type: string
+          enum:
+            - routine-awake
+            - sleep-deprived
+            - ambulatory-24h
+            - video-telemetry
+            - other
+            - ""
+          description: "Requested EEG type: routine-awake, sleep-deprived, ambulatory-24h, video-telemetry, other."
+        primary_indication:
+          type: string
+          enum:
+            - suspected-epilepsy
+            - seizure-classification
+            - status-epilepticus
+            - encephalopathy
+            - first-seizure
+            - funny-turns
+            - dementia
+            - pre-surgical-evaluation
+            - medication-review
+            - other
+            - ""
+          description: Primary clinical indication, used for appropriateness scoring.
+        clinical_question:
+          type: string
+          maxLength: 1000
+          description: Specific clinical question the EEG should answer (highest-value field).
+        relevant_history:
+          type: string
+          maxLength: 1000
+          description: Relevant medical, neurological, and seizure history.
+        seizure_frequency:
+          type: string
+          maxLength: 255
+          description: "Reported seizure frequency (free text, e.g. \"2 per week\")."
+        first_seizure:
+          type: boolean
+          description: Whether this is a first unprovoked seizure presentation.
+        known_epilepsy:
+          type: boolean
+          description: Whether the patient has an established diagnosis of epilepsy.
+        current_antiepileptics:
+          type: string
+          maxLength: 1000
+          description: Current antiepileptic drug therapy (free text).
+        recent_seizure:
+          type: boolean
+          description: Whether the patient had a recent seizure relevant to timing of the EEG.
+        suspected_status_epilepticus:
+          type: boolean
+          description: Whether status epilepticus is suspected (red flag).
+        screen_complete:
+          type: boolean
+          description: Every question behind the clinical-priority band was asked; unticked ones do not apply.
+        urgency:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - emergency
+            - ""
+          description: "Requested triage urgency: routine, urgent, emergency."
+        supervising_consultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requester_contact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.

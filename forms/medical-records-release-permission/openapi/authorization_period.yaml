@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AuthorizationPeriod"
+              $ref: "#/components/schemas/AuthorizationPeriodCreate"
       responses:
         "200":
           description: The newly created AuthorizationPeriod
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AuthorizationPeriod"
+              $ref: "#/components/schemas/AuthorizationPeriodPatch"
       responses:
         "200":
           description: The updated AuthorizationPeriod
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AuthorizationPeriod"
+              $ref: "#/components/schemas/AuthorizationPeriodCreate"
       responses:
         "200":
           description: The updated AuthorizationPeriod
@@ -337,3 +337,54 @@ components:
         - end_date
         - single_use
       description: Authorization validity period for the records release. One-to-one child of release_form.
+    AuthorizationPeriodCreate:
+      type: object
+      description: Writable fields to create or replace a AuthorizationPeriod (server-managed id, created_at, and updated_at omitted).
+      properties:
+        release_form_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent release form (unique, enforcing 1:1).
+        start_date:
+          type: string
+          format: date
+          description: Date from which the authorization is valid.
+        end_date:
+          type: string
+          format: date
+          description: Date until which the authorization is valid. Must be >= start_date.
+        single_use:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the authorization is for a single use only: yes, no, or empty string."
+      required:
+        - release_form_id
+        - start_date
+        - end_date
+        - single_use
+    AuthorizationPeriodPatch:
+      type: object
+      description: Partial merge-patch fields for a AuthorizationPeriod (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        release_form_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent release form (unique, enforcing 1:1).
+        start_date:
+          type: string
+          format: date
+          description: Date from which the authorization is valid.
+        end_date:
+          type: string
+          format: date
+          description: Date until which the authorization is valid. Must be >= start_date.
+        single_use:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the authorization is for a single use only: yes, no, or empty string."

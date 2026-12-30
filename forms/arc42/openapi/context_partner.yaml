@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ContextPartner"
+              $ref: "#/components/schemas/ContextPartnerCreate"
       responses:
         "200":
           description: The newly created ContextPartner
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ContextPartner"
+              $ref: "#/components/schemas/ContextPartnerPatch"
       responses:
         "200":
           description: The updated ContextPartner
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ContextPartner"
+              $ref: "#/components/schemas/ContextPartnerCreate"
       responses:
         "200":
           description: The updated ContextPartner
@@ -353,3 +353,83 @@ components:
         - protocol
         - direction
       description: External context partner captured in §3 Context & Scope of the arc42 documentation.
+    ContextPartnerCreate:
+      type: object
+      description: Writable fields to create or replace a ContextPartner (server-managed id, created_at, and updated_at omitted).
+      properties:
+        arc42_documentation_id:
+          type: string
+          format: uuid
+          description: Parent documentation (cascade-deleted).
+        ordinal:
+          type: integer
+          format: int32
+          description: Display/order index within the parent documentation.
+        kind:
+          type: string
+          enum:
+            - business
+            - technical
+            - ""
+          description: "Kind of context partner: business (external business system) or technical (external technical interface)."
+        name:
+          type: string
+          description: Name of the external system, service, or organisation.
+        interface_description:
+          type: string
+          description: Description of the interface between the architecture and this partner.
+        protocol:
+          type: string
+          description: Communication protocol used at this interface (e.g. REST, gRPC, SFTP).
+        direction:
+          type: string
+          enum:
+            - inbound
+            - outbound
+            - bidirectional
+            - ""
+          description: "Direction of data or control flow: inbound, outbound, or bidirectional."
+      required:
+        - arc42_documentation_id
+        - ordinal
+        - kind
+        - name
+        - interface_description
+        - protocol
+        - direction
+    ContextPartnerPatch:
+      type: object
+      description: Partial merge-patch fields for a ContextPartner (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        arc42_documentation_id:
+          type: string
+          format: uuid
+          description: Parent documentation (cascade-deleted).
+        ordinal:
+          type: integer
+          format: int32
+          description: Display/order index within the parent documentation.
+        kind:
+          type: string
+          enum:
+            - business
+            - technical
+            - ""
+          description: "Kind of context partner: business (external business system) or technical (external technical interface)."
+        name:
+          type: string
+          description: Name of the external system, service, or organisation.
+        interface_description:
+          type: string
+          description: Description of the interface between the architecture and this partner.
+        protocol:
+          type: string
+          description: Communication protocol used at this interface (e.g. REST, gRPC, SFTP).
+        direction:
+          type: string
+          enum:
+            - inbound
+            - outbound
+            - bidirectional
+            - ""
+          description: "Direction of data or control flow: inbound, outbound, or bidirectional."

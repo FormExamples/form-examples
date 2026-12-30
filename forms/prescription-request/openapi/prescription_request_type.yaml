@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PrescriptionRequestType"
+              $ref: "#/components/schemas/PrescriptionRequestTypeCreate"
       responses:
         "200":
           description: The newly created PrescriptionRequestType
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PrescriptionRequestType"
+              $ref: "#/components/schemas/PrescriptionRequestTypePatch"
       responses:
         "200":
           description: The updated PrescriptionRequestType
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PrescriptionRequestType"
+              $ref: "#/components/schemas/PrescriptionRequestTypeCreate"
       responses:
         "200":
           description: The updated PrescriptionRequestType
@@ -339,3 +339,58 @@ components:
         - is_emergency
         - additional_notes
       description: Request type flags for a prescription request. One-to-one child of prescription_request.
+    PrescriptionRequestTypeCreate:
+      type: object
+      description: Writable fields to create or replace a PrescriptionRequestType (server-managed id, created_at, and updated_at omitted).
+      properties:
+        prescription_request_id:
+          type: string
+          format: uuid
+          description: Foreign key to the prescription_request table.
+        is_new_prescription:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether this is a new prescription (yes) or a refill (no).
+        is_emergency:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether this is an emergency prescription request: yes, no, or empty."
+        additional_notes:
+          type: string
+          description: Additional notes about the request.
+      required:
+        - prescription_request_id
+        - is_new_prescription
+        - is_emergency
+        - additional_notes
+    PrescriptionRequestTypePatch:
+      type: object
+      description: Partial merge-patch fields for a PrescriptionRequestType (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        prescription_request_id:
+          type: string
+          format: uuid
+          description: Foreign key to the prescription_request table.
+        is_new_prescription:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether this is a new prescription (yes) or a refill (no).
+        is_emergency:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether this is an emergency prescription request: yes, no, or empty."
+        additional_notes:
+          type: string
+          description: Additional notes about the request.

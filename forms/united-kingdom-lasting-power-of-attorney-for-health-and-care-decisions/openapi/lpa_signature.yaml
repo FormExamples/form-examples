@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/LpaSignature"
+              $ref: "#/components/schemas/LpaSignatureCreate"
       responses:
         "200":
           description: The newly created LpaSignature
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/LpaSignature"
+              $ref: "#/components/schemas/LpaSignaturePatch"
       responses:
         "200":
           description: The updated LpaSignature
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/LpaSignature"
+              $ref: "#/components/schemas/LpaSignatureCreate"
       responses:
         "200":
           description: The updated LpaSignature
@@ -371,3 +371,120 @@ components:
         - witness_address
         - witness_is_attorney
       description: Captured signatures and witness details. Sign-order donor → certificate provider → attorneys is enforced by the validity engine (R-MCA-ORDER).
+    LpaSignatureCreate:
+      type: object
+      description: Writable fields to create or replace a LpaSignature (server-managed id, created_at, and updated_at omitted).
+      properties:
+        lpa_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent LPA.
+        signer_role:
+          type: string
+          enum:
+            - donor
+            - certificate-provider
+            - attorney
+            - replacement-attorney
+            - ""
+          description: "Role of the signer: donor, certificate-provider, attorney, replacement-attorney."
+        signer_id:
+          type: [string, 'null']
+          format: uuid
+          description: UUID of the signer in the corresponding role table (donor, certificate_provider, attorney, replacement_attorney). Not foreign-keyed because the referent table varies by role.
+        signed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp at which the signer signed. Used by R-MCA-ORDER to verify statutory sign-order.
+        signature_method:
+          type: string
+          enum:
+            - wet-ink
+            - electronic
+            - mark-with-witness
+            - ""
+          description: "How the signature was captured: wet-ink, electronic (post Powers of Attorney Act 2023), or mark-with-witness (donor unable to sign)."
+        signature_data:
+          type: [string, 'null']
+          format: byte
+          description: Raw signature bytes (SVG path, PNG, or PKCS#7 envelope) when signature_method = electronic.
+        witness_name:
+          type: string
+          maxLength: 255
+          description: Name of the witness.
+        witness_address:
+          type: string
+          description: Postal address of the witness.
+        witness_signed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp at which the witness signed.
+        witness_is_attorney:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the witness is also a named attorney. Must be no (R-MCA-WIT-NOT-ATT).
+      required:
+        - lpa_id
+        - signer_role
+        - signature_method
+        - witness_name
+        - witness_address
+        - witness_is_attorney
+    LpaSignaturePatch:
+      type: object
+      description: Partial merge-patch fields for a LpaSignature (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        lpa_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent LPA.
+        signer_role:
+          type: string
+          enum:
+            - donor
+            - certificate-provider
+            - attorney
+            - replacement-attorney
+            - ""
+          description: "Role of the signer: donor, certificate-provider, attorney, replacement-attorney."
+        signer_id:
+          type: [string, 'null']
+          format: uuid
+          description: UUID of the signer in the corresponding role table (donor, certificate_provider, attorney, replacement_attorney). Not foreign-keyed because the referent table varies by role.
+        signed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp at which the signer signed. Used by R-MCA-ORDER to verify statutory sign-order.
+        signature_method:
+          type: string
+          enum:
+            - wet-ink
+            - electronic
+            - mark-with-witness
+            - ""
+          description: "How the signature was captured: wet-ink, electronic (post Powers of Attorney Act 2023), or mark-with-witness (donor unable to sign)."
+        signature_data:
+          type: [string, 'null']
+          format: byte
+          description: Raw signature bytes (SVG path, PNG, or PKCS#7 envelope) when signature_method = electronic.
+        witness_name:
+          type: string
+          maxLength: 255
+          description: Name of the witness.
+        witness_address:
+          type: string
+          description: Postal address of the witness.
+        witness_signed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp at which the witness signed.
+        witness_is_attorney:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the witness is also a named attorney. Must be no (R-MCA-WIT-NOT-ATT).

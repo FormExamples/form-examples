@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ColonoscopyTestRequestGradeFlag"
+              $ref: "#/components/schemas/ColonoscopyTestRequestGradeFlagCreate"
       responses:
         "200":
           description: The newly created ColonoscopyTestRequestGradeFlag
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ColonoscopyTestRequestGradeFlag"
+              $ref: "#/components/schemas/ColonoscopyTestRequestGradeFlagPatch"
       responses:
         "200":
           description: The updated ColonoscopyTestRequestGradeFlag
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ColonoscopyTestRequestGradeFlag"
+              $ref: "#/components/schemas/ColonoscopyTestRequestGradeFlagCreate"
       responses:
         "200":
           description: The updated ColonoscopyTestRequestGradeFlag
@@ -357,3 +357,92 @@ components:
         - description
         - suggested_action
       description: Safety-critical flags that fire independently of the four axes, with priority and a suggested action for the endoscopy team.
+    ColonoscopyTestRequestGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a ColonoscopyTestRequestGradeFlag (server-managed id, created_at, and updated_at omitted).
+      properties:
+        colonoscopy_test_request_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flag_id:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-SUSPECTED-CANCER-2WW-001).
+        category:
+          type: string
+          enum:
+            - suspected-cancer-2ww
+            - high-bleeding-risk-anticoag
+            - unfit-for-prep
+            - asa-iv
+            - missing-fit
+            - missing-indication
+            - missing-clinical-question
+            - other
+            - ""
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Priority: low, medium, high."
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: "Suggested clinical action (e.g. \"book on suspected-cancer two-week-wait pathway\")."
+      required:
+        - colonoscopy_test_request_grade_id
+        - flag_id
+        - category
+        - priority
+        - description
+        - suggested_action
+    ColonoscopyTestRequestGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a ColonoscopyTestRequestGradeFlag (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        colonoscopy_test_request_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flag_id:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-SUSPECTED-CANCER-2WW-001).
+        category:
+          type: string
+          enum:
+            - suspected-cancer-2ww
+            - high-bleeding-risk-anticoag
+            - unfit-for-prep
+            - asa-iv
+            - missing-fit
+            - missing-indication
+            - missing-clinical-question
+            - other
+            - ""
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Priority: low, medium, high."
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: "Suggested clinical action (e.g. \"book on suspected-cancer two-week-wait pathway\")."

@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PropertyTaxExemptionApplicationGradeRule"
+              $ref: "#/components/schemas/PropertyTaxExemptionApplicationGradeRuleCreate"
       responses:
         "200":
           description: The newly created PropertyTaxExemptionApplicationGradeRule
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PropertyTaxExemptionApplicationGradeRule"
+              $ref: "#/components/schemas/PropertyTaxExemptionApplicationGradeRulePatch"
       responses:
         "200":
           description: The updated PropertyTaxExemptionApplicationGradeRule
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PropertyTaxExemptionApplicationGradeRule"
+              $ref: "#/components/schemas/PropertyTaxExemptionApplicationGradeRuleCreate"
       responses:
         "200":
           description: The updated PropertyTaxExemptionApplicationGradeRule
@@ -348,3 +348,75 @@ components:
         - category
         - description
       description: "Audit trail of every eligibility rule that fired during classification: application dimension, category and description."
+    PropertyTaxExemptionApplicationGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a PropertyTaxExemptionApplicationGradeRule (server-managed id, created_at, and updated_at omitted).
+      properties:
+        property_tax_exemption_application_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-OWNERSHIP-01).
+        dimension:
+          type: string
+          enum:
+            - ownership
+            - occupancy
+            - exemption
+            - income
+            - documents
+            - filing
+            - declaration
+            - classification
+            - ""
+          description: Application dimension the rule concerns.
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. base-eligibility, state-rule).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+        - property_tax_exemption_application_grade_id
+        - rule_id
+        - dimension
+        - category
+        - description
+    PropertyTaxExemptionApplicationGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a PropertyTaxExemptionApplicationGradeRule (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        property_tax_exemption_application_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-OWNERSHIP-01).
+        dimension:
+          type: string
+          enum:
+            - ownership
+            - occupancy
+            - exemption
+            - income
+            - documents
+            - filing
+            - declaration
+            - classification
+            - ""
+          description: Application dimension the rule concerns.
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. base-eligibility, state-rule).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.

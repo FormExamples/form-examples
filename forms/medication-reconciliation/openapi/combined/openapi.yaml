@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicationReconciliationAllergy'
+              $ref: '#/components/schemas/MedicationReconciliationAllergyCreate'
       responses:
         '200':
           description: The newly created MedicationReconciliationAllergy
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicationReconciliationAllergy'
+              $ref: '#/components/schemas/MedicationReconciliationAllergyPatch'
       responses:
         '200':
           description: The updated MedicationReconciliationAllergy
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicationReconciliationAllergy'
+              $ref: '#/components/schemas/MedicationReconciliationAllergyCreate'
       responses:
         '200':
           description: The updated MedicationReconciliationAllergy
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicationReconciliationDiscrepancy'
+              $ref: '#/components/schemas/MedicationReconciliationDiscrepancyCreate'
       responses:
         '200':
           description: The newly created MedicationReconciliationDiscrepancy
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicationReconciliationDiscrepancy'
+              $ref: '#/components/schemas/MedicationReconciliationDiscrepancyPatch'
       responses:
         '200':
           description: The updated MedicationReconciliationDiscrepancy
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicationReconciliationDiscrepancy'
+              $ref: '#/components/schemas/MedicationReconciliationDiscrepancyCreate'
       responses:
         '200':
           description: The updated MedicationReconciliationDiscrepancy
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicationReconciliationGradeFlag'
+              $ref: '#/components/schemas/MedicationReconciliationGradeFlagCreate'
       responses:
         '200':
           description: The newly created MedicationReconciliationGradeFlag
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicationReconciliationGradeFlag'
+              $ref: '#/components/schemas/MedicationReconciliationGradeFlagPatch'
       responses:
         '200':
           description: The updated MedicationReconciliationGradeFlag
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicationReconciliationGradeFlag'
+              $ref: '#/components/schemas/MedicationReconciliationGradeFlagCreate'
       responses:
         '200':
           description: The updated MedicationReconciliationGradeFlag
@@ -1113,7 +1113,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicationReconciliationGradeRule'
+              $ref: '#/components/schemas/MedicationReconciliationGradeRuleCreate'
       responses:
         '200':
           description: The newly created MedicationReconciliationGradeRule
@@ -1197,7 +1197,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicationReconciliationGradeRule'
+              $ref: '#/components/schemas/MedicationReconciliationGradeRulePatch'
       responses:
         '200':
           description: The updated MedicationReconciliationGradeRule
@@ -1244,7 +1244,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicationReconciliationGradeRule'
+              $ref: '#/components/schemas/MedicationReconciliationGradeRuleCreate'
       responses:
         '200':
           description: The updated MedicationReconciliationGradeRule
@@ -1371,7 +1371,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicationReconciliationGrade'
+              $ref: '#/components/schemas/MedicationReconciliationGradeCreate'
       responses:
         '200':
           description: The newly created MedicationReconciliationGrade
@@ -1455,7 +1455,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicationReconciliationGrade'
+              $ref: '#/components/schemas/MedicationReconciliationGradePatch'
       responses:
         '200':
           description: The updated MedicationReconciliationGrade
@@ -1502,7 +1502,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicationReconciliationGrade'
+              $ref: '#/components/schemas/MedicationReconciliationGradeCreate'
       responses:
         '200':
           description: The updated MedicationReconciliationGrade
@@ -1629,7 +1629,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicationReconciliationInformationSource'
+              $ref: '#/components/schemas/MedicationReconciliationInformationSourceCreate'
       responses:
         '200':
           description: The newly created MedicationReconciliationInformationSource
@@ -1713,7 +1713,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicationReconciliationInformationSource'
+              $ref: '#/components/schemas/MedicationReconciliationInformationSourcePatch'
       responses:
         '200':
           description: The updated MedicationReconciliationInformationSource
@@ -1760,7 +1760,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicationReconciliationInformationSource'
+              $ref: '#/components/schemas/MedicationReconciliationInformationSourceCreate'
       responses:
         '200':
           description: The updated MedicationReconciliationInformationSource
@@ -1887,7 +1887,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicationReconciliationLineItem'
+              $ref: '#/components/schemas/MedicationReconciliationLineItemCreate'
       responses:
         '200':
           description: The newly created MedicationReconciliationLineItem
@@ -1971,7 +1971,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicationReconciliationLineItem'
+              $ref: '#/components/schemas/MedicationReconciliationLineItemPatch'
       responses:
         '200':
           description: The updated MedicationReconciliationLineItem
@@ -2018,7 +2018,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicationReconciliationLineItem'
+              $ref: '#/components/schemas/MedicationReconciliationLineItemCreate'
       responses:
         '200':
           description: The updated MedicationReconciliationLineItem
@@ -2145,7 +2145,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicationReconciliation'
+              $ref: '#/components/schemas/MedicationReconciliationCreate'
       responses:
         '200':
           description: The newly created MedicationReconciliation
@@ -2229,7 +2229,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicationReconciliation'
+              $ref: '#/components/schemas/MedicationReconciliationPatch'
       responses:
         '200':
           description: The updated MedicationReconciliation
@@ -2276,7 +2276,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicationReconciliation'
+              $ref: '#/components/schemas/MedicationReconciliationCreate'
       responses:
         '200':
           description: The updated MedicationReconciliation
@@ -2416,7 +2416,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -2500,7 +2500,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -2547,7 +2547,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -2688,6 +2688,127 @@ components:
       - registrationNumber
       description: Clinician identifying information for the professional who reconciled the patient's
         medicines.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Clinician full name as recorded in the rota.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - pharmacist
+          - pharmacy-technician
+          - prescriber
+          - nurse
+          - other
+          - ''
+          description: 'Primary clinical role for the reconciliation: pharmacist, pharmacy-technician,
+            prescriber, nurse, or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Clinician full name as recorded in the rota.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - pharmacist
+          - pharmacy-technician
+          - prescriber
+          - nurse
+          - other
+          - ''
+          description: 'Primary clinical role for the reconciliation: pharmacist, pharmacy-technician,
+            prescriber, nurse, or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
     MedicationReconciliation:
       type: object
       properties:
@@ -2850,6 +2971,170 @@ components:
       - severity
       description: Drug allergies and adverse reactions recorded for the patient, cascading from the parent
         reconciliation.
+    MedicationReconciliationAllergyCreate:
+      type: object
+      description: Writable fields to create or replace a MedicationReconciliationAllergy (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        medicationReconciliationId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent medication reconciliation.
+        substance:
+          type: string
+          description: Drug or drug class the patient reacts to.
+        reactionType:
+          type: string
+          enum:
+          - allergy
+          - intolerance
+          - adverse-effect
+          - unknown
+          - ''
+          description: 'Reaction type: allergy, intolerance, adverse-effect, or unknown.'
+        severity:
+          type: string
+          enum:
+          - mild
+          - moderate
+          - severe
+          - anaphylaxis
+          - ''
+          description: 'Reaction severity: mild, moderate, severe, or anaphylaxis.'
+      required:
+      - medicationReconciliationId
+      - substance
+      - reactionType
+      - severity
+    MedicationReconciliationAllergyPatch:
+      type: object
+      description: Partial merge-patch fields for a MedicationReconciliationAllergy (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        medicationReconciliationId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent medication reconciliation.
+        substance:
+          type: string
+          description: Drug or drug class the patient reacts to.
+        reactionType:
+          type: string
+          enum:
+          - allergy
+          - intolerance
+          - adverse-effect
+          - unknown
+          - ''
+          description: 'Reaction type: allergy, intolerance, adverse-effect, or unknown.'
+        severity:
+          type: string
+          enum:
+          - mild
+          - moderate
+          - severe
+          - anaphylaxis
+          - ''
+          description: 'Reaction severity: mild, moderate, severe, or anaphylaxis.'
+    MedicationReconciliationCreate:
+      type: object
+      description: Writable fields to create or replace a MedicationReconciliation (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient this reconciliation is for (restricted delete).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the reconciling clinician (restricted delete); optional.
+        reconciliationType:
+          type: string
+          enum:
+          - admission
+          - transfer
+          - discharge
+          - ''
+          description: 'Transition of care at which the reconciliation is performed: admission, transfer,
+            or discharge.'
+        careSetting:
+          type: string
+          enum:
+          - emergency-department
+          - acute-medical-unit
+          - surgical-admissions
+          - ward
+          - critical-care
+          - other
+          - ''
+          description: 'Care setting: emergency-department, acute-medical-unit, surgical-admissions, ward,
+            critical-care, or other.'
+        reconciledAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the reconciliation was carried out.
+        clinicianName:
+          type: string
+          description: Name of the reconciling clinician as entered on the form.
+        clinicianRole:
+          type: string
+          enum:
+          - pharmacist
+          - pharmacy-technician
+          - prescriber
+          - nurse
+          - other
+          - ''
+          description: 'Role of the reconciling clinician: pharmacist, pharmacy-technician, prescriber,
+            nurse, or other.'
+        patientIdentifier:
+          type: string
+          description: Local patient identifier as entered on the form.
+        ageBand:
+          type: string
+          enum:
+          - adult
+          - paediatric
+          - ''
+          description: 'Patient age band for dosing context: adult or paediatric.'
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Patient sex: female, male, intersex, or unknown.'
+        weightKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Patient weight in kilograms for weight-based dosing (nullable).
+        allergyStatus:
+          type: string
+          enum:
+          - documented
+          - no-known-drug-allergies
+          - not-documented
+          - ''
+          description: 'Patient allergy status: documented, no-known-drug-allergies, or not-documented.'
+      required:
+      - patientId
+      - reconciliationType
+      - careSetting
+      - clinicianName
+      - clinicianRole
+      - patientIdentifier
+      - ageBand
+      - sex
+      - allergyStatus
     MedicationReconciliationDiscrepancy:
       type: object
       properties:
@@ -2918,6 +3203,106 @@ components:
       - intentional
       description: Reconciliation discrepancies between the BPMH and the inpatient list, classified by
         type and by intentional / unintentional, cascading from the parent reconciliation.
+    MedicationReconciliationDiscrepancyCreate:
+      type: object
+      description: Writable fields to create or replace a MedicationReconciliationDiscrepancy (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        medicationReconciliationId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent medication reconciliation.
+        discrepancyType:
+          type: string
+          enum:
+          - omission
+          - commission
+          - duplication
+          - dose
+          - frequency
+          - route
+          - formulation
+          - ''
+          description: 'Type of difference: omission, commission, duplication, dose, frequency, route,
+            or formulation.'
+        bpmhItemRef:
+          type: string
+          description: Reference to the matched BPMH line item (free text; empty when not applicable).
+        inpatientItemRef:
+          type: string
+          description: Reference to the matched inpatient line item (free text; empty when not applicable).
+        intendedAction:
+          type: string
+          enum:
+          - continue
+          - hold
+          - stop
+          - change
+          - start
+          - ''
+          description: 'Documented action for an intentional discrepancy: continue, hold, stop, change,
+            or start.'
+        rationale:
+          type: string
+          description: Clinical reason for the intended action.
+        intentional:
+          type: boolean
+          description: True when the discrepancy is a documented decision; false when unexplained (an
+            error).
+      required:
+      - medicationReconciliationId
+      - discrepancyType
+      - bpmhItemRef
+      - inpatientItemRef
+      - intendedAction
+      - rationale
+      - intentional
+    MedicationReconciliationDiscrepancyPatch:
+      type: object
+      description: Partial merge-patch fields for a MedicationReconciliationDiscrepancy (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        medicationReconciliationId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent medication reconciliation.
+        discrepancyType:
+          type: string
+          enum:
+          - omission
+          - commission
+          - duplication
+          - dose
+          - frequency
+          - route
+          - formulation
+          - ''
+          description: 'Type of difference: omission, commission, duplication, dose, frequency, route,
+            or formulation.'
+        bpmhItemRef:
+          type: string
+          description: Reference to the matched BPMH line item (free text; empty when not applicable).
+        inpatientItemRef:
+          type: string
+          description: Reference to the matched inpatient line item (free text; empty when not applicable).
+        intendedAction:
+          type: string
+          enum:
+          - continue
+          - hold
+          - stop
+          - change
+          - start
+          - ''
+          description: 'Documented action for an intentional discrepancy: continue, hold, stop, change,
+            or start.'
+        rationale:
+          type: string
+          description: Clinical reason for the intended action.
+        intentional:
+          type: boolean
+          description: True when the discrepancy is a documented decision; false when unexplained (an
+            error).
     MedicationReconciliationGrade:
       type: object
       properties:
@@ -2973,6 +3358,47 @@ components:
       - gradedAt
       description: 'Computed reconciliation grading result: overall status and the derived source / unintentional
         / high-risk-unintentional counts.'
+    MedicationReconciliationGradeCreate:
+      type: object
+      description: Writable fields to create or replace a MedicationReconciliationGrade (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        medicationReconciliationId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent medication reconciliation (unique, 1:1).
+        status:
+          type: string
+          enum:
+          - complete
+          - discrepancies-outstanding
+          - incomplete
+          - ''
+          description: 'Overall reconciliation status: complete, discrepancies-outstanding, or incomplete.'
+        sourceCount:
+          type: integer
+          format: int32
+          description: Number of independent information sources used to build the BPMH.
+        unintentionalCount:
+          type: integer
+          format: int32
+          description: Number of unintentional (unexplained) discrepancies outstanding.
+        highRiskUnintentionalCount:
+          type: integer
+          format: int32
+          description: Number of unintentional discrepancies on a high-risk medicine (anticoagulant, insulin,
+            or opioid).
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+      required:
+      - medicationReconciliationId
+      - status
+      - sourceCount
+      - unintentionalCount
+      - highRiskUnintentionalCount
+      - gradedAt
     MedicationReconciliationGradeFlag:
       type: object
       properties:
@@ -3040,6 +3466,139 @@ components:
       - suggestedAction
       description: Safety flags raised independently of the reconciliation status, with priority, description,
         and a suggested action for the pharmacy or prescribing team.
+    MedicationReconciliationGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a MedicationReconciliationGradeFlag (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        medicationReconciliationGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-HIGH-RISK-UNINTENTIONAL-DISCREPANCY-001).
+        category:
+          type: string
+          enum:
+          - high-risk-unintentional-discrepancy
+          - insufficient-sources
+          - allergy-conflict
+          - interaction
+          - therapeutic-duplication
+          - unintentional-discrepancy-outstanding
+          - allergy-status-not-documented
+          - incomplete
+          - other
+          - ''
+          description: 'Flag category: high-risk-unintentional-discrepancy, insufficient-sources, allergy-conflict,
+            interaction, therapeutic-duplication, unintentional-discrepancy-outstanding, allergy-status-not-documented,
+            incomplete, or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested action (e.g. "resolve the unintentional anticoagulant discrepancy with
+            the prescriber").
+      required:
+      - medicationReconciliationGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    MedicationReconciliationGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a MedicationReconciliationGradeFlag (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        medicationReconciliationGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-HIGH-RISK-UNINTENTIONAL-DISCREPANCY-001).
+        category:
+          type: string
+          enum:
+          - high-risk-unintentional-discrepancy
+          - insufficient-sources
+          - allergy-conflict
+          - interaction
+          - therapeutic-duplication
+          - unintentional-discrepancy-outstanding
+          - allergy-status-not-documented
+          - incomplete
+          - other
+          - ''
+          description: 'Flag category: high-risk-unintentional-discrepancy, insufficient-sources, allergy-conflict,
+            interaction, therapeutic-duplication, unintentional-discrepancy-outstanding, allergy-status-not-documented,
+            incomplete, or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested action (e.g. "resolve the unintentional anticoagulant discrepancy with
+            the prescriber").
+    MedicationReconciliationGradePatch:
+      type: object
+      description: Partial merge-patch fields for a MedicationReconciliationGrade (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        medicationReconciliationId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent medication reconciliation (unique, 1:1).
+        status:
+          type: string
+          enum:
+          - complete
+          - discrepancies-outstanding
+          - incomplete
+          - ''
+          description: 'Overall reconciliation status: complete, discrepancies-outstanding, or incomplete.'
+        sourceCount:
+          type: integer
+          format: int32
+          description: Number of independent information sources used to build the BPMH.
+        unintentionalCount:
+          type: integer
+          format: int32
+          description: Number of unintentional (unexplained) discrepancies outstanding.
+        highRiskUnintentionalCount:
+          type: integer
+          format: int32
+          description: Number of unintentional discrepancies on a high-risk medicine (anticoagulant, insulin,
+            or opioid).
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
     MedicationReconciliationGradeRule:
       type: object
       properties:
@@ -3079,6 +3638,53 @@ components:
       - category
       - description
       description: 'Audit trail of every reconciliation rule that fired during grading: category and description.'
+    MedicationReconciliationGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a MedicationReconciliationGradeRule (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        medicationReconciliationGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-STATUS-INCOMPLETE-01).
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. status, discrepancy-classification).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - medicationReconciliationGradeId
+      - ruleId
+      - category
+      - description
+    MedicationReconciliationGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a MedicationReconciliationGradeRule (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        medicationReconciliationGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-STATUS-INCOMPLETE-01).
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. status, discrepancy-classification).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
     MedicationReconciliationInformationSource:
       type: object
       properties:
@@ -3124,6 +3730,64 @@ components:
       - verified
       description: Information sources used to build the best-possible medication history (BPMH), cascading
         from the parent reconciliation.
+    MedicationReconciliationInformationSourceCreate:
+      type: object
+      description: Writable fields to create or replace a MedicationReconciliationInformationSource (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        medicationReconciliationId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent medication reconciliation.
+        sourceType:
+          type: string
+          enum:
+          - patient-interview
+          - carer-interview
+          - gp-record
+          - repeat-prescription
+          - community-pharmacy
+          - dispensing-history
+          - previous-discharge-summary
+          - own-drugs-bag
+          - care-home-mar
+          - ''
+          description: 'Type of source: patient-interview, carer-interview, gp-record, repeat-prescription,
+            community-pharmacy, dispensing-history, previous-discharge-summary, own-drugs-bag, or care-home-mar.'
+        verified:
+          type: boolean
+          description: Whether the source was directly checked by the reconciling clinician.
+      required:
+      - medicationReconciliationId
+      - sourceType
+      - verified
+    MedicationReconciliationInformationSourcePatch:
+      type: object
+      description: Partial merge-patch fields for a MedicationReconciliationInformationSource (omitted
+        fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        medicationReconciliationId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent medication reconciliation.
+        sourceType:
+          type: string
+          enum:
+          - patient-interview
+          - carer-interview
+          - gp-record
+          - repeat-prescription
+          - community-pharmacy
+          - dispensing-history
+          - previous-discharge-summary
+          - own-drugs-bag
+          - care-home-mar
+          - ''
+          description: 'Type of source: patient-interview, carer-interview, gp-record, repeat-prescription,
+            community-pharmacy, dispensing-history, previous-discharge-summary, own-drugs-bag, or care-home-mar.'
+        verified:
+          type: boolean
+          description: Whether the source was directly checked by the reconciling clinician.
     MedicationReconciliationLineItem:
       type: object
       properties:
@@ -3238,6 +3902,282 @@ components:
       - status
       description: Medication line items on either list (BPMH or inpatient), discriminated by list_source,
         cascading from the parent reconciliation.
+    MedicationReconciliationLineItemCreate:
+      type: object
+      description: Writable fields to create or replace a MedicationReconciliationLineItem (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        medicationReconciliationId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent medication reconciliation.
+        listSource:
+          type: string
+          enum:
+          - bpmh
+          - inpatient
+          - ''
+          description: 'Which list this line belongs to: bpmh (best-possible medication history) or inpatient.'
+        drugName:
+          type: string
+          description: Generic (preferred) or brand name of the medicine.
+        form:
+          type: string
+          description: Pharmaceutical form, e.g. tablet, capsule, injection, patch.
+        dose:
+          type: string
+          description: Dose as free text to preserve units, e.g. "5 mg".
+        route:
+          type: string
+          enum:
+          - oral
+          - iv
+          - im
+          - subcutaneous
+          - topical
+          - inhaled
+          - other
+          - ''
+          description: 'Route of administration: oral, iv, im, subcutaneous, topical, inhaled, or other.'
+        frequency:
+          type: string
+          description: Dosing frequency as free text, e.g. "once daily", "BD", "PRN".
+        indication:
+          type: string
+          description: Reason the medicine is prescribed.
+        highRiskClass:
+          type: string
+          enum:
+          - none
+          - anticoagulant
+          - insulin
+          - opioid
+          - other
+          - ''
+          description: 'High-risk medicine class: none, anticoagulant, insulin, opioid, or other.'
+        adherence:
+          type: string
+          enum:
+          - taking
+          - not-taking
+          - intermittent
+          - unknown
+          - ''
+          description: 'Patient adherence: taking, not-taking, intermittent, or unknown.'
+        sourceType:
+          type: string
+          enum:
+          - patient-interview
+          - carer-interview
+          - gp-record
+          - repeat-prescription
+          - community-pharmacy
+          - dispensing-history
+          - previous-discharge-summary
+          - own-drugs-bag
+          - care-home-mar
+          - ''
+          description: 'Information source this line came from: patient-interview, carer-interview, gp-record,
+            repeat-prescription, community-pharmacy, dispensing-history, previous-discharge-summary, own-drugs-bag,
+            or care-home-mar.'
+        status:
+          type: string
+          enum:
+          - active
+          - held
+          - stopped
+          - suspended
+          - ''
+          description: 'Prescribing status for inpatient rows: active, held, stopped, or suspended.'
+      required:
+      - medicationReconciliationId
+      - listSource
+      - drugName
+      - form
+      - dose
+      - route
+      - frequency
+      - indication
+      - highRiskClass
+      - adherence
+      - sourceType
+      - status
+    MedicationReconciliationLineItemPatch:
+      type: object
+      description: Partial merge-patch fields for a MedicationReconciliationLineItem (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        medicationReconciliationId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent medication reconciliation.
+        listSource:
+          type: string
+          enum:
+          - bpmh
+          - inpatient
+          - ''
+          description: 'Which list this line belongs to: bpmh (best-possible medication history) or inpatient.'
+        drugName:
+          type: string
+          description: Generic (preferred) or brand name of the medicine.
+        form:
+          type: string
+          description: Pharmaceutical form, e.g. tablet, capsule, injection, patch.
+        dose:
+          type: string
+          description: Dose as free text to preserve units, e.g. "5 mg".
+        route:
+          type: string
+          enum:
+          - oral
+          - iv
+          - im
+          - subcutaneous
+          - topical
+          - inhaled
+          - other
+          - ''
+          description: 'Route of administration: oral, iv, im, subcutaneous, topical, inhaled, or other.'
+        frequency:
+          type: string
+          description: Dosing frequency as free text, e.g. "once daily", "BD", "PRN".
+        indication:
+          type: string
+          description: Reason the medicine is prescribed.
+        highRiskClass:
+          type: string
+          enum:
+          - none
+          - anticoagulant
+          - insulin
+          - opioid
+          - other
+          - ''
+          description: 'High-risk medicine class: none, anticoagulant, insulin, opioid, or other.'
+        adherence:
+          type: string
+          enum:
+          - taking
+          - not-taking
+          - intermittent
+          - unknown
+          - ''
+          description: 'Patient adherence: taking, not-taking, intermittent, or unknown.'
+        sourceType:
+          type: string
+          enum:
+          - patient-interview
+          - carer-interview
+          - gp-record
+          - repeat-prescription
+          - community-pharmacy
+          - dispensing-history
+          - previous-discharge-summary
+          - own-drugs-bag
+          - care-home-mar
+          - ''
+          description: 'Information source this line came from: patient-interview, carer-interview, gp-record,
+            repeat-prescription, community-pharmacy, dispensing-history, previous-discharge-summary, own-drugs-bag,
+            or care-home-mar.'
+        status:
+          type: string
+          enum:
+          - active
+          - held
+          - stopped
+          - suspended
+          - ''
+          description: 'Prescribing status for inpatient rows: active, held, stopped, or suspended.'
+    MedicationReconciliationPatch:
+      type: object
+      description: Partial merge-patch fields for a MedicationReconciliation (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient this reconciliation is for (restricted delete).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the reconciling clinician (restricted delete); optional.
+        reconciliationType:
+          type: string
+          enum:
+          - admission
+          - transfer
+          - discharge
+          - ''
+          description: 'Transition of care at which the reconciliation is performed: admission, transfer,
+            or discharge.'
+        careSetting:
+          type: string
+          enum:
+          - emergency-department
+          - acute-medical-unit
+          - surgical-admissions
+          - ward
+          - critical-care
+          - other
+          - ''
+          description: 'Care setting: emergency-department, acute-medical-unit, surgical-admissions, ward,
+            critical-care, or other.'
+        reconciledAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the reconciliation was carried out.
+        clinicianName:
+          type: string
+          description: Name of the reconciling clinician as entered on the form.
+        clinicianRole:
+          type: string
+          enum:
+          - pharmacist
+          - pharmacy-technician
+          - prescriber
+          - nurse
+          - other
+          - ''
+          description: 'Role of the reconciling clinician: pharmacist, pharmacy-technician, prescriber,
+            nurse, or other.'
+        patientIdentifier:
+          type: string
+          description: Local patient identifier as entered on the form.
+        ageBand:
+          type: string
+          enum:
+          - adult
+          - paediatric
+          - ''
+          description: 'Patient age band for dosing context: adult or paediatric.'
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Patient sex: female, male, intersex, or unknown.'
+        weightKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Patient weight in kilograms for weight-based dosing (nullable).
+        allergyStatus:
+          type: string
+          enum:
+          - documented
+          - no-known-drug-allergies
+          - not-documented
+          - ''
+          description: 'Patient allergy status: documented, no-known-drug-allergies, or not-documented.'
     Patient:
       type: object
       properties:
@@ -3337,6 +4277,173 @@ components:
       - sex
       - allergiesSummary
       description: Patient demographic information used by the medication-reconciliation record.
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name as recorded on the wristband.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of the patient's known drug allergies.
+      required:
+      - name
+      - birthDate
+      - sex
+      - allergiesSummary
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name as recorded on the wristband.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of the patient's known drug allergies.
     Problem:
       type: object
       description: RFC 9457 problem details

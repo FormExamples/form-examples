@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AllergySkinTestResultGradeFlag'
+              $ref: '#/components/schemas/AllergySkinTestResultGradeFlagCreate'
       responses:
         '200':
           description: The newly created AllergySkinTestResultGradeFlag
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AllergySkinTestResultGradeFlag'
+              $ref: '#/components/schemas/AllergySkinTestResultGradeFlagPatch'
       responses:
         '200':
           description: The updated AllergySkinTestResultGradeFlag
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AllergySkinTestResultGradeFlag'
+              $ref: '#/components/schemas/AllergySkinTestResultGradeFlagCreate'
       responses:
         '200':
           description: The updated AllergySkinTestResultGradeFlag
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AllergySkinTestResultGradeRule'
+              $ref: '#/components/schemas/AllergySkinTestResultGradeRuleCreate'
       responses:
         '200':
           description: The newly created AllergySkinTestResultGradeRule
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AllergySkinTestResultGradeRule'
+              $ref: '#/components/schemas/AllergySkinTestResultGradeRulePatch'
       responses:
         '200':
           description: The updated AllergySkinTestResultGradeRule
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AllergySkinTestResultGradeRule'
+              $ref: '#/components/schemas/AllergySkinTestResultGradeRuleCreate'
       responses:
         '200':
           description: The updated AllergySkinTestResultGradeRule
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AllergySkinTestResultGrade'
+              $ref: '#/components/schemas/AllergySkinTestResultGradeCreate'
       responses:
         '200':
           description: The newly created AllergySkinTestResultGrade
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AllergySkinTestResultGrade'
+              $ref: '#/components/schemas/AllergySkinTestResultGradePatch'
       responses:
         '200':
           description: The updated AllergySkinTestResultGrade
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AllergySkinTestResultGrade'
+              $ref: '#/components/schemas/AllergySkinTestResultGradeCreate'
       responses:
         '200':
           description: The updated AllergySkinTestResultGrade
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AllergySkinTestResult'
+              $ref: '#/components/schemas/AllergySkinTestResultCreate'
       responses:
         '200':
           description: The newly created AllergySkinTestResult
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AllergySkinTestResult'
+              $ref: '#/components/schemas/AllergySkinTestResultPatch'
       responses:
         '200':
           description: The updated AllergySkinTestResult
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AllergySkinTestResult'
+              $ref: '#/components/schemas/AllergySkinTestResultCreate'
       responses:
         '200':
           description: The updated AllergySkinTestResult
@@ -1113,7 +1113,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -1197,7 +1197,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -1244,7 +1244,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -1749,6 +1749,158 @@ components:
         reaction summary, the clinical interpretation and impression, recommended follow-up, and critical-result
         communication. This is the source-of-truth record that the four-axis interpretation grade is computed
         from.
+    AllergySkinTestResultCreate:
+      type: object
+      description: Writable fields to create or replace a AllergySkinTestResult (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinicianId:
+          type: string
+          format: uuid
+          description: Foreign key to the reporting clinician (allergist-immunologist / dermatologist
+            / nurse).
+        originatingRequestReference:
+          type: string
+          maxLength: 255
+          description: Free-text reference linking this report back to the originating allergy skin test
+            request (referral).
+        testType:
+          type: string
+          enum:
+          - skin-prick-test
+          - intradermal-test
+          - patch-test
+          - specific-ige-blood
+          - drug-provocation-challenge
+          - other
+          - ''
+          description: 'Performed test type: skin-prick-test, intradermal-test, patch-test, specific-ige-blood,
+            drug-provocation-challenge, other.'
+        reportStatus:
+          type: string
+          enum:
+          - preliminary
+          - final
+          - amended
+          - cancelled
+          - ''
+          description: 'Report lifecycle status: preliminary, final, amended, cancelled.'
+        performedDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the allergy test was performed.
+        reportedDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the report was authored / signed.
+        clinicalHistory:
+          type: string
+          maxLength: 2000
+          description: Clinical history and the question the test was performed to answer.
+        antihistaminesWithheld:
+          type: boolean
+          description: Whether antihistamines were withheld for an adequate washout before testing (skin-prick
+            / intradermal validity precondition).
+        positiveControlValid:
+          type: boolean
+          description: Whether the positive histamine control produced an adequate weal, confirming skin
+            reactivity (test-validity control).
+        allergensTested:
+          type: string
+          maxLength: 2000
+          description: Free-text list of allergens tested (e.g. house dust mite, peanut, amoxicillin).
+        whealSizes:
+          type: string
+          maxLength: 2000
+          description: Free-text record of measured weal sizes per allergen in millimetres (with positive
+            / negative controls).
+        specificIgeResults:
+          type: string
+          maxLength: 2000
+          description: Free-text record of specific-IgE blood (sIgE) results per allergen in kUA/L, where
+            performed.
+        sensitisedAllergens:
+          type: string
+          maxLength: 2000
+          description: Free-text list of allergens to which sensitisation was demonstrated.
+        positiveReactions:
+          type: boolean
+          description: Whether one or more positive reactions (weal >=3 mm over negative control, or raised
+            sIgE) were recorded.
+        sensitisationConfirmed:
+          type: boolean
+          description: Whether clinically relevant sensitisation was confirmed (positive result concordant
+            with the clinical history).
+        anaphylaxisDuringTest:
+          type: boolean
+          description: Whether a systemic / anaphylactic reaction occurred during testing (critical safety
+            event).
+        allNegative:
+          type: boolean
+          description: Whether all tested allergens were negative.
+        testInvalid:
+          type: boolean
+          description: Whether the test was invalid / non-interpretable (e.g. antihistamines not withheld,
+            absent positive control, dermographism).
+        interpretation:
+          type: string
+          maxLength: 2000
+          description: Clinical interpretation of the reactions in the context of the history (sensitisation
+            vs clinically relevant allergy).
+        impression:
+          type: string
+          maxLength: 2000
+          description: Summary impression / conclusion answering the clinical question.
+        reportingCategory:
+          type: string
+          maxLength: 50
+          description: Free-text structured-reporting category label (e.g. a sensitisation pattern or
+            component-resolved diagnostics summary).
+        recommendedFollowUp:
+          type: string
+          maxLength: 1000
+          description: 'Recommended follow-up: allergen avoidance advice, oral food / drug challenge,
+            immunotherapy referral, or further testing.'
+        criticalResultCommunicated:
+          type: boolean
+          description: Whether a critical result (e.g. anaphylaxis during test, clinically significant
+            new allergy) was communicated directly to the referrer / patient.
+        reportedTo:
+          type: string
+          maxLength: 500
+          description: Who the critical / urgent result was communicated to, with date and time if applicable.
+      required:
+      - patientId
+      - clinicianId
+      - originatingRequestReference
+      - testType
+      - reportStatus
+      - clinicalHistory
+      - antihistaminesWithheld
+      - positiveControlValid
+      - allergensTested
+      - whealSizes
+      - specificIgeResults
+      - sensitisedAllergens
+      - positiveReactions
+      - sensitisationConfirmed
+      - anaphylaxisDuringTest
+      - allNegative
+      - testInvalid
+      - interpretation
+      - impression
+      - reportingCategory
+      - recommendedFollowUp
+      - criticalResultCommunicated
+      - reportedTo
     AllergySkinTestResultGrade:
       type: object
       properties:
@@ -1855,6 +2007,96 @@ components:
         / structured-reporting category, report completeness, and follow-up urgency. Clinically relevant
         sensitisation classifies as abnormal; anaphylaxis during the test classifies as critical and auto-escalates
         the follow-up urgency to critical-alert regardless of the other axes.'
+    AllergySkinTestResultGradeCreate:
+      type: object
+      description: Writable fields to create or replace a AllergySkinTestResultGrade (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        allergySkinTestResultId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent result (unique, 1:1).
+        resultClassification:
+          type: string
+          enum:
+          - normal
+          - abnormal
+          - critical
+          - inconclusive
+          - ''
+          description: 'Axis A overall classification: normal, abnormal, critical, inconclusive.'
+        abnormalitySeverity:
+          type: string
+          enum:
+          - none
+          - minor
+          - moderate
+          - major
+          - ''
+          description: 'Axis B abnormality severity: none, minor, moderate, major.'
+        reportingCategory:
+          type: string
+          maxLength: 50
+          description: Axis B structured-reporting score / category label (e.g. a sensitisation pattern
+            or component-resolved diagnostics summary).
+        reportCompletenessPercent:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Axis C report completeness as a percentage of mandatory report sections (0-100).
+        followUpUrgency:
+          type: string
+          enum:
+          - routine
+          - recommended
+          - urgent
+          - critical-alert
+          - ''
+          description: 'Axis D follow-up urgency: routine, recommended, urgent, critical-alert.'
+        targetTimeframe:
+          type: string
+          maxLength: 50
+          description: Target timeframe for the recommended follow-up implied by the urgency.
+        recommendedAction:
+          type: string
+          maxLength: 500
+          description: Axis D concise recommended action derived from the urgency.
+        recommendation:
+          type: string
+          enum:
+          - no-action
+          - routine-follow-up
+          - further-testing
+          - specialist-referral
+          - urgent-review
+          - ''
+          description: 'Overall recommendation: no-action, routine-follow-up, further-testing, specialist-referral,
+            urgent-review.'
+        clinicianNotes:
+          type: string
+          description: Free-text interpretation / sign-off notes.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of the reporting clinician electronic signature.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
+      required:
+      - allergySkinTestResultId
+      - resultClassification
+      - abnormalitySeverity
+      - reportingCategory
+      - followUpUrgency
+      - targetTimeframe
+      - recommendedAction
+      - recommendation
+      - clinicianNotes
+      - gradedAt
     AllergySkinTestResultGradeFlag:
       type: object
       properties:
@@ -1921,6 +2163,182 @@ components:
       - suggestedAction
       description: Safety-critical flags that fire independently of the four axes, with priority and a
         suggested action for the reporting / referring team.
+    AllergySkinTestResultGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a AllergySkinTestResultGradeFlag (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        allergySkinTestResultGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-CRITICAL-RESULT-001).
+        category:
+          type: string
+          enum:
+          - critical-result-alert
+          - anaphylaxis-during-test
+          - clinically-relevant-sensitisation
+          - discrepancy-with-request
+          - abnormal-requiring-action
+          - urgent-referral
+          - invalid-test
+          - unexpected-finding
+          - missing-impression
+          - missing-measurement
+          - other
+          - ''
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "communicate critical result to referrer and document").
+      required:
+      - allergySkinTestResultGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    AllergySkinTestResultGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a AllergySkinTestResultGradeFlag (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        allergySkinTestResultGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-CRITICAL-RESULT-001).
+        category:
+          type: string
+          enum:
+          - critical-result-alert
+          - anaphylaxis-during-test
+          - clinically-relevant-sensitisation
+          - discrepancy-with-request
+          - abnormal-requiring-action
+          - urgent-referral
+          - invalid-test
+          - unexpected-finding
+          - missing-impression
+          - missing-measurement
+          - other
+          - ''
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "communicate critical result to referrer and document").
+    AllergySkinTestResultGradePatch:
+      type: object
+      description: Partial merge-patch fields for a AllergySkinTestResultGrade (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        allergySkinTestResultId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent result (unique, 1:1).
+        resultClassification:
+          type: string
+          enum:
+          - normal
+          - abnormal
+          - critical
+          - inconclusive
+          - ''
+          description: 'Axis A overall classification: normal, abnormal, critical, inconclusive.'
+        abnormalitySeverity:
+          type: string
+          enum:
+          - none
+          - minor
+          - moderate
+          - major
+          - ''
+          description: 'Axis B abnormality severity: none, minor, moderate, major.'
+        reportingCategory:
+          type: string
+          maxLength: 50
+          description: Axis B structured-reporting score / category label (e.g. a sensitisation pattern
+            or component-resolved diagnostics summary).
+        reportCompletenessPercent:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Axis C report completeness as a percentage of mandatory report sections (0-100).
+        followUpUrgency:
+          type: string
+          enum:
+          - routine
+          - recommended
+          - urgent
+          - critical-alert
+          - ''
+          description: 'Axis D follow-up urgency: routine, recommended, urgent, critical-alert.'
+        targetTimeframe:
+          type: string
+          maxLength: 50
+          description: Target timeframe for the recommended follow-up implied by the urgency.
+        recommendedAction:
+          type: string
+          maxLength: 500
+          description: Axis D concise recommended action derived from the urgency.
+        recommendation:
+          type: string
+          enum:
+          - no-action
+          - routine-follow-up
+          - further-testing
+          - specialist-referral
+          - urgent-review
+          - ''
+          description: 'Overall recommendation: no-action, routine-follow-up, further-testing, specialist-referral,
+            urgent-review.'
+        clinicianNotes:
+          type: string
+          description: Free-text interpretation / sign-off notes.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of the reporting clinician electronic signature.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
     AllergySkinTestResultGradeRule:
       type: object
       properties:
@@ -1971,6 +2389,200 @@ components:
       - description
       description: Audit trail of every classification / severity / completeness / follow-up rule that
         fired for this result.
+    AllergySkinTestResultGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a AllergySkinTestResultGradeRule (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        allergySkinTestResultGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-CLASS-CRITICAL-01).
+        axis:
+          type: string
+          enum:
+          - classification
+          - severity
+          - completeness
+          - follow-up
+          - ''
+          description: 'Scoring axis the rule belongs to: classification, severity, completeness, follow-up.'
+        category:
+          type: string
+          maxLength: 50
+          description: Category or finding the rule relates to.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - allergySkinTestResultGradeId
+      - ruleId
+      - axis
+      - category
+      - description
+    AllergySkinTestResultGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a AllergySkinTestResultGradeRule (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        allergySkinTestResultGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-CLASS-CRITICAL-01).
+        axis:
+          type: string
+          enum:
+          - classification
+          - severity
+          - completeness
+          - follow-up
+          - ''
+          description: 'Scoring axis the rule belongs to: classification, severity, completeness, follow-up.'
+        category:
+          type: string
+          maxLength: 50
+          description: Category or finding the rule relates to.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    AllergySkinTestResultPatch:
+      type: object
+      description: Partial merge-patch fields for a AllergySkinTestResult (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinicianId:
+          type: string
+          format: uuid
+          description: Foreign key to the reporting clinician (allergist-immunologist / dermatologist
+            / nurse).
+        originatingRequestReference:
+          type: string
+          maxLength: 255
+          description: Free-text reference linking this report back to the originating allergy skin test
+            request (referral).
+        testType:
+          type: string
+          enum:
+          - skin-prick-test
+          - intradermal-test
+          - patch-test
+          - specific-ige-blood
+          - drug-provocation-challenge
+          - other
+          - ''
+          description: 'Performed test type: skin-prick-test, intradermal-test, patch-test, specific-ige-blood,
+            drug-provocation-challenge, other.'
+        reportStatus:
+          type: string
+          enum:
+          - preliminary
+          - final
+          - amended
+          - cancelled
+          - ''
+          description: 'Report lifecycle status: preliminary, final, amended, cancelled.'
+        performedDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the allergy test was performed.
+        reportedDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the report was authored / signed.
+        clinicalHistory:
+          type: string
+          maxLength: 2000
+          description: Clinical history and the question the test was performed to answer.
+        antihistaminesWithheld:
+          type: boolean
+          description: Whether antihistamines were withheld for an adequate washout before testing (skin-prick
+            / intradermal validity precondition).
+        positiveControlValid:
+          type: boolean
+          description: Whether the positive histamine control produced an adequate weal, confirming skin
+            reactivity (test-validity control).
+        allergensTested:
+          type: string
+          maxLength: 2000
+          description: Free-text list of allergens tested (e.g. house dust mite, peanut, amoxicillin).
+        whealSizes:
+          type: string
+          maxLength: 2000
+          description: Free-text record of measured weal sizes per allergen in millimetres (with positive
+            / negative controls).
+        specificIgeResults:
+          type: string
+          maxLength: 2000
+          description: Free-text record of specific-IgE blood (sIgE) results per allergen in kUA/L, where
+            performed.
+        sensitisedAllergens:
+          type: string
+          maxLength: 2000
+          description: Free-text list of allergens to which sensitisation was demonstrated.
+        positiveReactions:
+          type: boolean
+          description: Whether one or more positive reactions (weal >=3 mm over negative control, or raised
+            sIgE) were recorded.
+        sensitisationConfirmed:
+          type: boolean
+          description: Whether clinically relevant sensitisation was confirmed (positive result concordant
+            with the clinical history).
+        anaphylaxisDuringTest:
+          type: boolean
+          description: Whether a systemic / anaphylactic reaction occurred during testing (critical safety
+            event).
+        allNegative:
+          type: boolean
+          description: Whether all tested allergens were negative.
+        testInvalid:
+          type: boolean
+          description: Whether the test was invalid / non-interpretable (e.g. antihistamines not withheld,
+            absent positive control, dermographism).
+        interpretation:
+          type: string
+          maxLength: 2000
+          description: Clinical interpretation of the reactions in the context of the history (sensitisation
+            vs clinically relevant allergy).
+        impression:
+          type: string
+          maxLength: 2000
+          description: Summary impression / conclusion answering the clinical question.
+        reportingCategory:
+          type: string
+          maxLength: 50
+          description: Free-text structured-reporting category label (e.g. a sensitisation pattern or
+            component-resolved diagnostics summary).
+        recommendedFollowUp:
+          type: string
+          maxLength: 1000
+          description: 'Recommended follow-up: allergen avoidance advice, oral food / drug challenge,
+            immunotherapy referral, or further testing.'
+        criticalResultCommunicated:
+          type: boolean
+          description: Whether a critical result (e.g. anaphylaxis during test, clinically significant
+            new allergy) was communicated directly to the referrer / patient.
+        reportedTo:
+          type: string
+          maxLength: 500
+          description: Who the critical / urgent result was communicated to, with date and time if applicable.
     Clinician:
       type: object
       properties:
@@ -2051,6 +2663,133 @@ components:
       - registrationNumber
       description: Reporting clinician (allergist-immunologist, dermatologist, or nurse) who performs,
         interprets, and signs the allergy skin test result report.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - allergist-immunologist
+          - dermatologist
+          - nurse
+          - other
+          - ''
+          description: 'Reporting clinician role: allergist-immunologist, dermatologist, nurse, other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - other
+          - ''
+          description: 'Clinician registration body: GMC, NMC, HCPC, other.'
+        registrationNumber:
+          type: string
+          description: Clinician registration number.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - allergist-immunologist
+          - dermatologist
+          - nurse
+          - other
+          - ''
+          description: 'Reporting clinician role: allergist-immunologist, dermatologist, nurse, other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - other
+          - ''
+          description: 'Clinician registration body: GMC, NMC, HCPC, other.'
+        registrationNumber:
+          type: string
+          description: Clinician registration number.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
     Patient:
       type: object
       properties:
@@ -2149,6 +2888,173 @@ components:
       - name
       - birthDate
       description: Patient
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Name.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        waistAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio
+            (WHR).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating waist-height ratio (WHR).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight as kg.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement.
+        waistHeightRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist-height ratio (WHR) measurement.
+        vo2Max:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: VO2 max measurement.
+      required:
+      - name
+      - birthDate
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Name.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        waistAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio
+            (WHR).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating waist-height ratio (WHR).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight as kg.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement.
+        waistHeightRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist-height ratio (WHR) measurement.
+        vo2Max:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: VO2 max measurement.
     Problem:
       type: object
       description: RFC 9457 problem details

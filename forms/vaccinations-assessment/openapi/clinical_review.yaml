@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ClinicalReview"
+              $ref: "#/components/schemas/ClinicalReviewCreate"
       responses:
         "200":
           description: The newly created ClinicalReview
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ClinicalReview"
+              $ref: "#/components/schemas/ClinicalReviewPatch"
       responses:
         "200":
           description: The updated ClinicalReview
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ClinicalReview"
+              $ref: "#/components/schemas/ClinicalReviewCreate"
       responses:
         "200":
           description: The updated ClinicalReview
@@ -364,3 +364,105 @@ components:
         - clinician_notes
         - reviewing_clinician
       description: Clinical review including post-vaccination observation and referral needs. One-to-one child of assessment.
+    ClinicalReviewCreate:
+      type: object
+      description: Writable fields to create or replace a ClinicalReview (server-managed id, created_at, and updated_at omitted).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        post_vaccination_observation:
+          type: [integer, 'null']
+          format: int32
+          description: Post vaccination observation.
+        immediate_reaction:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Immediate reaction. One of: yes, no."
+        reaction_details:
+          type: string
+          description: Reaction details.
+        next_dose_due:
+          type: [string, 'null']
+          format: date
+          description: Next dose due.
+        catch_up_schedule_needed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Catch up schedule needed. One of: yes, no."
+        referral_needed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Referral needed. One of: yes, no."
+        clinician_notes:
+          type: string
+          description: Clinician notes.
+        reviewing_clinician:
+          type: string
+          maxLength: 255
+          description: Reviewing clinician.
+      required:
+        - assessment_id
+        - immediate_reaction
+        - reaction_details
+        - catch_up_schedule_needed
+        - referral_needed
+        - clinician_notes
+        - reviewing_clinician
+    ClinicalReviewPatch:
+      type: object
+      description: Partial merge-patch fields for a ClinicalReview (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        post_vaccination_observation:
+          type: [integer, 'null']
+          format: int32
+          description: Post vaccination observation.
+        immediate_reaction:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Immediate reaction. One of: yes, no."
+        reaction_details:
+          type: string
+          description: Reaction details.
+        next_dose_due:
+          type: [string, 'null']
+          format: date
+          description: Next dose due.
+        catch_up_schedule_needed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Catch up schedule needed. One of: yes, no."
+        referral_needed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Referral needed. One of: yes, no."
+        clinician_notes:
+          type: string
+          description: Clinician notes.
+        reviewing_clinician:
+          type: string
+          maxLength: 255
+          description: Reviewing clinician.

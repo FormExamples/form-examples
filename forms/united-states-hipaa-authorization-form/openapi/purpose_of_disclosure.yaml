@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PurposeOfDisclosure"
+              $ref: "#/components/schemas/PurposeOfDisclosureCreate"
       responses:
         "200":
           description: The newly created PurposeOfDisclosure
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PurposeOfDisclosure"
+              $ref: "#/components/schemas/PurposeOfDisclosurePatch"
       responses:
         "200":
           description: The updated PurposeOfDisclosure
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PurposeOfDisclosure"
+              $ref: "#/components/schemas/PurposeOfDisclosureCreate"
       responses:
         "200":
           description: The updated PurposeOfDisclosure
@@ -343,3 +343,66 @@ components:
         - primary_purpose
         - other_details
       description: Description of each purpose of the requested use or disclosure. One-to-one child of hipaa_authorization. Required by 45 CFR § 164.508(c)(1)(iv).
+    PurposeOfDisclosureCreate:
+      type: object
+      description: Writable fields to create or replace a PurposeOfDisclosure (server-managed id, created_at, and updated_at omitted).
+      properties:
+        hipaa_authorization_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent HIPAA authorization (unique, enforcing 1:1).
+        purposes:
+          type: string
+          description: Array of purpose identifiers (multiple purposes are permitted).
+        primary_purpose:
+          type: string
+          enum:
+            - ""
+            - eligibility-determination
+            - continuing-treatment
+            - insurance-claim
+            - legal-proceeding
+            - disability-application
+            - personal-use
+            - research
+            - employment
+            - at-the-request-of-the-individual
+            - other
+          description: "Primary purpose: eligibility-determination, continuing-treatment, insurance-claim, legal-proceeding, disability-application, personal-use, research, employment, at-the-request-of-the-individual, other, or empty."
+        other_details:
+          type: string
+          description: Free-text details when primary_purpose is other. Must not be empty when primary_purpose is other.
+      required:
+        - hipaa_authorization_id
+        - purposes
+        - primary_purpose
+        - other_details
+    PurposeOfDisclosurePatch:
+      type: object
+      description: Partial merge-patch fields for a PurposeOfDisclosure (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        hipaa_authorization_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent HIPAA authorization (unique, enforcing 1:1).
+        purposes:
+          type: string
+          description: Array of purpose identifiers (multiple purposes are permitted).
+        primary_purpose:
+          type: string
+          enum:
+            - ""
+            - eligibility-determination
+            - continuing-treatment
+            - insurance-claim
+            - legal-proceeding
+            - disability-application
+            - personal-use
+            - research
+            - employment
+            - at-the-request-of-the-individual
+            - other
+          description: "Primary purpose: eligibility-determination, continuing-treatment, insurance-claim, legal-proceeding, disability-application, personal-use, research, employment, at-the-request-of-the-individual, other, or empty."
+        other_details:
+          type: string
+          description: Free-text details when primary_purpose is other. Must not be empty when primary_purpose is other.

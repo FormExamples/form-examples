@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedStatesDivorcePetitionGradeRule"
+              $ref: "#/components/schemas/UnitedStatesDivorcePetitionGradeRuleCreate"
       responses:
         "200":
           description: The newly created UnitedStatesDivorcePetitionGradeRule
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedStatesDivorcePetitionGradeRule"
+              $ref: "#/components/schemas/UnitedStatesDivorcePetitionGradeRulePatch"
       responses:
         "200":
           description: The updated UnitedStatesDivorcePetitionGradeRule
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedStatesDivorcePetitionGradeRule"
+              $ref: "#/components/schemas/UnitedStatesDivorcePetitionGradeRuleCreate"
       responses:
         "200":
           description: The updated UnitedStatesDivorcePetitionGradeRule
@@ -348,3 +348,75 @@ components:
         - category
         - description
       description: Audit trail of every readiness rule that fired during classification.
+    UnitedStatesDivorcePetitionGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedStatesDivorcePetitionGradeRule (server-managed id, created_at, and updated_at omitted).
+      properties:
+        united_states_divorce_petition_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (for example R-RESIDENCY-001).
+        dimension:
+          type: string
+          enum:
+            - eligibility
+            - residency
+            - children
+            - property
+            - service
+            - decree
+            - state
+            - classification
+            - ""
+          description: "Petition dimension the rule concerns: eligibility, residency, children, property, service, decree, state, classification."
+        category:
+          type: string
+          maxLength: 50
+          description: Rule category.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of the rule that fired.
+      required:
+        - united_states_divorce_petition_grade_id
+        - rule_id
+        - dimension
+        - category
+        - description
+    UnitedStatesDivorcePetitionGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedStatesDivorcePetitionGradeRule (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        united_states_divorce_petition_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (for example R-RESIDENCY-001).
+        dimension:
+          type: string
+          enum:
+            - eligibility
+            - residency
+            - children
+            - property
+            - service
+            - decree
+            - state
+            - classification
+            - ""
+          description: "Petition dimension the rule concerns: eligibility, residency, children, property, service, decree, state, classification."
+        category:
+          type: string
+          maxLength: 50
+          description: Rule category.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of the rule that fired.

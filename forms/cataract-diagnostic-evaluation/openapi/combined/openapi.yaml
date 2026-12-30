@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CataractDiagnosticEvaluationGradeFlag'
+              $ref: '#/components/schemas/CataractDiagnosticEvaluationGradeFlagCreate'
       responses:
         '200':
           description: The newly created CataractDiagnosticEvaluationGradeFlag
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CataractDiagnosticEvaluationGradeFlag'
+              $ref: '#/components/schemas/CataractDiagnosticEvaluationGradeFlagPatch'
       responses:
         '200':
           description: The updated CataractDiagnosticEvaluationGradeFlag
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CataractDiagnosticEvaluationGradeFlag'
+              $ref: '#/components/schemas/CataractDiagnosticEvaluationGradeFlagCreate'
       responses:
         '200':
           description: The updated CataractDiagnosticEvaluationGradeFlag
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CataractDiagnosticEvaluationGrade'
+              $ref: '#/components/schemas/CataractDiagnosticEvaluationGradeCreate'
       responses:
         '200':
           description: The newly created CataractDiagnosticEvaluationGrade
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CataractDiagnosticEvaluationGrade'
+              $ref: '#/components/schemas/CataractDiagnosticEvaluationGradePatch'
       responses:
         '200':
           description: The updated CataractDiagnosticEvaluationGrade
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CataractDiagnosticEvaluationGrade'
+              $ref: '#/components/schemas/CataractDiagnosticEvaluationGradeCreate'
       responses:
         '200':
           description: The updated CataractDiagnosticEvaluationGrade
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CataractDiagnosticEvaluation'
+              $ref: '#/components/schemas/CataractDiagnosticEvaluationCreate'
       responses:
         '200':
           description: The newly created CataractDiagnosticEvaluation
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CataractDiagnosticEvaluation'
+              $ref: '#/components/schemas/CataractDiagnosticEvaluationPatch'
       responses:
         '200':
           description: The updated CataractDiagnosticEvaluation
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CataractDiagnosticEvaluation'
+              $ref: '#/components/schemas/CataractDiagnosticEvaluationCreate'
       responses:
         '200':
           description: The updated CataractDiagnosticEvaluation
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -1126,7 +1126,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -1210,7 +1210,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -1257,7 +1257,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -2048,6 +2048,720 @@ components:
       - consentDiscussed
       - managementNotes
       description: 'Cataract diagnostic evaluation: the payload of the 15-step single-page wizard.'
+    CataractDiagnosticEvaluationCreate:
+      type: object
+      description: Writable fields to create or replace a CataractDiagnosticEvaluation (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient table.
+        clinicianId:
+          type: string
+          format: uuid
+          description: Foreign key to the clinician table.
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - reviewed
+          - urgent
+          description: 'Evaluation lifecycle status: draft, submitted, reviewed, or urgent.'
+        assessmentDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the evaluation was performed.
+        assessmentTime:
+          type:
+          - string
+          - 'null'
+          format: time
+          description: Time the evaluation was performed.
+        blurredVision:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Presenting symptom: blurred vision.'
+        glareOrHalos:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Presenting symptom: glare or halos around lights.'
+        nightDrivingDifficulty:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Presenting symptom: difficulty with night driving.'
+        fadedColourPerception:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Presenting symptom: faded or yellowed colour perception.'
+        frequentPrescriptionChanges:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Presenting symptom: frequent spectacle prescription changes.'
+        symptomDurationMonths:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Duration of presenting symptoms in months, such as for the rapid-progression safety
+            flag.
+        symptomLaterality:
+          type: string
+          enum:
+          - right-eye
+          - left-eye
+          - both-eyes
+          - ''
+          description: Whether the presenting symptoms affect the right eye, the left eye, or both.
+        presentingComplaintNotes:
+          type: string
+          description: Free-text notes on the presenting complaint.
+        historyDiabetes:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Ocular/medical history: diabetes mellitus.'
+        historyPriorEyeSurgery:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Ocular/medical history: prior eye surgery.'
+        historyPriorEyeSurgeryDetail:
+          type: string
+          maxLength: 500
+          description: Detail of prior eye surgery, such as procedure and eye.
+        historyOcularTrauma:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Ocular/medical history: prior ocular trauma.'
+        historyUveitis:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Ocular/medical history: uveitis.'
+        historySteroidUse:
+          type: string
+          enum:
+          - none
+          - systemic
+          - topical
+          - both
+          - ''
+          description: 'Steroid use: none, systemic, topical, or both, a recognised risk factor for cataract.'
+        historyFamilyCataract:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Family history of cataract.
+        historySmokingStatus:
+          type: string
+          enum:
+          - never
+          - former
+          - current
+          - ''
+          description: 'Smoking status: never, former, or current, a recognised risk factor for cataract.'
+        historyHighUvExposure:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: History of high ultraviolet light exposure, a recognised risk factor for cataract.
+        historyHighMyopia:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: History of high myopia, a recognised risk factor for early cataract and for retinal
+            detachment.
+        medicalHistoryNotes:
+          type: string
+          description: Free-text notes on ocular and medical history.
+        unaidedVaLogmarRight:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Unaided (uncorrected) visual acuity for the right eye, LogMAR.
+        unaidedVaLogmarLeft:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Unaided (uncorrected) visual acuity for the left eye, LogMAR.
+        unaidedVaSnellenRight:
+          type: string
+          maxLength: 20
+          description: Unaided (uncorrected) visual acuity for the right eye, Snellen-equivalent text
+            (e.g. 6/12).
+        unaidedVaSnellenLeft:
+          type: string
+          maxLength: 20
+          description: Unaided (uncorrected) visual acuity for the left eye, Snellen-equivalent text (e.g.
+            6/12).
+        bestCorrectedVaLogmarRight:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Best-corrected visual acuity for the right eye, LogMAR, used in the surgical-candidacy
+            computation.
+        bestCorrectedVaLogmarLeft:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Best-corrected visual acuity for the left eye, LogMAR, used in the surgical-candidacy
+            computation.
+        bestCorrectedVaSnellenRight:
+          type: string
+          maxLength: 20
+          description: Best-corrected visual acuity for the right eye, Snellen-equivalent text (e.g. 6/12).
+        bestCorrectedVaSnellenLeft:
+          type: string
+          maxLength: 20
+          description: Best-corrected visual acuity for the left eye, Snellen-equivalent text (e.g. 6/12).
+        pinholeVaLogmarRight:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Pinhole visual acuity for the right eye, LogMAR, such as for distinguishing refractive
+            error from lenticular/pathological cause.
+        pinholeVaLogmarLeft:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Pinhole visual acuity for the left eye, LogMAR, such as for distinguishing refractive
+            error from lenticular/pathological cause.
+        pinholeVaSnellenRight:
+          type: string
+          maxLength: 20
+          description: Pinhole visual acuity for the right eye, Snellen-equivalent text.
+        pinholeVaSnellenLeft:
+          type: string
+          maxLength: 20
+          description: Pinhole visual acuity for the left eye, Snellen-equivalent text.
+        refractionSphereRight:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Current spectacle prescription sphere power, right eye, dioptres.
+        refractionSphereLeft:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Current spectacle prescription sphere power, left eye, dioptres.
+        refractionCylinderRight:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Current spectacle prescription cylinder power, right eye, dioptres.
+        refractionCylinderLeft:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Current spectacle prescription cylinder power, left eye, dioptres.
+        refractionAxisRight:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Current spectacle prescription cylinder axis, right eye, degrees 0-180.
+        refractionAxisLeft:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Current spectacle prescription cylinder axis, left eye, degrees 0-180.
+        refractionStability:
+          type: string
+          enum:
+          - stable
+          - changing
+          - ''
+          description: Whether the refraction is stable or changing, such as for the frequent-prescription-changes
+            symptom.
+        locsIiiNoRight:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: LOCS III Nuclear Opalescence subscore, right eye, 0.1 to 6.9, per Chylack et al.
+            1993.
+        locsIiiNoLeft:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: LOCS III Nuclear Opalescence subscore, left eye, 0.1 to 6.9, per Chylack et al.
+            1993.
+        locsIiiNcRight:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: LOCS III Nuclear Colour subscore, right eye, 0.1 to 6.9, per Chylack et al. 1993.
+        locsIiiNcLeft:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: LOCS III Nuclear Colour subscore, left eye, 0.1 to 6.9, per Chylack et al. 1993.
+        locsIiiCRight:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: LOCS III Cortical cataract subscore, right eye, 0.1 to 5.9, per Chylack et al.
+            1993.
+        locsIiiCLeft:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: LOCS III Cortical cataract subscore, left eye, 0.1 to 5.9, per Chylack et al. 1993.
+        locsIiiPRight:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: LOCS III Posterior Subcapsular cataract subscore, right eye, 0.1 to 5.9, per Chylack
+            et al. 1993.
+        locsIiiPLeft:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: LOCS III Posterior Subcapsular cataract subscore, left eye, 0.1 to 5.9, per Chylack
+            et al. 1993.
+        cataractTypeRight:
+          type: string
+          enum:
+          - nuclear
+          - cortical
+          - posterior-subcapsular
+          - mixed
+          - none
+          - ''
+          description: 'Predominant cataract morphology, right eye: nuclear, cortical, posterior-subcapsular,
+            mixed, or none.'
+        cataractTypeLeft:
+          type: string
+          enum:
+          - nuclear
+          - cortical
+          - posterior-subcapsular
+          - mixed
+          - none
+          - ''
+          description: 'Predominant cataract morphology, left eye: nuclear, cortical, posterior-subcapsular,
+            mixed, or none.'
+        anteriorChamberDepthRight:
+          type: string
+          enum:
+          - normal
+          - shallow
+          - deep
+          - ''
+          description: 'Anterior chamber depth assessment, right eye: normal, shallow, or deep.'
+        anteriorChamberDepthLeft:
+          type: string
+          enum:
+          - normal
+          - shallow
+          - deep
+          - ''
+          description: 'Anterior chamber depth assessment, left eye: normal, shallow, or deep.'
+        cornealClarityRight:
+          type: string
+          enum:
+          - clear
+          - hazy
+          - scarred
+          - ''
+          description: 'Corneal clarity, right eye: clear, hazy, or scarred.'
+        cornealClarityLeft:
+          type: string
+          enum:
+          - clear
+          - hazy
+          - scarred
+          - ''
+          description: 'Corneal clarity, left eye: clear, hazy, or scarred.'
+        pupilReactionRight:
+          type: string
+          enum:
+          - normal
+          - sluggish
+          - fixed
+          - ''
+          description: 'Pupil reaction, right eye: normal, sluggish, or fixed.'
+        pupilReactionLeft:
+          type: string
+          enum:
+          - normal
+          - sluggish
+          - fixed
+          - ''
+          description: 'Pupil reaction, left eye: normal, sluggish, or fixed.'
+        glareAcuityResultRight:
+          type: string
+          maxLength: 20
+          description: Glare-testing acuity result, right eye, as text (e.g. Snellen-equivalent under
+            glare conditions).
+        glareAcuityResultLeft:
+          type: string
+          maxLength: 20
+          description: Glare-testing acuity result, left eye, as text (e.g. Snellen-equivalent under glare
+            conditions).
+        glareFunctionalImpact:
+          type: string
+          enum:
+          - none
+          - mild
+          - moderate
+          - severe
+          - ''
+          description: 'Functional impact of glare on the patient''s daily life: none, mild, moderate,
+            or severe; a severe impact independently indicates surgical candidacy.'
+        intraocularPressureRightMmhg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Intraocular pressure, right eye, mmHg; above 21 mmHg raises the raised-iop safety
+            flag.
+        intraocularPressureLeftMmhg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Intraocular pressure, left eye, mmHg; above 21 mmHg raises the raised-iop safety
+            flag.
+        tonometryMethod:
+          type: string
+          enum:
+          - goldmann
+          - non-contact
+          - icare
+          - other
+          - ''
+          description: 'Tonometry method: goldmann, non-contact, icare, or other.'
+        dilatedFundusExamPerformed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a dilated fundus examination was performed.
+        opticDiscCupDiscRatioRight:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Optic disc cup:disc ratio, right eye, 0 to 1.
+        opticDiscCupDiscRatioLeft:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Optic disc cup:disc ratio, left eye, 0 to 1.
+        maculaFindingsRight:
+          type: string
+          enum:
+          - normal
+          - amd-suspected
+          - other
+          - ''
+          description: 'Macula findings, right eye: normal, amd-suspected, or other.'
+        maculaFindingsLeft:
+          type: string
+          enum:
+          - normal
+          - amd-suspected
+          - other
+          - ''
+          description: 'Macula findings, left eye: normal, amd-suspected, or other.'
+        retinalFindingsRight:
+          type: string
+          description: Free-text retinal findings, right eye.
+        retinalFindingsLeft:
+          type: string
+          description: Free-text retinal findings, left eye.
+        viewObscuredByCataractRight:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the cataract is too dense to allow fundus assessment, right eye; combined
+            with a dilated exam not performed, raises the view-obscured-fundus-not-assessed safety flag.
+        viewObscuredByCataractLeft:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the cataract is too dense to allow fundus assessment, left eye; combined
+            with a dilated exam not performed, raises the view-obscured-fundus-not-assessed safety flag.
+        glaucomaSuspected:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Differential screen: glaucoma suspected, contributing to the competing-pathology-suspected
+            safety flag.'
+        glaucomaNotes:
+          type: string
+          description: Free-text notes on the glaucoma differential.
+        amdSuspected:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Differential screen: age-related macular degeneration suspected, contributing
+            to the competing-pathology-suspected safety flag.'
+        amdNotes:
+          type: string
+          description: Free-text notes on the age-related macular degeneration differential.
+        diabeticRetinopathySuspected:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Differential screen: diabetic retinopathy suspected, contributing to the competing-pathology-suspected
+            safety flag.'
+        diabeticRetinopathyNotes:
+          type: string
+          description: Free-text notes on the diabetic retinopathy differential.
+        biometryPerformed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether biometry for intraocular lens (IOL) surgical planning was performed.
+        axialLengthRightMm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Axial length, right eye, mm, for IOL power calculation.
+        axialLengthLeftMm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Axial length, left eye, mm, for IOL power calculation.
+        keratometryK1Right:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Corneal topography keratometry K1 reading, right eye, dioptres.
+        keratometryK1Left:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Corneal topography keratometry K1 reading, left eye, dioptres.
+        keratometryK2Right:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Corneal topography keratometry K2 reading, right eye, dioptres.
+        keratometryK2Left:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Corneal topography keratometry K2 reading, left eye, dioptres.
+        octPerformed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether optical coherence tomography (OCT) was performed.
+        octFindings:
+          type: string
+          description: Free-text OCT findings.
+        calculatedIolPowerRight:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Calculated intraocular lens (IOL) power, right eye, dioptres, if available.
+        calculatedIolPowerLeft:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Calculated intraocular lens (IOL) power, left eye, dioptres, if available.
+        functionalDifficultyReading:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Self-reported difficulty with reading, 0 (none) to 4 (severe); part of the functional/quality-of-life
+            composite score.
+        functionalDifficultyDriving:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Self-reported difficulty with driving, 0 (none) to 4 (severe); part of the functional/quality-of-life
+            composite score.
+        functionalDifficultyDailyActivities:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Self-reported difficulty with daily activities, 0 (none) to 4 (severe); part of
+            the functional/quality-of-life composite score.
+        functionalImpactNotes:
+          type: string
+          description: Free-text notes on functional and quality-of-life impact.
+        managementRecommendation:
+          type: string
+          enum:
+          - monitor
+          - spectacle-change
+          - surgical-referral-routine
+          - surgical-referral-urgent
+          - ''
+          description: 'Management recommendation: monitor, spectacle-change, surgical-referral-routine,
+            or surgical-referral-urgent.'
+        eyeForSurgery:
+          type: string
+          enum:
+          - right
+          - left
+          - both
+          - none
+          - ''
+          description: 'Eye(s) recommended for surgery: right, left, both, or none.'
+        risksBenefitsCounselled:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient was counselled on the risks and benefits of surgery.
+        consentDiscussed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a consent discussion took place.
+        managementNotes:
+          type: string
+          description: Free-text notes on the management plan.
+      required:
+      - patientId
+      - clinicianId
+      - status
+      - blurredVision
+      - glareOrHalos
+      - nightDrivingDifficulty
+      - fadedColourPerception
+      - frequentPrescriptionChanges
+      - symptomLaterality
+      - presentingComplaintNotes
+      - historyDiabetes
+      - historyPriorEyeSurgery
+      - historyPriorEyeSurgeryDetail
+      - historyOcularTrauma
+      - historyUveitis
+      - historySteroidUse
+      - historyFamilyCataract
+      - historySmokingStatus
+      - historyHighUvExposure
+      - historyHighMyopia
+      - medicalHistoryNotes
+      - unaidedVaSnellenRight
+      - unaidedVaSnellenLeft
+      - bestCorrectedVaSnellenRight
+      - bestCorrectedVaSnellenLeft
+      - pinholeVaSnellenRight
+      - pinholeVaSnellenLeft
+      - refractionStability
+      - cataractTypeRight
+      - cataractTypeLeft
+      - anteriorChamberDepthRight
+      - anteriorChamberDepthLeft
+      - cornealClarityRight
+      - cornealClarityLeft
+      - pupilReactionRight
+      - pupilReactionLeft
+      - glareAcuityResultRight
+      - glareAcuityResultLeft
+      - glareFunctionalImpact
+      - tonometryMethod
+      - dilatedFundusExamPerformed
+      - maculaFindingsRight
+      - maculaFindingsLeft
+      - retinalFindingsRight
+      - retinalFindingsLeft
+      - viewObscuredByCataractRight
+      - viewObscuredByCataractLeft
+      - glaucomaSuspected
+      - glaucomaNotes
+      - amdSuspected
+      - amdNotes
+      - diabeticRetinopathySuspected
+      - diabeticRetinopathyNotes
+      - biometryPerformed
+      - octPerformed
+      - octFindings
+      - functionalImpactNotes
+      - managementRecommendation
+      - eyeForSurgery
+      - risksBenefitsCounselled
+      - consentDiscussed
+      - managementNotes
     CataractDiagnosticEvaluationGrade:
       type: object
       properties:
@@ -2149,6 +2863,93 @@ components:
       - gradedAt
       description: Computed and signed-off grading result for one cataract diagnostic evaluation. Stores
         both the engine-computed values and the clinician-final values with an override reason.
+    CataractDiagnosticEvaluationGradeCreate:
+      type: object
+      description: Writable fields to create or replace a CataractDiagnosticEvaluationGrade (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        cataractDiagnosticEvaluationId:
+          type: string
+          format: uuid
+          description: Foreign key to the cataract_diagnostic_evaluation table, unique because grading
+            is one-to-one with the evaluation.
+        computedLocsIiiSeverityRight:
+          type: string
+          enum:
+          - mild
+          - moderate
+          - severe
+          - ''
+          description: 'LOCS III severity band computed for the right eye from the four LOCS III subscores,
+            per this form''s own severity-band simplification: mild, moderate, or severe.'
+        computedLocsIiiSeverityLeft:
+          type: string
+          enum:
+          - mild
+          - moderate
+          - severe
+          - ''
+          description: 'LOCS III severity band computed for the left eye from the four LOCS III subscores,
+            per this form''s own severity-band simplification: mild, moderate, or severe.'
+        computedSurgicalCandidacy:
+          type: string
+          enum:
+          - not-indicated
+          - consider
+          - indicated
+          - urgent-referral
+          - ''
+          description: 'Surgical-candidacy recommendation computed by the engine from LOCS III severity,
+            best-corrected visual acuity, and glare testing: not-indicated, consider, indicated, or urgent-referral.'
+        finalSurgicalCandidacy:
+          type: string
+          enum:
+          - not-indicated
+          - consider
+          - indicated
+          - urgent-referral
+          - ''
+          description: Surgical-candidacy recommendation signed off by the clinician, which may equal
+            or differ from the computed value.
+        overrideReason:
+          type: string
+          maxLength: 500
+          description: Mandatory reason recorded when the clinician overrides the computed surgical-candidacy
+            recommendation.
+        functionalImpactScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Functional/quality-of-life composite score, 0 to 12, being the sum of the three
+            0-4 self-report sub-scores for reading, driving, and daily activities.
+        clinicianNotes:
+          type: string
+          description: Free-text clinician notes on the overall evaluation.
+        signedByName:
+          type: string
+          maxLength: 255
+          description: Name of the clinician who signed off the evaluation.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp when the evaluation was signed off.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine computed this grading result.
+      required:
+      - cataractDiagnosticEvaluationId
+      - computedLocsIiiSeverityRight
+      - computedLocsIiiSeverityLeft
+      - computedSurgicalCandidacy
+      - finalSurgicalCandidacy
+      - overrideReason
+      - clinicianNotes
+      - signedByName
+      - gradedAt
     CataractDiagnosticEvaluationGradeFlag:
       type: object
       properties:
@@ -2211,6 +3012,823 @@ components:
       - suggestedAction
       description: Safety-critical flags that fire independently of the surgical-candidacy recommendation,
         with a priority and a suggested action. Flags are never suppressed by a clinician override.
+    CataractDiagnosticEvaluationGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a CataractDiagnosticEvaluationGradeFlag (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        cataractDiagnosticEvaluationGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent cataract_diagnostic_evaluation_grade table.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier, such as F-RAISED-IOP-001.
+        category:
+          type: string
+          enum:
+          - competing-pathology-suspected
+          - raised-iop
+          - view-obscured-fundus-not-assessed
+          - rapid-progression
+          - biometry-incomplete-for-surgical-planning
+          - paediatric
+          - other
+          - ''
+          description: Flag category, such as raised-iop or competing-pathology-suspected.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, or high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action, such as "refer to glaucoma service before cataract listing".
+      required:
+      - cataractDiagnosticEvaluationGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    CataractDiagnosticEvaluationGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a CataractDiagnosticEvaluationGradeFlag (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        cataractDiagnosticEvaluationGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent cataract_diagnostic_evaluation_grade table.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier, such as F-RAISED-IOP-001.
+        category:
+          type: string
+          enum:
+          - competing-pathology-suspected
+          - raised-iop
+          - view-obscured-fundus-not-assessed
+          - rapid-progression
+          - biometry-incomplete-for-surgical-planning
+          - paediatric
+          - other
+          - ''
+          description: Flag category, such as raised-iop or competing-pathology-suspected.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, or high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action, such as "refer to glaucoma service before cataract listing".
+    CataractDiagnosticEvaluationGradePatch:
+      type: object
+      description: Partial merge-patch fields for a CataractDiagnosticEvaluationGrade (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        cataractDiagnosticEvaluationId:
+          type: string
+          format: uuid
+          description: Foreign key to the cataract_diagnostic_evaluation table, unique because grading
+            is one-to-one with the evaluation.
+        computedLocsIiiSeverityRight:
+          type: string
+          enum:
+          - mild
+          - moderate
+          - severe
+          - ''
+          description: 'LOCS III severity band computed for the right eye from the four LOCS III subscores,
+            per this form''s own severity-band simplification: mild, moderate, or severe.'
+        computedLocsIiiSeverityLeft:
+          type: string
+          enum:
+          - mild
+          - moderate
+          - severe
+          - ''
+          description: 'LOCS III severity band computed for the left eye from the four LOCS III subscores,
+            per this form''s own severity-band simplification: mild, moderate, or severe.'
+        computedSurgicalCandidacy:
+          type: string
+          enum:
+          - not-indicated
+          - consider
+          - indicated
+          - urgent-referral
+          - ''
+          description: 'Surgical-candidacy recommendation computed by the engine from LOCS III severity,
+            best-corrected visual acuity, and glare testing: not-indicated, consider, indicated, or urgent-referral.'
+        finalSurgicalCandidacy:
+          type: string
+          enum:
+          - not-indicated
+          - consider
+          - indicated
+          - urgent-referral
+          - ''
+          description: Surgical-candidacy recommendation signed off by the clinician, which may equal
+            or differ from the computed value.
+        overrideReason:
+          type: string
+          maxLength: 500
+          description: Mandatory reason recorded when the clinician overrides the computed surgical-candidacy
+            recommendation.
+        functionalImpactScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Functional/quality-of-life composite score, 0 to 12, being the sum of the three
+            0-4 self-report sub-scores for reading, driving, and daily activities.
+        clinicianNotes:
+          type: string
+          description: Free-text clinician notes on the overall evaluation.
+        signedByName:
+          type: string
+          maxLength: 255
+          description: Name of the clinician who signed off the evaluation.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp when the evaluation was signed off.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine computed this grading result.
+    CataractDiagnosticEvaluationPatch:
+      type: object
+      description: Partial merge-patch fields for a CataractDiagnosticEvaluation (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient table.
+        clinicianId:
+          type: string
+          format: uuid
+          description: Foreign key to the clinician table.
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - reviewed
+          - urgent
+          description: 'Evaluation lifecycle status: draft, submitted, reviewed, or urgent.'
+        assessmentDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the evaluation was performed.
+        assessmentTime:
+          type:
+          - string
+          - 'null'
+          format: time
+          description: Time the evaluation was performed.
+        blurredVision:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Presenting symptom: blurred vision.'
+        glareOrHalos:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Presenting symptom: glare or halos around lights.'
+        nightDrivingDifficulty:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Presenting symptom: difficulty with night driving.'
+        fadedColourPerception:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Presenting symptom: faded or yellowed colour perception.'
+        frequentPrescriptionChanges:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Presenting symptom: frequent spectacle prescription changes.'
+        symptomDurationMonths:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Duration of presenting symptoms in months, such as for the rapid-progression safety
+            flag.
+        symptomLaterality:
+          type: string
+          enum:
+          - right-eye
+          - left-eye
+          - both-eyes
+          - ''
+          description: Whether the presenting symptoms affect the right eye, the left eye, or both.
+        presentingComplaintNotes:
+          type: string
+          description: Free-text notes on the presenting complaint.
+        historyDiabetes:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Ocular/medical history: diabetes mellitus.'
+        historyPriorEyeSurgery:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Ocular/medical history: prior eye surgery.'
+        historyPriorEyeSurgeryDetail:
+          type: string
+          maxLength: 500
+          description: Detail of prior eye surgery, such as procedure and eye.
+        historyOcularTrauma:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Ocular/medical history: prior ocular trauma.'
+        historyUveitis:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Ocular/medical history: uveitis.'
+        historySteroidUse:
+          type: string
+          enum:
+          - none
+          - systemic
+          - topical
+          - both
+          - ''
+          description: 'Steroid use: none, systemic, topical, or both, a recognised risk factor for cataract.'
+        historyFamilyCataract:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Family history of cataract.
+        historySmokingStatus:
+          type: string
+          enum:
+          - never
+          - former
+          - current
+          - ''
+          description: 'Smoking status: never, former, or current, a recognised risk factor for cataract.'
+        historyHighUvExposure:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: History of high ultraviolet light exposure, a recognised risk factor for cataract.
+        historyHighMyopia:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: History of high myopia, a recognised risk factor for early cataract and for retinal
+            detachment.
+        medicalHistoryNotes:
+          type: string
+          description: Free-text notes on ocular and medical history.
+        unaidedVaLogmarRight:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Unaided (uncorrected) visual acuity for the right eye, LogMAR.
+        unaidedVaLogmarLeft:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Unaided (uncorrected) visual acuity for the left eye, LogMAR.
+        unaidedVaSnellenRight:
+          type: string
+          maxLength: 20
+          description: Unaided (uncorrected) visual acuity for the right eye, Snellen-equivalent text
+            (e.g. 6/12).
+        unaidedVaSnellenLeft:
+          type: string
+          maxLength: 20
+          description: Unaided (uncorrected) visual acuity for the left eye, Snellen-equivalent text (e.g.
+            6/12).
+        bestCorrectedVaLogmarRight:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Best-corrected visual acuity for the right eye, LogMAR, used in the surgical-candidacy
+            computation.
+        bestCorrectedVaLogmarLeft:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Best-corrected visual acuity for the left eye, LogMAR, used in the surgical-candidacy
+            computation.
+        bestCorrectedVaSnellenRight:
+          type: string
+          maxLength: 20
+          description: Best-corrected visual acuity for the right eye, Snellen-equivalent text (e.g. 6/12).
+        bestCorrectedVaSnellenLeft:
+          type: string
+          maxLength: 20
+          description: Best-corrected visual acuity for the left eye, Snellen-equivalent text (e.g. 6/12).
+        pinholeVaLogmarRight:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Pinhole visual acuity for the right eye, LogMAR, such as for distinguishing refractive
+            error from lenticular/pathological cause.
+        pinholeVaLogmarLeft:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Pinhole visual acuity for the left eye, LogMAR, such as for distinguishing refractive
+            error from lenticular/pathological cause.
+        pinholeVaSnellenRight:
+          type: string
+          maxLength: 20
+          description: Pinhole visual acuity for the right eye, Snellen-equivalent text.
+        pinholeVaSnellenLeft:
+          type: string
+          maxLength: 20
+          description: Pinhole visual acuity for the left eye, Snellen-equivalent text.
+        refractionSphereRight:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Current spectacle prescription sphere power, right eye, dioptres.
+        refractionSphereLeft:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Current spectacle prescription sphere power, left eye, dioptres.
+        refractionCylinderRight:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Current spectacle prescription cylinder power, right eye, dioptres.
+        refractionCylinderLeft:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Current spectacle prescription cylinder power, left eye, dioptres.
+        refractionAxisRight:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Current spectacle prescription cylinder axis, right eye, degrees 0-180.
+        refractionAxisLeft:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Current spectacle prescription cylinder axis, left eye, degrees 0-180.
+        refractionStability:
+          type: string
+          enum:
+          - stable
+          - changing
+          - ''
+          description: Whether the refraction is stable or changing, such as for the frequent-prescription-changes
+            symptom.
+        locsIiiNoRight:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: LOCS III Nuclear Opalescence subscore, right eye, 0.1 to 6.9, per Chylack et al.
+            1993.
+        locsIiiNoLeft:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: LOCS III Nuclear Opalescence subscore, left eye, 0.1 to 6.9, per Chylack et al.
+            1993.
+        locsIiiNcRight:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: LOCS III Nuclear Colour subscore, right eye, 0.1 to 6.9, per Chylack et al. 1993.
+        locsIiiNcLeft:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: LOCS III Nuclear Colour subscore, left eye, 0.1 to 6.9, per Chylack et al. 1993.
+        locsIiiCRight:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: LOCS III Cortical cataract subscore, right eye, 0.1 to 5.9, per Chylack et al.
+            1993.
+        locsIiiCLeft:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: LOCS III Cortical cataract subscore, left eye, 0.1 to 5.9, per Chylack et al. 1993.
+        locsIiiPRight:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: LOCS III Posterior Subcapsular cataract subscore, right eye, 0.1 to 5.9, per Chylack
+            et al. 1993.
+        locsIiiPLeft:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: LOCS III Posterior Subcapsular cataract subscore, left eye, 0.1 to 5.9, per Chylack
+            et al. 1993.
+        cataractTypeRight:
+          type: string
+          enum:
+          - nuclear
+          - cortical
+          - posterior-subcapsular
+          - mixed
+          - none
+          - ''
+          description: 'Predominant cataract morphology, right eye: nuclear, cortical, posterior-subcapsular,
+            mixed, or none.'
+        cataractTypeLeft:
+          type: string
+          enum:
+          - nuclear
+          - cortical
+          - posterior-subcapsular
+          - mixed
+          - none
+          - ''
+          description: 'Predominant cataract morphology, left eye: nuclear, cortical, posterior-subcapsular,
+            mixed, or none.'
+        anteriorChamberDepthRight:
+          type: string
+          enum:
+          - normal
+          - shallow
+          - deep
+          - ''
+          description: 'Anterior chamber depth assessment, right eye: normal, shallow, or deep.'
+        anteriorChamberDepthLeft:
+          type: string
+          enum:
+          - normal
+          - shallow
+          - deep
+          - ''
+          description: 'Anterior chamber depth assessment, left eye: normal, shallow, or deep.'
+        cornealClarityRight:
+          type: string
+          enum:
+          - clear
+          - hazy
+          - scarred
+          - ''
+          description: 'Corneal clarity, right eye: clear, hazy, or scarred.'
+        cornealClarityLeft:
+          type: string
+          enum:
+          - clear
+          - hazy
+          - scarred
+          - ''
+          description: 'Corneal clarity, left eye: clear, hazy, or scarred.'
+        pupilReactionRight:
+          type: string
+          enum:
+          - normal
+          - sluggish
+          - fixed
+          - ''
+          description: 'Pupil reaction, right eye: normal, sluggish, or fixed.'
+        pupilReactionLeft:
+          type: string
+          enum:
+          - normal
+          - sluggish
+          - fixed
+          - ''
+          description: 'Pupil reaction, left eye: normal, sluggish, or fixed.'
+        glareAcuityResultRight:
+          type: string
+          maxLength: 20
+          description: Glare-testing acuity result, right eye, as text (e.g. Snellen-equivalent under
+            glare conditions).
+        glareAcuityResultLeft:
+          type: string
+          maxLength: 20
+          description: Glare-testing acuity result, left eye, as text (e.g. Snellen-equivalent under glare
+            conditions).
+        glareFunctionalImpact:
+          type: string
+          enum:
+          - none
+          - mild
+          - moderate
+          - severe
+          - ''
+          description: 'Functional impact of glare on the patient''s daily life: none, mild, moderate,
+            or severe; a severe impact independently indicates surgical candidacy.'
+        intraocularPressureRightMmhg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Intraocular pressure, right eye, mmHg; above 21 mmHg raises the raised-iop safety
+            flag.
+        intraocularPressureLeftMmhg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Intraocular pressure, left eye, mmHg; above 21 mmHg raises the raised-iop safety
+            flag.
+        tonometryMethod:
+          type: string
+          enum:
+          - goldmann
+          - non-contact
+          - icare
+          - other
+          - ''
+          description: 'Tonometry method: goldmann, non-contact, icare, or other.'
+        dilatedFundusExamPerformed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a dilated fundus examination was performed.
+        opticDiscCupDiscRatioRight:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Optic disc cup:disc ratio, right eye, 0 to 1.
+        opticDiscCupDiscRatioLeft:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Optic disc cup:disc ratio, left eye, 0 to 1.
+        maculaFindingsRight:
+          type: string
+          enum:
+          - normal
+          - amd-suspected
+          - other
+          - ''
+          description: 'Macula findings, right eye: normal, amd-suspected, or other.'
+        maculaFindingsLeft:
+          type: string
+          enum:
+          - normal
+          - amd-suspected
+          - other
+          - ''
+          description: 'Macula findings, left eye: normal, amd-suspected, or other.'
+        retinalFindingsRight:
+          type: string
+          description: Free-text retinal findings, right eye.
+        retinalFindingsLeft:
+          type: string
+          description: Free-text retinal findings, left eye.
+        viewObscuredByCataractRight:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the cataract is too dense to allow fundus assessment, right eye; combined
+            with a dilated exam not performed, raises the view-obscured-fundus-not-assessed safety flag.
+        viewObscuredByCataractLeft:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the cataract is too dense to allow fundus assessment, left eye; combined
+            with a dilated exam not performed, raises the view-obscured-fundus-not-assessed safety flag.
+        glaucomaSuspected:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Differential screen: glaucoma suspected, contributing to the competing-pathology-suspected
+            safety flag.'
+        glaucomaNotes:
+          type: string
+          description: Free-text notes on the glaucoma differential.
+        amdSuspected:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Differential screen: age-related macular degeneration suspected, contributing
+            to the competing-pathology-suspected safety flag.'
+        amdNotes:
+          type: string
+          description: Free-text notes on the age-related macular degeneration differential.
+        diabeticRetinopathySuspected:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Differential screen: diabetic retinopathy suspected, contributing to the competing-pathology-suspected
+            safety flag.'
+        diabeticRetinopathyNotes:
+          type: string
+          description: Free-text notes on the diabetic retinopathy differential.
+        biometryPerformed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether biometry for intraocular lens (IOL) surgical planning was performed.
+        axialLengthRightMm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Axial length, right eye, mm, for IOL power calculation.
+        axialLengthLeftMm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Axial length, left eye, mm, for IOL power calculation.
+        keratometryK1Right:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Corneal topography keratometry K1 reading, right eye, dioptres.
+        keratometryK1Left:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Corneal topography keratometry K1 reading, left eye, dioptres.
+        keratometryK2Right:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Corneal topography keratometry K2 reading, right eye, dioptres.
+        keratometryK2Left:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Corneal topography keratometry K2 reading, left eye, dioptres.
+        octPerformed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether optical coherence tomography (OCT) was performed.
+        octFindings:
+          type: string
+          description: Free-text OCT findings.
+        calculatedIolPowerRight:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Calculated intraocular lens (IOL) power, right eye, dioptres, if available.
+        calculatedIolPowerLeft:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Calculated intraocular lens (IOL) power, left eye, dioptres, if available.
+        functionalDifficultyReading:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Self-reported difficulty with reading, 0 (none) to 4 (severe); part of the functional/quality-of-life
+            composite score.
+        functionalDifficultyDriving:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Self-reported difficulty with driving, 0 (none) to 4 (severe); part of the functional/quality-of-life
+            composite score.
+        functionalDifficultyDailyActivities:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Self-reported difficulty with daily activities, 0 (none) to 4 (severe); part of
+            the functional/quality-of-life composite score.
+        functionalImpactNotes:
+          type: string
+          description: Free-text notes on functional and quality-of-life impact.
+        managementRecommendation:
+          type: string
+          enum:
+          - monitor
+          - spectacle-change
+          - surgical-referral-routine
+          - surgical-referral-urgent
+          - ''
+          description: 'Management recommendation: monitor, spectacle-change, surgical-referral-routine,
+            or surgical-referral-urgent.'
+        eyeForSurgery:
+          type: string
+          enum:
+          - right
+          - left
+          - both
+          - none
+          - ''
+          description: 'Eye(s) recommended for surgery: right, left, both, or none.'
+        risksBenefitsCounselled:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient was counselled on the risks and benefits of surgery.
+        consentDiscussed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a consent discussion took place.
+        managementNotes:
+          type: string
+          description: Free-text notes on the management plan.
     Clinician:
       type: object
       properties:
@@ -2295,6 +3913,140 @@ components:
       - siteName
       description: Reporting clinician (optometrist or ophthalmologist) who performs and signs the cataract
         diagnostic evaluation.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - optometrist
+          - ophthalmologist
+          - orthoptist
+          - other
+          - ''
+          description: 'Reporting clinician role: optometrist, ophthalmologist, orthoptist, other.'
+        registrationBody:
+          type: string
+          enum:
+          - GOC
+          - GMC
+          - HCPC
+          - other
+          - ''
+          description: 'Clinician registration body: GOC (optometrist), GMC (ophthalmologist), HCPC, other.'
+        registrationNumber:
+          type: string
+          description: Clinician registration number.
+        siteName:
+          type: string
+          description: Clinic or hospital site name where the evaluation is performed.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+      - siteName
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - optometrist
+          - ophthalmologist
+          - orthoptist
+          - other
+          - ''
+          description: 'Reporting clinician role: optometrist, ophthalmologist, orthoptist, other.'
+        registrationBody:
+          type: string
+          enum:
+          - GOC
+          - GMC
+          - HCPC
+          - other
+          - ''
+          description: 'Clinician registration body: GOC (optometrist), GMC (ophthalmologist), HCPC, other.'
+        registrationNumber:
+          type: string
+          description: Clinician registration number.
+        siteName:
+          type: string
+          description: Clinic or hospital site name where the evaluation is performed.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
     Patient:
       type: object
       properties:
@@ -2372,6 +4124,130 @@ components:
       - familyName
       - sex
       description: Patient.
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        givenName:
+          type: string
+          maxLength: 255
+          description: Given name or names. Blank if not recorded, or if the person has only one name.
+        familyName:
+          type: string
+          maxLength: 255
+          description: Family name, or the whole name if the person has only one name.
+        birthDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Birth date, such as for calculating age and for the paediatric safety flag.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - prefer-not-to-say
+          - ''
+          description: Sex.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+      required:
+      - givenName
+      - familyName
+      - sex
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        givenName:
+          type: string
+          maxLength: 255
+          description: Given name or names. Blank if not recorded, or if the person has only one name.
+        familyName:
+          type: string
+          maxLength: 255
+          description: Family name, or the whole name if the person has only one name.
+        birthDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Birth date, such as for calculating age and for the paediatric safety flag.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - prefer-not-to-say
+          - ''
+          description: Sex.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
     Problem:
       type: object
       description: RFC 9457 problem details

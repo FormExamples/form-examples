@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Author"
+              $ref: "#/components/schemas/AuthorCreate"
       responses:
         "200":
           description: The newly created Author
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Author"
+              $ref: "#/components/schemas/AuthorPatch"
       responses:
         "200":
           description: The updated Author
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Author"
+              $ref: "#/components/schemas/AuthorCreate"
       responses:
         "200":
           description: The updated Author
@@ -350,3 +350,78 @@ components:
         - organization_name
         - team_name
       description: Author of an architecture decision record (the architect or decision-maker).
+    AuthorCreate:
+      type: object
+      description: Writable fields to create or replace a Author (server-managed id, created_at, and updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Author name.
+        email:
+          type: string
+          description: Author email address.
+        phone:
+          type: string
+          description: Author phone number.
+        role:
+          type: string
+          enum:
+            - architect
+            - principal-engineer
+            - staff-engineer
+            - engineering-manager
+            - cto
+            - product-manager
+            - security-officer
+            - compliance-officer
+            - consultant
+            - other
+            - ""
+          description: Author role within the organization.
+        organization_name:
+          type: string
+          description: Free-text organization name; for richer context use the organization table.
+        team_name:
+          type: string
+          description: Team within the organization.
+      required:
+        - name
+        - email
+        - phone
+        - role
+        - organization_name
+        - team_name
+    AuthorPatch:
+      type: object
+      description: Partial merge-patch fields for a Author (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Author name.
+        email:
+          type: string
+          description: Author email address.
+        phone:
+          type: string
+          description: Author phone number.
+        role:
+          type: string
+          enum:
+            - architect
+            - principal-engineer
+            - staff-engineer
+            - engineering-manager
+            - cto
+            - product-manager
+            - security-officer
+            - compliance-officer
+            - consultant
+            - other
+            - ""
+          description: Author role within the organization.
+        organization_name:
+          type: string
+          description: Free-text organization name; for richer context use the organization table.
+        team_name:
+          type: string
+          description: Team within the organization.

@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicalOperationNoteGradeRule"
+              $ref: "#/components/schemas/MedicalOperationNoteGradeRuleCreate"
       responses:
         "200":
           description: The newly created MedicalOperationNoteGradeRule
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicalOperationNoteGradeRule"
+              $ref: "#/components/schemas/MedicalOperationNoteGradeRulePatch"
       responses:
         "200":
           description: The updated MedicalOperationNoteGradeRule
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicalOperationNoteGradeRule"
+              $ref: "#/components/schemas/MedicalOperationNoteGradeRuleCreate"
       responses:
         "200":
           description: The updated MedicalOperationNoteGradeRule
@@ -358,3 +358,94 @@ components:
         - category
         - description
       description: "Audit trail of every grading rule that fired during composite-risk computation: instrument, band, category, and description."
+    MedicalOperationNoteGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a MedicalOperationNoteGradeRule (server-managed id, created_at, and updated_at omitted).
+      properties:
+        medical_operation_note_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-BLOOD-LOSS-MASSIVE-01).
+        instrument:
+          type: string
+          enum:
+            - blood-loss
+            - transfusion
+            - clavien-dindo
+            - counts
+            - never-event
+            - anaesthetic-event
+            - conversion
+            - asa
+            - composite
+          description: "Scoring instrument the rule belongs to: blood-loss, transfusion, clavien-dindo, counts, never-event, anaesthetic-event, conversion, asa, or composite."
+        band:
+          type: string
+          enum:
+            - routine
+            - complicated
+            - high-risk
+            - critical
+            - ""
+          description: "Composite-risk band contributed by this rule: routine, complicated, high-risk, or critical."
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. haemorrhage, count-discrepancy, anaesthetic-incident).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+        - medical_operation_note_grade_id
+        - rule_id
+        - instrument
+        - band
+        - category
+        - description
+    MedicalOperationNoteGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a MedicalOperationNoteGradeRule (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        medical_operation_note_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-BLOOD-LOSS-MASSIVE-01).
+        instrument:
+          type: string
+          enum:
+            - blood-loss
+            - transfusion
+            - clavien-dindo
+            - counts
+            - never-event
+            - anaesthetic-event
+            - conversion
+            - asa
+            - composite
+          description: "Scoring instrument the rule belongs to: blood-loss, transfusion, clavien-dindo, counts, never-event, anaesthetic-event, conversion, asa, or composite."
+        band:
+          type: string
+          enum:
+            - routine
+            - complicated
+            - high-risk
+            - critical
+            - ""
+          description: "Composite-risk band contributed by this rule: routine, complicated, high-risk, or critical."
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. haemorrhage, count-discrepancy, anaesthetic-incident).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.

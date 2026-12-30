@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PerioperativeOptimizationGradeDomain"
+              $ref: "#/components/schemas/PerioperativeOptimizationGradeDomainCreate"
       responses:
         "200":
           description: The newly created PerioperativeOptimizationGradeDomain
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PerioperativeOptimizationGradeDomain"
+              $ref: "#/components/schemas/PerioperativeOptimizationGradeDomainPatch"
       responses:
         "200":
           description: The updated PerioperativeOptimizationGradeDomain
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PerioperativeOptimizationGradeDomain"
+              $ref: "#/components/schemas/PerioperativeOptimizationGradeDomainCreate"
       responses:
         "200":
           description: The updated PerioperativeOptimizationGradeDomain
@@ -388,3 +388,149 @@ components:
         - referral_made
         - target_value
       description: Per-domain optimization result, one row per optimization domain per assessment. The domain statuses are this form primary output rather than an audit trail beneath a single score.
+    PerioperativeOptimizationGradeDomainCreate:
+      type: object
+      description: Writable fields to create or replace a PerioperativeOptimizationGradeDomain (server-managed id, created_at, and updated_at omitted).
+      properties:
+        perioperative_optimization_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent perioperative_optimization_grade table.
+        domain:
+          type: string
+          enum:
+            - anaemia
+            - glycaemic-control
+            - smoking
+            - alcohol
+            - nutrition
+            - physical-fitness
+            - medication
+            - cardiorespiratory
+          description: Which of the eight optimization domains this row grades.
+        status:
+          type: string
+          enum:
+            - optimized
+            - in-progress
+            - action-required
+            - insufficient-time
+            - not-applicable
+            - ""
+          description: "Domain status after time-to-surgery gating: optimized, in-progress, action-required, insufficient-time, or not-applicable."
+        triggered:
+          type: boolean
+          description: Whether the domain screening threshold was crossed, i.e. whether there is anything to optimize.
+        lead_time_weeks:
+          type: integer
+          format: int32
+          description: Minimum weeks before surgery the intervention needs in order to work, per doc/optimization-domains.md.
+        weeks_shortfall:
+          type: [integer, 'null']
+          format: int32
+          description: How many weeks short of the lead time this assessment is, i.e. how much later the surgery would have to be for the intervention to work. NULL when there is enough time.
+        rule_id:
+          type: string
+          maxLength: 30
+          description: Stable identifier of the rule that triggered the domain, such as R-ANAEMIA-3.
+        finding:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what triggered the domain.
+        intervention:
+          type: string
+          maxLength: 500
+          description: The intervention this domain calls for.
+        intervention_started:
+          type: boolean
+          description: Whether the intervention has already been started, which moves the domain from action-required to in-progress.
+        referral_made:
+          type: boolean
+          description: Whether an onward referral for this domain has been made.
+        target_value:
+          type: string
+          maxLength: 255
+          description: Target value for the domain, such as a haemoglobin or HbA1c figure to reach before surgery.
+        start_date:
+          type: [string, 'null']
+          format: date
+          description: Date the intervention for this domain started, or is planned to start.
+      required:
+        - perioperative_optimization_grade_id
+        - domain
+        - status
+        - triggered
+        - lead_time_weeks
+        - rule_id
+        - finding
+        - intervention
+        - intervention_started
+        - referral_made
+        - target_value
+    PerioperativeOptimizationGradeDomainPatch:
+      type: object
+      description: Partial merge-patch fields for a PerioperativeOptimizationGradeDomain (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        perioperative_optimization_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent perioperative_optimization_grade table.
+        domain:
+          type: string
+          enum:
+            - anaemia
+            - glycaemic-control
+            - smoking
+            - alcohol
+            - nutrition
+            - physical-fitness
+            - medication
+            - cardiorespiratory
+          description: Which of the eight optimization domains this row grades.
+        status:
+          type: string
+          enum:
+            - optimized
+            - in-progress
+            - action-required
+            - insufficient-time
+            - not-applicable
+            - ""
+          description: "Domain status after time-to-surgery gating: optimized, in-progress, action-required, insufficient-time, or not-applicable."
+        triggered:
+          type: boolean
+          description: Whether the domain screening threshold was crossed, i.e. whether there is anything to optimize.
+        lead_time_weeks:
+          type: integer
+          format: int32
+          description: Minimum weeks before surgery the intervention needs in order to work, per doc/optimization-domains.md.
+        weeks_shortfall:
+          type: [integer, 'null']
+          format: int32
+          description: How many weeks short of the lead time this assessment is, i.e. how much later the surgery would have to be for the intervention to work. NULL when there is enough time.
+        rule_id:
+          type: string
+          maxLength: 30
+          description: Stable identifier of the rule that triggered the domain, such as R-ANAEMIA-3.
+        finding:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what triggered the domain.
+        intervention:
+          type: string
+          maxLength: 500
+          description: The intervention this domain calls for.
+        intervention_started:
+          type: boolean
+          description: Whether the intervention has already been started, which moves the domain from action-required to in-progress.
+        referral_made:
+          type: boolean
+          description: Whether an onward referral for this domain has been made.
+        target_value:
+          type: string
+          maxLength: 255
+          description: Target value for the domain, such as a haemoglobin or HbA1c figure to reach before surgery.
+        start_date:
+          type: [string, 'null']
+          format: date
+          description: Date the intervention for this domain started, or is planned to start.

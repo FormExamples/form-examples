@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicalOperationNoteDrain"
+              $ref: "#/components/schemas/MedicalOperationNoteDrainCreate"
       responses:
         "200":
           description: The newly created MedicalOperationNoteDrain
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicalOperationNoteDrain"
+              $ref: "#/components/schemas/MedicalOperationNoteDrainPatch"
       responses:
         "200":
           description: The updated MedicalOperationNoteDrain
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicalOperationNoteDrain"
+              $ref: "#/components/schemas/MedicalOperationNoteDrainCreate"
       responses:
         "200":
           description: The updated MedicalOperationNoteDrain
@@ -377,3 +377,129 @@ components:
         - quantity
         - notes
       description: Drains, packs, urinary catheters, NG tubes, and other devices left in situ at the end of the procedure.
+    MedicalOperationNoteDrainCreate:
+      type: object
+      description: Writable fields to create or replace a MedicalOperationNoteDrain (server-managed id, created_at, and updated_at omitted).
+      properties:
+        medical_operation_note_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent operation note.
+        device_type:
+          type: string
+          enum:
+            - closed-suction
+            - open-corrugated
+            - jackson-pratt
+            - penrose
+            - redivac
+            - chest-drain
+            - pack
+            - urinary-catheter
+            - suprapubic-catheter
+            - ng-tube
+            - rectal-tube
+            - biliary-drain
+            - pigtail
+            - other
+            - ""
+          description: "Device type: closed-suction, open-corrugated, jackson-pratt, penrose, redivac, chest-drain, pack, urinary-catheter, suprapubic-catheter, ng-tube, rectal-tube, biliary-drain, pigtail, or other."
+        name:
+          type: string
+          maxLength: 255
+          description: Device product name or short description.
+        site:
+          type: string
+          maxLength: 255
+          description: Anatomical site or insertion location.
+        size_or_gauge:
+          type: string
+          maxLength: 60
+          description: Device size, French gauge, or dimensions.
+        output_target:
+          type: string
+          maxLength: 255
+          description: Expected output character (serous, sanguineous, biliary, faecal, urine) and volume range.
+        removal_plan:
+          type: string
+          maxLength: 255
+          description: "Planned criteria for removal (e.g. \"remove when < 30 mL/24h\")."
+        removal_by_date:
+          type: [string, 'null']
+          format: date
+          description: Date by which the device should be removed (e.g. pack removal-by deadline).
+        quantity:
+          type: integer
+          format: int32
+          description: Quantity of devices placed (positive integer).
+        notes:
+          type: string
+          description: Free-text notes about the device.
+      required:
+        - medical_operation_note_id
+        - device_type
+        - name
+        - site
+        - size_or_gauge
+        - output_target
+        - removal_plan
+        - quantity
+        - notes
+    MedicalOperationNoteDrainPatch:
+      type: object
+      description: Partial merge-patch fields for a MedicalOperationNoteDrain (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        medical_operation_note_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent operation note.
+        device_type:
+          type: string
+          enum:
+            - closed-suction
+            - open-corrugated
+            - jackson-pratt
+            - penrose
+            - redivac
+            - chest-drain
+            - pack
+            - urinary-catheter
+            - suprapubic-catheter
+            - ng-tube
+            - rectal-tube
+            - biliary-drain
+            - pigtail
+            - other
+            - ""
+          description: "Device type: closed-suction, open-corrugated, jackson-pratt, penrose, redivac, chest-drain, pack, urinary-catheter, suprapubic-catheter, ng-tube, rectal-tube, biliary-drain, pigtail, or other."
+        name:
+          type: string
+          maxLength: 255
+          description: Device product name or short description.
+        site:
+          type: string
+          maxLength: 255
+          description: Anatomical site or insertion location.
+        size_or_gauge:
+          type: string
+          maxLength: 60
+          description: Device size, French gauge, or dimensions.
+        output_target:
+          type: string
+          maxLength: 255
+          description: Expected output character (serous, sanguineous, biliary, faecal, urine) and volume range.
+        removal_plan:
+          type: string
+          maxLength: 255
+          description: "Planned criteria for removal (e.g. \"remove when < 30 mL/24h\")."
+        removal_by_date:
+          type: [string, 'null']
+          format: date
+          description: Date by which the device should be removed (e.g. pack removal-by deadline).
+        quantity:
+          type: integer
+          format: int32
+          description: Quantity of devices placed (positive integer).
+        notes:
+          type: string
+          description: Free-text notes about the device.

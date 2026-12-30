@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentTestingResults"
+              $ref: "#/components/schemas/AssessmentTestingResultsCreate"
       responses:
         "200":
           description: The newly created AssessmentTestingResults
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentTestingResults"
+              $ref: "#/components/schemas/AssessmentTestingResultsPatch"
       responses:
         "200":
           description: The updated AssessmentTestingResults
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentTestingResults"
+              $ref: "#/components/schemas/AssessmentTestingResultsCreate"
       responses:
         "200":
           description: The updated AssessmentTestingResults
@@ -359,3 +359,96 @@ components:
         - challenge_tests_done
         - patch_tests_done
       description: "Testing results section: which allergy tests have been performed. One-to-one child of assessment."
+    AssessmentTestingResultsCreate:
+      type: object
+      description: Writable fields to create or replace a AssessmentTestingResults (server-managed id, created_at, and updated_at omitted).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        skin_prick_tests_done:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Skin prick tests done. One of: yes, no."
+        specific_ige_done:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Specific ige done. One of: yes, no."
+        component_resolved_diagnostics_done:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Component resolved diagnostics done. One of: yes, no."
+        challenge_tests_done:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Challenge tests done. One of: yes, no."
+        patch_tests_done:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Patch tests done. One of: yes, no."
+      required:
+        - assessment_id
+        - skin_prick_tests_done
+        - specific_ige_done
+        - component_resolved_diagnostics_done
+        - challenge_tests_done
+        - patch_tests_done
+    AssessmentTestingResultsPatch:
+      type: object
+      description: Partial merge-patch fields for a AssessmentTestingResults (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        skin_prick_tests_done:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Skin prick tests done. One of: yes, no."
+        specific_ige_done:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Specific ige done. One of: yes, no."
+        component_resolved_diagnostics_done:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Component resolved diagnostics done. One of: yes, no."
+        challenge_tests_done:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Challenge tests done. One of: yes, no."
+        patch_tests_done:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Patch tests done. One of: yes, no."

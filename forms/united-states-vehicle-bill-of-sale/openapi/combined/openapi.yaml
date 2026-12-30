@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Buyer'
+              $ref: '#/components/schemas/BuyerCreate'
       responses:
         '200':
           description: The newly created Buyer
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Buyer'
+              $ref: '#/components/schemas/BuyerPatch'
       responses:
         '200':
           description: The updated Buyer
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Buyer'
+              $ref: '#/components/schemas/BuyerCreate'
       responses:
         '200':
           description: The updated Buyer
@@ -352,7 +352,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Seller'
+              $ref: '#/components/schemas/SellerCreate'
       responses:
         '200':
           description: The newly created Seller
@@ -436,7 +436,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Seller'
+              $ref: '#/components/schemas/SellerPatch'
       responses:
         '200':
           description: The updated Seller
@@ -483,7 +483,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Seller'
+              $ref: '#/components/schemas/SellerCreate'
       responses:
         '200':
           description: The updated Seller
@@ -610,7 +610,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedStatesVehicleBillOfSaleGradeFlag'
+              $ref: '#/components/schemas/UnitedStatesVehicleBillOfSaleGradeFlagCreate'
       responses:
         '200':
           description: The newly created UnitedStatesVehicleBillOfSaleGradeFlag
@@ -694,7 +694,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedStatesVehicleBillOfSaleGradeFlag'
+              $ref: '#/components/schemas/UnitedStatesVehicleBillOfSaleGradeFlagPatch'
       responses:
         '200':
           description: The updated UnitedStatesVehicleBillOfSaleGradeFlag
@@ -741,7 +741,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedStatesVehicleBillOfSaleGradeFlag'
+              $ref: '#/components/schemas/UnitedStatesVehicleBillOfSaleGradeFlagCreate'
       responses:
         '200':
           description: The updated UnitedStatesVehicleBillOfSaleGradeFlag
@@ -868,7 +868,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedStatesVehicleBillOfSaleGradeRule'
+              $ref: '#/components/schemas/UnitedStatesVehicleBillOfSaleGradeRuleCreate'
       responses:
         '200':
           description: The newly created UnitedStatesVehicleBillOfSaleGradeRule
@@ -952,7 +952,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedStatesVehicleBillOfSaleGradeRule'
+              $ref: '#/components/schemas/UnitedStatesVehicleBillOfSaleGradeRulePatch'
       responses:
         '200':
           description: The updated UnitedStatesVehicleBillOfSaleGradeRule
@@ -999,7 +999,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedStatesVehicleBillOfSaleGradeRule'
+              $ref: '#/components/schemas/UnitedStatesVehicleBillOfSaleGradeRuleCreate'
       responses:
         '200':
           description: The updated UnitedStatesVehicleBillOfSaleGradeRule
@@ -1126,7 +1126,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedStatesVehicleBillOfSaleGrade'
+              $ref: '#/components/schemas/UnitedStatesVehicleBillOfSaleGradeCreate'
       responses:
         '200':
           description: The newly created UnitedStatesVehicleBillOfSaleGrade
@@ -1210,7 +1210,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedStatesVehicleBillOfSaleGrade'
+              $ref: '#/components/schemas/UnitedStatesVehicleBillOfSaleGradePatch'
       responses:
         '200':
           description: The updated UnitedStatesVehicleBillOfSaleGrade
@@ -1257,7 +1257,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedStatesVehicleBillOfSaleGrade'
+              $ref: '#/components/schemas/UnitedStatesVehicleBillOfSaleGradeCreate'
       responses:
         '200':
           description: The updated UnitedStatesVehicleBillOfSaleGrade
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedStatesVehicleBillOfSale'
+              $ref: '#/components/schemas/UnitedStatesVehicleBillOfSaleCreate'
       responses:
         '200':
           description: The newly created UnitedStatesVehicleBillOfSale
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedStatesVehicleBillOfSale'
+              $ref: '#/components/schemas/UnitedStatesVehicleBillOfSalePatch'
       responses:
         '200':
           description: The updated UnitedStatesVehicleBillOfSale
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedStatesVehicleBillOfSale'
+              $ref: '#/components/schemas/UnitedStatesVehicleBillOfSaleCreate'
       responses:
         '200':
           description: The updated UnitedStatesVehicleBillOfSale
@@ -1637,6 +1637,91 @@ components:
       - partyType
       description: 'Buyer (transferee) contact record for a United States vehicle bill of sale: name,
         contact details, ZIP code, and whether an individual or a business.'
+    BuyerCreate:
+      type: object
+      description: Writable fields to create or replace a Buyer (server-managed id, created_at, and updated_at
+        omitted).
+      properties:
+        name:
+          type: string
+          description: Full printed name of the buyer as it appears on the certificate of title.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Telephone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Full postal address as free text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as an ISO 3166-1 alpha-2 code.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: ZIP or ZIP+4 code.
+        partyType:
+          type: string
+          enum:
+          - individual
+          - business
+          - ''
+          description: Whether the party is an individual or a business.
+      required:
+      - name
+      - partyType
+    BuyerPatch:
+      type: object
+      description: Partial merge-patch fields for a Buyer (omitted fields keep their stored values; explicit
+        null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Full printed name of the buyer as it appears on the certificate of title.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Telephone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Full postal address as free text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as an ISO 3166-1 alpha-2 code.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: ZIP or ZIP+4 code.
+        partyType:
+          type: string
+          enum:
+          - individual
+          - business
+          - ''
+          description: Whether the party is an individual or a business.
     Problem:
       type: object
       description: RFC 9457 problem details
@@ -1724,6 +1809,91 @@ components:
       - partyType
       description: 'Seller (transferor) contact record for a United States vehicle bill of sale: name,
         contact details, ZIP code, and whether an individual or a business.'
+    SellerCreate:
+      type: object
+      description: Writable fields to create or replace a Seller (server-managed id, created_at, and updated_at
+        omitted).
+      properties:
+        name:
+          type: string
+          description: Full printed name of the seller as it appears on the certificate of title.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Telephone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Full postal address as free text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as an ISO 3166-1 alpha-2 code.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: ZIP or ZIP+4 code.
+        partyType:
+          type: string
+          enum:
+          - individual
+          - business
+          - ''
+          description: Whether the party is an individual or a business.
+      required:
+      - name
+      - partyType
+    SellerPatch:
+      type: object
+      description: Partial merge-patch fields for a Seller (omitted fields keep their stored values; explicit
+        null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Full printed name of the seller as it appears on the certificate of title.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Telephone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Full postal address as free text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as an ISO 3166-1 alpha-2 code.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: ZIP or ZIP+4 code.
+        partyType:
+          type: string
+          enum:
+          - individual
+          - business
+          - ''
+          description: Whether the party is an individual or a business.
     UnitedStatesVehicleBillOfSale:
       type: object
       properties:
@@ -2072,6 +2242,338 @@ components:
         the federal odometer disclosure (49 CFR 580), as-is clause, title and lien status, notarization,
         and post-sale release of liability. Completeness classification, fired rules, and flags live in
         child tables.'
+    UnitedStatesVehicleBillOfSaleCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedStatesVehicleBillOfSale (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        sellerId:
+          type: string
+          format: uuid
+          description: Foreign key to the seller (restrict delete).
+        buyerId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the buyer (restrict delete); optional until the buyer is known.
+        state:
+          type: string
+          maxLength: 2
+          description: Two-letter USPS code of the state whose rules govern the sale (the state that will
+            title and register the vehicle); empty when unanswered.
+        saleDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the vehicle changed hands (date of sale and of odometer transfer).
+        salePriceAsUsd:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Purchase price in US dollars; 0 for a gift; null when unanswered.
+        paymentMethod:
+          type: string
+          enum:
+          - cash
+          - check
+          - wire
+          - financing
+          - trade
+          - gift
+          - ''
+          description: 'How the price was paid: cash, check, wire, financing, trade, or gift.'
+        taxBasis:
+          type: string
+          enum:
+          - purchase-price
+          - standard-presumptive-value
+          - fair-market-value
+          - exempt-gift
+          - exempt-family
+          - ''
+          description: 'Basis on which the buyer will pay sales or use tax: purchase price, state standard
+            presumptive value, fair market value, or a claimed gift or family exemption.'
+        sellerName:
+          type: string
+          description: Seller printed name as it appears on the title.
+        sellerType:
+          type: string
+          enum:
+          - individual
+          - business
+          - ''
+          description: Whether the seller is an individual or a business.
+        sellerStreetAddress:
+          type: string
+          description: Seller current street address (required by 49 CFR 580.5 for the odometer disclosure).
+        sellerCity:
+          type: string
+          description: Seller city.
+        sellerState:
+          type: string
+          maxLength: 2
+          description: Seller two-letter state code.
+        sellerPostalCode:
+          type: string
+          maxLength: 10
+          description: Seller ZIP or ZIP+4 code.
+        sellerPhone:
+          type: string
+          maxLength: 30
+          description: Seller telephone number.
+        sellerSigned:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the seller signed the bill of sale.
+        buyerName:
+          type: string
+          description: Buyer printed name.
+        buyerType:
+          type: string
+          enum:
+          - individual
+          - business
+          - ''
+          description: Whether the buyer is an individual or a business.
+        buyerStreetAddress:
+          type: string
+          description: Buyer current street address (required by 49 CFR 580.5 for the odometer disclosure).
+        buyerCity:
+          type: string
+          description: Buyer city.
+        buyerState:
+          type: string
+          maxLength: 2
+          description: Buyer two-letter state code.
+        buyerPostalCode:
+          type: string
+          maxLength: 10
+          description: Buyer ZIP or ZIP+4 code.
+        buyerPhone:
+          type: string
+          maxLength: 30
+          description: Buyer telephone number.
+        buyerSigned:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the buyer signed the bill of sale.
+        vehicleYear:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Model year of the vehicle.
+        vehicleMake:
+          type: string
+          maxLength: 60
+          description: Vehicle make.
+        vehicleModel:
+          type: string
+          maxLength: 60
+          description: Vehicle model.
+        bodyType:
+          type: string
+          maxLength: 40
+          description: Vehicle body type (required by 49 CFR 580.5).
+        vin:
+          type: string
+          maxLength: 25
+          description: Vehicle Identification Number; 17 characters for a 1981 or newer vehicle.
+        vehicleColor:
+          type: string
+          maxLength: 40
+          description: Vehicle color.
+        titleNumber:
+          type: string
+          maxLength: 40
+          description: Certificate of title number.
+        titleBrand:
+          type: string
+          enum:
+          - clean
+          - salvage
+          - rebuilt
+          - flood
+          - lemon
+          - junk
+          - unknown
+          - ''
+          description: 'Brand on the title: clean, salvage, rebuilt, flood, lemon-law buyback, junk, or
+            unknown.'
+        gvwrOver16000:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the gross vehicle weight rating exceeds 16,000 pounds (exempt from the
+            federal odometer rule).
+        selfPropelled:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the vehicle is self-propelled (a trailer is not, and is exempt from the
+            federal odometer rule).
+        odometerReadingMiles:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Odometer reading in whole miles at transfer, without tenths; null when unanswered.
+        odometerStatus:
+          type: string
+          enum:
+          - actual
+          - exceeds-mechanical-limits
+          - not-actual
+          - ''
+          description: 'Seller certification under 49 CFR 580.5: actual mileage, mileage exceeds the odometer
+            mechanical limits, or the reading is not the actual mileage (warning odometer discrepancy).'
+        odometerSellerCertified:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the seller signed the odometer disclosure statement.
+        odometerBuyerAcknowledged:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the buyer signed the odometer disclosure acknowledgement.
+        sellerHoldsTitle:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the seller holds the certificate of title in hand at the sale.
+        titleSigned:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the seller has signed the title over to the buyer.
+        lienStatus:
+          type: string
+          enum:
+          - none
+          - released
+          - outstanding
+          - ''
+          description: 'Lien status: none, released (lien release in hand), or outstanding.'
+        lienholderName:
+          type: string
+          description: Name of the lienholder, if any.
+        lienReleaseDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the lienholder released the lien.
+        asIsClause:
+          type: string
+          enum:
+          - as-is
+          - warranty
+          - ''
+          description: 'Warranty terms: sold as is with no warranty, or with a written warranty.'
+        warrantyNote:
+          type: string
+          description: Description of any written warranty; empty for an as-is sale.
+        notarized:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - not-required
+          - ''
+          description: Whether the bill of sale or title assignment was notarized, or notarization is
+            not required.
+        releaseOfLiabilityFiled:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the seller filed the release of liability or notice of transfer with the
+            state agency.
+        releaseFiledDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the seller filed the release of liability.
+        platesRemoved:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the seller removed the license plates (relevant where plates stay with
+            the seller).
+        buyerTitleApplicationDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the buyer applied to title and register the vehicle.
+      required:
+      - sellerId
+      - state
+      - paymentMethod
+      - taxBasis
+      - sellerName
+      - sellerType
+      - sellerStreetAddress
+      - sellerCity
+      - sellerState
+      - sellerPostalCode
+      - sellerPhone
+      - sellerSigned
+      - buyerName
+      - buyerType
+      - buyerStreetAddress
+      - buyerCity
+      - buyerState
+      - buyerPostalCode
+      - buyerPhone
+      - buyerSigned
+      - vehicleMake
+      - vehicleModel
+      - bodyType
+      - vin
+      - vehicleColor
+      - titleNumber
+      - titleBrand
+      - gvwrOver16000
+      - selfPropelled
+      - odometerStatus
+      - odometerSellerCertified
+      - odometerBuyerAcknowledged
+      - sellerHoldsTitle
+      - titleSigned
+      - lienStatus
+      - lienholderName
+      - asIsClause
+      - warrantyNote
+      - notarized
+      - releaseOfLiabilityFiled
+      - platesRemoved
     UnitedStatesVehicleBillOfSaleGrade:
       type: object
       properties:
@@ -2130,6 +2632,49 @@ components:
       description: 'Computed completeness and risk classification for a vehicle bill of sale: complete,
         incomplete, or risk-flagged; whether the federal odometer disclosure is exempt; and whether the
         state rule was in the engine table.'
+    UnitedStatesVehicleBillOfSaleGradeCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedStatesVehicleBillOfSaleGrade (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        unitedStatesVehicleBillOfSaleId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent bill of sale (unique, 1:1).
+        completenessClass:
+          type: string
+          enum:
+          - complete
+          - incomplete
+          - risk-flagged
+          - ''
+          description: 'Classification: complete, incomplete, or risk-flagged (risk-flagged takes precedence
+            over incomplete).'
+        odometerDisclosureExempt:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the federal odometer disclosure is exempt under 49 CFR 580.17 (yes/no).
+        stateRuleKnown:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the state rule was found in the engine STATE_RULES table (yes) or the uniform
+            default was used (no).
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.
+      required:
+      - unitedStatesVehicleBillOfSaleId
+      - completenessClass
+      - odometerDisclosureExempt
+      - stateRuleKnown
+      - gradedAt
     UnitedStatesVehicleBillOfSaleGradeFlag:
       type: object
       properties:
@@ -2208,6 +2753,164 @@ components:
       - suggestedAction
       description: Flagged issues that fire independently of the completeness class, with priority and
         a suggested action for the seller, buyer, or notary.
+    UnitedStatesVehicleBillOfSaleGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedStatesVehicleBillOfSaleGradeFlag (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        unitedStatesVehicleBillOfSaleGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (for example F-BOS-001).
+        category:
+          type: string
+          enum:
+          - odometer-disclosure-missing
+          - odometer-discrepancy
+          - odometer-exempt-note
+          - invalid-vin
+          - lien-outstanding
+          - title-problem
+          - title-brand
+          - notarization-required
+          - missing-party-details
+          - missing-signature
+          - missing-terms
+          - release-of-liability
+          - buyer-title-deadline
+          - sales-tax-basis
+          - verify-state-rule
+          - state-form
+          - implausible-data
+          - disclaimer
+          - other
+          - ''
+          description: 'Flag category: odometer-disclosure-missing, odometer-discrepancy, odometer-exempt-note,
+            invalid-vin, lien-outstanding, title-problem, title-brand, notarization-required, missing-party-details,
+            missing-signature, missing-terms, release-of-liability, buyer-title-deadline, sales-tax-basis,
+            verify-state-rule, state-form, implausible-data, disclaimer, or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested action (for example "obtain the lienholder release before transfer",
+            "complete the federal odometer disclosure").
+      required:
+      - unitedStatesVehicleBillOfSaleGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    UnitedStatesVehicleBillOfSaleGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedStatesVehicleBillOfSaleGradeFlag (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        unitedStatesVehicleBillOfSaleGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (for example F-BOS-001).
+        category:
+          type: string
+          enum:
+          - odometer-disclosure-missing
+          - odometer-discrepancy
+          - odometer-exempt-note
+          - invalid-vin
+          - lien-outstanding
+          - title-problem
+          - title-brand
+          - notarization-required
+          - missing-party-details
+          - missing-signature
+          - missing-terms
+          - release-of-liability
+          - buyer-title-deadline
+          - sales-tax-basis
+          - verify-state-rule
+          - state-form
+          - implausible-data
+          - disclaimer
+          - other
+          - ''
+          description: 'Flag category: odometer-disclosure-missing, odometer-discrepancy, odometer-exempt-note,
+            invalid-vin, lien-outstanding, title-problem, title-brand, notarization-required, missing-party-details,
+            missing-signature, missing-terms, release-of-liability, buyer-title-deadline, sales-tax-basis,
+            verify-state-rule, state-form, implausible-data, disclaimer, or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested action (for example "obtain the lienholder release before transfer",
+            "complete the federal odometer disclosure").
+    UnitedStatesVehicleBillOfSaleGradePatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedStatesVehicleBillOfSaleGrade (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        unitedStatesVehicleBillOfSaleId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent bill of sale (unique, 1:1).
+        completenessClass:
+          type: string
+          enum:
+          - complete
+          - incomplete
+          - risk-flagged
+          - ''
+          description: 'Classification: complete, incomplete, or risk-flagged (risk-flagged takes precedence
+            over incomplete).'
+        odometerDisclosureExempt:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the federal odometer disclosure is exempt under 49 CFR 580.17 (yes/no).
+        stateRuleKnown:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the state rule was found in the engine STATE_RULES table (yes) or the uniform
+            default was used (no).
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.
     UnitedStatesVehicleBillOfSaleGradeRule:
       type: object
       properties:
@@ -2263,3 +2966,369 @@ components:
       - description
       description: 'Audit trail of every rule that fired during classification: bill-of-sale dimension,
         category, and description.'
+    UnitedStatesVehicleBillOfSaleGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedStatesVehicleBillOfSaleGradeRule (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        unitedStatesVehicleBillOfSaleGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade (cascade delete).
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (for example R-ODO-001).
+        dimension:
+          type: string
+          enum:
+          - parties
+          - vehicle
+          - odometer
+          - title-lien
+          - terms
+          - state-rules
+          - after-sale
+          - classification
+          - ''
+          description: 'Dimension the rule concerns: parties, vehicle, odometer, title-lien, terms, state-rules,
+            after-sale, or classification.'
+        category:
+          type: string
+          maxLength: 50
+          description: Machine-readable category of the rule.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - unitedStatesVehicleBillOfSaleGradeId
+      - ruleId
+      - dimension
+      - category
+      - description
+    UnitedStatesVehicleBillOfSaleGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedStatesVehicleBillOfSaleGradeRule (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        unitedStatesVehicleBillOfSaleGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade (cascade delete).
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (for example R-ODO-001).
+        dimension:
+          type: string
+          enum:
+          - parties
+          - vehicle
+          - odometer
+          - title-lien
+          - terms
+          - state-rules
+          - after-sale
+          - classification
+          - ''
+          description: 'Dimension the rule concerns: parties, vehicle, odometer, title-lien, terms, state-rules,
+            after-sale, or classification.'
+        category:
+          type: string
+          maxLength: 50
+          description: Machine-readable category of the rule.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    UnitedStatesVehicleBillOfSalePatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedStatesVehicleBillOfSale (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        sellerId:
+          type: string
+          format: uuid
+          description: Foreign key to the seller (restrict delete).
+        buyerId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the buyer (restrict delete); optional until the buyer is known.
+        state:
+          type: string
+          maxLength: 2
+          description: Two-letter USPS code of the state whose rules govern the sale (the state that will
+            title and register the vehicle); empty when unanswered.
+        saleDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the vehicle changed hands (date of sale and of odometer transfer).
+        salePriceAsUsd:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Purchase price in US dollars; 0 for a gift; null when unanswered.
+        paymentMethod:
+          type: string
+          enum:
+          - cash
+          - check
+          - wire
+          - financing
+          - trade
+          - gift
+          - ''
+          description: 'How the price was paid: cash, check, wire, financing, trade, or gift.'
+        taxBasis:
+          type: string
+          enum:
+          - purchase-price
+          - standard-presumptive-value
+          - fair-market-value
+          - exempt-gift
+          - exempt-family
+          - ''
+          description: 'Basis on which the buyer will pay sales or use tax: purchase price, state standard
+            presumptive value, fair market value, or a claimed gift or family exemption.'
+        sellerName:
+          type: string
+          description: Seller printed name as it appears on the title.
+        sellerType:
+          type: string
+          enum:
+          - individual
+          - business
+          - ''
+          description: Whether the seller is an individual or a business.
+        sellerStreetAddress:
+          type: string
+          description: Seller current street address (required by 49 CFR 580.5 for the odometer disclosure).
+        sellerCity:
+          type: string
+          description: Seller city.
+        sellerState:
+          type: string
+          maxLength: 2
+          description: Seller two-letter state code.
+        sellerPostalCode:
+          type: string
+          maxLength: 10
+          description: Seller ZIP or ZIP+4 code.
+        sellerPhone:
+          type: string
+          maxLength: 30
+          description: Seller telephone number.
+        sellerSigned:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the seller signed the bill of sale.
+        buyerName:
+          type: string
+          description: Buyer printed name.
+        buyerType:
+          type: string
+          enum:
+          - individual
+          - business
+          - ''
+          description: Whether the buyer is an individual or a business.
+        buyerStreetAddress:
+          type: string
+          description: Buyer current street address (required by 49 CFR 580.5 for the odometer disclosure).
+        buyerCity:
+          type: string
+          description: Buyer city.
+        buyerState:
+          type: string
+          maxLength: 2
+          description: Buyer two-letter state code.
+        buyerPostalCode:
+          type: string
+          maxLength: 10
+          description: Buyer ZIP or ZIP+4 code.
+        buyerPhone:
+          type: string
+          maxLength: 30
+          description: Buyer telephone number.
+        buyerSigned:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the buyer signed the bill of sale.
+        vehicleYear:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Model year of the vehicle.
+        vehicleMake:
+          type: string
+          maxLength: 60
+          description: Vehicle make.
+        vehicleModel:
+          type: string
+          maxLength: 60
+          description: Vehicle model.
+        bodyType:
+          type: string
+          maxLength: 40
+          description: Vehicle body type (required by 49 CFR 580.5).
+        vin:
+          type: string
+          maxLength: 25
+          description: Vehicle Identification Number; 17 characters for a 1981 or newer vehicle.
+        vehicleColor:
+          type: string
+          maxLength: 40
+          description: Vehicle color.
+        titleNumber:
+          type: string
+          maxLength: 40
+          description: Certificate of title number.
+        titleBrand:
+          type: string
+          enum:
+          - clean
+          - salvage
+          - rebuilt
+          - flood
+          - lemon
+          - junk
+          - unknown
+          - ''
+          description: 'Brand on the title: clean, salvage, rebuilt, flood, lemon-law buyback, junk, or
+            unknown.'
+        gvwrOver16000:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the gross vehicle weight rating exceeds 16,000 pounds (exempt from the
+            federal odometer rule).
+        selfPropelled:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the vehicle is self-propelled (a trailer is not, and is exempt from the
+            federal odometer rule).
+        odometerReadingMiles:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Odometer reading in whole miles at transfer, without tenths; null when unanswered.
+        odometerStatus:
+          type: string
+          enum:
+          - actual
+          - exceeds-mechanical-limits
+          - not-actual
+          - ''
+          description: 'Seller certification under 49 CFR 580.5: actual mileage, mileage exceeds the odometer
+            mechanical limits, or the reading is not the actual mileage (warning odometer discrepancy).'
+        odometerSellerCertified:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the seller signed the odometer disclosure statement.
+        odometerBuyerAcknowledged:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the buyer signed the odometer disclosure acknowledgement.
+        sellerHoldsTitle:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the seller holds the certificate of title in hand at the sale.
+        titleSigned:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the seller has signed the title over to the buyer.
+        lienStatus:
+          type: string
+          enum:
+          - none
+          - released
+          - outstanding
+          - ''
+          description: 'Lien status: none, released (lien release in hand), or outstanding.'
+        lienholderName:
+          type: string
+          description: Name of the lienholder, if any.
+        lienReleaseDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the lienholder released the lien.
+        asIsClause:
+          type: string
+          enum:
+          - as-is
+          - warranty
+          - ''
+          description: 'Warranty terms: sold as is with no warranty, or with a written warranty.'
+        warrantyNote:
+          type: string
+          description: Description of any written warranty; empty for an as-is sale.
+        notarized:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - not-required
+          - ''
+          description: Whether the bill of sale or title assignment was notarized, or notarization is
+            not required.
+        releaseOfLiabilityFiled:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the seller filed the release of liability or notice of transfer with the
+            state agency.
+        releaseFiledDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the seller filed the release of liability.
+        platesRemoved:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the seller removed the license plates (relevant where plates stay with
+            the seller).
+        buyerTitleApplicationDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the buyer applied to title and register the vehicle.

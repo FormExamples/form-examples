@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/BloodPressure"
+              $ref: "#/components/schemas/BloodPressureCreate"
       responses:
         "200":
           description: The newly created BloodPressure
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/BloodPressure"
+              $ref: "#/components/schemas/BloodPressurePatch"
       responses:
         "200":
           description: The updated BloodPressure
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/BloodPressure"
+              $ref: "#/components/schemas/BloodPressureCreate"
       responses:
         "200":
           description: The updated BloodPressure
@@ -343,3 +343,68 @@ components:
         - assessment_id
         - on_bp_treatment
       description: Blood pressure readings and antihypertensive treatment status.
+    BloodPressureCreate:
+      type: object
+      description: Writable fields to create or replace a BloodPressure (server-managed id, created_at, and updated_at omitted).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        systolic_bp:
+          type: [integer, 'null']
+          format: int32
+          description: Systolic blood pressure in mmHg.
+        systolic_bp_sd:
+          type: [number, 'null']
+          format: double
+          description: Standard deviation of systolic BP readings.
+        diastolic_bp:
+          type: [integer, 'null']
+          format: int32
+          description: Diastolic blood pressure in mmHg.
+        on_bp_treatment:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the patient is on blood pressure treatment.
+        number_of_bp_medications:
+          type: [integer, 'null']
+          format: int32
+          description: Number of concurrent BP medications.
+      required:
+        - assessment_id
+        - on_bp_treatment
+    BloodPressurePatch:
+      type: object
+      description: Partial merge-patch fields for a BloodPressure (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        systolic_bp:
+          type: [integer, 'null']
+          format: int32
+          description: Systolic blood pressure in mmHg.
+        systolic_bp_sd:
+          type: [number, 'null']
+          format: double
+          description: Standard deviation of systolic BP readings.
+        diastolic_bp:
+          type: [integer, 'null']
+          format: int32
+          description: Diastolic blood pressure in mmHg.
+        on_bp_treatment:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the patient is on blood pressure treatment.
+        number_of_bp_medications:
+          type: [integer, 'null']
+          format: int32
+          description: Number of concurrent BP medications.

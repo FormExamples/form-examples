@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Manager"
+              $ref: "#/components/schemas/ManagerCreate"
       responses:
         "200":
           description: The newly created Manager
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Manager"
+              $ref: "#/components/schemas/ManagerPatch"
       responses:
         "200":
           description: The updated Manager
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Manager"
+              $ref: "#/components/schemas/ManagerCreate"
       responses:
         "200":
           description: The updated Manager
@@ -354,3 +354,88 @@ components:
         - job_title
         - department
       description: Manager / HR contact who receives and handles the worker's reasonable-adjustments request.
+    ManagerCreate:
+      type: object
+      description: Writable fields to create or replace a Manager (server-managed id, created_at, and updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type: [string, 'null']
+          description: Email address.
+        phone:
+          type: [string, 'null']
+          description: Phone number.
+        postal_address_as_full_text:
+          type: [string, 'null']
+          description: Postal address as full text.
+        country_as_iso_3166_1_alpha_2:
+          type: [string, 'null']
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type: [string, 'null']
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+            - line-manager
+            - hr-adviser
+            - occupational-health
+            - diversity-lead
+            - senior-manager
+            - other
+            - ""
+          description: "Manager role handling the request: line-manager, hr-adviser, occupational-health, diversity-lead, senior-manager, other."
+        job_title:
+          type: string
+          description: Job title of the manager / HR contact.
+        department:
+          type: string
+          description: Department the manager / HR contact belongs to.
+      required:
+        - name
+        - role
+        - job_title
+        - department
+    ManagerPatch:
+      type: object
+      description: Partial merge-patch fields for a Manager (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type: [string, 'null']
+          description: Email address.
+        phone:
+          type: [string, 'null']
+          description: Phone number.
+        postal_address_as_full_text:
+          type: [string, 'null']
+          description: Postal address as full text.
+        country_as_iso_3166_1_alpha_2:
+          type: [string, 'null']
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type: [string, 'null']
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+            - line-manager
+            - hr-adviser
+            - occupational-health
+            - diversity-lead
+            - senior-manager
+            - other
+            - ""
+          description: "Manager role handling the request: line-manager, hr-adviser, occupational-health, diversity-lead, senior-manager, other."
+        job_title:
+          type: string
+          description: Job title of the manager / HR contact.
+        department:
+          type: string
+          description: Department the manager / HR contact belongs to.

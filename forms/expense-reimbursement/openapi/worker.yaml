@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Worker"
+              $ref: "#/components/schemas/WorkerCreate"
       responses:
         "200":
           description: The newly created Worker
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Worker"
+              $ref: "#/components/schemas/WorkerPatch"
       responses:
         "200":
           description: The updated Worker
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Worker"
+              $ref: "#/components/schemas/WorkerCreate"
       responses:
         "200":
           description: The updated Worker
@@ -354,3 +354,88 @@ components:
         - department
         - cost_centre
       description: Worker (e.g. a clinician) who paid a work-related expense personally and claims to be repaid.
+    WorkerCreate:
+      type: object
+      description: Writable fields to create or replace a Worker (server-managed id, created_at, and updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Name.
+        email:
+          type: [string, 'null']
+          description: Email.
+        phone:
+          type: [string, 'null']
+          description: Phone.
+        postal_address_as_full_text:
+          type: [string, 'null']
+          description: Postal address as full text.
+        country_as_iso_3166_1_alpha_2:
+          type: [string, 'null']
+          maxLength: 2
+          description: Country as iso 3166 1 alpha 2.
+        postcode:
+          type: [string, 'null']
+          description: Postcode.
+        employee_reference:
+          type: [string, 'null']
+          maxLength: 64
+          description: Employee reference.
+        job_title:
+          type: string
+          maxLength: 255
+          description: Job title.
+        department:
+          type: string
+          maxLength: 255
+          description: Department.
+        cost_centre:
+          type: string
+          maxLength: 64
+          description: Cost centre.
+      required:
+        - name
+        - job_title
+        - department
+        - cost_centre
+    WorkerPatch:
+      type: object
+      description: Partial merge-patch fields for a Worker (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Name.
+        email:
+          type: [string, 'null']
+          description: Email.
+        phone:
+          type: [string, 'null']
+          description: Phone.
+        postal_address_as_full_text:
+          type: [string, 'null']
+          description: Postal address as full text.
+        country_as_iso_3166_1_alpha_2:
+          type: [string, 'null']
+          maxLength: 2
+          description: Country as iso 3166 1 alpha 2.
+        postcode:
+          type: [string, 'null']
+          description: Postcode.
+        employee_reference:
+          type: [string, 'null']
+          maxLength: 64
+          description: Employee reference.
+        job_title:
+          type: string
+          maxLength: 255
+          description: Job title.
+        department:
+          type: string
+          maxLength: 255
+          description: Department.
+        cost_centre:
+          type: string
+          maxLength: 64
+          description: Cost centre.

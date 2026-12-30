@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/OverallSatisfaction"
+              $ref: "#/components/schemas/OverallSatisfactionCreate"
       responses:
         "200":
           description: The newly created OverallSatisfaction
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/OverallSatisfaction"
+              $ref: "#/components/schemas/OverallSatisfactionPatch"
       responses:
         "200":
           description: The updated OverallSatisfaction
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/OverallSatisfaction"
+              $ref: "#/components/schemas/OverallSatisfactionCreate"
       responses:
         "200":
           description: The updated OverallSatisfaction
@@ -335,3 +335,52 @@ components:
         - encounter_satisfaction_id
         - comments
       description: "1:1 with encounter_satisfaction. Overall Satisfaction domain: 3 Likert-scale questions plus free-text comments."
+    OverallSatisfactionCreate:
+      type: object
+      description: Writable fields to create or replace a OverallSatisfaction (server-managed id, created_at, and updated_at omitted).
+      properties:
+        encounter_satisfaction_id:
+          type: string
+          format: uuid
+          description: FK to encounter_satisfaction (UNIQUE = 1:1 relationship).
+        overall_rating:
+          type: [integer, 'null']
+          format: int32
+          description: Overall satisfaction rating (1-5 Likert). NULL if unanswered.
+        likely_to_recommend:
+          type: [integer, 'null']
+          format: int32
+          description: Likelihood of recommending the provider (1-5 Likert). NULL if unanswered.
+        likely_to_return:
+          type: [integer, 'null']
+          format: int32
+          description: Likelihood of returning for future care (1-5 Likert). NULL if unanswered.
+        comments:
+          type: string
+          description: Free-text additional comments from the patient.
+      required:
+        - encounter_satisfaction_id
+        - comments
+    OverallSatisfactionPatch:
+      type: object
+      description: Partial merge-patch fields for a OverallSatisfaction (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        encounter_satisfaction_id:
+          type: string
+          format: uuid
+          description: FK to encounter_satisfaction (UNIQUE = 1:1 relationship).
+        overall_rating:
+          type: [integer, 'null']
+          format: int32
+          description: Overall satisfaction rating (1-5 Likert). NULL if unanswered.
+        likely_to_recommend:
+          type: [integer, 'null']
+          format: int32
+          description: Likelihood of recommending the provider (1-5 Likert). NULL if unanswered.
+        likely_to_return:
+          type: [integer, 'null']
+          format: int32
+          description: Likelihood of returning for future care (1-5 Likert). NULL if unanswered.
+        comments:
+          type: string
+          description: Free-text additional comments from the patient.

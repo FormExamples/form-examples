@@ -80,7 +80,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ActionItem'
+              $ref: '#/components/schemas/ActionItemCreate'
       responses:
         '200':
           description: The newly created ActionItem
@@ -164,7 +164,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ActionItem'
+              $ref: '#/components/schemas/ActionItemPatch'
       responses:
         '200':
           description: The updated ActionItem
@@ -211,7 +211,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ActionItem'
+              $ref: '#/components/schemas/ActionItemCreate'
       responses:
         '200':
           description: The updated ActionItem
@@ -338,7 +338,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AgendaItem'
+              $ref: '#/components/schemas/AgendaItemCreate'
       responses:
         '200':
           description: The newly created AgendaItem
@@ -422,7 +422,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AgendaItem'
+              $ref: '#/components/schemas/AgendaItemPatch'
       responses:
         '200':
           description: The updated AgendaItem
@@ -469,7 +469,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AgendaItem'
+              $ref: '#/components/schemas/AgendaItemCreate'
       responses:
         '200':
           description: The updated AgendaItem
@@ -596,7 +596,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MeetingGradeFlag'
+              $ref: '#/components/schemas/MeetingGradeFlagCreate'
       responses:
         '200':
           description: The newly created MeetingGradeFlag
@@ -680,7 +680,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MeetingGradeFlag'
+              $ref: '#/components/schemas/MeetingGradeFlagPatch'
       responses:
         '200':
           description: The updated MeetingGradeFlag
@@ -727,7 +727,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MeetingGradeFlag'
+              $ref: '#/components/schemas/MeetingGradeFlagCreate'
       responses:
         '200':
           description: The updated MeetingGradeFlag
@@ -854,7 +854,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MeetingGradeRule'
+              $ref: '#/components/schemas/MeetingGradeRuleCreate'
       responses:
         '200':
           description: The newly created MeetingGradeRule
@@ -938,7 +938,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MeetingGradeRule'
+              $ref: '#/components/schemas/MeetingGradeRulePatch'
       responses:
         '200':
           description: The updated MeetingGradeRule
@@ -985,7 +985,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MeetingGradeRule'
+              $ref: '#/components/schemas/MeetingGradeRuleCreate'
       responses:
         '200':
           description: The updated MeetingGradeRule
@@ -1112,7 +1112,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MeetingGrade'
+              $ref: '#/components/schemas/MeetingGradeCreate'
       responses:
         '200':
           description: The newly created MeetingGrade
@@ -1196,7 +1196,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MeetingGrade'
+              $ref: '#/components/schemas/MeetingGradePatch'
       responses:
         '200':
           description: The updated MeetingGrade
@@ -1243,7 +1243,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MeetingGrade'
+              $ref: '#/components/schemas/MeetingGradeCreate'
       responses:
         '200':
           description: The updated MeetingGrade
@@ -1370,7 +1370,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MeetingOutcome'
+              $ref: '#/components/schemas/MeetingOutcomeCreate'
       responses:
         '200':
           description: The newly created MeetingOutcome
@@ -1454,7 +1454,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MeetingOutcome'
+              $ref: '#/components/schemas/MeetingOutcomePatch'
       responses:
         '200':
           description: The updated MeetingOutcome
@@ -1501,7 +1501,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MeetingOutcome'
+              $ref: '#/components/schemas/MeetingOutcomeCreate'
       responses:
         '200':
           description: The updated MeetingOutcome
@@ -1628,7 +1628,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MeetingOutput'
+              $ref: '#/components/schemas/MeetingOutputCreate'
       responses:
         '200':
           description: The newly created MeetingOutput
@@ -1712,7 +1712,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MeetingOutput'
+              $ref: '#/components/schemas/MeetingOutputPatch'
       responses:
         '200':
           description: The updated MeetingOutput
@@ -1759,7 +1759,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MeetingOutput'
+              $ref: '#/components/schemas/MeetingOutputCreate'
       responses:
         '200':
           description: The updated MeetingOutput
@@ -1886,7 +1886,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Meeting'
+              $ref: '#/components/schemas/MeetingCreate'
       responses:
         '200':
           description: The newly created Meeting
@@ -1970,7 +1970,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Meeting'
+              $ref: '#/components/schemas/MeetingPatch'
       responses:
         '200':
           description: The updated Meeting
@@ -2017,7 +2017,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Meeting'
+              $ref: '#/components/schemas/MeetingCreate'
       responses:
         '200':
           description: The updated Meeting
@@ -2157,7 +2157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Organizer'
+              $ref: '#/components/schemas/OrganizerCreate'
       responses:
         '200':
           description: The newly created Organizer
@@ -2241,7 +2241,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Organizer'
+              $ref: '#/components/schemas/OrganizerPatch'
       responses:
         '200':
           description: The updated Organizer
@@ -2288,7 +2288,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Organizer'
+              $ref: '#/components/schemas/OrganizerCreate'
       responses:
         '200':
           description: The updated Organizer
@@ -2415,7 +2415,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Participant'
+              $ref: '#/components/schemas/ParticipantCreate'
       responses:
         '200':
           description: The newly created Participant
@@ -2499,7 +2499,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Participant'
+              $ref: '#/components/schemas/ParticipantPatch'
       responses:
         '200':
           description: The updated Participant
@@ -2546,7 +2546,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Participant'
+              $ref: '#/components/schemas/ParticipantCreate'
       responses:
         '200':
           description: The updated Participant
@@ -2673,7 +2673,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/RecurringRule'
+              $ref: '#/components/schemas/RecurringRuleCreate'
       responses:
         '200':
           description: The newly created RecurringRule
@@ -2757,7 +2757,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/RecurringRule'
+              $ref: '#/components/schemas/RecurringRulePatch'
       responses:
         '200':
           description: The updated RecurringRule
@@ -2804,7 +2804,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/RecurringRule'
+              $ref: '#/components/schemas/RecurringRuleCreate'
       responses:
         '200':
           description: The updated RecurringRule
@@ -2931,7 +2931,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Resource'
+              $ref: '#/components/schemas/ResourceCreate'
       responses:
         '200':
           description: The newly created Resource
@@ -3015,7 +3015,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Resource'
+              $ref: '#/components/schemas/ResourcePatch'
       responses:
         '200':
           description: The updated Resource
@@ -3062,7 +3062,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Resource'
+              $ref: '#/components/schemas/ResourceCreate'
       responses:
         '200':
           description: The updated Resource
@@ -3212,6 +3212,140 @@ components:
       - externalReference
       description: A task assigned during the meeting to a named owner with a due date, priority, and
         status.
+    ActionItemCreate:
+      type: object
+      description: Writable fields to create or replace a ActionItem (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        meetingId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent meeting.
+        position:
+          type: integer
+          format: int32
+          description: Zero-based ordinal of the action item in the list.
+        title:
+          type: string
+          maxLength: 255
+          description: Short imperative title of the action.
+        description:
+          type: string
+          description: Free-text description, acceptance criteria, or context for the action.
+        ownerName:
+          type: string
+          maxLength: 255
+          description: Name of the person responsible for completing the action.
+        ownerEmail:
+          type: string
+          maxLength: 320
+          description: Email address of the owner for follow-up.
+        dueDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date by which the action should be completed.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - urgent
+          - ''
+          description: 'Priority: low, medium, high, urgent.'
+        status:
+          type: string
+          enum:
+          - open
+          - in-progress
+          - blocked
+          - done
+          - cancelled
+          description: 'Workflow status: open, in-progress, blocked, done, cancelled.'
+        completedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp the action was marked done.
+        externalReference:
+          type: string
+          maxLength: 255
+          description: External ticket or issue reference (e.g. JIRA-1234, GH-456).
+      required:
+      - meetingId
+      - position
+      - title
+      - description
+      - ownerName
+      - ownerEmail
+      - priority
+      - status
+      - externalReference
+    ActionItemPatch:
+      type: object
+      description: Partial merge-patch fields for a ActionItem (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        meetingId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent meeting.
+        position:
+          type: integer
+          format: int32
+          description: Zero-based ordinal of the action item in the list.
+        title:
+          type: string
+          maxLength: 255
+          description: Short imperative title of the action.
+        description:
+          type: string
+          description: Free-text description, acceptance criteria, or context for the action.
+        ownerName:
+          type: string
+          maxLength: 255
+          description: Name of the person responsible for completing the action.
+        ownerEmail:
+          type: string
+          maxLength: 320
+          description: Email address of the owner for follow-up.
+        dueDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date by which the action should be completed.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - urgent
+          - ''
+          description: 'Priority: low, medium, high, urgent.'
+        status:
+          type: string
+          enum:
+          - open
+          - in-progress
+          - blocked
+          - done
+          - cancelled
+          description: 'Workflow status: open, in-progress, blocked, done, cancelled.'
+        completedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp the action was marked done.
+        externalReference:
+          type: string
+          maxLength: 255
+          description: External ticket or issue reference (e.g. JIRA-1234, GH-456).
     AgendaItem:
       type: object
       properties:
@@ -3272,6 +3406,91 @@ components:
       - status
       description: One topic on the meeting agenda. Ordered by position. Captures presenter, planned duration,
         and free-text notes.
+    AgendaItemCreate:
+      type: object
+      description: Writable fields to create or replace a AgendaItem (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        meetingId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent meeting.
+        position:
+          type: integer
+          format: int32
+          description: Zero-based ordinal of the item in the agenda list.
+        title:
+          type: string
+          maxLength: 255
+          description: Title of the agenda topic.
+        durationMinutes:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Planned duration in minutes (0 to 1440).
+        presenter:
+          type: string
+          maxLength: 255
+          description: Name of the person presenting or leading the discussion.
+        notes:
+          type: string
+          description: Free-text notes attached to the agenda item.
+        status:
+          type: string
+          enum:
+          - planned
+          - discussed
+          - skipped
+          - deferred
+          - ''
+          description: 'Outcome of the agenda item: planned, discussed, skipped, deferred.'
+      required:
+      - meetingId
+      - position
+      - title
+      - presenter
+      - notes
+      - status
+    AgendaItemPatch:
+      type: object
+      description: Partial merge-patch fields for a AgendaItem (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        meetingId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent meeting.
+        position:
+          type: integer
+          format: int32
+          description: Zero-based ordinal of the item in the agenda list.
+        title:
+          type: string
+          maxLength: 255
+          description: Title of the agenda topic.
+        durationMinutes:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Planned duration in minutes (0 to 1440).
+        presenter:
+          type: string
+          maxLength: 255
+          description: Name of the person presenting or leading the discussion.
+        notes:
+          type: string
+          description: Free-text notes attached to the agenda item.
+        status:
+          type: string
+          enum:
+          - planned
+          - discussed
+          - skipped
+          - deferred
+          - ''
+          description: 'Outcome of the agenda item: planned, discussed, skipped, deferred.'
     Meeting:
       type: object
       properties:
@@ -3445,6 +3664,165 @@ components:
       - signedByName
       description: A meeting record captured via a 10-step single-page wizard. Holds the invitation metadata,
         the 250-character summary, and the sign-off. Variable-length collections live in child tables.
+    MeetingCreate:
+      type: object
+      description: Writable fields to create or replace a Meeting (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        organizerId:
+          type: string
+          format: uuid
+          description: Foreign key to the organizer who scheduled the meeting.
+        status:
+          type: string
+          enum:
+          - draft
+          - scheduled
+          - in-progress
+          - completed
+          - cancelled
+          - no-show
+          description: 'Lifecycle status: draft, scheduled, in-progress, completed, cancelled, no-show.'
+        title:
+          type: string
+          maxLength: 255
+          description: Meeting title shown in calendar invites and dashboards.
+        purpose:
+          type: string
+          maxLength: 500
+          description: One-sentence purpose statement.
+        longDescription:
+          type: string
+          description: Free-text long description of the meeting context.
+        category:
+          type: string
+          enum:
+          - stand-up
+          - review
+          - planning
+          - retrospective
+          - training
+          - one-to-one
+          - interview
+          - governance
+          - multidisciplinary-team
+          - social
+          - kickoff
+          - all-hands
+          - workshop
+          - demo
+          - other
+          - ''
+          description: 'Meeting category: stand-up, review, planning, retrospective, training, one-to-one,
+            interview, governance, multidisciplinary-team, social, kickoff, all-hands, workshop, demo,
+            other.'
+        visibility:
+          type: string
+          enum:
+          - public
+          - internal
+          - confidential
+          - restricted
+          - ''
+          description: 'Information classification: public, internal, confidential, restricted.'
+        scheduledStartAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Scheduled start timestamp (UTC).
+        scheduledEndAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Scheduled end timestamp (UTC).
+        timezone:
+          type: string
+          maxLength: 64
+          description: IANA timezone identifier the meeting is presented in (e.g. Europe/London).
+        location:
+          type: string
+          maxLength: 255
+          description: Physical location, room name, or address.
+        videoUrl:
+          type: string
+          maxLength: 500
+          description: Video conference URL (Zoom, Teams, Google Meet, Whereby, etc.).
+        phoneNumber:
+          type: string
+          maxLength: 64
+          description: Dial-in phone number for audio attendees.
+        dialInCode:
+          type: string
+          maxLength: 64
+          description: Dial-in PIN or meeting code for audio attendees.
+        joiningInstructions:
+          type: string
+          description: Free-text joining instructions — e.g. parking, lobby access, breakout-room links.
+        calendarUid:
+          type: string
+          maxLength: 255
+          description: External calendar UID used when round-tripping with iCalendar / Google Calendar
+            / Outlook.
+        summary:
+          type: string
+          maxLength: 250
+          description: 'Results section: single paragraph summary, hard-capped at 250 characters per the
+            form specification.'
+        actualStartAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Actual start timestamp recorded after the meeting.
+        actualEndAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Actual end timestamp recorded after the meeting.
+        overallResult:
+          type: string
+          enum:
+          - productive
+          - partial
+          - unproductive
+          - cancelled
+          - ''
+          description: 'Sign-off result: productive, partial, unproductive, cancelled.'
+        additionalNotes:
+          type: string
+          description: Free-text additional notes from the organizer at sign-off.
+        signedByName:
+          type: string
+          maxLength: 255
+          description: Name of the person who signed the record.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp the record was signed.
+      required:
+      - organizerId
+      - status
+      - title
+      - purpose
+      - longDescription
+      - category
+      - visibility
+      - timezone
+      - location
+      - videoUrl
+      - phoneNumber
+      - dialInCode
+      - joiningInstructions
+      - calendarUid
+      - summary
+      - overallResult
+      - additionalNotes
+      - signedByName
     MeetingGrade:
       type: object
       properties:
@@ -3563,6 +3941,110 @@ components:
       - gradedAt
       description: Computed and signed-off validation result for a meeting. One-to-one with meeting. Stores
         the derived counts and completion status from validateMeeting() plus the organiser sign-off.
+    MeetingGradeCreate:
+      type: object
+      description: Writable fields to create or replace a MeetingGrade (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        meetingId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent meeting row (unique, 1:1).
+        durationMinutes:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Derived duration in minutes from actual_start_at to actual_end_at, or scheduled
+            fallback.
+        agendaItemCount:
+          type: integer
+          format: int32
+          description: Derived count of agenda_item rows.
+        participantCount:
+          type: integer
+          format: int32
+          description: Derived count of participant rows.
+        acceptedCount:
+          type: integer
+          format: int32
+          description: Derived count of participants with response_status = accepted.
+        declinedCount:
+          type: integer
+          format: int32
+          description: Derived count of participants with response_status = declined.
+        attendedCount:
+          type: integer
+          format: int32
+          description: Derived count of participants with attendance_status = present or late or remote.
+        actionItemCount:
+          type: integer
+          format: int32
+          description: Derived count of action_item rows.
+        outputCount:
+          type: integer
+          format: int32
+          description: Derived count of meeting_output rows.
+        outcomeCount:
+          type: integer
+          format: int32
+          description: Derived count of meeting_outcome rows.
+        completionStatus:
+          type: string
+          enum:
+          - planned
+          - in-progress
+          - complete
+          - incomplete
+          - ''
+          description: 'Completion status derived by validateMeeting: planned, in-progress, complete,
+            incomplete.'
+        overallHealth:
+          type: string
+          enum:
+          - green
+          - amber
+          - red
+          - ''
+          description: 'Overall health: green (no flags), amber (low/medium flags), red (high-priority
+            flag fired).'
+        overrideReason:
+          type: string
+          maxLength: 500
+          description: Reason the organiser overrode the engine-computed completion status, if any.
+        notes:
+          type: string
+          description: Free-text organiser sign-off notes.
+        signedBy:
+          type: string
+          maxLength: 255
+          description: Name or identifier of the organiser who signed off.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of the organiser electronic signature.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
+      required:
+      - meetingId
+      - agendaItemCount
+      - participantCount
+      - acceptedCount
+      - declinedCount
+      - attendedCount
+      - actionItemCount
+      - outputCount
+      - outcomeCount
+      - completionStatus
+      - overallHealth
+      - overrideReason
+      - notes
+      - signedBy
+      - gradedAt
     MeetingGradeFlag:
       type: object
       properties:
@@ -3634,6 +4116,201 @@ components:
       - suggestedAction
       description: Non-blocking validation flags that fire independently of the completion status. Surfaced
         in the dashboard for the organiser to address.
+    MeetingGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a MeetingGradeFlag (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        meetingGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-SUMMARY-OVER-LIMIT-001).
+        category:
+          type: string
+          enum:
+          - summary-over-limit
+          - no-organizer
+          - no-participants
+          - no-agenda
+          - no-outcomes
+          - no-summary
+          - start-after-end
+          - recurring-without-until
+          - action-item-overdue
+          - low-acceptance-rate
+          - low-attendance-rate
+          - over-running
+          - conflicting-resource
+          - confidential-content
+          - other
+          - ''
+          description: 'Flag category: summary-over-limit, no-participants, no-agenda, start-after-end,
+            etc.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Flag priority: low, medium, or high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested action for the organiser (e.g. "shorten summary to 250 characters").
+      required:
+      - meetingGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    MeetingGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a MeetingGradeFlag (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        meetingGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-SUMMARY-OVER-LIMIT-001).
+        category:
+          type: string
+          enum:
+          - summary-over-limit
+          - no-organizer
+          - no-participants
+          - no-agenda
+          - no-outcomes
+          - no-summary
+          - start-after-end
+          - recurring-without-until
+          - action-item-overdue
+          - low-acceptance-rate
+          - low-attendance-rate
+          - over-running
+          - conflicting-resource
+          - confidential-content
+          - other
+          - ''
+          description: 'Flag category: summary-over-limit, no-participants, no-agenda, start-after-end,
+            etc.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Flag priority: low, medium, or high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested action for the organiser (e.g. "shorten summary to 250 characters").
+    MeetingGradePatch:
+      type: object
+      description: Partial merge-patch fields for a MeetingGrade (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        meetingId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent meeting row (unique, 1:1).
+        durationMinutes:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Derived duration in minutes from actual_start_at to actual_end_at, or scheduled
+            fallback.
+        agendaItemCount:
+          type: integer
+          format: int32
+          description: Derived count of agenda_item rows.
+        participantCount:
+          type: integer
+          format: int32
+          description: Derived count of participant rows.
+        acceptedCount:
+          type: integer
+          format: int32
+          description: Derived count of participants with response_status = accepted.
+        declinedCount:
+          type: integer
+          format: int32
+          description: Derived count of participants with response_status = declined.
+        attendedCount:
+          type: integer
+          format: int32
+          description: Derived count of participants with attendance_status = present or late or remote.
+        actionItemCount:
+          type: integer
+          format: int32
+          description: Derived count of action_item rows.
+        outputCount:
+          type: integer
+          format: int32
+          description: Derived count of meeting_output rows.
+        outcomeCount:
+          type: integer
+          format: int32
+          description: Derived count of meeting_outcome rows.
+        completionStatus:
+          type: string
+          enum:
+          - planned
+          - in-progress
+          - complete
+          - incomplete
+          - ''
+          description: 'Completion status derived by validateMeeting: planned, in-progress, complete,
+            incomplete.'
+        overallHealth:
+          type: string
+          enum:
+          - green
+          - amber
+          - red
+          - ''
+          description: 'Overall health: green (no flags), amber (low/medium flags), red (high-priority
+            flag fired).'
+        overrideReason:
+          type: string
+          maxLength: 500
+          description: Reason the organiser overrode the engine-computed completion status, if any.
+        notes:
+          type: string
+          description: Free-text organiser sign-off notes.
+        signedBy:
+          type: string
+          maxLength: 255
+          description: Name or identifier of the organiser who signed off.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of the organiser electronic signature.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
     MeetingGradeRule:
       type: object
       properties:
@@ -3696,6 +4373,93 @@ components:
       description: Audit trail of every validation rule that fired for this meeting, across the validation
         instruments (invitation, agenda, participants, resources, recurrence, summary, action-items, outputs,
         outcomes, composite).
+    MeetingGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a MeetingGradeRule (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        meetingGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 50
+          description: Stable rule identifier (e.g. R-SUMMARY-OVER-LIMIT, R-NO-AGENDA).
+        instrument:
+          type: string
+          enum:
+          - invitation
+          - agenda
+          - participants
+          - resources
+          - recurrence
+          - summary
+          - action-items
+          - outputs
+          - outcomes
+          - composite
+          - ''
+          description: Validation instrument the rule belongs to.
+        grade:
+          type: string
+          maxLength: 10
+          description: Grade contributed by this rule (e.g. red for blocking, amber for warning).
+        category:
+          type: string
+          maxLength: 50
+          description: Category for grouping rules in the report (e.g. data-quality, completeness, scheduling).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - meetingGradeId
+      - ruleId
+      - instrument
+      - grade
+      - category
+      - description
+    MeetingGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a MeetingGradeRule (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        meetingGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 50
+          description: Stable rule identifier (e.g. R-SUMMARY-OVER-LIMIT, R-NO-AGENDA).
+        instrument:
+          type: string
+          enum:
+          - invitation
+          - agenda
+          - participants
+          - resources
+          - recurrence
+          - summary
+          - action-items
+          - outputs
+          - outcomes
+          - composite
+          - ''
+          description: Validation instrument the rule belongs to.
+        grade:
+          type: string
+          maxLength: 10
+          description: Grade contributed by this rule (e.g. red for blocking, amber for warning).
+        category:
+          type: string
+          maxLength: 50
+          description: Category for grouping rules in the report (e.g. data-quality, completeness, scheduling).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
     MeetingOutcome:
       type: object
       properties:
@@ -3769,6 +4533,117 @@ components:
       - impact
       description: 'The impact or change resulting from the meeting: goal reached, risk identified, alignment
         achieved, decision recorded. Distinct from meeting_output: outputs are things, outcomes are changes.'
+    MeetingOutcomeCreate:
+      type: object
+      description: Writable fields to create or replace a MeetingOutcome (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        meetingId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent meeting.
+        position:
+          type: integer
+          format: int32
+          description: Zero-based ordinal of the outcome in the list.
+        title:
+          type: string
+          maxLength: 255
+          description: Short title summarising the outcome.
+        category:
+          type: string
+          enum:
+          - goal-reached
+          - risk-identified
+          - risk-mitigated
+          - alignment-achieved
+          - decision
+          - blocker-cleared
+          - blocker-raised
+          - commitment
+          - no-outcome
+          - other
+          - ''
+          description: 'Outcome category: goal-reached, risk-identified, risk-mitigated, alignment-achieved,
+            decision, blocker-cleared, blocker-raised, commitment, no-outcome, other.'
+        description:
+          type: string
+          description: Free-text description of the outcome.
+        impact:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - strategic
+          - ''
+          description: 'Subjective impact rating: low, medium, high, strategic.'
+        relatedActionItemId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Optional foreign key to an action_item that captures the follow-up needed for this
+            outcome.
+      required:
+      - meetingId
+      - position
+      - title
+      - category
+      - description
+      - impact
+    MeetingOutcomePatch:
+      type: object
+      description: Partial merge-patch fields for a MeetingOutcome (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        meetingId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent meeting.
+        position:
+          type: integer
+          format: int32
+          description: Zero-based ordinal of the outcome in the list.
+        title:
+          type: string
+          maxLength: 255
+          description: Short title summarising the outcome.
+        category:
+          type: string
+          enum:
+          - goal-reached
+          - risk-identified
+          - risk-mitigated
+          - alignment-achieved
+          - decision
+          - blocker-cleared
+          - blocker-raised
+          - commitment
+          - no-outcome
+          - other
+          - ''
+          description: 'Outcome category: goal-reached, risk-identified, risk-mitigated, alignment-achieved,
+            decision, blocker-cleared, blocker-raised, commitment, no-outcome, other.'
+        description:
+          type: string
+          description: Free-text description of the outcome.
+        impact:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - strategic
+          - ''
+          description: 'Subjective impact rating: low, medium, high, strategic.'
+        relatedActionItemId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Optional foreign key to an action_item that captures the follow-up needed for this
+            outcome.
     MeetingOutput:
       type: object
       properties:
@@ -3833,6 +4708,238 @@ components:
       - ownerName
       description: 'A tangible deliverable produced by the meeting: document, decision, data, recording,
         minutes, slides, agreement.'
+    MeetingOutputCreate:
+      type: object
+      description: Writable fields to create or replace a MeetingOutput (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        meetingId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent meeting.
+        position:
+          type: integer
+          format: int32
+          description: Zero-based ordinal of the output in the list.
+        title:
+          type: string
+          maxLength: 255
+          description: Short title of the output.
+        kind:
+          type: string
+          enum:
+          - document
+          - decision
+          - data
+          - recording
+          - minutes
+          - slides
+          - agreement
+          - other
+          - ''
+          description: 'Kind of output: document, decision, data, recording, minutes, slides, agreement,
+            other.'
+        url:
+          type: string
+          maxLength: 500
+          description: URL of the output artefact, if any (document, recording, repository).
+        description:
+          type: string
+          description: Free-text description of the output and its content.
+        ownerName:
+          type: string
+          maxLength: 255
+          description: Person responsible for the output post-meeting.
+      required:
+      - meetingId
+      - position
+      - title
+      - kind
+      - url
+      - description
+      - ownerName
+    MeetingOutputPatch:
+      type: object
+      description: Partial merge-patch fields for a MeetingOutput (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        meetingId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent meeting.
+        position:
+          type: integer
+          format: int32
+          description: Zero-based ordinal of the output in the list.
+        title:
+          type: string
+          maxLength: 255
+          description: Short title of the output.
+        kind:
+          type: string
+          enum:
+          - document
+          - decision
+          - data
+          - recording
+          - minutes
+          - slides
+          - agreement
+          - other
+          - ''
+          description: 'Kind of output: document, decision, data, recording, minutes, slides, agreement,
+            other.'
+        url:
+          type: string
+          maxLength: 500
+          description: URL of the output artefact, if any (document, recording, repository).
+        description:
+          type: string
+          description: Free-text description of the output and its content.
+        ownerName:
+          type: string
+          maxLength: 255
+          description: Person responsible for the output post-meeting.
+    MeetingPatch:
+      type: object
+      description: Partial merge-patch fields for a Meeting (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        organizerId:
+          type: string
+          format: uuid
+          description: Foreign key to the organizer who scheduled the meeting.
+        status:
+          type: string
+          enum:
+          - draft
+          - scheduled
+          - in-progress
+          - completed
+          - cancelled
+          - no-show
+          description: 'Lifecycle status: draft, scheduled, in-progress, completed, cancelled, no-show.'
+        title:
+          type: string
+          maxLength: 255
+          description: Meeting title shown in calendar invites and dashboards.
+        purpose:
+          type: string
+          maxLength: 500
+          description: One-sentence purpose statement.
+        longDescription:
+          type: string
+          description: Free-text long description of the meeting context.
+        category:
+          type: string
+          enum:
+          - stand-up
+          - review
+          - planning
+          - retrospective
+          - training
+          - one-to-one
+          - interview
+          - governance
+          - multidisciplinary-team
+          - social
+          - kickoff
+          - all-hands
+          - workshop
+          - demo
+          - other
+          - ''
+          description: 'Meeting category: stand-up, review, planning, retrospective, training, one-to-one,
+            interview, governance, multidisciplinary-team, social, kickoff, all-hands, workshop, demo,
+            other.'
+        visibility:
+          type: string
+          enum:
+          - public
+          - internal
+          - confidential
+          - restricted
+          - ''
+          description: 'Information classification: public, internal, confidential, restricted.'
+        scheduledStartAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Scheduled start timestamp (UTC).
+        scheduledEndAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Scheduled end timestamp (UTC).
+        timezone:
+          type: string
+          maxLength: 64
+          description: IANA timezone identifier the meeting is presented in (e.g. Europe/London).
+        location:
+          type: string
+          maxLength: 255
+          description: Physical location, room name, or address.
+        videoUrl:
+          type: string
+          maxLength: 500
+          description: Video conference URL (Zoom, Teams, Google Meet, Whereby, etc.).
+        phoneNumber:
+          type: string
+          maxLength: 64
+          description: Dial-in phone number for audio attendees.
+        dialInCode:
+          type: string
+          maxLength: 64
+          description: Dial-in PIN or meeting code for audio attendees.
+        joiningInstructions:
+          type: string
+          description: Free-text joining instructions — e.g. parking, lobby access, breakout-room links.
+        calendarUid:
+          type: string
+          maxLength: 255
+          description: External calendar UID used when round-tripping with iCalendar / Google Calendar
+            / Outlook.
+        summary:
+          type: string
+          maxLength: 250
+          description: 'Results section: single paragraph summary, hard-capped at 250 characters per the
+            form specification.'
+        actualStartAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Actual start timestamp recorded after the meeting.
+        actualEndAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Actual end timestamp recorded after the meeting.
+        overallResult:
+          type: string
+          enum:
+          - productive
+          - partial
+          - unproductive
+          - cancelled
+          - ''
+          description: 'Sign-off result: productive, partial, unproductive, cancelled.'
+        additionalNotes:
+          type: string
+          description: Free-text additional notes from the organizer at sign-off.
+        signedByName:
+          type: string
+          maxLength: 255
+          description: Name of the person who signed the record.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp the record was signed.
     Organizer:
       type: object
       properties:
@@ -3917,6 +5024,134 @@ components:
       description: 'Person who schedules a meeting and signs the record. The analogue of patient in a
         clinical form: the subject of the assessment is the meeting itself, but the organizer is the human
         who scheduled it.'
+    OrganizerCreate:
+      type: object
+      description: Writable fields to create or replace a Organizer (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Organizer full name.
+        email:
+          type: string
+          maxLength: 320
+          description: Organizer email address.
+        phone:
+          type: string
+          maxLength: 64
+          description: Organizer phone number.
+        role:
+          type: string
+          enum:
+          - organizer
+          - secretary
+          - chair
+          - facilitator
+          - project-manager
+          - scrum-master
+          - assistant
+          - team-lead
+          - executive
+          - clinician
+          - other
+          - ''
+          description: 'Organizer role: organizer, secretary, chair, facilitator, project-manager, scrum-master,
+            etc.'
+        organisation:
+          type: string
+          maxLength: 255
+          description: Organisation, company, or trust the organizer belongs to.
+        team:
+          type: string
+          maxLength: 255
+          description: Team or department within the organisation.
+        location:
+          type: string
+          maxLength: 255
+          description: Physical or virtual base location of the organizer.
+        timezone:
+          type: string
+          maxLength: 64
+          description: IANA timezone identifier (e.g. Europe/London).
+        preferredContact:
+          type: string
+          enum:
+          - email
+          - phone
+          - chat
+          - in-person
+          - ''
+          description: 'Preferred contact channel: email, phone, chat, or in-person.'
+      required:
+      - name
+      - email
+      - phone
+      - role
+      - organisation
+      - team
+      - location
+      - timezone
+      - preferredContact
+    OrganizerPatch:
+      type: object
+      description: Partial merge-patch fields for a Organizer (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Organizer full name.
+        email:
+          type: string
+          maxLength: 320
+          description: Organizer email address.
+        phone:
+          type: string
+          maxLength: 64
+          description: Organizer phone number.
+        role:
+          type: string
+          enum:
+          - organizer
+          - secretary
+          - chair
+          - facilitator
+          - project-manager
+          - scrum-master
+          - assistant
+          - team-lead
+          - executive
+          - clinician
+          - other
+          - ''
+          description: 'Organizer role: organizer, secretary, chair, facilitator, project-manager, scrum-master,
+            etc.'
+        organisation:
+          type: string
+          maxLength: 255
+          description: Organisation, company, or trust the organizer belongs to.
+        team:
+          type: string
+          maxLength: 255
+          description: Team or department within the organisation.
+        location:
+          type: string
+          maxLength: 255
+          description: Physical or virtual base location of the organizer.
+        timezone:
+          type: string
+          maxLength: 64
+          description: IANA timezone identifier (e.g. Europe/London).
+        preferredContact:
+          type: string
+          enum:
+          - email
+          - phone
+          - chat
+          - in-person
+          - ''
+          description: 'Preferred contact channel: email, phone, chat, or in-person.'
     Participant:
       type: object
       properties:
@@ -4003,6 +5238,140 @@ components:
       - notes
       description: One invited attendee for a meeting. Captures role on the invitation (required/optional/observer),
         the RSVP response, and the actual attendance status.
+    ParticipantCreate:
+      type: object
+      description: Writable fields to create or replace a Participant (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        meetingId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent meeting.
+        position:
+          type: integer
+          format: int32
+          description: Zero-based ordinal of the participant in the invitation list.
+        name:
+          type: string
+          maxLength: 255
+          description: Participant full name.
+        email:
+          type: string
+          maxLength: 320
+          description: Participant email address.
+        organisation:
+          type: string
+          maxLength: 255
+          description: Participant organisation or team.
+        role:
+          type: string
+          enum:
+          - organizer
+          - chair
+          - required
+          - optional
+          - observer
+          - presenter
+          - note-taker
+          - ''
+          description: 'Role on the invitation: organizer, chair, required, optional, observer, presenter,
+            note-taker.'
+        responseStatus:
+          type: string
+          enum:
+          - no-response
+          - accepted
+          - declined
+          - tentative
+          - delegated
+          - ''
+          description: 'RSVP response: no-response, accepted, declined, tentative, delegated.'
+        attendanceStatus:
+          type: string
+          enum:
+          - present
+          - late
+          - absent
+          - partial
+          - remote
+          - unknown
+          - ''
+          description: 'Actual attendance: present, late, absent, partial, remote, unknown.'
+        notes:
+          type: string
+          description: Free-text notes — apologies, delegated representative, partial attendance window.
+      required:
+      - meetingId
+      - position
+      - name
+      - email
+      - organisation
+      - role
+      - responseStatus
+      - attendanceStatus
+      - notes
+    ParticipantPatch:
+      type: object
+      description: Partial merge-patch fields for a Participant (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        meetingId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent meeting.
+        position:
+          type: integer
+          format: int32
+          description: Zero-based ordinal of the participant in the invitation list.
+        name:
+          type: string
+          maxLength: 255
+          description: Participant full name.
+        email:
+          type: string
+          maxLength: 320
+          description: Participant email address.
+        organisation:
+          type: string
+          maxLength: 255
+          description: Participant organisation or team.
+        role:
+          type: string
+          enum:
+          - organizer
+          - chair
+          - required
+          - optional
+          - observer
+          - presenter
+          - note-taker
+          - ''
+          description: 'Role on the invitation: organizer, chair, required, optional, observer, presenter,
+            note-taker.'
+        responseStatus:
+          type: string
+          enum:
+          - no-response
+          - accepted
+          - declined
+          - tentative
+          - delegated
+          - ''
+          description: 'RSVP response: no-response, accepted, declined, tentative, delegated.'
+        attendanceStatus:
+          type: string
+          enum:
+          - present
+          - late
+          - absent
+          - partial
+          - remote
+          - unknown
+          - ''
+          description: 'Actual attendance: present, late, absent, partial, remote, unknown.'
+        notes:
+          type: string
+          description: Free-text notes — apologies, delegated representative, partial attendance window.
     Problem:
       type: object
       description: RFC 9457 problem details
@@ -4123,6 +5492,153 @@ components:
       - rruleText
       description: Optional recurrence rule for a meeting, modelled on RFC 5545 RRULE but restricted to
         the seven frequencies a non-technical user is likely to need.
+    RecurringRuleCreate:
+      type: object
+      description: Writable fields to create or replace a RecurringRule (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        meetingId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent meeting; UNIQUE so at most one rule per meeting.
+        frequency:
+          type: string
+          enum:
+          - none
+          - daily
+          - weekday
+          - weekly
+          - monthly
+          - quarterly
+          - yearly
+          description: 'Recurrence frequency: none, daily, weekday, weekly, monthly, quarterly, yearly.'
+        intervalCount:
+          type: integer
+          format: int32
+          description: Interval between occurrences; e.g. interval_count = 2 with frequency = weekly means
+            every fortnight.
+        byDayOfWeek:
+          type: string
+          maxLength: 40
+          description: Comma-separated iCalendar weekday codes (MO,TU,WE,TH,FR,SA,SU). Empty when not
+            constrained.
+        byDayOfMonth:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Day of month for monthly / quarterly / yearly rules. Negative values count from
+            the end (-1 = last day).
+        bySetPosition:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Set position for the "nth weekday" pattern (e.g. by_set_position = 1, by_day_of_week
+            = MO means first Monday).
+        byMonthOfYear:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Month of year for yearly rules (1 = January, 12 = December).
+        seriesCount:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Total number of occurrences in the series, if known.
+        seriesUntil:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Last possible occurrence in the series, exclusive.
+        timezone:
+          type: string
+          maxLength: 64
+          description: IANA timezone the rule is evaluated in.
+        rruleText:
+          type: string
+          maxLength: 500
+          description: Full RFC 5545 RRULE string for verbatim round-trip with iCalendar clients.
+      required:
+      - meetingId
+      - frequency
+      - intervalCount
+      - byDayOfWeek
+      - timezone
+      - rruleText
+    RecurringRulePatch:
+      type: object
+      description: Partial merge-patch fields for a RecurringRule (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        meetingId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent meeting; UNIQUE so at most one rule per meeting.
+        frequency:
+          type: string
+          enum:
+          - none
+          - daily
+          - weekday
+          - weekly
+          - monthly
+          - quarterly
+          - yearly
+          description: 'Recurrence frequency: none, daily, weekday, weekly, monthly, quarterly, yearly.'
+        intervalCount:
+          type: integer
+          format: int32
+          description: Interval between occurrences; e.g. interval_count = 2 with frequency = weekly means
+            every fortnight.
+        byDayOfWeek:
+          type: string
+          maxLength: 40
+          description: Comma-separated iCalendar weekday codes (MO,TU,WE,TH,FR,SA,SU). Empty when not
+            constrained.
+        byDayOfMonth:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Day of month for monthly / quarterly / yearly rules. Negative values count from
+            the end (-1 = last day).
+        bySetPosition:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Set position for the "nth weekday" pattern (e.g. by_set_position = 1, by_day_of_week
+            = MO means first Monday).
+        byMonthOfYear:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Month of year for yearly rules (1 = January, 12 = December).
+        seriesCount:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Total number of occurrences in the series, if known.
+        seriesUntil:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Last possible occurrence in the series, exclusive.
+        timezone:
+          type: string
+          maxLength: 64
+          description: IANA timezone the rule is evaluated in.
+        rruleText:
+          type: string
+          maxLength: 500
+          description: Full RFC 5545 RRULE string for verbatim round-trip with iCalendar clients.
     Resource:
       type: object
       properties:
@@ -4216,3 +5732,151 @@ components:
       - notes
       description: 'A resource required for the meeting: room, equipment, document, link, budget line,
         catering, interpreter, transport. Tracks quantity, cost, reservation status.'
+    ResourceCreate:
+      type: object
+      description: Writable fields to create or replace a Resource (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        meetingId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent meeting.
+        position:
+          type: integer
+          format: int32
+          description: Zero-based ordinal of the resource in the list.
+        resourceType:
+          type: string
+          enum:
+          - room
+          - equipment
+          - document
+          - link
+          - budget
+          - catering
+          - interpreter
+          - transport
+          - other
+          - ''
+          description: 'Type of resource: room, equipment, document, link, budget, catering, interpreter,
+            transport, other.'
+        name:
+          type: string
+          maxLength: 255
+          description: Name or short identifier of the resource.
+        quantity:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Quantity required (e.g. 12 chairs, 1 projector).
+        unit:
+          type: string
+          maxLength: 40
+          description: Unit of quantity (e.g. seats, licences, GBP, USD).
+        url:
+          type: string
+          maxLength: 500
+          description: URL of the resource (document link, room booking page, equipment record).
+        costAmount:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Cost amount in the cost_currency.
+        costCurrency:
+          type: string
+          maxLength: 3
+          description: ISO 4217 currency code (e.g. GBP, USD, EUR).
+        status:
+          type: string
+          enum:
+          - requested
+          - reserved
+          - confirmed
+          - unavailable
+          - cancelled
+          - ''
+          description: 'Reservation status: requested, reserved, confirmed, unavailable, cancelled.'
+        notes:
+          type: string
+          description: Free-text notes — e.g. supplier, vendor, point of contact.
+      required:
+      - meetingId
+      - position
+      - resourceType
+      - name
+      - unit
+      - url
+      - costCurrency
+      - status
+      - notes
+    ResourcePatch:
+      type: object
+      description: Partial merge-patch fields for a Resource (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        meetingId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent meeting.
+        position:
+          type: integer
+          format: int32
+          description: Zero-based ordinal of the resource in the list.
+        resourceType:
+          type: string
+          enum:
+          - room
+          - equipment
+          - document
+          - link
+          - budget
+          - catering
+          - interpreter
+          - transport
+          - other
+          - ''
+          description: 'Type of resource: room, equipment, document, link, budget, catering, interpreter,
+            transport, other.'
+        name:
+          type: string
+          maxLength: 255
+          description: Name or short identifier of the resource.
+        quantity:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Quantity required (e.g. 12 chairs, 1 projector).
+        unit:
+          type: string
+          maxLength: 40
+          description: Unit of quantity (e.g. seats, licences, GBP, USD).
+        url:
+          type: string
+          maxLength: 500
+          description: URL of the resource (document link, room booking page, equipment record).
+        costAmount:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Cost amount in the cost_currency.
+        costCurrency:
+          type: string
+          maxLength: 3
+          description: ISO 4217 currency code (e.g. GBP, USD, EUR).
+        status:
+          type: string
+          enum:
+          - requested
+          - reserved
+          - confirmed
+          - unavailable
+          - cancelled
+          - ''
+          description: 'Reservation status: requested, reserved, confirmed, unavailable, cancelled.'
+        notes:
+          type: string
+          description: Free-text notes — e.g. supplier, vendor, point of contact.

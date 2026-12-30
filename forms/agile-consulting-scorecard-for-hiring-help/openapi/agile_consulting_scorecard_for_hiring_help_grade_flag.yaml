@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AgileConsultingScorecardForHiringHelpGradeFlag"
+              $ref: "#/components/schemas/AgileConsultingScorecardForHiringHelpGradeFlagCreate"
       responses:
         "200":
           description: The newly created AgileConsultingScorecardForHiringHelpGradeFlag
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AgileConsultingScorecardForHiringHelpGradeFlag"
+              $ref: "#/components/schemas/AgileConsultingScorecardForHiringHelpGradeFlagPatch"
       responses:
         "200":
           description: The updated AgileConsultingScorecardForHiringHelpGradeFlag
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AgileConsultingScorecardForHiringHelpGradeFlag"
+              $ref: "#/components/schemas/AgileConsultingScorecardForHiringHelpGradeFlagCreate"
       responses:
         "200":
           description: The updated AgileConsultingScorecardForHiringHelpGradeFlag
@@ -356,3 +356,90 @@ components:
         - description
         - suggested_action
       description: "Readiness flags that fire independently of the band: each identifies a specific gap that would block a successful consulting engagement until addressed."
+    AgileConsultingScorecardForHiringHelpGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a AgileConsultingScorecardForHiringHelpGradeFlag (server-managed id, created_at, and updated_at omitted).
+      properties:
+        agile_consulting_scorecard_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flag_id:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-NO-SENIOR-LEADERSHIP-BUYIN-001).
+        category:
+          type: string
+          enum:
+            - no-senior-leadership-buyin
+            - no-customer-contact
+            - no-working-software
+            - no-sustainable-budget
+            - no-self-organization
+            - no-reflection-culture
+            - other
+            - ""
+          description: "Flag category: no-senior-leadership-buyin, no-customer-contact, no-working-software, no-sustainable-budget, no-self-organization, no-reflection-culture."
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Flag priority: low, medium, or high."
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: Suggested action for the buyer-side reviewer to address the flagged gap before hiring.
+      required:
+        - agile_consulting_scorecard_grade_id
+        - flag_id
+        - category
+        - priority
+        - description
+        - suggested_action
+    AgileConsultingScorecardForHiringHelpGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a AgileConsultingScorecardForHiringHelpGradeFlag (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        agile_consulting_scorecard_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flag_id:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-NO-SENIOR-LEADERSHIP-BUYIN-001).
+        category:
+          type: string
+          enum:
+            - no-senior-leadership-buyin
+            - no-customer-contact
+            - no-working-software
+            - no-sustainable-budget
+            - no-self-organization
+            - no-reflection-culture
+            - other
+            - ""
+          description: "Flag category: no-senior-leadership-buyin, no-customer-contact, no-working-software, no-sustainable-budget, no-self-organization, no-reflection-culture."
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Flag priority: low, medium, or high."
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: Suggested action for the buyer-side reviewer to address the flagged gap before hiring.

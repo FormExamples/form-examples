@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradeCreate"
       responses:
         "200":
           description: The newly created Grade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradePatch"
       responses:
         "200":
           description: The updated Grade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradeCreate"
       responses:
         "200":
           description: The updated Grade
@@ -362,3 +362,104 @@ components:
         - hrt_eligibility
         - graded_at
       description: Computed Menopause Rating Scale result with HRT eligibility determination. One-to-one child of assessment.
+    GradeCreate:
+      type: object
+      description: Writable fields to create or replace a Grade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        mrs_total_score:
+          type: [integer, 'null']
+          format: int32
+          description: MRS total score across all 11 items (0-44). Null while an answer it needs is missing.
+        somatic_subscale_score:
+          type: [integer, 'null']
+          format: int32
+          description: Somatic subscale score (hot flushes, heart, sleep, joint/muscle), range 0-16. Null while an answer it needs is missing.
+        psychological_subscale_score:
+          type: [integer, 'null']
+          format: int32
+          description: Psychological subscale score (depressive mood, irritability, anxiety, exhaustion), range 0-16. Null while an answer it needs is missing.
+        urogenital_subscale_score:
+          type: [integer, 'null']
+          format: int32
+          description: Urogenital subscale score (sexual, bladder, vaginal dryness), range 0-12. Null while an answer it needs is missing.
+        overall_severity:
+          type: string
+          enum:
+            - No/Minimal
+            - Mild
+            - Moderate
+            - Severe
+            - ""
+          description: "Overall symptom severity: No/Minimal, Mild, Moderate, or Severe. Empty while an answer it needs is missing."
+        hrt_eligibility:
+          type: string
+          enum:
+            - Favourable
+            - Acceptable
+            - Cautious
+            - Contraindicated
+            - eligible
+            - eligible-with-caution
+            - ""
+          description: "HRT eligibility: Favourable, Acceptable, Cautious, or Contraindicated. Empty while an answer it needs is missing. Rows stored before 2026-12-23 may hold eligible or eligible-with-caution."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the grading was computed.
+      required:
+        - assessment_id
+        - overall_severity
+        - hrt_eligibility
+        - graded_at
+    GradePatch:
+      type: object
+      description: Partial merge-patch fields for a Grade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        mrs_total_score:
+          type: [integer, 'null']
+          format: int32
+          description: MRS total score across all 11 items (0-44). Null while an answer it needs is missing.
+        somatic_subscale_score:
+          type: [integer, 'null']
+          format: int32
+          description: Somatic subscale score (hot flushes, heart, sleep, joint/muscle), range 0-16. Null while an answer it needs is missing.
+        psychological_subscale_score:
+          type: [integer, 'null']
+          format: int32
+          description: Psychological subscale score (depressive mood, irritability, anxiety, exhaustion), range 0-16. Null while an answer it needs is missing.
+        urogenital_subscale_score:
+          type: [integer, 'null']
+          format: int32
+          description: Urogenital subscale score (sexual, bladder, vaginal dryness), range 0-12. Null while an answer it needs is missing.
+        overall_severity:
+          type: string
+          enum:
+            - No/Minimal
+            - Mild
+            - Moderate
+            - Severe
+            - ""
+          description: "Overall symptom severity: No/Minimal, Mild, Moderate, or Severe. Empty while an answer it needs is missing."
+        hrt_eligibility:
+          type: string
+          enum:
+            - Favourable
+            - Acceptable
+            - Cautious
+            - Contraindicated
+            - eligible
+            - eligible-with-caution
+            - ""
+          description: "HRT eligibility: Favourable, Acceptable, Cautious, or Contraindicated. Empty while an answer it needs is missing. Rows stored before 2026-12-23 may hold eligible or eligible-with-caution."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the grading was computed.

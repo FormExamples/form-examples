@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/RespectGradeRule"
+              $ref: "#/components/schemas/RespectGradeRuleCreate"
       responses:
         "200":
           description: The newly created RespectGradeRule
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/RespectGradeRule"
+              $ref: "#/components/schemas/RespectGradeRulePatch"
       responses:
         "200":
           description: The updated RespectGradeRule
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/RespectGradeRule"
+              $ref: "#/components/schemas/RespectGradeRuleCreate"
       responses:
         "200":
           description: The updated RespectGradeRule
@@ -357,3 +357,92 @@ components:
         - category
         - description
       description: "Audit trail of every mandatory rule evaluated during grading: rule identifier, plan section, whether it was satisfied, category, and description."
+    RespectGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a RespectGradeRule (server-managed id, created_at, and updated_at omitted).
+      properties:
+        respect_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R1-IDENTITY, R5-CPR).
+        section:
+          type: string
+          enum:
+            - identity
+            - health
+            - preferences
+            - recommendations
+            - cpr
+            - ceilings
+            - capacity
+            - sign-off
+            - completeness
+            - ""
+          description: "Plan section the rule concerns: identity, health, preferences, recommendations, cpr, ceilings, capacity, sign-off, or completeness."
+        satisfied:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the mandatory rule was satisfied (yes/no).
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. mandatory-rule, conditional-requirement).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of the rule and why it passed or failed.
+      required:
+        - respect_grade_id
+        - rule_id
+        - section
+        - satisfied
+        - category
+        - description
+    RespectGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a RespectGradeRule (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        respect_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R1-IDENTITY, R5-CPR).
+        section:
+          type: string
+          enum:
+            - identity
+            - health
+            - preferences
+            - recommendations
+            - cpr
+            - ceilings
+            - capacity
+            - sign-off
+            - completeness
+            - ""
+          description: "Plan section the rule concerns: identity, health, preferences, recommendations, cpr, ceilings, capacity, sign-off, or completeness."
+        satisfied:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the mandatory rule was satisfied (yes/no).
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. mandatory-rule, conditional-requirement).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of the rule and why it passed or failed.

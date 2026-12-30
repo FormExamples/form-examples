@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -352,7 +352,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -436,7 +436,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -483,7 +483,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -610,7 +610,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Ss5ApplicationGradeFlag'
+              $ref: '#/components/schemas/Ss5ApplicationGradeFlagCreate'
       responses:
         '200':
           description: The newly created Ss5ApplicationGradeFlag
@@ -694,7 +694,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Ss5ApplicationGradeFlag'
+              $ref: '#/components/schemas/Ss5ApplicationGradeFlagPatch'
       responses:
         '200':
           description: The updated Ss5ApplicationGradeFlag
@@ -741,7 +741,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Ss5ApplicationGradeFlag'
+              $ref: '#/components/schemas/Ss5ApplicationGradeFlagCreate'
       responses:
         '200':
           description: The updated Ss5ApplicationGradeFlag
@@ -868,7 +868,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Ss5ApplicationGradeRule'
+              $ref: '#/components/schemas/Ss5ApplicationGradeRuleCreate'
       responses:
         '200':
           description: The newly created Ss5ApplicationGradeRule
@@ -952,7 +952,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Ss5ApplicationGradeRule'
+              $ref: '#/components/schemas/Ss5ApplicationGradeRulePatch'
       responses:
         '200':
           description: The updated Ss5ApplicationGradeRule
@@ -999,7 +999,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Ss5ApplicationGradeRule'
+              $ref: '#/components/schemas/Ss5ApplicationGradeRuleCreate'
       responses:
         '200':
           description: The updated Ss5ApplicationGradeRule
@@ -1126,7 +1126,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Ss5ApplicationGrade'
+              $ref: '#/components/schemas/Ss5ApplicationGradeCreate'
       responses:
         '200':
           description: The newly created Ss5ApplicationGrade
@@ -1210,7 +1210,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Ss5ApplicationGrade'
+              $ref: '#/components/schemas/Ss5ApplicationGradePatch'
       responses:
         '200':
           description: The updated Ss5ApplicationGrade
@@ -1257,7 +1257,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Ss5ApplicationGrade'
+              $ref: '#/components/schemas/Ss5ApplicationGradeCreate'
       responses:
         '200':
           description: The updated Ss5ApplicationGrade
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Ss5Application'
+              $ref: '#/components/schemas/Ss5ApplicationCreate'
       responses:
         '200':
           description: The newly created Ss5Application
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Ss5Application'
+              $ref: '#/components/schemas/Ss5ApplicationPatch'
       responses:
         '200':
           description: The updated Ss5Application
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Ss5Application'
+              $ref: '#/components/schemas/Ss5ApplicationCreate'
       responses:
         '200':
           description: The updated Ss5Application
@@ -1647,6 +1647,109 @@ components:
       - staffIdentifier
       description: Clinician information for the preparer or assisting staff member who helps complete
         the Social Security card application.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Full name of the preparer or staff member.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code (ZIP code).
+        role:
+          type: string
+          enum:
+          - preparer
+          - field-office-staff
+          - legal-guardian
+          - other
+          - ''
+          description: 'Role: preparer, field-office-staff, legal-guardian, or other.'
+        organization:
+          type: string
+          description: Organization the preparer works for, such as a school, agency, or field office.
+        staffIdentifier:
+          type: string
+          description: Organization-assigned identifier of the preparer.
+      required:
+      - name
+      - role
+      - organization
+      - staffIdentifier
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Full name of the preparer or staff member.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code (ZIP code).
+        role:
+          type: string
+          enum:
+          - preparer
+          - field-office-staff
+          - legal-guardian
+          - other
+          - ''
+          description: 'Role: preparer, field-office-staff, legal-guardian, or other.'
+        organization:
+          type: string
+          description: Organization the preparer works for, such as a school, agency, or field office.
+        staffIdentifier:
+          type: string
+          description: Organization-assigned identifier of the preparer.
     Patient:
       type: object
       properties:
@@ -1718,6 +1821,115 @@ components:
       - usStateCode
       description: Applicant demographic information for the person who needs a Social Security card.
         The Social Security number is never stored.
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full name of the applicant.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth of the applicant.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - other
+          - unknown
+          - ''
+          description: 'Sex recorded for the applicant: female, male, other, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code (ZIP code).
+        usStateCode:
+          type: string
+          maxLength: 2
+          description: Two-letter USPS code of the state or territory of residence.
+      required:
+      - name
+      - birthDate
+      - sex
+      - usStateCode
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full name of the applicant.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth of the applicant.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - other
+          - unknown
+          - ''
+          description: 'Sex recorded for the applicant: female, male, other, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code (ZIP code).
+        usStateCode:
+          type: string
+          maxLength: 2
+          description: Two-letter USPS code of the state or territory of residence.
     Problem:
       type: object
       description: RFC 9457 problem details
@@ -2085,6 +2297,329 @@ components:
       description: 'Main Form SS-5 application record: request type, applicant items, evidence documents
         presented, filer and signature, and death-related Tell-SSA items. Classification, fired rules,
         and flags live in child tables. The Social Security number is never stored.'
+    Ss5ApplicationCreate:
+      type: object
+      description: Writable fields to create or replace a Ss5Application (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the applicant (the person named in item 1; restrict delete).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the preparer or assisting staff member (restrict delete); optional.
+        applicationDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the application is signed and submitted (SS-5 item 15); the reference date
+            for age rules.
+        requestType:
+          type: string
+          enum:
+          - original
+          - replacement
+          - correction
+          - ''
+          description: 'What the applicant asks SSA for: an original card, a replacement card, or a corrected
+            card.'
+        channel:
+          type: string
+          enum:
+          - in-person
+          - mail
+          - ''
+          description: How the application is submitted; applicants aged 12 or older for an original card
+            must apply in person.
+        previouslyApplied:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - dont-know
+          - ''
+          description: Whether the person has ever applied for or received an SSN or card (SS-5 item 12).
+        nameChange:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the name on the card differs because of a legal name change.
+        nameChangeReason:
+          type: string
+          enum:
+          - marriage
+          - divorce
+          - court-order
+          - other
+          - ''
+          description: Reason for the legal name change.
+        dateOfBirthCorrection:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the request corrects the date of birth recorded by SSA.
+        replacementsThisYear:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Replacement cards already issued in the current calendar year (limit 3).
+        replacementsLifetime:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Replacement cards already issued in the lifetime of the number holder (limit 10).
+        limitExceptionReason:
+          type: string
+          enum:
+          - name-change
+          - legend-change
+          - non-receipt
+          - ssa-error
+          - hardship
+          - ''
+          description: Exception reason claimed when a replacement limit is reached.
+        limitExceptionEvidence:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether documentation supporting the claimed exception reason is available.
+        nameOnCard:
+          type: string
+          description: Full name to be shown on the card (item 1).
+        nameAtBirth:
+          type: string
+          description: Full name at birth (item 2).
+        otherNamesUsed:
+          type: string
+          description: Other names used (item 3).
+        nameOnMostRecentCard:
+          type: string
+          description: Name on the most recent Social Security card (item 13).
+        dateOfBirth:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of birth (item 7).
+        placeOfBirthCity:
+          type: string
+          description: City or town of birth (item 6).
+        placeOfBirthRegion:
+          type: string
+          description: State, province, or country of birth (item 6).
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - ''
+          description: 'Sex as recorded on the SS-5 (item 11): female or male.'
+        citizenship:
+          type: string
+          enum:
+          - us-citizen
+          - legal-alien-allowed-to-work
+          - legal-alien-not-allowed-to-work
+          - other
+          - ''
+          description: Citizenship or alien status (item 8).
+        nonWorkReasonValid:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'For a lawfully admitted noncitizen not allowed to work: whether a valid non-work
+            reason (federal or state benefit or law) is documented.'
+        motherNameAtBirth:
+          type: string
+          description: Mother name at her birth (item 4); write unknown if not known.
+        fatherName:
+          type: string
+          description: Father name (item 5); write unknown if not known.
+        stateOfResidence:
+          type: string
+          maxLength: 2
+          description: Two-letter USPS code of the state or territory of residence.
+        mailingAddress:
+          type: string
+          description: Mailing address where the card is sent (item 17).
+        phone:
+          type: string
+          description: Daytime telephone number (item 16).
+        identityDocument:
+          type: string
+          enum:
+          - us-driver-license
+          - state-id-card
+          - us-passport
+          - military-id
+          - employee-id
+          - school-id
+          - health-insurance-card
+          - other
+          - none
+          - ''
+          description: Primary proof of identity presented; must be current, unexpired, and show name,
+            identifying information, and preferably a photograph.
+        identityDocumentExpired:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the identity document is expired.
+        ageDocument:
+          type: string
+          enum:
+          - us-birth-certificate
+          - us-passport
+          - hospital-record
+          - religious-record
+          - immigration-record
+          - other
+          - none
+          - ''
+          description: Proof of age presented; a birth certificate is preferred.
+        citizenshipDocument:
+          type: string
+          enum:
+          - us-birth-certificate
+          - us-passport
+          - certificate-of-naturalization
+          - certificate-of-citizenship
+          - consular-report-of-birth-abroad
+          - permanent-resident-card
+          - i-94-with-work-authorization
+          - employment-authorization-document
+          - other
+          - none
+          - ''
+          description: Proof of US citizenship or lawful alien status presented.
+        citizenshipOnFile:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - dont-know
+          - ''
+          description: Whether SSA already holds citizenship or status evidence for this number (relevant
+            to replacement cards).
+        nameChangeDocument:
+          type: string
+          enum:
+          - marriage-certificate
+          - divorce-decree
+          - court-order
+          - certificate-of-naturalization
+          - other
+          - none
+          - ''
+          description: Document proving the legal name change.
+        documentsOriginalOrCertified:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether every document is an original or a copy certified by the issuing agency;
+            photocopies and notarized copies are not accepted.
+        signerRelationship:
+          type: string
+          enum:
+          - self
+          - parent
+          - legal-guardian
+          - custodian
+          - other
+          - ''
+          description: Relationship of the person signing to the person in item 1 (item 18).
+        signerName:
+          type: string
+          description: Name of the person signing when not the applicant.
+        signerIdentityDocument:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the signer, when not the applicant, presented their own proof of identity.
+        signaturePresent:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the application is signed (item 19).
+        applicantDeceased:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Tell SSA: whether the person in item 1 has died; a card cannot be issued and the
+            death must be reported instead.'
+        deathReportedToSsa:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the death has already been reported to SSA (funeral home, family, or 1-800-772-1213).
+        preparerNote:
+          type: string
+          description: Free-text note from the person preparing the application.
+      required:
+      - patientId
+      - requestType
+      - channel
+      - previouslyApplied
+      - nameChange
+      - nameChangeReason
+      - dateOfBirthCorrection
+      - limitExceptionReason
+      - limitExceptionEvidence
+      - nameOnCard
+      - nameAtBirth
+      - otherNamesUsed
+      - nameOnMostRecentCard
+      - placeOfBirthCity
+      - placeOfBirthRegion
+      - sex
+      - citizenship
+      - nonWorkReasonValid
+      - motherNameAtBirth
+      - fatherName
+      - stateOfResidence
+      - mailingAddress
+      - phone
+      - identityDocument
+      - identityDocumentExpired
+      - ageDocument
+      - citizenshipDocument
+      - citizenshipOnFile
+      - nameChangeDocument
+      - documentsOriginalOrCertified
+      - signerRelationship
+      - signerName
+      - signerIdentityDocument
+      - signaturePresent
+      - applicantDeceased
+      - deathReportedToSsa
+      - preparerNote
     Ss5ApplicationGrade:
       type: object
       properties:
@@ -2141,6 +2676,47 @@ components:
       description: 'Computed completeness and evidence classification for a Social Security card application:
         class (ready-to-submit/incomplete/evidence-missing/not-eligible), count of missing evidence items,
         and whether a replacement limit is reached.'
+    Ss5ApplicationGradeCreate:
+      type: object
+      description: Writable fields to create or replace a Ss5ApplicationGrade (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        ss5ApplicationId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent application (unique, 1:1).
+        applicationClass:
+          type: string
+          enum:
+          - ready-to-submit
+          - incomplete
+          - evidence-missing
+          - not-eligible
+          - ''
+          description: 'Application class: ready-to-submit, incomplete, evidence-missing, or not-eligible
+            (not-eligible takes precedence, then incomplete, then evidence-missing).'
+        missingEvidenceCount:
+          type: integer
+          format: int32
+          description: Number of required evidence items that are missing, expired, or not acceptable.
+        replacementLimitReached:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a replacement card limit (3 per year or 10 per lifetime) is already reached
+            (yes/no).
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.
+      required:
+      - ss5ApplicationId
+      - applicationClass
+      - missingEvidenceCount
+      - replacementLimitReached
+      - gradedAt
     Ss5ApplicationGradeFlag:
       type: object
       properties:
@@ -2212,6 +2788,148 @@ components:
       - suggestedAction
       description: Flagged issues that fire independently of the application class, with priority and
         a suggested action for the applicant or the person preparing the application.
+    Ss5ApplicationGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a Ss5ApplicationGradeFlag (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        ss5ApplicationGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-REPLACEMENT-LIMIT-001).
+        category:
+          type: string
+          enum:
+          - applicant-deceased
+          - replacement-limit
+          - identity-evidence
+          - age-evidence
+          - citizenship-evidence
+          - work-authorization
+          - name-change-evidence
+          - document-quality
+          - in-person-required
+          - signer-authority
+          - missing-field
+          - state-verify
+          - other
+          - ''
+          description: 'Flag category: applicant-deceased, replacement-limit, identity-evidence, age-evidence,
+            citizenship-evidence, work-authorization, name-change-evidence, document-quality, in-person-required,
+            signer-authority, missing-field, state-verify, or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested action (e.g. "bring an unexpired photo identity document", "report the
+            death to SSA instead").
+      required:
+      - ss5ApplicationGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    Ss5ApplicationGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a Ss5ApplicationGradeFlag (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        ss5ApplicationGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-REPLACEMENT-LIMIT-001).
+        category:
+          type: string
+          enum:
+          - applicant-deceased
+          - replacement-limit
+          - identity-evidence
+          - age-evidence
+          - citizenship-evidence
+          - work-authorization
+          - name-change-evidence
+          - document-quality
+          - in-person-required
+          - signer-authority
+          - missing-field
+          - state-verify
+          - other
+          - ''
+          description: 'Flag category: applicant-deceased, replacement-limit, identity-evidence, age-evidence,
+            citizenship-evidence, work-authorization, name-change-evidence, document-quality, in-person-required,
+            signer-authority, missing-field, state-verify, or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested action (e.g. "bring an unexpired photo identity document", "report the
+            death to SSA instead").
+    Ss5ApplicationGradePatch:
+      type: object
+      description: Partial merge-patch fields for a Ss5ApplicationGrade (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        ss5ApplicationId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent application (unique, 1:1).
+        applicationClass:
+          type: string
+          enum:
+          - ready-to-submit
+          - incomplete
+          - evidence-missing
+          - not-eligible
+          - ''
+          description: 'Application class: ready-to-submit, incomplete, evidence-missing, or not-eligible
+            (not-eligible takes precedence, then incomplete, then evidence-missing).'
+        missingEvidenceCount:
+          type: integer
+          format: int32
+          description: Number of required evidence items that are missing, expired, or not acceptable.
+        replacementLimitReached:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a replacement card limit (3 per year or 10 per lifetime) is already reached
+            (yes/no).
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.
     Ss5ApplicationGradeRule:
       type: object
       properties:
@@ -2265,3 +2983,360 @@ components:
       - description
       description: 'Audit trail of every rule that fired during classification: application dimension,
         category, and description.'
+    Ss5ApplicationGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a Ss5ApplicationGradeRule (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        ss5ApplicationGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-IDENTITY-EVIDENCE-01).
+        dimension:
+          type: string
+          enum:
+          - eligibility
+          - limits
+          - form-fields
+          - evidence
+          - signature
+          - classification
+          - ''
+          description: 'Application dimension the rule concerns: eligibility, limits, form-fields, evidence,
+            signature, or classification.'
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. identity-evidence, replacement-limit, required-field).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - ss5ApplicationGradeId
+      - ruleId
+      - dimension
+      - category
+      - description
+    Ss5ApplicationGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a Ss5ApplicationGradeRule (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        ss5ApplicationGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-IDENTITY-EVIDENCE-01).
+        dimension:
+          type: string
+          enum:
+          - eligibility
+          - limits
+          - form-fields
+          - evidence
+          - signature
+          - classification
+          - ''
+          description: 'Application dimension the rule concerns: eligibility, limits, form-fields, evidence,
+            signature, or classification.'
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. identity-evidence, replacement-limit, required-field).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    Ss5ApplicationPatch:
+      type: object
+      description: Partial merge-patch fields for a Ss5Application (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the applicant (the person named in item 1; restrict delete).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the preparer or assisting staff member (restrict delete); optional.
+        applicationDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the application is signed and submitted (SS-5 item 15); the reference date
+            for age rules.
+        requestType:
+          type: string
+          enum:
+          - original
+          - replacement
+          - correction
+          - ''
+          description: 'What the applicant asks SSA for: an original card, a replacement card, or a corrected
+            card.'
+        channel:
+          type: string
+          enum:
+          - in-person
+          - mail
+          - ''
+          description: How the application is submitted; applicants aged 12 or older for an original card
+            must apply in person.
+        previouslyApplied:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - dont-know
+          - ''
+          description: Whether the person has ever applied for or received an SSN or card (SS-5 item 12).
+        nameChange:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the name on the card differs because of a legal name change.
+        nameChangeReason:
+          type: string
+          enum:
+          - marriage
+          - divorce
+          - court-order
+          - other
+          - ''
+          description: Reason for the legal name change.
+        dateOfBirthCorrection:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the request corrects the date of birth recorded by SSA.
+        replacementsThisYear:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Replacement cards already issued in the current calendar year (limit 3).
+        replacementsLifetime:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Replacement cards already issued in the lifetime of the number holder (limit 10).
+        limitExceptionReason:
+          type: string
+          enum:
+          - name-change
+          - legend-change
+          - non-receipt
+          - ssa-error
+          - hardship
+          - ''
+          description: Exception reason claimed when a replacement limit is reached.
+        limitExceptionEvidence:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether documentation supporting the claimed exception reason is available.
+        nameOnCard:
+          type: string
+          description: Full name to be shown on the card (item 1).
+        nameAtBirth:
+          type: string
+          description: Full name at birth (item 2).
+        otherNamesUsed:
+          type: string
+          description: Other names used (item 3).
+        nameOnMostRecentCard:
+          type: string
+          description: Name on the most recent Social Security card (item 13).
+        dateOfBirth:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of birth (item 7).
+        placeOfBirthCity:
+          type: string
+          description: City or town of birth (item 6).
+        placeOfBirthRegion:
+          type: string
+          description: State, province, or country of birth (item 6).
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - ''
+          description: 'Sex as recorded on the SS-5 (item 11): female or male.'
+        citizenship:
+          type: string
+          enum:
+          - us-citizen
+          - legal-alien-allowed-to-work
+          - legal-alien-not-allowed-to-work
+          - other
+          - ''
+          description: Citizenship or alien status (item 8).
+        nonWorkReasonValid:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'For a lawfully admitted noncitizen not allowed to work: whether a valid non-work
+            reason (federal or state benefit or law) is documented.'
+        motherNameAtBirth:
+          type: string
+          description: Mother name at her birth (item 4); write unknown if not known.
+        fatherName:
+          type: string
+          description: Father name (item 5); write unknown if not known.
+        stateOfResidence:
+          type: string
+          maxLength: 2
+          description: Two-letter USPS code of the state or territory of residence.
+        mailingAddress:
+          type: string
+          description: Mailing address where the card is sent (item 17).
+        phone:
+          type: string
+          description: Daytime telephone number (item 16).
+        identityDocument:
+          type: string
+          enum:
+          - us-driver-license
+          - state-id-card
+          - us-passport
+          - military-id
+          - employee-id
+          - school-id
+          - health-insurance-card
+          - other
+          - none
+          - ''
+          description: Primary proof of identity presented; must be current, unexpired, and show name,
+            identifying information, and preferably a photograph.
+        identityDocumentExpired:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the identity document is expired.
+        ageDocument:
+          type: string
+          enum:
+          - us-birth-certificate
+          - us-passport
+          - hospital-record
+          - religious-record
+          - immigration-record
+          - other
+          - none
+          - ''
+          description: Proof of age presented; a birth certificate is preferred.
+        citizenshipDocument:
+          type: string
+          enum:
+          - us-birth-certificate
+          - us-passport
+          - certificate-of-naturalization
+          - certificate-of-citizenship
+          - consular-report-of-birth-abroad
+          - permanent-resident-card
+          - i-94-with-work-authorization
+          - employment-authorization-document
+          - other
+          - none
+          - ''
+          description: Proof of US citizenship or lawful alien status presented.
+        citizenshipOnFile:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - dont-know
+          - ''
+          description: Whether SSA already holds citizenship or status evidence for this number (relevant
+            to replacement cards).
+        nameChangeDocument:
+          type: string
+          enum:
+          - marriage-certificate
+          - divorce-decree
+          - court-order
+          - certificate-of-naturalization
+          - other
+          - none
+          - ''
+          description: Document proving the legal name change.
+        documentsOriginalOrCertified:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether every document is an original or a copy certified by the issuing agency;
+            photocopies and notarized copies are not accepted.
+        signerRelationship:
+          type: string
+          enum:
+          - self
+          - parent
+          - legal-guardian
+          - custodian
+          - other
+          - ''
+          description: Relationship of the person signing to the person in item 1 (item 18).
+        signerName:
+          type: string
+          description: Name of the person signing when not the applicant.
+        signerIdentityDocument:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the signer, when not the applicant, presented their own proof of identity.
+        signaturePresent:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the application is signed (item 19).
+        applicantDeceased:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Tell SSA: whether the person in item 1 has died; a card cannot be issued and the
+            death must be reported instead.'
+        deathReportedToSsa:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the death has already been reported to SSA (funeral home, family, or 1-800-772-1213).
+        preparerNote:
+          type: string
+          description: Free-text note from the person preparing the application.

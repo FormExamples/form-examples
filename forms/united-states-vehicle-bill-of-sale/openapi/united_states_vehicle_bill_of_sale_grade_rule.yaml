@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedStatesVehicleBillOfSaleGradeRule"
+              $ref: "#/components/schemas/UnitedStatesVehicleBillOfSaleGradeRuleCreate"
       responses:
         "200":
           description: The newly created UnitedStatesVehicleBillOfSaleGradeRule
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedStatesVehicleBillOfSaleGradeRule"
+              $ref: "#/components/schemas/UnitedStatesVehicleBillOfSaleGradeRulePatch"
       responses:
         "200":
           description: The updated UnitedStatesVehicleBillOfSaleGradeRule
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedStatesVehicleBillOfSaleGradeRule"
+              $ref: "#/components/schemas/UnitedStatesVehicleBillOfSaleGradeRuleCreate"
       responses:
         "200":
           description: The updated UnitedStatesVehicleBillOfSaleGradeRule
@@ -348,3 +348,75 @@ components:
         - category
         - description
       description: "Audit trail of every rule that fired during classification: bill-of-sale dimension, category, and description."
+    UnitedStatesVehicleBillOfSaleGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedStatesVehicleBillOfSaleGradeRule (server-managed id, created_at, and updated_at omitted).
+      properties:
+        united_states_vehicle_bill_of_sale_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade (cascade delete).
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (for example R-ODO-001).
+        dimension:
+          type: string
+          enum:
+            - parties
+            - vehicle
+            - odometer
+            - title-lien
+            - terms
+            - state-rules
+            - after-sale
+            - classification
+            - ""
+          description: "Dimension the rule concerns: parties, vehicle, odometer, title-lien, terms, state-rules, after-sale, or classification."
+        category:
+          type: string
+          maxLength: 50
+          description: Machine-readable category of the rule.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+        - united_states_vehicle_bill_of_sale_grade_id
+        - rule_id
+        - dimension
+        - category
+        - description
+    UnitedStatesVehicleBillOfSaleGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedStatesVehicleBillOfSaleGradeRule (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        united_states_vehicle_bill_of_sale_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade (cascade delete).
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (for example R-ODO-001).
+        dimension:
+          type: string
+          enum:
+            - parties
+            - vehicle
+            - odometer
+            - title-lien
+            - terms
+            - state-rules
+            - after-sale
+            - classification
+            - ""
+          description: "Dimension the rule concerns: parties, vehicle, odometer, title-lien, terms, state-rules, after-sale, or classification."
+        category:
+          type: string
+          maxLength: 50
+          description: Machine-readable category of the rule.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.

@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CasualtyCardDemographics"
+              $ref: "#/components/schemas/CasualtyCardDemographicsCreate"
       responses:
         "200":
           description: The newly created CasualtyCardDemographics
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CasualtyCardDemographics"
+              $ref: "#/components/schemas/CasualtyCardDemographicsPatch"
       responses:
         "200":
           description: The updated CasualtyCardDemographics
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CasualtyCardDemographics"
+              $ref: "#/components/schemas/CasualtyCardDemographicsCreate"
       responses:
         "200":
           description: The updated CasualtyCardDemographics
@@ -351,3 +351,78 @@ components:
         - preferred_language
         - interpreter_required
       description: 1:1 with casualty_card. Assessment-time demographic data that may differ from the patient record.
+    CasualtyCardDemographicsCreate:
+      type: object
+      description: Writable fields to create or replace a CasualtyCardDemographics (server-managed id, created_at, and updated_at omitted).
+      properties:
+        casualty_card_id:
+          type: string
+          format: uuid
+          description: FK to casualty_card (UNIQUE = 1:1 relationship).
+        address:
+          type: string
+          description: Patient address at time of attendance.
+        postcode:
+          type: string
+          description: Patient postcode at time of attendance.
+        phone:
+          type: string
+          description: Patient phone number at time of attendance.
+        email:
+          type: string
+          description: Patient email address at time of attendance.
+        ethnicity:
+          type: string
+          description: Patient ethnicity at time of attendance.
+        preferred_language:
+          type: string
+          description: Patient preferred language at time of attendance.
+        interpreter_required:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether an interpreter is required: yes, no, or empty string if unanswered."
+      required:
+        - casualty_card_id
+        - address
+        - postcode
+        - phone
+        - email
+        - ethnicity
+        - preferred_language
+        - interpreter_required
+    CasualtyCardDemographicsPatch:
+      type: object
+      description: Partial merge-patch fields for a CasualtyCardDemographics (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        casualty_card_id:
+          type: string
+          format: uuid
+          description: FK to casualty_card (UNIQUE = 1:1 relationship).
+        address:
+          type: string
+          description: Patient address at time of attendance.
+        postcode:
+          type: string
+          description: Patient postcode at time of attendance.
+        phone:
+          type: string
+          description: Patient phone number at time of attendance.
+        email:
+          type: string
+          description: Patient email address at time of attendance.
+        ethnicity:
+          type: string
+          description: Patient ethnicity at time of attendance.
+        preferred_language:
+          type: string
+          description: Patient preferred language at time of attendance.
+        interpreter_required:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether an interpreter is required: yes, no, or empty string if unanswered."

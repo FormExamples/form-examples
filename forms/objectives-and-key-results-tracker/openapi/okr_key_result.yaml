@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/OkrKeyResult"
+              $ref: "#/components/schemas/OkrKeyResultCreate"
       responses:
         "200":
           description: The newly created OkrKeyResult
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/OkrKeyResult"
+              $ref: "#/components/schemas/OkrKeyResultPatch"
       responses:
         "200":
           description: The updated OkrKeyResult
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/OkrKeyResult"
+              $ref: "#/components/schemas/OkrKeyResultCreate"
       responses:
         "200":
           description: The updated OkrKeyResult
@@ -371,3 +371,120 @@ components:
         - unit
         - owner_name
       description: A Key Result for an objective. 1-5 rows per okr_objective; UNIQUE on (okr_objective_id, position).
+    OkrKeyResultCreate:
+      type: object
+      description: Writable fields to create or replace a OkrKeyResult (server-managed id, created_at, and updated_at omitted).
+      properties:
+        okr_objective_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent okr_objective.
+        position:
+          type: integer
+          format: int32
+          description: Display order 1-5; UNIQUE per objective.
+        title:
+          type: string
+          description: One-sentence Key Result statement.
+        kr_type:
+          type: string
+          enum:
+            - numeric
+            - milestone
+            - binary
+            - ""
+          description: "Key Result type: numeric (start/current/target), milestone (ordered list), or binary (done flag)."
+        unit:
+          type: string
+          description: "Unit of measure for numeric KRs: USD, users, percent, count, etc."
+        start_value:
+          type: [number, 'null']
+          format: double
+          description: "Numeric KR: starting value at cycle start."
+        current_value:
+          type: [number, 'null']
+          format: double
+          description: "Numeric KR: latest observed value."
+        target_value:
+          type: [number, 'null']
+          format: double
+          description: "Numeric KR: target value at cycle end."
+        milestones_json:
+          type: [object, 'null']
+          description: "Milestone KR: ordered JSONB list, each {name, done, completed_at}."
+        binary_done:
+          type: [boolean, 'null']
+          description: "Binary KR: done flag."
+        owner_name:
+          type: string
+          description: Optional KR-level owner name (may differ from objective DRI).
+        due_date:
+          type: [string, 'null']
+          format: date
+          description: Optional due date for this KR (defaults to objective cycle_end_date).
+        progress_fraction:
+          type: [number, 'null']
+          format: double
+          description: Computed progress fraction 0.0-1.0; numeric → (cur-start)/(target-start) clamped, milestone → done/total, binary → 0 or 1.
+      required:
+        - okr_objective_id
+        - position
+        - title
+        - kr_type
+        - unit
+        - owner_name
+    OkrKeyResultPatch:
+      type: object
+      description: Partial merge-patch fields for a OkrKeyResult (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        okr_objective_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent okr_objective.
+        position:
+          type: integer
+          format: int32
+          description: Display order 1-5; UNIQUE per objective.
+        title:
+          type: string
+          description: One-sentence Key Result statement.
+        kr_type:
+          type: string
+          enum:
+            - numeric
+            - milestone
+            - binary
+            - ""
+          description: "Key Result type: numeric (start/current/target), milestone (ordered list), or binary (done flag)."
+        unit:
+          type: string
+          description: "Unit of measure for numeric KRs: USD, users, percent, count, etc."
+        start_value:
+          type: [number, 'null']
+          format: double
+          description: "Numeric KR: starting value at cycle start."
+        current_value:
+          type: [number, 'null']
+          format: double
+          description: "Numeric KR: latest observed value."
+        target_value:
+          type: [number, 'null']
+          format: double
+          description: "Numeric KR: target value at cycle end."
+        milestones_json:
+          type: [object, 'null']
+          description: "Milestone KR: ordered JSONB list, each {name, done, completed_at}."
+        binary_done:
+          type: [boolean, 'null']
+          description: "Binary KR: done flag."
+        owner_name:
+          type: string
+          description: Optional KR-level owner name (may differ from objective DRI).
+        due_date:
+          type: [string, 'null']
+          format: date
+          description: Optional due date for this KR (defaults to objective cycle_end_date).
+        progress_fraction:
+          type: [number, 'null']
+          format: double
+          description: Computed progress fraction 0.0-1.0; numeric → (cur-start)/(target-start) clamped, milestone → done/total, binary → 0 or 1.

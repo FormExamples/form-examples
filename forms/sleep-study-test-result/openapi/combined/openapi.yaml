@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -352,7 +352,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -436,7 +436,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -483,7 +483,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -610,7 +610,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/SleepStudyTestResultGradeFlag'
+              $ref: '#/components/schemas/SleepStudyTestResultGradeFlagCreate'
       responses:
         '200':
           description: The newly created SleepStudyTestResultGradeFlag
@@ -694,7 +694,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/SleepStudyTestResultGradeFlag'
+              $ref: '#/components/schemas/SleepStudyTestResultGradeFlagPatch'
       responses:
         '200':
           description: The updated SleepStudyTestResultGradeFlag
@@ -741,7 +741,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/SleepStudyTestResultGradeFlag'
+              $ref: '#/components/schemas/SleepStudyTestResultGradeFlagCreate'
       responses:
         '200':
           description: The updated SleepStudyTestResultGradeFlag
@@ -868,7 +868,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/SleepStudyTestResultGradeRule'
+              $ref: '#/components/schemas/SleepStudyTestResultGradeRuleCreate'
       responses:
         '200':
           description: The newly created SleepStudyTestResultGradeRule
@@ -952,7 +952,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/SleepStudyTestResultGradeRule'
+              $ref: '#/components/schemas/SleepStudyTestResultGradeRulePatch'
       responses:
         '200':
           description: The updated SleepStudyTestResultGradeRule
@@ -999,7 +999,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/SleepStudyTestResultGradeRule'
+              $ref: '#/components/schemas/SleepStudyTestResultGradeRuleCreate'
       responses:
         '200':
           description: The updated SleepStudyTestResultGradeRule
@@ -1126,7 +1126,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/SleepStudyTestResultGrade'
+              $ref: '#/components/schemas/SleepStudyTestResultGradeCreate'
       responses:
         '200':
           description: The newly created SleepStudyTestResultGrade
@@ -1210,7 +1210,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/SleepStudyTestResultGrade'
+              $ref: '#/components/schemas/SleepStudyTestResultGradePatch'
       responses:
         '200':
           description: The updated SleepStudyTestResultGrade
@@ -1257,7 +1257,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/SleepStudyTestResultGrade'
+              $ref: '#/components/schemas/SleepStudyTestResultGradeCreate'
       responses:
         '200':
           description: The updated SleepStudyTestResultGrade
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/SleepStudyTestResult'
+              $ref: '#/components/schemas/SleepStudyTestResultCreate'
       responses:
         '200':
           description: The newly created SleepStudyTestResult
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/SleepStudyTestResult'
+              $ref: '#/components/schemas/SleepStudyTestResultPatch'
       responses:
         '200':
           description: The updated SleepStudyTestResult
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/SleepStudyTestResult'
+              $ref: '#/components/schemas/SleepStudyTestResultCreate'
       responses:
         '200':
           description: The updated SleepStudyTestResult
@@ -1659,6 +1659,133 @@ components:
       - registrationNumber
       description: Reporting clinician (respiratory physician, sleep physician, or clinical physiologist)
         who authors and signs the sleep study result report.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - respiratory-physician
+          - sleep-physician
+          - clinical-physiologist
+          - other
+          - ''
+          description: 'Reporting clinician role: respiratory-physician, sleep-physician, clinical-physiologist,
+            other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - HCPC
+          - other
+          - ''
+          description: 'Clinician registration body: GMC, HCPC, other.'
+        registrationNumber:
+          type: string
+          description: Clinician registration number.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - respiratory-physician
+          - sleep-physician
+          - clinical-physiologist
+          - other
+          - ''
+          description: 'Reporting clinician role: respiratory-physician, sleep-physician, clinical-physiologist,
+            other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - HCPC
+          - other
+          - ''
+          description: 'Clinician registration body: GMC, HCPC, other.'
+        registrationNumber:
+          type: string
+          description: Clinician registration number.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
     Patient:
       type: object
       properties:
@@ -1744,6 +1871,147 @@ components:
       - name
       - birthDate
       description: Patient
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Name.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        neckCircumferenceAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Neck circumference measurement in cm, an OSA anthropometric risk factor.
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating body mass index (BMI).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight measurement in kg, such as for calculating body mass index (BMI).
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement, an OSA risk factor.
+      required:
+      - name
+      - birthDate
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Name.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        neckCircumferenceAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Neck circumference measurement in cm, an OSA anthropometric risk factor.
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating body mass index (BMI).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight measurement in kg, such as for calculating body mass index (BMI).
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement, an OSA risk factor.
     Problem:
       type: object
       description: RFC 9457 problem details
@@ -1979,6 +2247,194 @@ components:
         band, the narrative and structured findings, the impression, recommended follow-up, and critical-result
         communication. This is the source-of-truth record that the four-axis interpretation grade is computed
         from.
+    SleepStudyTestResultCreate:
+      type: object
+      description: Writable fields to create or replace a SleepStudyTestResult (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinicianId:
+          type: string
+          format: uuid
+          description: Foreign key to the reporting clinician (respiratory / sleep physician or clinical
+            physiologist).
+        originatingRequestReference:
+          type: string
+          maxLength: 255
+          description: Free-text reference linking this report back to the originating sleep study request
+            (referral).
+        reportStatus:
+          type: string
+          enum:
+          - preliminary
+          - final
+          - amended
+          - cancelled
+          - ''
+          description: 'Report lifecycle status: preliminary, final, amended, cancelled.'
+        performedDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the sleep study was performed (night of recording).
+        reportedDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the report was authored / signed.
+        studyType:
+          type: string
+          enum:
+          - home-sleep-apnoea-test
+          - polysomnography
+          - overnight-oximetry
+          - multiple-sleep-latency-test
+          - actigraphy
+          - other
+          - ''
+          description: 'Performed study type: home-sleep-apnoea-test, polysomnography, overnight-oximetry,
+            multiple-sleep-latency-test, actigraphy, other.'
+        studyAdequacy:
+          type: string
+          enum:
+          - adequate
+          - limited
+          - failed
+          - ''
+          description: 'Diagnostic adequacy of the study: adequate, limited, failed (e.g. insufficient
+            recording time or signal loss).'
+        clinicalHistory:
+          type: string
+          maxLength: 1000
+          description: Clinical history and the question the study was performed to answer.
+        comparisonWithPrevious:
+          type: string
+          maxLength: 1000
+          description: Comparison with relevant previous sleep studies.
+        totalRecordingTimeHours:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Total recording time in hours.
+        totalSleepTimeHours:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Total sleep time in hours (for attended polysomnography with sleep staging).
+        apnoeaHypopnoeaIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: 'Apnoea-Hypopnoea Index (AHI): events per hour. AASM bands: normal <5, mild 5 to
+            <15, moderate 15 to <30, severe >=30.'
+        oxygenDesaturationIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: 'Oxygen Desaturation Index (ODI): >=3% (or >=4%) desaturations per hour.'
+        minimumSpo2Percent:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Lowest (nadir) oxygen saturation recorded, as a percentage.
+        timeBelow90PercentSpo2:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Percentage of recording / sleep time spent with SpO2 below 90% (T90).
+        meanHeartRateBpm:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Mean heart rate during the study, in beats per minute.
+        osaSeverity:
+          type: string
+          enum:
+          - none
+          - mild
+          - moderate
+          - severe
+          - ''
+          description: 'OSA severity band derived from AHI: none, mild, moderate, severe.'
+        obstructiveSleepApnoea:
+          type: boolean
+          description: Whether obstructive sleep apnoea is present.
+        centralSleepApnoea:
+          type: boolean
+          description: Whether central sleep apnoea (e.g. Cheyne-Stokes respiration) is present.
+        periodicLimbMovements:
+          type: boolean
+          description: Whether periodic limb movements of sleep are present.
+        nocturnalHypoventilation:
+          type: boolean
+          description: Whether nocturnal hypoventilation (e.g. sustained hypercapnia / obesity hypoventilation)
+            is present.
+        significantDesaturation:
+          type: boolean
+          description: Whether significant oxygen desaturation is present.
+        normalStudy:
+          type: boolean
+          description: Whether the study is normal (no significant sleep-disordered breathing).
+        findingsNarrative:
+          type: string
+          maxLength: 2000
+          description: Narrative description of the study findings (the body of the report).
+        impression:
+          type: string
+          maxLength: 2000
+          description: Summary impression / conclusion answering the clinical question.
+        reportingCategory:
+          type: string
+          maxLength: 50
+          description: Free-text structured-reporting label for the AHI severity band (e.g. "Severe OSA
+            (AHI >=30)").
+        recommendedFollowUp:
+          type: string
+          maxLength: 1000
+          description: Recommended follow-up management (e.g. CPAP titration, ventilation review, sleep-clinic
+            referral).
+        criticalResultCommunicated:
+          type: boolean
+          description: Whether a critical or unexpected significant result was communicated directly to
+            the referrer.
+        reportedTo:
+          type: string
+          maxLength: 500
+          description: Who the critical / urgent result was communicated to, with date and time if applicable.
+      required:
+      - patientId
+      - clinicianId
+      - originatingRequestReference
+      - reportStatus
+      - studyType
+      - studyAdequacy
+      - clinicalHistory
+      - comparisonWithPrevious
+      - osaSeverity
+      - obstructiveSleepApnoea
+      - centralSleepApnoea
+      - periodicLimbMovements
+      - nocturnalHypoventilation
+      - significantDesaturation
+      - normalStudy
+      - findingsNarrative
+      - impression
+      - reportingCategory
+      - recommendedFollowUp
+      - criticalResultCommunicated
+      - reportedTo
     SleepStudyTestResultGrade:
       type: object
       properties:
@@ -2085,6 +2541,96 @@ components:
         / structured-reporting category (AHI severity band), report completeness, and follow-up urgency.
         A critical result (e.g. severe OSA with significant desaturation or nocturnal hypoventilation)
         auto-escalates the follow-up urgency to critical-alert regardless of the other axes.'
+    SleepStudyTestResultGradeCreate:
+      type: object
+      description: Writable fields to create or replace a SleepStudyTestResultGrade (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        sleepStudyTestResultId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent result (unique, 1:1).
+        resultClassification:
+          type: string
+          enum:
+          - normal
+          - abnormal
+          - critical
+          - inconclusive
+          - ''
+          description: 'Axis A overall classification: normal, abnormal, critical, inconclusive.'
+        abnormalitySeverity:
+          type: string
+          enum:
+          - none
+          - minor
+          - moderate
+          - major
+          - ''
+          description: 'Axis B abnormality severity: none, minor, moderate, major.'
+        reportingCategory:
+          type: string
+          maxLength: 50
+          description: Axis B structured-reporting score / category label (the AHI severity band, e.g.
+            "Severe OSA (AHI >=30)").
+        reportCompletenessPercent:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Axis C report completeness as a percentage of mandatory report sections (0-100).
+        followUpUrgency:
+          type: string
+          enum:
+          - routine
+          - recommended
+          - urgent
+          - critical-alert
+          - ''
+          description: 'Axis D follow-up urgency: routine, recommended, urgent, critical-alert.'
+        targetTimeframe:
+          type: string
+          maxLength: 50
+          description: Target timeframe for the recommended follow-up implied by the urgency.
+        recommendedAction:
+          type: string
+          maxLength: 500
+          description: Axis D concise recommended action derived from the urgency.
+        recommendation:
+          type: string
+          enum:
+          - no-action
+          - routine-follow-up
+          - further-imaging
+          - specialist-referral
+          - urgent-review
+          - ''
+          description: 'Overall recommendation: no-action, routine-follow-up, further-imaging, specialist-referral,
+            urgent-review.'
+        clinicianNotes:
+          type: string
+          description: Free-text interpretation / sign-off notes.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of the reporting clinician electronic signature.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
+      required:
+      - sleepStudyTestResultId
+      - resultClassification
+      - abnormalitySeverity
+      - reportingCategory
+      - followUpUrgency
+      - targetTimeframe
+      - recommendedAction
+      - recommendation
+      - clinicianNotes
+      - gradedAt
     SleepStudyTestResultGradeFlag:
       type: object
       properties:
@@ -2151,6 +2697,180 @@ components:
       description: Safety-critical flags that fire independently of the four axes, with priority and a
         suggested action for the reporting / referring team (e.g. severe OSA with desaturation, nocturnal
         hypoventilation, occupational-driver implications).
+    SleepStudyTestResultGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a SleepStudyTestResultGradeFlag (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        sleepStudyTestResultGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-CRITICAL-RESULT-001).
+        category:
+          type: string
+          enum:
+          - critical-result-alert
+          - incidental-finding
+          - discrepancy-with-request
+          - abnormal-requiring-action
+          - urgent-referral
+          - inadequate-technique
+          - unexpected-finding
+          - missing-impression
+          - missing-measurement
+          - other
+          - ''
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "communicate critical result to referrer and document").
+      required:
+      - sleepStudyTestResultGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    SleepStudyTestResultGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a SleepStudyTestResultGradeFlag (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        sleepStudyTestResultGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-CRITICAL-RESULT-001).
+        category:
+          type: string
+          enum:
+          - critical-result-alert
+          - incidental-finding
+          - discrepancy-with-request
+          - abnormal-requiring-action
+          - urgent-referral
+          - inadequate-technique
+          - unexpected-finding
+          - missing-impression
+          - missing-measurement
+          - other
+          - ''
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "communicate critical result to referrer and document").
+    SleepStudyTestResultGradePatch:
+      type: object
+      description: Partial merge-patch fields for a SleepStudyTestResultGrade (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        sleepStudyTestResultId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent result (unique, 1:1).
+        resultClassification:
+          type: string
+          enum:
+          - normal
+          - abnormal
+          - critical
+          - inconclusive
+          - ''
+          description: 'Axis A overall classification: normal, abnormal, critical, inconclusive.'
+        abnormalitySeverity:
+          type: string
+          enum:
+          - none
+          - minor
+          - moderate
+          - major
+          - ''
+          description: 'Axis B abnormality severity: none, minor, moderate, major.'
+        reportingCategory:
+          type: string
+          maxLength: 50
+          description: Axis B structured-reporting score / category label (the AHI severity band, e.g.
+            "Severe OSA (AHI >=30)").
+        reportCompletenessPercent:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Axis C report completeness as a percentage of mandatory report sections (0-100).
+        followUpUrgency:
+          type: string
+          enum:
+          - routine
+          - recommended
+          - urgent
+          - critical-alert
+          - ''
+          description: 'Axis D follow-up urgency: routine, recommended, urgent, critical-alert.'
+        targetTimeframe:
+          type: string
+          maxLength: 50
+          description: Target timeframe for the recommended follow-up implied by the urgency.
+        recommendedAction:
+          type: string
+          maxLength: 500
+          description: Axis D concise recommended action derived from the urgency.
+        recommendation:
+          type: string
+          enum:
+          - no-action
+          - routine-follow-up
+          - further-imaging
+          - specialist-referral
+          - urgent-review
+          - ''
+          description: 'Overall recommendation: no-action, routine-follow-up, further-imaging, specialist-referral,
+            urgent-review.'
+        clinicianNotes:
+          type: string
+          description: Free-text interpretation / sign-off notes.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of the reporting clinician electronic signature.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
     SleepStudyTestResultGradeRule:
       type: object
       properties:
@@ -2201,3 +2921,235 @@ components:
       - description
       description: Audit trail of every classification / severity / completeness / follow-up rule that
         fired for this result.
+    SleepStudyTestResultGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a SleepStudyTestResultGradeRule (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        sleepStudyTestResultGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-CLASS-CRITICAL-01).
+        axis:
+          type: string
+          enum:
+          - classification
+          - severity
+          - completeness
+          - follow-up
+          - ''
+          description: 'Scoring axis the rule belongs to: classification, severity, completeness, follow-up.'
+        category:
+          type: string
+          maxLength: 50
+          description: Category or finding the rule relates to.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - sleepStudyTestResultGradeId
+      - ruleId
+      - axis
+      - category
+      - description
+    SleepStudyTestResultGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a SleepStudyTestResultGradeRule (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        sleepStudyTestResultGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-CLASS-CRITICAL-01).
+        axis:
+          type: string
+          enum:
+          - classification
+          - severity
+          - completeness
+          - follow-up
+          - ''
+          description: 'Scoring axis the rule belongs to: classification, severity, completeness, follow-up.'
+        category:
+          type: string
+          maxLength: 50
+          description: Category or finding the rule relates to.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    SleepStudyTestResultPatch:
+      type: object
+      description: Partial merge-patch fields for a SleepStudyTestResult (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinicianId:
+          type: string
+          format: uuid
+          description: Foreign key to the reporting clinician (respiratory / sleep physician or clinical
+            physiologist).
+        originatingRequestReference:
+          type: string
+          maxLength: 255
+          description: Free-text reference linking this report back to the originating sleep study request
+            (referral).
+        reportStatus:
+          type: string
+          enum:
+          - preliminary
+          - final
+          - amended
+          - cancelled
+          - ''
+          description: 'Report lifecycle status: preliminary, final, amended, cancelled.'
+        performedDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the sleep study was performed (night of recording).
+        reportedDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the report was authored / signed.
+        studyType:
+          type: string
+          enum:
+          - home-sleep-apnoea-test
+          - polysomnography
+          - overnight-oximetry
+          - multiple-sleep-latency-test
+          - actigraphy
+          - other
+          - ''
+          description: 'Performed study type: home-sleep-apnoea-test, polysomnography, overnight-oximetry,
+            multiple-sleep-latency-test, actigraphy, other.'
+        studyAdequacy:
+          type: string
+          enum:
+          - adequate
+          - limited
+          - failed
+          - ''
+          description: 'Diagnostic adequacy of the study: adequate, limited, failed (e.g. insufficient
+            recording time or signal loss).'
+        clinicalHistory:
+          type: string
+          maxLength: 1000
+          description: Clinical history and the question the study was performed to answer.
+        comparisonWithPrevious:
+          type: string
+          maxLength: 1000
+          description: Comparison with relevant previous sleep studies.
+        totalRecordingTimeHours:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Total recording time in hours.
+        totalSleepTimeHours:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Total sleep time in hours (for attended polysomnography with sleep staging).
+        apnoeaHypopnoeaIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: 'Apnoea-Hypopnoea Index (AHI): events per hour. AASM bands: normal <5, mild 5 to
+            <15, moderate 15 to <30, severe >=30.'
+        oxygenDesaturationIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: 'Oxygen Desaturation Index (ODI): >=3% (or >=4%) desaturations per hour.'
+        minimumSpo2Percent:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Lowest (nadir) oxygen saturation recorded, as a percentage.
+        timeBelow90PercentSpo2:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Percentage of recording / sleep time spent with SpO2 below 90% (T90).
+        meanHeartRateBpm:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Mean heart rate during the study, in beats per minute.
+        osaSeverity:
+          type: string
+          enum:
+          - none
+          - mild
+          - moderate
+          - severe
+          - ''
+          description: 'OSA severity band derived from AHI: none, mild, moderate, severe.'
+        obstructiveSleepApnoea:
+          type: boolean
+          description: Whether obstructive sleep apnoea is present.
+        centralSleepApnoea:
+          type: boolean
+          description: Whether central sleep apnoea (e.g. Cheyne-Stokes respiration) is present.
+        periodicLimbMovements:
+          type: boolean
+          description: Whether periodic limb movements of sleep are present.
+        nocturnalHypoventilation:
+          type: boolean
+          description: Whether nocturnal hypoventilation (e.g. sustained hypercapnia / obesity hypoventilation)
+            is present.
+        significantDesaturation:
+          type: boolean
+          description: Whether significant oxygen desaturation is present.
+        normalStudy:
+          type: boolean
+          description: Whether the study is normal (no significant sleep-disordered breathing).
+        findingsNarrative:
+          type: string
+          maxLength: 2000
+          description: Narrative description of the study findings (the body of the report).
+        impression:
+          type: string
+          maxLength: 2000
+          description: Summary impression / conclusion answering the clinical question.
+        reportingCategory:
+          type: string
+          maxLength: 50
+          description: Free-text structured-reporting label for the AHI severity band (e.g. "Severe OSA
+            (AHI >=30)").
+        recommendedFollowUp:
+          type: string
+          maxLength: 1000
+          description: Recommended follow-up management (e.g. CPAP titration, ventilation review, sleep-clinic
+            referral).
+        criticalResultCommunicated:
+          type: boolean
+          description: Whether a critical or unexpected significant result was communicated directly to
+            the referrer.
+        reportedTo:
+          type: string
+          maxLength: 500
+          description: Who the critical / urgent result was communicated to, with date and time if applicable.

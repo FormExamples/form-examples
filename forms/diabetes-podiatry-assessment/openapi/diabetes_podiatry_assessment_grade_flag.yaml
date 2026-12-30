@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/DiabetesPodiatryAssessmentGradeFlag"
+              $ref: "#/components/schemas/DiabetesPodiatryAssessmentGradeFlagCreate"
       responses:
         "200":
           description: The newly created DiabetesPodiatryAssessmentGradeFlag
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/DiabetesPodiatryAssessmentGradeFlag"
+              $ref: "#/components/schemas/DiabetesPodiatryAssessmentGradeFlagPatch"
       responses:
         "200":
           description: The updated DiabetesPodiatryAssessmentGradeFlag
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/DiabetesPodiatryAssessmentGradeFlag"
+              $ref: "#/components/schemas/DiabetesPodiatryAssessmentGradeFlagCreate"
       responses:
         "200":
           description: The updated DiabetesPodiatryAssessmentGradeFlag
@@ -359,3 +359,96 @@ components:
         - description
         - suggested_action
       description: Flagged issues that fire independently of the review pathway, with priority and a suggested action for the assessor or foot care service.
+    DiabetesPodiatryAssessmentGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a DiabetesPodiatryAssessmentGradeFlag (server-managed id, created_at, and updated_at omitted).
+      properties:
+        diabetes_podiatry_assessment_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flag_id:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-ACTIVE-ULCER-001).
+        category:
+          type: string
+          enum:
+            - active-ulcer
+            - suspected-charcot
+            - critical-ischaemia
+            - previous-major-amputation
+            - renal-replacement-therapy
+            - combined-risk-factors
+            - footwear
+            - self-care
+            - incomplete
+            - other
+            - ""
+          description: "Flag category: active-ulcer, suspected-charcot, critical-ischaemia, previous-major-amputation, renal-replacement-therapy, combined-risk-factors, footwear, self-care, incomplete, or other."
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Priority: low, medium, high."
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: "Suggested clinical or service action (e.g. \"urgent same/next-working-day referral to multidisciplinary foot care team\")."
+      required:
+        - diabetes_podiatry_assessment_grade_id
+        - flag_id
+        - category
+        - priority
+        - description
+        - suggested_action
+    DiabetesPodiatryAssessmentGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a DiabetesPodiatryAssessmentGradeFlag (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        diabetes_podiatry_assessment_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flag_id:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-ACTIVE-ULCER-001).
+        category:
+          type: string
+          enum:
+            - active-ulcer
+            - suspected-charcot
+            - critical-ischaemia
+            - previous-major-amputation
+            - renal-replacement-therapy
+            - combined-risk-factors
+            - footwear
+            - self-care
+            - incomplete
+            - other
+            - ""
+          description: "Flag category: active-ulcer, suspected-charcot, critical-ischaemia, previous-major-amputation, renal-replacement-therapy, combined-risk-factors, footwear, self-care, incomplete, or other."
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Priority: low, medium, high."
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: "Suggested clinical or service action (e.g. \"urgent same/next-working-day referral to multidisciplinary foot care team\")."

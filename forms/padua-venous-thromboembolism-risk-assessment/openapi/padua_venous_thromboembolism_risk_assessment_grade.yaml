@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PaduaVenousThromboembolismRiskAssessmentGrade"
+              $ref: "#/components/schemas/PaduaVenousThromboembolismRiskAssessmentGradeCreate"
       responses:
         "200":
           description: The newly created PaduaVenousThromboembolismRiskAssessmentGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PaduaVenousThromboembolismRiskAssessmentGrade"
+              $ref: "#/components/schemas/PaduaVenousThromboembolismRiskAssessmentGradePatch"
       responses:
         "200":
           description: The updated PaduaVenousThromboembolismRiskAssessmentGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PaduaVenousThromboembolismRiskAssessmentGrade"
+              $ref: "#/components/schemas/PaduaVenousThromboembolismRiskAssessmentGradeCreate"
       responses:
         "200":
           description: The updated PaduaVenousThromboembolismRiskAssessmentGrade
@@ -384,3 +384,148 @@ components:
         - prophylaxis_recommendation
         - graded_at
       description: "Computed Padua grading result: per-factor points, summed Padua Prediction Score (0-20), derived risk band (low/high), and the bleeding-risk-gated prophylaxis recommendation."
+    PaduaVenousThromboembolismRiskAssessmentGradeCreate:
+      type: object
+      description: Writable fields to create or replace a PaduaVenousThromboembolismRiskAssessmentGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        padua_venous_thromboembolism_risk_assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        active_cancer_points:
+          type: [integer, 'null']
+          format: int32
+          description: Points contributed by factor 1, active cancer (3 or 0).
+        previous_vte_points:
+          type: [integer, 'null']
+          format: int32
+          description: Points contributed by factor 2, previous VTE (3 or 0).
+        reduced_mobility_points:
+          type: [integer, 'null']
+          format: int32
+          description: Points contributed by factor 3, reduced mobility >= 3 days (3 or 0).
+        known_thrombophilia_points:
+          type: [integer, 'null']
+          format: int32
+          description: Points contributed by factor 4, known thrombophilia (3 or 0).
+        recent_trauma_or_surgery_points:
+          type: [integer, 'null']
+          format: int32
+          description: Points contributed by factor 5, recent trauma or surgery <= 1 month (2 or 0).
+        elderly_age_points:
+          type: [integer, 'null']
+          format: int32
+          description: Points contributed by factor 6, age >= 70 (1 or 0).
+        heart_or_respiratory_failure_points:
+          type: [integer, 'null']
+          format: int32
+          description: Points contributed by factor 7, heart and/or respiratory failure (1 or 0).
+        acute_mi_or_ischaemic_stroke_points:
+          type: [integer, 'null']
+          format: int32
+          description: Points contributed by factor 8, acute MI or ischaemic stroke (1 or 0).
+        acute_infection_or_rheumatological_points:
+          type: [integer, 'null']
+          format: int32
+          description: Points contributed by factor 9, acute infection and/or rheumatological disorder (1 or 0).
+        obesity_points:
+          type: [integer, 'null']
+          format: int32
+          description: Points contributed by factor 10, obesity BMI >= 30 (1 or 0).
+        ongoing_hormonal_treatment_points:
+          type: [integer, 'null']
+          format: int32
+          description: Points contributed by factor 11, ongoing hormonal treatment (1 or 0).
+        total_score:
+          type: [integer, 'null']
+          format: int32
+          description: Summed Padua Prediction Score across the eleven factors (0-20).
+        risk_band:
+          type: string
+          enum:
+            - low
+            - high
+            - ""
+          description: "Derived risk band: low (< 4) or high (>= 4)."
+        prophylaxis_recommendation:
+          type: string
+          description: "Prophylaxis recommendation gated by the bleeding-risk check: pharmacological, mechanical, or none."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+      required:
+        - padua_venous_thromboembolism_risk_assessment_id
+        - risk_band
+        - prophylaxis_recommendation
+        - graded_at
+    PaduaVenousThromboembolismRiskAssessmentGradePatch:
+      type: object
+      description: Partial merge-patch fields for a PaduaVenousThromboembolismRiskAssessmentGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        padua_venous_thromboembolism_risk_assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        active_cancer_points:
+          type: [integer, 'null']
+          format: int32
+          description: Points contributed by factor 1, active cancer (3 or 0).
+        previous_vte_points:
+          type: [integer, 'null']
+          format: int32
+          description: Points contributed by factor 2, previous VTE (3 or 0).
+        reduced_mobility_points:
+          type: [integer, 'null']
+          format: int32
+          description: Points contributed by factor 3, reduced mobility >= 3 days (3 or 0).
+        known_thrombophilia_points:
+          type: [integer, 'null']
+          format: int32
+          description: Points contributed by factor 4, known thrombophilia (3 or 0).
+        recent_trauma_or_surgery_points:
+          type: [integer, 'null']
+          format: int32
+          description: Points contributed by factor 5, recent trauma or surgery <= 1 month (2 or 0).
+        elderly_age_points:
+          type: [integer, 'null']
+          format: int32
+          description: Points contributed by factor 6, age >= 70 (1 or 0).
+        heart_or_respiratory_failure_points:
+          type: [integer, 'null']
+          format: int32
+          description: Points contributed by factor 7, heart and/or respiratory failure (1 or 0).
+        acute_mi_or_ischaemic_stroke_points:
+          type: [integer, 'null']
+          format: int32
+          description: Points contributed by factor 8, acute MI or ischaemic stroke (1 or 0).
+        acute_infection_or_rheumatological_points:
+          type: [integer, 'null']
+          format: int32
+          description: Points contributed by factor 9, acute infection and/or rheumatological disorder (1 or 0).
+        obesity_points:
+          type: [integer, 'null']
+          format: int32
+          description: Points contributed by factor 10, obesity BMI >= 30 (1 or 0).
+        ongoing_hormonal_treatment_points:
+          type: [integer, 'null']
+          format: int32
+          description: Points contributed by factor 11, ongoing hormonal treatment (1 or 0).
+        total_score:
+          type: [integer, 'null']
+          format: int32
+          description: Summed Padua Prediction Score across the eleven factors (0-20).
+        risk_band:
+          type: string
+          enum:
+            - low
+            - high
+            - ""
+          description: "Derived risk band: low (< 4) or high (>= 4)."
+        prophylaxis_recommendation:
+          type: string
+          description: "Prophylaxis recommendation gated by the bleeding-risk check: pharmacological, mechanical, or none."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.

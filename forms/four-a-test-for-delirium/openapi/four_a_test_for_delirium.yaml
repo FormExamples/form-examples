@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/FourATestForDelirium"
+              $ref: "#/components/schemas/FourATestForDeliriumCreate"
       responses:
         "200":
           description: The newly created FourATestForDelirium
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/FourATestForDelirium"
+              $ref: "#/components/schemas/FourATestForDeliriumPatch"
       responses:
         "200":
           description: The updated FourATestForDelirium
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/FourATestForDelirium"
+              $ref: "#/components/schemas/FourATestForDeliriumCreate"
       responses:
         "200":
           description: The updated FourATestForDelirium
@@ -416,3 +416,204 @@ components:
         - acute_change_source
         - clinical_notes
       description: "Main 4AT assessment record: patient and assessment identification, context, and the four scored item inputs (alertness, AMT4, attention via months-backwards, and acute change or fluctuating course)."
+    FourATestForDeliriumCreate:
+      type: object
+      description: Writable fields to create or replace a FourATestForDelirium (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being assessed (delete restricted).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the assessing clinician (optional; delete restricted).
+        patient_identifier:
+          type: string
+          maxLength: 100
+          description: Local patient identifier as recorded on the assessment.
+        patient_name:
+          type: string
+          maxLength: 255
+          description: Patient name as recorded on the assessment.
+        date_of_birth:
+          type: [string, 'null']
+          format: date
+          description: Patient date of birth as recorded on the assessment.
+        assessment_date:
+          type: [string, 'null']
+          format: date
+          description: Date the 4AT assessment was performed.
+        assessment_time:
+          type: [string, 'null']
+          format: time
+          description: Time of day the 4AT assessment was performed.
+        setting:
+          type: string
+          enum:
+            - acute
+            - ed
+            - periop
+            - careHome
+            - community
+            - other
+            - ""
+          description: "Care setting: acute, ed (emergency department), periop, careHome, community, or other."
+        assessor_name:
+          type: string
+          maxLength: 255
+          description: Name of the practitioner who completed the assessment.
+        assessor_role:
+          type: string
+          maxLength: 100
+          description: Free-text role of the practitioner who completed the assessment.
+        alertness:
+          type: string
+          enum:
+            - normal
+            - mildTransient
+            - abnormal
+            - ""
+          description: "Item 1 — observed alertness: normal, mildTransient (brief sleepiness then normal), or abnormal (markedly drowsy or agitated)."
+        amt4:
+          type: string
+          enum:
+            - noMistakes
+            - oneMistake
+            - twoOrMoreOrUntestable
+            - ""
+          description: "Item 2 — AMT4 mistake band across age, date of birth, place, and current year: noMistakes, oneMistake, or twoOrMoreOrUntestable."
+        attention_months:
+          type: string
+          enum:
+            - sevenOrMore
+            - startsButUnderSevenOrRefuses
+            - untestable
+            - ""
+          description: "Item 3 — attention via reciting the months backwards: sevenOrMore correct, startsButUnderSevenOrRefuses, or untestable."
+        acute_change:
+          type: string
+          enum:
+            - "no"
+            - "yes"
+            - ""
+          description: "Item 4 — presence of acute change or fluctuating course over the last 2 weeks still evident in the last 24 hours: no or yes."
+        acute_change_source:
+          type: string
+          enum:
+            - patient
+            - collateral
+            - records
+            - none
+            - ""
+          description: "Source of the item 4 acute-change information: patient, collateral, records, or none."
+        clinical_notes:
+          type: string
+          description: Free-text clinical note recorded with the assessment.
+      required:
+        - patient_id
+        - patient_identifier
+        - patient_name
+        - setting
+        - assessor_name
+        - assessor_role
+        - alertness
+        - amt4
+        - attention_months
+        - acute_change
+        - acute_change_source
+        - clinical_notes
+    FourATestForDeliriumPatch:
+      type: object
+      description: Partial merge-patch fields for a FourATestForDelirium (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being assessed (delete restricted).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the assessing clinician (optional; delete restricted).
+        patient_identifier:
+          type: string
+          maxLength: 100
+          description: Local patient identifier as recorded on the assessment.
+        patient_name:
+          type: string
+          maxLength: 255
+          description: Patient name as recorded on the assessment.
+        date_of_birth:
+          type: [string, 'null']
+          format: date
+          description: Patient date of birth as recorded on the assessment.
+        assessment_date:
+          type: [string, 'null']
+          format: date
+          description: Date the 4AT assessment was performed.
+        assessment_time:
+          type: [string, 'null']
+          format: time
+          description: Time of day the 4AT assessment was performed.
+        setting:
+          type: string
+          enum:
+            - acute
+            - ed
+            - periop
+            - careHome
+            - community
+            - other
+            - ""
+          description: "Care setting: acute, ed (emergency department), periop, careHome, community, or other."
+        assessor_name:
+          type: string
+          maxLength: 255
+          description: Name of the practitioner who completed the assessment.
+        assessor_role:
+          type: string
+          maxLength: 100
+          description: Free-text role of the practitioner who completed the assessment.
+        alertness:
+          type: string
+          enum:
+            - normal
+            - mildTransient
+            - abnormal
+            - ""
+          description: "Item 1 — observed alertness: normal, mildTransient (brief sleepiness then normal), or abnormal (markedly drowsy or agitated)."
+        amt4:
+          type: string
+          enum:
+            - noMistakes
+            - oneMistake
+            - twoOrMoreOrUntestable
+            - ""
+          description: "Item 2 — AMT4 mistake band across age, date of birth, place, and current year: noMistakes, oneMistake, or twoOrMoreOrUntestable."
+        attention_months:
+          type: string
+          enum:
+            - sevenOrMore
+            - startsButUnderSevenOrRefuses
+            - untestable
+            - ""
+          description: "Item 3 — attention via reciting the months backwards: sevenOrMore correct, startsButUnderSevenOrRefuses, or untestable."
+        acute_change:
+          type: string
+          enum:
+            - "no"
+            - "yes"
+            - ""
+          description: "Item 4 — presence of acute change or fluctuating course over the last 2 weeks still evident in the last 24 hours: no or yes."
+        acute_change_source:
+          type: string
+          enum:
+            - patient
+            - collateral
+            - records
+            - none
+            - ""
+          description: "Source of the item 4 acute-change information: patient, collateral, records, or none."
+        clinical_notes:
+          type: string
+          description: Free-text clinical note recorded with the assessment.

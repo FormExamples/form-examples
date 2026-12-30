@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/WellsScoreForDeepVeinThrombosis"
+              $ref: "#/components/schemas/WellsScoreForDeepVeinThrombosisCreate"
       responses:
         "200":
           description: The newly created WellsScoreForDeepVeinThrombosis
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/WellsScoreForDeepVeinThrombosis"
+              $ref: "#/components/schemas/WellsScoreForDeepVeinThrombosisPatch"
       responses:
         "200":
           description: The updated WellsScoreForDeepVeinThrombosis
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/WellsScoreForDeepVeinThrombosis"
+              $ref: "#/components/schemas/WellsScoreForDeepVeinThrombosisCreate"
       responses:
         "200":
           description: The updated WellsScoreForDeepVeinThrombosis
@@ -456,3 +456,279 @@ components:
         - alternative_diagnosis_as_likely
         - clinical_notes
       description: "Main Wells DVT assessment record: identification, context, and the nine clinical criterion inputs plus the alternative-diagnosis adjustment."
+    WellsScoreForDeepVeinThrombosisCreate:
+      type: object
+      description: Writable fields to create or replace a WellsScoreForDeepVeinThrombosis (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being assessed (restricts delete).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the assessing clinician (restricts delete).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - amended
+            - signed
+            - ""
+          description: "Workflow status: draft, submitted, amended, or signed."
+        patient_identifier:
+          type: string
+          maxLength: 64
+          description: Local patient identifier as recorded at the point of assessment.
+        assessed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time the assessment was carried out.
+        care_setting:
+          type: string
+          enum:
+            - emergency-department
+            - ambulatory
+            - acute-medical-unit
+            - dvt-clinic
+            - other
+            - ""
+          description: "Care setting: emergency-department, ambulatory, acute-medical-unit, dvt-clinic, or other."
+        age_band:
+          type: string
+          enum:
+            - 18-39
+            - 40-64
+            - 65-74
+            - 75-84
+            - 85-plus
+            - ""
+          description: "Adult age band: 18-39, 40-64, 65-74, 75-84, or 85-plus."
+        symptomatic_leg:
+          type: string
+          enum:
+            - left
+            - right
+            - ""
+          description: "Symptomatic leg: left or right."
+        active_cancer:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Criterion 1 (+1): active cancer, ongoing, within 6 months, or palliative."
+        paralysis_or_immobilisation:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Criterion 2 (+1): paralysis, paresis, or recent plaster immobilisation of the lower limb."
+        recently_bedridden_or_surgery:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Criterion 3 (+1): recently bedridden >= 3 days or major surgery within 12 weeks."
+        localised_tenderness:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Criterion 4 (+1): localised tenderness along the distribution of the deep venous system."
+        entire_leg_swollen:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Criterion 5 (+1): entire leg swollen."
+        calf_swelling_over_3cm:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Criterion 6 (+1): calf swelling >= 3 cm compared with the asymptomatic side."
+        pitting_oedema:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Criterion 7 (+1): pitting oedema confined to the symptomatic leg."
+        collateral_superficial_veins:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Criterion 8 (+1): collateral (non-varicose) superficial veins."
+        previously_documented_dvt:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Criterion 9 (+1): previously documented DVT."
+        alternative_diagnosis_as_likely:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Adjustment (-2): an alternative diagnosis is at least as likely as DVT."
+        clinical_notes:
+          type: string
+          description: Free-text clinical notes captured alongside the assessment.
+      required:
+        - patient_id
+        - status
+        - patient_identifier
+        - care_setting
+        - age_band
+        - symptomatic_leg
+        - active_cancer
+        - paralysis_or_immobilisation
+        - recently_bedridden_or_surgery
+        - localised_tenderness
+        - entire_leg_swollen
+        - calf_swelling_over_3cm
+        - pitting_oedema
+        - collateral_superficial_veins
+        - previously_documented_dvt
+        - alternative_diagnosis_as_likely
+        - clinical_notes
+    WellsScoreForDeepVeinThrombosisPatch:
+      type: object
+      description: Partial merge-patch fields for a WellsScoreForDeepVeinThrombosis (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being assessed (restricts delete).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the assessing clinician (restricts delete).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - amended
+            - signed
+            - ""
+          description: "Workflow status: draft, submitted, amended, or signed."
+        patient_identifier:
+          type: string
+          maxLength: 64
+          description: Local patient identifier as recorded at the point of assessment.
+        assessed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time the assessment was carried out.
+        care_setting:
+          type: string
+          enum:
+            - emergency-department
+            - ambulatory
+            - acute-medical-unit
+            - dvt-clinic
+            - other
+            - ""
+          description: "Care setting: emergency-department, ambulatory, acute-medical-unit, dvt-clinic, or other."
+        age_band:
+          type: string
+          enum:
+            - 18-39
+            - 40-64
+            - 65-74
+            - 75-84
+            - 85-plus
+            - ""
+          description: "Adult age band: 18-39, 40-64, 65-74, 75-84, or 85-plus."
+        symptomatic_leg:
+          type: string
+          enum:
+            - left
+            - right
+            - ""
+          description: "Symptomatic leg: left or right."
+        active_cancer:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Criterion 1 (+1): active cancer, ongoing, within 6 months, or palliative."
+        paralysis_or_immobilisation:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Criterion 2 (+1): paralysis, paresis, or recent plaster immobilisation of the lower limb."
+        recently_bedridden_or_surgery:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Criterion 3 (+1): recently bedridden >= 3 days or major surgery within 12 weeks."
+        localised_tenderness:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Criterion 4 (+1): localised tenderness along the distribution of the deep venous system."
+        entire_leg_swollen:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Criterion 5 (+1): entire leg swollen."
+        calf_swelling_over_3cm:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Criterion 6 (+1): calf swelling >= 3 cm compared with the asymptomatic side."
+        pitting_oedema:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Criterion 7 (+1): pitting oedema confined to the symptomatic leg."
+        collateral_superficial_veins:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Criterion 8 (+1): collateral (non-varicose) superficial veins."
+        previously_documented_dvt:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Criterion 9 (+1): previously documented DVT."
+        alternative_diagnosis_as_likely:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Adjustment (-2): an alternative diagnosis is at least as likely as DVT."
+        clinical_notes:
+          type: string
+          description: Free-text clinical notes captured alongside the assessment.

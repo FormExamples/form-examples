@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradeCreate"
       responses:
         "200":
           description: The newly created Grade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradePatch"
       responses:
         "200":
           description: The updated Grade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradeCreate"
       responses:
         "200":
           description: The updated Grade
@@ -369,3 +369,117 @@ components:
         - stress_severity
         - graded_at
       description: Computed DASS-21 grading result. Each subscale raw score (0-21) is doubled to align with DASS-42 norms, yielding a 0-42 range, and mapped to a severity category. One-to-one child of assessment.
+    GradeCreate:
+      type: object
+      description: Writable fields to create or replace a Grade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        depression_score:
+          type: [integer, 'null']
+          format: int32
+          description: Depression subscale score, 0-42 (raw 0-21 doubled). NULL if incomplete.
+        depression_severity:
+          type: string
+          enum:
+            - normal
+            - mild
+            - moderate
+            - severe
+            - extremely-severe
+            - ""
+          description: "Depression severity category: normal, mild, moderate, severe, or extremely-severe."
+        anxiety_score:
+          type: [integer, 'null']
+          format: int32
+          description: Anxiety subscale score, 0-42 (raw 0-21 doubled). NULL if incomplete.
+        anxiety_severity:
+          type: string
+          enum:
+            - normal
+            - mild
+            - moderate
+            - severe
+            - extremely-severe
+            - ""
+          description: "Anxiety severity category: normal, mild, moderate, severe, or extremely-severe."
+        stress_score:
+          type: [integer, 'null']
+          format: int32
+          description: Stress subscale score, 0-42 (raw 0-21 doubled). NULL if incomplete.
+        stress_severity:
+          type: string
+          enum:
+            - normal
+            - mild
+            - moderate
+            - severe
+            - extremely-severe
+            - ""
+          description: "Stress severity category: normal, mild, moderate, severe, or extremely-severe."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the DASS-21 grading was computed.
+      required:
+        - assessment_id
+        - depression_severity
+        - anxiety_severity
+        - stress_severity
+        - graded_at
+    GradePatch:
+      type: object
+      description: Partial merge-patch fields for a Grade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        depression_score:
+          type: [integer, 'null']
+          format: int32
+          description: Depression subscale score, 0-42 (raw 0-21 doubled). NULL if incomplete.
+        depression_severity:
+          type: string
+          enum:
+            - normal
+            - mild
+            - moderate
+            - severe
+            - extremely-severe
+            - ""
+          description: "Depression severity category: normal, mild, moderate, severe, or extremely-severe."
+        anxiety_score:
+          type: [integer, 'null']
+          format: int32
+          description: Anxiety subscale score, 0-42 (raw 0-21 doubled). NULL if incomplete.
+        anxiety_severity:
+          type: string
+          enum:
+            - normal
+            - mild
+            - moderate
+            - severe
+            - extremely-severe
+            - ""
+          description: "Anxiety severity category: normal, mild, moderate, severe, or extremely-severe."
+        stress_score:
+          type: [integer, 'null']
+          format: int32
+          description: Stress subscale score, 0-42 (raw 0-21 doubled). NULL if incomplete.
+        stress_severity:
+          type: string
+          enum:
+            - normal
+            - mild
+            - moderate
+            - severe
+            - extremely-severe
+            - ""
+          description: "Stress severity category: normal, mild, moderate, severe, or extremely-severe."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the DASS-21 grading was computed.

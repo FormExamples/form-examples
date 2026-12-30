@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/NursingCarePlanGradeFlag"
+              $ref: "#/components/schemas/NursingCarePlanGradeFlagCreate"
       responses:
         "200":
           description: The newly created NursingCarePlanGradeFlag
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/NursingCarePlanGradeFlag"
+              $ref: "#/components/schemas/NursingCarePlanGradeFlagPatch"
       responses:
         "200":
           description: The updated NursingCarePlanGradeFlag
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/NursingCarePlanGradeFlag"
+              $ref: "#/components/schemas/NursingCarePlanGradeFlagCreate"
       responses:
         "200":
           description: The updated NursingCarePlanGradeFlag
@@ -360,3 +360,98 @@ components:
         - description
         - suggested_action
       description: Flagged issues raised independently of the completeness status, with priority and a suggested action for the nursing team.
+    NursingCarePlanGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a NursingCarePlanGradeFlag (server-managed id, created_at, and updated_at omitted).
+      properties:
+        nursing_care_plan_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flag_id:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-RISK-WITHOUT-INTERVENTION-001).
+        category:
+          type: string
+          enum:
+            - risk-without-intervention
+            - high-risk-not-actioned
+            - missing-evaluation
+            - unmet-goal-overdue
+            - no-review-date
+            - incomplete-problem
+            - Risk assessment
+            - Evaluation
+            - Review
+            - Completeness
+            - other
+            - ""
+          description: "Flag category: risk-without-intervention, high-risk-not-actioned, missing-evaluation, unmet-goal-overdue, no-review-date, incomplete-problem, Risk assessment, Evaluation, Review, Completeness, or other."
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Priority: low, medium, high."
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: "Suggested nursing action (e.g. \"add an intervention for the high falls risk\")."
+      required:
+        - nursing_care_plan_grade_id
+        - flag_id
+        - category
+        - priority
+        - description
+        - suggested_action
+    NursingCarePlanGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a NursingCarePlanGradeFlag (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        nursing_care_plan_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flag_id:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-RISK-WITHOUT-INTERVENTION-001).
+        category:
+          type: string
+          enum:
+            - risk-without-intervention
+            - high-risk-not-actioned
+            - missing-evaluation
+            - unmet-goal-overdue
+            - no-review-date
+            - incomplete-problem
+            - Risk assessment
+            - Evaluation
+            - Review
+            - Completeness
+            - other
+            - ""
+          description: "Flag category: risk-without-intervention, high-risk-not-actioned, missing-evaluation, unmet-goal-overdue, no-review-date, incomplete-problem, Risk assessment, Evaluation, Review, Completeness, or other."
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Priority: low, medium, high."
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: "Suggested nursing action (e.g. \"add an intervention for the high falls risk\")."

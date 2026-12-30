@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Participant"
+              $ref: "#/components/schemas/ParticipantCreate"
       responses:
         "200":
           description: The newly created Participant
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Participant"
+              $ref: "#/components/schemas/ParticipantPatch"
       responses:
         "200":
           description: The updated Participant
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Participant"
+              $ref: "#/components/schemas/ParticipantCreate"
       responses:
         "200":
           description: The updated Participant
@@ -342,3 +342,63 @@ components:
         - email
         - notes
       description: "A participant linked to an OKR objective: DRI, contributor, reviewer, stakeholder, or observer."
+    ParticipantCreate:
+      type: object
+      description: Writable fields to create or replace a Participant (server-managed id, created_at, and updated_at omitted).
+      properties:
+        okr_objective_id:
+          type: string
+          format: uuid
+          description: Foreign key to okr_objective. The FK constraint is added in the okr_objective migration via ALTER TABLE.
+        role:
+          type: string
+          enum:
+            - dri
+            - contributor
+            - reviewer
+            - stakeholder
+            - observer
+            - ""
+          description: "Participant role: dri (Directly Responsible Individual), contributor, reviewer, stakeholder, or observer."
+        name:
+          type: string
+          description: Display name of the participant.
+        email:
+          type: string
+          description: Email address of the participant.
+        notes:
+          type: string
+          description: Free-text notes about the participant role.
+      required:
+        - okr_objective_id
+        - role
+        - name
+        - email
+        - notes
+    ParticipantPatch:
+      type: object
+      description: Partial merge-patch fields for a Participant (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        okr_objective_id:
+          type: string
+          format: uuid
+          description: Foreign key to okr_objective. The FK constraint is added in the okr_objective migration via ALTER TABLE.
+        role:
+          type: string
+          enum:
+            - dri
+            - contributor
+            - reviewer
+            - stakeholder
+            - observer
+            - ""
+          description: "Participant role: dri (Directly Responsible Individual), contributor, reviewer, stakeholder, or observer."
+        name:
+          type: string
+          description: Display name of the participant.
+        email:
+          type: string
+          description: Email address of the participant.
+        notes:
+          type: string
+          description: Free-text notes about the participant role.

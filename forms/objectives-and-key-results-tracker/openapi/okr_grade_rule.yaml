@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/OkrGradeRule"
+              $ref: "#/components/schemas/OkrGradeRuleCreate"
       responses:
         "200":
           description: The newly created OkrGradeRule
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/OkrGradeRule"
+              $ref: "#/components/schemas/OkrGradeRulePatch"
       responses:
         "200":
           description: The updated OkrGradeRule
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/OkrGradeRule"
+              $ref: "#/components/schemas/OkrGradeRuleCreate"
       responses:
         "200":
           description: The updated OkrGradeRule
@@ -349,3 +349,76 @@ components:
         - category
         - description
       description: A grading rule that fired during composite RAG computation. Many rows per okr_grade.
+    OkrGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a OkrGradeRule (server-managed id, created_at, and updated_at omitted).
+      properties:
+        okr_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent okr_grade.
+        rule_id:
+          type: string
+          description: Stable rule identifier (e.g. R-PROGRESS-RED-COMMITTED).
+        instrument:
+          type: string
+          enum:
+            - progress
+            - confidence
+            - stretch
+            - alignment
+            - impact
+            - smart
+            - pace
+            - composite
+            - ""
+          description: "Which scoring instrument fired the rule: progress, confidence, stretch, alignment, impact, smart, pace, or composite."
+        grade:
+          type: string
+          description: "Grade band the rule attached: green, amber, red."
+        category:
+          type: string
+          description: Free-text category, e.g. progress, alignment, smart.
+        description:
+          type: string
+          description: Human-readable rule description.
+      required:
+        - okr_grade_id
+        - rule_id
+        - instrument
+        - grade
+        - category
+        - description
+    OkrGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a OkrGradeRule (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        okr_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent okr_grade.
+        rule_id:
+          type: string
+          description: Stable rule identifier (e.g. R-PROGRESS-RED-COMMITTED).
+        instrument:
+          type: string
+          enum:
+            - progress
+            - confidence
+            - stretch
+            - alignment
+            - impact
+            - smart
+            - pace
+            - composite
+            - ""
+          description: "Which scoring instrument fired the rule: progress, confidence, stretch, alignment, impact, smart, pace, or composite."
+        grade:
+          type: string
+          description: "Grade band the rule attached: green, amber, red."
+        category:
+          type: string
+          description: Free-text category, e.g. progress, alignment, smart.
+        description:
+          type: string
+          description: Human-readable rule description.

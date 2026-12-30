@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentSatisfactionRatings"
+              $ref: "#/components/schemas/AssessmentSatisfactionRatingsCreate"
       responses:
         "200":
           description: The newly created AssessmentSatisfactionRatings
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentSatisfactionRatings"
+              $ref: "#/components/schemas/AssessmentSatisfactionRatingsPatch"
       responses:
         "200":
           description: The updated AssessmentSatisfactionRatings
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentSatisfactionRatings"
+              $ref: "#/components/schemas/AssessmentSatisfactionRatingsCreate"
       responses:
         "200":
           description: The updated AssessmentSatisfactionRatings
@@ -339,3 +339,60 @@ components:
         - assessment_id
         - satisfaction_notes
       description: "COPM satisfaction ratings section: patient-rated satisfaction scores (1-10) across occupational domains. One-to-one child of assessment."
+    AssessmentSatisfactionRatingsCreate:
+      type: object
+      description: Writable fields to create or replace a AssessmentSatisfactionRatings (server-managed id, created_at, and updated_at omitted).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        overall_satisfaction_score:
+          type: [number, 'null']
+          format: double
+          description: Overall COPM satisfaction score (1-10), averaged across domains.
+        self_care_satisfaction_score:
+          type: [number, 'null']
+          format: double
+          description: COPM satisfaction score for self-care activities (1 = not satisfied, 10 = extremely satisfied).
+        productivity_satisfaction_score:
+          type: [number, 'null']
+          format: double
+          description: COPM satisfaction score for productivity activities (1 = not satisfied, 10 = extremely satisfied).
+        leisure_satisfaction_score:
+          type: [number, 'null']
+          format: double
+          description: COPM satisfaction score for leisure activities (1 = not satisfied, 10 = extremely satisfied).
+        satisfaction_notes:
+          type: string
+          description: Additional notes on satisfaction ratings and observations.
+      required:
+        - assessment_id
+        - satisfaction_notes
+    AssessmentSatisfactionRatingsPatch:
+      type: object
+      description: Partial merge-patch fields for a AssessmentSatisfactionRatings (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        overall_satisfaction_score:
+          type: [number, 'null']
+          format: double
+          description: Overall COPM satisfaction score (1-10), averaged across domains.
+        self_care_satisfaction_score:
+          type: [number, 'null']
+          format: double
+          description: COPM satisfaction score for self-care activities (1 = not satisfied, 10 = extremely satisfied).
+        productivity_satisfaction_score:
+          type: [number, 'null']
+          format: double
+          description: COPM satisfaction score for productivity activities (1 = not satisfied, 10 = extremely satisfied).
+        leisure_satisfaction_score:
+          type: [number, 'null']
+          format: double
+          description: COPM satisfaction score for leisure activities (1 = not satisfied, 10 = extremely satisfied).
+        satisfaction_notes:
+          type: string
+          description: Additional notes on satisfaction ratings and observations.

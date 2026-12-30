@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedStatesMarriageLicenseApplicationGrade"
+              $ref: "#/components/schemas/UnitedStatesMarriageLicenseApplicationGradeCreate"
       responses:
         "200":
           description: The newly created UnitedStatesMarriageLicenseApplicationGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedStatesMarriageLicenseApplicationGrade"
+              $ref: "#/components/schemas/UnitedStatesMarriageLicenseApplicationGradePatch"
       responses:
         "200":
           description: The updated UnitedStatesMarriageLicenseApplicationGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedStatesMarriageLicenseApplicationGrade"
+              $ref: "#/components/schemas/UnitedStatesMarriageLicenseApplicationGradeCreate"
       responses:
         "200":
           description: The updated UnitedStatesMarriageLicenseApplicationGrade
@@ -341,3 +341,63 @@ components:
         - application_class
         - graded_at
       description: "Computed eligibility classification for a marriage license application: ready-to-apply, incomplete, or not-eligible, plus the derived earliest ceremony date and license expiry date."
+    UnitedStatesMarriageLicenseApplicationGradeCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedStatesMarriageLicenseApplicationGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        united_states_marriage_license_application_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent application (unique, 1:1).
+        application_class:
+          type: string
+          enum:
+            - ready-to-apply
+            - incomplete
+            - not-eligible
+            - ""
+          description: "Eligibility classification: ready-to-apply, incomplete, or not-eligible (not-eligible takes precedence)."
+        earliest_ceremony_date:
+          type: [string, 'null']
+          format: date
+          description: "Derived earliest permitted ceremony date: license issue date plus the state waiting period; null when the issue date is unknown."
+        license_expiry_date:
+          type: [string, 'null']
+          format: date
+          description: "Derived last valid ceremony date: license issue date plus the state validity period; null when the issue date is unknown."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.
+      required:
+        - united_states_marriage_license_application_id
+        - application_class
+        - graded_at
+    UnitedStatesMarriageLicenseApplicationGradePatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedStatesMarriageLicenseApplicationGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        united_states_marriage_license_application_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent application (unique, 1:1).
+        application_class:
+          type: string
+          enum:
+            - ready-to-apply
+            - incomplete
+            - not-eligible
+            - ""
+          description: "Eligibility classification: ready-to-apply, incomplete, or not-eligible (not-eligible takes precedence)."
+        earliest_ceremony_date:
+          type: [string, 'null']
+          format: date
+          description: "Derived earliest permitted ceremony date: license issue date plus the state waiting period; null when the issue date is unknown."
+        license_expiry_date:
+          type: [string, 'null']
+          format: date
+          description: "Derived last valid ceremony date: license issue date plus the state validity period; null when the issue date is unknown."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.

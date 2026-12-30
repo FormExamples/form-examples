@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Assessment'
+              $ref: '#/components/schemas/AssessmentCreate'
       responses:
         '200':
           description: The newly created Assessment
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Assessment'
+              $ref: '#/components/schemas/AssessmentPatch'
       responses:
         '200':
           description: The updated Assessment
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Assessment'
+              $ref: '#/components/schemas/AssessmentCreate'
       responses:
         '200':
           description: The updated Assessment
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Grade'
+              $ref: '#/components/schemas/GradeCreate'
       responses:
         '200':
           description: The newly created Grade
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Grade'
+              $ref: '#/components/schemas/GradePatch'
       responses:
         '200':
           description: The updated Grade
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Grade'
+              $ref: '#/components/schemas/GradeCreate'
       responses:
         '200':
           description: The updated Grade
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GradingAdditionalFlag'
+              $ref: '#/components/schemas/GradingAdditionalFlagCreate'
       responses:
         '200':
           description: The newly created GradingAdditionalFlag
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GradingAdditionalFlag'
+              $ref: '#/components/schemas/GradingAdditionalFlagPatch'
       responses:
         '200':
           description: The updated GradingAdditionalFlag
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GradingAdditionalFlag'
+              $ref: '#/components/schemas/GradingAdditionalFlagCreate'
       responses:
         '200':
           description: The updated GradingAdditionalFlag
@@ -1113,7 +1113,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GradingFiredRule'
+              $ref: '#/components/schemas/GradingFiredRuleCreate'
       responses:
         '200':
           description: The newly created GradingFiredRule
@@ -1197,7 +1197,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GradingFiredRule'
+              $ref: '#/components/schemas/GradingFiredRulePatch'
       responses:
         '200':
           description: The updated GradingFiredRule
@@ -1244,7 +1244,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GradingFiredRule'
+              $ref: '#/components/schemas/GradingFiredRuleCreate'
       responses:
         '200':
           description: The updated GradingFiredRule
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -1613,6 +1613,43 @@ components:
       - status
       description: Contraception assessment form using UKMEC (UK Medical Eligibility Criteria). Parent
         entity for all assessment sections.
+    AssessmentCreate:
+      type: object
+      description: Writable fields to create or replace a Assessment (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient who owns this assessment.
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - reviewed
+          - urgent
+          description: 'Lifecycle status: draft, submitted, reviewed, or urgent.'
+      required:
+      - patientId
+      - status
+    AssessmentPatch:
+      type: object
+      description: Partial merge-patch fields for a Assessment (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient who owns this assessment.
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - reviewed
+          - urgent
+          description: 'Lifecycle status: draft, submitted, reviewed, or urgent.'
     Clinician:
       type: object
       properties:
@@ -1696,6 +1733,141 @@ components:
       - registrationBody
       - registrationNumber
       description: Clinician
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - anaesthetist
+          - surgeon
+          - preop-nurse
+          - perioperative-physician
+          - geriatrician
+          - pharmacist
+          - other
+          - ''
+          description: Clinician role.
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: Clinician registration body.
+        registrationNumber:
+          type: string
+          description: Clinician registration number.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - anaesthetist
+          - surgeon
+          - preop-nurse
+          - perioperative-physician
+          - geriatrician
+          - pharmacist
+          - other
+          - ''
+          description: Clinician role.
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: Clinician registration body.
+        registrationNumber:
+          type: string
+          description: Clinician registration number.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
     Grade:
       type: object
       properties:
@@ -1800,6 +1972,181 @@ components:
       description: Computed UKMEC grading result per contraceptive method. UKMEC 1 = no restriction, 2
         = advantages outweigh risks, 3 = risks outweigh advantages, 4 = unacceptable health risk. One-to-one
         child of assessment.
+    GradeCreate:
+      type: object
+      description: Writable fields to create or replace a Grade (server-managed id, created_at, and updated_at
+        omitted).
+      properties:
+        assessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        overallHighestUkmecCategory:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Highest UKMEC category across all methods (1-4). Null while an answer it needs
+            is missing.
+        ukmecCocp:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: UKMEC category for combined oral contraceptive pill (1-4).
+        ukmecPop:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: UKMEC category for progestogen-only pill (1-4).
+        ukmecPatch:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: UKMEC category for contraceptive patch (1-4).
+        ukmecRing:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: UKMEC category for vaginal ring (1-4).
+        ukmecInjection:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: UKMEC category for progestogen-only injectable (1-4).
+        ukmecImplant:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: UKMEC category for subdermal implant (1-4).
+        ukmecCuIud:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: UKMEC category for copper intrauterine device (1-4).
+        ukmecLngIus:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: UKMEC category for levonorgestrel intrauterine system (1-4).
+        ukmecCondomMale:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: UKMEC category for male condom (1-4).
+        ukmecCondomFemale:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: UKMEC category for female condom (1-4).
+        ukmecDiaphragm:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: UKMEC category for diaphragm or cap (1-4).
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the grading was computed.
+      required:
+      - assessmentId
+      - gradedAt
+    GradePatch:
+      type: object
+      description: Partial merge-patch fields for a Grade (omitted fields keep their stored values; explicit
+        null clears nullable fields).
+      properties:
+        assessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        overallHighestUkmecCategory:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Highest UKMEC category across all methods (1-4). Null while an answer it needs
+            is missing.
+        ukmecCocp:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: UKMEC category for combined oral contraceptive pill (1-4).
+        ukmecPop:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: UKMEC category for progestogen-only pill (1-4).
+        ukmecPatch:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: UKMEC category for contraceptive patch (1-4).
+        ukmecRing:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: UKMEC category for vaginal ring (1-4).
+        ukmecInjection:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: UKMEC category for progestogen-only injectable (1-4).
+        ukmecImplant:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: UKMEC category for subdermal implant (1-4).
+        ukmecCuIud:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: UKMEC category for copper intrauterine device (1-4).
+        ukmecLngIus:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: UKMEC category for levonorgestrel intrauterine system (1-4).
+        ukmecCondomMale:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: UKMEC category for male condom (1-4).
+        ukmecCondomFemale:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: UKMEC category for female condom (1-4).
+        ukmecDiaphragm:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: UKMEC category for diaphragm or cap (1-4).
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the grading was computed.
     GradingAdditionalFlag:
       type: object
       properties:
@@ -1847,6 +2194,66 @@ components:
       - priority
       description: Additional clinical flags detected during contraception assessment grading (e.g. absolute
         contraindications, screening overdue, safeguarding).
+    GradingAdditionalFlagCreate:
+      type: object
+      description: Writable fields to create or replace a GradingAdditionalFlag (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        gradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grading result.
+        flagId:
+          type: string
+          maxLength: 30
+          description: Identifier of the flag (e.g. FLAG-VTE-001, FLAG-SCREEN-001, FLAG-PREG-001).
+        category:
+          type: string
+          maxLength: 100
+          description: Category of the flag (e.g. Contraindication, Screening, Safeguarding, Pregnancy).
+        message:
+          type: string
+          description: Human-readable description of the flagged issue.
+        priority:
+          type: string
+          enum:
+          - high
+          - medium
+          - low
+          description: 'Priority level: high, medium, or low.'
+      required:
+      - gradeId
+      - flagId
+      - category
+      - message
+      - priority
+    GradingAdditionalFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a GradingAdditionalFlag (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        gradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grading result.
+        flagId:
+          type: string
+          maxLength: 30
+          description: Identifier of the flag (e.g. FLAG-VTE-001, FLAG-SCREEN-001, FLAG-PREG-001).
+        category:
+          type: string
+          maxLength: 100
+          description: Category of the flag (e.g. Contraindication, Screening, Safeguarding, Pregnancy).
+        message:
+          type: string
+          description: Human-readable description of the flagged issue.
+        priority:
+          type: string
+          enum:
+          - high
+          - medium
+          - low
+          description: 'Priority level: high, medium, or low.'
     GradingFiredRule:
       type: object
       properties:
@@ -1895,6 +2302,70 @@ components:
       - description
       - severityLevel
       description: Individual UKMEC eligibility rules that evaluated to true during grading.
+    GradingFiredRuleCreate:
+      type: object
+      description: Writable fields to create or replace a GradingFiredRule (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        gradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grading result.
+        ruleId:
+          type: string
+          maxLength: 20
+          description: Identifier of the rule that fired (e.g. UKMEC-VTE-001, UKMEC-MIG-001).
+        category:
+          type: string
+          maxLength: 100
+          description: Category of the rule (e.g. VTE Risk, Migraine, Cardiovascular, Breast Cancer).
+        description:
+          type: string
+          description: Human-readable description of the rule.
+        severityLevel:
+          type: string
+          enum:
+          - '1'
+          - '2'
+          - '3'
+          - '4'
+          - ''
+          description: 'UKMEC category contributed by this rule: 1, 2, 3, 4, or empty.'
+      required:
+      - gradeId
+      - ruleId
+      - category
+      - description
+      - severityLevel
+    GradingFiredRulePatch:
+      type: object
+      description: Partial merge-patch fields for a GradingFiredRule (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        gradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grading result.
+        ruleId:
+          type: string
+          maxLength: 20
+          description: Identifier of the rule that fired (e.g. UKMEC-VTE-001, UKMEC-MIG-001).
+        category:
+          type: string
+          maxLength: 100
+          description: Category of the rule (e.g. VTE Risk, Migraine, Cardiovascular, Breast Cancer).
+        description:
+          type: string
+          description: Human-readable description of the rule.
+        severityLevel:
+          type: string
+          enum:
+          - '1'
+          - '2'
+          - '3'
+          - '4'
+          - ''
+          description: 'UKMEC category contributed by this rule: 1, 2, 3, 4, or empty.'
     Patient:
       type: object
       properties:
@@ -1998,6 +2469,182 @@ components:
       - familyName
       - birthDate
       description: Patient
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        givenName:
+          type: string
+          maxLength: 255
+          description: Given name or names. Blank if not recorded, or if the person has only one name.
+        familyName:
+          type: string
+          maxLength: 255
+          description: Family name, or the whole name if the person has only one name.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        waistAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio
+            (WHR).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating waist-height ratio (WHR).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight as kg.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement.
+        waistHeightRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist-height ratio (WHR) measurement.
+        vo2Max:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: VO2 max measurement.
+      required:
+      - givenName
+      - familyName
+      - birthDate
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        givenName:
+          type: string
+          maxLength: 255
+          description: Given name or names. Blank if not recorded, or if the person has only one name.
+        familyName:
+          type: string
+          maxLength: 255
+          description: Family name, or the whole name if the person has only one name.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        waistAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio
+            (WHR).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating waist-height ratio (WHR).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight as kg.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement.
+        waistHeightRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist-height ratio (WHR) measurement.
+        vo2Max:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: VO2 max measurement.
     Problem:
       type: object
       description: RFC 9457 problem details

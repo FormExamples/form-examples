@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalInformationFormForAirTravelGradeFlag'
+              $ref: '#/components/schemas/MedicalInformationFormForAirTravelGradeFlagCreate'
       responses:
         '200':
           description: The newly created MedicalInformationFormForAirTravelGradeFlag
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalInformationFormForAirTravelGradeFlag'
+              $ref: '#/components/schemas/MedicalInformationFormForAirTravelGradeFlagPatch'
       responses:
         '200':
           description: The updated MedicalInformationFormForAirTravelGradeFlag
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalInformationFormForAirTravelGradeFlag'
+              $ref: '#/components/schemas/MedicalInformationFormForAirTravelGradeFlagCreate'
       responses:
         '200':
           description: The updated MedicalInformationFormForAirTravelGradeFlag
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalInformationFormForAirTravelGradeRule'
+              $ref: '#/components/schemas/MedicalInformationFormForAirTravelGradeRuleCreate'
       responses:
         '200':
           description: The newly created MedicalInformationFormForAirTravelGradeRule
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalInformationFormForAirTravelGradeRule'
+              $ref: '#/components/schemas/MedicalInformationFormForAirTravelGradeRulePatch'
       responses:
         '200':
           description: The updated MedicalInformationFormForAirTravelGradeRule
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalInformationFormForAirTravelGradeRule'
+              $ref: '#/components/schemas/MedicalInformationFormForAirTravelGradeRuleCreate'
       responses:
         '200':
           description: The updated MedicalInformationFormForAirTravelGradeRule
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalInformationFormForAirTravelGrade'
+              $ref: '#/components/schemas/MedicalInformationFormForAirTravelGradeCreate'
       responses:
         '200':
           description: The newly created MedicalInformationFormForAirTravelGrade
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalInformationFormForAirTravelGrade'
+              $ref: '#/components/schemas/MedicalInformationFormForAirTravelGradePatch'
       responses:
         '200':
           description: The updated MedicalInformationFormForAirTravelGrade
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalInformationFormForAirTravelGrade'
+              $ref: '#/components/schemas/MedicalInformationFormForAirTravelGradeCreate'
       responses:
         '200':
           description: The updated MedicalInformationFormForAirTravelGrade
@@ -1113,7 +1113,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalInformationFormForAirTravel'
+              $ref: '#/components/schemas/MedicalInformationFormForAirTravelCreate'
       responses:
         '200':
           description: The newly created MedicalInformationFormForAirTravel
@@ -1197,7 +1197,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalInformationFormForAirTravel'
+              $ref: '#/components/schemas/MedicalInformationFormForAirTravelPatch'
       responses:
         '200':
           description: The updated MedicalInformationFormForAirTravel
@@ -1244,7 +1244,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalInformationFormForAirTravel'
+              $ref: '#/components/schemas/MedicalInformationFormForAirTravelCreate'
       responses:
         '200':
           description: The updated MedicalInformationFormForAirTravel
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -1662,6 +1662,135 @@ components:
       - postalAddressAsFullText
       - postcode
       description: Attending physician (MEDIF Part 2 author).
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Attending physician name.
+        specialty:
+          type: string
+          description: Physician specialty (free text).
+        role:
+          type: string
+          enum:
+          - general-practitioner
+          - cardiologist
+          - respirologist
+          - obstetrician
+          - oncologist
+          - travel-medicine-physician
+          - aeromedical-physician
+          - discharge-coordinator
+          - other
+          - ''
+          description: 'Role classification: general-practitioner, cardiologist, etc.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number.
+        clinicName:
+          type: string
+          description: Clinic or hospital name.
+        email:
+          type: string
+          description: Email address.
+        phone:
+          type: string
+          description: Phone number including international dialling code.
+        postalAddressAsFullText:
+          type: string
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country of practice as ISO 3166-1 alpha-2.
+        postcode:
+          type: string
+          description: Postal code of the clinic.
+      required:
+      - name
+      - specialty
+      - role
+      - registrationBody
+      - registrationNumber
+      - clinicName
+      - email
+      - phone
+      - postalAddressAsFullText
+      - postcode
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Attending physician name.
+        specialty:
+          type: string
+          description: Physician specialty (free text).
+        role:
+          type: string
+          enum:
+          - general-practitioner
+          - cardiologist
+          - respirologist
+          - obstetrician
+          - oncologist
+          - travel-medicine-physician
+          - aeromedical-physician
+          - discharge-coordinator
+          - other
+          - ''
+          description: 'Role classification: general-practitioner, cardiologist, etc.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number.
+        clinicName:
+          type: string
+          description: Clinic or hospital name.
+        email:
+          type: string
+          description: Email address.
+        phone:
+          type: string
+          description: Phone number including international dialling code.
+        postalAddressAsFullText:
+          type: string
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country of practice as ISO 3166-1 alpha-2.
+        postcode:
+          type: string
+          description: Postal code of the clinic.
     MedicalInformationFormForAirTravel:
       type: object
       properties:
@@ -2331,6 +2460,661 @@ components:
       - additionalNotes
       description: 'One MEDIF row per submission: passenger identity, trip details, attending-physician
         clinical evaluation, and requested in-flight accommodations for an airline medical-desk decision.'
+    MedicalInformationFormForAirTravelCreate:
+      type: object
+      description: Writable fields to create or replace a MedicalInformationFormForAirTravel (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the passenger (MEDIF subject).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the attending physician (Part 2 author).
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - reviewed
+          - cleared
+          - declined
+          - urgent
+          description: 'Lifecycle status: draft, submitted, reviewed, cleared, declined, or urgent.'
+        submitterName:
+          type: string
+          description: Name of the person submitting Part 1.
+        submitterRole:
+          type: string
+          enum:
+          - passenger
+          - agent
+          - clinician
+          - family-member
+          - ''
+          description: 'Role of the submitter: passenger, agent, clinician, or family-member.'
+        submitterEmail:
+          type: string
+          description: Email address of the submitter.
+        submitterPhone:
+          type: string
+          description: Phone of the submitter.
+        submitterOrganisation:
+          type: string
+          description: Organisation submitting on behalf of the passenger (e.g. accessible-travel agent).
+        airlineBookingReference:
+          type: string
+          maxLength: 20
+          description: Airline booking reference (PNR).
+        airlineIataCode:
+          type: string
+          maxLength: 2
+          description: Airline two-letter IATA code (e.g. EK, BA, QR).
+        airlineName:
+          type: string
+          description: Airline full name.
+        outboundFlightNumber:
+          type: string
+          maxLength: 10
+          description: Outbound flight number including airline prefix.
+        outboundDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Outbound flight date.
+        outboundOriginIata:
+          type: string
+          maxLength: 3
+          description: Outbound origin airport IATA code.
+        outboundDestinationIata:
+          type: string
+          maxLength: 3
+          description: Outbound destination airport IATA code.
+        returnFlightNumber:
+          type: string
+          maxLength: 10
+          description: Return flight number if applicable.
+        returnDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Return flight date if applicable.
+        cabinClass:
+          type: string
+          enum:
+          - economy
+          - premium-economy
+          - business
+          - first
+          - ''
+          description: 'Cabin class: economy, premium-economy, business, or first.'
+        sectorDurationMinutes:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Longest sector duration in minutes (drives oxygen battery planning).
+        transitAirportsIata:
+          type: string
+          description: Comma-separated transit airport IATA codes.
+        specialAssistanceCodes:
+          type: string
+          description: Comma-separated IATA SSR codes requested (e.g. WCHR,OXYG,MEDA).
+        reasonEquipment:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Reason: passenger requires in-flight medical equipment.'
+        reasonRecentAcuteEvent:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Reason: passenger had a recent acute medical event (surgery, MI, stroke, fracture).'
+        reasonUnstableCondition:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Reason: passenger has an unstable chronic condition.'
+        reasonCommunicableDisease:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Reason: passenger has a communicable disease.'
+        reasonPregnancy:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Reason: passenger is pregnant beyond carrier threshold.'
+        reasonMobilityEscort:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Reason: passenger requires mobility assistance or an escort.'
+        reasonPsychiatric:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Reason: passenger has a recent psychiatric event requiring clearance.'
+        primaryDiagnosis:
+          type: string
+          description: Primary diagnosis text.
+        icd10Codes:
+          type: string
+          description: Comma-separated ICD-10 codes.
+        diagnosisDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the primary diagnosis was established.
+        currentTreatment:
+          type: string
+          description: Current treatment summary.
+        lastAdmissionDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of most recent hospital admission, if any.
+        lastDischargeDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of most recent hospital discharge, if any.
+        lastSpecialistReviewDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of most recent specialist review.
+        restingSystolicBp:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Resting systolic blood pressure in mmHg.
+        restingDiastolicBp:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Resting diastolic blood pressure in mmHg.
+        restingHeartRate:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Resting heart rate in beats per minute.
+        nyhaClass:
+          type: string
+          enum:
+          - I
+          - II
+          - III
+          - IV
+          - ''
+          description: New York Heart Association functional class I-IV.
+        recentMiDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of most recent myocardial infarction, if any.
+        recentStentDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of most recent coronary stent, if any.
+        onAnticoagulant:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the passenger is on anticoagulant therapy.
+        pacemakerOrIcd:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Implanted pacemaker or ICD present.
+        exerciseToleranceMetres:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Exercise tolerance on flat ground in metres before symptoms.
+        unstableAngina:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Current unstable angina present.
+        restingSpo2Percent:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Resting oxygen saturation on room air as a percentage.
+        predictedInflightSpo2Percent:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Predicted in-flight oxygen saturation as a percentage.
+        hypoxicChallengeResult:
+          type: string
+          enum:
+          - pass
+          - borderline
+          - fail
+          - not-performed
+          - ''
+          description: 'Hypoxic challenge test result: pass, borderline, fail, or not-performed.'
+        recentPneumothoraxDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of most recent pneumothorax, if any (gas-expansion risk).
+        asthmaSeverity:
+          type: string
+          enum:
+          - none
+          - mild-controlled
+          - moderate
+          - severe-uncontrolled
+          - ''
+          description: 'Asthma severity: none, mild-controlled, moderate, or severe-uncontrolled.'
+        copdSeverity:
+          type: string
+          enum:
+          - none
+          - mild
+          - moderate
+          - severe
+          - ''
+          description: 'COPD severity: none, mild, moderate, or severe.'
+        cpapOrBipapUse:
+          type: string
+          enum:
+          - none
+          - cpap
+          - bipap
+          - both
+          - ''
+          description: 'CPAP or BiPAP use at home: none, cpap, bipap, or both.'
+        recentPulmonaryEmbolismDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of most recent pulmonary embolism, if any.
+        lastSurgeryDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of most recent surgery, if any.
+        lastSurgerySite:
+          type: string
+          description: Anatomical site of the most recent surgery.
+        cabinGasRisk:
+          type: string
+          enum:
+          - none
+          - intra-ocular-gas
+          - intra-cranial-gas
+          - intra-abdominal-gas
+          - plaster-cast
+          - pneumothorax
+          - other
+          - ''
+          description: 'Trapped gas risk category for cabin pressure: intra-ocular-gas, intra-cranial-gas,
+            intra-abdominal-gas, plaster-cast, pneumothorax, other, or none.'
+        recentFractureCast:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Recent fracture with plaster cast in situ.
+        recentDvtDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of most recent deep vein thrombosis, if any.
+        scubaDivingWithin24h:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Scuba diving within 24 hours of departure (decompression risk).
+        recentStrokeDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of most recent stroke, if any.
+        isPregnant:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the passenger is currently pregnant.
+        gestationWeeks:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Current gestation in completed weeks, if pregnant.
+        pregnancyType:
+          type: string
+          enum:
+          - singleton
+          - twins
+          - multiple
+          - ''
+          description: 'Pregnancy type: singleton, twins, or multiple.'
+        pregnancyComplications:
+          type: string
+          description: Free-text pregnancy complications.
+        expectedDeliveryDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Expected delivery date.
+        obstetricianContact:
+          type: string
+          description: Obstetrician name and contact details.
+        communicableDiseaseStatus:
+          type: string
+          enum:
+          - none
+          - infectious
+          - convalescent
+          - cleared
+          - ''
+          description: 'Communicable disease status: none, infectious, convalescent, or cleared.'
+        lastSymptomDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of last symptoms of a communicable disease.
+        isolationRequired:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether isolation precautions are required.
+        vaccinationStatus:
+          type: string
+          description: Vaccination status summary.
+        currentAntimicrobials:
+          type: string
+          description: Current antimicrobial therapy summary.
+        requiresSupplementalOxygen:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether supplemental oxygen is required in-flight.
+        oxygenFlowRateLpm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Supplemental oxygen flow rate in litres per minute.
+        oxygenDuration:
+          type: string
+          enum:
+          - continuous
+          - as-required
+          - on-exertion
+          - sleep-only
+          - ''
+          description: 'Oxygen requirement duration: continuous, as-required, on-exertion, or sleep-only.'
+        requiresPoc:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a portable oxygen concentrator is required.
+        pocMakeModel:
+          type: string
+          description: Make and model of the portable oxygen concentrator.
+        pocBatteryHours:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Total battery duration in hours (must exceed sector duration + 50%).
+        requiresStretcher:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a stretcher is required (sector-specific approval).
+        requiresIncubator:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether an infant incubator is required.
+        requiresIvPump:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether an IV pump is required in cabin.
+        requiresMedicalEscort:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a medical escort accompanies the passenger.
+        requiresExtraSeat:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether an extra seat is required for medical reasons.
+        requiresAccessibleLavatory:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether an accessible lavatory or aisle wheelchair is required.
+        wheelchairType:
+          type: string
+          enum:
+          - none
+          - WCHR
+          - WCHS
+          - WCHC
+          - ''
+          description: 'Wheelchair assistance level: WCHR (ramp), WCHS (steps), WCHC (cabin), or none.'
+        accompanyingCarer:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a non-medical carer accompanies the passenger.
+        regularMedications:
+          type: string
+          description: Regular medications carried in cabin.
+        controlledDrugs:
+          type: string
+          description: Controlled drugs carried in cabin (with customs documentation).
+        dangerousGoodsBatteryDeclaration:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a dangerous-goods battery declaration is required.
+        sharpsInCabin:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether syringes or sharps are carried in cabin.
+        refrigeratedMedication:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether refrigerated medication is carried.
+        customsDocumentationAvailable:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether customs documentation for medications is available.
+        haemoglobinGPerL:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Haemoglobin in grams per litre (drives severe-anaemia rule).
+        physicianDeclaration:
+          type: string
+          enum:
+          - fit
+          - fit-with-conditions
+          - unfit
+          - unable-to-determine
+          - ''
+          description: 'Attending physician declaration: fit, fit-with-conditions, unfit, or unable-to-determine.'
+        physicianSignatureName:
+          type: string
+          description: Physician name as printed on the signature.
+        physicianSignatureDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the physician signed the form.
+        validUntilDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the MEDIF expires (typically signature date + 10 to 14 days).
+        additionalNotes:
+          type: string
+          description: Free-text additional notes for the airline medical desk.
+      required:
+      - patientId
+      - status
+      - submitterName
+      - submitterRole
+      - submitterEmail
+      - submitterPhone
+      - submitterOrganisation
+      - airlineBookingReference
+      - airlineIataCode
+      - airlineName
+      - outboundFlightNumber
+      - outboundOriginIata
+      - outboundDestinationIata
+      - returnFlightNumber
+      - cabinClass
+      - transitAirportsIata
+      - specialAssistanceCodes
+      - reasonEquipment
+      - reasonRecentAcuteEvent
+      - reasonUnstableCondition
+      - reasonCommunicableDisease
+      - reasonPregnancy
+      - reasonMobilityEscort
+      - reasonPsychiatric
+      - primaryDiagnosis
+      - icd10Codes
+      - currentTreatment
+      - nyhaClass
+      - onAnticoagulant
+      - pacemakerOrIcd
+      - unstableAngina
+      - hypoxicChallengeResult
+      - asthmaSeverity
+      - copdSeverity
+      - cpapOrBipapUse
+      - lastSurgerySite
+      - cabinGasRisk
+      - recentFractureCast
+      - scubaDivingWithin24h
+      - isPregnant
+      - pregnancyType
+      - pregnancyComplications
+      - obstetricianContact
+      - communicableDiseaseStatus
+      - isolationRequired
+      - vaccinationStatus
+      - currentAntimicrobials
+      - requiresSupplementalOxygen
+      - oxygenDuration
+      - requiresPoc
+      - pocMakeModel
+      - requiresStretcher
+      - requiresIncubator
+      - requiresIvPump
+      - requiresMedicalEscort
+      - requiresExtraSeat
+      - requiresAccessibleLavatory
+      - wheelchairType
+      - accompanyingCarer
+      - regularMedications
+      - controlledDrugs
+      - dangerousGoodsBatteryDeclaration
+      - sharpsInCabin
+      - refrigeratedMedication
+      - customsDocumentationAvailable
+      - physicianDeclaration
+      - physicianSignatureName
+      - additionalNotes
     MedicalInformationFormForAirTravelGrade:
       type: object
       properties:
@@ -2407,6 +3191,68 @@ components:
       - gradedAt
       description: Computed and signed-off MEDIF result. Stores both the engine-computed fitness-to-fly
         band and the physician-final band with an override reason.
+    MedicalInformationFormForAirTravelGradeCreate:
+      type: object
+      description: Writable fields to create or replace a MedicalInformationFormForAirTravelGrade (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        medicalInformationFormForAirTravelId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent MEDIF assessment (unique, 1:1).
+        computedFitnessBand:
+          type: string
+          enum:
+          - fit
+          - fit-with-conditions
+          - requires-review
+          - unfit-to-fly
+          - ''
+          description: Fitness-to-fly band computed by the engine.
+        finalFitnessBand:
+          type: string
+          enum:
+          - fit
+          - fit-with-conditions
+          - requires-review
+          - unfit-to-fly
+          - ''
+          description: Fitness-to-fly band signed off by the attending physician.
+        overrideReason:
+          type: string
+          maxLength: 500
+          description: Reason the physician set final differently from computed (mandatory when they differ).
+        deskRecommendation:
+          type: string
+          maxLength: 500
+          description: Recommendation for the airline medical desk (free text).
+        physicianNotes:
+          type: string
+          description: Free-text physician summary notes.
+        validUntil:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the MEDIF expires.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of physician electronic signature.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
+      required:
+      - medicalInformationFormForAirTravelId
+      - computedFitnessBand
+      - finalFitnessBand
+      - overrideReason
+      - deskRecommendation
+      - physicianNotes
+      - gradedAt
     MedicalInformationFormForAirTravelGradeFlag:
       type: object
       properties:
@@ -2479,6 +3325,169 @@ components:
       - suggestedAction
       description: Safety-critical flags that fire independently of the fitness-to-fly band, with priority
         and a suggested action for the airline medical desk.
+    MedicalInformationFormForAirTravelGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a MedicalInformationFormForAirTravelGradeFlag
+        (server-managed id, created_at, and updated_at omitted).
+      properties:
+        medicalInformationFormForAirTravelGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade row.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-CARDIAC-ACUTE-MI-7D).
+        category:
+          type: string
+          enum:
+          - cardiac-acute
+          - pulmonary-acute
+          - gas-expansion
+          - severe-anaemia
+          - severe-hypoxia
+          - late-pregnancy
+          - communicable
+          - high-flow-oxygen
+          - stretcher-required
+          - incubator-required
+          - battery-device
+          - psychiatric
+          - cognitive
+          - pediatric
+          - mobility
+          - other
+          - ''
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, or high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested airline-desk action (e.g. "request medical-desk reissue", "arrange dangerous-goods
+            clearance").
+      required:
+      - medicalInformationFormForAirTravelGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    MedicalInformationFormForAirTravelGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a MedicalInformationFormForAirTravelGradeFlag (omitted
+        fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        medicalInformationFormForAirTravelGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade row.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-CARDIAC-ACUTE-MI-7D).
+        category:
+          type: string
+          enum:
+          - cardiac-acute
+          - pulmonary-acute
+          - gas-expansion
+          - severe-anaemia
+          - severe-hypoxia
+          - late-pregnancy
+          - communicable
+          - high-flow-oxygen
+          - stretcher-required
+          - incubator-required
+          - battery-device
+          - psychiatric
+          - cognitive
+          - pediatric
+          - mobility
+          - other
+          - ''
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, or high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested airline-desk action (e.g. "request medical-desk reissue", "arrange dangerous-goods
+            clearance").
+    MedicalInformationFormForAirTravelGradePatch:
+      type: object
+      description: Partial merge-patch fields for a MedicalInformationFormForAirTravelGrade (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        medicalInformationFormForAirTravelId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent MEDIF assessment (unique, 1:1).
+        computedFitnessBand:
+          type: string
+          enum:
+          - fit
+          - fit-with-conditions
+          - requires-review
+          - unfit-to-fly
+          - ''
+          description: Fitness-to-fly band computed by the engine.
+        finalFitnessBand:
+          type: string
+          enum:
+          - fit
+          - fit-with-conditions
+          - requires-review
+          - unfit-to-fly
+          - ''
+          description: Fitness-to-fly band signed off by the attending physician.
+        overrideReason:
+          type: string
+          maxLength: 500
+          description: Reason the physician set final differently from computed (mandatory when they differ).
+        deskRecommendation:
+          type: string
+          maxLength: 500
+          description: Recommendation for the airline medical desk (free text).
+        physicianNotes:
+          type: string
+          description: Free-text physician summary notes.
+        validUntil:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the MEDIF expires.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of physician electronic signature.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
     MedicalInformationFormForAirTravelGradeRule:
       type: object
       properties:
@@ -2545,6 +3554,689 @@ components:
       - description
       description: Audit trail of every fitness-to-fly rule that fired for this MEDIF, including the contributing
         instrument and resulting band.
+    MedicalInformationFormForAirTravelGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a MedicalInformationFormForAirTravelGradeRule
+        (server-managed id, created_at, and updated_at omitted).
+      properties:
+        medicalInformationFormForAirTravelGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade row.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-PNEUMOTHORAX-14D-01).
+        instrument:
+          type: string
+          enum:
+          - cardiovascular
+          - respiratory
+          - recent-event
+          - pregnancy
+          - communicable
+          - equipment
+          - haematology
+          - gas-expansion
+          - composite
+          - ''
+          description: 'Source instrument: cardiovascular, respiratory, recent-event, pregnancy, communicable,
+            equipment, haematology, gas-expansion, or composite.'
+        fitnessBand:
+          type: string
+          enum:
+          - fit
+          - fit-with-conditions
+          - requires-review
+          - unfit-to-fly
+          - ''
+          description: Fitness band contributed by this rule.
+        category:
+          type: string
+          maxLength: 50
+          description: Body-system or risk category (e.g. cardiac, pulmonary).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - medicalInformationFormForAirTravelGradeId
+      - ruleId
+      - instrument
+      - fitnessBand
+      - category
+      - description
+    MedicalInformationFormForAirTravelGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a MedicalInformationFormForAirTravelGradeRule (omitted
+        fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        medicalInformationFormForAirTravelGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade row.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-PNEUMOTHORAX-14D-01).
+        instrument:
+          type: string
+          enum:
+          - cardiovascular
+          - respiratory
+          - recent-event
+          - pregnancy
+          - communicable
+          - equipment
+          - haematology
+          - gas-expansion
+          - composite
+          - ''
+          description: 'Source instrument: cardiovascular, respiratory, recent-event, pregnancy, communicable,
+            equipment, haematology, gas-expansion, or composite.'
+        fitnessBand:
+          type: string
+          enum:
+          - fit
+          - fit-with-conditions
+          - requires-review
+          - unfit-to-fly
+          - ''
+          description: Fitness band contributed by this rule.
+        category:
+          type: string
+          maxLength: 50
+          description: Body-system or risk category (e.g. cardiac, pulmonary).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    MedicalInformationFormForAirTravelPatch:
+      type: object
+      description: Partial merge-patch fields for a MedicalInformationFormForAirTravel (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the passenger (MEDIF subject).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the attending physician (Part 2 author).
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - reviewed
+          - cleared
+          - declined
+          - urgent
+          description: 'Lifecycle status: draft, submitted, reviewed, cleared, declined, or urgent.'
+        submitterName:
+          type: string
+          description: Name of the person submitting Part 1.
+        submitterRole:
+          type: string
+          enum:
+          - passenger
+          - agent
+          - clinician
+          - family-member
+          - ''
+          description: 'Role of the submitter: passenger, agent, clinician, or family-member.'
+        submitterEmail:
+          type: string
+          description: Email address of the submitter.
+        submitterPhone:
+          type: string
+          description: Phone of the submitter.
+        submitterOrganisation:
+          type: string
+          description: Organisation submitting on behalf of the passenger (e.g. accessible-travel agent).
+        airlineBookingReference:
+          type: string
+          maxLength: 20
+          description: Airline booking reference (PNR).
+        airlineIataCode:
+          type: string
+          maxLength: 2
+          description: Airline two-letter IATA code (e.g. EK, BA, QR).
+        airlineName:
+          type: string
+          description: Airline full name.
+        outboundFlightNumber:
+          type: string
+          maxLength: 10
+          description: Outbound flight number including airline prefix.
+        outboundDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Outbound flight date.
+        outboundOriginIata:
+          type: string
+          maxLength: 3
+          description: Outbound origin airport IATA code.
+        outboundDestinationIata:
+          type: string
+          maxLength: 3
+          description: Outbound destination airport IATA code.
+        returnFlightNumber:
+          type: string
+          maxLength: 10
+          description: Return flight number if applicable.
+        returnDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Return flight date if applicable.
+        cabinClass:
+          type: string
+          enum:
+          - economy
+          - premium-economy
+          - business
+          - first
+          - ''
+          description: 'Cabin class: economy, premium-economy, business, or first.'
+        sectorDurationMinutes:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Longest sector duration in minutes (drives oxygen battery planning).
+        transitAirportsIata:
+          type: string
+          description: Comma-separated transit airport IATA codes.
+        specialAssistanceCodes:
+          type: string
+          description: Comma-separated IATA SSR codes requested (e.g. WCHR,OXYG,MEDA).
+        reasonEquipment:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Reason: passenger requires in-flight medical equipment.'
+        reasonRecentAcuteEvent:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Reason: passenger had a recent acute medical event (surgery, MI, stroke, fracture).'
+        reasonUnstableCondition:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Reason: passenger has an unstable chronic condition.'
+        reasonCommunicableDisease:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Reason: passenger has a communicable disease.'
+        reasonPregnancy:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Reason: passenger is pregnant beyond carrier threshold.'
+        reasonMobilityEscort:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Reason: passenger requires mobility assistance or an escort.'
+        reasonPsychiatric:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Reason: passenger has a recent psychiatric event requiring clearance.'
+        primaryDiagnosis:
+          type: string
+          description: Primary diagnosis text.
+        icd10Codes:
+          type: string
+          description: Comma-separated ICD-10 codes.
+        diagnosisDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the primary diagnosis was established.
+        currentTreatment:
+          type: string
+          description: Current treatment summary.
+        lastAdmissionDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of most recent hospital admission, if any.
+        lastDischargeDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of most recent hospital discharge, if any.
+        lastSpecialistReviewDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of most recent specialist review.
+        restingSystolicBp:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Resting systolic blood pressure in mmHg.
+        restingDiastolicBp:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Resting diastolic blood pressure in mmHg.
+        restingHeartRate:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Resting heart rate in beats per minute.
+        nyhaClass:
+          type: string
+          enum:
+          - I
+          - II
+          - III
+          - IV
+          - ''
+          description: New York Heart Association functional class I-IV.
+        recentMiDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of most recent myocardial infarction, if any.
+        recentStentDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of most recent coronary stent, if any.
+        onAnticoagulant:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the passenger is on anticoagulant therapy.
+        pacemakerOrIcd:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Implanted pacemaker or ICD present.
+        exerciseToleranceMetres:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Exercise tolerance on flat ground in metres before symptoms.
+        unstableAngina:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Current unstable angina present.
+        restingSpo2Percent:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Resting oxygen saturation on room air as a percentage.
+        predictedInflightSpo2Percent:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Predicted in-flight oxygen saturation as a percentage.
+        hypoxicChallengeResult:
+          type: string
+          enum:
+          - pass
+          - borderline
+          - fail
+          - not-performed
+          - ''
+          description: 'Hypoxic challenge test result: pass, borderline, fail, or not-performed.'
+        recentPneumothoraxDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of most recent pneumothorax, if any (gas-expansion risk).
+        asthmaSeverity:
+          type: string
+          enum:
+          - none
+          - mild-controlled
+          - moderate
+          - severe-uncontrolled
+          - ''
+          description: 'Asthma severity: none, mild-controlled, moderate, or severe-uncontrolled.'
+        copdSeverity:
+          type: string
+          enum:
+          - none
+          - mild
+          - moderate
+          - severe
+          - ''
+          description: 'COPD severity: none, mild, moderate, or severe.'
+        cpapOrBipapUse:
+          type: string
+          enum:
+          - none
+          - cpap
+          - bipap
+          - both
+          - ''
+          description: 'CPAP or BiPAP use at home: none, cpap, bipap, or both.'
+        recentPulmonaryEmbolismDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of most recent pulmonary embolism, if any.
+        lastSurgeryDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of most recent surgery, if any.
+        lastSurgerySite:
+          type: string
+          description: Anatomical site of the most recent surgery.
+        cabinGasRisk:
+          type: string
+          enum:
+          - none
+          - intra-ocular-gas
+          - intra-cranial-gas
+          - intra-abdominal-gas
+          - plaster-cast
+          - pneumothorax
+          - other
+          - ''
+          description: 'Trapped gas risk category for cabin pressure: intra-ocular-gas, intra-cranial-gas,
+            intra-abdominal-gas, plaster-cast, pneumothorax, other, or none.'
+        recentFractureCast:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Recent fracture with plaster cast in situ.
+        recentDvtDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of most recent deep vein thrombosis, if any.
+        scubaDivingWithin24h:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Scuba diving within 24 hours of departure (decompression risk).
+        recentStrokeDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of most recent stroke, if any.
+        isPregnant:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the passenger is currently pregnant.
+        gestationWeeks:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Current gestation in completed weeks, if pregnant.
+        pregnancyType:
+          type: string
+          enum:
+          - singleton
+          - twins
+          - multiple
+          - ''
+          description: 'Pregnancy type: singleton, twins, or multiple.'
+        pregnancyComplications:
+          type: string
+          description: Free-text pregnancy complications.
+        expectedDeliveryDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Expected delivery date.
+        obstetricianContact:
+          type: string
+          description: Obstetrician name and contact details.
+        communicableDiseaseStatus:
+          type: string
+          enum:
+          - none
+          - infectious
+          - convalescent
+          - cleared
+          - ''
+          description: 'Communicable disease status: none, infectious, convalescent, or cleared.'
+        lastSymptomDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of last symptoms of a communicable disease.
+        isolationRequired:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether isolation precautions are required.
+        vaccinationStatus:
+          type: string
+          description: Vaccination status summary.
+        currentAntimicrobials:
+          type: string
+          description: Current antimicrobial therapy summary.
+        requiresSupplementalOxygen:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether supplemental oxygen is required in-flight.
+        oxygenFlowRateLpm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Supplemental oxygen flow rate in litres per minute.
+        oxygenDuration:
+          type: string
+          enum:
+          - continuous
+          - as-required
+          - on-exertion
+          - sleep-only
+          - ''
+          description: 'Oxygen requirement duration: continuous, as-required, on-exertion, or sleep-only.'
+        requiresPoc:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a portable oxygen concentrator is required.
+        pocMakeModel:
+          type: string
+          description: Make and model of the portable oxygen concentrator.
+        pocBatteryHours:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Total battery duration in hours (must exceed sector duration + 50%).
+        requiresStretcher:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a stretcher is required (sector-specific approval).
+        requiresIncubator:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether an infant incubator is required.
+        requiresIvPump:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether an IV pump is required in cabin.
+        requiresMedicalEscort:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a medical escort accompanies the passenger.
+        requiresExtraSeat:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether an extra seat is required for medical reasons.
+        requiresAccessibleLavatory:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether an accessible lavatory or aisle wheelchair is required.
+        wheelchairType:
+          type: string
+          enum:
+          - none
+          - WCHR
+          - WCHS
+          - WCHC
+          - ''
+          description: 'Wheelchair assistance level: WCHR (ramp), WCHS (steps), WCHC (cabin), or none.'
+        accompanyingCarer:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a non-medical carer accompanies the passenger.
+        regularMedications:
+          type: string
+          description: Regular medications carried in cabin.
+        controlledDrugs:
+          type: string
+          description: Controlled drugs carried in cabin (with customs documentation).
+        dangerousGoodsBatteryDeclaration:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a dangerous-goods battery declaration is required.
+        sharpsInCabin:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether syringes or sharps are carried in cabin.
+        refrigeratedMedication:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether refrigerated medication is carried.
+        customsDocumentationAvailable:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether customs documentation for medications is available.
+        haemoglobinGPerL:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Haemoglobin in grams per litre (drives severe-anaemia rule).
+        physicianDeclaration:
+          type: string
+          enum:
+          - fit
+          - fit-with-conditions
+          - unfit
+          - unable-to-determine
+          - ''
+          description: 'Attending physician declaration: fit, fit-with-conditions, unfit, or unable-to-determine.'
+        physicianSignatureName:
+          type: string
+          description: Physician name as printed on the signature.
+        physicianSignatureDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the physician signed the form.
+        validUntilDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the MEDIF expires (typically signature date + 10 to 14 days).
+        additionalNotes:
+          type: string
+          description: Free-text additional notes for the airline medical desk.
     Patient:
       type: object
       properties:
@@ -2650,6 +4342,178 @@ components:
       - emergencyContactRelationship
       - emergencyContactPhone
       description: Passenger (MEDIF subject) demographic and identity information.
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Passenger full legal name as on travel document.
+        birthDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of birth.
+        sexAtBirth:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex at birth: female, male, intersex, or unknown.'
+        nationalityAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Nationality as ISO 3166-1 alpha-2 country code.
+        passportNumber:
+          type: string
+          description: Passport number used for the booking.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, if applicable.
+        nationalHealthId:
+          type: string
+          description: National health identifier other than UK NHS, if applicable.
+        email:
+          type: string
+          description: Email address.
+        phone:
+          type: string
+          description: Phone number including international dialling code.
+        postalAddressAsFullText:
+          type: string
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country of residence as ISO 3166-1 alpha-2.
+        postcode:
+          type: string
+          description: Postal code of residence.
+        emergencyContactName:
+          type: string
+          description: Emergency contact name.
+        emergencyContactRelationship:
+          type: string
+          description: Emergency contact relationship to the passenger.
+        emergencyContactPhone:
+          type: string
+          description: Emergency contact phone number.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body weight in kilograms (for stretcher / seat planning).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body height in centimetres.
+      required:
+      - name
+      - sexAtBirth
+      - passportNumber
+      - nationalHealthId
+      - email
+      - phone
+      - postalAddressAsFullText
+      - postcode
+      - emergencyContactName
+      - emergencyContactRelationship
+      - emergencyContactPhone
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Passenger full legal name as on travel document.
+        birthDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of birth.
+        sexAtBirth:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex at birth: female, male, intersex, or unknown.'
+        nationalityAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Nationality as ISO 3166-1 alpha-2 country code.
+        passportNumber:
+          type: string
+          description: Passport number used for the booking.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, if applicable.
+        nationalHealthId:
+          type: string
+          description: National health identifier other than UK NHS, if applicable.
+        email:
+          type: string
+          description: Email address.
+        phone:
+          type: string
+          description: Phone number including international dialling code.
+        postalAddressAsFullText:
+          type: string
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country of residence as ISO 3166-1 alpha-2.
+        postcode:
+          type: string
+          description: Postal code of residence.
+        emergencyContactName:
+          type: string
+          description: Emergency contact name.
+        emergencyContactRelationship:
+          type: string
+          description: Emergency contact relationship to the passenger.
+        emergencyContactPhone:
+          type: string
+          description: Emergency contact phone number.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body weight in kilograms (for stretcher / seat planning).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body height in centimetres.
     Problem:
       type: object
       description: RFC 9457 problem details

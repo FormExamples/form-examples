@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentFamilyPedigree"
+              $ref: "#/components/schemas/AssessmentFamilyPedigreeCreate"
       responses:
         "200":
           description: The newly created AssessmentFamilyPedigree
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentFamilyPedigree"
+              $ref: "#/components/schemas/AssessmentFamilyPedigreePatch"
       responses:
         "200":
           description: The updated AssessmentFamilyPedigree
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentFamilyPedigree"
+              $ref: "#/components/schemas/AssessmentFamilyPedigreeCreate"
       responses:
         "200":
           description: The updated AssessmentFamilyPedigree
@@ -360,3 +360,98 @@ components:
         - pedigree_notes
         - three_generation_pedigree_drawn
       description: "Family pedigree section: family structure, consanguinity, and adoption status. One-to-one child of assessment."
+    AssessmentFamilyPedigreeCreate:
+      type: object
+      description: Writable fields to create or replace a AssessmentFamilyPedigree (server-managed id, created_at, and updated_at omitted).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        total_first_degree_relatives:
+          type: [integer, 'null']
+          format: int32
+          description: Number of first-degree relatives (parents, siblings, children).
+        total_second_degree_relatives:
+          type: [integer, 'null']
+          format: int32
+          description: Number of second-degree relatives (grandparents, aunts, uncles, nieces, nephews).
+        consanguinity_in_family:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether consanguinity (blood relatives marrying) exists in the family: yes, no, or empty string."
+        consanguinity_details:
+          type: string
+          description: Details of consanguineous relationships.
+        adoption_status:
+          type: string
+          enum:
+            - not-adopted
+            - adopted-known-history
+            - adopted-unknown-history
+            - ""
+          description: "Adoption status: not-adopted, adopted-known-history, adopted-unknown-history, or empty string."
+        pedigree_notes:
+          type: string
+          description: Free-text notes about the family pedigree.
+        three_generation_pedigree_drawn:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether a three-generation pedigree has been drawn: yes, no, or empty string."
+      required:
+        - assessment_id
+        - consanguinity_in_family
+        - consanguinity_details
+        - adoption_status
+        - pedigree_notes
+        - three_generation_pedigree_drawn
+    AssessmentFamilyPedigreePatch:
+      type: object
+      description: Partial merge-patch fields for a AssessmentFamilyPedigree (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        total_first_degree_relatives:
+          type: [integer, 'null']
+          format: int32
+          description: Number of first-degree relatives (parents, siblings, children).
+        total_second_degree_relatives:
+          type: [integer, 'null']
+          format: int32
+          description: Number of second-degree relatives (grandparents, aunts, uncles, nieces, nephews).
+        consanguinity_in_family:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether consanguinity (blood relatives marrying) exists in the family: yes, no, or empty string."
+        consanguinity_details:
+          type: string
+          description: Details of consanguineous relationships.
+        adoption_status:
+          type: string
+          enum:
+            - not-adopted
+            - adopted-known-history
+            - adopted-unknown-history
+            - ""
+          description: "Adoption status: not-adopted, adopted-known-history, adopted-unknown-history, or empty string."
+        pedigree_notes:
+          type: string
+          description: Free-text notes about the family pedigree.
+        three_generation_pedigree_drawn:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether a three-generation pedigree has been drawn: yes, no, or empty string."

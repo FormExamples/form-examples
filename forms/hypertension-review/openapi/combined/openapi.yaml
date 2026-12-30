@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HypertensionReviewGradeFlag'
+              $ref: '#/components/schemas/HypertensionReviewGradeFlagCreate'
       responses:
         '200':
           description: The newly created HypertensionReviewGradeFlag
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HypertensionReviewGradeFlag'
+              $ref: '#/components/schemas/HypertensionReviewGradeFlagPatch'
       responses:
         '200':
           description: The updated HypertensionReviewGradeFlag
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HypertensionReviewGradeFlag'
+              $ref: '#/components/schemas/HypertensionReviewGradeFlagCreate'
       responses:
         '200':
           description: The updated HypertensionReviewGradeFlag
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HypertensionReviewGradeRule'
+              $ref: '#/components/schemas/HypertensionReviewGradeRuleCreate'
       responses:
         '200':
           description: The newly created HypertensionReviewGradeRule
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HypertensionReviewGradeRule'
+              $ref: '#/components/schemas/HypertensionReviewGradeRulePatch'
       responses:
         '200':
           description: The updated HypertensionReviewGradeRule
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HypertensionReviewGradeRule'
+              $ref: '#/components/schemas/HypertensionReviewGradeRuleCreate'
       responses:
         '200':
           description: The updated HypertensionReviewGradeRule
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HypertensionReviewGrade'
+              $ref: '#/components/schemas/HypertensionReviewGradeCreate'
       responses:
         '200':
           description: The newly created HypertensionReviewGrade
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HypertensionReviewGrade'
+              $ref: '#/components/schemas/HypertensionReviewGradePatch'
       responses:
         '200':
           description: The updated HypertensionReviewGrade
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HypertensionReviewGrade'
+              $ref: '#/components/schemas/HypertensionReviewGradeCreate'
       responses:
         '200':
           description: The updated HypertensionReviewGrade
@@ -1113,7 +1113,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HypertensionReview'
+              $ref: '#/components/schemas/HypertensionReviewCreate'
       responses:
         '200':
           description: The newly created HypertensionReview
@@ -1197,7 +1197,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HypertensionReview'
+              $ref: '#/components/schemas/HypertensionReviewPatch'
       responses:
         '200':
           description: The updated HypertensionReview
@@ -1244,7 +1244,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HypertensionReview'
+              $ref: '#/components/schemas/HypertensionReviewCreate'
       responses:
         '200':
           description: The updated HypertensionReview
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -1653,6 +1653,121 @@ components:
       - registrationNumber
       description: Clinician identifying information for the clinician who conducted the hypertension
         annual review.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Clinician full name as recorded in the rota.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - gp
+          - practice-nurse
+          - pharmacist
+          - other
+          - ''
+          description: 'Primary clinical role of the reviewer: gp, practice-nurse, pharmacist, or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Clinician full name as recorded in the rota.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - gp
+          - practice-nurse
+          - pharmacist
+          - other
+          - ''
+          description: 'Primary clinical role of the reviewer: gp, practice-nurse, pharmacist, or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
     HypertensionReview:
       type: object
       properties:
@@ -1932,6 +2047,268 @@ components:
         medication and adherence, cardiovascular risk, annual bloods, urine ACR, lifestyle, and complications.
         The computed control classification, completeness grade, fired rules, and flags live in child
         tables.'
+    HypertensionReviewCreate:
+      type: object
+      description: Writable fields to create or replace a HypertensionReview (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient this review documents (restrict delete).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the reviewing clinician (restrict delete); optional.
+        clinicianRole:
+          type: string
+          enum:
+          - gp
+          - practice-nurse
+          - pharmacist
+          - other
+          - ''
+          description: 'Reviewing clinician role: gp, practice-nurse, pharmacist, or other.'
+        reviewedAt:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the annual review was conducted.
+        practiceSite:
+          type: string
+          maxLength: 200
+          description: Practice or site where the review was conducted.
+        patientIdentifier:
+          type: string
+          maxLength: 100
+          description: NHS number or local patient identifier as recorded on the review.
+        ageBand:
+          type: string
+          enum:
+          - 18-39
+          - 40-59
+          - 60-79
+          - '>=80'
+          - ''
+          description: 'Adult age band that drives the blood-pressure target: 18-39, 40-59, 60-79, or
+            >=80 (>=80 relaxes the clinic target to 150/90).'
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Patient sex: female, male, intersex, or unknown.'
+        ethnicity:
+          type: string
+          enum:
+          - white
+          - black-african-caribbean
+          - south-asian
+          - mixed
+          - other
+          - ''
+          description: 'Patient ethnicity: white, black-african-caribbean, south-asian, mixed, or other.'
+        diagnosisDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of hypertension diagnosis.
+        type2Diabetes:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has type 2 diabetes (yes/no); a blood-pressure target driver.
+        chronicKidneyDisease:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has chronic kidney disease (yes/no); with diabetes or ACR >=
+            70 it tightens the target to 130/80.
+        establishedCvd:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has established cardiovascular disease (yes/no).
+        atrialFibrillation:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has atrial fibrillation (yes/no).
+        clinicSystolic:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Clinic systolic blood pressure in mmHg (best of repeated seated readings).
+        clinicDiastolic:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Clinic diastolic blood pressure in mmHg (best of repeated seated readings).
+        homeSystolic:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Home/ambulatory (HBPM/ABPM) daytime-average systolic blood pressure in mmHg.
+        homeDiastolic:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Home/ambulatory (HBPM/ABPM) daytime-average diastolic blood pressure in mmHg.
+        monitoringMethod:
+          type: string
+          enum:
+          - clinic-only
+          - hbpm
+          - abpm
+          - ''
+          description: 'Blood-pressure monitoring method: clinic-only, hbpm (home), or abpm (ambulatory).'
+        posturalDrop:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a symptomatic postural systolic fall >= 20 mmHg is present (yes/no).
+        antihypertensiveAgents:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Count of current antihypertensive agents.
+        adherence:
+          type: string
+          enum:
+          - good
+          - partial
+          - poor
+          - ''
+          description: 'Self-reported medication adherence: good, partial, or poor.'
+        sideEffects:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether troublesome medication side effects are present (yes/no).
+        qriskPercent:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: QRISK 10-year cardiovascular risk as a percentage.
+        smokingStatus:
+          type: string
+          enum:
+          - never
+          - ex
+          - current
+          - ''
+          description: 'Smoking status: never, ex, or current.'
+        statinTherapy:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient is on a statin (yes/no).
+        bmi:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index in kg/m^2.
+        lifestyleAdvice:
+          type: string
+          description: Free-text record of lifestyle advice given (diet, exercise, alcohol, salt, smoking
+            cessation).
+        serumCreatinine:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Serum creatinine in micromol/L (U&E).
+        egfr:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Estimated glomerular filtration rate in mL/min/1.73m^2 (U&E).
+        serumPotassium:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Serum potassium in mmol/L (U&E).
+        hba1c:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: HbA1c in mmol/mol (glycaemic control).
+        totalCholesterol:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Total cholesterol in mmol/L (lipids).
+        hdlCholesterol:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: HDL cholesterol in mmol/L (lipids).
+        urineAcr:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Urine albumin:creatinine ratio in mg/mmol.
+        complications:
+          type: string
+          description: Free-text record of hypertension-related complications or target-organ damage.
+        reviewContext:
+          type: string
+          description: Optional free-text review context or narrative shown in the summary.
+      required:
+      - patientId
+      - clinicianRole
+      - practiceSite
+      - patientIdentifier
+      - ageBand
+      - sex
+      - ethnicity
+      - type2Diabetes
+      - chronicKidneyDisease
+      - establishedCvd
+      - atrialFibrillation
+      - monitoringMethod
+      - posturalDrop
+      - adherence
+      - sideEffects
+      - smokingStatus
+      - statinTherapy
+      - lifestyleAdvice
+      - complications
+      - reviewContext
     HypertensionReviewGrade:
       type: object
       properties:
@@ -2032,6 +2409,91 @@ components:
       description: 'Computed control-classification and completeness grading result for a hypertension
         annual review: control status, hypertension stage, review status, the primary reading source,
         the selected blood-pressure target and its driving group. 1:1 with the parent review.'
+    HypertensionReviewGradeCreate:
+      type: object
+      description: Writable fields to create or replace a HypertensionReviewGrade (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        hypertensionReviewId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent hypertension review (unique, 1:1).
+        controlStatus:
+          type: string
+          enum:
+          - controlled
+          - uncontrolled
+          - severe-uncontrolled
+          - ''
+          description: 'Blood-pressure control class against the target: controlled, uncontrolled, or
+            severe-uncontrolled.'
+        hypertensionStage:
+          type: string
+          enum:
+          - none
+          - stage-1
+          - stage-2
+          - stage-3-severe
+          - ''
+          description: 'Hypertension stage from the raw readings: none, stage-1, stage-2, or stage-3-severe.'
+        reviewStatus:
+          type: string
+          enum:
+          - complete
+          - partial
+          - incomplete
+          - ''
+          description: 'Review completeness: complete, partial, or incomplete.'
+        primarySource:
+          type: string
+          enum:
+          - home
+          - clinic
+          - none
+          - ''
+          description: 'Primary reading source used for control classification: home (if present) else
+            clinic, or none.'
+        targetGroup:
+          type: string
+          maxLength: 50
+          description: Label of the comorbidity/age group that selected the tightest applicable target
+            (e.g. default, over-80, ckd-tight).
+        clinicTargetSystolic:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Selected clinic systolic target in mmHg.
+        clinicTargetDiastolic:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Selected clinic diastolic target in mmHg.
+        homeTargetSystolic:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Selected home/ambulatory systolic target in mmHg (5 mmHg below the clinic target).
+        homeTargetDiastolic:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Selected home/ambulatory diastolic target in mmHg (5 mmHg below the clinic target).
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+      required:
+      - hypertensionReviewId
+      - controlStatus
+      - hypertensionStage
+      - reviewStatus
+      - primarySource
+      - targetGroup
+      - gradedAt
     HypertensionReviewGradeFlag:
       type: object
       properties:
@@ -2098,6 +2560,180 @@ components:
       - suggestedAction
       description: Flags that fire independently of the control class and completeness status, with priority
         and a suggested action for the clinician or governance team.
+    HypertensionReviewGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a HypertensionReviewGradeFlag (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        hypertensionReviewGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-SEVERE-HYPERTENSION-001).
+        category:
+          type: string
+          enum:
+          - severe-hypertension
+          - uncontrolled-bp
+          - missing-bloods
+          - missing-acr
+          - high-cv-risk-untreated
+          - adherence-concern
+          - postural-drop
+          - incomplete
+          - other
+          - ''
+          description: 'Flag category: severe-hypertension, uncontrolled-bp, missing-bloods, missing-acr,
+            high-cv-risk-untreated, adherence-concern, postural-drop, incomplete, or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical or governance action (e.g. "arrange same-day assessment", "step
+            up antihypertensive medication").
+      required:
+      - hypertensionReviewGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    HypertensionReviewGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a HypertensionReviewGradeFlag (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        hypertensionReviewGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-SEVERE-HYPERTENSION-001).
+        category:
+          type: string
+          enum:
+          - severe-hypertension
+          - uncontrolled-bp
+          - missing-bloods
+          - missing-acr
+          - high-cv-risk-untreated
+          - adherence-concern
+          - postural-drop
+          - incomplete
+          - other
+          - ''
+          description: 'Flag category: severe-hypertension, uncontrolled-bp, missing-bloods, missing-acr,
+            high-cv-risk-untreated, adherence-concern, postural-drop, incomplete, or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical or governance action (e.g. "arrange same-day assessment", "step
+            up antihypertensive medication").
+    HypertensionReviewGradePatch:
+      type: object
+      description: Partial merge-patch fields for a HypertensionReviewGrade (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        hypertensionReviewId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent hypertension review (unique, 1:1).
+        controlStatus:
+          type: string
+          enum:
+          - controlled
+          - uncontrolled
+          - severe-uncontrolled
+          - ''
+          description: 'Blood-pressure control class against the target: controlled, uncontrolled, or
+            severe-uncontrolled.'
+        hypertensionStage:
+          type: string
+          enum:
+          - none
+          - stage-1
+          - stage-2
+          - stage-3-severe
+          - ''
+          description: 'Hypertension stage from the raw readings: none, stage-1, stage-2, or stage-3-severe.'
+        reviewStatus:
+          type: string
+          enum:
+          - complete
+          - partial
+          - incomplete
+          - ''
+          description: 'Review completeness: complete, partial, or incomplete.'
+        primarySource:
+          type: string
+          enum:
+          - home
+          - clinic
+          - none
+          - ''
+          description: 'Primary reading source used for control classification: home (if present) else
+            clinic, or none.'
+        targetGroup:
+          type: string
+          maxLength: 50
+          description: Label of the comorbidity/age group that selected the tightest applicable target
+            (e.g. default, over-80, ckd-tight).
+        clinicTargetSystolic:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Selected clinic systolic target in mmHg.
+        clinicTargetDiastolic:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Selected clinic diastolic target in mmHg.
+        homeTargetSystolic:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Selected home/ambulatory systolic target in mmHg (5 mmHg below the clinic target).
+        homeTargetDiastolic:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Selected home/ambulatory diastolic target in mmHg (5 mmHg below the clinic target).
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
     HypertensionReviewGradeRule:
       type: object
       properties:
@@ -2148,6 +2784,313 @@ components:
       - description
       description: 'Audit trail of every classification or completeness rule that fired during grading:
         section, category, and description.'
+    HypertensionReviewGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a HypertensionReviewGradeRule (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        hypertensionReviewGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-TARGET-CKD-TIGHT-01).
+        section:
+          type: string
+          enum:
+          - target
+          - control
+          - stage
+          - completeness
+          - ''
+          description: 'Section the rule concerns: target, control, stage, or completeness.'
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. target-selection, control-classification, staging, required-component).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - hypertensionReviewGradeId
+      - ruleId
+      - section
+      - category
+      - description
+    HypertensionReviewGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a HypertensionReviewGradeRule (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        hypertensionReviewGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-TARGET-CKD-TIGHT-01).
+        section:
+          type: string
+          enum:
+          - target
+          - control
+          - stage
+          - completeness
+          - ''
+          description: 'Section the rule concerns: target, control, stage, or completeness.'
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. target-selection, control-classification, staging, required-component).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    HypertensionReviewPatch:
+      type: object
+      description: Partial merge-patch fields for a HypertensionReview (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient this review documents (restrict delete).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the reviewing clinician (restrict delete); optional.
+        clinicianRole:
+          type: string
+          enum:
+          - gp
+          - practice-nurse
+          - pharmacist
+          - other
+          - ''
+          description: 'Reviewing clinician role: gp, practice-nurse, pharmacist, or other.'
+        reviewedAt:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the annual review was conducted.
+        practiceSite:
+          type: string
+          maxLength: 200
+          description: Practice or site where the review was conducted.
+        patientIdentifier:
+          type: string
+          maxLength: 100
+          description: NHS number or local patient identifier as recorded on the review.
+        ageBand:
+          type: string
+          enum:
+          - 18-39
+          - 40-59
+          - 60-79
+          - '>=80'
+          - ''
+          description: 'Adult age band that drives the blood-pressure target: 18-39, 40-59, 60-79, or
+            >=80 (>=80 relaxes the clinic target to 150/90).'
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Patient sex: female, male, intersex, or unknown.'
+        ethnicity:
+          type: string
+          enum:
+          - white
+          - black-african-caribbean
+          - south-asian
+          - mixed
+          - other
+          - ''
+          description: 'Patient ethnicity: white, black-african-caribbean, south-asian, mixed, or other.'
+        diagnosisDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of hypertension diagnosis.
+        type2Diabetes:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has type 2 diabetes (yes/no); a blood-pressure target driver.
+        chronicKidneyDisease:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has chronic kidney disease (yes/no); with diabetes or ACR >=
+            70 it tightens the target to 130/80.
+        establishedCvd:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has established cardiovascular disease (yes/no).
+        atrialFibrillation:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has atrial fibrillation (yes/no).
+        clinicSystolic:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Clinic systolic blood pressure in mmHg (best of repeated seated readings).
+        clinicDiastolic:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Clinic diastolic blood pressure in mmHg (best of repeated seated readings).
+        homeSystolic:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Home/ambulatory (HBPM/ABPM) daytime-average systolic blood pressure in mmHg.
+        homeDiastolic:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Home/ambulatory (HBPM/ABPM) daytime-average diastolic blood pressure in mmHg.
+        monitoringMethod:
+          type: string
+          enum:
+          - clinic-only
+          - hbpm
+          - abpm
+          - ''
+          description: 'Blood-pressure monitoring method: clinic-only, hbpm (home), or abpm (ambulatory).'
+        posturalDrop:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a symptomatic postural systolic fall >= 20 mmHg is present (yes/no).
+        antihypertensiveAgents:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Count of current antihypertensive agents.
+        adherence:
+          type: string
+          enum:
+          - good
+          - partial
+          - poor
+          - ''
+          description: 'Self-reported medication adherence: good, partial, or poor.'
+        sideEffects:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether troublesome medication side effects are present (yes/no).
+        qriskPercent:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: QRISK 10-year cardiovascular risk as a percentage.
+        smokingStatus:
+          type: string
+          enum:
+          - never
+          - ex
+          - current
+          - ''
+          description: 'Smoking status: never, ex, or current.'
+        statinTherapy:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient is on a statin (yes/no).
+        bmi:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index in kg/m^2.
+        lifestyleAdvice:
+          type: string
+          description: Free-text record of lifestyle advice given (diet, exercise, alcohol, salt, smoking
+            cessation).
+        serumCreatinine:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Serum creatinine in micromol/L (U&E).
+        egfr:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Estimated glomerular filtration rate in mL/min/1.73m^2 (U&E).
+        serumPotassium:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Serum potassium in mmol/L (U&E).
+        hba1c:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: HbA1c in mmol/mol (glycaemic control).
+        totalCholesterol:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Total cholesterol in mmol/L (lipids).
+        hdlCholesterol:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: HDL cholesterol in mmol/L (lipids).
+        urineAcr:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Urine albumin:creatinine ratio in mg/mmol.
+        complications:
+          type: string
+          description: Free-text record of hypertension-related complications or target-organ damage.
+        reviewContext:
+          type: string
+          description: Optional free-text review context or narrative shown in the summary.
     Patient:
       type: object
       properties:
@@ -2247,6 +3190,173 @@ components:
       - sex
       - allergiesSummary
       description: Patient demographic information used by the hypertension annual-review record.
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
+      required:
+      - name
+      - birthDate
+      - sex
+      - allergiesSummary
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
     Problem:
       type: object
       description: RFC 9457 problem details

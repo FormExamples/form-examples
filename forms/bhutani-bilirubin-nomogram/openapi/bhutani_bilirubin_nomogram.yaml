@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/BhutaniBilirubinNomogram"
+              $ref: "#/components/schemas/BhutaniBilirubinNomogramCreate"
       responses:
         "200":
           description: The newly created BhutaniBilirubinNomogram
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/BhutaniBilirubinNomogram"
+              $ref: "#/components/schemas/BhutaniBilirubinNomogramPatch"
       responses:
         "200":
           description: The updated BhutaniBilirubinNomogram
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/BhutaniBilirubinNomogram"
+              $ref: "#/components/schemas/BhutaniBilirubinNomogramCreate"
       responses:
         "200":
           description: The updated BhutaniBilirubinNomogram
@@ -444,3 +444,258 @@ components:
         - early_onset_under_24h
         - clinical_note
       description: "Main Bhutani bilirubin nomogram assessment record: assessment context, infant identification, measurement inputs (age in hours, total serum bilirubin, measurement method, gestational age), and neonatal hyperbilirubinaemia risk factors."
+    BhutaniBilirubinNomogramCreate:
+      type: object
+      description: Writable fields to create or replace a BhutaniBilirubinNomogram (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the infant being assessed (delete restricted).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the assessing clinician (optional; delete restricted).
+        clinician_name:
+          type: string
+          maxLength: 255
+          description: Name of the assessing clinician as recorded on the assessment.
+        clinician_role:
+          type: string
+          enum:
+            - midwife
+            - neonatal-nurse
+            - paediatrician
+            - other
+            - ""
+          description: "Role of the assessing clinician: midwife, neonatal-nurse, paediatrician, or other."
+        assessed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time the assessment was performed.
+        care_setting:
+          type: string
+          enum:
+            - postnatal-ward
+            - neonatal-unit
+            - midwife-led-unit
+            - community
+            - other
+            - ""
+          description: "Care setting: postnatal-ward, neonatal-unit, midwife-led-unit, community, or other."
+        infant_identifier:
+          type: string
+          maxLength: 100
+          description: Local infant identifier as recorded on the assessment.
+        sex:
+          type: string
+          enum:
+            - female
+            - male
+            - intersex
+            - unknown
+            - ""
+          description: "Infant sex recorded for the assessment: female, male, intersex, or unknown."
+        born_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time of birth; used with assessed_at to derive age in hours.
+        gestational_age_weeks:
+          type: [number, 'null']
+          format: double
+          description: Gestational age at birth in completed weeks; selects the gestation-specific threshold curve.
+        age_hours:
+          type: [number, 'null']
+          format: double
+          description: Age at measurement in hours; the nomogram x-axis (may be derived from born_at and assessed_at or entered directly).
+        total_serum_bilirubin_umol_l:
+          type: [number, 'null']
+          format: double
+          description: Measured total serum bilirubin (TSB) in micromoles per litre (umol/L); the nomogram y-axis.
+        measurement_method:
+          type: string
+          enum:
+            - serum
+            - transcutaneous
+            - ""
+          description: "Bilirubin measurement method: serum or transcutaneous."
+        preterm_under_38:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Risk factor (yes/no): gestational age below 38 weeks."
+        previous_sibling_jaundice:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Risk factor (yes/no): previous sibling required phototherapy or had neonatal jaundice."
+        exclusive_breastfeeding:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Risk factor (yes/no): infant is exclusively breastfed."
+        bruising:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Risk factor (yes/no): significant bruising or cephalohaematoma."
+        blood_group_incompatibility:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Risk factor (yes/no): ABO or Rhesus incompatibility, or positive direct antiglobulin test (DAT)."
+        early_onset_under_24h:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Risk factor (yes/no): jaundice onset before 24 hours of age."
+        clinical_note:
+          type: string
+          description: Free-text clinical note recorded with the assessment.
+      required:
+        - patient_id
+        - clinician_name
+        - clinician_role
+        - care_setting
+        - infant_identifier
+        - sex
+        - measurement_method
+        - preterm_under_38
+        - previous_sibling_jaundice
+        - exclusive_breastfeeding
+        - bruising
+        - blood_group_incompatibility
+        - early_onset_under_24h
+        - clinical_note
+    BhutaniBilirubinNomogramPatch:
+      type: object
+      description: Partial merge-patch fields for a BhutaniBilirubinNomogram (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the infant being assessed (delete restricted).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the assessing clinician (optional; delete restricted).
+        clinician_name:
+          type: string
+          maxLength: 255
+          description: Name of the assessing clinician as recorded on the assessment.
+        clinician_role:
+          type: string
+          enum:
+            - midwife
+            - neonatal-nurse
+            - paediatrician
+            - other
+            - ""
+          description: "Role of the assessing clinician: midwife, neonatal-nurse, paediatrician, or other."
+        assessed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time the assessment was performed.
+        care_setting:
+          type: string
+          enum:
+            - postnatal-ward
+            - neonatal-unit
+            - midwife-led-unit
+            - community
+            - other
+            - ""
+          description: "Care setting: postnatal-ward, neonatal-unit, midwife-led-unit, community, or other."
+        infant_identifier:
+          type: string
+          maxLength: 100
+          description: Local infant identifier as recorded on the assessment.
+        sex:
+          type: string
+          enum:
+            - female
+            - male
+            - intersex
+            - unknown
+            - ""
+          description: "Infant sex recorded for the assessment: female, male, intersex, or unknown."
+        born_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time of birth; used with assessed_at to derive age in hours.
+        gestational_age_weeks:
+          type: [number, 'null']
+          format: double
+          description: Gestational age at birth in completed weeks; selects the gestation-specific threshold curve.
+        age_hours:
+          type: [number, 'null']
+          format: double
+          description: Age at measurement in hours; the nomogram x-axis (may be derived from born_at and assessed_at or entered directly).
+        total_serum_bilirubin_umol_l:
+          type: [number, 'null']
+          format: double
+          description: Measured total serum bilirubin (TSB) in micromoles per litre (umol/L); the nomogram y-axis.
+        measurement_method:
+          type: string
+          enum:
+            - serum
+            - transcutaneous
+            - ""
+          description: "Bilirubin measurement method: serum or transcutaneous."
+        preterm_under_38:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Risk factor (yes/no): gestational age below 38 weeks."
+        previous_sibling_jaundice:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Risk factor (yes/no): previous sibling required phototherapy or had neonatal jaundice."
+        exclusive_breastfeeding:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Risk factor (yes/no): infant is exclusively breastfed."
+        bruising:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Risk factor (yes/no): significant bruising or cephalohaematoma."
+        blood_group_incompatibility:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Risk factor (yes/no): ABO or Rhesus incompatibility, or positive direct antiglobulin test (DAT)."
+        early_onset_under_24h:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Risk factor (yes/no): jaundice onset before 24 hours of age."
+        clinical_note:
+          type: string
+          description: Free-text clinical note recorded with the assessment.

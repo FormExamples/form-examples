@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/WhoSurgicalSafetyChecklist"
+              $ref: "#/components/schemas/WhoSurgicalSafetyChecklistCreate"
       responses:
         "200":
           description: The newly created WhoSurgicalSafetyChecklist
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/WhoSurgicalSafetyChecklist"
+              $ref: "#/components/schemas/WhoSurgicalSafetyChecklistPatch"
       responses:
         "200":
           description: The updated WhoSurgicalSafetyChecklist
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/WhoSurgicalSafetyChecklist"
+              $ref: "#/components/schemas/WhoSurgicalSafetyChecklistCreate"
       responses:
         "200":
           description: The updated WhoSurgicalSafetyChecklist
@@ -584,3 +584,521 @@ components:
         - sign_out_equipment_problems
         - sign_out_recovery_concerns
       description: WHO Surgical Safety Checklist case record. One row per surgical case, holding all items of the three phases (Sign In, Time Out, Sign Out) and the case identification.
+    WhoSurgicalSafetyChecklistCreate:
+      type: object
+      description: Writable fields to create or replace a WhoSurgicalSafetyChecklist (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient receiving the procedure.
+        surgeon_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the lead surgeon for this case.
+        anaesthetist_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the lead anaesthetist for this case.
+        lead_nurse_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the lead (circulating) nurse for this case.
+        status:
+          type: string
+          enum:
+            - not-started
+            - sign-in-complete
+            - time-out-complete
+            - sign-out-complete
+            - completed
+            - abandoned
+          description: "Overall checklist lifecycle status. One of: not-started, sign-in-complete, time-out-complete, sign-out-complete, completed, abandoned."
+        site_name:
+          type: string
+          maxLength: 255
+          description: Operating facility or hospital site name.
+        operating_room:
+          type: string
+          maxLength: 50
+          description: Operating-room identifier (number, letter, or name).
+        case_date:
+          type: [string, 'null']
+          format: date
+          description: Date of the surgical procedure.
+        case_start_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp of wheels-in or induction.
+        case_end_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp of wheels-out from the operating room.
+        planned_procedure:
+          type: string
+          maxLength: 500
+          description: Description of the planned surgical procedure.
+        surgical_specialty:
+          type: string
+          maxLength: 100
+          description: Surgical specialty responsible for the procedure.
+        urgency:
+          type: string
+          enum:
+            - elective
+            - urgent
+            - emergency
+            - immediate
+            - ""
+          description: "Procedure urgency (NCEPOD). One of: elective, urgent, emergency, immediate."
+        laterality:
+          type: string
+          enum:
+            - left
+            - right
+            - bilateral
+            - midline
+            - na
+            - ""
+          description: "Side of the body. One of: left, right, bilateral, midline, na."
+        is_paediatric:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the patient is paediatric (drives the 7 ml/kg blood-loss threshold).
+        abandoned_reason:
+          type: string
+          maxLength: 500
+          description: Free-text reason when the case is abandoned before sign-out.
+        sign_in_identity_site_procedure_consent:
+          type: string
+          enum:
+            - "yes"
+            - ""
+          description: "Sign In #1: patient has confirmed identity, site, procedure, and consent."
+        sign_in_site_marked:
+          type: string
+          enum:
+            - "yes"
+            - not-applicable
+            - ""
+          description: "Sign In #2: surgical site marked. One of: yes, not-applicable."
+        sign_in_anaesthesia_check_complete:
+          type: string
+          enum:
+            - "yes"
+            - ""
+          description: "Sign In #3: anaesthesia machine and medication check complete."
+        sign_in_pulse_oximeter_on_patient:
+          type: string
+          enum:
+            - "yes"
+            - ""
+          description: "Sign In #4: pulse oximeter on the patient and functioning."
+        sign_in_known_allergy:
+          type: string
+          enum:
+            - "no"
+            - "yes"
+            - ""
+          description: "Sign In #5: known allergy. One of: no, yes."
+        sign_in_known_allergy_detail:
+          type: string
+          maxLength: 500
+          description: "Sign In #5: free-text description of known allergies."
+        sign_in_difficult_airway_aspiration_risk:
+          type: string
+          enum:
+            - "no"
+            - yes-equipment-available
+            - ""
+          description: "Sign In #6: difficult airway or aspiration risk. One of: no, yes-equipment-available."
+        sign_in_blood_loss_risk:
+          type: string
+          enum:
+            - "no"
+            - yes-two-ivs-and-fluids-planned
+            - ""
+          description: "Sign In #7: risk of >500 ml (7 ml/kg in children) blood loss. One of: no, yes-two-ivs-and-fluids-planned."
+        sign_in_coordinator_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the clinician who signed off the Sign In phase.
+        sign_in_completed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp when Sign In phase was signed off.
+        time_out_team_introductions_confirmed:
+          type: string
+          enum:
+            - "yes"
+            - ""
+          description: "Time Out #1: all team members have introduced themselves by name and role."
+        time_out_patient_procedure_incision_confirmed:
+          type: string
+          enum:
+            - "yes"
+            - ""
+          description: "Time Out #2: patient name, procedure, and incision site confirmed."
+        time_out_antibiotic_prophylaxis_within_60min:
+          type: string
+          enum:
+            - "yes"
+            - not-applicable
+            - ""
+          description: "Time Out #3: antibiotic prophylaxis given within the last 60 minutes. One of: yes, not-applicable."
+        time_out_surgeon_critical_steps:
+          type: string
+          maxLength: 1000
+          description: "Time Out #4 (surgeon): critical or non-routine steps."
+        time_out_surgeon_case_duration_minutes:
+          type: [integer, 'null']
+          format: int32
+          description: "Time Out #5 (surgeon): anticipated case duration in minutes."
+        time_out_surgeon_anticipated_blood_loss_ml:
+          type: [integer, 'null']
+          format: int32
+          description: "Time Out #6 (surgeon): anticipated blood loss in millilitres."
+        time_out_anaesthetist_patient_concerns:
+          type: string
+          maxLength: 1000
+          description: "Time Out #7 (anaesthetist): patient-specific concerns."
+        time_out_nursing_sterility_confirmed:
+          type: string
+          enum:
+            - "yes"
+            - ""
+          description: "Time Out #8 (nursing): sterility (including indicator results) confirmed."
+        time_out_nursing_equipment_concerns:
+          type: string
+          maxLength: 1000
+          description: "Time Out #9 (nursing): equipment issues or concerns."
+        time_out_essential_imaging_displayed:
+          type: string
+          enum:
+            - "yes"
+            - not-applicable
+            - ""
+          description: "Time Out #10: essential imaging displayed. One of: yes, not-applicable."
+        time_out_coordinator_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the clinician who signed off the Time Out phase.
+        time_out_completed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp when Time Out phase was signed off.
+        sign_out_procedure_name_confirmed:
+          type: string
+          enum:
+            - "yes"
+            - ""
+          description: "Sign Out #1: name of the procedure recorded confirmed by the nurse."
+        sign_out_counts_confirmed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Sign Out #2: instrument, sponge, and needle counts confirmed. One of: yes, no."
+        sign_out_specimens_labelled:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - not-applicable
+            - ""
+          description: "Sign Out #3: specimen labelling (read aloud, including patient name) confirmed. One of: yes, no, not-applicable."
+        sign_out_equipment_problems:
+          type: string
+          maxLength: 1000
+          description: "Sign Out #4: equipment problems to be addressed."
+        sign_out_recovery_concerns:
+          type: string
+          maxLength: 1000
+          description: "Sign Out #5: key concerns for recovery and management of this patient."
+        sign_out_coordinator_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the clinician who signed off the Sign Out phase.
+        sign_out_completed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp when Sign Out phase was signed off.
+      required:
+        - patient_id
+        - status
+        - site_name
+        - operating_room
+        - planned_procedure
+        - surgical_specialty
+        - urgency
+        - laterality
+        - is_paediatric
+        - abandoned_reason
+        - sign_in_identity_site_procedure_consent
+        - sign_in_site_marked
+        - sign_in_anaesthesia_check_complete
+        - sign_in_pulse_oximeter_on_patient
+        - sign_in_known_allergy
+        - sign_in_known_allergy_detail
+        - sign_in_difficult_airway_aspiration_risk
+        - sign_in_blood_loss_risk
+        - time_out_team_introductions_confirmed
+        - time_out_patient_procedure_incision_confirmed
+        - time_out_antibiotic_prophylaxis_within_60min
+        - time_out_surgeon_critical_steps
+        - time_out_anaesthetist_patient_concerns
+        - time_out_nursing_sterility_confirmed
+        - time_out_nursing_equipment_concerns
+        - time_out_essential_imaging_displayed
+        - sign_out_procedure_name_confirmed
+        - sign_out_counts_confirmed
+        - sign_out_specimens_labelled
+        - sign_out_equipment_problems
+        - sign_out_recovery_concerns
+    WhoSurgicalSafetyChecklistPatch:
+      type: object
+      description: Partial merge-patch fields for a WhoSurgicalSafetyChecklist (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient receiving the procedure.
+        surgeon_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the lead surgeon for this case.
+        anaesthetist_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the lead anaesthetist for this case.
+        lead_nurse_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the lead (circulating) nurse for this case.
+        status:
+          type: string
+          enum:
+            - not-started
+            - sign-in-complete
+            - time-out-complete
+            - sign-out-complete
+            - completed
+            - abandoned
+          description: "Overall checklist lifecycle status. One of: not-started, sign-in-complete, time-out-complete, sign-out-complete, completed, abandoned."
+        site_name:
+          type: string
+          maxLength: 255
+          description: Operating facility or hospital site name.
+        operating_room:
+          type: string
+          maxLength: 50
+          description: Operating-room identifier (number, letter, or name).
+        case_date:
+          type: [string, 'null']
+          format: date
+          description: Date of the surgical procedure.
+        case_start_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp of wheels-in or induction.
+        case_end_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp of wheels-out from the operating room.
+        planned_procedure:
+          type: string
+          maxLength: 500
+          description: Description of the planned surgical procedure.
+        surgical_specialty:
+          type: string
+          maxLength: 100
+          description: Surgical specialty responsible for the procedure.
+        urgency:
+          type: string
+          enum:
+            - elective
+            - urgent
+            - emergency
+            - immediate
+            - ""
+          description: "Procedure urgency (NCEPOD). One of: elective, urgent, emergency, immediate."
+        laterality:
+          type: string
+          enum:
+            - left
+            - right
+            - bilateral
+            - midline
+            - na
+            - ""
+          description: "Side of the body. One of: left, right, bilateral, midline, na."
+        is_paediatric:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the patient is paediatric (drives the 7 ml/kg blood-loss threshold).
+        abandoned_reason:
+          type: string
+          maxLength: 500
+          description: Free-text reason when the case is abandoned before sign-out.
+        sign_in_identity_site_procedure_consent:
+          type: string
+          enum:
+            - "yes"
+            - ""
+          description: "Sign In #1: patient has confirmed identity, site, procedure, and consent."
+        sign_in_site_marked:
+          type: string
+          enum:
+            - "yes"
+            - not-applicable
+            - ""
+          description: "Sign In #2: surgical site marked. One of: yes, not-applicable."
+        sign_in_anaesthesia_check_complete:
+          type: string
+          enum:
+            - "yes"
+            - ""
+          description: "Sign In #3: anaesthesia machine and medication check complete."
+        sign_in_pulse_oximeter_on_patient:
+          type: string
+          enum:
+            - "yes"
+            - ""
+          description: "Sign In #4: pulse oximeter on the patient and functioning."
+        sign_in_known_allergy:
+          type: string
+          enum:
+            - "no"
+            - "yes"
+            - ""
+          description: "Sign In #5: known allergy. One of: no, yes."
+        sign_in_known_allergy_detail:
+          type: string
+          maxLength: 500
+          description: "Sign In #5: free-text description of known allergies."
+        sign_in_difficult_airway_aspiration_risk:
+          type: string
+          enum:
+            - "no"
+            - yes-equipment-available
+            - ""
+          description: "Sign In #6: difficult airway or aspiration risk. One of: no, yes-equipment-available."
+        sign_in_blood_loss_risk:
+          type: string
+          enum:
+            - "no"
+            - yes-two-ivs-and-fluids-planned
+            - ""
+          description: "Sign In #7: risk of >500 ml (7 ml/kg in children) blood loss. One of: no, yes-two-ivs-and-fluids-planned."
+        sign_in_coordinator_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the clinician who signed off the Sign In phase.
+        sign_in_completed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp when Sign In phase was signed off.
+        time_out_team_introductions_confirmed:
+          type: string
+          enum:
+            - "yes"
+            - ""
+          description: "Time Out #1: all team members have introduced themselves by name and role."
+        time_out_patient_procedure_incision_confirmed:
+          type: string
+          enum:
+            - "yes"
+            - ""
+          description: "Time Out #2: patient name, procedure, and incision site confirmed."
+        time_out_antibiotic_prophylaxis_within_60min:
+          type: string
+          enum:
+            - "yes"
+            - not-applicable
+            - ""
+          description: "Time Out #3: antibiotic prophylaxis given within the last 60 minutes. One of: yes, not-applicable."
+        time_out_surgeon_critical_steps:
+          type: string
+          maxLength: 1000
+          description: "Time Out #4 (surgeon): critical or non-routine steps."
+        time_out_surgeon_case_duration_minutes:
+          type: [integer, 'null']
+          format: int32
+          description: "Time Out #5 (surgeon): anticipated case duration in minutes."
+        time_out_surgeon_anticipated_blood_loss_ml:
+          type: [integer, 'null']
+          format: int32
+          description: "Time Out #6 (surgeon): anticipated blood loss in millilitres."
+        time_out_anaesthetist_patient_concerns:
+          type: string
+          maxLength: 1000
+          description: "Time Out #7 (anaesthetist): patient-specific concerns."
+        time_out_nursing_sterility_confirmed:
+          type: string
+          enum:
+            - "yes"
+            - ""
+          description: "Time Out #8 (nursing): sterility (including indicator results) confirmed."
+        time_out_nursing_equipment_concerns:
+          type: string
+          maxLength: 1000
+          description: "Time Out #9 (nursing): equipment issues or concerns."
+        time_out_essential_imaging_displayed:
+          type: string
+          enum:
+            - "yes"
+            - not-applicable
+            - ""
+          description: "Time Out #10: essential imaging displayed. One of: yes, not-applicable."
+        time_out_coordinator_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the clinician who signed off the Time Out phase.
+        time_out_completed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp when Time Out phase was signed off.
+        sign_out_procedure_name_confirmed:
+          type: string
+          enum:
+            - "yes"
+            - ""
+          description: "Sign Out #1: name of the procedure recorded confirmed by the nurse."
+        sign_out_counts_confirmed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Sign Out #2: instrument, sponge, and needle counts confirmed. One of: yes, no."
+        sign_out_specimens_labelled:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - not-applicable
+            - ""
+          description: "Sign Out #3: specimen labelling (read aloud, including patient name) confirmed. One of: yes, no, not-applicable."
+        sign_out_equipment_problems:
+          type: string
+          maxLength: 1000
+          description: "Sign Out #4: equipment problems to be addressed."
+        sign_out_recovery_concerns:
+          type: string
+          maxLength: 1000
+          description: "Sign Out #5: key concerns for recovery and management of this patient."
+        sign_out_coordinator_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the clinician who signed off the Sign Out phase.
+        sign_out_completed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp when Sign Out phase was signed off.

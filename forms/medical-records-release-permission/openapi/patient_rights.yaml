@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PatientRights"
+              $ref: "#/components/schemas/PatientRightsCreate"
       responses:
         "200":
           description: The newly created PatientRights
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PatientRights"
+              $ref: "#/components/schemas/PatientRightsPatch"
       responses:
         "200":
           description: The updated PatientRights
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PatientRights"
+              $ref: "#/components/schemas/PatientRightsCreate"
       responses:
         "200":
           description: The updated PatientRights
@@ -343,3 +343,66 @@ components:
         - acknowledged_no_charge_for_access
         - acknowledged_data_protection
       description: Patient acknowledgements of rights regarding records release. One-to-one child of release_form.
+    PatientRightsCreate:
+      type: object
+      description: Writable fields to create or replace a PatientRights (server-managed id, created_at, and updated_at omitted).
+      properties:
+        release_form_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent release form (unique, enforcing 1:1).
+        acknowledged_right_to_revoke:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Patient acknowledged their right to revoke consent: yes, no, or empty string."
+        acknowledged_no_charge_for_access:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Patient acknowledged no charge for access to records: yes, no, or empty string."
+        acknowledged_data_protection:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Patient acknowledged data protection rights: yes, no, or empty string."
+      required:
+        - release_form_id
+        - acknowledged_right_to_revoke
+        - acknowledged_no_charge_for_access
+        - acknowledged_data_protection
+    PatientRightsPatch:
+      type: object
+      description: Partial merge-patch fields for a PatientRights (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        release_form_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent release form (unique, enforcing 1:1).
+        acknowledged_right_to_revoke:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Patient acknowledged their right to revoke consent: yes, no, or empty string."
+        acknowledged_no_charge_for_access:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Patient acknowledged no charge for access to records: yes, no, or empty string."
+        acknowledged_data_protection:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Patient acknowledged data protection rights: yes, no, or empty string."

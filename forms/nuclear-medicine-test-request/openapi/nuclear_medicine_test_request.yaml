@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/NuclearMedicineTestRequest"
+              $ref: "#/components/schemas/NuclearMedicineTestRequestCreate"
       responses:
         "200":
           description: The newly created NuclearMedicineTestRequest
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/NuclearMedicineTestRequest"
+              $ref: "#/components/schemas/NuclearMedicineTestRequestPatch"
       responses:
         "200":
           description: The updated NuclearMedicineTestRequest
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/NuclearMedicineTestRequest"
+              $ref: "#/components/schemas/NuclearMedicineTestRequestCreate"
       responses:
         "200":
           description: The updated NuclearMedicineTestRequest
@@ -459,3 +459,284 @@ components:
         - requester_contact
         - notes
       description: Nuclear medicine (radionuclide imaging) request (referral). Captures the requested scan type, the clinical indication and question, relevant history, radiation-safety governance (pregnancy, breastfeeding, renal function, recent radionuclide exposure), IR(ME)R justification, and triage urgency.
+    NuclearMedicineTestRequestCreate:
+      type: object
+      description: Writable fields to create or replace a NuclearMedicineTestRequest (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - vetted
+            - scheduled
+            - rejected
+            - ""
+          description: "Request lifecycle status: draft, submitted, vetted, scheduled, rejected."
+        site_name:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+            - outpatient
+            - inpatient
+            - community
+            - emergency
+            - ""
+          description: "Care setting: outpatient, inpatient, community, emergency."
+        referral_date:
+          type: [string, 'null']
+          format: date
+          description: Date the referral was made.
+        requested_by_date:
+          type: [string, 'null']
+          format: date
+          description: Date by which the scan is requested to be performed.
+        scan_type:
+          type: string
+          enum:
+            - bone-scan
+            - myocardial-perfusion
+            - vq-lung-scan
+            - thyroid-uptake
+            - renal-dmsa
+            - renal-mag3
+            - gallium-octreotide
+            - white-cell-scan
+            - sentinel-node
+            - other
+            - ""
+          description: "Requested radionuclide scan type: bone-scan, myocardial-perfusion, vq-lung-scan, thyroid-uptake, renal-dmsa, renal-mag3, gallium-octreotide, white-cell-scan, sentinel-node, other."
+        primary_indication:
+          type: string
+          enum:
+            - suspected-bone-metastases
+            - cardiac-ischaemia
+            - pulmonary-embolism
+            - thyroid-function
+            - renal-function
+            - infection-localisation
+            - tumour-localisation
+            - sentinel-node-mapping
+            - other
+            - ""
+          description: Primary clinical indication, used for appropriateness scoring.
+        clinical_question:
+          type: string
+          maxLength: 1000
+          description: Specific clinical question the scan should answer (highest-value field).
+        relevant_history:
+          type: string
+          maxLength: 1000
+          description: Relevant medical, surgical, and oncological history.
+        pregnancy_status:
+          type: string
+          enum:
+            - not-pregnant
+            - pregnant
+            - possible
+            - unknown
+            - not-applicable
+            - ""
+          description: "Pregnancy status for radiation justification: not-pregnant, pregnant, possible, unknown, not-applicable."
+        breastfeeding:
+          type: boolean
+          description: Whether the patient is currently breastfeeding (affects radiopharmaceutical choice and interruption advice).
+        egfr:
+          type: [number, 'null']
+          format: double
+          description: Estimated glomerular filtration rate (mL/min/1.73m2), relevant to renal radiopharmaceutical handling.
+        recent_other_nuclear_scan:
+          type: boolean
+          description: Whether the patient had another recent radionuclide study (residual activity may interfere with imaging).
+        screen_complete:
+          type: boolean
+          description: Every question behind the preparation and radiation safety band was asked; unticked ones do not apply.
+        weight_kg:
+          type: [number, 'null']
+          format: double
+          description: Patient weight in kg, used for administered-activity calculation.
+        urgency:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - emergency
+            - ""
+          description: "Requested triage urgency: routine, urgent, emergency."
+        ir_me_r_justification:
+          type: string
+          maxLength: 1000
+          description: IR(ME)R justification statement for the exposure (referrer-supplied clinical rationale).
+        supervising_consultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requester_contact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.
+      required:
+        - patient_id
+        - clinician_id
+        - status
+        - site_name
+        - setting
+        - scan_type
+        - primary_indication
+        - clinical_question
+        - relevant_history
+        - pregnancy_status
+        - breastfeeding
+        - recent_other_nuclear_scan
+        - screen_complete
+        - urgency
+        - ir_me_r_justification
+        - supervising_consultant
+        - requester_contact
+        - notes
+    NuclearMedicineTestRequestPatch:
+      type: object
+      description: Partial merge-patch fields for a NuclearMedicineTestRequest (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - vetted
+            - scheduled
+            - rejected
+            - ""
+          description: "Request lifecycle status: draft, submitted, vetted, scheduled, rejected."
+        site_name:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+            - outpatient
+            - inpatient
+            - community
+            - emergency
+            - ""
+          description: "Care setting: outpatient, inpatient, community, emergency."
+        referral_date:
+          type: [string, 'null']
+          format: date
+          description: Date the referral was made.
+        requested_by_date:
+          type: [string, 'null']
+          format: date
+          description: Date by which the scan is requested to be performed.
+        scan_type:
+          type: string
+          enum:
+            - bone-scan
+            - myocardial-perfusion
+            - vq-lung-scan
+            - thyroid-uptake
+            - renal-dmsa
+            - renal-mag3
+            - gallium-octreotide
+            - white-cell-scan
+            - sentinel-node
+            - other
+            - ""
+          description: "Requested radionuclide scan type: bone-scan, myocardial-perfusion, vq-lung-scan, thyroid-uptake, renal-dmsa, renal-mag3, gallium-octreotide, white-cell-scan, sentinel-node, other."
+        primary_indication:
+          type: string
+          enum:
+            - suspected-bone-metastases
+            - cardiac-ischaemia
+            - pulmonary-embolism
+            - thyroid-function
+            - renal-function
+            - infection-localisation
+            - tumour-localisation
+            - sentinel-node-mapping
+            - other
+            - ""
+          description: Primary clinical indication, used for appropriateness scoring.
+        clinical_question:
+          type: string
+          maxLength: 1000
+          description: Specific clinical question the scan should answer (highest-value field).
+        relevant_history:
+          type: string
+          maxLength: 1000
+          description: Relevant medical, surgical, and oncological history.
+        pregnancy_status:
+          type: string
+          enum:
+            - not-pregnant
+            - pregnant
+            - possible
+            - unknown
+            - not-applicable
+            - ""
+          description: "Pregnancy status for radiation justification: not-pregnant, pregnant, possible, unknown, not-applicable."
+        breastfeeding:
+          type: boolean
+          description: Whether the patient is currently breastfeeding (affects radiopharmaceutical choice and interruption advice).
+        egfr:
+          type: [number, 'null']
+          format: double
+          description: Estimated glomerular filtration rate (mL/min/1.73m2), relevant to renal radiopharmaceutical handling.
+        recent_other_nuclear_scan:
+          type: boolean
+          description: Whether the patient had another recent radionuclide study (residual activity may interfere with imaging).
+        screen_complete:
+          type: boolean
+          description: Every question behind the preparation and radiation safety band was asked; unticked ones do not apply.
+        weight_kg:
+          type: [number, 'null']
+          format: double
+          description: Patient weight in kg, used for administered-activity calculation.
+        urgency:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - emergency
+            - ""
+          description: "Requested triage urgency: routine, urgent, emergency."
+        ir_me_r_justification:
+          type: string
+          maxLength: 1000
+          description: IR(ME)R justification statement for the exposure (referrer-supplied clinical rationale).
+        supervising_consultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requester_contact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.

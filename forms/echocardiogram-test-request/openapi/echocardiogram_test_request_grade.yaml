@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/EchocardiogramTestRequestGrade"
+              $ref: "#/components/schemas/EchocardiogramTestRequestGradeCreate"
       responses:
         "200":
           description: The newly created EchocardiogramTestRequestGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/EchocardiogramTestRequestGrade"
+              $ref: "#/components/schemas/EchocardiogramTestRequestGradePatch"
       responses:
         "200":
           description: The updated EchocardiogramTestRequestGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/EchocardiogramTestRequestGrade"
+              $ref: "#/components/schemas/EchocardiogramTestRequestGradeCreate"
       responses:
         "200":
           description: The updated EchocardiogramTestRequestGrade
@@ -382,3 +382,140 @@ components:
         - clinician_notes
         - graded_at
       description: "Computed four-axis grading result: appropriateness (ACC/AHA/ASE & BSE AUC 1-9), urgency triage, request completeness, and clinical priority."
+    EchocardiogramTestRequestGradeCreate:
+      type: object
+      description: Writable fields to create or replace a EchocardiogramTestRequestGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        echocardiogram_test_request_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent request (unique, 1:1).
+        appropriateness_score:
+          type: [integer, 'null']
+          format: int32
+          description: ACC/AHA/ASE & BSE Appropriate Use Criteria score (1-9).
+        appropriateness_band:
+          type: string
+          enum:
+            - appropriate
+            - may-be-appropriate
+            - rarely-appropriate
+            - ""
+          description: "Appropriateness band: appropriate (7-9), may-be-appropriate (4-6), rarely-appropriate (1-3)."
+        triage_tier:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - emergency
+            - ""
+          description: "Assigned urgency triage tier: routine, urgent, emergency."
+        target_timeframe:
+          type: string
+          maxLength: 50
+          description: Target timeframe for the echocardiogram implied by the triage tier.
+        completeness_percent:
+          type: [integer, 'null']
+          format: int32
+          description: Request completeness as a percentage of mandatory fields (0-100); indication and clinical question weighted highest.
+        priority_band:
+          type: string
+          enum:
+            - low
+            - moderate
+            - high
+            - ""
+          description: "Clinical priority band: low, moderate, high, driven by NYHA class, natriuretic peptide, and suspected severe pathology."
+        recommendation:
+          type: string
+          enum:
+            - accept
+            - query-referrer
+            - redirect
+            - reject
+            - ""
+          description: "Vetting recommendation: accept, query-referrer, redirect, reject."
+        clinician_notes:
+          type: string
+          description: Free-text vetting notes.
+        signed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp of vetting clinician electronic signature.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
+      required:
+        - echocardiogram_test_request_id
+        - appropriateness_band
+        - triage_tier
+        - target_timeframe
+        - priority_band
+        - recommendation
+        - clinician_notes
+        - graded_at
+    EchocardiogramTestRequestGradePatch:
+      type: object
+      description: Partial merge-patch fields for a EchocardiogramTestRequestGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        echocardiogram_test_request_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent request (unique, 1:1).
+        appropriateness_score:
+          type: [integer, 'null']
+          format: int32
+          description: ACC/AHA/ASE & BSE Appropriate Use Criteria score (1-9).
+        appropriateness_band:
+          type: string
+          enum:
+            - appropriate
+            - may-be-appropriate
+            - rarely-appropriate
+            - ""
+          description: "Appropriateness band: appropriate (7-9), may-be-appropriate (4-6), rarely-appropriate (1-3)."
+        triage_tier:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - emergency
+            - ""
+          description: "Assigned urgency triage tier: routine, urgent, emergency."
+        target_timeframe:
+          type: string
+          maxLength: 50
+          description: Target timeframe for the echocardiogram implied by the triage tier.
+        completeness_percent:
+          type: [integer, 'null']
+          format: int32
+          description: Request completeness as a percentage of mandatory fields (0-100); indication and clinical question weighted highest.
+        priority_band:
+          type: string
+          enum:
+            - low
+            - moderate
+            - high
+            - ""
+          description: "Clinical priority band: low, moderate, high, driven by NYHA class, natriuretic peptide, and suspected severe pathology."
+        recommendation:
+          type: string
+          enum:
+            - accept
+            - query-referrer
+            - redirect
+            - reject
+            - ""
+          description: "Vetting recommendation: accept, query-referrer, redirect, reject."
+        clinician_notes:
+          type: string
+          description: Free-text vetting notes.
+        signed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp of vetting clinician electronic signature.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.

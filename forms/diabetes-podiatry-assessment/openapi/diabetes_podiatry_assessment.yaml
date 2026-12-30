@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/DiabetesPodiatryAssessment"
+              $ref: "#/components/schemas/DiabetesPodiatryAssessmentCreate"
       responses:
         "200":
           description: The newly created DiabetesPodiatryAssessment
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/DiabetesPodiatryAssessment"
+              $ref: "#/components/schemas/DiabetesPodiatryAssessmentPatch"
       responses:
         "200":
           description: The updated DiabetesPodiatryAssessment
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/DiabetesPodiatryAssessment"
+              $ref: "#/components/schemas/DiabetesPodiatryAssessmentCreate"
       responses:
         "200":
           description: The updated DiabetesPodiatryAssessment
@@ -561,3 +561,478 @@ components:
         - left_suspected_charcot
         - clinical_context
       description: "Main diabetes-podiatry-assessment record for one diabetic foot risk-screening episode: assessment context, patient-wide risk factors, and the right-foot and left-foot examination blocks. The per-foot and overall risk classification, fired rules, and flags live in child tables."
+    DiabetesPodiatryAssessmentCreate:
+      type: object
+      description: Writable fields to create or replace a DiabetesPodiatryAssessment (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient this assessment documents (restrict delete).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the assessing clinician (restrict delete); optional.
+        assessed_at:
+          type: [string, 'null']
+          format: date
+          description: Date the assessment was performed; drives the review-overdue comparison.
+        assessment_setting:
+          type: string
+          enum:
+            - annual-review
+            - foot-protection-clinic
+            - hospital-admission
+            - pre-discharge
+            - other
+            - ""
+          description: "Setting: annual-review, foot-protection-clinic, hospital-admission, pre-discharge, or other."
+        diabetes_type:
+          type: string
+          enum:
+            - type-1
+            - type-2
+            - other
+            - unknown
+            - ""
+          description: "Diabetes type: type-1, type-2, other, or unknown."
+        years_since_diagnosis:
+          type: [number, 'null']
+          format: double
+          description: Years since diabetes diagnosis.
+        on_renal_replacement_therapy:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the patient is on renal replacement therapy (dialysis): yes or no; yes is an automatic high-risk factor per NICE NG19."
+        visual_acuity_impairment:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the patient has a visual acuity impairment that limits foot self-inspection: yes or no."
+        self_care_ability:
+          type: string
+          enum:
+            - independent
+            - partial
+            - unable
+            - ""
+          description: "Patient's ability to self-inspect and self-care for their feet: independent, partial, or unable."
+        footwear_appropriate:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether current footwear is appropriate for the patient's risk level: yes or no."
+        right_neuropathy_status:
+          type: string
+          enum:
+            - sensate
+            - insensate
+            - not-tested
+            - ""
+          description: "Right-foot sensory neuropathy test result (e.g. 10g monofilament): sensate, insensate, or not-tested."
+        right_pulses_status:
+          type: string
+          enum:
+            - normal
+            - diminished
+            - absent
+            - not-tested
+            - ""
+          description: "Right-foot pedal pulses (dorsalis pedis / posterior tibial): normal, diminished, absent, or not-tested."
+        right_deformity:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Right-foot structural deformity present (e.g. claw toes, bunion, prominent metatarsal heads): yes or no."
+        right_callus:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Right-foot callus present: yes or no."
+        right_skin_breakdown:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Right-foot skin breakdown / fissure present (short of an active ulcer): yes or no."
+        right_active_ulcer:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Right-foot active ulceration present: yes or no."
+        right_ulcer_severity:
+          type: string
+          enum:
+            - superficial
+            - deep
+            - infected
+            - critical-ischaemia
+            - ""
+          description: "Right-foot active ulcer severity when present: superficial, deep, infected, or critical-ischaemia."
+        right_previous_ulcer:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "History of previous right-foot ulceration: yes or no; yes is an automatic high-risk factor."
+        right_previous_amputation:
+          type: string
+          enum:
+            - none
+            - minor
+            - major
+            - ""
+          description: "History of previous right-foot amputation: none, minor (toe / partial foot), or major (below / above knee)."
+        right_suspected_charcot:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Suspected acute Charcot foot on the right (unexplained hot, red, swollen foot, with or without deformity or pain): yes or no; yes requires urgent same-day / next-working-day referral."
+        left_neuropathy_status:
+          type: string
+          enum:
+            - sensate
+            - insensate
+            - not-tested
+            - ""
+          description: "Left-foot sensory neuropathy test result (e.g. 10g monofilament): sensate, insensate, or not-tested."
+        left_pulses_status:
+          type: string
+          enum:
+            - normal
+            - diminished
+            - absent
+            - not-tested
+            - ""
+          description: "Left-foot pedal pulses (dorsalis pedis / posterior tibial): normal, diminished, absent, or not-tested."
+        left_deformity:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Left-foot structural deformity present (e.g. claw toes, bunion, prominent metatarsal heads): yes or no."
+        left_callus:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Left-foot callus present: yes or no."
+        left_skin_breakdown:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Left-foot skin breakdown / fissure present (short of an active ulcer): yes or no."
+        left_active_ulcer:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Left-foot active ulceration present: yes or no."
+        left_ulcer_severity:
+          type: string
+          enum:
+            - superficial
+            - deep
+            - infected
+            - critical-ischaemia
+            - ""
+          description: "Left-foot active ulcer severity when present: superficial, deep, infected, or critical-ischaemia."
+        left_previous_ulcer:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "History of previous left-foot ulceration: yes or no; yes is an automatic high-risk factor."
+        left_previous_amputation:
+          type: string
+          enum:
+            - none
+            - minor
+            - major
+            - ""
+          description: "History of previous left-foot amputation: none, minor (toe / partial foot), or major (below / above knee)."
+        left_suspected_charcot:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Suspected acute Charcot foot on the left (unexplained hot, red, swollen foot, with or without deformity or pain): yes or no; yes requires urgent same-day / next-working-day referral."
+        clinical_context:
+          type: string
+          description: Optional free-text clinical context shown in the summary.
+      required:
+        - patient_id
+        - assessment_setting
+        - diabetes_type
+        - on_renal_replacement_therapy
+        - visual_acuity_impairment
+        - self_care_ability
+        - footwear_appropriate
+        - right_neuropathy_status
+        - right_pulses_status
+        - right_deformity
+        - right_callus
+        - right_skin_breakdown
+        - right_active_ulcer
+        - right_ulcer_severity
+        - right_previous_ulcer
+        - right_previous_amputation
+        - right_suspected_charcot
+        - left_neuropathy_status
+        - left_pulses_status
+        - left_deformity
+        - left_callus
+        - left_skin_breakdown
+        - left_active_ulcer
+        - left_ulcer_severity
+        - left_previous_ulcer
+        - left_previous_amputation
+        - left_suspected_charcot
+        - clinical_context
+    DiabetesPodiatryAssessmentPatch:
+      type: object
+      description: Partial merge-patch fields for a DiabetesPodiatryAssessment (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient this assessment documents (restrict delete).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the assessing clinician (restrict delete); optional.
+        assessed_at:
+          type: [string, 'null']
+          format: date
+          description: Date the assessment was performed; drives the review-overdue comparison.
+        assessment_setting:
+          type: string
+          enum:
+            - annual-review
+            - foot-protection-clinic
+            - hospital-admission
+            - pre-discharge
+            - other
+            - ""
+          description: "Setting: annual-review, foot-protection-clinic, hospital-admission, pre-discharge, or other."
+        diabetes_type:
+          type: string
+          enum:
+            - type-1
+            - type-2
+            - other
+            - unknown
+            - ""
+          description: "Diabetes type: type-1, type-2, other, or unknown."
+        years_since_diagnosis:
+          type: [number, 'null']
+          format: double
+          description: Years since diabetes diagnosis.
+        on_renal_replacement_therapy:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the patient is on renal replacement therapy (dialysis): yes or no; yes is an automatic high-risk factor per NICE NG19."
+        visual_acuity_impairment:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the patient has a visual acuity impairment that limits foot self-inspection: yes or no."
+        self_care_ability:
+          type: string
+          enum:
+            - independent
+            - partial
+            - unable
+            - ""
+          description: "Patient's ability to self-inspect and self-care for their feet: independent, partial, or unable."
+        footwear_appropriate:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether current footwear is appropriate for the patient's risk level: yes or no."
+        right_neuropathy_status:
+          type: string
+          enum:
+            - sensate
+            - insensate
+            - not-tested
+            - ""
+          description: "Right-foot sensory neuropathy test result (e.g. 10g monofilament): sensate, insensate, or not-tested."
+        right_pulses_status:
+          type: string
+          enum:
+            - normal
+            - diminished
+            - absent
+            - not-tested
+            - ""
+          description: "Right-foot pedal pulses (dorsalis pedis / posterior tibial): normal, diminished, absent, or not-tested."
+        right_deformity:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Right-foot structural deformity present (e.g. claw toes, bunion, prominent metatarsal heads): yes or no."
+        right_callus:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Right-foot callus present: yes or no."
+        right_skin_breakdown:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Right-foot skin breakdown / fissure present (short of an active ulcer): yes or no."
+        right_active_ulcer:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Right-foot active ulceration present: yes or no."
+        right_ulcer_severity:
+          type: string
+          enum:
+            - superficial
+            - deep
+            - infected
+            - critical-ischaemia
+            - ""
+          description: "Right-foot active ulcer severity when present: superficial, deep, infected, or critical-ischaemia."
+        right_previous_ulcer:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "History of previous right-foot ulceration: yes or no; yes is an automatic high-risk factor."
+        right_previous_amputation:
+          type: string
+          enum:
+            - none
+            - minor
+            - major
+            - ""
+          description: "History of previous right-foot amputation: none, minor (toe / partial foot), or major (below / above knee)."
+        right_suspected_charcot:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Suspected acute Charcot foot on the right (unexplained hot, red, swollen foot, with or without deformity or pain): yes or no; yes requires urgent same-day / next-working-day referral."
+        left_neuropathy_status:
+          type: string
+          enum:
+            - sensate
+            - insensate
+            - not-tested
+            - ""
+          description: "Left-foot sensory neuropathy test result (e.g. 10g monofilament): sensate, insensate, or not-tested."
+        left_pulses_status:
+          type: string
+          enum:
+            - normal
+            - diminished
+            - absent
+            - not-tested
+            - ""
+          description: "Left-foot pedal pulses (dorsalis pedis / posterior tibial): normal, diminished, absent, or not-tested."
+        left_deformity:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Left-foot structural deformity present (e.g. claw toes, bunion, prominent metatarsal heads): yes or no."
+        left_callus:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Left-foot callus present: yes or no."
+        left_skin_breakdown:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Left-foot skin breakdown / fissure present (short of an active ulcer): yes or no."
+        left_active_ulcer:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Left-foot active ulceration present: yes or no."
+        left_ulcer_severity:
+          type: string
+          enum:
+            - superficial
+            - deep
+            - infected
+            - critical-ischaemia
+            - ""
+          description: "Left-foot active ulcer severity when present: superficial, deep, infected, or critical-ischaemia."
+        left_previous_ulcer:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "History of previous left-foot ulceration: yes or no; yes is an automatic high-risk factor."
+        left_previous_amputation:
+          type: string
+          enum:
+            - none
+            - minor
+            - major
+            - ""
+          description: "History of previous left-foot amputation: none, minor (toe / partial foot), or major (below / above knee)."
+        left_suspected_charcot:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Suspected acute Charcot foot on the left (unexplained hot, red, swollen foot, with or without deformity or pain): yes or no; yes requires urgent same-day / next-working-day referral."
+        clinical_context:
+          type: string
+          description: Optional free-text clinical context shown in the summary.

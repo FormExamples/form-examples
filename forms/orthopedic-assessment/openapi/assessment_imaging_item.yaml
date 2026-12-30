@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentImagingItem"
+              $ref: "#/components/schemas/AssessmentImagingItemCreate"
       responses:
         "200":
           description: The newly created AssessmentImagingItem
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentImagingItem"
+              $ref: "#/components/schemas/AssessmentImagingItemPatch"
       responses:
         "200":
           description: The updated AssessmentImagingItem
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentImagingItem"
+              $ref: "#/components/schemas/AssessmentImagingItemCreate"
       responses:
         "200":
           description: The updated AssessmentImagingItem
@@ -350,3 +350,79 @@ components:
         - findings
         - sort_order
       description: Individual imaging study with modality, region, date, and findings.
+    AssessmentImagingItemCreate:
+      type: object
+      description: Writable fields to create or replace a AssessmentImagingItem (server-managed id, created_at, and updated_at omitted).
+      properties:
+        imaging_history_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment_imaging_history table.
+        modality:
+          type: string
+          enum:
+            - x-ray
+            - mri
+            - ct
+            - ultrasound
+            - bone-scan
+            - dexa
+            - other
+            - ""
+          description: "Imaging modality: x-ray, mri, ct, ultrasound, bone-scan, dexa, other, or empty."
+        body_region:
+          type: string
+          maxLength: 100
+          description: Body region imaged.
+        date_performed:
+          type: [string, 'null']
+          format: date
+          description: Date the imaging was performed.
+        findings:
+          type: string
+          description: Summary of imaging findings.
+        sort_order:
+          type: integer
+          format: int32
+          description: Display order of the item within the list.
+      required:
+        - imaging_history_id
+        - modality
+        - body_region
+        - findings
+        - sort_order
+    AssessmentImagingItemPatch:
+      type: object
+      description: Partial merge-patch fields for a AssessmentImagingItem (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        imaging_history_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment_imaging_history table.
+        modality:
+          type: string
+          enum:
+            - x-ray
+            - mri
+            - ct
+            - ultrasound
+            - bone-scan
+            - dexa
+            - other
+            - ""
+          description: "Imaging modality: x-ray, mri, ct, ultrasound, bone-scan, dexa, other, or empty."
+        body_region:
+          type: string
+          maxLength: 100
+          description: Body region imaged.
+        date_performed:
+          type: [string, 'null']
+          format: date
+          description: Date the imaging was performed.
+        findings:
+          type: string
+          description: Summary of imaging findings.
+        sort_order:
+          type: integer
+          format: int32
+          description: Display order of the item within the list.

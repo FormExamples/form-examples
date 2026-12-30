@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AmbulatoryBloodPressureTestResultGradeFlag'
+              $ref: '#/components/schemas/AmbulatoryBloodPressureTestResultGradeFlagCreate'
       responses:
         '200':
           description: The newly created AmbulatoryBloodPressureTestResultGradeFlag
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AmbulatoryBloodPressureTestResultGradeFlag'
+              $ref: '#/components/schemas/AmbulatoryBloodPressureTestResultGradeFlagPatch'
       responses:
         '200':
           description: The updated AmbulatoryBloodPressureTestResultGradeFlag
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AmbulatoryBloodPressureTestResultGradeFlag'
+              $ref: '#/components/schemas/AmbulatoryBloodPressureTestResultGradeFlagCreate'
       responses:
         '200':
           description: The updated AmbulatoryBloodPressureTestResultGradeFlag
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AmbulatoryBloodPressureTestResultGradeRule'
+              $ref: '#/components/schemas/AmbulatoryBloodPressureTestResultGradeRuleCreate'
       responses:
         '200':
           description: The newly created AmbulatoryBloodPressureTestResultGradeRule
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AmbulatoryBloodPressureTestResultGradeRule'
+              $ref: '#/components/schemas/AmbulatoryBloodPressureTestResultGradeRulePatch'
       responses:
         '200':
           description: The updated AmbulatoryBloodPressureTestResultGradeRule
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AmbulatoryBloodPressureTestResultGradeRule'
+              $ref: '#/components/schemas/AmbulatoryBloodPressureTestResultGradeRuleCreate'
       responses:
         '200':
           description: The updated AmbulatoryBloodPressureTestResultGradeRule
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AmbulatoryBloodPressureTestResultGrade'
+              $ref: '#/components/schemas/AmbulatoryBloodPressureTestResultGradeCreate'
       responses:
         '200':
           description: The newly created AmbulatoryBloodPressureTestResultGrade
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AmbulatoryBloodPressureTestResultGrade'
+              $ref: '#/components/schemas/AmbulatoryBloodPressureTestResultGradePatch'
       responses:
         '200':
           description: The updated AmbulatoryBloodPressureTestResultGrade
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AmbulatoryBloodPressureTestResultGrade'
+              $ref: '#/components/schemas/AmbulatoryBloodPressureTestResultGradeCreate'
       responses:
         '200':
           description: The updated AmbulatoryBloodPressureTestResultGrade
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AmbulatoryBloodPressureTestResult'
+              $ref: '#/components/schemas/AmbulatoryBloodPressureTestResultCreate'
       responses:
         '200':
           description: The newly created AmbulatoryBloodPressureTestResult
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AmbulatoryBloodPressureTestResult'
+              $ref: '#/components/schemas/AmbulatoryBloodPressureTestResultPatch'
       responses:
         '200':
           description: The updated AmbulatoryBloodPressureTestResult
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AmbulatoryBloodPressureTestResult'
+              $ref: '#/components/schemas/AmbulatoryBloodPressureTestResultCreate'
       responses:
         '200':
           description: The updated AmbulatoryBloodPressureTestResult
@@ -1113,7 +1113,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -1197,7 +1197,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -1244,7 +1244,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -1788,6 +1788,198 @@ components:
         the nocturnal dip and dipper status, the narrative and structured interpretation, the impression,
         and critical-result communication. This is the source-of-truth record that the four-axis interpretation
         grade is computed from.
+    AmbulatoryBloodPressureTestResultCreate:
+      type: object
+      description: Writable fields to create or replace a AmbulatoryBloodPressureTestResult (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinicianId:
+          type: string
+          format: uuid
+          description: Foreign key to the reporting clinician (report author/signer).
+        originatingRequestReference:
+          type: string
+          maxLength: 255
+          description: Free-text reference linking this report back to the originating ABPM request (referral).
+        monitoringType:
+          type: string
+          enum:
+          - 24-hour-abpm
+          - home-blood-pressure-monitoring
+          - other
+          - ''
+          description: 'Monitoring modality reported: 24-hour-abpm, home-blood-pressure-monitoring, other.'
+        reportStatus:
+          type: string
+          enum:
+          - preliminary
+          - final
+          - amended
+          - cancelled
+          - ''
+          description: 'Report lifecycle status: preliminary, final, amended, cancelled.'
+        performedDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the monitoring period was performed (recording start).
+        reportedDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the report was authored / signed.
+        validReadingsPercent:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Percentage of valid (successful) readings captured over the monitoring period;
+            ABPM is generally considered adequate at >= 70% valid readings.
+        recordingAdequate:
+          type: boolean
+          description: Whether the recording met the adequacy threshold for a diagnostic interpretation.
+        clinicalHistory:
+          type: string
+          maxLength: 1000
+          description: Clinical history and the question the monitoring was performed to answer.
+        daytimeAverageSystolic:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Daytime (waking-hours) average systolic blood pressure in mmHg; ABPM daytime average
+            >= 135/85 confirms hypertension (NICE NG136).
+        daytimeAverageDiastolic:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Daytime (waking-hours) average diastolic blood pressure in mmHg; ABPM daytime average
+            >= 135/85 confirms hypertension (NICE NG136).
+        nighttimeAverageSystolic:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Nighttime (asleep) average systolic blood pressure in mmHg; nocturnal hypertension
+            is >= 120/70.
+        nighttimeAverageDiastolic:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Nighttime (asleep) average diastolic blood pressure in mmHg; nocturnal hypertension
+            is >= 120/70.
+        twentyFourHourAverageSystolic:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Whole 24-hour average systolic blood pressure in mmHg; 24-hour average >= 130/80
+            indicates hypertension.
+        twentyFourHourAverageDiastolic:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Whole 24-hour average diastolic blood pressure in mmHg; 24-hour average >= 130/80
+            indicates hypertension.
+        nocturnalDipPercent:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Percentage fall in average systolic blood pressure from daytime to nighttime; drives
+            dipper status.
+        dipperStatus:
+          type: string
+          enum:
+          - dipper
+          - non-dipper
+          - reverse-dipper
+          - extreme-dipper
+          - ''
+          description: 'Nocturnal dipping pattern (ESH): dipper (>10-20% fall), non-dipper (>0-10%), reverse-dipper
+            (<= 0%, a nighttime rise), extreme-dipper (>20%).'
+        hypertensionConfirmed:
+          type: boolean
+          description: Whether the study confirms a diagnosis of hypertension on ABPM/HBPM averages.
+        whiteCoatEffect:
+          type: boolean
+          description: Whether a white-coat effect is present (raised clinic BP but normal ambulatory
+            averages).
+        maskedHypertension:
+          type: boolean
+          description: Whether masked hypertension is present (normal clinic BP but raised ambulatory
+            averages).
+        severeHypertension:
+          type: boolean
+          description: Whether the study shows severe hypertension (ABPM average >= 150/95, equivalent
+            to clinic >= 180/120).
+        nocturnalHypertension:
+          type: boolean
+          description: Whether nocturnal hypertension is present (nighttime average >= 120/70).
+        normalStudy:
+          type: boolean
+          description: Whether the study is normal (all averages within normal limits and a normal dipping
+            pattern).
+        findingsNarrative:
+          type: string
+          maxLength: 2000
+          description: Narrative description of the monitoring findings (the body of the report).
+        comparisonWithPrevious:
+          type: string
+          maxLength: 1000
+          description: Comparison with relevant previous ambulatory or home monitoring studies.
+        impression:
+          type: string
+          maxLength: 2000
+          description: Summary impression / conclusion answering the clinical question.
+        reportingCategory:
+          type: string
+          maxLength: 50
+          description: 'Free-text structured-reporting category label (e.g. the hypertension stage: normotensive,
+            stage 1, stage 2, severe).'
+        recommendedFollowUp:
+          type: string
+          maxLength: 1000
+          description: Recommended follow-up, treatment change, or referral.
+        criticalResultCommunicated:
+          type: boolean
+          description: Whether a critical or unexpected significant result was communicated directly to
+            the referrer.
+        reportedTo:
+          type: string
+          maxLength: 500
+          description: Who the critical / urgent result was communicated to, with date and time if applicable.
+      required:
+      - patientId
+      - clinicianId
+      - originatingRequestReference
+      - monitoringType
+      - reportStatus
+      - recordingAdequate
+      - clinicalHistory
+      - dipperStatus
+      - hypertensionConfirmed
+      - whiteCoatEffect
+      - maskedHypertension
+      - severeHypertension
+      - nocturnalHypertension
+      - normalStudy
+      - findingsNarrative
+      - comparisonWithPrevious
+      - impression
+      - reportingCategory
+      - recommendedFollowUp
+      - criticalResultCommunicated
+      - reportedTo
     AmbulatoryBloodPressureTestResultGrade:
       type: object
       properties:
@@ -1894,6 +2086,96 @@ components:
         / structured-reporting category, report completeness, and follow-up urgency. A severe-hypertension
         result (ABPM average >= 150/95, equivalent to clinic >= 180/120) auto-escalates the follow-up
         urgency to critical-alert regardless of the other axes.'
+    AmbulatoryBloodPressureTestResultGradeCreate:
+      type: object
+      description: Writable fields to create or replace a AmbulatoryBloodPressureTestResultGrade (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        ambulatoryBloodPressureTestResultId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent result (unique, 1:1).
+        resultClassification:
+          type: string
+          enum:
+          - normal
+          - abnormal
+          - critical
+          - inconclusive
+          - ''
+          description: 'Axis A overall classification: normal, abnormal, critical, inconclusive.'
+        abnormalitySeverity:
+          type: string
+          enum:
+          - none
+          - minor
+          - moderate
+          - major
+          - ''
+          description: 'Axis B abnormality severity: none, minor, moderate, major.'
+        reportingCategory:
+          type: string
+          maxLength: 50
+          description: 'Axis B structured-reporting category label (e.g. the hypertension stage: normotensive,
+            stage 1, stage 2, severe).'
+        reportCompletenessPercent:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Axis C report completeness as a percentage of mandatory report sections (0-100).
+        followUpUrgency:
+          type: string
+          enum:
+          - routine
+          - recommended
+          - urgent
+          - critical-alert
+          - ''
+          description: 'Axis D follow-up urgency: routine, recommended, urgent, critical-alert.'
+        targetTimeframe:
+          type: string
+          maxLength: 50
+          description: Target timeframe for the recommended follow-up implied by the urgency.
+        recommendedAction:
+          type: string
+          maxLength: 500
+          description: Axis D concise recommended action derived from the urgency.
+        recommendation:
+          type: string
+          enum:
+          - no-action
+          - routine-follow-up
+          - further-imaging
+          - specialist-referral
+          - urgent-review
+          - ''
+          description: 'Overall recommendation: no-action, routine-follow-up, further-imaging, specialist-referral,
+            urgent-review.'
+        clinicianNotes:
+          type: string
+          description: Free-text interpretation / sign-off notes.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of the reporting clinician electronic signature.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
+      required:
+      - ambulatoryBloodPressureTestResultId
+      - resultClassification
+      - abnormalitySeverity
+      - reportingCategory
+      - followUpUrgency
+      - targetTimeframe
+      - recommendedAction
+      - recommendation
+      - clinicianNotes
+      - gradedAt
     AmbulatoryBloodPressureTestResultGradeFlag:
       type: object
       properties:
@@ -1959,6 +2241,180 @@ components:
       - suggestedAction
       description: Safety-critical flags that fire independently of the four axes, with priority and a
         suggested action for the reporting / referring team.
+    AmbulatoryBloodPressureTestResultGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a AmbulatoryBloodPressureTestResultGradeFlag (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        ambulatoryBloodPressureTestResultGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-CRITICAL-RESULT-001).
+        category:
+          type: string
+          enum:
+          - critical-result-alert
+          - incidental-finding
+          - discrepancy-with-request
+          - abnormal-requiring-action
+          - urgent-referral
+          - inadequate-technique
+          - unexpected-finding
+          - missing-impression
+          - missing-measurement
+          - other
+          - ''
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "communicate critical result to referrer and document").
+      required:
+      - ambulatoryBloodPressureTestResultGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    AmbulatoryBloodPressureTestResultGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a AmbulatoryBloodPressureTestResultGradeFlag (omitted
+        fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        ambulatoryBloodPressureTestResultGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-CRITICAL-RESULT-001).
+        category:
+          type: string
+          enum:
+          - critical-result-alert
+          - incidental-finding
+          - discrepancy-with-request
+          - abnormal-requiring-action
+          - urgent-referral
+          - inadequate-technique
+          - unexpected-finding
+          - missing-impression
+          - missing-measurement
+          - other
+          - ''
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "communicate critical result to referrer and document").
+    AmbulatoryBloodPressureTestResultGradePatch:
+      type: object
+      description: Partial merge-patch fields for a AmbulatoryBloodPressureTestResultGrade (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        ambulatoryBloodPressureTestResultId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent result (unique, 1:1).
+        resultClassification:
+          type: string
+          enum:
+          - normal
+          - abnormal
+          - critical
+          - inconclusive
+          - ''
+          description: 'Axis A overall classification: normal, abnormal, critical, inconclusive.'
+        abnormalitySeverity:
+          type: string
+          enum:
+          - none
+          - minor
+          - moderate
+          - major
+          - ''
+          description: 'Axis B abnormality severity: none, minor, moderate, major.'
+        reportingCategory:
+          type: string
+          maxLength: 50
+          description: 'Axis B structured-reporting category label (e.g. the hypertension stage: normotensive,
+            stage 1, stage 2, severe).'
+        reportCompletenessPercent:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Axis C report completeness as a percentage of mandatory report sections (0-100).
+        followUpUrgency:
+          type: string
+          enum:
+          - routine
+          - recommended
+          - urgent
+          - critical-alert
+          - ''
+          description: 'Axis D follow-up urgency: routine, recommended, urgent, critical-alert.'
+        targetTimeframe:
+          type: string
+          maxLength: 50
+          description: Target timeframe for the recommended follow-up implied by the urgency.
+        recommendedAction:
+          type: string
+          maxLength: 500
+          description: Axis D concise recommended action derived from the urgency.
+        recommendation:
+          type: string
+          enum:
+          - no-action
+          - routine-follow-up
+          - further-imaging
+          - specialist-referral
+          - urgent-review
+          - ''
+          description: 'Overall recommendation: no-action, routine-follow-up, further-imaging, specialist-referral,
+            urgent-review.'
+        clinicianNotes:
+          type: string
+          description: Free-text interpretation / sign-off notes.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of the reporting clinician electronic signature.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
     AmbulatoryBloodPressureTestResultGradeRule:
       type: object
       properties:
@@ -2009,6 +2465,242 @@ components:
       - description
       description: Audit trail of every classification / severity / completeness / follow-up rule that
         fired for this result.
+    AmbulatoryBloodPressureTestResultGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a AmbulatoryBloodPressureTestResultGradeRule (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        ambulatoryBloodPressureTestResultGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-CLASS-CRITICAL-01).
+        axis:
+          type: string
+          enum:
+          - classification
+          - severity
+          - completeness
+          - follow-up
+          - ''
+          description: 'Scoring axis the rule belongs to: classification, severity, completeness, follow-up.'
+        category:
+          type: string
+          maxLength: 50
+          description: Category or finding the rule relates to.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - ambulatoryBloodPressureTestResultGradeId
+      - ruleId
+      - axis
+      - category
+      - description
+    AmbulatoryBloodPressureTestResultGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a AmbulatoryBloodPressureTestResultGradeRule (omitted
+        fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        ambulatoryBloodPressureTestResultGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-CLASS-CRITICAL-01).
+        axis:
+          type: string
+          enum:
+          - classification
+          - severity
+          - completeness
+          - follow-up
+          - ''
+          description: 'Scoring axis the rule belongs to: classification, severity, completeness, follow-up.'
+        category:
+          type: string
+          maxLength: 50
+          description: Category or finding the rule relates to.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    AmbulatoryBloodPressureTestResultPatch:
+      type: object
+      description: Partial merge-patch fields for a AmbulatoryBloodPressureTestResult (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinicianId:
+          type: string
+          format: uuid
+          description: Foreign key to the reporting clinician (report author/signer).
+        originatingRequestReference:
+          type: string
+          maxLength: 255
+          description: Free-text reference linking this report back to the originating ABPM request (referral).
+        monitoringType:
+          type: string
+          enum:
+          - 24-hour-abpm
+          - home-blood-pressure-monitoring
+          - other
+          - ''
+          description: 'Monitoring modality reported: 24-hour-abpm, home-blood-pressure-monitoring, other.'
+        reportStatus:
+          type: string
+          enum:
+          - preliminary
+          - final
+          - amended
+          - cancelled
+          - ''
+          description: 'Report lifecycle status: preliminary, final, amended, cancelled.'
+        performedDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the monitoring period was performed (recording start).
+        reportedDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the report was authored / signed.
+        validReadingsPercent:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Percentage of valid (successful) readings captured over the monitoring period;
+            ABPM is generally considered adequate at >= 70% valid readings.
+        recordingAdequate:
+          type: boolean
+          description: Whether the recording met the adequacy threshold for a diagnostic interpretation.
+        clinicalHistory:
+          type: string
+          maxLength: 1000
+          description: Clinical history and the question the monitoring was performed to answer.
+        daytimeAverageSystolic:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Daytime (waking-hours) average systolic blood pressure in mmHg; ABPM daytime average
+            >= 135/85 confirms hypertension (NICE NG136).
+        daytimeAverageDiastolic:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Daytime (waking-hours) average diastolic blood pressure in mmHg; ABPM daytime average
+            >= 135/85 confirms hypertension (NICE NG136).
+        nighttimeAverageSystolic:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Nighttime (asleep) average systolic blood pressure in mmHg; nocturnal hypertension
+            is >= 120/70.
+        nighttimeAverageDiastolic:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Nighttime (asleep) average diastolic blood pressure in mmHg; nocturnal hypertension
+            is >= 120/70.
+        twentyFourHourAverageSystolic:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Whole 24-hour average systolic blood pressure in mmHg; 24-hour average >= 130/80
+            indicates hypertension.
+        twentyFourHourAverageDiastolic:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Whole 24-hour average diastolic blood pressure in mmHg; 24-hour average >= 130/80
+            indicates hypertension.
+        nocturnalDipPercent:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Percentage fall in average systolic blood pressure from daytime to nighttime; drives
+            dipper status.
+        dipperStatus:
+          type: string
+          enum:
+          - dipper
+          - non-dipper
+          - reverse-dipper
+          - extreme-dipper
+          - ''
+          description: 'Nocturnal dipping pattern (ESH): dipper (>10-20% fall), non-dipper (>0-10%), reverse-dipper
+            (<= 0%, a nighttime rise), extreme-dipper (>20%).'
+        hypertensionConfirmed:
+          type: boolean
+          description: Whether the study confirms a diagnosis of hypertension on ABPM/HBPM averages.
+        whiteCoatEffect:
+          type: boolean
+          description: Whether a white-coat effect is present (raised clinic BP but normal ambulatory
+            averages).
+        maskedHypertension:
+          type: boolean
+          description: Whether masked hypertension is present (normal clinic BP but raised ambulatory
+            averages).
+        severeHypertension:
+          type: boolean
+          description: Whether the study shows severe hypertension (ABPM average >= 150/95, equivalent
+            to clinic >= 180/120).
+        nocturnalHypertension:
+          type: boolean
+          description: Whether nocturnal hypertension is present (nighttime average >= 120/70).
+        normalStudy:
+          type: boolean
+          description: Whether the study is normal (all averages within normal limits and a normal dipping
+            pattern).
+        findingsNarrative:
+          type: string
+          maxLength: 2000
+          description: Narrative description of the monitoring findings (the body of the report).
+        comparisonWithPrevious:
+          type: string
+          maxLength: 1000
+          description: Comparison with relevant previous ambulatory or home monitoring studies.
+        impression:
+          type: string
+          maxLength: 2000
+          description: Summary impression / conclusion answering the clinical question.
+        reportingCategory:
+          type: string
+          maxLength: 50
+          description: 'Free-text structured-reporting category label (e.g. the hypertension stage: normotensive,
+            stage 1, stage 2, severe).'
+        recommendedFollowUp:
+          type: string
+          maxLength: 1000
+          description: Recommended follow-up, treatment change, or referral.
+        criticalResultCommunicated:
+          type: boolean
+          description: Whether a critical or unexpected significant result was communicated directly to
+            the referrer.
+        reportedTo:
+          type: string
+          maxLength: 500
+          description: Who the critical / urgent result was communicated to, with date and time if applicable.
     Clinician:
       type: object
       properties:
@@ -2093,6 +2785,141 @@ components:
       - registrationNumber
       description: Reporting clinician who authors and signs the ambulatory blood pressure (ABPM) result
         report.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - gp
+          - cardiologist
+          - nurse
+          - pharmacist
+          - reporting-clinician
+          - other
+          - ''
+          description: 'Reporting clinician role: gp, cardiologist, nurse, pharmacist, reporting-clinician,
+            other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - GPhC
+          - HCPC
+          - other
+          - ''
+          description: 'Clinician registration body: GMC, NMC, GPhC, HCPC, other.'
+        registrationNumber:
+          type: string
+          description: Clinician registration number.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - gp
+          - cardiologist
+          - nurse
+          - pharmacist
+          - reporting-clinician
+          - other
+          - ''
+          description: 'Reporting clinician role: gp, cardiologist, nurse, pharmacist, reporting-clinician,
+            other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - GPhC
+          - HCPC
+          - other
+          - ''
+          description: 'Clinician registration body: GMC, NMC, GPhC, HCPC, other.'
+        registrationNumber:
+          type: string
+          description: Clinician registration number.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
     Patient:
       type: object
       properties:
@@ -2191,6 +3018,173 @@ components:
       - name
       - birthDate
       description: Patient
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Name.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        waistAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio
+            (WHR).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating waist-height ratio (WHR).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight as kg.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement.
+        waistHeightRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist-height ratio (WHR) measurement.
+        vo2Max:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: VO2 max measurement.
+      required:
+      - name
+      - birthDate
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Name.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        waistAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio
+            (WHR).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating waist-height ratio (WHR).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight as kg.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement.
+        waistHeightRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist-height ratio (WHR) measurement.
+        vo2Max:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: VO2 max measurement.
     Problem:
       type: object
       description: RFC 9457 problem details

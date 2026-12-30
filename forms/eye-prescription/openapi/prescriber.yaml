@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Prescriber"
+              $ref: "#/components/schemas/PrescriberCreate"
       responses:
         "200":
           description: The newly created Prescriber
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Prescriber"
+              $ref: "#/components/schemas/PrescriberPatch"
       responses:
         "200":
           description: The updated Prescriber
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Prescriber"
+              $ref: "#/components/schemas/PrescriberCreate"
       responses:
         "200":
           description: The updated Prescriber
@@ -354,3 +354,87 @@ components:
         - practice_name
         - practice_address
       description: GOC-registered prescriber who issued the spectacle prescription.
+    PrescriberCreate:
+      type: object
+      description: Writable fields to create or replace a Prescriber (server-managed id, created_at, and updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: "Prescriber full name (including title, e.g. \"Ms Jane Smith\")."
+        goc_registration_number:
+          type: string
+          maxLength: 20
+          description: General Optical Council registration number (mandatory).
+        role:
+          type: string
+          enum:
+            - optometrist
+            - dispensing-optician
+            - ophthalmologist
+            - student
+            - ""
+          description: "Prescriber role: optometrist, dispensing-optician, ophthalmologist, student."
+        practice_name:
+          type: string
+          description: Name of the practice where the prescription was issued.
+        practice_address:
+          type: string
+          description: Practice address as full text.
+        postcode:
+          type: [string, 'null']
+          description: Practice postcode.
+        country_as_iso_3166_1_alpha_2:
+          type: [string, 'null']
+          maxLength: 2
+          description: Practice country as ISO 3166-1 alpha-2 (e.g. GB).
+        email:
+          type: [string, 'null']
+          description: Practice contact email.
+        phone:
+          type: [string, 'null']
+          description: Practice contact phone.
+      required:
+        - name
+        - goc_registration_number
+        - role
+        - practice_name
+        - practice_address
+    PrescriberPatch:
+      type: object
+      description: Partial merge-patch fields for a Prescriber (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: "Prescriber full name (including title, e.g. \"Ms Jane Smith\")."
+        goc_registration_number:
+          type: string
+          maxLength: 20
+          description: General Optical Council registration number (mandatory).
+        role:
+          type: string
+          enum:
+            - optometrist
+            - dispensing-optician
+            - ophthalmologist
+            - student
+            - ""
+          description: "Prescriber role: optometrist, dispensing-optician, ophthalmologist, student."
+        practice_name:
+          type: string
+          description: Name of the practice where the prescription was issued.
+        practice_address:
+          type: string
+          description: Practice address as full text.
+        postcode:
+          type: [string, 'null']
+          description: Practice postcode.
+        country_as_iso_3166_1_alpha_2:
+          type: [string, 'null']
+          maxLength: 2
+          description: Practice country as ISO 3166-1 alpha-2 (e.g. GB).
+        email:
+          type: [string, 'null']
+          description: Practice contact email.
+        phone:
+          type: [string, 'null']
+          description: Practice contact phone.

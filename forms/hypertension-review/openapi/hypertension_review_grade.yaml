@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/HypertensionReviewGrade"
+              $ref: "#/components/schemas/HypertensionReviewGradeCreate"
       responses:
         "200":
           description: The newly created HypertensionReviewGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/HypertensionReviewGrade"
+              $ref: "#/components/schemas/HypertensionReviewGradePatch"
       responses:
         "200":
           description: The updated HypertensionReviewGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/HypertensionReviewGrade"
+              $ref: "#/components/schemas/HypertensionReviewGradeCreate"
       responses:
         "200":
           description: The updated HypertensionReviewGrade
@@ -382,3 +382,141 @@ components:
         - target_group
         - graded_at
       description: "Computed control-classification and completeness grading result for a hypertension annual review: control status, hypertension stage, review status, the primary reading source, the selected blood-pressure target and its driving group. 1:1 with the parent review."
+    HypertensionReviewGradeCreate:
+      type: object
+      description: Writable fields to create or replace a HypertensionReviewGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        hypertension_review_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent hypertension review (unique, 1:1).
+        control_status:
+          type: string
+          enum:
+            - controlled
+            - uncontrolled
+            - severe-uncontrolled
+            - ""
+          description: "Blood-pressure control class against the target: controlled, uncontrolled, or severe-uncontrolled."
+        hypertension_stage:
+          type: string
+          enum:
+            - none
+            - stage-1
+            - stage-2
+            - stage-3-severe
+            - ""
+          description: "Hypertension stage from the raw readings: none, stage-1, stage-2, or stage-3-severe."
+        review_status:
+          type: string
+          enum:
+            - complete
+            - partial
+            - incomplete
+            - ""
+          description: "Review completeness: complete, partial, or incomplete."
+        primary_source:
+          type: string
+          enum:
+            - home
+            - clinic
+            - none
+            - ""
+          description: "Primary reading source used for control classification: home (if present) else clinic, or none."
+        target_group:
+          type: string
+          maxLength: 50
+          description: Label of the comorbidity/age group that selected the tightest applicable target (e.g. default, over-80, ckd-tight).
+        clinic_target_systolic:
+          type: [integer, 'null']
+          format: int32
+          description: Selected clinic systolic target in mmHg.
+        clinic_target_diastolic:
+          type: [integer, 'null']
+          format: int32
+          description: Selected clinic diastolic target in mmHg.
+        home_target_systolic:
+          type: [integer, 'null']
+          format: int32
+          description: Selected home/ambulatory systolic target in mmHg (5 mmHg below the clinic target).
+        home_target_diastolic:
+          type: [integer, 'null']
+          format: int32
+          description: Selected home/ambulatory diastolic target in mmHg (5 mmHg below the clinic target).
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+      required:
+        - hypertension_review_id
+        - control_status
+        - hypertension_stage
+        - review_status
+        - primary_source
+        - target_group
+        - graded_at
+    HypertensionReviewGradePatch:
+      type: object
+      description: Partial merge-patch fields for a HypertensionReviewGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        hypertension_review_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent hypertension review (unique, 1:1).
+        control_status:
+          type: string
+          enum:
+            - controlled
+            - uncontrolled
+            - severe-uncontrolled
+            - ""
+          description: "Blood-pressure control class against the target: controlled, uncontrolled, or severe-uncontrolled."
+        hypertension_stage:
+          type: string
+          enum:
+            - none
+            - stage-1
+            - stage-2
+            - stage-3-severe
+            - ""
+          description: "Hypertension stage from the raw readings: none, stage-1, stage-2, or stage-3-severe."
+        review_status:
+          type: string
+          enum:
+            - complete
+            - partial
+            - incomplete
+            - ""
+          description: "Review completeness: complete, partial, or incomplete."
+        primary_source:
+          type: string
+          enum:
+            - home
+            - clinic
+            - none
+            - ""
+          description: "Primary reading source used for control classification: home (if present) else clinic, or none."
+        target_group:
+          type: string
+          maxLength: 50
+          description: Label of the comorbidity/age group that selected the tightest applicable target (e.g. default, over-80, ckd-tight).
+        clinic_target_systolic:
+          type: [integer, 'null']
+          format: int32
+          description: Selected clinic systolic target in mmHg.
+        clinic_target_diastolic:
+          type: [integer, 'null']
+          format: int32
+          description: Selected clinic diastolic target in mmHg.
+        home_target_systolic:
+          type: [integer, 'null']
+          format: int32
+          description: Selected home/ambulatory systolic target in mmHg (5 mmHg below the clinic target).
+        home_target_diastolic:
+          type: [integer, 'null']
+          format: int32
+          description: Selected home/ambulatory diastolic target in mmHg (5 mmHg below the clinic target).
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.

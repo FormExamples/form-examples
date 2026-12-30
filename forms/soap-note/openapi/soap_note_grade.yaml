@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/SoapNoteGrade"
+              $ref: "#/components/schemas/SoapNoteGradeCreate"
       responses:
         "200":
           description: The newly created SoapNoteGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/SoapNoteGrade"
+              $ref: "#/components/schemas/SoapNoteGradePatch"
       responses:
         "200":
           description: The updated SoapNoteGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/SoapNoteGrade"
+              $ref: "#/components/schemas/SoapNoteGradeCreate"
       responses:
         "200":
           description: The updated SoapNoteGrade
@@ -369,3 +369,115 @@ components:
         - plan_present
         - graded_at
       description: "Computed documentation-completeness grading result for a SOAP note: status (complete/partial/incomplete), completeness percentage, and per-section presence flags."
+    SoapNoteGradeCreate:
+      type: object
+      description: Writable fields to create or replace a SoapNoteGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        soap_note_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent SOAP note (unique, 1:1).
+        status:
+          type: string
+          enum:
+            - complete
+            - partial
+            - incomplete
+            - ""
+          description: "Completeness status: complete, partial, or incomplete."
+        completeness_percent:
+          type: [integer, 'null']
+          format: int32
+          description: "Completeness percentage (0..100): present required components / total required components x 100."
+        subjective_present:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the Subjective section is present (yes/no).
+        objective_present:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the Objective section is present (yes/no).
+        assessment_present:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the Assessment section is present (yes/no).
+        plan_present:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the Plan section is present (yes/no).
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+      required:
+        - soap_note_id
+        - status
+        - subjective_present
+        - objective_present
+        - assessment_present
+        - plan_present
+        - graded_at
+    SoapNoteGradePatch:
+      type: object
+      description: Partial merge-patch fields for a SoapNoteGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        soap_note_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent SOAP note (unique, 1:1).
+        status:
+          type: string
+          enum:
+            - complete
+            - partial
+            - incomplete
+            - ""
+          description: "Completeness status: complete, partial, or incomplete."
+        completeness_percent:
+          type: [integer, 'null']
+          format: int32
+          description: "Completeness percentage (0..100): present required components / total required components x 100."
+        subjective_present:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the Subjective section is present (yes/no).
+        objective_present:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the Objective section is present (yes/no).
+        assessment_present:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the Assessment section is present (yes/no).
+        plan_present:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the Plan section is present (yes/no).
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.

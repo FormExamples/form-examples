@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AnaestheticRecordDrugAdministration"
+              $ref: "#/components/schemas/AnaestheticRecordDrugAdministrationCreate"
       responses:
         "200":
           description: The newly created AnaestheticRecordDrugAdministration
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AnaestheticRecordDrugAdministration"
+              $ref: "#/components/schemas/AnaestheticRecordDrugAdministrationPatch"
       responses:
         "200":
           description: The updated AnaestheticRecordDrugAdministration
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AnaestheticRecordDrugAdministration"
+              $ref: "#/components/schemas/AnaestheticRecordDrugAdministrationCreate"
       responses:
         "200":
           description: The updated AnaestheticRecordDrugAdministration
@@ -377,3 +377,133 @@ components:
         - route
         - category
       description: "Drug administrations recorded during the anaesthetic: drug, dose, unit, route, category, and time."
+    AnaestheticRecordDrugAdministrationCreate:
+      type: object
+      description: Writable fields to create or replace a AnaestheticRecordDrugAdministration (server-managed id, created_at, and updated_at omitted).
+      properties:
+        anaesthetic_record_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent anaesthetic record.
+        drug_name:
+          type: string
+          maxLength: 255
+          description: Name of the administered drug.
+        dose:
+          type: [number, 'null']
+          format: double
+          description: Dose administered, in the accompanying dose unit.
+        dose_unit:
+          type: string
+          enum:
+            - mg
+            - mcg
+            - g
+            - ml
+            - units
+            - mmol
+            - puff
+            - other
+            - ""
+          description: "Dose unit: mg, mcg, g, ml, units, mmol, puff, or other."
+        route:
+          type: string
+          enum:
+            - iv
+            - im
+            - subcutaneous
+            - inhalational
+            - oral
+            - topical
+            - neuraxial
+            - infusion
+            - other
+            - ""
+          description: "Route of administration: iv, im, subcutaneous, inhalational, oral, topical, neuraxial, infusion, or other."
+        category:
+          type: string
+          enum:
+            - induction
+            - neuromuscular-blocker
+            - maintenance
+            - reversal
+            - analgesia
+            - antiemetic
+            - antibiotic
+            - vasoactive
+            - local-anaesthetic
+            - other
+            - ""
+          description: "Therapeutic category: induction, neuromuscular-blocker, maintenance, reversal, analgesia, antiemetic, antibiotic, vasoactive, local-anaesthetic, or other."
+        administered_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp when the drug was administered.
+      required:
+        - anaesthetic_record_id
+        - drug_name
+        - dose_unit
+        - route
+        - category
+    AnaestheticRecordDrugAdministrationPatch:
+      type: object
+      description: Partial merge-patch fields for a AnaestheticRecordDrugAdministration (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        anaesthetic_record_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent anaesthetic record.
+        drug_name:
+          type: string
+          maxLength: 255
+          description: Name of the administered drug.
+        dose:
+          type: [number, 'null']
+          format: double
+          description: Dose administered, in the accompanying dose unit.
+        dose_unit:
+          type: string
+          enum:
+            - mg
+            - mcg
+            - g
+            - ml
+            - units
+            - mmol
+            - puff
+            - other
+            - ""
+          description: "Dose unit: mg, mcg, g, ml, units, mmol, puff, or other."
+        route:
+          type: string
+          enum:
+            - iv
+            - im
+            - subcutaneous
+            - inhalational
+            - oral
+            - topical
+            - neuraxial
+            - infusion
+            - other
+            - ""
+          description: "Route of administration: iv, im, subcutaneous, inhalational, oral, topical, neuraxial, infusion, or other."
+        category:
+          type: string
+          enum:
+            - induction
+            - neuromuscular-blocker
+            - maintenance
+            - reversal
+            - analgesia
+            - antiemetic
+            - antibiotic
+            - vasoactive
+            - local-anaesthetic
+            - other
+            - ""
+          description: "Therapeutic category: induction, neuromuscular-blocker, maintenance, reversal, analgesia, antiemetic, antibiotic, vasoactive, local-anaesthetic, or other."
+        administered_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp when the drug was administered.

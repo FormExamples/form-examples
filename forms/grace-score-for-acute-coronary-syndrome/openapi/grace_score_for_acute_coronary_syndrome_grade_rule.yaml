@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/GraceScoreForAcuteCoronarySyndromeGradeRule"
+              $ref: "#/components/schemas/GraceScoreForAcuteCoronarySyndromeGradeRuleCreate"
       responses:
         "200":
           description: The newly created GraceScoreForAcuteCoronarySyndromeGradeRule
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/GraceScoreForAcuteCoronarySyndromeGradeRule"
+              $ref: "#/components/schemas/GraceScoreForAcuteCoronarySyndromeGradeRulePatch"
       responses:
         "200":
           description: The updated GraceScoreForAcuteCoronarySyndromeGradeRule
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/GraceScoreForAcuteCoronarySyndromeGradeRule"
+              $ref: "#/components/schemas/GraceScoreForAcuteCoronarySyndromeGradeRuleCreate"
       responses:
         "200":
           description: The updated GraceScoreForAcuteCoronarySyndromeGradeRule
@@ -352,3 +352,83 @@ components:
         - category
         - description
       description: "Audit trail of every grading rule (per-variable point contributor) that fired during GRACE computation: GRACE variable, points contributed, category, and description."
+    GraceScoreForAcuteCoronarySyndromeGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a GraceScoreForAcuteCoronarySyndromeGradeRule (server-managed id, created_at, and updated_at omitted).
+      properties:
+        grace_score_for_acute_coronary_syndrome_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-AGE-BAND-04).
+        variable:
+          type: string
+          enum:
+            - age
+            - heart-rate
+            - systolic-blood-pressure
+            - creatinine
+            - killip
+            - cardiac-arrest
+            - st-deviation
+            - elevated-enzymes
+            - band
+          description: "GRACE variable the contributor belongs to: age, heart-rate, systolic-blood-pressure, creatinine, killip, cardiac-arrest, st-deviation, elevated-enzymes, or band."
+        points:
+          type: [integer, 'null']
+          format: int32
+          description: Weighted points contributed by this variable to the GRACE total.
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. weighted-band, mortality-band).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+        - grace_score_for_acute_coronary_syndrome_grade_id
+        - rule_id
+        - variable
+        - category
+        - description
+    GraceScoreForAcuteCoronarySyndromeGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a GraceScoreForAcuteCoronarySyndromeGradeRule (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        grace_score_for_acute_coronary_syndrome_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-AGE-BAND-04).
+        variable:
+          type: string
+          enum:
+            - age
+            - heart-rate
+            - systolic-blood-pressure
+            - creatinine
+            - killip
+            - cardiac-arrest
+            - st-deviation
+            - elevated-enzymes
+            - band
+          description: "GRACE variable the contributor belongs to: age, heart-rate, systolic-blood-pressure, creatinine, killip, cardiac-arrest, st-deviation, elevated-enzymes, or band."
+        points:
+          type: [integer, 'null']
+          format: int32
+          description: Weighted points contributed by this variable to the GRACE total.
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. weighted-band, mortality-band).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.

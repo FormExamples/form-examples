@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ArchitecturalDecision"
+              $ref: "#/components/schemas/ArchitecturalDecisionCreate"
       responses:
         "200":
           description: The newly created ArchitecturalDecision
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ArchitecturalDecision"
+              $ref: "#/components/schemas/ArchitecturalDecisionPatch"
       responses:
         "200":
           description: The updated ArchitecturalDecision
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ArchitecturalDecision"
+              $ref: "#/components/schemas/ArchitecturalDecisionCreate"
       responses:
         "200":
           description: The updated ArchitecturalDecision
@@ -351,3 +351,79 @@ components:
         - decision
         - consequences
       description: Architectural Decision Record (ADR) captured in §9 Architectural Decisions of the arc42 documentation.
+    ArchitecturalDecisionCreate:
+      type: object
+      description: Writable fields to create or replace a ArchitecturalDecision (server-managed id, created_at, and updated_at omitted).
+      properties:
+        arc42_documentation_id:
+          type: string
+          format: uuid
+          description: Parent documentation (cascade-deleted).
+        ordinal:
+          type: integer
+          format: int32
+          description: Display/order index within the parent documentation.
+        title:
+          type: string
+          description: Short title of the architectural decision (e.g. Use PostgreSQL as primary database).
+        status:
+          type: string
+          enum:
+            - draft
+            - proposed
+            - accepted
+            - deprecated
+            - superseded
+            - ""
+          description: "Lifecycle status of the ADR: draft, proposed, accepted, deprecated, or superseded."
+        context:
+          type: string
+          description: Context explaining the problem or force that drove this decision.
+        decision:
+          type: string
+          description: The decision that was made.
+        consequences:
+          type: string
+          description: Consequences — positive and negative — of this decision.
+      required:
+        - arc42_documentation_id
+        - ordinal
+        - title
+        - status
+        - context
+        - decision
+        - consequences
+    ArchitecturalDecisionPatch:
+      type: object
+      description: Partial merge-patch fields for a ArchitecturalDecision (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        arc42_documentation_id:
+          type: string
+          format: uuid
+          description: Parent documentation (cascade-deleted).
+        ordinal:
+          type: integer
+          format: int32
+          description: Display/order index within the parent documentation.
+        title:
+          type: string
+          description: Short title of the architectural decision (e.g. Use PostgreSQL as primary database).
+        status:
+          type: string
+          enum:
+            - draft
+            - proposed
+            - accepted
+            - deprecated
+            - superseded
+            - ""
+          description: "Lifecycle status of the ADR: draft, proposed, accepted, deprecated, or superseded."
+        context:
+          type: string
+          description: Context explaining the problem or force that drove this decision.
+        decision:
+          type: string
+          description: The decision that was made.
+        consequences:
+          type: string
+          description: Consequences — positive and negative — of this decision.

@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PetScanTestRequest"
+              $ref: "#/components/schemas/PetScanTestRequestCreate"
       responses:
         "200":
           description: The newly created PetScanTestRequest
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PetScanTestRequest"
+              $ref: "#/components/schemas/PetScanTestRequestPatch"
       responses:
         "200":
           description: The updated PetScanTestRequest
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PetScanTestRequest"
+              $ref: "#/components/schemas/PetScanTestRequestCreate"
       responses:
         "200":
           description: The updated PetScanTestRequest
@@ -474,3 +474,311 @@ components:
         - requester_contact
         - notes
       description: PET-CT scan request (referral). Captures the requested tracer / scan type, the clinical indication and question, primary tumour site, FDG-PET patient-preparation and safety data (glucose control, pregnancy, breastfeeding, renal function), IR(ME)R justification, and triage urgency.
+    PetScanTestRequestCreate:
+      type: object
+      description: Writable fields to create or replace a PetScanTestRequest (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - vetted
+            - scheduled
+            - rejected
+            - ""
+          description: "Request lifecycle status: draft, submitted, vetted, scheduled, rejected."
+        site_name:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+            - outpatient
+            - inpatient
+            - community
+            - emergency
+            - ""
+          description: "Care setting: outpatient, inpatient, community, emergency."
+        referral_date:
+          type: [string, 'null']
+          format: date
+          description: Date the referral was made.
+        requested_by_date:
+          type: [string, 'null']
+          format: date
+          description: Date by which the scan is requested to be performed.
+        scan_type:
+          type: string
+          enum:
+            - fdg-pet-ct
+            - psma-pet
+            - dotatate-pet
+            - amyloid-pet
+            - cardiac-pet
+            - other
+            - ""
+          description: "Requested PET tracer / scan type: fdg-pet-ct, psma-pet, dotatate-pet, amyloid-pet, cardiac-pet, other."
+        primary_indication:
+          type: string
+          enum:
+            - cancer-staging
+            - cancer-restaging
+            - treatment-response
+            - suspected-recurrence
+            - solitary-pulmonary-nodule
+            - lymphoma
+            - cardiac-viability
+            - infection-inflammation
+            - neurology-dementia
+            - other
+            - ""
+          description: Primary clinical indication, used for appropriateness scoring.
+        clinical_question:
+          type: string
+          maxLength: 1000
+          description: Specific clinical question the scan should answer (highest-value field).
+        relevant_history:
+          type: string
+          maxLength: 1000
+          description: Relevant medical, oncological, and treatment history.
+        primary_tumour_site:
+          type: string
+          maxLength: 255
+          description: Primary tumour site or suspected primary, where applicable.
+        diabetes:
+          type: boolean
+          description: Whether the patient has diabetes (affects FDG glucose control / preparation).
+        blood_glucose_mmol_l:
+          type: [number, 'null']
+          format: double
+          description: Most-recent blood glucose in mmol/L; FDG uptake needs glucose control, typically below 11 mmol/L.
+        pregnancy_status:
+          type: string
+          enum:
+            - not-pregnant
+            - pregnant
+            - possible
+            - unknown
+            - not-applicable
+            - ""
+          description: "Pregnancy status: not-pregnant, pregnant, possible, unknown, not-applicable."
+        breastfeeding:
+          type: boolean
+          description: Whether the patient is currently breastfeeding (radiopharmaceutical precaution).
+        egfr:
+          type: [number, 'null']
+          format: double
+          description: Estimated glomerular filtration rate (mL/min/1.73m2), for any iodinated CT contrast.
+        recent_chemo_radiotherapy:
+          type: string
+          maxLength: 1000
+          description: Recent chemotherapy / radiotherapy details and dates (affect timing and uptake).
+        claustrophobia:
+          type: boolean
+          description: Whether the patient has claustrophobia (may need support or sedation).
+        screen_complete:
+          type: boolean
+          description: Every question behind the preparation-safety band was asked; unticked ones do not apply.
+        weight_kg:
+          type: [number, 'null']
+          format: double
+          description: Patient weight in kg, used for tracer dosing and table limits.
+        urgency:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - emergency
+            - ""
+          description: "Requested triage urgency: routine, urgent, emergency."
+        ir_me_r_justification:
+          type: string
+          maxLength: 1000
+          description: IR(ME)R justification statement supporting the radiation exposure.
+        supervising_consultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requester_contact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.
+      required:
+        - patient_id
+        - clinician_id
+        - status
+        - site_name
+        - setting
+        - scan_type
+        - primary_indication
+        - clinical_question
+        - relevant_history
+        - primary_tumour_site
+        - diabetes
+        - pregnancy_status
+        - breastfeeding
+        - recent_chemo_radiotherapy
+        - claustrophobia
+        - screen_complete
+        - urgency
+        - ir_me_r_justification
+        - supervising_consultant
+        - requester_contact
+        - notes
+    PetScanTestRequestPatch:
+      type: object
+      description: Partial merge-patch fields for a PetScanTestRequest (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - vetted
+            - scheduled
+            - rejected
+            - ""
+          description: "Request lifecycle status: draft, submitted, vetted, scheduled, rejected."
+        site_name:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+            - outpatient
+            - inpatient
+            - community
+            - emergency
+            - ""
+          description: "Care setting: outpatient, inpatient, community, emergency."
+        referral_date:
+          type: [string, 'null']
+          format: date
+          description: Date the referral was made.
+        requested_by_date:
+          type: [string, 'null']
+          format: date
+          description: Date by which the scan is requested to be performed.
+        scan_type:
+          type: string
+          enum:
+            - fdg-pet-ct
+            - psma-pet
+            - dotatate-pet
+            - amyloid-pet
+            - cardiac-pet
+            - other
+            - ""
+          description: "Requested PET tracer / scan type: fdg-pet-ct, psma-pet, dotatate-pet, amyloid-pet, cardiac-pet, other."
+        primary_indication:
+          type: string
+          enum:
+            - cancer-staging
+            - cancer-restaging
+            - treatment-response
+            - suspected-recurrence
+            - solitary-pulmonary-nodule
+            - lymphoma
+            - cardiac-viability
+            - infection-inflammation
+            - neurology-dementia
+            - other
+            - ""
+          description: Primary clinical indication, used for appropriateness scoring.
+        clinical_question:
+          type: string
+          maxLength: 1000
+          description: Specific clinical question the scan should answer (highest-value field).
+        relevant_history:
+          type: string
+          maxLength: 1000
+          description: Relevant medical, oncological, and treatment history.
+        primary_tumour_site:
+          type: string
+          maxLength: 255
+          description: Primary tumour site or suspected primary, where applicable.
+        diabetes:
+          type: boolean
+          description: Whether the patient has diabetes (affects FDG glucose control / preparation).
+        blood_glucose_mmol_l:
+          type: [number, 'null']
+          format: double
+          description: Most-recent blood glucose in mmol/L; FDG uptake needs glucose control, typically below 11 mmol/L.
+        pregnancy_status:
+          type: string
+          enum:
+            - not-pregnant
+            - pregnant
+            - possible
+            - unknown
+            - not-applicable
+            - ""
+          description: "Pregnancy status: not-pregnant, pregnant, possible, unknown, not-applicable."
+        breastfeeding:
+          type: boolean
+          description: Whether the patient is currently breastfeeding (radiopharmaceutical precaution).
+        egfr:
+          type: [number, 'null']
+          format: double
+          description: Estimated glomerular filtration rate (mL/min/1.73m2), for any iodinated CT contrast.
+        recent_chemo_radiotherapy:
+          type: string
+          maxLength: 1000
+          description: Recent chemotherapy / radiotherapy details and dates (affect timing and uptake).
+        claustrophobia:
+          type: boolean
+          description: Whether the patient has claustrophobia (may need support or sedation).
+        screen_complete:
+          type: boolean
+          description: Every question behind the preparation-safety band was asked; unticked ones do not apply.
+        weight_kg:
+          type: [number, 'null']
+          format: double
+          description: Patient weight in kg, used for tracer dosing and table limits.
+        urgency:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - emergency
+            - ""
+          description: "Requested triage urgency: routine, urgent, emergency."
+        ir_me_r_justification:
+          type: string
+          maxLength: 1000
+          description: IR(ME)R justification statement supporting the radiation exposure.
+        supervising_consultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requester_contact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.

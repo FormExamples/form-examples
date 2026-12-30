@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ToxicologyTestRequest"
+              $ref: "#/components/schemas/ToxicologyTestRequestCreate"
       responses:
         "200":
           description: The newly created ToxicologyTestRequest
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ToxicologyTestRequest"
+              $ref: "#/components/schemas/ToxicologyTestRequestPatch"
       responses:
         "200":
           description: The updated ToxicologyTestRequest
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ToxicologyTestRequest"
+              $ref: "#/components/schemas/ToxicologyTestRequestCreate"
       responses:
         "200":
           description: The updated ToxicologyTestRequest
@@ -470,3 +470,299 @@ components:
         - requester_contact
         - notes
       description: Toxicology / poisons / therapeutic-drug-level blood-test request. Captures the requested assays (booleans), the clinical indication and details, suspected agent and ingestion timing, specimen handling, and triage urgency.
+    ToxicologyTestRequestCreate:
+      type: object
+      description: Writable fields to create or replace a ToxicologyTestRequest (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - vetted
+            - collected
+            - rejected
+            - ""
+          description: "Request lifecycle status: draft, submitted, vetted, collected, rejected."
+        site_name:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+            - outpatient
+            - inpatient
+            - community
+            - emergency
+            - ""
+          description: "Care setting: outpatient, inpatient, community, emergency."
+        referral_date:
+          type: [string, 'null']
+          format: date
+          description: Date the request was made.
+        requested_by_date:
+          type: [string, 'null']
+          format: date
+          description: Date by which the test is requested to be performed.
+        paracetamol_level:
+          type: boolean
+          description: Whether a paracetamol (acetaminophen) level is requested. Interpretable on the treatment nomogram only at >=4 h post-ingestion.
+        salicylate_level:
+          type: boolean
+          description: Whether a salicylate (aspirin) level is requested.
+        alcohol_level:
+          type: boolean
+          description: Whether a blood alcohol (ethanol) level is requested.
+        drugs_of_abuse_screen:
+          type: boolean
+          description: Whether a drugs-of-abuse screen (e.g. opiates, benzodiazepines, cocaine, amphetamines) is requested.
+        lithium_level:
+          type: boolean
+          description: Whether a lithium level is requested.
+        digoxin_level:
+          type: boolean
+          description: Whether a digoxin level is requested.
+        antiepileptic_drug_level:
+          type: boolean
+          description: Whether an antiepileptic drug level (e.g. phenytoin, carbamazepine, valproate) is requested.
+        carboxyhaemoglobin:
+          type: boolean
+          description: Whether a carboxyhaemoglobin (COHb, carbon-monoxide exposure) level is requested.
+        heavy_metals:
+          type: boolean
+          description: Whether a heavy-metals screen (e.g. lead, mercury, arsenic) is requested.
+        specific_drug_level:
+          type: boolean
+          description: Whether a specific (named) drug level is requested; the named agent is given in suspected_agent.
+        primary_indication:
+          type: string
+          enum:
+            - suspected-overdose
+            - deliberate-self-harm
+            - therapeutic-drug-monitoring
+            - suspected-poisoning
+            - substance-misuse-screen
+            - occupational-screen
+            - forensic
+            - other
+            - ""
+          description: "Primary clinical indication, used for appropriateness scoring: suspected-overdose, deliberate-self-harm, therapeutic-drug-monitoring, suspected-poisoning, substance-misuse-screen, occupational-screen, forensic, other."
+        clinical_details:
+          type: string
+          maxLength: 1000
+          description: Clinical details / history supporting the request (highest-value completeness field).
+        suspected_agent:
+          type: string
+          maxLength: 255
+          description: Suspected toxic agent or named drug, free text.
+        time_since_ingestion_hours:
+          type: [number, 'null']
+          format: double
+          description: Hours since ingestion, used for timing appropriateness (e.g. paracetamol nomogram requires >=4 h).
+        deliberate_overdose:
+          type: boolean
+          description: Whether the exposure is a deliberate overdose (triggers safeguarding / triage escalation).
+        symptomatic:
+          type: boolean
+          description: Whether the patient is currently symptomatic from the exposure.
+        specimen_collected:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the specimen has been collected: yes, no."
+        collection_datetime:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp when the specimen was collected.
+        urgency:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - stat
+            - ""
+          description: "Requested triage urgency: routine, urgent, stat."
+        supervising_consultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requester_contact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.
+      required:
+        - patient_id
+        - clinician_id
+        - status
+        - site_name
+        - setting
+        - paracetamol_level
+        - salicylate_level
+        - alcohol_level
+        - drugs_of_abuse_screen
+        - lithium_level
+        - digoxin_level
+        - antiepileptic_drug_level
+        - carboxyhaemoglobin
+        - heavy_metals
+        - specific_drug_level
+        - primary_indication
+        - clinical_details
+        - suspected_agent
+        - deliberate_overdose
+        - symptomatic
+        - specimen_collected
+        - urgency
+        - supervising_consultant
+        - requester_contact
+        - notes
+    ToxicologyTestRequestPatch:
+      type: object
+      description: Partial merge-patch fields for a ToxicologyTestRequest (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - vetted
+            - collected
+            - rejected
+            - ""
+          description: "Request lifecycle status: draft, submitted, vetted, collected, rejected."
+        site_name:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+            - outpatient
+            - inpatient
+            - community
+            - emergency
+            - ""
+          description: "Care setting: outpatient, inpatient, community, emergency."
+        referral_date:
+          type: [string, 'null']
+          format: date
+          description: Date the request was made.
+        requested_by_date:
+          type: [string, 'null']
+          format: date
+          description: Date by which the test is requested to be performed.
+        paracetamol_level:
+          type: boolean
+          description: Whether a paracetamol (acetaminophen) level is requested. Interpretable on the treatment nomogram only at >=4 h post-ingestion.
+        salicylate_level:
+          type: boolean
+          description: Whether a salicylate (aspirin) level is requested.
+        alcohol_level:
+          type: boolean
+          description: Whether a blood alcohol (ethanol) level is requested.
+        drugs_of_abuse_screen:
+          type: boolean
+          description: Whether a drugs-of-abuse screen (e.g. opiates, benzodiazepines, cocaine, amphetamines) is requested.
+        lithium_level:
+          type: boolean
+          description: Whether a lithium level is requested.
+        digoxin_level:
+          type: boolean
+          description: Whether a digoxin level is requested.
+        antiepileptic_drug_level:
+          type: boolean
+          description: Whether an antiepileptic drug level (e.g. phenytoin, carbamazepine, valproate) is requested.
+        carboxyhaemoglobin:
+          type: boolean
+          description: Whether a carboxyhaemoglobin (COHb, carbon-monoxide exposure) level is requested.
+        heavy_metals:
+          type: boolean
+          description: Whether a heavy-metals screen (e.g. lead, mercury, arsenic) is requested.
+        specific_drug_level:
+          type: boolean
+          description: Whether a specific (named) drug level is requested; the named agent is given in suspected_agent.
+        primary_indication:
+          type: string
+          enum:
+            - suspected-overdose
+            - deliberate-self-harm
+            - therapeutic-drug-monitoring
+            - suspected-poisoning
+            - substance-misuse-screen
+            - occupational-screen
+            - forensic
+            - other
+            - ""
+          description: "Primary clinical indication, used for appropriateness scoring: suspected-overdose, deliberate-self-harm, therapeutic-drug-monitoring, suspected-poisoning, substance-misuse-screen, occupational-screen, forensic, other."
+        clinical_details:
+          type: string
+          maxLength: 1000
+          description: Clinical details / history supporting the request (highest-value completeness field).
+        suspected_agent:
+          type: string
+          maxLength: 255
+          description: Suspected toxic agent or named drug, free text.
+        time_since_ingestion_hours:
+          type: [number, 'null']
+          format: double
+          description: Hours since ingestion, used for timing appropriateness (e.g. paracetamol nomogram requires >=4 h).
+        deliberate_overdose:
+          type: boolean
+          description: Whether the exposure is a deliberate overdose (triggers safeguarding / triage escalation).
+        symptomatic:
+          type: boolean
+          description: Whether the patient is currently symptomatic from the exposure.
+        specimen_collected:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the specimen has been collected: yes, no."
+        collection_datetime:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp when the specimen was collected.
+        urgency:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - stat
+            - ""
+          description: "Requested triage urgency: routine, urgent, stat."
+        supervising_consultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requester_contact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.

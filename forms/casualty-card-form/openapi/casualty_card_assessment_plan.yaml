@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CasualtyCardAssessmentPlan"
+              $ref: "#/components/schemas/CasualtyCardAssessmentPlanCreate"
       responses:
         "200":
           description: The newly created CasualtyCardAssessmentPlan
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CasualtyCardAssessmentPlan"
+              $ref: "#/components/schemas/CasualtyCardAssessmentPlanPatch"
       responses:
         "200":
           description: The updated CasualtyCardAssessmentPlan
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CasualtyCardAssessmentPlan"
+              $ref: "#/components/schemas/CasualtyCardAssessmentPlanCreate"
       responses:
         "200":
           description: The updated CasualtyCardAssessmentPlan
@@ -335,3 +335,49 @@ components:
         - clinical_impression
         - risk_stratification
       description: 1:1 with casualty_card. Working diagnosis, differentials, clinical impression, and risk stratification.
+    CasualtyCardAssessmentPlanCreate:
+      type: object
+      description: Writable fields to create or replace a CasualtyCardAssessmentPlan (server-managed id, created_at, and updated_at omitted).
+      properties:
+        casualty_card_id:
+          type: string
+          format: uuid
+          description: FK to casualty_card (UNIQUE = 1:1 relationship).
+        working_diagnosis:
+          type: string
+          description: Primary working diagnosis based on clinical assessment.
+        differential_diagnoses:
+          type: string
+          description: List of differential diagnoses being considered.
+        clinical_impression:
+          type: string
+          description: Overall clinical impression and summary of findings.
+        risk_stratification:
+          type: string
+          description: Risk stratification assessment (e.g. HEART score, Wells score results).
+      required:
+        - casualty_card_id
+        - working_diagnosis
+        - differential_diagnoses
+        - clinical_impression
+        - risk_stratification
+    CasualtyCardAssessmentPlanPatch:
+      type: object
+      description: Partial merge-patch fields for a CasualtyCardAssessmentPlan (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        casualty_card_id:
+          type: string
+          format: uuid
+          description: FK to casualty_card (UNIQUE = 1:1 relationship).
+        working_diagnosis:
+          type: string
+          description: Primary working diagnosis based on clinical assessment.
+        differential_diagnoses:
+          type: string
+          description: List of differential diagnoses being considered.
+        clinical_impression:
+          type: string
+          description: Overall clinical impression and summary of findings.
+        risk_stratification:
+          type: string
+          description: Risk stratification assessment (e.g. HEART score, Wells score results).

@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ModifiedEarlyWarningScore"
+              $ref: "#/components/schemas/ModifiedEarlyWarningScoreCreate"
       responses:
         "200":
           description: The newly created ModifiedEarlyWarningScore
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ModifiedEarlyWarningScore"
+              $ref: "#/components/schemas/ModifiedEarlyWarningScorePatch"
       responses:
         "200":
           description: The updated ModifiedEarlyWarningScore
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ModifiedEarlyWarningScore"
+              $ref: "#/components/schemas/ModifiedEarlyWarningScoreCreate"
       responses:
         "200":
           description: The updated ModifiedEarlyWarningScore
@@ -385,3 +385,148 @@ components:
         - consciousness_avpu
         - clinical_notes
       description: "Main MEWS observation record: raw physiological observations for a single vital-sign set plus recording context (care setting, ward/location, observation timestamp) and the optional previous aggregate for the deteriorating-trend flag. Sub-scores, aggregate, risk band, rules, and flags live in child tables."
+    ModifiedEarlyWarningScoreCreate:
+      type: object
+      description: Writable fields to create or replace a ModifiedEarlyWarningScore (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: "Foreign key to the patient observed (RESTRICT: patients are not deleted while observations exist)."
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the clinician who recorded the observation set (RESTRICT); NULL until assigned.
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - amended
+            - signed
+          description: "Workflow status: draft, submitted, amended, or signed."
+        observation_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time the observation set was taken; NULL when not yet recorded.
+        care_setting:
+          type: string
+          enum:
+            - acute-ward
+            - admissions-unit
+            - assessment-unit
+            - other
+            - ""
+          description: "Care setting where the observations were recorded: acute-ward, admissions-unit, assessment-unit, or other."
+        ward_or_location:
+          type: string
+          maxLength: 255
+          description: Ward or bed location where the observations were recorded.
+        systolic_blood_pressure:
+          type: [integer, 'null']
+          format: int32
+          description: Systolic blood pressure in mmHg; NULL when not recorded.
+        heart_rate:
+          type: [integer, 'null']
+          format: int32
+          description: Heart rate in beats per minute; NULL when not recorded.
+        respiratory_rate:
+          type: [integer, 'null']
+          format: int32
+          description: Respiratory rate in breaths per minute; NULL when not recorded.
+        temperature:
+          type: [number, 'null']
+          format: double
+          description: Body temperature in degrees Celsius; NULL when not recorded.
+        consciousness_avpu:
+          type: string
+          enum:
+            - A
+            - V
+            - P
+            - U
+            - ""
+          description: "Consciousness level on the AVPU scale: A (alert), V (voice), P (pain), U (unresponsive)."
+        previous_mews_score:
+          type: [integer, 'null']
+          format: int32
+          description: Aggregate MEWS from the previous observation set, used only to compute the deteriorating-trend flag; NULL when unavailable and never part of this aggregate.
+        clinical_notes:
+          type: string
+          description: Free-text clinical notes accompanying the observation set.
+      required:
+        - patient_id
+        - status
+        - care_setting
+        - ward_or_location
+        - consciousness_avpu
+        - clinical_notes
+    ModifiedEarlyWarningScorePatch:
+      type: object
+      description: Partial merge-patch fields for a ModifiedEarlyWarningScore (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: "Foreign key to the patient observed (RESTRICT: patients are not deleted while observations exist)."
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the clinician who recorded the observation set (RESTRICT); NULL until assigned.
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - amended
+            - signed
+          description: "Workflow status: draft, submitted, amended, or signed."
+        observation_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time the observation set was taken; NULL when not yet recorded.
+        care_setting:
+          type: string
+          enum:
+            - acute-ward
+            - admissions-unit
+            - assessment-unit
+            - other
+            - ""
+          description: "Care setting where the observations were recorded: acute-ward, admissions-unit, assessment-unit, or other."
+        ward_or_location:
+          type: string
+          maxLength: 255
+          description: Ward or bed location where the observations were recorded.
+        systolic_blood_pressure:
+          type: [integer, 'null']
+          format: int32
+          description: Systolic blood pressure in mmHg; NULL when not recorded.
+        heart_rate:
+          type: [integer, 'null']
+          format: int32
+          description: Heart rate in beats per minute; NULL when not recorded.
+        respiratory_rate:
+          type: [integer, 'null']
+          format: int32
+          description: Respiratory rate in breaths per minute; NULL when not recorded.
+        temperature:
+          type: [number, 'null']
+          format: double
+          description: Body temperature in degrees Celsius; NULL when not recorded.
+        consciousness_avpu:
+          type: string
+          enum:
+            - A
+            - V
+            - P
+            - U
+            - ""
+          description: "Consciousness level on the AVPU scale: A (alert), V (voice), P (pain), U (unresponsive)."
+        previous_mews_score:
+          type: [integer, 'null']
+          format: int32
+          description: Aggregate MEWS from the previous observation set, used only to compute the deteriorating-trend flag; NULL when unavailable and never part of this aggregate.
+        clinical_notes:
+          type: string
+          description: Free-text clinical notes accompanying the observation set.

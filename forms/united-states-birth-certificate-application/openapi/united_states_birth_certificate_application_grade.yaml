@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedStatesBirthCertificateApplicationGrade"
+              $ref: "#/components/schemas/UnitedStatesBirthCertificateApplicationGradeCreate"
       responses:
         "200":
           description: The newly created UnitedStatesBirthCertificateApplicationGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedStatesBirthCertificateApplicationGrade"
+              $ref: "#/components/schemas/UnitedStatesBirthCertificateApplicationGradePatch"
       responses:
         "200":
           description: The updated UnitedStatesBirthCertificateApplicationGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedStatesBirthCertificateApplicationGrade"
+              $ref: "#/components/schemas/UnitedStatesBirthCertificateApplicationGradeCreate"
       responses:
         "200":
           description: The updated UnitedStatesBirthCertificateApplicationGrade
@@ -345,3 +345,70 @@ components:
         - state_rule_applied
         - graded_at
       description: "Computed classification for a birth certificate application: ready-to-submit, incomplete, or ineligible-requester, with the applicable state and expected fee."
+    UnitedStatesBirthCertificateApplicationGradeCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedStatesBirthCertificateApplicationGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        united_states_birth_certificate_application_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent application (unique, 1:1).
+        application_class:
+          type: string
+          enum:
+            - ready-to-submit
+            - incomplete
+            - ineligible-requester
+            - ""
+          description: "Classification: ready-to-submit, incomplete, or ineligible-requester (ineligible-requester takes precedence)."
+        state_rule_applied:
+          type: string
+          enum:
+            - state
+            - default
+            - ""
+          description: Whether a verified state rule row or the uniform default rule was applied.
+        expected_fee_usd:
+          type: [number, 'null']
+          format: double
+          description: Expected total fee in US dollars under the applied rule; null when the state fee is unknown.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.
+      required:
+        - united_states_birth_certificate_application_id
+        - application_class
+        - state_rule_applied
+        - graded_at
+    UnitedStatesBirthCertificateApplicationGradePatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedStatesBirthCertificateApplicationGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        united_states_birth_certificate_application_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent application (unique, 1:1).
+        application_class:
+          type: string
+          enum:
+            - ready-to-submit
+            - incomplete
+            - ineligible-requester
+            - ""
+          description: "Classification: ready-to-submit, incomplete, or ineligible-requester (ineligible-requester takes precedence)."
+        state_rule_applied:
+          type: string
+          enum:
+            - state
+            - default
+            - ""
+          description: Whether a verified state rule row or the uniform default rule was applied.
+        expected_fee_usd:
+          type: [number, 'null']
+          format: double
+          description: Expected total fee in US dollars under the applied rule; null when the state fee is unknown.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.

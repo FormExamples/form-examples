@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LumbarPunctureTestRequestGradeFlag'
+              $ref: '#/components/schemas/LumbarPunctureTestRequestGradeFlagCreate'
       responses:
         '200':
           description: The newly created LumbarPunctureTestRequestGradeFlag
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LumbarPunctureTestRequestGradeFlag'
+              $ref: '#/components/schemas/LumbarPunctureTestRequestGradeFlagPatch'
       responses:
         '200':
           description: The updated LumbarPunctureTestRequestGradeFlag
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LumbarPunctureTestRequestGradeFlag'
+              $ref: '#/components/schemas/LumbarPunctureTestRequestGradeFlagCreate'
       responses:
         '200':
           description: The updated LumbarPunctureTestRequestGradeFlag
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LumbarPunctureTestRequestGradeRule'
+              $ref: '#/components/schemas/LumbarPunctureTestRequestGradeRuleCreate'
       responses:
         '200':
           description: The newly created LumbarPunctureTestRequestGradeRule
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LumbarPunctureTestRequestGradeRule'
+              $ref: '#/components/schemas/LumbarPunctureTestRequestGradeRulePatch'
       responses:
         '200':
           description: The updated LumbarPunctureTestRequestGradeRule
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LumbarPunctureTestRequestGradeRule'
+              $ref: '#/components/schemas/LumbarPunctureTestRequestGradeRuleCreate'
       responses:
         '200':
           description: The updated LumbarPunctureTestRequestGradeRule
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LumbarPunctureTestRequestGrade'
+              $ref: '#/components/schemas/LumbarPunctureTestRequestGradeCreate'
       responses:
         '200':
           description: The newly created LumbarPunctureTestRequestGrade
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LumbarPunctureTestRequestGrade'
+              $ref: '#/components/schemas/LumbarPunctureTestRequestGradePatch'
       responses:
         '200':
           description: The updated LumbarPunctureTestRequestGrade
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LumbarPunctureTestRequestGrade'
+              $ref: '#/components/schemas/LumbarPunctureTestRequestGradeCreate'
       responses:
         '200':
           description: The updated LumbarPunctureTestRequestGrade
@@ -1113,7 +1113,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LumbarPunctureTestRequest'
+              $ref: '#/components/schemas/LumbarPunctureTestRequestCreate'
       responses:
         '200':
           description: The newly created LumbarPunctureTestRequest
@@ -1197,7 +1197,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LumbarPunctureTestRequest'
+              $ref: '#/components/schemas/LumbarPunctureTestRequestPatch'
       responses:
         '200':
           description: The updated LumbarPunctureTestRequest
@@ -1244,7 +1244,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LumbarPunctureTestRequest'
+              $ref: '#/components/schemas/LumbarPunctureTestRequestCreate'
       responses:
         '200':
           description: The updated LumbarPunctureTestRequest
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -1661,6 +1661,139 @@ components:
       - registrationBody
       - registrationNumber
       description: Requesting clinician (referrer) who completes the lumbar puncture request.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - neurologist
+          - hospital-doctor
+          - gp
+          - anaesthetist
+          - emergency-physician
+          - other
+          - ''
+          description: 'Clinician role: neurologist, hospital-doctor, gp, anaesthetist, emergency-physician,
+            other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - other
+          - ''
+          description: 'Clinician registration body: GMC, NMC, HCPC, other.'
+        registrationNumber:
+          type: string
+          description: Clinician registration number.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - neurologist
+          - hospital-doctor
+          - gp
+          - anaesthetist
+          - emergency-physician
+          - other
+          - ''
+          description: 'Clinician role: neurologist, hospital-doctor, gp, anaesthetist, emergency-physician,
+            other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - other
+          - ''
+          description: 'Clinician registration body: GMC, NMC, HCPC, other.'
+        registrationNumber:
+          type: string
+          description: Clinician registration number.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
     LumbarPunctureTestRequest:
       type: object
       properties:
@@ -1866,6 +1999,196 @@ components:
       description: Lumbar puncture request (referral) for CSF sampling and/or manometry. Captures the
         procedure intent, the clinical indication and question, raised-intracranial-pressure and bleeding
         safety screening, opening-pressure requirement, and triage urgency.
+    LumbarPunctureTestRequestCreate:
+      type: object
+      description: Writable fields to create or replace a LumbarPunctureTestRequest (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinicianId:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - vetted
+          - scheduled
+          - rejected
+          - ''
+          description: 'Request lifecycle status: draft, submitted, vetted, scheduled, rejected.'
+        siteName:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+          - outpatient
+          - inpatient
+          - community
+          - emergency
+          - ''
+          description: 'Care setting: outpatient, inpatient, community, emergency.'
+        referralDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the referral was made.
+        requestedByDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date by which the procedure is requested to be performed.
+        procedureIntent:
+          type: string
+          enum:
+          - diagnostic
+          - therapeutic
+          - other
+          - ''
+          description: 'Procedure intent: diagnostic (CSF sampling / manometry), therapeutic (e.g. CSF
+            drainage), other.'
+        primaryIndication:
+          type: string
+          enum:
+          - suspected-meningitis
+          - suspected-subarachnoid-haemorrhage
+          - suspected-multiple-sclerosis
+          - suspected-guillain-barre
+          - idiopathic-intracranial-hypertension
+          - suspected-cns-malignancy
+          - cns-infection
+          - other
+          - ''
+          description: 'Primary clinical indication, used for appropriateness scoring: suspected-meningitis,
+            suspected-subarachnoid-haemorrhage, suspected-multiple-sclerosis, suspected-guillain-barre,
+            idiopathic-intracranial-hypertension, suspected-cns-malignancy, cns-infection, other.'
+        clinicalQuestion:
+          type: string
+          maxLength: 1000
+          description: Specific clinical question the CSF analysis should answer (highest-value field).
+        relevantHistory:
+          type: string
+          maxLength: 1000
+          description: Relevant medical, neurological, and medication history.
+        suspectedRaisedIntracranialPressure:
+          type: boolean
+          description: Whether raised intracranial pressure is clinically suspected (LP may risk cerebral
+            herniation; imaging first).
+        focalNeurologicalSigns:
+          type: boolean
+          description: Whether new focal neurological signs are present (risk factor for space-occupying
+            lesion; image before LP).
+        reducedConsciousness:
+          type: boolean
+          description: Whether the patient has reduced consciousness (e.g. GCS 9 or less; image and stabilise
+            before LP).
+        ctHeadStatus:
+          type: string
+          enum:
+          - done-normal
+          - done-abnormal
+          - not-required
+          - awaited
+          - ''
+          description: 'CT head imaging status prior to LP: done-normal, done-abnormal, not-required,
+            awaited.'
+        takingAnticoagulant:
+          type: boolean
+          description: Whether the patient is taking an anticoagulant (bleeding / spinal haematoma risk).
+        anticoagulantAgent:
+          type: string
+          maxLength: 255
+          description: Name of the anticoagulant agent (e.g. warfarin, apixaban, rivaroxaban, dabigatran,
+            heparin).
+        takingAntiplatelet:
+          type: boolean
+          description: Whether the patient is taking an antiplatelet agent (bleeding risk).
+        antiplateletAgent:
+          type: string
+          maxLength: 255
+          description: Name of the antiplatelet agent (e.g. aspirin, clopidogrel, ticagrelor, prasugrel).
+        inr:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: International normalised ratio (INR); LP generally avoided or delayed if INR >
+            1.5.
+        plateletCount:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Platelet count (x10^9/L); LP generally avoided if platelets < 40-50.
+        bleedingDisorder:
+          type: boolean
+          description: Whether the patient has a known bleeding disorder or coagulopathy.
+        localSkinInfection:
+          type: boolean
+          description: Whether there is local skin or soft-tissue infection at the puncture site (contraindication).
+        screenComplete:
+          type: boolean
+          description: Every question behind the contraindication band was asked; unticked ones do not
+            apply.
+        openingPressureRequired:
+          type: boolean
+          description: Whether manometry (CSF opening pressure measurement) is required, e.g. for idiopathic
+            intracranial hypertension.
+        urgency:
+          type: string
+          enum:
+          - routine
+          - urgent
+          - emergency
+          - ''
+          description: 'Requested triage urgency: routine, urgent, emergency.'
+        supervisingConsultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requesterContact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.
+      required:
+      - patientId
+      - clinicianId
+      - status
+      - siteName
+      - setting
+      - procedureIntent
+      - primaryIndication
+      - clinicalQuestion
+      - relevantHistory
+      - suspectedRaisedIntracranialPressure
+      - focalNeurologicalSigns
+      - reducedConsciousness
+      - ctHeadStatus
+      - takingAnticoagulant
+      - anticoagulantAgent
+      - takingAntiplatelet
+      - antiplateletAgent
+      - bleedingDisorder
+      - localSkinInfection
+      - screenComplete
+      - openingPressureRequired
+      - urgency
+      - supervisingConsultant
+      - requesterContact
+      - notes
     LumbarPunctureTestRequestGrade:
       type: object
       properties:
@@ -1962,6 +2285,88 @@ components:
       - gradedAt
       description: 'Computed four-axis grading result: appropriateness (1-9 indication match), safety
         / contraindication band, request completeness, and triage priority.'
+    LumbarPunctureTestRequestGradeCreate:
+      type: object
+      description: Writable fields to create or replace a LumbarPunctureTestRequestGrade (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        lumbarPunctureTestRequestId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent request (unique, 1:1).
+        appropriatenessScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Appropriateness score (1-9 ordinal) for the indication match.
+        appropriatenessBand:
+          type: string
+          enum:
+          - usually-appropriate
+          - may-be-appropriate
+          - usually-not-appropriate
+          - ''
+          description: 'Appropriateness band: usually-appropriate (7-9), may-be-appropriate (4-6), usually-not-appropriate
+            (1-3).'
+        contraindicationBand:
+          type: string
+          enum:
+          - ok
+          - caution
+          - contraindicated
+          - ''
+          description: 'Safety / contraindication band: ok, caution, contraindicated — driven by raised
+            ICP needing imaging first, coagulopathy / anticoagulation, thrombocytopenia, and local infection.'
+        completenessPercent:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Request completeness as a percentage of mandatory fields (0-100).
+        triageTier:
+          type: string
+          enum:
+          - routine
+          - urgent
+          - emergency
+          - ''
+          description: 'Assigned triage tier: routine, urgent, emergency.'
+        targetTimeframe:
+          type: string
+          maxLength: 50
+          description: Target timeframe for the procedure implied by the triage tier.
+        recommendation:
+          type: string
+          enum:
+          - accept
+          - query-referrer
+          - redirect
+          - reject
+          - ''
+          description: 'Vetting recommendation: accept, query-referrer, redirect, reject.'
+        clinicianNotes:
+          type: string
+          description: Free-text vetting notes.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of vetting clinician electronic signature.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
+      required:
+      - lumbarPunctureTestRequestId
+      - appropriatenessBand
+      - contraindicationBand
+      - triageTier
+      - targetTimeframe
+      - recommendation
+      - clinicianNotes
+      - gradedAt
     LumbarPunctureTestRequestGradeFlag:
       type: object
       properties:
@@ -2026,6 +2431,172 @@ components:
       - suggestedAction
       description: Safety-critical flags that fire independently of the four axes, with priority and a
         suggested action for the procedure team.
+    LumbarPunctureTestRequestGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a LumbarPunctureTestRequestGradeFlag (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        lumbarPunctureTestRequestGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-RAISED-ICP-NEEDS-IMAGING-001).
+        category:
+          type: string
+          enum:
+          - suspected-raised-icp-needs-imaging
+          - suspected-meningitis-emergency
+          - coagulopathy
+          - high-bleeding-risk-anticoag
+          - thrombocytopenia
+          - local-infection
+          - missing-indication
+          - missing-clinical-question
+          - other
+          - ''
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "obtain CT head before LP").
+      required:
+      - lumbarPunctureTestRequestGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    LumbarPunctureTestRequestGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a LumbarPunctureTestRequestGradeFlag (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        lumbarPunctureTestRequestGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-RAISED-ICP-NEEDS-IMAGING-001).
+        category:
+          type: string
+          enum:
+          - suspected-raised-icp-needs-imaging
+          - suspected-meningitis-emergency
+          - coagulopathy
+          - high-bleeding-risk-anticoag
+          - thrombocytopenia
+          - local-infection
+          - missing-indication
+          - missing-clinical-question
+          - other
+          - ''
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "obtain CT head before LP").
+    LumbarPunctureTestRequestGradePatch:
+      type: object
+      description: Partial merge-patch fields for a LumbarPunctureTestRequestGrade (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        lumbarPunctureTestRequestId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent request (unique, 1:1).
+        appropriatenessScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Appropriateness score (1-9 ordinal) for the indication match.
+        appropriatenessBand:
+          type: string
+          enum:
+          - usually-appropriate
+          - may-be-appropriate
+          - usually-not-appropriate
+          - ''
+          description: 'Appropriateness band: usually-appropriate (7-9), may-be-appropriate (4-6), usually-not-appropriate
+            (1-3).'
+        contraindicationBand:
+          type: string
+          enum:
+          - ok
+          - caution
+          - contraindicated
+          - ''
+          description: 'Safety / contraindication band: ok, caution, contraindicated — driven by raised
+            ICP needing imaging first, coagulopathy / anticoagulation, thrombocytopenia, and local infection.'
+        completenessPercent:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Request completeness as a percentage of mandatory fields (0-100).
+        triageTier:
+          type: string
+          enum:
+          - routine
+          - urgent
+          - emergency
+          - ''
+          description: 'Assigned triage tier: routine, urgent, emergency.'
+        targetTimeframe:
+          type: string
+          maxLength: 50
+          description: Target timeframe for the procedure implied by the triage tier.
+        recommendation:
+          type: string
+          enum:
+          - accept
+          - query-referrer
+          - redirect
+          - reject
+          - ''
+          description: 'Vetting recommendation: accept, query-referrer, redirect, reject.'
+        clinicianNotes:
+          type: string
+          description: Free-text vetting notes.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of vetting clinician electronic signature.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
     LumbarPunctureTestRequestGradeRule:
       type: object
       properties:
@@ -2076,6 +2647,236 @@ components:
       - description
       description: Audit trail of every appropriateness / safety / completeness / triage rule that fired
         for this request.
+    LumbarPunctureTestRequestGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a LumbarPunctureTestRequestGradeRule (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        lumbarPunctureTestRequestGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 80
+          description: Stable rule identifier (e.g. R-APPROP-MENINGITIS-01).
+        axis:
+          type: string
+          enum:
+          - appropriateness
+          - safety
+          - completeness
+          - triage
+          - ''
+          description: 'Scoring axis the rule belongs to: appropriateness, safety, completeness, triage.'
+        category:
+          type: string
+          maxLength: 50
+          description: Category or indication the rule relates to.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - lumbarPunctureTestRequestGradeId
+      - ruleId
+      - axis
+      - category
+      - description
+    LumbarPunctureTestRequestGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a LumbarPunctureTestRequestGradeRule (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        lumbarPunctureTestRequestGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 80
+          description: Stable rule identifier (e.g. R-APPROP-MENINGITIS-01).
+        axis:
+          type: string
+          enum:
+          - appropriateness
+          - safety
+          - completeness
+          - triage
+          - ''
+          description: 'Scoring axis the rule belongs to: appropriateness, safety, completeness, triage.'
+        category:
+          type: string
+          maxLength: 50
+          description: Category or indication the rule relates to.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    LumbarPunctureTestRequestPatch:
+      type: object
+      description: Partial merge-patch fields for a LumbarPunctureTestRequest (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinicianId:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - vetted
+          - scheduled
+          - rejected
+          - ''
+          description: 'Request lifecycle status: draft, submitted, vetted, scheduled, rejected.'
+        siteName:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+          - outpatient
+          - inpatient
+          - community
+          - emergency
+          - ''
+          description: 'Care setting: outpatient, inpatient, community, emergency.'
+        referralDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the referral was made.
+        requestedByDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date by which the procedure is requested to be performed.
+        procedureIntent:
+          type: string
+          enum:
+          - diagnostic
+          - therapeutic
+          - other
+          - ''
+          description: 'Procedure intent: diagnostic (CSF sampling / manometry), therapeutic (e.g. CSF
+            drainage), other.'
+        primaryIndication:
+          type: string
+          enum:
+          - suspected-meningitis
+          - suspected-subarachnoid-haemorrhage
+          - suspected-multiple-sclerosis
+          - suspected-guillain-barre
+          - idiopathic-intracranial-hypertension
+          - suspected-cns-malignancy
+          - cns-infection
+          - other
+          - ''
+          description: 'Primary clinical indication, used for appropriateness scoring: suspected-meningitis,
+            suspected-subarachnoid-haemorrhage, suspected-multiple-sclerosis, suspected-guillain-barre,
+            idiopathic-intracranial-hypertension, suspected-cns-malignancy, cns-infection, other.'
+        clinicalQuestion:
+          type: string
+          maxLength: 1000
+          description: Specific clinical question the CSF analysis should answer (highest-value field).
+        relevantHistory:
+          type: string
+          maxLength: 1000
+          description: Relevant medical, neurological, and medication history.
+        suspectedRaisedIntracranialPressure:
+          type: boolean
+          description: Whether raised intracranial pressure is clinically suspected (LP may risk cerebral
+            herniation; imaging first).
+        focalNeurologicalSigns:
+          type: boolean
+          description: Whether new focal neurological signs are present (risk factor for space-occupying
+            lesion; image before LP).
+        reducedConsciousness:
+          type: boolean
+          description: Whether the patient has reduced consciousness (e.g. GCS 9 or less; image and stabilise
+            before LP).
+        ctHeadStatus:
+          type: string
+          enum:
+          - done-normal
+          - done-abnormal
+          - not-required
+          - awaited
+          - ''
+          description: 'CT head imaging status prior to LP: done-normal, done-abnormal, not-required,
+            awaited.'
+        takingAnticoagulant:
+          type: boolean
+          description: Whether the patient is taking an anticoagulant (bleeding / spinal haematoma risk).
+        anticoagulantAgent:
+          type: string
+          maxLength: 255
+          description: Name of the anticoagulant agent (e.g. warfarin, apixaban, rivaroxaban, dabigatran,
+            heparin).
+        takingAntiplatelet:
+          type: boolean
+          description: Whether the patient is taking an antiplatelet agent (bleeding risk).
+        antiplateletAgent:
+          type: string
+          maxLength: 255
+          description: Name of the antiplatelet agent (e.g. aspirin, clopidogrel, ticagrelor, prasugrel).
+        inr:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: International normalised ratio (INR); LP generally avoided or delayed if INR >
+            1.5.
+        plateletCount:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Platelet count (x10^9/L); LP generally avoided if platelets < 40-50.
+        bleedingDisorder:
+          type: boolean
+          description: Whether the patient has a known bleeding disorder or coagulopathy.
+        localSkinInfection:
+          type: boolean
+          description: Whether there is local skin or soft-tissue infection at the puncture site (contraindication).
+        screenComplete:
+          type: boolean
+          description: Every question behind the contraindication band was asked; unticked ones do not
+            apply.
+        openingPressureRequired:
+          type: boolean
+          description: Whether manometry (CSF opening pressure measurement) is required, e.g. for idiopathic
+            intracranial hypertension.
+        urgency:
+          type: string
+          enum:
+          - routine
+          - urgent
+          - emergency
+          - ''
+          description: 'Requested triage urgency: routine, urgent, emergency.'
+        supervisingConsultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requesterContact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.
     Patient:
       type: object
       properties:
@@ -2179,6 +2980,182 @@ components:
       - familyName
       - birthDate
       description: Patient
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        givenName:
+          type: string
+          maxLength: 255
+          description: Given name or names. Blank if not recorded, or if the person has only one name.
+        familyName:
+          type: string
+          maxLength: 255
+          description: Family name, or the whole name if the person has only one name.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        waistAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio
+            (WHR).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating waist-height ratio (WHR).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight as kg.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement.
+        waistHeightRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist-height ratio (WHR) measurement.
+        vo2Max:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: VO2 max measurement.
+      required:
+      - givenName
+      - familyName
+      - birthDate
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        givenName:
+          type: string
+          maxLength: 255
+          description: Given name or names. Blank if not recorded, or if the person has only one name.
+        familyName:
+          type: string
+          maxLength: 255
+          description: Family name, or the whole name if the person has only one name.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        waistAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio
+            (WHR).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating waist-height ratio (WHR).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight as kg.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement.
+        waistHeightRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist-height ratio (WHR) measurement.
+        vo2Max:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: VO2 max measurement.
     Problem:
       type: object
       description: RFC 9457 problem details

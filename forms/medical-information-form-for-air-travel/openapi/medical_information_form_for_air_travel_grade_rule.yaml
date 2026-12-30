@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicalInformationFormForAirTravelGradeRule"
+              $ref: "#/components/schemas/MedicalInformationFormForAirTravelGradeRuleCreate"
       responses:
         "200":
           description: The newly created MedicalInformationFormForAirTravelGradeRule
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicalInformationFormForAirTravelGradeRule"
+              $ref: "#/components/schemas/MedicalInformationFormForAirTravelGradeRulePatch"
       responses:
         "200":
           description: The updated MedicalInformationFormForAirTravelGradeRule
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicalInformationFormForAirTravelGradeRule"
+              $ref: "#/components/schemas/MedicalInformationFormForAirTravelGradeRuleCreate"
       responses:
         "200":
           description: The updated MedicalInformationFormForAirTravelGradeRule
@@ -359,3 +359,96 @@ components:
         - category
         - description
       description: Audit trail of every fitness-to-fly rule that fired for this MEDIF, including the contributing instrument and resulting band.
+    MedicalInformationFormForAirTravelGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a MedicalInformationFormForAirTravelGradeRule (server-managed id, created_at, and updated_at omitted).
+      properties:
+        medical_information_form_for_air_travel_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade row.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-PNEUMOTHORAX-14D-01).
+        instrument:
+          type: string
+          enum:
+            - cardiovascular
+            - respiratory
+            - recent-event
+            - pregnancy
+            - communicable
+            - equipment
+            - haematology
+            - gas-expansion
+            - composite
+            - ""
+          description: "Source instrument: cardiovascular, respiratory, recent-event, pregnancy, communicable, equipment, haematology, gas-expansion, or composite."
+        fitness_band:
+          type: string
+          enum:
+            - fit
+            - fit-with-conditions
+            - requires-review
+            - unfit-to-fly
+            - ""
+          description: Fitness band contributed by this rule.
+        category:
+          type: string
+          maxLength: 50
+          description: Body-system or risk category (e.g. cardiac, pulmonary).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+        - medical_information_form_for_air_travel_grade_id
+        - rule_id
+        - instrument
+        - fitness_band
+        - category
+        - description
+    MedicalInformationFormForAirTravelGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a MedicalInformationFormForAirTravelGradeRule (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        medical_information_form_for_air_travel_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade row.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-PNEUMOTHORAX-14D-01).
+        instrument:
+          type: string
+          enum:
+            - cardiovascular
+            - respiratory
+            - recent-event
+            - pregnancy
+            - communicable
+            - equipment
+            - haematology
+            - gas-expansion
+            - composite
+            - ""
+          description: "Source instrument: cardiovascular, respiratory, recent-event, pregnancy, communicable, equipment, haematology, gas-expansion, or composite."
+        fitness_band:
+          type: string
+          enum:
+            - fit
+            - fit-with-conditions
+            - requires-review
+            - unfit-to-fly
+            - ""
+          description: Fitness band contributed by this rule.
+        category:
+          type: string
+          maxLength: 50
+          description: Body-system or risk category (e.g. cardiac, pulmonary).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.

@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AdultVaccinations"
+              $ref: "#/components/schemas/AdultVaccinationsCreate"
       responses:
         "200":
           description: The newly created AdultVaccinations
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AdultVaccinations"
+              $ref: "#/components/schemas/AdultVaccinationsPatch"
       responses:
         "200":
           description: The updated AdultVaccinations
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AdultVaccinations"
+              $ref: "#/components/schemas/AdultVaccinationsCreate"
       responses:
         "200":
           description: The updated AdultVaccinations
@@ -347,3 +347,77 @@ components:
         - updated_at
         - assessment_id
       description: Adult vaccination status (0=Not Given, 1=Partial, 2=Complete). One-to-one child of assessment.
+    AdultVaccinationsCreate:
+      type: object
+      description: Writable fields to create or replace a AdultVaccinations (server-managed id, created_at, and updated_at omitted).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        td_ipv_booster:
+          type: [integer, 'null']
+          format: int32
+          description: Td ipv booster.
+        hpv:
+          type: [integer, 'null']
+          format: int32
+          description: Hpv.
+        meningitis_acwy:
+          type: [integer, 'null']
+          format: int32
+          description: Meningitis acwy.
+        influenza_annual:
+          type: [integer, 'null']
+          format: int32
+          description: Influenza annual.
+        covid19:
+          type: [integer, 'null']
+          format: int32
+          description: Covid19.
+        shingles:
+          type: [integer, 'null']
+          format: int32
+          description: Shingles.
+        pneumococcal_ppv:
+          type: [integer, 'null']
+          format: int32
+          description: Pneumococcal ppv.
+      required:
+        - assessment_id
+    AdultVaccinationsPatch:
+      type: object
+      description: Partial merge-patch fields for a AdultVaccinations (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        td_ipv_booster:
+          type: [integer, 'null']
+          format: int32
+          description: Td ipv booster.
+        hpv:
+          type: [integer, 'null']
+          format: int32
+          description: Hpv.
+        meningitis_acwy:
+          type: [integer, 'null']
+          format: int32
+          description: Meningitis acwy.
+        influenza_annual:
+          type: [integer, 'null']
+          format: int32
+          description: Influenza annual.
+        covid19:
+          type: [integer, 'null']
+          format: int32
+          description: Covid19.
+        shingles:
+          type: [integer, 'null']
+          format: int32
+          description: Shingles.
+        pneumococcal_ppv:
+          type: [integer, 'null']
+          format: int32
+          description: Pneumococcal ppv.

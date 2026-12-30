@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ValidationResult"
+              $ref: "#/components/schemas/ValidationResultCreate"
       responses:
         "200":
           description: The newly created ValidationResult
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ValidationResult"
+              $ref: "#/components/schemas/ValidationResultPatch"
       responses:
         "200":
           description: The updated ValidationResult
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ValidationResult"
+              $ref: "#/components/schemas/ValidationResultCreate"
       responses:
         "200":
           description: The updated ValidationResult
@@ -338,3 +338,56 @@ components:
         - completeness_status
         - validation_status
       description: Validation result summarizing completeness and status of the release form. One-to-one child of release_form.
+    ValidationResultCreate:
+      type: object
+      description: Writable fields to create or replace a ValidationResult (server-managed id, created_at, and updated_at omitted).
+      properties:
+        release_form_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent release form (unique, enforcing 1:1).
+        completeness_score:
+          type: integer
+          format: int32
+          description: Percentage score (0-100) indicating form completeness.
+        completeness_status:
+          type: string
+          maxLength: 30
+          description: Human-readable completeness status label.
+        validation_status:
+          type: string
+          maxLength: 30
+          description: Overall validation status label.
+        validated_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp when the validation was last performed.
+      required:
+        - release_form_id
+        - completeness_score
+        - completeness_status
+        - validation_status
+    ValidationResultPatch:
+      type: object
+      description: Partial merge-patch fields for a ValidationResult (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        release_form_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent release form (unique, enforcing 1:1).
+        completeness_score:
+          type: integer
+          format: int32
+          description: Percentage score (0-100) indicating form completeness.
+        completeness_status:
+          type: string
+          maxLength: 30
+          description: Human-readable completeness status label.
+        validation_status:
+          type: string
+          maxLength: 30
+          description: Overall validation status label.
+        validated_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp when the validation was last performed.

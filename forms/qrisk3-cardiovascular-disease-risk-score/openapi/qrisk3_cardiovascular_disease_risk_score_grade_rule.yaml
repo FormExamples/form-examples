@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Qrisk3CardiovascularDiseaseRiskScoreGradeRule"
+              $ref: "#/components/schemas/Qrisk3CardiovascularDiseaseRiskScoreGradeRuleCreate"
       responses:
         "200":
           description: The newly created Qrisk3CardiovascularDiseaseRiskScoreGradeRule
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Qrisk3CardiovascularDiseaseRiskScoreGradeRule"
+              $ref: "#/components/schemas/Qrisk3CardiovascularDiseaseRiskScoreGradeRulePatch"
       responses:
         "200":
           description: The updated Qrisk3CardiovascularDiseaseRiskScoreGradeRule
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Qrisk3CardiovascularDiseaseRiskScoreGradeRule"
+              $ref: "#/components/schemas/Qrisk3CardiovascularDiseaseRiskScoreGradeRuleCreate"
       responses:
         "200":
           description: The updated Qrisk3CardiovascularDiseaseRiskScoreGradeRule
@@ -365,3 +365,109 @@ components:
         - category
         - description
       description: "Audit trail of every model term that contributed during QRISK3 computation: component, transformed contribution to the linear predictor, category, and description."
+    Qrisk3CardiovascularDiseaseRiskScoreGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a Qrisk3CardiovascularDiseaseRiskScoreGradeRule (server-managed id, created_at, and updated_at omitted).
+      properties:
+        qrisk3_cardiovascular_disease_risk_score_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-SMOKING-HEAVY-01).
+        component:
+          type: string
+          enum:
+            - age
+            - ethnicity
+            - deprivation
+            - smoking
+            - body-mass-index
+            - diabetes
+            - cholesterol-ratio
+            - systolic-bp
+            - bp-variability
+            - bp-treatment
+            - family-history
+            - atrial-fibrillation
+            - chronic-kidney-disease
+            - migraine
+            - rheumatoid-arthritis
+            - systemic-lupus-erythematosus
+            - severe-mental-illness
+            - erectile-dysfunction
+            - atypical-antipsychotics
+            - corticosteroids
+            - age-interaction
+            - baseline
+          description: Model component the term belongs to (see CHECK constraint for enumeration).
+        contribution:
+          type: [number, 'null']
+          format: double
+          description: Transformed value multiplied by its fitted coefficient, contributed to the linear predictor.
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. continuous-term, categorical-term, interaction-term).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of how the component contributed.
+      required:
+        - qrisk3_cardiovascular_disease_risk_score_grade_id
+        - rule_id
+        - component
+        - category
+        - description
+    Qrisk3CardiovascularDiseaseRiskScoreGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a Qrisk3CardiovascularDiseaseRiskScoreGradeRule (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        qrisk3_cardiovascular_disease_risk_score_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-SMOKING-HEAVY-01).
+        component:
+          type: string
+          enum:
+            - age
+            - ethnicity
+            - deprivation
+            - smoking
+            - body-mass-index
+            - diabetes
+            - cholesterol-ratio
+            - systolic-bp
+            - bp-variability
+            - bp-treatment
+            - family-history
+            - atrial-fibrillation
+            - chronic-kidney-disease
+            - migraine
+            - rheumatoid-arthritis
+            - systemic-lupus-erythematosus
+            - severe-mental-illness
+            - erectile-dysfunction
+            - atypical-antipsychotics
+            - corticosteroids
+            - age-interaction
+            - baseline
+          description: Model component the term belongs to (see CHECK constraint for enumeration).
+        contribution:
+          type: [number, 'null']
+          format: double
+          description: Transformed value multiplied by its fitted coefficient, contributed to the linear predictor.
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. continuous-term, categorical-term, interaction-term).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of how the component contributed.

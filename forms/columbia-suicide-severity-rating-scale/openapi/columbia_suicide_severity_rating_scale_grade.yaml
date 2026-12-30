@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ColumbiaSuicideSeverityRatingScaleGrade"
+              $ref: "#/components/schemas/ColumbiaSuicideSeverityRatingScaleGradeCreate"
       responses:
         "200":
           description: The newly created ColumbiaSuicideSeverityRatingScaleGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ColumbiaSuicideSeverityRatingScaleGrade"
+              $ref: "#/components/schemas/ColumbiaSuicideSeverityRatingScaleGradePatch"
       responses:
         "200":
           description: The updated ColumbiaSuicideSeverityRatingScaleGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ColumbiaSuicideSeverityRatingScaleGrade"
+              $ref: "#/components/schemas/ColumbiaSuicideSeverityRatingScaleGradeCreate"
       responses:
         "200":
           description: The updated ColumbiaSuicideSeverityRatingScaleGrade
@@ -361,3 +361,99 @@ components:
         - management_recommendation
         - graded_at
       description: "Computed C-SSRS risk classification result: derived ideation level (0-5), behaviour-present and recent-behaviour flags, Low / Moderate / High risk tier, positive-features summary, and management recommendation."
+    ColumbiaSuicideSeverityRatingScaleGradeCreate:
+      type: object
+      description: Writable fields to create or replace a ColumbiaSuicideSeverityRatingScaleGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        columbia_suicide_severity_rating_scale_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        ideation_level:
+          type: [integer, 'null']
+          format: int32
+          description: "Derived ordinal ideation level 0-5: the highest affirmative ideation item (0 when none present)."
+        any_behaviour:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether any suicidal behaviour is present (actual, interrupted, aborted attempt, or preparatory acts; NSSI excluded).
+        recent_behaviour:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether suicidal behaviour is present and occurred within the past 3 months.
+        risk_tier:
+          type: string
+          enum:
+            - low
+            - moderate
+            - high
+            - ""
+          description: "Derived risk tier: low, moderate, or high."
+        positive_features:
+          type: string
+          description: Human-readable summary of the positive features (fired criteria) that drove the risk tier.
+        management_recommendation:
+          type: string
+          description: Proportionate management recommendation for the derived risk tier.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.
+      required:
+        - columbia_suicide_severity_rating_scale_id
+        - any_behaviour
+        - recent_behaviour
+        - risk_tier
+        - positive_features
+        - management_recommendation
+        - graded_at
+    ColumbiaSuicideSeverityRatingScaleGradePatch:
+      type: object
+      description: Partial merge-patch fields for a ColumbiaSuicideSeverityRatingScaleGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        columbia_suicide_severity_rating_scale_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        ideation_level:
+          type: [integer, 'null']
+          format: int32
+          description: "Derived ordinal ideation level 0-5: the highest affirmative ideation item (0 when none present)."
+        any_behaviour:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether any suicidal behaviour is present (actual, interrupted, aborted attempt, or preparatory acts; NSSI excluded).
+        recent_behaviour:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether suicidal behaviour is present and occurred within the past 3 months.
+        risk_tier:
+          type: string
+          enum:
+            - low
+            - moderate
+            - high
+            - ""
+          description: "Derived risk tier: low, moderate, or high."
+        positive_features:
+          type: string
+          description: Human-readable summary of the positive features (fired criteria) that drove the risk tier.
+        management_recommendation:
+          type: string
+          description: Proportionate management recommendation for the derived risk tier.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.

@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/LpaAttorney"
+              $ref: "#/components/schemas/LpaAttorneyCreate"
       responses:
         "200":
           description: The newly created LpaAttorney
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/LpaAttorney"
+              $ref: "#/components/schemas/LpaAttorneyPatch"
       responses:
         "200":
           description: The updated LpaAttorney
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/LpaAttorney"
+              $ref: "#/components/schemas/LpaAttorneyCreate"
       responses:
         "200":
           description: The updated LpaAttorney
@@ -329,3 +329,39 @@ components:
         - person_id
         - ordinal
       description: LPA attorney — join table linking persons appointed as original attorneys to an LPA (LP1F section 2).
+    LpaAttorneyCreate:
+      type: object
+      description: Writable fields to create or replace a LpaAttorney (server-managed id, created_at, and updated_at omitted).
+      properties:
+        lpa_id:
+          type: string
+          format: uuid
+          description: Foreign key to the lasting_power_of_attorney table; cascades on delete.
+        person_id:
+          type: string
+          format: uuid
+          description: Foreign key to the person table — the appointed attorney.
+        ordinal:
+          type: integer
+          format: int32
+          description: Listing order on the LP1F deed (1, 2, 3, ...) so attorneys round-trip in the same order as they appear on the printed form.
+      required:
+        - lpa_id
+        - person_id
+        - ordinal
+    LpaAttorneyPatch:
+      type: object
+      description: Partial merge-patch fields for a LpaAttorney (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        lpa_id:
+          type: string
+          format: uuid
+          description: Foreign key to the lasting_power_of_attorney table; cascades on delete.
+        person_id:
+          type: string
+          format: uuid
+          description: Foreign key to the person table — the appointed attorney.
+        ordinal:
+          type: integer
+          format: int32
+          description: Listing order on the LP1F deed (1, 2, 3, ...) so attorneys round-trip in the same order as they appear on the printed form.

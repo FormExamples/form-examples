@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CasualtyCardArrivalTriage"
+              $ref: "#/components/schemas/CasualtyCardArrivalTriageCreate"
       responses:
         "200":
           description: The newly created CasualtyCardArrivalTriage
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CasualtyCardArrivalTriage"
+              $ref: "#/components/schemas/CasualtyCardArrivalTriagePatch"
       responses:
         "200":
           description: The updated CasualtyCardArrivalTriage
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CasualtyCardArrivalTriage"
+              $ref: "#/components/schemas/CasualtyCardArrivalTriageCreate"
       responses:
         "200":
           description: The updated CasualtyCardArrivalTriage
@@ -384,3 +384,143 @@ components:
         - mts_category
         - mts_discriminator
       description: 1:1 with casualty_card. Arrival mode, referral source, and Manchester Triage System assessment.
+    CasualtyCardArrivalTriageCreate:
+      type: object
+      description: Writable fields to create or replace a CasualtyCardArrivalTriage (server-managed id, created_at, and updated_at omitted).
+      properties:
+        casualty_card_id:
+          type: string
+          format: uuid
+          description: FK to casualty_card (UNIQUE = 1:1 relationship).
+        attendance_category:
+          type: string
+          enum:
+            - first
+            - follow-up
+            - planned
+            - unplanned
+            - ""
+          description: "Attendance classification: first, follow-up, planned, unplanned, or empty string if unanswered."
+        arrival_mode:
+          type: string
+          enum:
+            - ambulance
+            - walk-in
+            - helicopter
+            - police
+            - other
+            - ""
+          description: "How the patient arrived: ambulance, walk-in, helicopter, police, other, or empty string if unanswered."
+        referral_source:
+          type: string
+          enum:
+            - self
+            - gp
+            - "999"
+            - nhs111
+            - other-hospital
+            - police
+            - other
+            - ""
+          description: "Who referred the patient: self, gp, 999, nhs111, other-hospital, police, other, or empty string if unanswered."
+        ambulance_incident_number:
+          type: string
+          description: Ambulance service incident reference number.
+        triage_time:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp when triage was performed. NULL if not recorded.
+        triage_nurse:
+          type: string
+          description: Name of the triage nurse who assessed the patient.
+        mts_flowchart:
+          type: string
+          description: Manchester Triage System flowchart used for triage assessment.
+        mts_category:
+          type: string
+          enum:
+            - 1-immediate
+            - 2-very-urgent
+            - 3-urgent
+            - 4-standard
+            - 5-non-urgent
+            - ""
+          description: "MTS urgency category: 1-immediate, 2-very-urgent, 3-urgent, 4-standard, 5-non-urgent, or empty string if unanswered."
+        mts_discriminator:
+          type: string
+          description: MTS discriminator that determined the triage category.
+      required:
+        - casualty_card_id
+        - attendance_category
+        - arrival_mode
+        - referral_source
+        - ambulance_incident_number
+        - triage_nurse
+        - mts_flowchart
+        - mts_category
+        - mts_discriminator
+    CasualtyCardArrivalTriagePatch:
+      type: object
+      description: Partial merge-patch fields for a CasualtyCardArrivalTriage (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        casualty_card_id:
+          type: string
+          format: uuid
+          description: FK to casualty_card (UNIQUE = 1:1 relationship).
+        attendance_category:
+          type: string
+          enum:
+            - first
+            - follow-up
+            - planned
+            - unplanned
+            - ""
+          description: "Attendance classification: first, follow-up, planned, unplanned, or empty string if unanswered."
+        arrival_mode:
+          type: string
+          enum:
+            - ambulance
+            - walk-in
+            - helicopter
+            - police
+            - other
+            - ""
+          description: "How the patient arrived: ambulance, walk-in, helicopter, police, other, or empty string if unanswered."
+        referral_source:
+          type: string
+          enum:
+            - self
+            - gp
+            - "999"
+            - nhs111
+            - other-hospital
+            - police
+            - other
+            - ""
+          description: "Who referred the patient: self, gp, 999, nhs111, other-hospital, police, other, or empty string if unanswered."
+        ambulance_incident_number:
+          type: string
+          description: Ambulance service incident reference number.
+        triage_time:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp when triage was performed. NULL if not recorded.
+        triage_nurse:
+          type: string
+          description: Name of the triage nurse who assessed the patient.
+        mts_flowchart:
+          type: string
+          description: Manchester Triage System flowchart used for triage assessment.
+        mts_category:
+          type: string
+          enum:
+            - 1-immediate
+            - 2-very-urgent
+            - 3-urgent
+            - 4-standard
+            - 5-non-urgent
+            - ""
+          description: "MTS urgency category: 1-immediate, 2-very-urgent, 3-urgent, 4-standard, 5-non-urgent, or empty string if unanswered."
+        mts_discriminator:
+          type: string
+          description: MTS discriminator that determined the triage category.

@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BodyMassIndexAndBodySurfaceAreaCalculatorGradeFlag'
+              $ref: '#/components/schemas/BodyMassIndexAndBodySurfaceAreaCalculatorGradeFlagCreate'
       responses:
         '200':
           description: The newly created BodyMassIndexAndBodySurfaceAreaCalculatorGradeFlag
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BodyMassIndexAndBodySurfaceAreaCalculatorGradeFlag'
+              $ref: '#/components/schemas/BodyMassIndexAndBodySurfaceAreaCalculatorGradeFlagPatch'
       responses:
         '200':
           description: The updated BodyMassIndexAndBodySurfaceAreaCalculatorGradeFlag
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BodyMassIndexAndBodySurfaceAreaCalculatorGradeFlag'
+              $ref: '#/components/schemas/BodyMassIndexAndBodySurfaceAreaCalculatorGradeFlagCreate'
       responses:
         '200':
           description: The updated BodyMassIndexAndBodySurfaceAreaCalculatorGradeFlag
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BodyMassIndexAndBodySurfaceAreaCalculatorGradeRule'
+              $ref: '#/components/schemas/BodyMassIndexAndBodySurfaceAreaCalculatorGradeRuleCreate'
       responses:
         '200':
           description: The newly created BodyMassIndexAndBodySurfaceAreaCalculatorGradeRule
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BodyMassIndexAndBodySurfaceAreaCalculatorGradeRule'
+              $ref: '#/components/schemas/BodyMassIndexAndBodySurfaceAreaCalculatorGradeRulePatch'
       responses:
         '200':
           description: The updated BodyMassIndexAndBodySurfaceAreaCalculatorGradeRule
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BodyMassIndexAndBodySurfaceAreaCalculatorGradeRule'
+              $ref: '#/components/schemas/BodyMassIndexAndBodySurfaceAreaCalculatorGradeRuleCreate'
       responses:
         '200':
           description: The updated BodyMassIndexAndBodySurfaceAreaCalculatorGradeRule
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BodyMassIndexAndBodySurfaceAreaCalculatorGrade'
+              $ref: '#/components/schemas/BodyMassIndexAndBodySurfaceAreaCalculatorGradeCreate'
       responses:
         '200':
           description: The newly created BodyMassIndexAndBodySurfaceAreaCalculatorGrade
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BodyMassIndexAndBodySurfaceAreaCalculatorGrade'
+              $ref: '#/components/schemas/BodyMassIndexAndBodySurfaceAreaCalculatorGradePatch'
       responses:
         '200':
           description: The updated BodyMassIndexAndBodySurfaceAreaCalculatorGrade
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BodyMassIndexAndBodySurfaceAreaCalculatorGrade'
+              $ref: '#/components/schemas/BodyMassIndexAndBodySurfaceAreaCalculatorGradeCreate'
       responses:
         '200':
           description: The updated BodyMassIndexAndBodySurfaceAreaCalculatorGrade
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BodyMassIndexAndBodySurfaceAreaCalculator'
+              $ref: '#/components/schemas/BodyMassIndexAndBodySurfaceAreaCalculatorCreate'
       responses:
         '200':
           description: The newly created BodyMassIndexAndBodySurfaceAreaCalculator
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BodyMassIndexAndBodySurfaceAreaCalculator'
+              $ref: '#/components/schemas/BodyMassIndexAndBodySurfaceAreaCalculatorPatch'
       responses:
         '200':
           description: The updated BodyMassIndexAndBodySurfaceAreaCalculator
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BodyMassIndexAndBodySurfaceAreaCalculator'
+              $ref: '#/components/schemas/BodyMassIndexAndBodySurfaceAreaCalculatorCreate'
       responses:
         '200':
           description: The updated BodyMassIndexAndBodySurfaceAreaCalculator
@@ -1113,7 +1113,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -1197,7 +1197,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -1244,7 +1244,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -1713,6 +1713,126 @@ components:
       - bsaFormula
       description: 'Main body-mass-index and body-surface-area calculation record: context and identification,
         plus the measured height and weight inputs and the preferred BSA formula.'
+    BodyMassIndexAndBodySurfaceAreaCalculatorCreate:
+      type: object
+      description: Writable fields to create or replace a BodyMassIndexAndBodySurfaceAreaCalculator (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient this calculation is for (restricted delete).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the clinician who recorded the calculation (optional, restricted
+            delete).
+        clinicianName:
+          type: string
+          maxLength: 255
+          description: Recording clinician name as entered on the form.
+        clinicianRole:
+          type: string
+          enum:
+          - doctor
+          - nurse
+          - pharmacist
+          - dietitian
+          - other
+          - ''
+          description: 'Recording clinician role: doctor, nurse, pharmacist, dietitian, or other.'
+        assessedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the measurement was taken.
+        careSetting:
+          type: string
+          enum:
+          - primary-care
+          - outpatient
+          - inpatient
+          - oncology
+          - pre-operative
+          - other
+          - ''
+          description: 'Care setting: primary-care, outpatient, inpatient, oncology, pre-operative, or
+            other.'
+        purpose:
+          type: string
+          enum:
+          - screening
+          - drug-dosing
+          - monitoring
+          - other
+          - ''
+          description: 'Purpose of the calculation: screening, drug-dosing, monitoring, or other.'
+        patientIdentifier:
+          type: string
+          maxLength: 100
+          description: Local patient identifier as recorded on the form.
+        ageBand:
+          type: string
+          enum:
+          - 18-39
+          - 40-64
+          - 65-74
+          - 75-84
+          - 85-plus
+          - ''
+          description: 'Adult age band: 18-39, 40-64, 65-74, 75-84, or 85-plus.'
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Patient sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        ancestry:
+          type: string
+          enum:
+          - asian
+          - other
+          - unspecified
+          - ''
+          description: 'Patient ancestry for the Asian lower-threshold action points: asian, other, or
+            unspecified.'
+        heightCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Measured height in centimetres (null when unanswered).
+        weightKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Measured weight in kilograms (null when unanswered).
+        bsaFormula:
+          type: string
+          enum:
+          - mosteller
+          - du-bois
+          - ''
+          description: 'Preferred body-surface-area formula shown as primary: mosteller (default) or du-bois;
+            both values are always computed.'
+      required:
+      - patientId
+      - clinicianName
+      - clinicianRole
+      - careSetting
+      - purpose
+      - patientIdentifier
+      - ageBand
+      - sex
+      - ancestry
+      - bsaFormula
     BodyMassIndexAndBodySurfaceAreaCalculatorGrade:
       type: object
       properties:
@@ -1775,6 +1895,54 @@ components:
       - gradedAt
       description: 'Computed anthropometry result: body mass index and its WHO adult weight-status category,
         plus both body-surface-area values (1:1 with the parent calculation record).'
+    BodyMassIndexAndBodySurfaceAreaCalculatorGradeCreate:
+      type: object
+      description: Writable fields to create or replace a BodyMassIndexAndBodySurfaceAreaCalculatorGrade
+        (server-managed id, created_at, and updated_at omitted).
+      properties:
+        bodyMassIndexAndBodySurfaceAreaCalculatorId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent calculation record (unique, 1:1).
+        bmi:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index in kg/m^2 at full precision (null when either input is missing);
+            rounded to 1 decimal place for display.
+        bmiCategory:
+          type: string
+          enum:
+          - underweight
+          - normal
+          - overweight
+          - obese-class-1
+          - obese-class-2
+          - obese-class-3
+          - ''
+          description: 'WHO adult weight-status category: underweight, normal, overweight, obese-class-1,
+            obese-class-2, or obese-class-3.'
+        bsaMosteller:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body surface area in m^2 by the Mosteller formula (null when either input is missing).
+        bsaDuBois:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body surface area in m^2 by the Du Bois formula (null when either input is missing).
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
+      required:
+      - bodyMassIndexAndBodySurfaceAreaCalculatorId
+      - bmiCategory
+      - gradedAt
     BodyMassIndexAndBodySurfaceAreaCalculatorGradeFlag:
       type: object
       properties:
@@ -1839,6 +2007,143 @@ components:
       - suggestedAction
       description: Safety-critical flags that fire independently of the BMI category, with priority and
         a suggested action for the recording clinician.
+    BodyMassIndexAndBodySurfaceAreaCalculatorGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a BodyMassIndexAndBodySurfaceAreaCalculatorGradeFlag
+        (server-managed id, created_at, and updated_at omitted).
+      properties:
+        bodyMassIndexAndBodySurfaceAreaCalculatorGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-SEVERE-OBESITY-001).
+        category:
+          type: string
+          enum:
+          - severe-obesity
+          - underweight
+          - extreme-value
+          - asian-high-risk
+          - asian-increased-risk
+          - incomplete
+          - incomplete-data
+          - other
+          - ''
+          description: 'Flag category: severe-obesity, underweight, extreme-value, asian-high-risk, asian-increased-risk,
+            incomplete, incomplete-data, or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "consider specialist weight-management referral").
+      required:
+      - bodyMassIndexAndBodySurfaceAreaCalculatorGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    BodyMassIndexAndBodySurfaceAreaCalculatorGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a BodyMassIndexAndBodySurfaceAreaCalculatorGradeFlag
+        (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        bodyMassIndexAndBodySurfaceAreaCalculatorGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-SEVERE-OBESITY-001).
+        category:
+          type: string
+          enum:
+          - severe-obesity
+          - underweight
+          - extreme-value
+          - asian-high-risk
+          - asian-increased-risk
+          - incomplete
+          - incomplete-data
+          - other
+          - ''
+          description: 'Flag category: severe-obesity, underweight, extreme-value, asian-high-risk, asian-increased-risk,
+            incomplete, incomplete-data, or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "consider specialist weight-management referral").
+    BodyMassIndexAndBodySurfaceAreaCalculatorGradePatch:
+      type: object
+      description: Partial merge-patch fields for a BodyMassIndexAndBodySurfaceAreaCalculatorGrade (omitted
+        fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        bodyMassIndexAndBodySurfaceAreaCalculatorId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent calculation record (unique, 1:1).
+        bmi:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index in kg/m^2 at full precision (null when either input is missing);
+            rounded to 1 decimal place for display.
+        bmiCategory:
+          type: string
+          enum:
+          - underweight
+          - normal
+          - overweight
+          - obese-class-1
+          - obese-class-2
+          - obese-class-3
+          - ''
+          description: 'WHO adult weight-status category: underweight, normal, overweight, obese-class-1,
+            obese-class-2, or obese-class-3.'
+        bsaMosteller:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body surface area in m^2 by the Mosteller formula (null when either input is missing).
+        bsaDuBois:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body surface area in m^2 by the Du Bois formula (null when either input is missing).
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
     BodyMassIndexAndBodySurfaceAreaCalculatorGradeRule:
       type: object
       properties:
@@ -1907,6 +2212,216 @@ components:
       - description
       description: 'Audit trail of every rule that fired during anthropometry computation: instrument,
         band, category, and description.'
+    BodyMassIndexAndBodySurfaceAreaCalculatorGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a BodyMassIndexAndBodySurfaceAreaCalculatorGradeRule
+        (server-managed id, created_at, and updated_at omitted).
+      properties:
+        bodyMassIndexAndBodySurfaceAreaCalculatorGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-BMI-BAND-OVERWEIGHT-01).
+        instrument:
+          type: string
+          enum:
+          - bmi
+          - bsa
+          - classification
+          - threshold
+          - composite
+          - bmi-category
+          - asian-threshold
+          description: 'Instrument the rule belongs to: bmi, bsa, classification, threshold, composite,
+            bmi-category, or asian-threshold.'
+        band:
+          type: string
+          enum:
+          - underweight
+          - normal
+          - overweight
+          - obese-class-1
+          - obese-class-2
+          - obese-class-3
+          - asian-increased-risk
+          - asian-high-risk
+          - ''
+          description: 'BMI category band contributed by this rule: underweight, normal, overweight, obese-class-1,
+            obese-class-2, obese-class-3, asian-increased-risk, or asian-high-risk.'
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. who-band, asian-threshold, plausibility, missing-input).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - bodyMassIndexAndBodySurfaceAreaCalculatorGradeId
+      - ruleId
+      - instrument
+      - band
+      - category
+      - description
+    BodyMassIndexAndBodySurfaceAreaCalculatorGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a BodyMassIndexAndBodySurfaceAreaCalculatorGradeRule
+        (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        bodyMassIndexAndBodySurfaceAreaCalculatorGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-BMI-BAND-OVERWEIGHT-01).
+        instrument:
+          type: string
+          enum:
+          - bmi
+          - bsa
+          - classification
+          - threshold
+          - composite
+          - bmi-category
+          - asian-threshold
+          description: 'Instrument the rule belongs to: bmi, bsa, classification, threshold, composite,
+            bmi-category, or asian-threshold.'
+        band:
+          type: string
+          enum:
+          - underweight
+          - normal
+          - overweight
+          - obese-class-1
+          - obese-class-2
+          - obese-class-3
+          - asian-increased-risk
+          - asian-high-risk
+          - ''
+          description: 'BMI category band contributed by this rule: underweight, normal, overweight, obese-class-1,
+            obese-class-2, obese-class-3, asian-increased-risk, or asian-high-risk.'
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. who-band, asian-threshold, plausibility, missing-input).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    BodyMassIndexAndBodySurfaceAreaCalculatorPatch:
+      type: object
+      description: Partial merge-patch fields for a BodyMassIndexAndBodySurfaceAreaCalculator (omitted
+        fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient this calculation is for (restricted delete).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the clinician who recorded the calculation (optional, restricted
+            delete).
+        clinicianName:
+          type: string
+          maxLength: 255
+          description: Recording clinician name as entered on the form.
+        clinicianRole:
+          type: string
+          enum:
+          - doctor
+          - nurse
+          - pharmacist
+          - dietitian
+          - other
+          - ''
+          description: 'Recording clinician role: doctor, nurse, pharmacist, dietitian, or other.'
+        assessedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the measurement was taken.
+        careSetting:
+          type: string
+          enum:
+          - primary-care
+          - outpatient
+          - inpatient
+          - oncology
+          - pre-operative
+          - other
+          - ''
+          description: 'Care setting: primary-care, outpatient, inpatient, oncology, pre-operative, or
+            other.'
+        purpose:
+          type: string
+          enum:
+          - screening
+          - drug-dosing
+          - monitoring
+          - other
+          - ''
+          description: 'Purpose of the calculation: screening, drug-dosing, monitoring, or other.'
+        patientIdentifier:
+          type: string
+          maxLength: 100
+          description: Local patient identifier as recorded on the form.
+        ageBand:
+          type: string
+          enum:
+          - 18-39
+          - 40-64
+          - 65-74
+          - 75-84
+          - 85-plus
+          - ''
+          description: 'Adult age band: 18-39, 40-64, 65-74, 75-84, or 85-plus.'
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Patient sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        ancestry:
+          type: string
+          enum:
+          - asian
+          - other
+          - unspecified
+          - ''
+          description: 'Patient ancestry for the Asian lower-threshold action points: asian, other, or
+            unspecified.'
+        heightCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Measured height in centimetres (null when unanswered).
+        weightKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Measured weight in kilograms (null when unanswered).
+        bsaFormula:
+          type: string
+          enum:
+          - mosteller
+          - du-bois
+          - ''
+          description: 'Preferred body-surface-area formula shown as primary: mosteller (default) or du-bois;
+            both values are always computed.'
     Clinician:
       type: object
       properties:
@@ -1983,6 +2498,125 @@ components:
       - registrationNumber
       description: Clinician identifying information for the staff member recording a body-mass-index
         and body-surface-area calculation.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Clinician full name as recorded in the rota.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - doctor
+          - nurse
+          - pharmacist
+          - dietitian
+          - other
+          - ''
+          description: 'Primary clinical role: doctor, nurse, pharmacist, dietitian, or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Clinician full name as recorded in the rota.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - doctor
+          - nurse
+          - pharmacist
+          - dietitian
+          - other
+          - ''
+          description: 'Primary clinical role: doctor, nurse, pharmacist, dietitian, or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
     Patient:
       type: object
       properties:
@@ -2083,6 +2717,173 @@ components:
       - allergiesSummary
       description: Patient demographic information used by the body-mass-index-and-body-surface-area-calculator
         record.
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name as recorded on the wristband.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
+      required:
+      - name
+      - birthDate
+      - sex
+      - allergiesSummary
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name as recorded on the wristband.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
     Problem:
       type: object
       description: RFC 9457 problem details

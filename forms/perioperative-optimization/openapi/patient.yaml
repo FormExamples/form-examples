@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Patient"
+              $ref: "#/components/schemas/PatientCreate"
       responses:
         "200":
           description: The newly created Patient
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Patient"
+              $ref: "#/components/schemas/PatientPatch"
       responses:
         "200":
           description: The updated Patient
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Patient"
+              $ref: "#/components/schemas/PatientCreate"
       responses:
         "200":
           description: The updated Patient
@@ -388,3 +388,157 @@ components:
         - family_name
         - sex
       description: Patient.
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and updated_at omitted).
+      properties:
+        given_name:
+          type: string
+          maxLength: 255
+          description: Given name or names. Blank if not recorded, or if the person has only one name.
+        family_name:
+          type: string
+          maxLength: 255
+          description: Family name, or the whole name if the person has only one name.
+        birth_date:
+          type: [string, 'null']
+          format: date
+          description: Birth date, such as for calculating age and for the paediatric safety flag.
+        sex:
+          type: string
+          enum:
+            - female
+            - male
+            - intersex
+            - prefer-not-to-say
+            - ""
+          description: Sex, such as for sex-adjusted hand-grip strength cut-offs.
+        email:
+          type: [string, 'null']
+          description: Email address.
+        phone:
+          type: [string, 'null']
+          description: Phone number.
+        postal_address_as_full_text:
+          type: [string, 'null']
+          description: Postal address as full text.
+        country_as_iso_3166_1_alpha_2:
+          type: [string, 'null']
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type: [string, 'null']
+          description: Postal code, such as for validating the postal address.
+        united_kingdom_nhs_number:
+          type: [string, 'null']
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        height_as_cm:
+          type: [number, 'null']
+          format: double
+          description: Height measurement in cm, such as for calculating body mass index (BMI).
+        weight_as_kg:
+          type: [number, 'null']
+          format: double
+          description: Weight measurement in kg, such as for calculating body mass index (BMI).
+        body_mass_index:
+          type: [number, 'null']
+          format: double
+          description: Body mass index (BMI) measurement, i.e. weight in kg divided by the square of height in metres.
+        waist_as_cm:
+          type: [number, 'null']
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio (WHR).
+        mid_upper_arm_circumference_as_cm:
+          type: [number, 'null']
+          format: double
+          description: Mid-upper-arm circumference (MUAC) measurement in cm, such as for estimating the MUST body mass index component when weighing is declined or impractical.
+        calf_circumference_as_cm:
+          type: [number, 'null']
+          format: double
+          description: Calf circumference measurement in cm, such as for supporting the GLIM reduced-muscle-mass phenotypic criterion.
+        preferred_language:
+          type: [string, 'null']
+          description: Preferred language, such as for deciding whether an interpreter is required.
+        ethnicity:
+          type: [string, 'null']
+          description: Ethnicity, such as for interpreting body mass index thresholds and for cultural dietary requirements.
+      required:
+        - given_name
+        - family_name
+        - sex
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        given_name:
+          type: string
+          maxLength: 255
+          description: Given name or names. Blank if not recorded, or if the person has only one name.
+        family_name:
+          type: string
+          maxLength: 255
+          description: Family name, or the whole name if the person has only one name.
+        birth_date:
+          type: [string, 'null']
+          format: date
+          description: Birth date, such as for calculating age and for the paediatric safety flag.
+        sex:
+          type: string
+          enum:
+            - female
+            - male
+            - intersex
+            - prefer-not-to-say
+            - ""
+          description: Sex, such as for sex-adjusted hand-grip strength cut-offs.
+        email:
+          type: [string, 'null']
+          description: Email address.
+        phone:
+          type: [string, 'null']
+          description: Phone number.
+        postal_address_as_full_text:
+          type: [string, 'null']
+          description: Postal address as full text.
+        country_as_iso_3166_1_alpha_2:
+          type: [string, 'null']
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type: [string, 'null']
+          description: Postal code, such as for validating the postal address.
+        united_kingdom_nhs_number:
+          type: [string, 'null']
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        height_as_cm:
+          type: [number, 'null']
+          format: double
+          description: Height measurement in cm, such as for calculating body mass index (BMI).
+        weight_as_kg:
+          type: [number, 'null']
+          format: double
+          description: Weight measurement in kg, such as for calculating body mass index (BMI).
+        body_mass_index:
+          type: [number, 'null']
+          format: double
+          description: Body mass index (BMI) measurement, i.e. weight in kg divided by the square of height in metres.
+        waist_as_cm:
+          type: [number, 'null']
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio (WHR).
+        mid_upper_arm_circumference_as_cm:
+          type: [number, 'null']
+          format: double
+          description: Mid-upper-arm circumference (MUAC) measurement in cm, such as for estimating the MUST body mass index component when weighing is declined or impractical.
+        calf_circumference_as_cm:
+          type: [number, 'null']
+          format: double
+          description: Calf circumference measurement in cm, such as for supporting the GLIM reduced-muscle-mass phenotypic criterion.
+        preferred_language:
+          type: [string, 'null']
+          description: Preferred language, such as for deciding whether an interpreter is required.
+        ethnicity:
+          type: [string, 'null']
+          description: Ethnicity, such as for interpreting body mass index thresholds and for cultural dietary requirements.

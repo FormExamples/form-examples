@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/HemRule"
+              $ref: "#/components/schemas/HemRuleCreate"
       responses:
         "200":
           description: The newly created HemRule
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/HemRule"
+              $ref: "#/components/schemas/HemRulePatch"
       responses:
         "200":
           description: The updated HemRule
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/HemRule"
+              $ref: "#/components/schemas/HemRuleCreate"
       responses:
         "200":
           description: The updated HemRule
@@ -334,3 +334,48 @@ components:
         - description
         - concern_level
       description: Catalogue of 21 hematology rules evaluated during grading.
+    HemRuleCreate:
+      type: object
+      description: Writable fields to create or replace a HemRule (server-managed id, created_at, and updated_at omitted).
+      properties:
+        code:
+          type: string
+          description: Human-readable rule code (e.g. HEM-001). UNIQUE stable identifier used by application code and audit records.
+        category:
+          type: string
+          description: Clinical category (e.g. Blood Count, Coagulation, Iron Studies).
+        description:
+          type: string
+          description: Human-readable description of the rule condition.
+        concern_level:
+          type: string
+          enum:
+            - high
+            - medium
+            - low
+          description: "Concern level: high, medium, or low."
+      required:
+        - code
+        - category
+        - description
+        - concern_level
+    HemRulePatch:
+      type: object
+      description: Partial merge-patch fields for a HemRule (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        code:
+          type: string
+          description: Human-readable rule code (e.g. HEM-001). UNIQUE stable identifier used by application code and audit records.
+        category:
+          type: string
+          description: Clinical category (e.g. Blood Count, Coagulation, Iron Studies).
+        description:
+          type: string
+          description: Human-readable description of the rule condition.
+        concern_level:
+          type: string
+          enum:
+            - high
+            - medium
+            - low
+          description: "Concern level: high, medium, or low."

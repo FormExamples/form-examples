@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Attorney"
+              $ref: "#/components/schemas/AttorneyCreate"
       responses:
         "200":
           description: The newly created Attorney
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Attorney"
+              $ref: "#/components/schemas/AttorneyPatch"
       responses:
         "200":
           description: The updated Attorney
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Attorney"
+              $ref: "#/components/schemas/AttorneyCreate"
       responses:
         "200":
           description: The updated Attorney
@@ -335,3 +335,52 @@ components:
         - name
         - bar_number
       description: Attorney or court self-help facilitator who prepares the petition; optional because many petitioners file pro se.
+    AttorneyCreate:
+      type: object
+      description: Writable fields to create or replace a Attorney (server-managed id, created_at, and updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Full name of the attorney or self-help facilitator preparing the petition.
+        email:
+          type: [string, 'null']
+          description: Email address.
+        phone:
+          type: [string, 'null']
+          description: Phone number.
+        postal_address_as_full_text:
+          type: [string, 'null']
+          description: Postal address as a single text block.
+        bar_state_as_usps_code:
+          type: [string, 'null']
+          maxLength: 2
+          description: Two-letter USPS code of the state bar that admitted the attorney.
+        bar_number:
+          type: string
+          description: State bar number; empty for a self-represented filer.
+      required:
+        - name
+        - bar_number
+    AttorneyPatch:
+      type: object
+      description: Partial merge-patch fields for a Attorney (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Full name of the attorney or self-help facilitator preparing the petition.
+        email:
+          type: [string, 'null']
+          description: Email address.
+        phone:
+          type: [string, 'null']
+          description: Phone number.
+        postal_address_as_full_text:
+          type: [string, 'null']
+          description: Postal address as a single text block.
+        bar_state_as_usps_code:
+          type: [string, 'null']
+          maxLength: 2
+          description: Two-letter USPS code of the state bar that admitted the attorney.
+        bar_number:
+          type: string
+          description: State bar number; empty for a self-represented filer.

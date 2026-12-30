@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Assessor"
+              $ref: "#/components/schemas/AssessorCreate"
       responses:
         "200":
           description: The newly created Assessor
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Assessor"
+              $ref: "#/components/schemas/AssessorPatch"
       responses:
         "200":
           description: The updated Assessor
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Assessor"
+              $ref: "#/components/schemas/AssessorCreate"
       responses:
         "200":
           description: The updated Assessor
@@ -341,3 +341,63 @@ components:
         - organisation
         - role
       description: Person carrying out the DTAC assessment on behalf of an NHS or care organisation.
+    AssessorCreate:
+      type: object
+      description: Writable fields to create or replace a Assessor (server-managed id, created_at, and updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Name of the assessor.
+        email:
+          type: [string, 'null']
+          description: Email address.
+        phone:
+          type: [string, 'null']
+          description: Telephone number.
+        organisation:
+          type: string
+          description: Commissioning or assuring organisation the assessor works for.
+        role:
+          type: string
+          enum:
+            - commissioner
+            - procurement-lead
+            - clinical-safety-officer
+            - information-governance-lead
+            - information-security-lead
+            - digital-lead
+            - other
+            - ""
+          description: Assessor role.
+      required:
+        - name
+        - organisation
+        - role
+    AssessorPatch:
+      type: object
+      description: Partial merge-patch fields for a Assessor (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Name of the assessor.
+        email:
+          type: [string, 'null']
+          description: Email address.
+        phone:
+          type: [string, 'null']
+          description: Telephone number.
+        organisation:
+          type: string
+          description: Commissioning or assuring organisation the assessor works for.
+        role:
+          type: string
+          enum:
+            - commissioner
+            - procurement-lead
+            - clinical-safety-officer
+            - information-governance-lead
+            - information-security-lead
+            - digital-lead
+            - other
+            - ""
+          description: Assessor role.

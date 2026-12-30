@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicalHumanLeukocyteAndDiseaseAssociationRequestTest"
+              $ref: "#/components/schemas/MedicalHumanLeukocyteAndDiseaseAssociationRequestTestCreate"
       responses:
         "200":
           description: The newly created MedicalHumanLeukocyteAndDiseaseAssociationRequestTest
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicalHumanLeukocyteAndDiseaseAssociationRequestTest"
+              $ref: "#/components/schemas/MedicalHumanLeukocyteAndDiseaseAssociationRequestTestPatch"
       responses:
         "200":
           description: The updated MedicalHumanLeukocyteAndDiseaseAssociationRequestTest
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicalHumanLeukocyteAndDiseaseAssociationRequestTest"
+              $ref: "#/components/schemas/MedicalHumanLeukocyteAndDiseaseAssociationRequestTestCreate"
       responses:
         "200":
           description: The updated MedicalHumanLeukocyteAndDiseaseAssociationRequestTest
@@ -337,3 +337,55 @@ components:
         - test_code
         - test_detail
       description: "One requested HLA test (a ticked box): HLA-A29, B27, B51, B*57:01, DR15/DQ6, DQ2/DQ8, DQA1*05 or another HLA-disease association."
+    MedicalHumanLeukocyteAndDiseaseAssociationRequestTestCreate:
+      type: object
+      description: Writable fields to create or replace a MedicalHumanLeukocyteAndDiseaseAssociationRequestTest (server-managed id, created_at, and updated_at omitted).
+      properties:
+        request_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent request.
+        test_code:
+          type: string
+          enum:
+            - hla-a29
+            - hla-b27
+            - hla-b51
+            - hla-b-57-01
+            - hla-dr15-dq6
+            - hla-dq2-dq8
+            - hla-dqa1-05
+            - other-hla-disease-association
+          description: Requested test code.
+        test_detail:
+          type: string
+          maxLength: 255
+          description: "Free-text detail, for example the antigen when \"other\" is chosen."
+      required:
+        - request_id
+        - test_code
+        - test_detail
+    MedicalHumanLeukocyteAndDiseaseAssociationRequestTestPatch:
+      type: object
+      description: Partial merge-patch fields for a MedicalHumanLeukocyteAndDiseaseAssociationRequestTest (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        request_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent request.
+        test_code:
+          type: string
+          enum:
+            - hla-a29
+            - hla-b27
+            - hla-b51
+            - hla-b-57-01
+            - hla-dr15-dq6
+            - hla-dq2-dq8
+            - hla-dqa1-05
+            - other-hla-disease-association
+          description: Requested test code.
+        test_detail:
+          type: string
+          maxLength: 255
+          description: "Free-text detail, for example the antigen when \"other\" is chosen."

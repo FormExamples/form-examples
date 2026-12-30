@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentAllergyItem"
+              $ref: "#/components/schemas/AssessmentAllergyItemCreate"
       responses:
         "200":
           description: The newly created AssessmentAllergyItem
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentAllergyItem"
+              $ref: "#/components/schemas/AssessmentAllergyItemPatch"
       responses:
         "200":
           description: The updated AssessmentAllergyItem
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentAllergyItem"
+              $ref: "#/components/schemas/AssessmentAllergyItemCreate"
       responses:
         "200":
           description: The updated AssessmentAllergyItem
@@ -356,3 +356,90 @@ components:
         - severity
         - sort_order
       description: Individual allergy entry with allergen, type, reaction, and severity.
+    AssessmentAllergyItemCreate:
+      type: object
+      description: Writable fields to create or replace a AssessmentAllergyItem (server-managed id, created_at, and updated_at omitted).
+      properties:
+        allergies_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment_allergies table.
+        allergen:
+          type: string
+          maxLength: 255
+          description: Name of the allergen.
+        allergy_type:
+          type: string
+          enum:
+            - drug
+            - food
+            - environmental
+            - latex
+            - contrast
+            - anaesthetic
+            - other
+            - ""
+          description: "Type of allergy: drug, food, environmental, latex, contrast, anaesthetic, other, or empty."
+        reaction:
+          type: string
+          description: Description of the allergic reaction.
+        severity:
+          type: string
+          enum:
+            - mild
+            - moderate
+            - severe
+            - anaphylaxis
+            - ""
+          description: "Reaction severity: mild, moderate, severe, anaphylaxis, or empty."
+        sort_order:
+          type: integer
+          format: int32
+          description: Display order of the item within the list.
+      required:
+        - allergies_id
+        - allergen
+        - allergy_type
+        - reaction
+        - severity
+        - sort_order
+    AssessmentAllergyItemPatch:
+      type: object
+      description: Partial merge-patch fields for a AssessmentAllergyItem (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        allergies_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment_allergies table.
+        allergen:
+          type: string
+          maxLength: 255
+          description: Name of the allergen.
+        allergy_type:
+          type: string
+          enum:
+            - drug
+            - food
+            - environmental
+            - latex
+            - contrast
+            - anaesthetic
+            - other
+            - ""
+          description: "Type of allergy: drug, food, environmental, latex, contrast, anaesthetic, other, or empty."
+        reaction:
+          type: string
+          description: Description of the allergic reaction.
+        severity:
+          type: string
+          enum:
+            - mild
+            - moderate
+            - severe
+            - anaphylaxis
+            - ""
+          description: "Reaction severity: mild, moderate, severe, anaphylaxis, or empty."
+        sort_order:
+          type: integer
+          format: int32
+          description: Display order of the item within the list.

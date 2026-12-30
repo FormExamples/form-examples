@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CoagulationTestRequest"
+              $ref: "#/components/schemas/CoagulationTestRequestCreate"
       responses:
         "200":
           description: The newly created CoagulationTestRequest
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CoagulationTestRequest"
+              $ref: "#/components/schemas/CoagulationTestRequestPatch"
       responses:
         "200":
           description: The updated CoagulationTestRequest
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CoagulationTestRequest"
+              $ref: "#/components/schemas/CoagulationTestRequestCreate"
       responses:
         "200":
           description: The updated CoagulationTestRequest
@@ -467,3 +467,293 @@ components:
         - requester_contact
         - notes
       description: Coagulation / haemostasis blood-test order (request). Captures the requested coagulation tests (booleans), the clinical indication and details, anticoagulant and bleeding / thrombosis history, pre-analytical / specimen handling (citrate tube fill, ratio, timing), and triage urgency.
+    CoagulationTestRequestCreate:
+      type: object
+      description: Writable fields to create or replace a CoagulationTestRequest (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - vetted
+            - collected
+            - rejected
+            - ""
+          description: "Request lifecycle status: draft, submitted, vetted, collected, rejected."
+        site_name:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+            - outpatient
+            - inpatient
+            - community
+            - emergency
+            - ""
+          description: "Care setting: outpatient, inpatient, community, emergency."
+        referral_date:
+          type: [string, 'null']
+          format: date
+          description: Date the referral was made.
+        requested_by_date:
+          type: [string, 'null']
+          format: date
+          description: Date by which the tests are requested to be performed.
+        prothrombin_time_inr:
+          type: boolean
+          description: Whether prothrombin time / INR is requested.
+        activated_partial_thromboplastin_time:
+          type: boolean
+          description: Whether activated partial thromboplastin time (APTT) is requested.
+        fibrinogen:
+          type: boolean
+          description: Whether a fibrinogen (Clauss) assay is requested.
+        d_dimer:
+          type: boolean
+          description: Whether a D-dimer assay is requested.
+        thrombophilia_screen:
+          type: boolean
+          description: Whether a thrombophilia screen is requested.
+        factor_assays:
+          type: boolean
+          description: Whether specific coagulation factor assays are requested.
+        anti_xa_assay:
+          type: boolean
+          description: Whether an anti-Xa assay (e.g. for LMWH / DOAC level) is requested.
+        mixing_studies:
+          type: boolean
+          description: Whether mixing studies (to investigate a prolonged clotting time) are requested.
+        von_willebrand_screen:
+          type: boolean
+          description: Whether a von Willebrand screen is requested.
+        primary_indication:
+          type: string
+          enum:
+            - anticoagulation-monitoring
+            - bleeding-disorder
+            - suspected-dvt-pe
+            - pre-operative
+            - thrombophilia-investigation
+            - liver-disease
+            - disseminated-intravascular-coagulation
+            - abnormal-bleeding
+            - other
+            - ""
+          description: Primary clinical indication, used for appropriateness scoring.
+        clinical_details:
+          type: string
+          maxLength: 1000
+          description: Free-text clinical details supporting the request (highest-value field).
+        on_anticoagulant:
+          type: boolean
+          description: Whether the patient is currently on an anticoagulant.
+        anticoagulant_agent:
+          type: string
+          maxLength: 255
+          description: Name of the anticoagulant agent, if any (e.g. warfarin, apixaban, LMWH).
+        bleeding_history:
+          type: boolean
+          description: Whether the patient has a personal or family bleeding history.
+        thrombosis_history:
+          type: boolean
+          description: Whether the patient has a personal or family thrombosis history.
+        specimen_collected:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the specimen has been collected: yes, no."
+        collection_datetime:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp the specimen was collected (citrate-sample analysis timing matters).
+        urgency:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - stat
+            - ""
+          description: "Requested triage urgency: routine, urgent, stat."
+        supervising_consultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requester_contact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.
+      required:
+        - patient_id
+        - clinician_id
+        - status
+        - site_name
+        - setting
+        - prothrombin_time_inr
+        - activated_partial_thromboplastin_time
+        - fibrinogen
+        - d_dimer
+        - thrombophilia_screen
+        - factor_assays
+        - anti_xa_assay
+        - mixing_studies
+        - von_willebrand_screen
+        - primary_indication
+        - clinical_details
+        - on_anticoagulant
+        - anticoagulant_agent
+        - bleeding_history
+        - thrombosis_history
+        - specimen_collected
+        - urgency
+        - supervising_consultant
+        - requester_contact
+        - notes
+    CoagulationTestRequestPatch:
+      type: object
+      description: Partial merge-patch fields for a CoagulationTestRequest (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - vetted
+            - collected
+            - rejected
+            - ""
+          description: "Request lifecycle status: draft, submitted, vetted, collected, rejected."
+        site_name:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+            - outpatient
+            - inpatient
+            - community
+            - emergency
+            - ""
+          description: "Care setting: outpatient, inpatient, community, emergency."
+        referral_date:
+          type: [string, 'null']
+          format: date
+          description: Date the referral was made.
+        requested_by_date:
+          type: [string, 'null']
+          format: date
+          description: Date by which the tests are requested to be performed.
+        prothrombin_time_inr:
+          type: boolean
+          description: Whether prothrombin time / INR is requested.
+        activated_partial_thromboplastin_time:
+          type: boolean
+          description: Whether activated partial thromboplastin time (APTT) is requested.
+        fibrinogen:
+          type: boolean
+          description: Whether a fibrinogen (Clauss) assay is requested.
+        d_dimer:
+          type: boolean
+          description: Whether a D-dimer assay is requested.
+        thrombophilia_screen:
+          type: boolean
+          description: Whether a thrombophilia screen is requested.
+        factor_assays:
+          type: boolean
+          description: Whether specific coagulation factor assays are requested.
+        anti_xa_assay:
+          type: boolean
+          description: Whether an anti-Xa assay (e.g. for LMWH / DOAC level) is requested.
+        mixing_studies:
+          type: boolean
+          description: Whether mixing studies (to investigate a prolonged clotting time) are requested.
+        von_willebrand_screen:
+          type: boolean
+          description: Whether a von Willebrand screen is requested.
+        primary_indication:
+          type: string
+          enum:
+            - anticoagulation-monitoring
+            - bleeding-disorder
+            - suspected-dvt-pe
+            - pre-operative
+            - thrombophilia-investigation
+            - liver-disease
+            - disseminated-intravascular-coagulation
+            - abnormal-bleeding
+            - other
+            - ""
+          description: Primary clinical indication, used for appropriateness scoring.
+        clinical_details:
+          type: string
+          maxLength: 1000
+          description: Free-text clinical details supporting the request (highest-value field).
+        on_anticoagulant:
+          type: boolean
+          description: Whether the patient is currently on an anticoagulant.
+        anticoagulant_agent:
+          type: string
+          maxLength: 255
+          description: Name of the anticoagulant agent, if any (e.g. warfarin, apixaban, LMWH).
+        bleeding_history:
+          type: boolean
+          description: Whether the patient has a personal or family bleeding history.
+        thrombosis_history:
+          type: boolean
+          description: Whether the patient has a personal or family thrombosis history.
+        specimen_collected:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the specimen has been collected: yes, no."
+        collection_datetime:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp the specimen was collected (citrate-sample analysis timing matters).
+        urgency:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - stat
+            - ""
+          description: "Requested triage urgency: routine, urgent, stat."
+        supervising_consultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requester_contact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.

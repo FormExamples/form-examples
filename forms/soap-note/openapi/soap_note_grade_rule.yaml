@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/SoapNoteGradeRule"
+              $ref: "#/components/schemas/SoapNoteGradeRuleCreate"
       responses:
         "200":
           description: The newly created SoapNoteGradeRule
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/SoapNoteGradeRule"
+              $ref: "#/components/schemas/SoapNoteGradeRulePatch"
       responses:
         "200":
           description: The updated SoapNoteGradeRule
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/SoapNoteGradeRule"
+              $ref: "#/components/schemas/SoapNoteGradeRuleCreate"
       responses:
         "200":
           description: The updated SoapNoteGradeRule
@@ -345,3 +345,69 @@ components:
         - category
         - description
       description: "Audit trail of every completeness rule that fired during grading: section, category, and description."
+    SoapNoteGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a SoapNoteGradeRule (server-managed id, created_at, and updated_at omitted).
+      properties:
+        soap_note_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-ASSESSMENT-PRESENT-01).
+        section:
+          type: string
+          enum:
+            - subjective
+            - objective
+            - assessment
+            - plan
+            - completeness
+            - ""
+          description: "SOAP section the rule concerns: subjective, objective, assessment, plan, or completeness."
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. required-component, conditional-requirement).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+        - soap_note_grade_id
+        - rule_id
+        - section
+        - category
+        - description
+    SoapNoteGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a SoapNoteGradeRule (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        soap_note_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-ASSESSMENT-PRESENT-01).
+        section:
+          type: string
+          enum:
+            - subjective
+            - objective
+            - assessment
+            - plan
+            - completeness
+            - ""
+          description: "SOAP section the rule concerns: subjective, objective, assessment, plan, or completeness."
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. required-component, conditional-requirement).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.

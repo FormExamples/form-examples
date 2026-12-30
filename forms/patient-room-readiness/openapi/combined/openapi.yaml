@@ -94,7 +94,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PatientRoomReadinessChecklist'
+              $ref: '#/components/schemas/PatientRoomReadinessChecklistCreate'
       responses:
         '200':
           description: The newly created PatientRoomReadinessChecklist
@@ -178,7 +178,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PatientRoomReadinessChecklist'
+              $ref: '#/components/schemas/PatientRoomReadinessChecklistPatch'
       responses:
         '200':
           description: The updated PatientRoomReadinessChecklist
@@ -225,7 +225,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PatientRoomReadinessChecklist'
+              $ref: '#/components/schemas/PatientRoomReadinessChecklistCreate'
       responses:
         '200':
           description: The updated PatientRoomReadinessChecklist
@@ -441,6 +441,252 @@ components:
       - inspectorEmail
       description: 'One room-readiness inspection: location, 25 fixed fixture/fabric checkpoints, inspector,
         and inspection date/time.'
+    PatientRoomReadinessChecklistCreate:
+      type: object
+      description: Writable fields to create or replace a PatientRoomReadinessChecklist (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        buildingNameOrNumber:
+          type: string
+          maxLength: 255
+          description: Building name or number where the room is located.
+        roomNameOrNumber:
+          type: string
+          maxLength: 255
+          description: Room name or number being inspected.
+        patientCotMattressSideRailings:
+          type: boolean
+          description: 'Checkpoint: patient cot / mattress / side railings present and in acceptable condition.'
+        attendantCotMattress:
+          type: boolean
+          description: 'Checkpoint: attendant cot / mattress present and in acceptable condition.'
+        callBell:
+          type: boolean
+          description: 'Checkpoint: call bell present and functioning.'
+        cardiacTableIvStand:
+          type: boolean
+          description: 'Checkpoint: cardiac table / IV stand present and in acceptable condition.'
+        hotKettleGlasses:
+          type: boolean
+          description: 'Checkpoint: hot kettle / glasses present.'
+        linenPatientDress:
+          type: boolean
+          description: 'Checkpoint: linen / patient dress present and clean.'
+        landlineNumbers:
+          type: boolean
+          description: 'Checkpoint: landline phone and reference numbers present.'
+        refrigeratorFan:
+          type: boolean
+          description: 'Checkpoint: refrigerator / fan present and functioning.'
+        televisionRemote:
+          type: boolean
+          description: 'Checkpoint: television / remote present and functioning.'
+        dustbin:
+          type: boolean
+          description: 'Checkpoint: dustbin present.'
+        bathTowelHandtowels:
+          type: boolean
+          description: 'Checkpoint: bath towel / hand towels present.'
+        wcDustbins:
+          type: boolean
+          description: 'Checkpoint: WC dustbins present.'
+        washbasinAndFittings:
+          type: boolean
+          description: 'Checkpoint: washbasin & fittings present and functioning.'
+        bucketAndMug:
+          type: boolean
+          description: 'Checkpoint: bucket & mug present.'
+        geyser:
+          type: boolean
+          description: 'Checkpoint: geyser present and functioning.'
+        soapDispenser:
+          type: boolean
+          description: 'Checkpoint: soap dispenser present and stocked.'
+        toiletKit:
+          type: boolean
+          description: 'Checkpoint: toilet kit present.'
+        windowGlassGrooves:
+          type: boolean
+          description: 'Checkpoint: window glass / grooves clean and intact.'
+        sidewalls:
+          type: boolean
+          description: 'Checkpoint: sidewalls clean and in acceptable condition.'
+        curtainBlind:
+          type: boolean
+          description: 'Checkpoint: curtain / blind present and functioning.'
+        chairSofa:
+          type: boolean
+          description: 'Checkpoint: chair / sofa present and in acceptable condition.'
+        wallSeepageWaterLeakage:
+          type: boolean
+          description: 'Checkpoint: no wall seepage / water leakage observed.'
+        electricityPointsLights:
+          type: boolean
+          description: 'Checkpoint: electricity points / lights functioning.'
+        ceilingTiles:
+          type: boolean
+          description: 'Checkpoint: ceiling / tiles in acceptable condition.'
+        doorKnobsStopper:
+          type: boolean
+          description: 'Checkpoint: door / knobs / stopper present and functioning.'
+        inspectorName:
+          type: string
+          maxLength: 255
+          description: Name of the inspector completing this checklist.
+        inspectorEmail:
+          type: string
+          maxLength: 255
+          description: Email address of the inspector.
+        inspectionDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the inspection was carried out.
+        inspectionTime:
+          type:
+          - string
+          - 'null'
+          format: time
+          description: Time the inspection was carried out.
+      required:
+      - buildingNameOrNumber
+      - roomNameOrNumber
+      - patientCotMattressSideRailings
+      - attendantCotMattress
+      - callBell
+      - cardiacTableIvStand
+      - hotKettleGlasses
+      - linenPatientDress
+      - landlineNumbers
+      - refrigeratorFan
+      - televisionRemote
+      - dustbin
+      - bathTowelHandtowels
+      - wcDustbins
+      - washbasinAndFittings
+      - bucketAndMug
+      - geyser
+      - soapDispenser
+      - toiletKit
+      - windowGlassGrooves
+      - sidewalls
+      - curtainBlind
+      - chairSofa
+      - wallSeepageWaterLeakage
+      - electricityPointsLights
+      - ceilingTiles
+      - doorKnobsStopper
+      - inspectorName
+      - inspectorEmail
+    PatientRoomReadinessChecklistPatch:
+      type: object
+      description: Partial merge-patch fields for a PatientRoomReadinessChecklist (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        buildingNameOrNumber:
+          type: string
+          maxLength: 255
+          description: Building name or number where the room is located.
+        roomNameOrNumber:
+          type: string
+          maxLength: 255
+          description: Room name or number being inspected.
+        patientCotMattressSideRailings:
+          type: boolean
+          description: 'Checkpoint: patient cot / mattress / side railings present and in acceptable condition.'
+        attendantCotMattress:
+          type: boolean
+          description: 'Checkpoint: attendant cot / mattress present and in acceptable condition.'
+        callBell:
+          type: boolean
+          description: 'Checkpoint: call bell present and functioning.'
+        cardiacTableIvStand:
+          type: boolean
+          description: 'Checkpoint: cardiac table / IV stand present and in acceptable condition.'
+        hotKettleGlasses:
+          type: boolean
+          description: 'Checkpoint: hot kettle / glasses present.'
+        linenPatientDress:
+          type: boolean
+          description: 'Checkpoint: linen / patient dress present and clean.'
+        landlineNumbers:
+          type: boolean
+          description: 'Checkpoint: landline phone and reference numbers present.'
+        refrigeratorFan:
+          type: boolean
+          description: 'Checkpoint: refrigerator / fan present and functioning.'
+        televisionRemote:
+          type: boolean
+          description: 'Checkpoint: television / remote present and functioning.'
+        dustbin:
+          type: boolean
+          description: 'Checkpoint: dustbin present.'
+        bathTowelHandtowels:
+          type: boolean
+          description: 'Checkpoint: bath towel / hand towels present.'
+        wcDustbins:
+          type: boolean
+          description: 'Checkpoint: WC dustbins present.'
+        washbasinAndFittings:
+          type: boolean
+          description: 'Checkpoint: washbasin & fittings present and functioning.'
+        bucketAndMug:
+          type: boolean
+          description: 'Checkpoint: bucket & mug present.'
+        geyser:
+          type: boolean
+          description: 'Checkpoint: geyser present and functioning.'
+        soapDispenser:
+          type: boolean
+          description: 'Checkpoint: soap dispenser present and stocked.'
+        toiletKit:
+          type: boolean
+          description: 'Checkpoint: toilet kit present.'
+        windowGlassGrooves:
+          type: boolean
+          description: 'Checkpoint: window glass / grooves clean and intact.'
+        sidewalls:
+          type: boolean
+          description: 'Checkpoint: sidewalls clean and in acceptable condition.'
+        curtainBlind:
+          type: boolean
+          description: 'Checkpoint: curtain / blind present and functioning.'
+        chairSofa:
+          type: boolean
+          description: 'Checkpoint: chair / sofa present and in acceptable condition.'
+        wallSeepageWaterLeakage:
+          type: boolean
+          description: 'Checkpoint: no wall seepage / water leakage observed.'
+        electricityPointsLights:
+          type: boolean
+          description: 'Checkpoint: electricity points / lights functioning.'
+        ceilingTiles:
+          type: boolean
+          description: 'Checkpoint: ceiling / tiles in acceptable condition.'
+        doorKnobsStopper:
+          type: boolean
+          description: 'Checkpoint: door / knobs / stopper present and functioning.'
+        inspectorName:
+          type: string
+          maxLength: 255
+          description: Name of the inspector completing this checklist.
+        inspectorEmail:
+          type: string
+          maxLength: 255
+          description: Email address of the inspector.
+        inspectionDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the inspection was carried out.
+        inspectionTime:
+          type:
+          - string
+          - 'null'
+          format: time
+          description: Time the inspection was carried out.
     Problem:
       type: object
       description: RFC 9457 problem details

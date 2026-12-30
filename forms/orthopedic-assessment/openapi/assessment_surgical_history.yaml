@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentSurgicalHistory"
+              $ref: "#/components/schemas/AssessmentSurgicalHistoryCreate"
       responses:
         "200":
           description: The newly created AssessmentSurgicalHistory
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentSurgicalHistory"
+              $ref: "#/components/schemas/AssessmentSurgicalHistoryPatch"
       responses:
         "200":
           description: The updated AssessmentSurgicalHistory
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentSurgicalHistory"
+              $ref: "#/components/schemas/AssessmentSurgicalHistoryCreate"
       responses:
         "200":
           description: The updated AssessmentSurgicalHistory
@@ -378,3 +378,130 @@ components:
         - anticoagulant_details
         - surgical_history_notes
       description: "Surgical history section header: previous surgeries, surgical candidacy, and patient preference. One-to-one child of assessment."
+    AssessmentSurgicalHistoryCreate:
+      type: object
+      description: Writable fields to create or replace a AssessmentSurgicalHistory (server-managed id, created_at, and updated_at omitted).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        has_previous_surgery:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the patient has had previous orthopedic surgery: yes, no, or empty."
+        surgery_considered:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether surgery is being considered for the current condition: yes, no, or empty."
+        surgery_considered_details:
+          type: string
+          description: Details of surgery being considered.
+        patient_preference:
+          type: string
+          enum:
+            - conservative
+            - open-to-surgery
+            - prefers-surgery
+            - undecided
+            - ""
+          description: "Patient preference regarding surgical intervention: conservative, open-to-surgery, prefers-surgery, undecided, or empty."
+        comorbidities_affecting_surgery:
+          type: string
+          description: Comorbidities that may affect surgical candidacy.
+        anaesthetic_risk:
+          type: string
+          enum:
+            - low
+            - moderate
+            - high
+            - ""
+          description: "Estimated anaesthetic risk: low, moderate, high, or empty."
+        anticoagulant_use:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the patient takes anticoagulants: yes, no, or empty."
+        anticoagulant_details:
+          type: string
+          description: Details of anticoagulant use.
+        surgical_history_notes:
+          type: string
+          description: Additional clinician notes on surgical history and candidacy.
+      required:
+        - assessment_id
+        - has_previous_surgery
+        - surgery_considered
+        - surgery_considered_details
+        - patient_preference
+        - comorbidities_affecting_surgery
+        - anaesthetic_risk
+        - anticoagulant_use
+        - anticoagulant_details
+        - surgical_history_notes
+    AssessmentSurgicalHistoryPatch:
+      type: object
+      description: Partial merge-patch fields for a AssessmentSurgicalHistory (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        has_previous_surgery:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the patient has had previous orthopedic surgery: yes, no, or empty."
+        surgery_considered:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether surgery is being considered for the current condition: yes, no, or empty."
+        surgery_considered_details:
+          type: string
+          description: Details of surgery being considered.
+        patient_preference:
+          type: string
+          enum:
+            - conservative
+            - open-to-surgery
+            - prefers-surgery
+            - undecided
+            - ""
+          description: "Patient preference regarding surgical intervention: conservative, open-to-surgery, prefers-surgery, undecided, or empty."
+        comorbidities_affecting_surgery:
+          type: string
+          description: Comorbidities that may affect surgical candidacy.
+        anaesthetic_risk:
+          type: string
+          enum:
+            - low
+            - moderate
+            - high
+            - ""
+          description: "Estimated anaesthetic risk: low, moderate, high, or empty."
+        anticoagulant_use:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the patient takes anticoagulants: yes, no, or empty."
+        anticoagulant_details:
+          type: string
+          description: Details of anticoagulant use.
+        surgical_history_notes:
+          type: string
+          description: Additional clinician notes on surgical history and candidacy.

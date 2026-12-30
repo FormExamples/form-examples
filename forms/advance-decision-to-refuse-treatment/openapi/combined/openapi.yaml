@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Assessment'
+              $ref: '#/components/schemas/AssessmentCreate'
       responses:
         '200':
           description: The newly created Assessment
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Assessment'
+              $ref: '#/components/schemas/AssessmentPatch'
       responses:
         '200':
           description: The updated Assessment
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Assessment'
+              $ref: '#/components/schemas/AssessmentCreate'
       responses:
         '200':
           description: The updated Assessment
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Grade'
+              $ref: '#/components/schemas/GradeCreate'
       responses:
         '200':
           description: The newly created Grade
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Grade'
+              $ref: '#/components/schemas/GradePatch'
       responses:
         '200':
           description: The updated Grade
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Grade'
+              $ref: '#/components/schemas/GradeCreate'
       responses:
         '200':
           description: The updated Grade
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GradingAdditionalFlag'
+              $ref: '#/components/schemas/GradingAdditionalFlagCreate'
       responses:
         '200':
           description: The newly created GradingAdditionalFlag
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GradingAdditionalFlag'
+              $ref: '#/components/schemas/GradingAdditionalFlagPatch'
       responses:
         '200':
           description: The updated GradingAdditionalFlag
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GradingAdditionalFlag'
+              $ref: '#/components/schemas/GradingAdditionalFlagCreate'
       responses:
         '200':
           description: The updated GradingAdditionalFlag
@@ -1113,7 +1113,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GradingFiredRule'
+              $ref: '#/components/schemas/GradingFiredRuleCreate'
       responses:
         '200':
           description: The newly created GradingFiredRule
@@ -1197,7 +1197,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GradingFiredRule'
+              $ref: '#/components/schemas/GradingFiredRulePatch'
       responses:
         '200':
           description: The updated GradingFiredRule
@@ -1244,7 +1244,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GradingFiredRule'
+              $ref: '#/components/schemas/GradingFiredRuleCreate'
       responses:
         '200':
           description: The updated GradingFiredRule
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -2090,6 +2090,922 @@ components:
       - legalNotes
       description: 'Flat assessment table: parent assessment merged with every assessment_<section> child.
         Generated by bin/generate-sql-flat.py.'
+    AssessmentCreate:
+      type: object
+      description: Writable fields to create or replace a Assessment (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient table.
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - reviewed
+          - urgent
+          description: Lifecycle status of this row.
+        fullName:
+          type: string
+          maxLength: 255
+          description: Full name.
+        address:
+          type: string
+          description: Address.
+        postcode:
+          type: string
+          maxLength: 20
+          description: Postcode.
+        dateOfBirth:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of birth.
+        nhsNumber:
+          type: string
+          maxLength: 20
+          description: NHS number.
+        gpName:
+          type: string
+          maxLength: 255
+          description: GP name.
+        gpPractice:
+          type: string
+          maxLength: 255
+          description: GP practice.
+        gpAddress:
+          type: string
+          description: GP address.
+        gpPhone:
+          type: string
+          maxLength: 30
+          description: GP phone.
+        hasMentalCapacity:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Has mental capacity. One of: yes, no.'
+        understandsConsequences:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Understands consequences. One of: yes, no.'
+        madeVoluntarily:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Made voluntarily. One of: yes, no.'
+        capacityAssessmentDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Capacity assessment date.
+        capacityAssessorName:
+          type: string
+          maxLength: 255
+          description: Capacity assessor name.
+        capacityAssessorRole:
+          type: string
+          maxLength: 100
+          description: Capacity assessor role.
+        capacityNotes:
+          type: string
+          description: Capacity notes.
+        circumstancesDescription:
+          type: string
+          description: Circumstances description.
+        specificConditions:
+          type: string
+          description: Specific conditions.
+        appliesIfTerminallyIll:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Applies if terminally ill. One of: yes, no.'
+        appliesIfPermanentlyUnconscious:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Applies if permanently unconscious. One of: yes, no.'
+        appliesIfSeverelyBrainDamaged:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Applies if severely brain damaged. One of: yes, no.'
+        appliesIfAdvancedDementia:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Applies if advanced dementia. One of: yes, no.'
+        otherCircumstances:
+          type: string
+          description: Other circumstances.
+        refusesCardiopulmonaryResuscitation:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Refuses cardiopulmonary resuscitation. One of: yes, no.'
+        refusesMechanicalVentilation:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Refuses mechanical ventilation. One of: yes, no.'
+        refusesArtificialNutrition:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Refuses artificial nutrition. One of: yes, no.'
+        refusesArtificialHydration:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Refuses artificial hydration. One of: yes, no.'
+        refusesAntibiotics:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Refuses antibiotics. One of: yes, no.'
+        refusesBloodTransfusion:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Refuses blood transfusion. One of: yes, no.'
+        refusesDialysis:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Refuses dialysis. One of: yes, no.'
+        otherTreatmentsRefused:
+          type: string
+          description: Other treatments refused.
+        treatmentRefusalDetails:
+          type: string
+          description: Treatment refusal details.
+        includesLifeSustainingTreatment:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Includes life sustaining treatment. One of: yes, no.'
+        understandsMayResultInDeath:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Understands may result in death. One of: yes, no.'
+        lifeSustainingTreatmentsSpecified:
+          type: string
+          description: Life sustaining treatments specified.
+        isWrittenAndSigned:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Is written and signed. One of: yes, no.'
+        isWitnessed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Is witnessed. One of: yes, no.'
+        witnessConfirmation:
+          type: string
+          description: Witness confirmation.
+        hasExceptions:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Has exceptions. One of: yes, no.'
+        exceptionDetails:
+          type: string
+          description: Exception details.
+        painManagementWishes:
+          type: string
+          description: Pain management wishes.
+        comfortCareWishes:
+          type: string
+          description: Comfort care wishes.
+        emergencyExceptionDetails:
+          type: string
+          description: Emergency exception details.
+        conditionSpecificExceptions:
+          type: string
+          description: Condition specific exceptions.
+        preferredPlaceOfCare:
+          type: string
+          description: Preferred place of care.
+        preferredPlaceOfDeath:
+          type: string
+          description: Preferred place of death.
+        spiritualOrReligiousWishes:
+          type: string
+          description: Spiritual or religious wishes.
+        organDonationWishes:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - undecided
+          - ''
+          description: 'Organ donation wishes. One of: yes, no, undecided.'
+        organDonationDetails:
+          type: string
+          description: Organ donation details.
+        otherWishes:
+          type: string
+          description: Other wishes.
+        peopleToNotify:
+          type: string
+          description: People to notify.
+        hasHealthWelfareLpa:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Has health welfare lpa. One of: yes, no.'
+        lpaRegisteredWithOpg:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Lpa registered with opg. One of: yes, no.'
+        lpaRegistrationDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Lpa registration date.
+        attorneyName:
+          type: string
+          maxLength: 255
+          description: Attorney name.
+        attorneyAddress:
+          type: string
+          description: Attorney address.
+        attorneyPhone:
+          type: string
+          maxLength: 30
+          description: Attorney phone.
+        replacementAttorneyName:
+          type: string
+          maxLength: 255
+          description: Replacement attorney name.
+        lpaAuthorityScope:
+          type: string
+          description: Lpa authority scope.
+        lpaConflictsWithAdrt:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Lpa conflicts with adrt. One of: yes, no.'
+        lpaConflictDetails:
+          type: string
+          description: Lpa conflict details.
+        reviewedByHealthcareProfessional:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Reviewed by healthcare professional. One of: yes, no.'
+        reviewerName:
+          type: string
+          maxLength: 255
+          description: Reviewer name.
+        reviewerRole:
+          type: string
+          maxLength: 100
+          description: Reviewer role.
+        reviewerRegistrationNumber:
+          type: string
+          maxLength: 50
+          description: Reviewer registration number.
+        reviewDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Review date.
+        reviewerConfirmsCapacity:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Reviewer confirms capacity. One of: yes, no.'
+        reviewerConfirmsInformed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Reviewer confirms informed. One of: yes, no.'
+        clinicalNotes:
+          type: string
+          description: Clinical notes.
+        concernsRaised:
+          type: string
+          description: Concerns raised.
+        reviewerSignatureObtained:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Reviewer signature obtained. One of: yes, no.'
+        makerSignatureObtained:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Maker signature obtained. One of: yes, no.'
+        makerSignatureDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Maker signature date.
+        witnessName:
+          type: string
+          maxLength: 255
+          description: Witness name.
+        witnessAddress:
+          type: string
+          description: Witness address.
+        witnessSignatureObtained:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Witness signature obtained. One of: yes, no.'
+        witnessSignatureDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Witness signature date.
+        secondWitnessName:
+          type: string
+          maxLength: 255
+          description: Second witness name.
+        secondWitnessSignatureObtained:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Second witness signature obtained. One of: yes, no.'
+        declarationStatementAgreed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Declaration statement agreed. One of: yes, no.'
+        legalNotes:
+          type: string
+          description: Legal notes.
+      required:
+      - patientId
+      - status
+      - fullName
+      - address
+      - postcode
+      - nhsNumber
+      - gpName
+      - gpPractice
+      - gpAddress
+      - gpPhone
+      - hasMentalCapacity
+      - understandsConsequences
+      - madeVoluntarily
+      - capacityAssessorName
+      - capacityAssessorRole
+      - capacityNotes
+      - circumstancesDescription
+      - specificConditions
+      - appliesIfTerminallyIll
+      - appliesIfPermanentlyUnconscious
+      - appliesIfSeverelyBrainDamaged
+      - appliesIfAdvancedDementia
+      - otherCircumstances
+      - refusesCardiopulmonaryResuscitation
+      - refusesMechanicalVentilation
+      - refusesArtificialNutrition
+      - refusesArtificialHydration
+      - refusesAntibiotics
+      - refusesBloodTransfusion
+      - refusesDialysis
+      - otherTreatmentsRefused
+      - treatmentRefusalDetails
+      - includesLifeSustainingTreatment
+      - understandsMayResultInDeath
+      - lifeSustainingTreatmentsSpecified
+      - isWrittenAndSigned
+      - isWitnessed
+      - witnessConfirmation
+      - hasExceptions
+      - exceptionDetails
+      - painManagementWishes
+      - comfortCareWishes
+      - emergencyExceptionDetails
+      - conditionSpecificExceptions
+      - preferredPlaceOfCare
+      - preferredPlaceOfDeath
+      - spiritualOrReligiousWishes
+      - organDonationWishes
+      - organDonationDetails
+      - otherWishes
+      - peopleToNotify
+      - hasHealthWelfareLpa
+      - lpaRegisteredWithOpg
+      - attorneyName
+      - attorneyAddress
+      - attorneyPhone
+      - replacementAttorneyName
+      - lpaAuthorityScope
+      - lpaConflictsWithAdrt
+      - lpaConflictDetails
+      - reviewedByHealthcareProfessional
+      - reviewerName
+      - reviewerRole
+      - reviewerRegistrationNumber
+      - reviewerConfirmsCapacity
+      - reviewerConfirmsInformed
+      - clinicalNotes
+      - concernsRaised
+      - reviewerSignatureObtained
+      - makerSignatureObtained
+      - witnessName
+      - witnessAddress
+      - witnessSignatureObtained
+      - secondWitnessName
+      - secondWitnessSignatureObtained
+      - declarationStatementAgreed
+      - legalNotes
+    AssessmentPatch:
+      type: object
+      description: Partial merge-patch fields for a Assessment (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient table.
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - reviewed
+          - urgent
+          description: Lifecycle status of this row.
+        fullName:
+          type: string
+          maxLength: 255
+          description: Full name.
+        address:
+          type: string
+          description: Address.
+        postcode:
+          type: string
+          maxLength: 20
+          description: Postcode.
+        dateOfBirth:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of birth.
+        nhsNumber:
+          type: string
+          maxLength: 20
+          description: NHS number.
+        gpName:
+          type: string
+          maxLength: 255
+          description: GP name.
+        gpPractice:
+          type: string
+          maxLength: 255
+          description: GP practice.
+        gpAddress:
+          type: string
+          description: GP address.
+        gpPhone:
+          type: string
+          maxLength: 30
+          description: GP phone.
+        hasMentalCapacity:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Has mental capacity. One of: yes, no.'
+        understandsConsequences:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Understands consequences. One of: yes, no.'
+        madeVoluntarily:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Made voluntarily. One of: yes, no.'
+        capacityAssessmentDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Capacity assessment date.
+        capacityAssessorName:
+          type: string
+          maxLength: 255
+          description: Capacity assessor name.
+        capacityAssessorRole:
+          type: string
+          maxLength: 100
+          description: Capacity assessor role.
+        capacityNotes:
+          type: string
+          description: Capacity notes.
+        circumstancesDescription:
+          type: string
+          description: Circumstances description.
+        specificConditions:
+          type: string
+          description: Specific conditions.
+        appliesIfTerminallyIll:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Applies if terminally ill. One of: yes, no.'
+        appliesIfPermanentlyUnconscious:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Applies if permanently unconscious. One of: yes, no.'
+        appliesIfSeverelyBrainDamaged:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Applies if severely brain damaged. One of: yes, no.'
+        appliesIfAdvancedDementia:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Applies if advanced dementia. One of: yes, no.'
+        otherCircumstances:
+          type: string
+          description: Other circumstances.
+        refusesCardiopulmonaryResuscitation:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Refuses cardiopulmonary resuscitation. One of: yes, no.'
+        refusesMechanicalVentilation:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Refuses mechanical ventilation. One of: yes, no.'
+        refusesArtificialNutrition:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Refuses artificial nutrition. One of: yes, no.'
+        refusesArtificialHydration:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Refuses artificial hydration. One of: yes, no.'
+        refusesAntibiotics:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Refuses antibiotics. One of: yes, no.'
+        refusesBloodTransfusion:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Refuses blood transfusion. One of: yes, no.'
+        refusesDialysis:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Refuses dialysis. One of: yes, no.'
+        otherTreatmentsRefused:
+          type: string
+          description: Other treatments refused.
+        treatmentRefusalDetails:
+          type: string
+          description: Treatment refusal details.
+        includesLifeSustainingTreatment:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Includes life sustaining treatment. One of: yes, no.'
+        understandsMayResultInDeath:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Understands may result in death. One of: yes, no.'
+        lifeSustainingTreatmentsSpecified:
+          type: string
+          description: Life sustaining treatments specified.
+        isWrittenAndSigned:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Is written and signed. One of: yes, no.'
+        isWitnessed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Is witnessed. One of: yes, no.'
+        witnessConfirmation:
+          type: string
+          description: Witness confirmation.
+        hasExceptions:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Has exceptions. One of: yes, no.'
+        exceptionDetails:
+          type: string
+          description: Exception details.
+        painManagementWishes:
+          type: string
+          description: Pain management wishes.
+        comfortCareWishes:
+          type: string
+          description: Comfort care wishes.
+        emergencyExceptionDetails:
+          type: string
+          description: Emergency exception details.
+        conditionSpecificExceptions:
+          type: string
+          description: Condition specific exceptions.
+        preferredPlaceOfCare:
+          type: string
+          description: Preferred place of care.
+        preferredPlaceOfDeath:
+          type: string
+          description: Preferred place of death.
+        spiritualOrReligiousWishes:
+          type: string
+          description: Spiritual or religious wishes.
+        organDonationWishes:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - undecided
+          - ''
+          description: 'Organ donation wishes. One of: yes, no, undecided.'
+        organDonationDetails:
+          type: string
+          description: Organ donation details.
+        otherWishes:
+          type: string
+          description: Other wishes.
+        peopleToNotify:
+          type: string
+          description: People to notify.
+        hasHealthWelfareLpa:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Has health welfare lpa. One of: yes, no.'
+        lpaRegisteredWithOpg:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Lpa registered with opg. One of: yes, no.'
+        lpaRegistrationDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Lpa registration date.
+        attorneyName:
+          type: string
+          maxLength: 255
+          description: Attorney name.
+        attorneyAddress:
+          type: string
+          description: Attorney address.
+        attorneyPhone:
+          type: string
+          maxLength: 30
+          description: Attorney phone.
+        replacementAttorneyName:
+          type: string
+          maxLength: 255
+          description: Replacement attorney name.
+        lpaAuthorityScope:
+          type: string
+          description: Lpa authority scope.
+        lpaConflictsWithAdrt:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Lpa conflicts with adrt. One of: yes, no.'
+        lpaConflictDetails:
+          type: string
+          description: Lpa conflict details.
+        reviewedByHealthcareProfessional:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Reviewed by healthcare professional. One of: yes, no.'
+        reviewerName:
+          type: string
+          maxLength: 255
+          description: Reviewer name.
+        reviewerRole:
+          type: string
+          maxLength: 100
+          description: Reviewer role.
+        reviewerRegistrationNumber:
+          type: string
+          maxLength: 50
+          description: Reviewer registration number.
+        reviewDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Review date.
+        reviewerConfirmsCapacity:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Reviewer confirms capacity. One of: yes, no.'
+        reviewerConfirmsInformed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Reviewer confirms informed. One of: yes, no.'
+        clinicalNotes:
+          type: string
+          description: Clinical notes.
+        concernsRaised:
+          type: string
+          description: Concerns raised.
+        reviewerSignatureObtained:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Reviewer signature obtained. One of: yes, no.'
+        makerSignatureObtained:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Maker signature obtained. One of: yes, no.'
+        makerSignatureDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Maker signature date.
+        witnessName:
+          type: string
+          maxLength: 255
+          description: Witness name.
+        witnessAddress:
+          type: string
+          description: Witness address.
+        witnessSignatureObtained:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Witness signature obtained. One of: yes, no.'
+        witnessSignatureDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Witness signature date.
+        secondWitnessName:
+          type: string
+          maxLength: 255
+          description: Second witness name.
+        secondWitnessSignatureObtained:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Second witness signature obtained. One of: yes, no.'
+        declarationStatementAgreed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Declaration statement agreed. One of: yes, no.'
+        legalNotes:
+          type: string
+          description: Legal notes.
     Clinician:
       type: object
       properties:
@@ -2173,6 +3089,141 @@ components:
       - registrationBody
       - registrationNumber
       description: Clinician
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - anaesthetist
+          - surgeon
+          - preop-nurse
+          - perioperative-physician
+          - geriatrician
+          - pharmacist
+          - other
+          - ''
+          description: Clinician role.
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: Clinician registration body.
+        registrationNumber:
+          type: string
+          description: Clinician registration number.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - anaesthetist
+          - surgeon
+          - preop-nurse
+          - perioperative-physician
+          - geriatrician
+          - pharmacist
+          - other
+          - ''
+          description: Clinician role.
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: Clinician registration body.
+        registrationNumber:
+          type: string
+          description: Clinician registration number.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
     Grade:
       type: object
       properties:
@@ -2213,6 +3264,54 @@ components:
       - gradedAt
       description: Computed validity grading result for the advance decision to refuse treatment. One-to-one
         child of assessment.
+    GradeCreate:
+      type: object
+      description: Writable fields to create or replace a Grade (server-managed id, created_at, and updated_at
+        omitted).
+      properties:
+        assessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        validityLevel:
+          type: string
+          enum:
+          - draft
+          - complete
+          - valid
+          - invalid
+          description: 'Overall validity classification per Mental Capacity Act 2005 requirements: draft,
+            complete, valid, or invalid.'
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the validity grading was computed.
+      required:
+      - assessmentId
+      - validityLevel
+      - gradedAt
+    GradePatch:
+      type: object
+      description: Partial merge-patch fields for a Grade (omitted fields keep their stored values; explicit
+        null clears nullable fields).
+      properties:
+        assessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        validityLevel:
+          type: string
+          enum:
+          - draft
+          - complete
+          - valid
+          - invalid
+          description: 'Overall validity classification per Mental Capacity Act 2005 requirements: draft,
+            complete, valid, or invalid.'
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the validity grading was computed.
     GradingAdditionalFlag:
       type: object
       properties:
@@ -2260,6 +3359,66 @@ components:
       - priority
       description: Additional flags detected during advance decision validity grading (e.g. LPA conflicts,
         missing witnesses, outdated review).
+    GradingAdditionalFlagCreate:
+      type: object
+      description: Writable fields to create or replace a GradingAdditionalFlag (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        gradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grading result.
+        flagId:
+          type: string
+          maxLength: 30
+          description: Identifier of the flag (e.g. FLAG-LPA-001, FLAG-WIT-001).
+        category:
+          type: string
+          maxLength: 100
+          description: Category of the flag (e.g. LPA Conflict, Missing Witness, Capacity Concern).
+        message:
+          type: string
+          description: Human-readable description of the flagged issue.
+        priority:
+          type: string
+          enum:
+          - high
+          - medium
+          - low
+          description: 'Priority level: high, medium, or low.'
+      required:
+      - gradeId
+      - flagId
+      - category
+      - message
+      - priority
+    GradingAdditionalFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a GradingAdditionalFlag (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        gradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grading result.
+        flagId:
+          type: string
+          maxLength: 30
+          description: Identifier of the flag (e.g. FLAG-LPA-001, FLAG-WIT-001).
+        category:
+          type: string
+          maxLength: 100
+          description: Category of the flag (e.g. LPA Conflict, Missing Witness, Capacity Concern).
+        message:
+          type: string
+          description: Human-readable description of the flagged issue.
+        priority:
+          type: string
+          enum:
+          - high
+          - medium
+          - low
+          description: 'Priority level: high, medium, or low.'
     GradingFiredRule:
       type: object
       properties:
@@ -2307,6 +3466,68 @@ components:
       - description
       - validityLevel
       description: Individual validity rules that evaluated to true during advance decision grading.
+    GradingFiredRuleCreate:
+      type: object
+      description: Writable fields to create or replace a GradingFiredRule (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        gradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grading result.
+        ruleId:
+          type: string
+          maxLength: 20
+          description: Identifier of the rule that fired (e.g. VAL-001, CAP-002).
+        category:
+          type: string
+          maxLength: 100
+          description: Category of the rule (e.g. Capacity, Signature, Life-Sustaining, Witness).
+        description:
+          type: string
+          description: Human-readable description of the rule condition.
+        validityLevel:
+          type: string
+          enum:
+          - valid
+          - invalid
+          - incomplete
+          - ''
+          description: 'Validity level contributed by this rule: valid, invalid, or incomplete.'
+      required:
+      - gradeId
+      - ruleId
+      - category
+      - description
+      - validityLevel
+    GradingFiredRulePatch:
+      type: object
+      description: Partial merge-patch fields for a GradingFiredRule (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        gradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grading result.
+        ruleId:
+          type: string
+          maxLength: 20
+          description: Identifier of the rule that fired (e.g. VAL-001, CAP-002).
+        category:
+          type: string
+          maxLength: 100
+          description: Category of the rule (e.g. Capacity, Signature, Life-Sustaining, Witness).
+        description:
+          type: string
+          description: Human-readable description of the rule condition.
+        validityLevel:
+          type: string
+          enum:
+          - valid
+          - invalid
+          - incomplete
+          - ''
+          description: 'Validity level contributed by this rule: valid, invalid, or incomplete.'
     Patient:
       type: object
       properties:
@@ -2405,6 +3626,173 @@ components:
       - name
       - birthDate
       description: Patient
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Name.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        waistAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio
+            (WHR).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating waist-height ratio (WHR).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight as kg.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement.
+        waistHeightRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist-height ratio (WHR) measurement.
+        vo2Max:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: VO2 max measurement.
+      required:
+      - name
+      - birthDate
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Name.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        waistAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio
+            (WHR).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating waist-height ratio (WHR).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight as kg.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement.
+        waistHeightRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist-height ratio (WHR) measurement.
+        vo2Max:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: VO2 max measurement.
     Problem:
       type: object
       description: RFC 9457 problem details

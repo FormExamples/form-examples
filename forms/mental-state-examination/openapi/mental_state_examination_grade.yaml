@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MentalStateExaminationGrade"
+              $ref: "#/components/schemas/MentalStateExaminationGradeCreate"
       responses:
         "200":
           description: The newly created MentalStateExaminationGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MentalStateExaminationGrade"
+              $ref: "#/components/schemas/MentalStateExaminationGradePatch"
       responses:
         "200":
           description: The updated MentalStateExaminationGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MentalStateExaminationGrade"
+              $ref: "#/components/schemas/MentalStateExaminationGradeCreate"
       responses:
         "200":
           description: The updated MentalStateExaminationGrade
@@ -402,3 +402,177 @@ components:
         - cognition_documented
         - graded_at
       description: "Computed documentation-completeness and risk grading result for a mental state examination: status (complete/partial), risk level (none/low/moderate/high), completeness percentage, and per-domain documented flags."
+    MentalStateExaminationGradeCreate:
+      type: object
+      description: Writable fields to create or replace a MentalStateExaminationGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        mental_state_examination_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent mental state examination (unique, 1:1).
+        status:
+          type: string
+          enum:
+            - complete
+            - partial
+            - ""
+          description: "Completeness status: complete (all seven domains documented) or partial."
+        risk_level:
+          type: string
+          enum:
+            - none
+            - low
+            - moderate
+            - high
+            - ""
+          description: "Risk level derived from the highest-priority flag raised: none, low, moderate, or high."
+        completeness_percent:
+          type: [integer, 'null']
+          format: int32
+          description: "Completeness percentage (0..100): documented domains / 7 x 100."
+        appearance_behaviour_documented:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether Domain 1 (appearance and behaviour) has any non-blank finding (yes/no).
+        speech_documented:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether Domain 2 (speech) has any non-blank finding (yes/no).
+        emotion_documented:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether Domain 3 (emotion) has any non-blank finding (yes/no).
+        perception_documented:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether Domain 4 (perception) has any non-blank finding (yes/no).
+        thought_documented:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether Domain 5 (thought) has any non-blank finding (yes/no).
+        insight_documented:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether Domain 6 (insight and judgement) has any non-blank finding (yes/no).
+        cognition_documented:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether Domain 7 (cognition) has any non-blank finding (yes/no).
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+      required:
+        - mental_state_examination_id
+        - status
+        - risk_level
+        - appearance_behaviour_documented
+        - speech_documented
+        - emotion_documented
+        - perception_documented
+        - thought_documented
+        - insight_documented
+        - cognition_documented
+        - graded_at
+    MentalStateExaminationGradePatch:
+      type: object
+      description: Partial merge-patch fields for a MentalStateExaminationGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        mental_state_examination_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent mental state examination (unique, 1:1).
+        status:
+          type: string
+          enum:
+            - complete
+            - partial
+            - ""
+          description: "Completeness status: complete (all seven domains documented) or partial."
+        risk_level:
+          type: string
+          enum:
+            - none
+            - low
+            - moderate
+            - high
+            - ""
+          description: "Risk level derived from the highest-priority flag raised: none, low, moderate, or high."
+        completeness_percent:
+          type: [integer, 'null']
+          format: int32
+          description: "Completeness percentage (0..100): documented domains / 7 x 100."
+        appearance_behaviour_documented:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether Domain 1 (appearance and behaviour) has any non-blank finding (yes/no).
+        speech_documented:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether Domain 2 (speech) has any non-blank finding (yes/no).
+        emotion_documented:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether Domain 3 (emotion) has any non-blank finding (yes/no).
+        perception_documented:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether Domain 4 (perception) has any non-blank finding (yes/no).
+        thought_documented:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether Domain 5 (thought) has any non-blank finding (yes/no).
+        insight_documented:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether Domain 6 (insight and judgement) has any non-blank finding (yes/no).
+        cognition_documented:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether Domain 7 (cognition) has any non-blank finding (yes/no).
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.

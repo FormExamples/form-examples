@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -352,7 +352,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/OutpatientOutcomeClinical'
+              $ref: '#/components/schemas/OutpatientOutcomeClinicalCreate'
       responses:
         '200':
           description: The newly created OutpatientOutcomeClinical
@@ -436,7 +436,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/OutpatientOutcomeClinical'
+              $ref: '#/components/schemas/OutpatientOutcomeClinicalPatch'
       responses:
         '200':
           description: The updated OutpatientOutcomeClinical
@@ -483,7 +483,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/OutpatientOutcomeClinical'
+              $ref: '#/components/schemas/OutpatientOutcomeClinicalCreate'
       responses:
         '200':
           description: The updated OutpatientOutcomeClinical
@@ -610,7 +610,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/OutpatientOutcomeEncounter'
+              $ref: '#/components/schemas/OutpatientOutcomeEncounterCreate'
       responses:
         '200':
           description: The newly created OutpatientOutcomeEncounter
@@ -694,7 +694,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/OutpatientOutcomeEncounter'
+              $ref: '#/components/schemas/OutpatientOutcomeEncounterPatch'
       responses:
         '200':
           description: The updated OutpatientOutcomeEncounter
@@ -741,7 +741,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/OutpatientOutcomeEncounter'
+              $ref: '#/components/schemas/OutpatientOutcomeEncounterCreate'
       responses:
         '200':
           description: The updated OutpatientOutcomeEncounter
@@ -868,7 +868,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/OutpatientOutcomeFollowup'
+              $ref: '#/components/schemas/OutpatientOutcomeFollowupCreate'
       responses:
         '200':
           description: The newly created OutpatientOutcomeFollowup
@@ -952,7 +952,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/OutpatientOutcomeFollowup'
+              $ref: '#/components/schemas/OutpatientOutcomeFollowupPatch'
       responses:
         '200':
           description: The updated OutpatientOutcomeFollowup
@@ -999,7 +999,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/OutpatientOutcomeFollowup'
+              $ref: '#/components/schemas/OutpatientOutcomeFollowupCreate'
       responses:
         '200':
           description: The updated OutpatientOutcomeFollowup
@@ -1126,7 +1126,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/OutpatientOutcomeGradeFlag'
+              $ref: '#/components/schemas/OutpatientOutcomeGradeFlagCreate'
       responses:
         '200':
           description: The newly created OutpatientOutcomeGradeFlag
@@ -1210,7 +1210,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/OutpatientOutcomeGradeFlag'
+              $ref: '#/components/schemas/OutpatientOutcomeGradeFlagPatch'
       responses:
         '200':
           description: The updated OutpatientOutcomeGradeFlag
@@ -1257,7 +1257,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/OutpatientOutcomeGradeFlag'
+              $ref: '#/components/schemas/OutpatientOutcomeGradeFlagCreate'
       responses:
         '200':
           description: The updated OutpatientOutcomeGradeFlag
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/OutpatientOutcomeGradeRule'
+              $ref: '#/components/schemas/OutpatientOutcomeGradeRuleCreate'
       responses:
         '200':
           description: The newly created OutpatientOutcomeGradeRule
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/OutpatientOutcomeGradeRule'
+              $ref: '#/components/schemas/OutpatientOutcomeGradeRulePatch'
       responses:
         '200':
           description: The updated OutpatientOutcomeGradeRule
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/OutpatientOutcomeGradeRule'
+              $ref: '#/components/schemas/OutpatientOutcomeGradeRuleCreate'
       responses:
         '200':
           description: The updated OutpatientOutcomeGradeRule
@@ -1642,7 +1642,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/OutpatientOutcomeGrade'
+              $ref: '#/components/schemas/OutpatientOutcomeGradeCreate'
       responses:
         '200':
           description: The newly created OutpatientOutcomeGrade
@@ -1726,7 +1726,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/OutpatientOutcomeGrade'
+              $ref: '#/components/schemas/OutpatientOutcomeGradePatch'
       responses:
         '200':
           description: The updated OutpatientOutcomeGrade
@@ -1773,7 +1773,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/OutpatientOutcomeGrade'
+              $ref: '#/components/schemas/OutpatientOutcomeGradeCreate'
       responses:
         '200':
           description: The updated OutpatientOutcomeGrade
@@ -1900,7 +1900,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/OutpatientOutcomeOperational'
+              $ref: '#/components/schemas/OutpatientOutcomeOperationalCreate'
       responses:
         '200':
           description: The newly created OutpatientOutcomeOperational
@@ -1984,7 +1984,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/OutpatientOutcomeOperational'
+              $ref: '#/components/schemas/OutpatientOutcomeOperationalPatch'
       responses:
         '200':
           description: The updated OutpatientOutcomeOperational
@@ -2031,7 +2031,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/OutpatientOutcomeOperational'
+              $ref: '#/components/schemas/OutpatientOutcomeOperationalCreate'
       responses:
         '200':
           description: The updated OutpatientOutcomeOperational
@@ -2158,7 +2158,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/OutpatientOutcomePremFft'
+              $ref: '#/components/schemas/OutpatientOutcomePremFftCreate'
       responses:
         '200':
           description: The newly created OutpatientOutcomePremFft
@@ -2242,7 +2242,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/OutpatientOutcomePremFft'
+              $ref: '#/components/schemas/OutpatientOutcomePremFftPatch'
       responses:
         '200':
           description: The updated OutpatientOutcomePremFft
@@ -2289,7 +2289,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/OutpatientOutcomePremFft'
+              $ref: '#/components/schemas/OutpatientOutcomePremFftCreate'
       responses:
         '200':
           description: The updated OutpatientOutcomePremFft
@@ -2416,7 +2416,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/OutpatientOutcomePromEq5d5l'
+              $ref: '#/components/schemas/OutpatientOutcomePromEq5d5lCreate'
       responses:
         '200':
           description: The newly created OutpatientOutcomePromEq5d5l
@@ -2500,7 +2500,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/OutpatientOutcomePromEq5d5l'
+              $ref: '#/components/schemas/OutpatientOutcomePromEq5d5lPatch'
       responses:
         '200':
           description: The updated OutpatientOutcomePromEq5d5l
@@ -2547,7 +2547,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/OutpatientOutcomePromEq5d5l'
+              $ref: '#/components/schemas/OutpatientOutcomePromEq5d5lCreate'
       responses:
         '200':
           description: The updated OutpatientOutcomePromEq5d5l
@@ -2674,7 +2674,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/OutpatientOutcomePromGrc'
+              $ref: '#/components/schemas/OutpatientOutcomePromGrcCreate'
       responses:
         '200':
           description: The newly created OutpatientOutcomePromGrc
@@ -2758,7 +2758,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/OutpatientOutcomePromGrc'
+              $ref: '#/components/schemas/OutpatientOutcomePromGrcPatch'
       responses:
         '200':
           description: The updated OutpatientOutcomePromGrc
@@ -2805,7 +2805,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/OutpatientOutcomePromGrc'
+              $ref: '#/components/schemas/OutpatientOutcomePromGrcCreate'
       responses:
         '200':
           description: The updated OutpatientOutcomePromGrc
@@ -2932,7 +2932,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/OutpatientOutcomePromPromis'
+              $ref: '#/components/schemas/OutpatientOutcomePromPromisCreate'
       responses:
         '200':
           description: The newly created OutpatientOutcomePromPromis
@@ -3016,7 +3016,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/OutpatientOutcomePromPromis'
+              $ref: '#/components/schemas/OutpatientOutcomePromPromisPatch'
       responses:
         '200':
           description: The updated OutpatientOutcomePromPromis
@@ -3063,7 +3063,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/OutpatientOutcomePromPromis'
+              $ref: '#/components/schemas/OutpatientOutcomePromPromisCreate'
       responses:
         '200':
           description: The updated OutpatientOutcomePromPromis
@@ -3190,7 +3190,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/OutpatientOutcomeSignoff'
+              $ref: '#/components/schemas/OutpatientOutcomeSignoffCreate'
       responses:
         '200':
           description: The newly created OutpatientOutcomeSignoff
@@ -3274,7 +3274,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/OutpatientOutcomeSignoff'
+              $ref: '#/components/schemas/OutpatientOutcomeSignoffPatch'
       responses:
         '200':
           description: The updated OutpatientOutcomeSignoff
@@ -3321,7 +3321,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/OutpatientOutcomeSignoff'
+              $ref: '#/components/schemas/OutpatientOutcomeSignoffCreate'
       responses:
         '200':
           description: The updated OutpatientOutcomeSignoff
@@ -3448,7 +3448,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/OutpatientOutcome'
+              $ref: '#/components/schemas/OutpatientOutcomeCreate'
       responses:
         '200':
           description: The newly created OutpatientOutcome
@@ -3532,7 +3532,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/OutpatientOutcome'
+              $ref: '#/components/schemas/OutpatientOutcomePatch'
       responses:
         '200':
           description: The updated OutpatientOutcome
@@ -3579,7 +3579,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/OutpatientOutcome'
+              $ref: '#/components/schemas/OutpatientOutcomeCreate'
       responses:
         '200':
           description: The updated OutpatientOutcome
@@ -3706,7 +3706,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -3790,7 +3790,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -3837,7 +3837,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -3984,6 +3984,141 @@ components:
       - registrationBody
       - registrationNumber
       description: Clinician
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - anaesthetist
+          - surgeon
+          - preop-nurse
+          - perioperative-physician
+          - geriatrician
+          - pharmacist
+          - other
+          - ''
+          description: Clinician role.
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: Clinician registration body.
+        registrationNumber:
+          type: string
+          description: Clinician registration number.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - anaesthetist
+          - surgeon
+          - preop-nurse
+          - perioperative-physician
+          - geriatrician
+          - pharmacist
+          - other
+          - ''
+          description: Clinician role.
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: Clinician registration body.
+        registrationNumber:
+          type: string
+          description: Clinician registration number.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
     OutpatientOutcome:
       type: object
       properties:
@@ -4066,6 +4201,88 @@ components:
       - outcomeClassification
       description: 'Clinician-rated clinical outcome for this encounter: presenting complaint, diagnosis,
         treatment, and five-level outcome classification.'
+    OutpatientOutcomeClinicalCreate:
+      type: object
+      description: Writable fields to create or replace a OutpatientOutcomeClinical (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        outpatientOutcomeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        presentingComplaint:
+          type: string
+          description: Presenting complaint at the outpatient encounter.
+        diagnosis:
+          type: string
+          description: Diagnosis confirmed or updated at this encounter.
+        treatmentDelivered:
+          type: string
+          description: Treatment, procedure, or intervention delivered at this encounter.
+        outcomeClassification:
+          type: string
+          enum:
+          - resolved
+          - improved
+          - unchanged
+          - worsened
+          - died
+          - ''
+          description: 'Clinician-rated outcome: resolved, improved, unchanged, worsened, died, or empty.'
+      required:
+      - outpatientOutcomeId
+      - presentingComplaint
+      - diagnosis
+      - treatmentDelivered
+      - outcomeClassification
+    OutpatientOutcomeClinicalPatch:
+      type: object
+      description: Partial merge-patch fields for a OutpatientOutcomeClinical (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        outpatientOutcomeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        presentingComplaint:
+          type: string
+          description: Presenting complaint at the outpatient encounter.
+        diagnosis:
+          type: string
+          description: Diagnosis confirmed or updated at this encounter.
+        treatmentDelivered:
+          type: string
+          description: Treatment, procedure, or intervention delivered at this encounter.
+        outcomeClassification:
+          type: string
+          enum:
+          - resolved
+          - improved
+          - unchanged
+          - worsened
+          - died
+          - ''
+          description: 'Clinician-rated outcome: resolved, improved, unchanged, worsened, died, or empty.'
+    OutpatientOutcomeCreate:
+      type: object
+      description: Writable fields to create or replace a OutpatientOutcome (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient who owns this assessment.
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - reviewed
+          - urgent
+          description: 'Lifecycle status: draft, submitted, reviewed, or urgent.'
+      required:
+      - patientId
+      - status
     OutpatientOutcomeEncounter:
       type: object
       properties:
@@ -4126,6 +4343,93 @@ components:
       - appointmentType
       description: 'Outpatient encounter metadata: clinic date, specialty, clinician, modality, appointment
         type.'
+    OutpatientOutcomeEncounterCreate:
+      type: object
+      description: Writable fields to create or replace a OutpatientOutcomeEncounter (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        outpatientOutcomeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        clinicDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of the outpatient clinic attendance.
+        specialty:
+          type: string
+          maxLength: 100
+          description: Clinical specialty (e.g., cardiology, orthopaedics).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the clinician who saw the patient.
+        modality:
+          type: string
+          enum:
+          - in_person
+          - telephone
+          - video
+          - ''
+          description: 'Consultation modality: in_person, telephone, video, or empty.'
+        appointmentType:
+          type: string
+          enum:
+          - new
+          - follow_up
+          - pifu
+          - ''
+          description: 'Appointment type: new, follow_up, pifu (patient initiated follow up), or empty.'
+      required:
+      - outpatientOutcomeId
+      - specialty
+      - modality
+      - appointmentType
+    OutpatientOutcomeEncounterPatch:
+      type: object
+      description: Partial merge-patch fields for a OutpatientOutcomeEncounter (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        outpatientOutcomeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        clinicDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of the outpatient clinic attendance.
+        specialty:
+          type: string
+          maxLength: 100
+          description: Clinical specialty (e.g., cardiology, orthopaedics).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the clinician who saw the patient.
+        modality:
+          type: string
+          enum:
+          - in_person
+          - telephone
+          - video
+          - ''
+          description: 'Consultation modality: in_person, telephone, video, or empty.'
+        appointmentType:
+          type: string
+          enum:
+          - new
+          - follow_up
+          - pifu
+          - ''
+          description: 'Appointment type: new, follow_up, pifu (patient initiated follow up), or empty.'
     OutpatientOutcomeFollowup:
       type: object
       properties:
@@ -4177,6 +4481,75 @@ components:
       - followupNotes
       description: 'Follow-up plan: disposition, next appointment date, onward referral, and clinician
         notes.'
+    OutpatientOutcomeFollowupCreate:
+      type: object
+      description: Writable fields to create or replace a OutpatientOutcomeFollowup (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        outpatientOutcomeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        disposition:
+          type: string
+          enum:
+          - discharge
+          - pifu
+          - follow_up_booked
+          - onward_referral
+          - ''
+          description: 'Disposition: discharge, pifu (patient-initiated follow-up), follow_up_booked,
+            onward_referral, or empty.'
+        nextAppointmentDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of the next booked appointment, if any.
+        onwardReferralSpecialty:
+          type: string
+          maxLength: 100
+          description: Specialty referred to, if disposition is onward_referral.
+        followupNotes:
+          type: string
+          description: Free-text clinician notes about the follow-up plan.
+      required:
+      - outpatientOutcomeId
+      - disposition
+      - onwardReferralSpecialty
+      - followupNotes
+    OutpatientOutcomeFollowupPatch:
+      type: object
+      description: Partial merge-patch fields for a OutpatientOutcomeFollowup (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        outpatientOutcomeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        disposition:
+          type: string
+          enum:
+          - discharge
+          - pifu
+          - follow_up_booked
+          - onward_referral
+          - ''
+          description: 'Disposition: discharge, pifu (patient-initiated follow-up), follow_up_booked,
+            onward_referral, or empty.'
+        nextAppointmentDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of the next booked appointment, if any.
+        onwardReferralSpecialty:
+          type: string
+          maxLength: 100
+          description: Specialty referred to, if disposition is onward_referral.
+        followupNotes:
+          type: string
+          description: Free-text clinician notes about the follow-up plan.
     OutpatientOutcomeGrade:
       type: object
       properties:
@@ -4266,6 +4639,81 @@ components:
       - gradedAt
       description: 'Outpatient Outcome Composite Grade (OOCG) result: four per-domain letter grades and
         the overall grade (worst-of-four).'
+    OutpatientOutcomeGradeCreate:
+      type: object
+      description: Writable fields to create or replace a OutpatientOutcomeGrade (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        outpatientOutcomeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        overallGrade:
+          type: string
+          enum:
+          - A
+          - B
+          - C
+          - D
+          - E
+          - ''
+          description: Overall OOCG grade A (best) - E (worst); equals the worst per-domain grade.
+        clinicalGrade:
+          type: string
+          enum:
+          - A
+          - B
+          - C
+          - D
+          - E
+          - ''
+          description: Clinical-domain grade A-E (A=Resolved, B=Improved, C=Unchanged, D=Worsened, E=Died).
+        promGrade:
+          type: string
+          enum:
+          - A
+          - B
+          - C
+          - D
+          - E
+          - ''
+          description: PROM-domain composite grade A-E over EQ-5D-5L, GRC, and PROMIS.
+        premGrade:
+          type: string
+          enum:
+          - A
+          - B
+          - C
+          - D
+          - E
+          - ''
+          description: PREM-domain grade A-E from FFT response.
+        operationalGrade:
+          type: string
+          enum:
+          - A
+          - B
+          - C
+          - D
+          - E
+          - ''
+          description: Operational-domain grade A-E from attendance outcome + wait vs target + modality.
+        resultNotes:
+          type: string
+          description: Free-text clinician notes accompanying the grading result.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Graded at.
+      required:
+      - outpatientOutcomeId
+      - overallGrade
+      - clinicalGrade
+      - promGrade
+      - premGrade
+      - operationalGrade
+      - resultNotes
+      - gradedAt
     OutpatientOutcomeGradeFlag:
       type: object
       properties:
@@ -4314,6 +4762,134 @@ components:
       - priority
       description: Safety / data-quality flags raised alongside the OOCG grading result (DNA, PROM worsening,
         FFT Poor/Very Poor, wait-over-target, Worsened/Died, missing data).
+    OutpatientOutcomeGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a OutpatientOutcomeGradeFlag (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        gradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grading result.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable identifier of the flag.
+        category:
+          type: string
+          maxLength: 100
+          description: Category / domain of the flag.
+        description:
+          type: string
+          description: Human-readable description of the flag.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - critical
+          description: 'Priority: low, medium, high, critical.'
+      required:
+      - gradeId
+      - flagId
+      - category
+      - description
+      - priority
+    OutpatientOutcomeGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a OutpatientOutcomeGradeFlag (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        gradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grading result.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable identifier of the flag.
+        category:
+          type: string
+          maxLength: 100
+          description: Category / domain of the flag.
+        description:
+          type: string
+          description: Human-readable description of the flag.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - critical
+          description: 'Priority: low, medium, high, critical.'
+    OutpatientOutcomeGradePatch:
+      type: object
+      description: Partial merge-patch fields for a OutpatientOutcomeGrade (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        outpatientOutcomeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        overallGrade:
+          type: string
+          enum:
+          - A
+          - B
+          - C
+          - D
+          - E
+          - ''
+          description: Overall OOCG grade A (best) - E (worst); equals the worst per-domain grade.
+        clinicalGrade:
+          type: string
+          enum:
+          - A
+          - B
+          - C
+          - D
+          - E
+          - ''
+          description: Clinical-domain grade A-E (A=Resolved, B=Improved, C=Unchanged, D=Worsened, E=Died).
+        promGrade:
+          type: string
+          enum:
+          - A
+          - B
+          - C
+          - D
+          - E
+          - ''
+          description: PROM-domain composite grade A-E over EQ-5D-5L, GRC, and PROMIS.
+        premGrade:
+          type: string
+          enum:
+          - A
+          - B
+          - C
+          - D
+          - E
+          - ''
+          description: PREM-domain grade A-E from FFT response.
+        operationalGrade:
+          type: string
+          enum:
+          - A
+          - B
+          - C
+          - D
+          - E
+          - ''
+          description: Operational-domain grade A-E from attendance outcome + wait vs target + modality.
+        resultNotes:
+          type: string
+          description: Free-text clinician notes accompanying the grading result.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Graded at.
     OutpatientOutcomeGradeRule:
       type: object
       properties:
@@ -4363,6 +4939,72 @@ components:
       - description
       - severityLevel
       description: Individual OOCG rules that evaluated to true during grading.
+    OutpatientOutcomeGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a OutpatientOutcomeGradeRule (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        gradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grading result.
+        ruleId:
+          type: string
+          maxLength: 50
+          description: Stable identifier of the rule that fired.
+        category:
+          type: string
+          maxLength: 100
+          description: Category / domain of the rule (clinical, prom, prem, operational).
+        description:
+          type: string
+          description: Human-readable description of the rule condition.
+        severityLevel:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - critical
+          - ''
+          description: 'Severity of the finding: low, medium, high, critical, or empty for non-severity
+            rules.'
+      required:
+      - gradeId
+      - ruleId
+      - category
+      - description
+      - severityLevel
+    OutpatientOutcomeGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a OutpatientOutcomeGradeRule (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        gradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grading result.
+        ruleId:
+          type: string
+          maxLength: 50
+          description: Stable identifier of the rule that fired.
+        category:
+          type: string
+          maxLength: 100
+          description: Category / domain of the rule (clinical, prom, prem, operational).
+        description:
+          type: string
+          description: Human-readable description of the rule condition.
+        severityLevel:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - critical
+          - ''
+          description: 'Severity of the finding: low, medium, high, critical, or empty for non-severity
+            rules.'
     OutpatientOutcomeOperational:
       type: object
       properties:
@@ -4425,6 +5067,116 @@ components:
       - nhsAttendanceOutcome
       description: 'Operational efficiency data: referral-to-appointment wait time vs service target,
         NHS Attendance Outcome code.'
+    OutpatientOutcomeOperationalCreate:
+      type: object
+      description: Writable fields to create or replace a OutpatientOutcomeOperational (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        outpatientOutcomeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        referralDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the patient was referred to the outpatient service.
+        appointmentDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of the appointment the patient attended (or was booked for).
+        waitTimeDays:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Days between referral and appointment; null if unknown.
+        serviceTargetDays:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Service-level-agreement target wait time in days; null if not set.
+        nhsAttendanceOutcome:
+          type: string
+          enum:
+          - attended
+          - attended_late_seen
+          - attended_late_not_seen
+          - did_not_attend
+          - cancelled_by_patient
+          - cancelled_by_provider
+          - rebooked
+          - ''
+          description: NHS Data Dictionary Attendance Outcome classification.
+      required:
+      - outpatientOutcomeId
+      - nhsAttendanceOutcome
+    OutpatientOutcomeOperationalPatch:
+      type: object
+      description: Partial merge-patch fields for a OutpatientOutcomeOperational (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        outpatientOutcomeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        referralDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the patient was referred to the outpatient service.
+        appointmentDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of the appointment the patient attended (or was booked for).
+        waitTimeDays:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Days between referral and appointment; null if unknown.
+        serviceTargetDays:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Service-level-agreement target wait time in days; null if not set.
+        nhsAttendanceOutcome:
+          type: string
+          enum:
+          - attended
+          - attended_late_seen
+          - attended_late_not_seen
+          - did_not_attend
+          - cancelled_by_patient
+          - cancelled_by_provider
+          - rebooked
+          - ''
+          description: NHS Data Dictionary Attendance Outcome classification.
+    OutpatientOutcomePatch:
+      type: object
+      description: Partial merge-patch fields for a OutpatientOutcome (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient who owns this assessment.
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - reviewed
+          - urgent
+          description: 'Lifecycle status: draft, submitted, reviewed, or urgent.'
     OutpatientOutcomePremFft:
       type: object
       properties:
@@ -4466,6 +5218,56 @@ components:
       - fftComment
       description: NHS Friends and Family Test PREM response and free-text comment. Open Government Licence
         v3.0.
+    OutpatientOutcomePremFftCreate:
+      type: object
+      description: Writable fields to create or replace a OutpatientOutcomePremFft (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        outpatientOutcomeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        fftResponse:
+          type: string
+          enum:
+          - very_good
+          - good
+          - neither
+          - poor
+          - very_poor
+          - dont_know
+          - ''
+          description: 'FFT response: very_good, good, neither, poor, very_poor, dont_know, or empty.'
+        fftComment:
+          type: string
+          description: Free-text comment accompanying the FFT response.
+      required:
+      - outpatientOutcomeId
+      - fftResponse
+      - fftComment
+    OutpatientOutcomePremFftPatch:
+      type: object
+      description: Partial merge-patch fields for a OutpatientOutcomePremFft (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        outpatientOutcomeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        fftResponse:
+          type: string
+          enum:
+          - very_good
+          - good
+          - neither
+          - poor
+          - very_poor
+          - dont_know
+          - ''
+          description: 'FFT response: very_good, good, neither, poor, very_poor, dont_know, or empty.'
+        fftComment:
+          type: string
+          description: Free-text comment accompanying the FFT response.
     OutpatientOutcomePromEq5d5l:
       type: object
       properties:
@@ -4492,6 +5294,26 @@ components:
       description: 'EQ-5D-5L PROM responses (before and after treatment): five dimensions (1-5) and VAS
         (0-100). © EuroQol Research Foundation; item wording paraphrased in the UI; production use requires
         a licence.'
+    OutpatientOutcomePromEq5d5lCreate:
+      type: object
+      description: Writable fields to create or replace a OutpatientOutcomePromEq5d5l (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        outpatientOutcomeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+      required:
+      - outpatientOutcomeId
+    OutpatientOutcomePromEq5d5lPatch:
+      type: object
+      description: Partial merge-patch fields for a OutpatientOutcomePromEq5d5l (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        outpatientOutcomeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
     OutpatientOutcomePromGrc:
       type: object
       properties:
@@ -4534,6 +5356,59 @@ components:
       - selfRatedHealth
       description: Global Rating of Change (7-point -3..+3) and self-rated health (5-level) PROM responses.
         Unlicensed, public-domain instruments.
+    OutpatientOutcomePromGrcCreate:
+      type: object
+      description: Writable fields to create or replace a OutpatientOutcomePromGrc (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        outpatientOutcomeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        globalRatingOfChange:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'GRC 7-point Likert: -3 much worse, 0 unchanged, +3 much better.'
+        selfRatedHealth:
+          type: string
+          enum:
+          - excellent
+          - very_good
+          - good
+          - fair
+          - poor
+          - ''
+          description: 'Self-rated health: excellent, very_good, good, fair, poor, or empty.'
+      required:
+      - outpatientOutcomeId
+      - selfRatedHealth
+    OutpatientOutcomePromGrcPatch:
+      type: object
+      description: Partial merge-patch fields for a OutpatientOutcomePromGrc (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        outpatientOutcomeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        globalRatingOfChange:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'GRC 7-point Likert: -3 much worse, 0 unchanged, +3 much better.'
+        selfRatedHealth:
+          type: string
+          enum:
+          - excellent
+          - very_good
+          - good
+          - fair
+          - poor
+          - ''
+          description: 'Self-rated health: excellent, very_good, good, fair, poor, or empty.'
     OutpatientOutcomePromPromis:
       type: object
       properties:
@@ -4560,6 +5435,26 @@ components:
       description: PROMIS Global Health Short Form v1.2 responses (10 items) and derived GPH/GMH T-scores.
         Public domain (NIH-funded). Scaffold uses linear approximation; production use requires official
         IRT calibration tables.
+    OutpatientOutcomePromPromisCreate:
+      type: object
+      description: Writable fields to create or replace a OutpatientOutcomePromPromis (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        outpatientOutcomeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+      required:
+      - outpatientOutcomeId
+    OutpatientOutcomePromPromisPatch:
+      type: object
+      description: Partial merge-patch fields for a OutpatientOutcomePromPromis (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        outpatientOutcomeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
     OutpatientOutcomeSignoff:
       type: object
       properties:
@@ -4606,6 +5501,68 @@ components:
       - reportingClinicianName
       - reportingClinicianRole
       description: 'Reporting clinician sign-off: who completed the report and when.'
+    OutpatientOutcomeSignoffCreate:
+      type: object
+      description: Writable fields to create or replace a OutpatientOutcomeSignoff (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        outpatientOutcomeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        reportingClinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the clinician who signed off; null if not linked.
+        reportingClinicianName:
+          type: string
+          maxLength: 255
+          description: Typed name of the reporting clinician (redundant with clinician.name for audit).
+        reportingClinicianRole:
+          type: string
+          maxLength: 100
+          description: Role of the reporting clinician at time of sign-off.
+        signedOffAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of sign-off; null when the report is still a draft.
+      required:
+      - outpatientOutcomeId
+      - reportingClinicianName
+      - reportingClinicianRole
+    OutpatientOutcomeSignoffPatch:
+      type: object
+      description: Partial merge-patch fields for a OutpatientOutcomeSignoff (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        outpatientOutcomeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        reportingClinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the clinician who signed off; null if not linked.
+        reportingClinicianName:
+          type: string
+          maxLength: 255
+          description: Typed name of the reporting clinician (redundant with clinician.name for audit).
+        reportingClinicianRole:
+          type: string
+          maxLength: 100
+          description: Role of the reporting clinician at time of sign-off.
+        signedOffAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of sign-off; null when the report is still a draft.
     Patient:
       type: object
       properties:
@@ -4709,6 +5666,182 @@ components:
       - familyName
       - birthDate
       description: Patient
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        givenName:
+          type: string
+          maxLength: 255
+          description: Given name or names. Blank if not recorded, or if the person has only one name.
+        familyName:
+          type: string
+          maxLength: 255
+          description: Family name, or the whole name if the person has only one name.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        waistAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio
+            (WHR).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating waist-height ratio (WHR).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight as kg.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement.
+        waistHeightRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist-height ratio (WHR) measurement.
+        vo2Max:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: VO2 max measurement.
+      required:
+      - givenName
+      - familyName
+      - birthDate
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        givenName:
+          type: string
+          maxLength: 255
+          description: Given name or names. Blank if not recorded, or if the person has only one name.
+        familyName:
+          type: string
+          maxLength: 255
+          description: Family name, or the whole name if the person has only one name.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        waistAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio
+            (WHR).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating waist-height ratio (WHR).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight as kg.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement.
+        waistHeightRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist-height ratio (WHR) measurement.
+        vo2Max:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: VO2 max measurement.
     Problem:
       type: object
       description: RFC 9457 problem details

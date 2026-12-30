@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/BowelCancerScreeningFitGradeRule"
+              $ref: "#/components/schemas/BowelCancerScreeningFitGradeRuleCreate"
       responses:
         "200":
           description: The newly created BowelCancerScreeningFitGradeRule
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/BowelCancerScreeningFitGradeRule"
+              $ref: "#/components/schemas/BowelCancerScreeningFitGradeRulePatch"
       responses:
         "200":
           description: The updated BowelCancerScreeningFitGradeRule
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/BowelCancerScreeningFitGradeRule"
+              $ref: "#/components/schemas/BowelCancerScreeningFitGradeRuleCreate"
       responses:
         "200":
           description: The updated BowelCancerScreeningFitGradeRule
@@ -345,3 +345,69 @@ components:
         - category
         - description
       description: "Audit trail of every classification rule that fired during grading: pathway stage, category, and description."
+    BowelCancerScreeningFitGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a BowelCancerScreeningFitGradeRule (server-managed id, created_at, and updated_at omitted).
+      properties:
+        bowel_cancer_screening_fit_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-FIT-RESULT-POSITIVE-01).
+        stage:
+          type: string
+          enum:
+            - kit-return
+            - adequacy
+            - fit-result
+            - symptom
+            - completeness
+            - ""
+          description: "Pathway stage the rule concerns: kit-return, adequacy, fit-result, symptom, or completeness."
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. gate, classification, conditional-requirement).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+        - bowel_cancer_screening_fit_grade_id
+        - rule_id
+        - stage
+        - category
+        - description
+    BowelCancerScreeningFitGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a BowelCancerScreeningFitGradeRule (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        bowel_cancer_screening_fit_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-FIT-RESULT-POSITIVE-01).
+        stage:
+          type: string
+          enum:
+            - kit-return
+            - adequacy
+            - fit-result
+            - symptom
+            - completeness
+            - ""
+          description: "Pathway stage the rule concerns: kit-return, adequacy, fit-result, symptom, or completeness."
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. gate, classification, conditional-requirement).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.

@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicalInformationFormForAirTravelGrade"
+              $ref: "#/components/schemas/MedicalInformationFormForAirTravelGradeCreate"
       responses:
         "200":
           description: The newly created MedicalInformationFormForAirTravelGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicalInformationFormForAirTravelGrade"
+              $ref: "#/components/schemas/MedicalInformationFormForAirTravelGradePatch"
       responses:
         "200":
           description: The updated MedicalInformationFormForAirTravelGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicalInformationFormForAirTravelGrade"
+              $ref: "#/components/schemas/MedicalInformationFormForAirTravelGradeCreate"
       responses:
         "200":
           description: The updated MedicalInformationFormForAirTravelGrade
@@ -366,3 +366,109 @@ components:
         - physician_notes
         - graded_at
       description: Computed and signed-off MEDIF result. Stores both the engine-computed fitness-to-fly band and the physician-final band with an override reason.
+    MedicalInformationFormForAirTravelGradeCreate:
+      type: object
+      description: Writable fields to create or replace a MedicalInformationFormForAirTravelGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        medical_information_form_for_air_travel_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent MEDIF assessment (unique, 1:1).
+        computed_fitness_band:
+          type: string
+          enum:
+            - fit
+            - fit-with-conditions
+            - requires-review
+            - unfit-to-fly
+            - ""
+          description: Fitness-to-fly band computed by the engine.
+        final_fitness_band:
+          type: string
+          enum:
+            - fit
+            - fit-with-conditions
+            - requires-review
+            - unfit-to-fly
+            - ""
+          description: Fitness-to-fly band signed off by the attending physician.
+        override_reason:
+          type: string
+          maxLength: 500
+          description: Reason the physician set final differently from computed (mandatory when they differ).
+        desk_recommendation:
+          type: string
+          maxLength: 500
+          description: Recommendation for the airline medical desk (free text).
+        physician_notes:
+          type: string
+          description: Free-text physician summary notes.
+        valid_until:
+          type: [string, 'null']
+          format: date
+          description: Date the MEDIF expires.
+        signed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp of physician electronic signature.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
+      required:
+        - medical_information_form_for_air_travel_id
+        - computed_fitness_band
+        - final_fitness_band
+        - override_reason
+        - desk_recommendation
+        - physician_notes
+        - graded_at
+    MedicalInformationFormForAirTravelGradePatch:
+      type: object
+      description: Partial merge-patch fields for a MedicalInformationFormForAirTravelGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        medical_information_form_for_air_travel_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent MEDIF assessment (unique, 1:1).
+        computed_fitness_band:
+          type: string
+          enum:
+            - fit
+            - fit-with-conditions
+            - requires-review
+            - unfit-to-fly
+            - ""
+          description: Fitness-to-fly band computed by the engine.
+        final_fitness_band:
+          type: string
+          enum:
+            - fit
+            - fit-with-conditions
+            - requires-review
+            - unfit-to-fly
+            - ""
+          description: Fitness-to-fly band signed off by the attending physician.
+        override_reason:
+          type: string
+          maxLength: 500
+          description: Reason the physician set final differently from computed (mandatory when they differ).
+        desk_recommendation:
+          type: string
+          maxLength: 500
+          description: Recommendation for the airline medical desk (free text).
+        physician_notes:
+          type: string
+          description: Free-text physician summary notes.
+        valid_until:
+          type: [string, 'null']
+          format: date
+          description: Date the MEDIF expires.
+        signed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp of physician electronic signature.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.

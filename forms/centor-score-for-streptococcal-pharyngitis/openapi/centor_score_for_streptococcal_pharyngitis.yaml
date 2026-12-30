@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CentorScoreForStreptococcalPharyngitis"
+              $ref: "#/components/schemas/CentorScoreForStreptococcalPharyngitisCreate"
       responses:
         "200":
           description: The newly created CentorScoreForStreptococcalPharyngitis
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CentorScoreForStreptococcalPharyngitis"
+              $ref: "#/components/schemas/CentorScoreForStreptococcalPharyngitisPatch"
       responses:
         "200":
           description: The updated CentorScoreForStreptococcalPharyngitis
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CentorScoreForStreptococcalPharyngitis"
+              $ref: "#/components/schemas/CentorScoreForStreptococcalPharyngitisCreate"
       responses:
         "200":
           description: The updated CentorScoreForStreptococcalPharyngitis
@@ -452,3 +452,272 @@ components:
         - unilateral_neck_swelling
         - clinical_note
       description: "Main Centor score assessment record: assessment context, patient identification, the four Centor criterion inputs, the optional measured temperature, the patient age driving the McIsaac modifier, and the airway / quinsy red-flag inputs."
+    CentorScoreForStreptococcalPharyngitisCreate:
+      type: object
+      description: Writable fields to create or replace a CentorScoreForStreptococcalPharyngitis (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being assessed (delete restricted).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the assessing clinician (optional; delete restricted).
+        clinician_name:
+          type: string
+          maxLength: 255
+          description: Name of the assessing clinician as recorded on the assessment.
+        clinician_role:
+          type: string
+          enum:
+            - gp
+            - nurse-practitioner
+            - pharmacist
+            - other
+            - ""
+          description: "Role of the assessing clinician: gp, nurse-practitioner, pharmacist, or other."
+        assessed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time the assessment was performed.
+        care_setting:
+          type: string
+          enum:
+            - general-practice
+            - urgent-care
+            - pharmacy
+            - emergency-department
+            - other
+            - ""
+          description: "Care setting: general-practice, urgent-care, pharmacy, emergency-department, or other."
+        patient_identifier:
+          type: string
+          maxLength: 100
+          description: Local patient identifier as recorded on the assessment.
+        age_years:
+          type: [integer, 'null']
+          format: int32
+          description: Patient age in whole years; drives the McIsaac age modifier (+1 ages 3-14, 0 ages 15-44, -1 ages 45+). Null raises a data-completeness flag and applies a modifier of 0.
+        sex:
+          type: string
+          enum:
+            - female
+            - male
+            - intersex
+            - unknown
+            - ""
+          description: "Patient sex recorded for the assessment: female, male, intersex, or unknown."
+        tonsillar_exudate:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Centor criterion 1 — tonsillar exudate or swelling present: yes scores 1 point."
+        tender_anterior_cervical_nodes:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Centor criterion 2 — tender anterior cervical lymphadenopathy present: yes scores 1 point."
+        fever_over_38:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Centor criterion 3 — temperature > 38 C or a history of fever: yes scores 1 point (also set when measured_temperature_celsius exceeds 38)."
+        measured_temperature_celsius:
+          type: [number, 'null']
+          format: double
+          description: Optional measured temperature in degrees Celsius; a value above 38.0 sets the fever criterion.
+        absence_of_cough:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Centor criterion 4 — cough absent: yes (cough absent) scores 1 point."
+        stridor_or_breathing_difficulty:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Red-flag input — stridor or difficulty breathing (airway compromise): yes."
+        drooling_or_cannot_swallow:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Red-flag input — drooling or inability to swallow (airway / peritonsillar abscess): yes."
+        trismus:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Red-flag input — trismus (peritonsillar abscess / quinsy): yes."
+        muffled_voice:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Red-flag input — muffled (\"hot potato\") voice (peritonsillar abscess / quinsy): yes."
+        unilateral_neck_swelling:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Red-flag input — unilateral neck swelling (peritonsillar abscess / quinsy): yes."
+        clinical_note:
+          type: string
+          description: Free-text clinical note recorded with the assessment.
+      required:
+        - patient_id
+        - clinician_name
+        - clinician_role
+        - care_setting
+        - patient_identifier
+        - sex
+        - tonsillar_exudate
+        - tender_anterior_cervical_nodes
+        - fever_over_38
+        - absence_of_cough
+        - stridor_or_breathing_difficulty
+        - drooling_or_cannot_swallow
+        - trismus
+        - muffled_voice
+        - unilateral_neck_swelling
+        - clinical_note
+    CentorScoreForStreptococcalPharyngitisPatch:
+      type: object
+      description: Partial merge-patch fields for a CentorScoreForStreptococcalPharyngitis (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being assessed (delete restricted).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the assessing clinician (optional; delete restricted).
+        clinician_name:
+          type: string
+          maxLength: 255
+          description: Name of the assessing clinician as recorded on the assessment.
+        clinician_role:
+          type: string
+          enum:
+            - gp
+            - nurse-practitioner
+            - pharmacist
+            - other
+            - ""
+          description: "Role of the assessing clinician: gp, nurse-practitioner, pharmacist, or other."
+        assessed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time the assessment was performed.
+        care_setting:
+          type: string
+          enum:
+            - general-practice
+            - urgent-care
+            - pharmacy
+            - emergency-department
+            - other
+            - ""
+          description: "Care setting: general-practice, urgent-care, pharmacy, emergency-department, or other."
+        patient_identifier:
+          type: string
+          maxLength: 100
+          description: Local patient identifier as recorded on the assessment.
+        age_years:
+          type: [integer, 'null']
+          format: int32
+          description: Patient age in whole years; drives the McIsaac age modifier (+1 ages 3-14, 0 ages 15-44, -1 ages 45+). Null raises a data-completeness flag and applies a modifier of 0.
+        sex:
+          type: string
+          enum:
+            - female
+            - male
+            - intersex
+            - unknown
+            - ""
+          description: "Patient sex recorded for the assessment: female, male, intersex, or unknown."
+        tonsillar_exudate:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Centor criterion 1 — tonsillar exudate or swelling present: yes scores 1 point."
+        tender_anterior_cervical_nodes:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Centor criterion 2 — tender anterior cervical lymphadenopathy present: yes scores 1 point."
+        fever_over_38:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Centor criterion 3 — temperature > 38 C or a history of fever: yes scores 1 point (also set when measured_temperature_celsius exceeds 38)."
+        measured_temperature_celsius:
+          type: [number, 'null']
+          format: double
+          description: Optional measured temperature in degrees Celsius; a value above 38.0 sets the fever criterion.
+        absence_of_cough:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Centor criterion 4 — cough absent: yes (cough absent) scores 1 point."
+        stridor_or_breathing_difficulty:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Red-flag input — stridor or difficulty breathing (airway compromise): yes."
+        drooling_or_cannot_swallow:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Red-flag input — drooling or inability to swallow (airway / peritonsillar abscess): yes."
+        trismus:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Red-flag input — trismus (peritonsillar abscess / quinsy): yes."
+        muffled_voice:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Red-flag input — muffled (\"hot potato\") voice (peritonsillar abscess / quinsy): yes."
+        unilateral_neck_swelling:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Red-flag input — unilateral neck swelling (peritonsillar abscess / quinsy): yes."
+        clinical_note:
+          type: string
+          description: Free-text clinical note recorded with the assessment.

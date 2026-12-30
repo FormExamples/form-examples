@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Allergy'
+              $ref: '#/components/schemas/AllergyCreate'
       responses:
         '200':
           description: The newly created Allergy
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Allergy'
+              $ref: '#/components/schemas/AllergyPatch'
       responses:
         '200':
           description: The updated Allergy
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Allergy'
+              $ref: '#/components/schemas/AllergyCreate'
       responses:
         '200':
           description: The updated Allergy
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/DieticAssessmentGradeFlag'
+              $ref: '#/components/schemas/DieticAssessmentGradeFlagCreate'
       responses:
         '200':
           description: The newly created DieticAssessmentGradeFlag
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/DieticAssessmentGradeFlag'
+              $ref: '#/components/schemas/DieticAssessmentGradeFlagPatch'
       responses:
         '200':
           description: The updated DieticAssessmentGradeFlag
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/DieticAssessmentGradeFlag'
+              $ref: '#/components/schemas/DieticAssessmentGradeFlagCreate'
       responses:
         '200':
           description: The updated DieticAssessmentGradeFlag
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/DieticAssessmentGradeRule'
+              $ref: '#/components/schemas/DieticAssessmentGradeRuleCreate'
       responses:
         '200':
           description: The newly created DieticAssessmentGradeRule
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/DieticAssessmentGradeRule'
+              $ref: '#/components/schemas/DieticAssessmentGradeRulePatch'
       responses:
         '200':
           description: The updated DieticAssessmentGradeRule
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/DieticAssessmentGradeRule'
+              $ref: '#/components/schemas/DieticAssessmentGradeRuleCreate'
       responses:
         '200':
           description: The updated DieticAssessmentGradeRule
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/DieticAssessmentGrade'
+              $ref: '#/components/schemas/DieticAssessmentGradeCreate'
       responses:
         '200':
           description: The newly created DieticAssessmentGrade
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/DieticAssessmentGrade'
+              $ref: '#/components/schemas/DieticAssessmentGradePatch'
       responses:
         '200':
           description: The updated DieticAssessmentGrade
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/DieticAssessmentGrade'
+              $ref: '#/components/schemas/DieticAssessmentGradeCreate'
       responses:
         '200':
           description: The updated DieticAssessmentGrade
@@ -1113,7 +1113,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/DieticAssessment'
+              $ref: '#/components/schemas/DieticAssessmentCreate'
       responses:
         '200':
           description: The newly created DieticAssessment
@@ -1197,7 +1197,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/DieticAssessment'
+              $ref: '#/components/schemas/DieticAssessmentPatch'
       responses:
         '200':
           description: The updated DieticAssessment
@@ -1244,7 +1244,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/DieticAssessment'
+              $ref: '#/components/schemas/DieticAssessmentCreate'
       responses:
         '200':
           description: The updated DieticAssessment
@@ -1371,7 +1371,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Dietitian'
+              $ref: '#/components/schemas/DietitianCreate'
       responses:
         '200':
           description: The newly created Dietitian
@@ -1455,7 +1455,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Dietitian'
+              $ref: '#/components/schemas/DietitianPatch'
       responses:
         '200':
           description: The updated Dietitian
@@ -1502,7 +1502,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Dietitian'
+              $ref: '#/components/schemas/DietitianCreate'
       responses:
         '200':
           description: The updated Dietitian
@@ -1629,7 +1629,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Medication'
+              $ref: '#/components/schemas/MedicationCreate'
       responses:
         '200':
           description: The newly created Medication
@@ -1713,7 +1713,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Medication'
+              $ref: '#/components/schemas/MedicationPatch'
       responses:
         '200':
           description: The updated Medication
@@ -1760,7 +1760,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Medication'
+              $ref: '#/components/schemas/MedicationCreate'
       responses:
         '200':
           description: The updated Medication
@@ -1900,7 +1900,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PatientAllergy'
+              $ref: '#/components/schemas/PatientAllergyCreate'
       responses:
         '200':
           description: The newly created PatientAllergy
@@ -1984,7 +1984,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PatientAllergy'
+              $ref: '#/components/schemas/PatientAllergyPatch'
       responses:
         '200':
           description: The updated PatientAllergy
@@ -2031,7 +2031,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PatientAllergy'
+              $ref: '#/components/schemas/PatientAllergyCreate'
       responses:
         '200':
           description: The updated PatientAllergy
@@ -2158,7 +2158,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PatientMedication'
+              $ref: '#/components/schemas/PatientMedicationCreate'
       responses:
         '200':
           description: The newly created PatientMedication
@@ -2242,7 +2242,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PatientMedication'
+              $ref: '#/components/schemas/PatientMedicationPatch'
       responses:
         '200':
           description: The updated PatientMedication
@@ -2289,7 +2289,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PatientMedication'
+              $ref: '#/components/schemas/PatientMedicationCreate'
       responses:
         '200':
           description: The updated PatientMedication
@@ -2416,7 +2416,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -2500,7 +2500,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -2547,7 +2547,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -2662,6 +2662,75 @@ components:
       - kind
       - isRegulatedFoodAllergen
       description: Allergen that a patient may react to.
+    AllergyCreate:
+      type: object
+      description: Writable fields to create or replace a Allergy (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        scientificName:
+          type: string
+          description: Scientific name of the allergen, such as the binomial name of the source species.
+        europeanUnionName:
+          type: string
+          description: European Union name of the allergen, as used in European Union food-labelling law.
+        unitedStatesName:
+          type: string
+          description: United States name of the allergen, as used in United States food-labelling law.
+        cosmeticName:
+          type: string
+          description: Cosmetic-ingredient name of the allergen, where the allergen also appears in cosmetics.
+        kind:
+          type: string
+          enum:
+          - food
+          - medication
+          - environmental
+          - contact
+          - other
+          - ''
+          description: Kind of allergen, such as food, medication, environmental, or contact.
+        isRegulatedFoodAllergen:
+          type: boolean
+          description: Whether the allergen is one that food law requires to be declared, such as the
+            fourteen regulated allergens in the United Kingdom and the European Union.
+      required:
+      - scientificName
+      - europeanUnionName
+      - unitedStatesName
+      - cosmeticName
+      - kind
+      - isRegulatedFoodAllergen
+    AllergyPatch:
+      type: object
+      description: Partial merge-patch fields for a Allergy (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        scientificName:
+          type: string
+          description: Scientific name of the allergen, such as the binomial name of the source species.
+        europeanUnionName:
+          type: string
+          description: European Union name of the allergen, as used in European Union food-labelling law.
+        unitedStatesName:
+          type: string
+          description: United States name of the allergen, as used in United States food-labelling law.
+        cosmeticName:
+          type: string
+          description: Cosmetic-ingredient name of the allergen, where the allergen also appears in cosmetics.
+        kind:
+          type: string
+          enum:
+          - food
+          - medication
+          - environmental
+          - contact
+          - other
+          - ''
+          description: Kind of allergen, such as food, medication, environmental, or contact.
+        isRegulatedFoodAllergen:
+          type: boolean
+          description: Whether the allergen is one that food law requires to be declared, such as the
+            fourteen regulated allergens in the United Kingdom and the European Union.
     DieticAssessment:
       type: object
       properties:
@@ -4578,6 +4647,1907 @@ components:
       description: 'Dietetic assessment: the payload of the 16-step single-page wizard, covering medical
         history, medication and supplements, dietary recall, lifestyle and food environment, and physical
         measurements.'
+    DieticAssessmentCreate:
+      type: object
+      description: Writable fields to create or replace a DieticAssessment (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient table.
+        dietitianId:
+          type: string
+          format: uuid
+          description: Foreign key to the dietitian table, i.e. the registered practitioner conducting
+            the assessment.
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - reviewed
+          - urgent
+          description: 'Workflow status of the assessment: draft, submitted, reviewed, or urgent.'
+        assessmentDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the assessment was conducted.
+        assessmentTime:
+          type:
+          - string
+          - 'null'
+          format: time
+          description: Time the assessment was conducted.
+        siteName:
+          type: string
+          maxLength: 255
+          description: Site where the assessment was conducted, such as the hospital, clinic, or care
+            home.
+        serviceName:
+          type: string
+          maxLength: 255
+          description: Dietetic service conducting the assessment, such as the acute dietetics team or
+            the community nutrition service.
+        setting:
+          type: string
+          enum:
+          - outpatient-clinic
+          - inpatient-ward
+          - community
+          - home-visit
+          - general-practice
+          - care-home
+          - telephone
+          - video
+          - ''
+          description: Setting of the appointment, such as outpatient clinic, inpatient ward, home visit,
+            or video consultation.
+        appointmentType:
+          type: string
+          enum:
+          - initial
+          - review
+          - specialist-programme
+          - discharge
+          - ''
+          description: Type of appointment, where an initial appointment typically runs 45 to 60 minutes
+            and a specialist programme up to 90 minutes.
+        plannedDurationMinutes:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Planned appointment duration in minutes, such as 45 to 60 for an initial general
+            clinical or outpatient visit.
+        interpreterRequired:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether an interpreter is required for the consultation.
+        interpreterLanguage:
+          type: string
+          maxLength: 100
+          description: Language the interpreter is required for.
+        referralSource:
+          type: string
+          enum:
+          - general-practitioner
+          - hospital-consultant
+          - ward-team
+          - nurse
+          - self-referral
+          - care-home
+          - social-care
+          - speech-and-language-therapy
+          - other
+          - ''
+          description: Who referred the patient to the dietetic service.
+        referralDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the referral was made.
+        referralReason:
+          type: string
+          maxLength: 500
+          description: Reason for referral, as stated by the referrer.
+        primaryCondition:
+          type: string
+          maxLength: 255
+          description: Primary presenting condition that the dietetic assessment addresses.
+        consentToRecord:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient consented to the assessment being recorded.
+        accompaniedBy:
+          type: string
+          maxLength: 255
+          description: Who accompanied the patient to the appointment, such as a relative, carer, or advocate.
+        conditionDiabetes:
+          type: string
+          enum:
+          - none
+          - type-1
+          - type-2
+          - gestational
+          - other
+          - ''
+          description: Diabetes diagnosis and type, because carbohydrate and energy advice differs by
+            type.
+        conditionCoeliac:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has coeliac disease, which requires a strict gluten-free diet
+            and satisfies the GLIM reduced-assimilation etiologic criterion.
+        conditionInflammatoryBowelDisease:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has inflammatory bowel disease, i.e. Crohn disease or ulcerative
+            colitis.
+        conditionChronicKidneyDisease:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has chronic kidney disease, which constrains protein, potassium,
+            and phosphate advice.
+        conditionLiverDisease:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has liver disease, which changes protein and sodium targets
+            and can mask weight loss behind ascites.
+        conditionCancer:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has a cancer diagnosis, which satisfies the GLIM inflammation
+            and disease burden etiologic criterion.
+        conditionCardiovascularDisease:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has cardiovascular disease.
+        conditionRespiratoryDisease:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has respiratory disease such as chronic obstructive pulmonary
+            disease, which raises energy expenditure.
+        conditionStroke:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has had a stroke, which commonly brings dysphagia and feeding
+            dependence.
+        conditionDementia:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has dementia, which affects appetite, capacity, and the ability
+            to self-feed.
+        conditionEatingDisorder:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has a diagnosed eating disorder, which fires the disordered-eating-concern
+            safety flag.
+        conditionOther:
+          type: string
+          maxLength: 500
+          description: Any other diagnosed condition relevant to the nutritional assessment.
+        recentSurgery:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has had recent surgery.
+        recentSurgeryType:
+          type: string
+          maxLength: 255
+          description: Type of recent surgery.
+        recentSurgeryDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of the recent surgery.
+        gastrointestinalSurgery:
+          type: string
+          enum:
+          - none
+          - bariatric
+          - bowel-resection
+          - gastrectomy
+          - oesophagectomy
+          - whipple
+          - stoma-formation
+          - other
+          - ''
+          description: Any gastrointestinal surgery the patient has had, because resection, bypass, and
+            stoma formation each change absorption.
+        currentSymptoms:
+          type: string
+          description: Current symptoms the patient reports that bear on nutrition.
+        familyHistory:
+          type: string
+          description: Relevant family history, such as coeliac disease, diabetes, or inherited metabolic
+            disease.
+        pregnancyStatus:
+          type: string
+          enum:
+          - not-applicable
+          - not-pregnant
+          - pregnant
+          - breastfeeding
+          - prefer-not-to-say
+          - ''
+          description: Pregnancy and lactation status, because energy, protein, and micronutrient requirements
+            differ.
+        takesPrescriptionMedicines:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient takes prescription medicines.
+        takesOverTheCounterMedicines:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient takes over-the-counter medicines.
+        takesVitaminSupplements:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient takes vitamin supplements.
+        takesMineralSupplements:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient takes mineral supplements.
+        takesHerbalProducts:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient takes herbal or complementary products, which can interact
+            with prescribed medicines.
+        takesOralNutritionalSupplements:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient is already taking oral nutritional supplements.
+        oralNutritionalSupplementDetail:
+          type: string
+          maxLength: 500
+          description: Which oral nutritional supplements the patient takes, at what dose, and how well
+            they are tolerated.
+        enteralNutrition:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient is receiving enteral tube feeding.
+        enteralRoute:
+          type: string
+          enum:
+          - nasogastric
+          - nasojejunal
+          - gastrostomy
+          - jejunostomy
+          - other
+          - ''
+          description: Route of enteral feeding, such as nasogastric, gastrostomy, or jejunostomy.
+        enteralTubeProblem:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether there is a tube or tolerance problem, which fires the enteral-tube-complication
+            safety flag.
+        parenteralNutrition:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient is receiving parenteral nutrition.
+        drugNutrientInteraction:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a drug-nutrient interaction was identified during the medication review.
+        drugNutrientInteractionDetail:
+          type: string
+          maxLength: 500
+          description: Description of the drug-nutrient interaction identified.
+        medicationAdherence:
+          type: string
+          enum:
+          - full
+          - partial
+          - none
+          - unknown
+          - ''
+          description: Reported adherence to prescribed medicines and supplements.
+        medicationNotes:
+          type: string
+          description: Free-text notes from the medication and supplement review.
+        measurementMethod:
+          type: string
+          enum:
+          - measured
+          - self-reported
+          - estimated
+          - declined
+          - ''
+          description: 'How height and weight were obtained: measured, self-reported, estimated, or declined.
+            Declined is a first-class answer; the MUST body mass index component is then estimated from
+            mid-upper-arm circumference.'
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in cm, such as for calculating body mass index.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kg, such as for calculating body mass index and percentage weight loss.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index in kg per square metre, auto-computed from height and weight, and
+            scored as MUST step 1.
+        midUpperArmCircumferenceAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Mid-upper-arm circumference in cm. Below 23.5 suggests body mass index below 20;
+            above 32.0 suggests body mass index above 30. Used to estimate the MUST body mass index component
+            when weighing is declined or impractical.
+        calfCircumferenceAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Calf circumference in cm, supporting the GLIM reduced-muscle-mass phenotypic criterion.
+        waistAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference in cm, such as for assessing central adiposity.
+        usualWeightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: The patient's usual or pre-illness weight in kg, i.e. the baseline for percentage
+            weight loss.
+        weight3MonthsAgoAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kg three months ago, where known.
+        weight6MonthsAgoAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kg six months ago, i.e. the outer bound of the MUST weight-loss window.
+        weightLossPercent:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Percentage unplanned weight loss over the last three to six months, auto-computed,
+            and scored as MUST step 2.
+        weightLossIsIntentional:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the weight loss was intentional. Only unplanned loss scores in MUST, so
+            intentional loss is recorded but scored zero.
+        weightTrend:
+          type: string
+          enum:
+          - losing
+          - stable
+          - gaining
+          - fluctuating
+          - unknown
+          - ''
+          description: 'Direction of the weight trend: losing, stable, gaining, fluctuating, or unknown.'
+        clothesOrJewelleryLooser:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether clothes or jewellery have become looser, i.e. the MUST subjective criterion
+            used when no usual weight is available.
+        oedemaPresent:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether oedema is present, because fluid weight masks true weight loss.
+        oedemaAdjustmentKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight adjustment in kg subtracted for oedema before body mass index is computed.
+        ascitesPresent:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether ascites is present, because fluid weight masks true weight loss.
+        amputationPresent:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has an amputation, which changes the interpretation of weight
+            and body mass index.
+        amputationAdjustmentPercent:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Percentage of body weight attributed to the absent limb, used to interpret weight
+            and body mass index.
+        anthropometryNotes:
+          type: string
+          description: Free-text notes about the measurements, such as why weighing was declined.
+        bloodsSampleDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the blood sample was taken, so the report can say how current the biochemistry
+            is.
+        albuminGPerL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Serum albumin in g per litre. A marker of inflammation rather than of protein intake,
+            so it supports the GLIM inflammation criterion rather than diagnosing malnutrition.
+        cReactiveProteinMgPerL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: C-reactive protein in mg per litre, supporting the GLIM inflammation and disease
+            burden etiologic criterion.
+        haemoglobinGPerL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Haemoglobin in g per litre.
+        ferritinUgPerL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Ferritin in micrograms per litre, i.e. the iron store marker.
+        vitaminB12NgPerL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Vitamin B12 in nanograms per litre.
+        folateUgPerL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Serum folate in micrograms per litre.
+        vitaminDNmolPerL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: 25-hydroxyvitamin D in nmol per litre.
+        hba1cMmolPerMol:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Glycated haemoglobin in mmol per mol. Above 75 fires the uncontrolled-diabetes
+            safety flag.
+        sodiumMmolPerL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Serum sodium in mmol per litre.
+        potassiumMmolPerL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Serum potassium in mmol per litre. A low pre-feeding value is a NICE CG32 refeeding-syndrome
+            high-risk criterion.
+        magnesiumMmolPerL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Serum magnesium in mmol per litre. A low pre-feeding value is a NICE CG32 refeeding-syndrome
+            high-risk criterion.
+        phosphateMmolPerL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Serum phosphate in mmol per litre. A low pre-feeding value is a NICE CG32 refeeding-syndrome
+            high-risk criterion.
+        correctedCalciumMmolPerL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Albumin-corrected calcium in mmol per litre.
+        ureaMmolPerL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Serum urea in mmol per litre.
+        creatinineUmolPerL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Serum creatinine in micromol per litre.
+        egfrMlPerMin:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Estimated glomerular filtration rate in ml per minute per 1.73 square metres. Below
+            30 with a high-protein or high-potassium plan fires the renal-dietary-conflict safety flag.
+        alanineAminotransferaseUPerL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Alanine aminotransferase in units per litre.
+        bilirubinUmolPerL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Total bilirubin in micromol per litre.
+        totalCholesterolMmolPerL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Total cholesterol in mmol per litre.
+        triglyceridesMmolPerL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Triglycerides in mmol per litre.
+        biochemistryNotes:
+          type: string
+          description: Free-text notes about the biochemistry results.
+        subcutaneousFatLoss:
+          type: string
+          enum:
+          - none
+          - mild
+          - moderate
+          - severe
+          - ''
+          description: Severity of subcutaneous fat loss on physical examination, such as at the orbital,
+            triceps, and rib regions.
+        muscleWastingTemples:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether temporal muscle wasting is present on physical examination.
+        muscleWastingClavicles:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether clavicular muscle wasting is present on physical examination.
+        muscleWastingQuadriceps:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether quadriceps muscle wasting is present on physical examination.
+        muscleWastingSeverity:
+          type: string
+          enum:
+          - none
+          - mild
+          - moderate
+          - severe
+          - ''
+          description: Overall severity of muscle wasting, which satisfies the GLIM reduced-muscle-mass
+            phenotypic criterion when body-composition measurement is unavailable.
+        peripheralOedemaSeverity:
+          type: string
+          enum:
+          - none
+          - mild
+          - moderate
+          - severe
+          - ''
+          description: Severity of peripheral oedema on physical examination.
+        oralHealth:
+          type: string
+          enum:
+          - good
+          - fair
+          - poor
+          - ''
+          description: Overall oral health, because poor oral health limits what can be eaten.
+        dentition:
+          type: string
+          enum:
+          - good
+          - some-missing
+          - edentulous
+          - dentures-fitting
+          - dentures-loose
+          - ''
+          description: State of the dentition, including whether dentures fit, because chewing capacity
+            constrains texture.
+        chewingAbility:
+          type: string
+          enum:
+          - normal
+          - reduced
+          - unable
+          - ''
+          description: 'Ability to chew: normal, reduced, or unable.'
+        tongueAndMucosa:
+          type: string
+          enum:
+          - normal
+          - glossitis
+          - stomatitis
+          - angular-cheilitis
+          - oral-thrush
+          - dry
+          - other
+          - ''
+          description: Tongue and oral mucosa findings, such as glossitis or angular cheilitis, which
+            suggest micronutrient deficiency.
+        skinCondition:
+          type: string
+          enum:
+          - normal
+          - dry
+          - flaky
+          - poor-wound-healing
+          - bruising
+          - other
+          - ''
+          description: Skin findings relevant to nutrition, such as poor wound healing or easy bruising.
+        hairCondition:
+          type: string
+          enum:
+          - normal
+          - thin
+          - brittle
+          - easily-plucked
+          - other
+          - ''
+          description: Hair findings relevant to nutrition, such as thin or easily plucked hair.
+        nailCondition:
+          type: string
+          enum:
+          - normal
+          - brittle
+          - spoon-shaped
+          - ridged
+          - other
+          - ''
+          description: Nail findings relevant to nutrition, such as spoon-shaped nails suggesting iron
+            deficiency.
+        pressureUlcerPresent:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a pressure ulcer is present.
+        pressureUlcerCategory:
+          type: string
+          enum:
+          - '1'
+          - '2'
+          - '3'
+          - '4'
+          - unstageable
+          - ''
+          description: Pressure ulcer category, where category 2 or above fires the pressure-ulcer safety
+            flag and raises protein and energy requirements.
+        handGripStrengthKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Hand-grip strength in kg by dynamometer, compared against sex-adjusted cut-offs
+            to support the sarcopenia-risk safety flag.
+        physicalExamNotes:
+          type: string
+          description: Free-text notes from the nutrition-focused physical examination.
+        mealsPerDay:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of meals the patient eats in a typical day.
+        snacksPerDay:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of snacks the patient eats in a typical day.
+        recallBreakfast:
+          type: string
+          description: '24-hour recall: what the patient ate and drank at breakfast.'
+        recallMidMorning:
+          type: string
+          description: '24-hour recall: what the patient ate and drank mid-morning.'
+        recallLunch:
+          type: string
+          description: '24-hour recall: what the patient ate and drank at lunch.'
+        recallAfternoon:
+          type: string
+          description: '24-hour recall: what the patient ate and drank in the afternoon.'
+        recallDinner:
+          type: string
+          description: '24-hour recall: what the patient ate and drank at dinner.'
+        recallEvening:
+          type: string
+          description: '24-hour recall: what the patient ate and drank in the evening.'
+        portionSize:
+          type: string
+          enum:
+          - small
+          - medium
+          - large
+          - varies
+          - ''
+          description: Typical portion size the patient describes.
+        appetite:
+          type: string
+          enum:
+          - good
+          - fair
+          - poor
+          - absent
+          - ''
+          description: 'Overall appetite: good, fair, poor, or absent.'
+        appetiteScore010:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Appetite rated by the patient from 0 for none to 10 for normal.
+        proportionOfUsualIntakePercent:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Current intake as a percentage of the patient's usual intake. Below 50 fires the
+            inadequate-oral-intake safety flag and supports the GLIM reduced-intake etiologic criterion.
+        mealsOutPerWeek:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of meals eaten out per week.
+        takeawaysPerWeek:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of takeaway meals per week.
+        foodDiaryCompleted:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient completed a food diary before the appointment.
+        estimatedEnergyIntakeKcal:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Estimated current daily energy intake in kilocalories, from the recall or food
+            diary.
+        estimatedProteinIntakeG:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Estimated current daily protein intake in grams, from the recall or food diary.
+        eatsAlone:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient usually eats alone, which is associated with reduced intake
+            in older adults.
+        dietaryRecallNotes:
+          type: string
+          description: Free-text notes about the dietary recall.
+        fluidIntakeMlPerDay:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Usual daily fluid intake in ml.
+        fluidTypes:
+          type: string
+          maxLength: 500
+          description: Types of drink the patient consumes, such as water, tea, juice, or milk-based drinks.
+        caffeinatedDrinksPerDay:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of caffeinated drinks per day.
+        alcoholUnitsPerWeek:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Alcohol consumption in United Kingdom units per week. Above 14 fires the alcohol-excess
+            safety flag and is a NICE CG32 refeeding-risk criterion.
+        thickenedFluids:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient takes thickened fluids for dysphagia.
+        thickenedFluidsIddsiLevel:
+          type: string
+          enum:
+          - '0'
+          - '1'
+          - '2'
+          - '3'
+          - '4'
+          - ''
+          description: IDDSI drink level 0 to 4, where 0 is thin and 4 is extremely thick.
+        hydrationSigns:
+          type: string
+          enum:
+          - well-hydrated
+          - mild-dehydration
+          - moderate-dehydration
+          - severe-dehydration
+          - fluid-overload
+          - ''
+          description: Clinical hydration status observed, from well-hydrated through severe dehydration
+            to fluid overload.
+        fluidRestriction:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a fluid restriction is in place, such as for heart failure or dialysis.
+        fluidRestrictionMlPerDay:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Prescribed daily fluid restriction in ml.
+        hydrationNotes:
+          type: string
+          description: Free-text notes about fluid intake and hydration.
+        hasFoodAllergy:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has any food allergy.
+        hasFoodIntolerance:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has any food intolerance.
+        foodsAvoided:
+          type: string
+          description: Foods the patient avoids, whatever the reason.
+        avoidanceReason:
+          type: string
+          enum:
+          - allergy
+          - intolerance
+          - medical-advice
+          - religious
+          - cultural
+          - ethical
+          - dislike
+          - cost
+          - other
+          - ''
+          description: Why the patient avoids those foods, because allergy, medical advice, cost, and
+            preference lead to different dietetic responses.
+        dislikes:
+          type: string
+          description: Foods the patient dislikes, which constrain what a care plan can realistically
+            suggest.
+        therapeuticDiet:
+          type: string
+          enum:
+          - none
+          - gluten-free
+          - low-fodmap
+          - renal
+          - diabetic
+          - low-sodium
+          - low-potassium
+          - high-energy-high-protein
+          - ketogenic
+          - low-residue
+          - other
+          - ''
+          description: Any therapeutic diet already in place, such as gluten-free, renal, or low-FODMAP.
+        dietaryPattern:
+          type: string
+          enum:
+          - omnivore
+          - vegetarian
+          - vegan
+          - pescatarian
+          - halal
+          - kosher
+          - other
+          - ''
+          description: Overall dietary pattern, such as omnivore, vegetarian, vegan, halal, or kosher.
+        religiousOrCulturalRequirement:
+          type: string
+          maxLength: 500
+          description: Religious or cultural dietary requirements the care plan must respect.
+        fastingPractice:
+          type: string
+          maxLength: 500
+          description: Fasting practices the patient observes, such as Ramadan, which change the timing
+            of intake.
+        textureModifiedDiet:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient is on a texture-modified diet.
+        textureModifiedIddsiLevel:
+          type: string
+          enum:
+          - '3'
+          - '4'
+          - '5'
+          - '6'
+          - '7'
+          - ''
+          description: IDDSI food level 3 to 7, where 3 is liquidised and 7 is regular.
+        preferencesNotes:
+          type: string
+          description: Free-text notes about preferences, allergies, and cultural requirements.
+        appetiteChange:
+          type: string
+          enum:
+          - none
+          - increased
+          - decreased
+          - ''
+          description: Whether appetite has changed recently, and in which direction.
+        earlySatiety:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient feels full soon after starting to eat.
+        nausea:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has nausea.
+        vomiting:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient is vomiting.
+        dysphagia:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has difficulty swallowing. Recorded dysphagia without a speech-and-language-therapy
+            assessment fires the dysphagia-aspiration-risk safety flag.
+        dysphagiaScreenOutcome:
+          type: string
+          enum:
+          - pass
+          - fail
+          - not-done
+          - ''
+          description: 'Outcome of the swallow screen: pass, fail, or not done.'
+        speechAndLanguageTherapy:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether speech and language therapy is involved in the patient's care.
+        reflux:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has gastro-oesophageal reflux.
+        abdominalPain:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has abdominal pain.
+        bloating:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has bloating.
+        bowelFrequencyPerWeek:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of bowel movements per week.
+        bristolStoolType:
+          type: string
+          enum:
+          - '1'
+          - '2'
+          - '3'
+          - '4'
+          - '5'
+          - '6'
+          - '7'
+          - ''
+          description: Bristol Stool Form Scale type 1 to 7, where 1 to 2 suggests constipation and 6
+            to 7 suggests diarrhoea.
+        constipation:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has constipation.
+        diarrhoea:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has diarrhoea.
+        stomaPresent:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has a stoma or enterocutaneous fistula.
+        stomaOutputMlPerDay:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Stoma or fistula output in ml per day, where a high output impairs absorption and
+            fluid balance.
+        malabsorptionSigns:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether signs of malabsorption are present, such as steatorrhoea, which satisfies
+            the GLIM reduced-assimilation etiologic criterion.
+        gastrointestinalNotes:
+          type: string
+          description: Free-text notes about gastrointestinal and swallowing findings.
+        livingSituation:
+          type: string
+          enum:
+          - alone
+          - with-partner
+          - with-family
+          - shared-house
+          - care-home
+          - supported-living
+          - homeless
+          - other
+          - ''
+          description: The patient's living situation, because it determines who provides food.
+        whoShops:
+          type: string
+          enum:
+          - patient
+          - family
+          - carer
+          - delivery
+          - other
+          - ''
+          description: Who does the food shopping.
+        whoCooks:
+          type: string
+          enum:
+          - patient
+          - family
+          - carer
+          - meal-service
+          - other
+          - ''
+          description: Who prepares the meals.
+        cookingSkills:
+          type: string
+          enum:
+          - confident
+          - basic
+          - limited
+          - none
+          - ''
+          description: The patient's cooking skills, because a care plan must be achievable with them.
+        cookingConfidence010:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: The patient's confidence in cooking, from 0 for none to 10 for fully confident.
+        hasCooker:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has a working cooker.
+        hasFridge:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has a working fridge.
+        hasFreezer:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has a working freezer.
+        hasMicrowave:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has a working microwave.
+        foodBudgetPerWeek:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weekly food budget in the local currency, because a care plan must be affordable.
+        worriedFoodWouldRunOut:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient worried that food would run out before there was money to buy
+            more, i.e. the first food-insecurity screening question.
+        skippedMealsForMoney:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient skipped meals because there was not enough money for food,
+            i.e. the second food-insecurity screening question.
+        usesFoodBank:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient uses a food bank.
+        accessToShops:
+          type: string
+          enum:
+          - easy
+          - moderate
+          - difficult
+          - none
+          - ''
+          description: How easily the patient can reach food shops.
+        hasTransport:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has transport for food shopping.
+        workPattern:
+          type: string
+          enum:
+          - full-time
+          - part-time
+          - shift-work
+          - night-shift
+          - unemployed
+          - retired
+          - student
+          - carer
+          - unable-to-work
+          - ''
+          description: The patient's work pattern, because shift and night work disrupt meal timing.
+        mealSupport:
+          type: string
+          enum:
+          - none
+          - family
+          - care-worker
+          - meals-on-wheels
+          - day-centre
+          - care-home-catering
+          - other
+          - ''
+          description: What meal support the patient receives, such as family, a care worker, or meals
+            on wheels.
+        socialSupport:
+          type: string
+          enum:
+          - good
+          - some
+          - limited
+          - none
+          - ''
+          description: Level of social support available to the patient.
+        environmentNotes:
+          type: string
+          description: Free-text notes about lifestyle and food environment.
+        activityLevel:
+          type: string
+          enum:
+          - sedentary
+          - lightly-active
+          - moderately-active
+          - very-active
+          - ''
+          description: Overall physical activity level, which feeds the energy requirement estimate.
+        exerciseType:
+          type: string
+          maxLength: 255
+          description: Type of exercise the patient does.
+        exerciseMinutesPerWeek:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Minutes of exercise per week.
+        sedentaryHoursPerDay:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Hours per day spent sedentary.
+        mobility:
+          type: string
+          enum:
+          - independent
+          - walking-aid
+          - wheelchair
+          - bed-bound
+          - ''
+          description: Mobility status, from independent through walking aid and wheelchair to bed-bound.
+        fallsInLast12Months:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of falls in the last 12 months, which is the SARC-F falls component and
+            a sarcopenia indicator.
+        sarcfStrength:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'SARC-F component: difficulty lifting and carrying 4.5 kg, scored 0 for none, 1
+            for some, 2 for a lot or unable.'
+        sarcfWalking:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'SARC-F component: difficulty walking across a room, scored 0 for none, 1 for some,
+            2 for a lot, uses aids, or unable.'
+        sarcfRisingFromChair:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'SARC-F component: difficulty transferring from a chair or bed, scored 0 for none,
+            1 for some, 2 for a lot or unable without help.'
+        sarcfClimbingStairs:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'SARC-F component: difficulty climbing a flight of ten stairs, scored 0 for none,
+            1 for some, 2 for a lot or unable.'
+        sarcfFalls:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'SARC-F component: number of falls in the past year, scored 0 for none, 1 for one
+            to three, 2 for four or more.'
+        eatsIndependently:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient can eat and drink without assistance.
+        feedingAssistanceRequired:
+          type: string
+          enum:
+          - none
+          - prompting
+          - partial
+          - full
+          - ''
+          description: 'Level of feeding assistance required: none, prompting, partial, or full.'
+        functionNotes:
+          type: string
+          description: Free-text notes about physical activity and function.
+        motivation010:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: The patient's motivation to change, from 0 for none to 10 for fully motivated.
+        stageOfChange:
+          type: string
+          enum:
+          - precontemplation
+          - contemplation
+          - preparation
+          - action
+          - maintenance
+          - relapse
+          - ''
+          description: Stage of change in the transtheoretical model, which sets how directive the intervention
+            should be.
+        selfEfficacy010:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: The patient's confidence in their ability to change, from 0 for none to 10 for
+            fully confident.
+        previousAttempts:
+          type: string
+          description: Previous dietary changes the patient has attempted, and what happened.
+        barriers:
+          type: string
+          description: Barriers the patient identifies to making dietary changes.
+        scoffMakeYourselfSick:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'SCOFF question: do you make yourself sick because you feel uncomfortably full?'
+        scoffLostControl:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'SCOFF question: do you worry that you have lost control over how much you eat?'
+        scoffLostOneStone:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'SCOFF question: have you recently lost more than one stone, about 6 kg, in a three-month
+            period?'
+        scoffBelieveYourselfFat:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'SCOFF question: do you believe yourself to be fat when others say you are too
+            thin?'
+        scoffFoodDominates:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'SCOFF question: would you say that food dominates your life?'
+        mood:
+          type: string
+          enum:
+          - good
+          - low
+          - depressed
+          - variable
+          - ''
+          description: The patient's mood, because low mood reduces appetite and adherence.
+        anxiety:
+          type: string
+          enum:
+          - none
+          - mild
+          - moderate
+          - severe
+          - ''
+          description: The patient's anxiety level.
+        cognitiveImpairment:
+          type: string
+          enum:
+          - none
+          - mild
+          - moderate
+          - severe
+          - ''
+          description: Degree of cognitive impairment, which affects recall accuracy and the ability to
+            follow a plan.
+        capacityConcern:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether there is a concern about the patient's capacity to consent to or follow
+            the plan, which fires the capacity-concern safety flag.
+        safeguardingConcern:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether there is a safeguarding concern, such as self-neglect or malnutrition in
+            a care setting, which fires the safeguarding safety flag.
+        healthLiteracy:
+          type: string
+          enum:
+          - high
+          - moderate
+          - low
+          - ''
+          description: The patient's health literacy, which sets the reading level of the resources given.
+        preferredLearningStyle:
+          type: string
+          enum:
+          - verbal
+          - written
+          - visual
+          - demonstration
+          - digital
+          - ''
+          description: How the patient prefers to receive information, such as verbal, written, visual,
+            or by demonstration.
+        patientGoalInOwnWords:
+          type: string
+          description: The patient's own goal, recorded verbatim, so the care plan can be written against
+            what the patient actually wants.
+        acutelyIll:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient is acutely ill, i.e. the first half of the MUST step 3 acute
+            disease effect criterion.
+        noNutritionalIntakeOver5Days:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether there has been, or is likely to be, no nutritional intake for more than
+            five days, i.e. the second half of the MUST step 3 acute disease effect criterion.
+        daysOfNegligibleIntake:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of days of little or no nutritional intake, used for the NICE CG32 refeeding-syndrome
+            risk criteria.
+        nrs2002Score:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Nutritional Risk Screening 2002 total score, 0 to 7, where 3 or more indicates
+            nutritional risk in the acute inpatient setting.
+        energyRequirementKcal:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Estimated daily energy requirement in kilocalories, entered by the dietitian using
+            the equation named below.
+        proteinRequirementG:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Estimated daily protein requirement in grams, entered by the dietitian.
+        fluidRequirementMl:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Estimated daily fluid requirement in ml, entered by the dietitian.
+        requirementEquation:
+          type: string
+          enum:
+          - henry
+          - schofield
+          - harris-benedict
+          - mifflin-st-jeor
+          - kcal-per-kg
+          - indirect-calorimetry
+          - other
+          - ''
+          description: Which equation or method was used to estimate requirements, because local policy
+            governs the choice and the form does not compute it.
+        pesProblem:
+          type: string
+          maxLength: 500
+          description: PES statement problem, i.e. the nutrition and dietetic diagnosis.
+        pesEtiology:
+          type: string
+          maxLength: 500
+          description: PES statement etiology, i.e. what is causing the problem.
+        pesSignsSymptoms:
+          type: string
+          maxLength: 500
+          description: PES statement signs and symptoms, i.e. the evidence for the problem.
+        interventionType:
+          type: string
+          enum:
+          - dietary-counselling
+          - food-first-fortification
+          - oral-nutritional-supplements
+          - texture-modification
+          - enteral-nutrition
+          - parenteral-nutrition
+          - weight-management
+          - no-intervention
+          - other
+          - ''
+          description: Type of nutrition intervention chosen, from dietary counselling through food fortification
+            and oral nutritional supplements to enteral or parenteral nutrition.
+        prescribedSupplement:
+          type: string
+          maxLength: 255
+          description: Oral nutritional supplement prescribed, where one is prescribed.
+        prescribedSupplementDose:
+          type: string
+          maxLength: 255
+          description: Dose and frequency of the prescribed supplement.
+        textureModificationPlan:
+          type: string
+          maxLength: 255
+          description: Texture modification plan, stated in IDDSI levels where applicable.
+        goal1:
+          type: string
+          maxLength: 500
+          description: First SMART goal, with its target, measure, and review date.
+        goal2:
+          type: string
+          maxLength: 500
+          description: Second SMART goal, with its target, measure, and review date.
+        goal3:
+          type: string
+          maxLength: 500
+          description: Third SMART goal, with its target, measure, and review date.
+        educationProvided:
+          type: string
+          description: Education provided to the patient during the consultation.
+        resourcesGiven:
+          type: string
+          description: Written or digital resources given to the patient.
+        monitoringIndicators:
+          type: string
+          description: What will be monitored to evaluate the intervention, such as weight, intake, or
+            a biochemical marker.
+        reviewIntervalWeeks:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Interval in weeks until the next review.
+        reviewDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of the next planned review.
+        onwardReferral:
+          type: string
+          maxLength: 500
+          description: Onward referrals made, such as to speech and language therapy, the nutrition support
+            team, or social prescribing.
+        additionalNotes:
+          type: string
+          description: Any additional notes the dietitian records.
+      required:
+      - patientId
+      - dietitianId
+      - status
+      - siteName
+      - serviceName
+      - setting
+      - appointmentType
+      - interpreterRequired
+      - interpreterLanguage
+      - referralSource
+      - referralReason
+      - primaryCondition
+      - consentToRecord
+      - accompaniedBy
+      - conditionDiabetes
+      - conditionCoeliac
+      - conditionInflammatoryBowelDisease
+      - conditionChronicKidneyDisease
+      - conditionLiverDisease
+      - conditionCancer
+      - conditionCardiovascularDisease
+      - conditionRespiratoryDisease
+      - conditionStroke
+      - conditionDementia
+      - conditionEatingDisorder
+      - conditionOther
+      - recentSurgery
+      - recentSurgeryType
+      - gastrointestinalSurgery
+      - currentSymptoms
+      - familyHistory
+      - pregnancyStatus
+      - takesPrescriptionMedicines
+      - takesOverTheCounterMedicines
+      - takesVitaminSupplements
+      - takesMineralSupplements
+      - takesHerbalProducts
+      - takesOralNutritionalSupplements
+      - oralNutritionalSupplementDetail
+      - enteralNutrition
+      - enteralRoute
+      - enteralTubeProblem
+      - parenteralNutrition
+      - drugNutrientInteraction
+      - drugNutrientInteractionDetail
+      - medicationAdherence
+      - medicationNotes
+      - measurementMethod
+      - weightLossIsIntentional
+      - weightTrend
+      - clothesOrJewelleryLooser
+      - oedemaPresent
+      - ascitesPresent
+      - amputationPresent
+      - anthropometryNotes
+      - biochemistryNotes
+      - subcutaneousFatLoss
+      - muscleWastingTemples
+      - muscleWastingClavicles
+      - muscleWastingQuadriceps
+      - muscleWastingSeverity
+      - peripheralOedemaSeverity
+      - oralHealth
+      - dentition
+      - chewingAbility
+      - tongueAndMucosa
+      - skinCondition
+      - hairCondition
+      - nailCondition
+      - pressureUlcerPresent
+      - pressureUlcerCategory
+      - physicalExamNotes
+      - recallBreakfast
+      - recallMidMorning
+      - recallLunch
+      - recallAfternoon
+      - recallDinner
+      - recallEvening
+      - portionSize
+      - appetite
+      - foodDiaryCompleted
+      - eatsAlone
+      - dietaryRecallNotes
+      - fluidTypes
+      - thickenedFluids
+      - thickenedFluidsIddsiLevel
+      - hydrationSigns
+      - fluidRestriction
+      - hydrationNotes
+      - hasFoodAllergy
+      - hasFoodIntolerance
+      - foodsAvoided
+      - avoidanceReason
+      - dislikes
+      - therapeuticDiet
+      - dietaryPattern
+      - religiousOrCulturalRequirement
+      - fastingPractice
+      - textureModifiedDiet
+      - textureModifiedIddsiLevel
+      - preferencesNotes
+      - appetiteChange
+      - earlySatiety
+      - nausea
+      - vomiting
+      - dysphagia
+      - dysphagiaScreenOutcome
+      - speechAndLanguageTherapy
+      - reflux
+      - abdominalPain
+      - bloating
+      - bristolStoolType
+      - constipation
+      - diarrhoea
+      - stomaPresent
+      - malabsorptionSigns
+      - gastrointestinalNotes
+      - livingSituation
+      - whoShops
+      - whoCooks
+      - cookingSkills
+      - hasCooker
+      - hasFridge
+      - hasFreezer
+      - hasMicrowave
+      - worriedFoodWouldRunOut
+      - skippedMealsForMoney
+      - usesFoodBank
+      - accessToShops
+      - hasTransport
+      - workPattern
+      - mealSupport
+      - socialSupport
+      - environmentNotes
+      - activityLevel
+      - exerciseType
+      - mobility
+      - eatsIndependently
+      - feedingAssistanceRequired
+      - functionNotes
+      - stageOfChange
+      - previousAttempts
+      - barriers
+      - scoffMakeYourselfSick
+      - scoffLostControl
+      - scoffLostOneStone
+      - scoffBelieveYourselfFat
+      - scoffFoodDominates
+      - mood
+      - anxiety
+      - cognitiveImpairment
+      - capacityConcern
+      - safeguardingConcern
+      - healthLiteracy
+      - preferredLearningStyle
+      - patientGoalInOwnWords
+      - acutelyIll
+      - noNutritionalIntakeOver5Days
+      - requirementEquation
+      - pesProblem
+      - pesEtiology
+      - pesSignsSymptoms
+      - interventionType
+      - prescribedSupplement
+      - prescribedSupplementDose
+      - textureModificationPlan
+      - goal1
+      - goal2
+      - goal3
+      - educationProvided
+      - resourcesGiven
+      - monitoringIndicators
+      - onwardReferral
+      - additionalNotes
     DieticAssessmentGrade:
       type: object
       properties:
@@ -4782,6 +6752,196 @@ components:
       - gradedAt
       description: Computed and signed-off grading result for one dietetic assessment. Stores both the
         engine-computed values and the dietitian-final values with an override reason.
+    DieticAssessmentGradeCreate:
+      type: object
+      description: Writable fields to create or replace a DieticAssessmentGrade (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        dieticAssessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the dietic_assessment table, unique because grading is one-to-one
+            with the assessment.
+        mustBmiScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: MUST step 1 body mass index component, 0 to 2, where body mass index above 20.0
+            scores 0, 18.5 to 20.0 scores 1, and below 18.5 scores 2.
+        mustWeightLossScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: MUST step 2 unplanned weight loss component, 0 to 2, where loss below 5 percent
+            scores 0, 5 to 10 percent scores 1, and above 10 percent scores 2.
+        mustAcuteDiseaseScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: MUST step 3 acute disease effect component, 0 or 2, scoring 2 when the patient
+            is acutely ill and there has been or is likely to be no nutritional intake for more than 5
+            days.
+        mustScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: MUST total score, 0 to 6, being the sum of the three component scores.
+        computedMustRisk:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: MUST risk category computed by the engine, where 0 is low, 1 is medium, and 2 or
+            more is high.
+        finalMustRisk:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: MUST risk category signed off by the dietitian, which may equal or differ from
+            the computed value.
+        mustIsEstimated:
+          type: boolean
+          description: Whether the MUST score relies on an estimate, such as a mid-upper-arm circumference
+            fallback when weighing was declined, in which case the report states that the score is estimated.
+        glimPhenotypicCriteria:
+          type: string
+          maxLength: 500
+          description: GLIM phenotypic criteria met, as a comma-separated list of criterion identifiers
+            such as weight-loss, low-bmi, reduced-muscle-mass.
+        glimEtiologicCriteria:
+          type: string
+          maxLength: 500
+          description: GLIM etiologic criteria met, as a comma-separated list of criterion identifiers
+            such as reduced-intake, inflammation.
+        glimDiagnosis:
+          type: string
+          enum:
+          - none
+          - moderate
+          - severe
+          - ''
+          description: 'GLIM malnutrition diagnosis: none, moderate, or severe, requiring at least one
+            phenotypic criterion and at least one etiologic criterion.'
+        nrs2002Score:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Nutritional Risk Screening 2002 total score, 0 to 7, where 3 or more indicates
+            nutritional risk.
+        sarcfScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: SARC-F sarcopenia case-finding score, 0 to 10, where 4 or more indicates a risk
+            of sarcopenia.
+        scoffScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: SCOFF disordered-eating screening score, 0 to 5, where 2 or more warrants further
+            assessment.
+        refeedingRisk:
+          type: string
+          enum:
+          - none
+          - high
+          - highest
+          - ''
+          description: 'Refeeding-syndrome risk per NICE CG32: none, high, or highest.'
+        energyRequirementKcal:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Estimated daily energy requirement in kilocalories, as entered by the dietitian
+            using the equation named on the assessment.
+        proteinRequirementG:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Estimated daily protein requirement in grams, as entered by the dietitian.
+        computedCompositeRisk:
+          type: string
+          enum:
+          - low
+          - moderate
+          - high
+          - critical
+          - ''
+          description: 'Composite nutrition risk computed by the engine using the max-grade algorithm
+            across every instrument: low, moderate, high, or critical.'
+        finalCompositeRisk:
+          type: string
+          enum:
+          - low
+          - moderate
+          - high
+          - critical
+          - ''
+          description: Composite nutrition risk signed off by the dietitian, which may equal or differ
+            from the computed value.
+        overrideReason:
+          type: string
+          maxLength: 500
+          description: Reason the dietitian set a final value differently from the computed value, mandatory
+            when they differ.
+        recommendation:
+          type: string
+          enum:
+          - routine-care
+          - observe-and-rescreen
+          - dietetic-treatment-plan
+          - urgent-referral
+          - discharge
+          - ''
+          description: 'Overall recommendation: routine-care, observe-and-rescreen, dietetic-treatment-plan,
+            urgent-referral, or discharge.'
+        dietitianNotes:
+          type: string
+          description: Free-text dietitian summary notes.
+        signedByName:
+          type: string
+          maxLength: 255
+          description: Name of the registered dietitian who signed the assessment.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of the dietitian electronic signature.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
+      required:
+      - dieticAssessmentId
+      - computedMustRisk
+      - finalMustRisk
+      - mustIsEstimated
+      - glimPhenotypicCriteria
+      - glimEtiologicCriteria
+      - glimDiagnosis
+      - refeedingRisk
+      - computedCompositeRisk
+      - finalCompositeRisk
+      - overrideReason
+      - recommendation
+      - dietitianNotes
+      - signedByName
+      - gradedAt
     DieticAssessmentGradeFlag:
       type: object
       properties:
@@ -4862,6 +7022,305 @@ components:
       - suggestedAction
       description: Safety-critical flags that fire independently of the MUST score, with a priority and
         a suggested action for the dietetic or nutrition-support team.
+    DieticAssessmentGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a DieticAssessmentGradeFlag (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        dieticAssessmentGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent dietic_assessment_grade table.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier, such as F-REFEEDING-SYNDROME-RISK-001.
+        category:
+          type: string
+          enum:
+          - high-malnutrition-risk
+          - severe-underweight
+          - severe-weight-loss
+          - refeeding-syndrome-risk
+          - dysphagia-aspiration-risk
+          - inadequate-oral-intake
+          - micronutrient-deficiency
+          - electrolyte-derangement
+          - dehydration-risk
+          - food-insecurity
+          - disordered-eating-concern
+          - pressure-ulcer
+          - sarcopenia-risk
+          - uncontrolled-diabetes
+          - renal-dietary-conflict
+          - drug-nutrient-interaction
+          - allergy-anaphylaxis-risk
+          - enteral-tube-complication
+          - alcohol-excess
+          - pregnancy-lactation
+          - paediatric
+          - capacity-concern
+          - safeguarding
+          - other
+          - ''
+          description: Flag category, such as refeeding-syndrome-risk or dysphagia-aspiration-risk.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, or high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action, such as "check potassium, phosphate, and magnesium before
+            feeding".
+      required:
+      - dieticAssessmentGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    DieticAssessmentGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a DieticAssessmentGradeFlag (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        dieticAssessmentGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent dietic_assessment_grade table.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier, such as F-REFEEDING-SYNDROME-RISK-001.
+        category:
+          type: string
+          enum:
+          - high-malnutrition-risk
+          - severe-underweight
+          - severe-weight-loss
+          - refeeding-syndrome-risk
+          - dysphagia-aspiration-risk
+          - inadequate-oral-intake
+          - micronutrient-deficiency
+          - electrolyte-derangement
+          - dehydration-risk
+          - food-insecurity
+          - disordered-eating-concern
+          - pressure-ulcer
+          - sarcopenia-risk
+          - uncontrolled-diabetes
+          - renal-dietary-conflict
+          - drug-nutrient-interaction
+          - allergy-anaphylaxis-risk
+          - enteral-tube-complication
+          - alcohol-excess
+          - pregnancy-lactation
+          - paediatric
+          - capacity-concern
+          - safeguarding
+          - other
+          - ''
+          description: Flag category, such as refeeding-syndrome-risk or dysphagia-aspiration-risk.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, or high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action, such as "check potassium, phosphate, and magnesium before
+            feeding".
+    DieticAssessmentGradePatch:
+      type: object
+      description: Partial merge-patch fields for a DieticAssessmentGrade (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        dieticAssessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the dietic_assessment table, unique because grading is one-to-one
+            with the assessment.
+        mustBmiScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: MUST step 1 body mass index component, 0 to 2, where body mass index above 20.0
+            scores 0, 18.5 to 20.0 scores 1, and below 18.5 scores 2.
+        mustWeightLossScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: MUST step 2 unplanned weight loss component, 0 to 2, where loss below 5 percent
+            scores 0, 5 to 10 percent scores 1, and above 10 percent scores 2.
+        mustAcuteDiseaseScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: MUST step 3 acute disease effect component, 0 or 2, scoring 2 when the patient
+            is acutely ill and there has been or is likely to be no nutritional intake for more than 5
+            days.
+        mustScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: MUST total score, 0 to 6, being the sum of the three component scores.
+        computedMustRisk:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: MUST risk category computed by the engine, where 0 is low, 1 is medium, and 2 or
+            more is high.
+        finalMustRisk:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: MUST risk category signed off by the dietitian, which may equal or differ from
+            the computed value.
+        mustIsEstimated:
+          type: boolean
+          description: Whether the MUST score relies on an estimate, such as a mid-upper-arm circumference
+            fallback when weighing was declined, in which case the report states that the score is estimated.
+        glimPhenotypicCriteria:
+          type: string
+          maxLength: 500
+          description: GLIM phenotypic criteria met, as a comma-separated list of criterion identifiers
+            such as weight-loss, low-bmi, reduced-muscle-mass.
+        glimEtiologicCriteria:
+          type: string
+          maxLength: 500
+          description: GLIM etiologic criteria met, as a comma-separated list of criterion identifiers
+            such as reduced-intake, inflammation.
+        glimDiagnosis:
+          type: string
+          enum:
+          - none
+          - moderate
+          - severe
+          - ''
+          description: 'GLIM malnutrition diagnosis: none, moderate, or severe, requiring at least one
+            phenotypic criterion and at least one etiologic criterion.'
+        nrs2002Score:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Nutritional Risk Screening 2002 total score, 0 to 7, where 3 or more indicates
+            nutritional risk.
+        sarcfScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: SARC-F sarcopenia case-finding score, 0 to 10, where 4 or more indicates a risk
+            of sarcopenia.
+        scoffScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: SCOFF disordered-eating screening score, 0 to 5, where 2 or more warrants further
+            assessment.
+        refeedingRisk:
+          type: string
+          enum:
+          - none
+          - high
+          - highest
+          - ''
+          description: 'Refeeding-syndrome risk per NICE CG32: none, high, or highest.'
+        energyRequirementKcal:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Estimated daily energy requirement in kilocalories, as entered by the dietitian
+            using the equation named on the assessment.
+        proteinRequirementG:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Estimated daily protein requirement in grams, as entered by the dietitian.
+        computedCompositeRisk:
+          type: string
+          enum:
+          - low
+          - moderate
+          - high
+          - critical
+          - ''
+          description: 'Composite nutrition risk computed by the engine using the max-grade algorithm
+            across every instrument: low, moderate, high, or critical.'
+        finalCompositeRisk:
+          type: string
+          enum:
+          - low
+          - moderate
+          - high
+          - critical
+          - ''
+          description: Composite nutrition risk signed off by the dietitian, which may equal or differ
+            from the computed value.
+        overrideReason:
+          type: string
+          maxLength: 500
+          description: Reason the dietitian set a final value differently from the computed value, mandatory
+            when they differ.
+        recommendation:
+          type: string
+          enum:
+          - routine-care
+          - observe-and-rescreen
+          - dietetic-treatment-plan
+          - urgent-referral
+          - discharge
+          - ''
+          description: 'Overall recommendation: routine-care, observe-and-rescreen, dietetic-treatment-plan,
+            urgent-referral, or discharge.'
+        dietitianNotes:
+          type: string
+          description: Free-text dietitian summary notes.
+        signedByName:
+          type: string
+          maxLength: 255
+          description: Name of the registered dietitian who signed the assessment.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of the dietitian electronic signature.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
     DieticAssessmentGradeRule:
       type: object
       properties:
@@ -4933,6 +7392,1838 @@ components:
       - description
       description: Audit trail of every MUST, GLIM, NRS-2002, SARC-F, SCOFF, refeeding, or composite rule
         that fired for this assessment.
+    DieticAssessmentGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a DieticAssessmentGradeRule (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        dieticAssessmentGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent dietic_assessment_grade table.
+        ruleId:
+          type: string
+          maxLength: 30
+          description: Stable rule identifier, such as R-MUST-BMI-2 or R-GLIM-P-WL.
+        instrument:
+          type: string
+          enum:
+          - must
+          - glim
+          - nrs-2002
+          - sarcf
+          - scoff
+          - refeeding
+          - composite
+          description: 'Scoring instrument the rule belongs to: must, glim, nrs-2002, sarcf, scoff, refeeding,
+            or composite.'
+        component:
+          type: string
+          maxLength: 50
+          description: Instrument component the rule scores, such as bmi, weight-loss, or acute-disease
+            for MUST.
+        score:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Score contributed by this rule, where the instrument is numeric.
+        band:
+          type: string
+          maxLength: 20
+          description: Risk band contributed by this rule, such as low, moderate, high, or critical.
+        category:
+          type: string
+          maxLength: 50
+          description: Assessment domain the rule belongs to, such as anthropometry, weight history, or
+            acute illness.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - dieticAssessmentGradeId
+      - ruleId
+      - instrument
+      - component
+      - band
+      - category
+      - description
+    DieticAssessmentGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a DieticAssessmentGradeRule (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        dieticAssessmentGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent dietic_assessment_grade table.
+        ruleId:
+          type: string
+          maxLength: 30
+          description: Stable rule identifier, such as R-MUST-BMI-2 or R-GLIM-P-WL.
+        instrument:
+          type: string
+          enum:
+          - must
+          - glim
+          - nrs-2002
+          - sarcf
+          - scoff
+          - refeeding
+          - composite
+          description: 'Scoring instrument the rule belongs to: must, glim, nrs-2002, sarcf, scoff, refeeding,
+            or composite.'
+        component:
+          type: string
+          maxLength: 50
+          description: Instrument component the rule scores, such as bmi, weight-loss, or acute-disease
+            for MUST.
+        score:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Score contributed by this rule, where the instrument is numeric.
+        band:
+          type: string
+          maxLength: 20
+          description: Risk band contributed by this rule, such as low, moderate, high, or critical.
+        category:
+          type: string
+          maxLength: 50
+          description: Assessment domain the rule belongs to, such as anthropometry, weight history, or
+            acute illness.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    DieticAssessmentPatch:
+      type: object
+      description: Partial merge-patch fields for a DieticAssessment (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient table.
+        dietitianId:
+          type: string
+          format: uuid
+          description: Foreign key to the dietitian table, i.e. the registered practitioner conducting
+            the assessment.
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - reviewed
+          - urgent
+          description: 'Workflow status of the assessment: draft, submitted, reviewed, or urgent.'
+        assessmentDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the assessment was conducted.
+        assessmentTime:
+          type:
+          - string
+          - 'null'
+          format: time
+          description: Time the assessment was conducted.
+        siteName:
+          type: string
+          maxLength: 255
+          description: Site where the assessment was conducted, such as the hospital, clinic, or care
+            home.
+        serviceName:
+          type: string
+          maxLength: 255
+          description: Dietetic service conducting the assessment, such as the acute dietetics team or
+            the community nutrition service.
+        setting:
+          type: string
+          enum:
+          - outpatient-clinic
+          - inpatient-ward
+          - community
+          - home-visit
+          - general-practice
+          - care-home
+          - telephone
+          - video
+          - ''
+          description: Setting of the appointment, such as outpatient clinic, inpatient ward, home visit,
+            or video consultation.
+        appointmentType:
+          type: string
+          enum:
+          - initial
+          - review
+          - specialist-programme
+          - discharge
+          - ''
+          description: Type of appointment, where an initial appointment typically runs 45 to 60 minutes
+            and a specialist programme up to 90 minutes.
+        plannedDurationMinutes:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Planned appointment duration in minutes, such as 45 to 60 for an initial general
+            clinical or outpatient visit.
+        interpreterRequired:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether an interpreter is required for the consultation.
+        interpreterLanguage:
+          type: string
+          maxLength: 100
+          description: Language the interpreter is required for.
+        referralSource:
+          type: string
+          enum:
+          - general-practitioner
+          - hospital-consultant
+          - ward-team
+          - nurse
+          - self-referral
+          - care-home
+          - social-care
+          - speech-and-language-therapy
+          - other
+          - ''
+          description: Who referred the patient to the dietetic service.
+        referralDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the referral was made.
+        referralReason:
+          type: string
+          maxLength: 500
+          description: Reason for referral, as stated by the referrer.
+        primaryCondition:
+          type: string
+          maxLength: 255
+          description: Primary presenting condition that the dietetic assessment addresses.
+        consentToRecord:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient consented to the assessment being recorded.
+        accompaniedBy:
+          type: string
+          maxLength: 255
+          description: Who accompanied the patient to the appointment, such as a relative, carer, or advocate.
+        conditionDiabetes:
+          type: string
+          enum:
+          - none
+          - type-1
+          - type-2
+          - gestational
+          - other
+          - ''
+          description: Diabetes diagnosis and type, because carbohydrate and energy advice differs by
+            type.
+        conditionCoeliac:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has coeliac disease, which requires a strict gluten-free diet
+            and satisfies the GLIM reduced-assimilation etiologic criterion.
+        conditionInflammatoryBowelDisease:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has inflammatory bowel disease, i.e. Crohn disease or ulcerative
+            colitis.
+        conditionChronicKidneyDisease:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has chronic kidney disease, which constrains protein, potassium,
+            and phosphate advice.
+        conditionLiverDisease:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has liver disease, which changes protein and sodium targets
+            and can mask weight loss behind ascites.
+        conditionCancer:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has a cancer diagnosis, which satisfies the GLIM inflammation
+            and disease burden etiologic criterion.
+        conditionCardiovascularDisease:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has cardiovascular disease.
+        conditionRespiratoryDisease:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has respiratory disease such as chronic obstructive pulmonary
+            disease, which raises energy expenditure.
+        conditionStroke:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has had a stroke, which commonly brings dysphagia and feeding
+            dependence.
+        conditionDementia:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has dementia, which affects appetite, capacity, and the ability
+            to self-feed.
+        conditionEatingDisorder:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has a diagnosed eating disorder, which fires the disordered-eating-concern
+            safety flag.
+        conditionOther:
+          type: string
+          maxLength: 500
+          description: Any other diagnosed condition relevant to the nutritional assessment.
+        recentSurgery:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has had recent surgery.
+        recentSurgeryType:
+          type: string
+          maxLength: 255
+          description: Type of recent surgery.
+        recentSurgeryDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of the recent surgery.
+        gastrointestinalSurgery:
+          type: string
+          enum:
+          - none
+          - bariatric
+          - bowel-resection
+          - gastrectomy
+          - oesophagectomy
+          - whipple
+          - stoma-formation
+          - other
+          - ''
+          description: Any gastrointestinal surgery the patient has had, because resection, bypass, and
+            stoma formation each change absorption.
+        currentSymptoms:
+          type: string
+          description: Current symptoms the patient reports that bear on nutrition.
+        familyHistory:
+          type: string
+          description: Relevant family history, such as coeliac disease, diabetes, or inherited metabolic
+            disease.
+        pregnancyStatus:
+          type: string
+          enum:
+          - not-applicable
+          - not-pregnant
+          - pregnant
+          - breastfeeding
+          - prefer-not-to-say
+          - ''
+          description: Pregnancy and lactation status, because energy, protein, and micronutrient requirements
+            differ.
+        takesPrescriptionMedicines:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient takes prescription medicines.
+        takesOverTheCounterMedicines:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient takes over-the-counter medicines.
+        takesVitaminSupplements:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient takes vitamin supplements.
+        takesMineralSupplements:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient takes mineral supplements.
+        takesHerbalProducts:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient takes herbal or complementary products, which can interact
+            with prescribed medicines.
+        takesOralNutritionalSupplements:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient is already taking oral nutritional supplements.
+        oralNutritionalSupplementDetail:
+          type: string
+          maxLength: 500
+          description: Which oral nutritional supplements the patient takes, at what dose, and how well
+            they are tolerated.
+        enteralNutrition:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient is receiving enteral tube feeding.
+        enteralRoute:
+          type: string
+          enum:
+          - nasogastric
+          - nasojejunal
+          - gastrostomy
+          - jejunostomy
+          - other
+          - ''
+          description: Route of enteral feeding, such as nasogastric, gastrostomy, or jejunostomy.
+        enteralTubeProblem:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether there is a tube or tolerance problem, which fires the enteral-tube-complication
+            safety flag.
+        parenteralNutrition:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient is receiving parenteral nutrition.
+        drugNutrientInteraction:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a drug-nutrient interaction was identified during the medication review.
+        drugNutrientInteractionDetail:
+          type: string
+          maxLength: 500
+          description: Description of the drug-nutrient interaction identified.
+        medicationAdherence:
+          type: string
+          enum:
+          - full
+          - partial
+          - none
+          - unknown
+          - ''
+          description: Reported adherence to prescribed medicines and supplements.
+        medicationNotes:
+          type: string
+          description: Free-text notes from the medication and supplement review.
+        measurementMethod:
+          type: string
+          enum:
+          - measured
+          - self-reported
+          - estimated
+          - declined
+          - ''
+          description: 'How height and weight were obtained: measured, self-reported, estimated, or declined.
+            Declined is a first-class answer; the MUST body mass index component is then estimated from
+            mid-upper-arm circumference.'
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in cm, such as for calculating body mass index.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kg, such as for calculating body mass index and percentage weight loss.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index in kg per square metre, auto-computed from height and weight, and
+            scored as MUST step 1.
+        midUpperArmCircumferenceAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Mid-upper-arm circumference in cm. Below 23.5 suggests body mass index below 20;
+            above 32.0 suggests body mass index above 30. Used to estimate the MUST body mass index component
+            when weighing is declined or impractical.
+        calfCircumferenceAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Calf circumference in cm, supporting the GLIM reduced-muscle-mass phenotypic criterion.
+        waistAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference in cm, such as for assessing central adiposity.
+        usualWeightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: The patient's usual or pre-illness weight in kg, i.e. the baseline for percentage
+            weight loss.
+        weight3MonthsAgoAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kg three months ago, where known.
+        weight6MonthsAgoAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kg six months ago, i.e. the outer bound of the MUST weight-loss window.
+        weightLossPercent:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Percentage unplanned weight loss over the last three to six months, auto-computed,
+            and scored as MUST step 2.
+        weightLossIsIntentional:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the weight loss was intentional. Only unplanned loss scores in MUST, so
+            intentional loss is recorded but scored zero.
+        weightTrend:
+          type: string
+          enum:
+          - losing
+          - stable
+          - gaining
+          - fluctuating
+          - unknown
+          - ''
+          description: 'Direction of the weight trend: losing, stable, gaining, fluctuating, or unknown.'
+        clothesOrJewelleryLooser:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether clothes or jewellery have become looser, i.e. the MUST subjective criterion
+            used when no usual weight is available.
+        oedemaPresent:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether oedema is present, because fluid weight masks true weight loss.
+        oedemaAdjustmentKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight adjustment in kg subtracted for oedema before body mass index is computed.
+        ascitesPresent:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether ascites is present, because fluid weight masks true weight loss.
+        amputationPresent:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has an amputation, which changes the interpretation of weight
+            and body mass index.
+        amputationAdjustmentPercent:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Percentage of body weight attributed to the absent limb, used to interpret weight
+            and body mass index.
+        anthropometryNotes:
+          type: string
+          description: Free-text notes about the measurements, such as why weighing was declined.
+        bloodsSampleDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the blood sample was taken, so the report can say how current the biochemistry
+            is.
+        albuminGPerL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Serum albumin in g per litre. A marker of inflammation rather than of protein intake,
+            so it supports the GLIM inflammation criterion rather than diagnosing malnutrition.
+        cReactiveProteinMgPerL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: C-reactive protein in mg per litre, supporting the GLIM inflammation and disease
+            burden etiologic criterion.
+        haemoglobinGPerL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Haemoglobin in g per litre.
+        ferritinUgPerL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Ferritin in micrograms per litre, i.e. the iron store marker.
+        vitaminB12NgPerL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Vitamin B12 in nanograms per litre.
+        folateUgPerL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Serum folate in micrograms per litre.
+        vitaminDNmolPerL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: 25-hydroxyvitamin D in nmol per litre.
+        hba1cMmolPerMol:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Glycated haemoglobin in mmol per mol. Above 75 fires the uncontrolled-diabetes
+            safety flag.
+        sodiumMmolPerL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Serum sodium in mmol per litre.
+        potassiumMmolPerL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Serum potassium in mmol per litre. A low pre-feeding value is a NICE CG32 refeeding-syndrome
+            high-risk criterion.
+        magnesiumMmolPerL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Serum magnesium in mmol per litre. A low pre-feeding value is a NICE CG32 refeeding-syndrome
+            high-risk criterion.
+        phosphateMmolPerL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Serum phosphate in mmol per litre. A low pre-feeding value is a NICE CG32 refeeding-syndrome
+            high-risk criterion.
+        correctedCalciumMmolPerL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Albumin-corrected calcium in mmol per litre.
+        ureaMmolPerL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Serum urea in mmol per litre.
+        creatinineUmolPerL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Serum creatinine in micromol per litre.
+        egfrMlPerMin:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Estimated glomerular filtration rate in ml per minute per 1.73 square metres. Below
+            30 with a high-protein or high-potassium plan fires the renal-dietary-conflict safety flag.
+        alanineAminotransferaseUPerL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Alanine aminotransferase in units per litre.
+        bilirubinUmolPerL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Total bilirubin in micromol per litre.
+        totalCholesterolMmolPerL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Total cholesterol in mmol per litre.
+        triglyceridesMmolPerL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Triglycerides in mmol per litre.
+        biochemistryNotes:
+          type: string
+          description: Free-text notes about the biochemistry results.
+        subcutaneousFatLoss:
+          type: string
+          enum:
+          - none
+          - mild
+          - moderate
+          - severe
+          - ''
+          description: Severity of subcutaneous fat loss on physical examination, such as at the orbital,
+            triceps, and rib regions.
+        muscleWastingTemples:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether temporal muscle wasting is present on physical examination.
+        muscleWastingClavicles:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether clavicular muscle wasting is present on physical examination.
+        muscleWastingQuadriceps:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether quadriceps muscle wasting is present on physical examination.
+        muscleWastingSeverity:
+          type: string
+          enum:
+          - none
+          - mild
+          - moderate
+          - severe
+          - ''
+          description: Overall severity of muscle wasting, which satisfies the GLIM reduced-muscle-mass
+            phenotypic criterion when body-composition measurement is unavailable.
+        peripheralOedemaSeverity:
+          type: string
+          enum:
+          - none
+          - mild
+          - moderate
+          - severe
+          - ''
+          description: Severity of peripheral oedema on physical examination.
+        oralHealth:
+          type: string
+          enum:
+          - good
+          - fair
+          - poor
+          - ''
+          description: Overall oral health, because poor oral health limits what can be eaten.
+        dentition:
+          type: string
+          enum:
+          - good
+          - some-missing
+          - edentulous
+          - dentures-fitting
+          - dentures-loose
+          - ''
+          description: State of the dentition, including whether dentures fit, because chewing capacity
+            constrains texture.
+        chewingAbility:
+          type: string
+          enum:
+          - normal
+          - reduced
+          - unable
+          - ''
+          description: 'Ability to chew: normal, reduced, or unable.'
+        tongueAndMucosa:
+          type: string
+          enum:
+          - normal
+          - glossitis
+          - stomatitis
+          - angular-cheilitis
+          - oral-thrush
+          - dry
+          - other
+          - ''
+          description: Tongue and oral mucosa findings, such as glossitis or angular cheilitis, which
+            suggest micronutrient deficiency.
+        skinCondition:
+          type: string
+          enum:
+          - normal
+          - dry
+          - flaky
+          - poor-wound-healing
+          - bruising
+          - other
+          - ''
+          description: Skin findings relevant to nutrition, such as poor wound healing or easy bruising.
+        hairCondition:
+          type: string
+          enum:
+          - normal
+          - thin
+          - brittle
+          - easily-plucked
+          - other
+          - ''
+          description: Hair findings relevant to nutrition, such as thin or easily plucked hair.
+        nailCondition:
+          type: string
+          enum:
+          - normal
+          - brittle
+          - spoon-shaped
+          - ridged
+          - other
+          - ''
+          description: Nail findings relevant to nutrition, such as spoon-shaped nails suggesting iron
+            deficiency.
+        pressureUlcerPresent:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a pressure ulcer is present.
+        pressureUlcerCategory:
+          type: string
+          enum:
+          - '1'
+          - '2'
+          - '3'
+          - '4'
+          - unstageable
+          - ''
+          description: Pressure ulcer category, where category 2 or above fires the pressure-ulcer safety
+            flag and raises protein and energy requirements.
+        handGripStrengthKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Hand-grip strength in kg by dynamometer, compared against sex-adjusted cut-offs
+            to support the sarcopenia-risk safety flag.
+        physicalExamNotes:
+          type: string
+          description: Free-text notes from the nutrition-focused physical examination.
+        mealsPerDay:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of meals the patient eats in a typical day.
+        snacksPerDay:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of snacks the patient eats in a typical day.
+        recallBreakfast:
+          type: string
+          description: '24-hour recall: what the patient ate and drank at breakfast.'
+        recallMidMorning:
+          type: string
+          description: '24-hour recall: what the patient ate and drank mid-morning.'
+        recallLunch:
+          type: string
+          description: '24-hour recall: what the patient ate and drank at lunch.'
+        recallAfternoon:
+          type: string
+          description: '24-hour recall: what the patient ate and drank in the afternoon.'
+        recallDinner:
+          type: string
+          description: '24-hour recall: what the patient ate and drank at dinner.'
+        recallEvening:
+          type: string
+          description: '24-hour recall: what the patient ate and drank in the evening.'
+        portionSize:
+          type: string
+          enum:
+          - small
+          - medium
+          - large
+          - varies
+          - ''
+          description: Typical portion size the patient describes.
+        appetite:
+          type: string
+          enum:
+          - good
+          - fair
+          - poor
+          - absent
+          - ''
+          description: 'Overall appetite: good, fair, poor, or absent.'
+        appetiteScore010:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Appetite rated by the patient from 0 for none to 10 for normal.
+        proportionOfUsualIntakePercent:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Current intake as a percentage of the patient's usual intake. Below 50 fires the
+            inadequate-oral-intake safety flag and supports the GLIM reduced-intake etiologic criterion.
+        mealsOutPerWeek:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of meals eaten out per week.
+        takeawaysPerWeek:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of takeaway meals per week.
+        foodDiaryCompleted:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient completed a food diary before the appointment.
+        estimatedEnergyIntakeKcal:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Estimated current daily energy intake in kilocalories, from the recall or food
+            diary.
+        estimatedProteinIntakeG:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Estimated current daily protein intake in grams, from the recall or food diary.
+        eatsAlone:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient usually eats alone, which is associated with reduced intake
+            in older adults.
+        dietaryRecallNotes:
+          type: string
+          description: Free-text notes about the dietary recall.
+        fluidIntakeMlPerDay:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Usual daily fluid intake in ml.
+        fluidTypes:
+          type: string
+          maxLength: 500
+          description: Types of drink the patient consumes, such as water, tea, juice, or milk-based drinks.
+        caffeinatedDrinksPerDay:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of caffeinated drinks per day.
+        alcoholUnitsPerWeek:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Alcohol consumption in United Kingdom units per week. Above 14 fires the alcohol-excess
+            safety flag and is a NICE CG32 refeeding-risk criterion.
+        thickenedFluids:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient takes thickened fluids for dysphagia.
+        thickenedFluidsIddsiLevel:
+          type: string
+          enum:
+          - '0'
+          - '1'
+          - '2'
+          - '3'
+          - '4'
+          - ''
+          description: IDDSI drink level 0 to 4, where 0 is thin and 4 is extremely thick.
+        hydrationSigns:
+          type: string
+          enum:
+          - well-hydrated
+          - mild-dehydration
+          - moderate-dehydration
+          - severe-dehydration
+          - fluid-overload
+          - ''
+          description: Clinical hydration status observed, from well-hydrated through severe dehydration
+            to fluid overload.
+        fluidRestriction:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a fluid restriction is in place, such as for heart failure or dialysis.
+        fluidRestrictionMlPerDay:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Prescribed daily fluid restriction in ml.
+        hydrationNotes:
+          type: string
+          description: Free-text notes about fluid intake and hydration.
+        hasFoodAllergy:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has any food allergy.
+        hasFoodIntolerance:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has any food intolerance.
+        foodsAvoided:
+          type: string
+          description: Foods the patient avoids, whatever the reason.
+        avoidanceReason:
+          type: string
+          enum:
+          - allergy
+          - intolerance
+          - medical-advice
+          - religious
+          - cultural
+          - ethical
+          - dislike
+          - cost
+          - other
+          - ''
+          description: Why the patient avoids those foods, because allergy, medical advice, cost, and
+            preference lead to different dietetic responses.
+        dislikes:
+          type: string
+          description: Foods the patient dislikes, which constrain what a care plan can realistically
+            suggest.
+        therapeuticDiet:
+          type: string
+          enum:
+          - none
+          - gluten-free
+          - low-fodmap
+          - renal
+          - diabetic
+          - low-sodium
+          - low-potassium
+          - high-energy-high-protein
+          - ketogenic
+          - low-residue
+          - other
+          - ''
+          description: Any therapeutic diet already in place, such as gluten-free, renal, or low-FODMAP.
+        dietaryPattern:
+          type: string
+          enum:
+          - omnivore
+          - vegetarian
+          - vegan
+          - pescatarian
+          - halal
+          - kosher
+          - other
+          - ''
+          description: Overall dietary pattern, such as omnivore, vegetarian, vegan, halal, or kosher.
+        religiousOrCulturalRequirement:
+          type: string
+          maxLength: 500
+          description: Religious or cultural dietary requirements the care plan must respect.
+        fastingPractice:
+          type: string
+          maxLength: 500
+          description: Fasting practices the patient observes, such as Ramadan, which change the timing
+            of intake.
+        textureModifiedDiet:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient is on a texture-modified diet.
+        textureModifiedIddsiLevel:
+          type: string
+          enum:
+          - '3'
+          - '4'
+          - '5'
+          - '6'
+          - '7'
+          - ''
+          description: IDDSI food level 3 to 7, where 3 is liquidised and 7 is regular.
+        preferencesNotes:
+          type: string
+          description: Free-text notes about preferences, allergies, and cultural requirements.
+        appetiteChange:
+          type: string
+          enum:
+          - none
+          - increased
+          - decreased
+          - ''
+          description: Whether appetite has changed recently, and in which direction.
+        earlySatiety:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient feels full soon after starting to eat.
+        nausea:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has nausea.
+        vomiting:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient is vomiting.
+        dysphagia:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has difficulty swallowing. Recorded dysphagia without a speech-and-language-therapy
+            assessment fires the dysphagia-aspiration-risk safety flag.
+        dysphagiaScreenOutcome:
+          type: string
+          enum:
+          - pass
+          - fail
+          - not-done
+          - ''
+          description: 'Outcome of the swallow screen: pass, fail, or not done.'
+        speechAndLanguageTherapy:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether speech and language therapy is involved in the patient's care.
+        reflux:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has gastro-oesophageal reflux.
+        abdominalPain:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has abdominal pain.
+        bloating:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has bloating.
+        bowelFrequencyPerWeek:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of bowel movements per week.
+        bristolStoolType:
+          type: string
+          enum:
+          - '1'
+          - '2'
+          - '3'
+          - '4'
+          - '5'
+          - '6'
+          - '7'
+          - ''
+          description: Bristol Stool Form Scale type 1 to 7, where 1 to 2 suggests constipation and 6
+            to 7 suggests diarrhoea.
+        constipation:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has constipation.
+        diarrhoea:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has diarrhoea.
+        stomaPresent:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has a stoma or enterocutaneous fistula.
+        stomaOutputMlPerDay:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Stoma or fistula output in ml per day, where a high output impairs absorption and
+            fluid balance.
+        malabsorptionSigns:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether signs of malabsorption are present, such as steatorrhoea, which satisfies
+            the GLIM reduced-assimilation etiologic criterion.
+        gastrointestinalNotes:
+          type: string
+          description: Free-text notes about gastrointestinal and swallowing findings.
+        livingSituation:
+          type: string
+          enum:
+          - alone
+          - with-partner
+          - with-family
+          - shared-house
+          - care-home
+          - supported-living
+          - homeless
+          - other
+          - ''
+          description: The patient's living situation, because it determines who provides food.
+        whoShops:
+          type: string
+          enum:
+          - patient
+          - family
+          - carer
+          - delivery
+          - other
+          - ''
+          description: Who does the food shopping.
+        whoCooks:
+          type: string
+          enum:
+          - patient
+          - family
+          - carer
+          - meal-service
+          - other
+          - ''
+          description: Who prepares the meals.
+        cookingSkills:
+          type: string
+          enum:
+          - confident
+          - basic
+          - limited
+          - none
+          - ''
+          description: The patient's cooking skills, because a care plan must be achievable with them.
+        cookingConfidence010:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: The patient's confidence in cooking, from 0 for none to 10 for fully confident.
+        hasCooker:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has a working cooker.
+        hasFridge:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has a working fridge.
+        hasFreezer:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has a working freezer.
+        hasMicrowave:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has a working microwave.
+        foodBudgetPerWeek:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weekly food budget in the local currency, because a care plan must be affordable.
+        worriedFoodWouldRunOut:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient worried that food would run out before there was money to buy
+            more, i.e. the first food-insecurity screening question.
+        skippedMealsForMoney:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient skipped meals because there was not enough money for food,
+            i.e. the second food-insecurity screening question.
+        usesFoodBank:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient uses a food bank.
+        accessToShops:
+          type: string
+          enum:
+          - easy
+          - moderate
+          - difficult
+          - none
+          - ''
+          description: How easily the patient can reach food shops.
+        hasTransport:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has transport for food shopping.
+        workPattern:
+          type: string
+          enum:
+          - full-time
+          - part-time
+          - shift-work
+          - night-shift
+          - unemployed
+          - retired
+          - student
+          - carer
+          - unable-to-work
+          - ''
+          description: The patient's work pattern, because shift and night work disrupt meal timing.
+        mealSupport:
+          type: string
+          enum:
+          - none
+          - family
+          - care-worker
+          - meals-on-wheels
+          - day-centre
+          - care-home-catering
+          - other
+          - ''
+          description: What meal support the patient receives, such as family, a care worker, or meals
+            on wheels.
+        socialSupport:
+          type: string
+          enum:
+          - good
+          - some
+          - limited
+          - none
+          - ''
+          description: Level of social support available to the patient.
+        environmentNotes:
+          type: string
+          description: Free-text notes about lifestyle and food environment.
+        activityLevel:
+          type: string
+          enum:
+          - sedentary
+          - lightly-active
+          - moderately-active
+          - very-active
+          - ''
+          description: Overall physical activity level, which feeds the energy requirement estimate.
+        exerciseType:
+          type: string
+          maxLength: 255
+          description: Type of exercise the patient does.
+        exerciseMinutesPerWeek:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Minutes of exercise per week.
+        sedentaryHoursPerDay:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Hours per day spent sedentary.
+        mobility:
+          type: string
+          enum:
+          - independent
+          - walking-aid
+          - wheelchair
+          - bed-bound
+          - ''
+          description: Mobility status, from independent through walking aid and wheelchair to bed-bound.
+        fallsInLast12Months:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of falls in the last 12 months, which is the SARC-F falls component and
+            a sarcopenia indicator.
+        sarcfStrength:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'SARC-F component: difficulty lifting and carrying 4.5 kg, scored 0 for none, 1
+            for some, 2 for a lot or unable.'
+        sarcfWalking:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'SARC-F component: difficulty walking across a room, scored 0 for none, 1 for some,
+            2 for a lot, uses aids, or unable.'
+        sarcfRisingFromChair:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'SARC-F component: difficulty transferring from a chair or bed, scored 0 for none,
+            1 for some, 2 for a lot or unable without help.'
+        sarcfClimbingStairs:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'SARC-F component: difficulty climbing a flight of ten stairs, scored 0 for none,
+            1 for some, 2 for a lot or unable.'
+        sarcfFalls:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'SARC-F component: number of falls in the past year, scored 0 for none, 1 for one
+            to three, 2 for four or more.'
+        eatsIndependently:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient can eat and drink without assistance.
+        feedingAssistanceRequired:
+          type: string
+          enum:
+          - none
+          - prompting
+          - partial
+          - full
+          - ''
+          description: 'Level of feeding assistance required: none, prompting, partial, or full.'
+        functionNotes:
+          type: string
+          description: Free-text notes about physical activity and function.
+        motivation010:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: The patient's motivation to change, from 0 for none to 10 for fully motivated.
+        stageOfChange:
+          type: string
+          enum:
+          - precontemplation
+          - contemplation
+          - preparation
+          - action
+          - maintenance
+          - relapse
+          - ''
+          description: Stage of change in the transtheoretical model, which sets how directive the intervention
+            should be.
+        selfEfficacy010:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: The patient's confidence in their ability to change, from 0 for none to 10 for
+            fully confident.
+        previousAttempts:
+          type: string
+          description: Previous dietary changes the patient has attempted, and what happened.
+        barriers:
+          type: string
+          description: Barriers the patient identifies to making dietary changes.
+        scoffMakeYourselfSick:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'SCOFF question: do you make yourself sick because you feel uncomfortably full?'
+        scoffLostControl:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'SCOFF question: do you worry that you have lost control over how much you eat?'
+        scoffLostOneStone:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'SCOFF question: have you recently lost more than one stone, about 6 kg, in a three-month
+            period?'
+        scoffBelieveYourselfFat:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'SCOFF question: do you believe yourself to be fat when others say you are too
+            thin?'
+        scoffFoodDominates:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'SCOFF question: would you say that food dominates your life?'
+        mood:
+          type: string
+          enum:
+          - good
+          - low
+          - depressed
+          - variable
+          - ''
+          description: The patient's mood, because low mood reduces appetite and adherence.
+        anxiety:
+          type: string
+          enum:
+          - none
+          - mild
+          - moderate
+          - severe
+          - ''
+          description: The patient's anxiety level.
+        cognitiveImpairment:
+          type: string
+          enum:
+          - none
+          - mild
+          - moderate
+          - severe
+          - ''
+          description: Degree of cognitive impairment, which affects recall accuracy and the ability to
+            follow a plan.
+        capacityConcern:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether there is a concern about the patient's capacity to consent to or follow
+            the plan, which fires the capacity-concern safety flag.
+        safeguardingConcern:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether there is a safeguarding concern, such as self-neglect or malnutrition in
+            a care setting, which fires the safeguarding safety flag.
+        healthLiteracy:
+          type: string
+          enum:
+          - high
+          - moderate
+          - low
+          - ''
+          description: The patient's health literacy, which sets the reading level of the resources given.
+        preferredLearningStyle:
+          type: string
+          enum:
+          - verbal
+          - written
+          - visual
+          - demonstration
+          - digital
+          - ''
+          description: How the patient prefers to receive information, such as verbal, written, visual,
+            or by demonstration.
+        patientGoalInOwnWords:
+          type: string
+          description: The patient's own goal, recorded verbatim, so the care plan can be written against
+            what the patient actually wants.
+        acutelyIll:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient is acutely ill, i.e. the first half of the MUST step 3 acute
+            disease effect criterion.
+        noNutritionalIntakeOver5Days:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether there has been, or is likely to be, no nutritional intake for more than
+            five days, i.e. the second half of the MUST step 3 acute disease effect criterion.
+        daysOfNegligibleIntake:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of days of little or no nutritional intake, used for the NICE CG32 refeeding-syndrome
+            risk criteria.
+        nrs2002Score:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Nutritional Risk Screening 2002 total score, 0 to 7, where 3 or more indicates
+            nutritional risk in the acute inpatient setting.
+        energyRequirementKcal:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Estimated daily energy requirement in kilocalories, entered by the dietitian using
+            the equation named below.
+        proteinRequirementG:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Estimated daily protein requirement in grams, entered by the dietitian.
+        fluidRequirementMl:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Estimated daily fluid requirement in ml, entered by the dietitian.
+        requirementEquation:
+          type: string
+          enum:
+          - henry
+          - schofield
+          - harris-benedict
+          - mifflin-st-jeor
+          - kcal-per-kg
+          - indirect-calorimetry
+          - other
+          - ''
+          description: Which equation or method was used to estimate requirements, because local policy
+            governs the choice and the form does not compute it.
+        pesProblem:
+          type: string
+          maxLength: 500
+          description: PES statement problem, i.e. the nutrition and dietetic diagnosis.
+        pesEtiology:
+          type: string
+          maxLength: 500
+          description: PES statement etiology, i.e. what is causing the problem.
+        pesSignsSymptoms:
+          type: string
+          maxLength: 500
+          description: PES statement signs and symptoms, i.e. the evidence for the problem.
+        interventionType:
+          type: string
+          enum:
+          - dietary-counselling
+          - food-first-fortification
+          - oral-nutritional-supplements
+          - texture-modification
+          - enteral-nutrition
+          - parenteral-nutrition
+          - weight-management
+          - no-intervention
+          - other
+          - ''
+          description: Type of nutrition intervention chosen, from dietary counselling through food fortification
+            and oral nutritional supplements to enteral or parenteral nutrition.
+        prescribedSupplement:
+          type: string
+          maxLength: 255
+          description: Oral nutritional supplement prescribed, where one is prescribed.
+        prescribedSupplementDose:
+          type: string
+          maxLength: 255
+          description: Dose and frequency of the prescribed supplement.
+        textureModificationPlan:
+          type: string
+          maxLength: 255
+          description: Texture modification plan, stated in IDDSI levels where applicable.
+        goal1:
+          type: string
+          maxLength: 500
+          description: First SMART goal, with its target, measure, and review date.
+        goal2:
+          type: string
+          maxLength: 500
+          description: Second SMART goal, with its target, measure, and review date.
+        goal3:
+          type: string
+          maxLength: 500
+          description: Third SMART goal, with its target, measure, and review date.
+        educationProvided:
+          type: string
+          description: Education provided to the patient during the consultation.
+        resourcesGiven:
+          type: string
+          description: Written or digital resources given to the patient.
+        monitoringIndicators:
+          type: string
+          description: What will be monitored to evaluate the intervention, such as weight, intake, or
+            a biochemical marker.
+        reviewIntervalWeeks:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Interval in weeks until the next review.
+        reviewDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of the next planned review.
+        onwardReferral:
+          type: string
+          maxLength: 500
+          description: Onward referrals made, such as to speech and language therapy, the nutrition support
+            team, or social prescribing.
+        additionalNotes:
+          type: string
+          description: Any additional notes the dietitian records.
     Dietitian:
       type: object
       properties:
@@ -5042,6 +9333,191 @@ components:
       - registrationNumber
       - employer
       description: Dietitian, i.e. the registered practitioner who conducts the dietetic assessment.
+    DietitianCreate:
+      type: object
+      description: Writable fields to create or replace a Dietitian (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - dietitian
+          - specialist-dietitian
+          - dietetic-assistant
+          - assistant-practitioner
+          - dietetic-student
+          - nutrition-nurse
+          - nutritionist
+          - other
+          - ''
+          description: Dietitian role, i.e. the job role the practitioner holds.
+        specialty:
+          type: string
+          enum:
+          - general
+          - acute
+          - community
+          - oncology
+          - renal
+          - diabetes
+          - gastroenterology
+          - paediatrics
+          - critical-care
+          - home-enteral-feeding
+          - bariatric
+          - eating-disorders
+          - inherited-metabolic
+          - other
+          - ''
+          description: Dietetic specialty, i.e. the clinical area the practitioner works in.
+        registrationBody:
+          type: string
+          enum:
+          - HCPC
+          - NMC
+          - GMC
+          - AfN
+          - other
+          - ''
+          description: Professional registration body, such as HCPC for a registered dietitian in the
+            United Kingdom.
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
+        employer:
+          type: string
+          description: Employer, such as the NHS trust, health board, or private practice.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
+      required:
+      - name
+      - role
+      - specialty
+      - registrationBody
+      - registrationNumber
+      - employer
+    DietitianPatch:
+      type: object
+      description: Partial merge-patch fields for a Dietitian (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - dietitian
+          - specialist-dietitian
+          - dietetic-assistant
+          - assistant-practitioner
+          - dietetic-student
+          - nutrition-nurse
+          - nutritionist
+          - other
+          - ''
+          description: Dietitian role, i.e. the job role the practitioner holds.
+        specialty:
+          type: string
+          enum:
+          - general
+          - acute
+          - community
+          - oncology
+          - renal
+          - diabetes
+          - gastroenterology
+          - paediatrics
+          - critical-care
+          - home-enteral-feeding
+          - bariatric
+          - eating-disorders
+          - inherited-metabolic
+          - other
+          - ''
+          description: Dietetic specialty, i.e. the clinical area the practitioner works in.
+        registrationBody:
+          type: string
+          enum:
+          - HCPC
+          - NMC
+          - GMC
+          - AfN
+          - other
+          - ''
+          description: Professional registration body, such as HCPC for a registered dietitian in the
+            United Kingdom.
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
+        employer:
+          type: string
+          description: Employer, such as the NHS trust, health board, or private practice.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
     Medication:
       type: object
       properties:
@@ -5097,6 +9573,84 @@ components:
       - nutrientInteraction
       - description
       description: Medication, supplement, or nutrition product that a patient may be taking.
+    MedicationCreate:
+      type: object
+      description: Writable fields to create or replace a Medication (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        internationalNonproprietaryName:
+          type: string
+          description: International Nonproprietary Name (INN) of the medication, as designated by the
+            WHO.
+        brandName:
+          type: string
+          description: Brand name as the patient knows the product, such as for reconciling a patient-reported
+            supplement to its ingredient.
+        kind:
+          type: string
+          enum:
+          - prescription
+          - over-the-counter
+          - vitamin
+          - mineral
+          - herbal
+          - complementary
+          - oral-nutritional-supplement
+          - enteral-feed
+          - parenteral-nutrition
+          - other
+          - ''
+          description: Kind of product, such as prescription, over-the-counter, vitamin, mineral, herbal,
+            or oral nutritional supplement.
+        nutrientInteraction:
+          type: string
+          description: Known drug-nutrient interaction, such as for firing the drug-nutrient-interaction
+            safety flag.
+        description:
+          type: string
+          description: Description of the medication, including its uses and properties.
+      required:
+      - internationalNonproprietaryName
+      - brandName
+      - kind
+      - nutrientInteraction
+      - description
+    MedicationPatch:
+      type: object
+      description: Partial merge-patch fields for a Medication (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        internationalNonproprietaryName:
+          type: string
+          description: International Nonproprietary Name (INN) of the medication, as designated by the
+            WHO.
+        brandName:
+          type: string
+          description: Brand name as the patient knows the product, such as for reconciling a patient-reported
+            supplement to its ingredient.
+        kind:
+          type: string
+          enum:
+          - prescription
+          - over-the-counter
+          - vitamin
+          - mineral
+          - herbal
+          - complementary
+          - oral-nutritional-supplement
+          - enteral-feed
+          - parenteral-nutrition
+          - other
+          - ''
+          description: Kind of product, such as prescription, over-the-counter, vitamin, mineral, herbal,
+            or oral nutritional supplement.
+        nutrientInteraction:
+          type: string
+          description: Known drug-nutrient interaction, such as for firing the drug-nutrient-interaction
+            safety flag.
+        description:
+          type: string
+          description: Description of the medication, including its uses and properties.
     Patient:
       type: object
       properties:
@@ -5309,6 +9863,252 @@ components:
       - notes
       description: Patient allergy, i.e. one allergen that one patient reacts to, with the reaction and
         its severity.
+    PatientAllergyCreate:
+      type: object
+      description: Writable fields to create or replace a PatientAllergy (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient table.
+        allergyId:
+          type: string
+          format: uuid
+          description: Foreign key to the allergy table.
+        reaction:
+          type: string
+          description: Reaction the patient experiences, such as urticaria, angioedema, vomiting, or abdominal
+            pain.
+        severity:
+          type: string
+          enum:
+          - mild
+          - moderate
+          - severe
+          - anaphylaxis
+          - ''
+          description: Severity of the reaction, where anaphylaxis fires the allergy-anaphylaxis-risk
+            safety flag.
+        kind:
+          type: string
+          enum:
+          - allergy
+          - intolerance
+          - avoidance-by-choice
+          - unknown
+          - ''
+          description: Whether this is a true allergy, an intolerance, or an avoidance by choice, because
+            the three lead to different dietetic advice.
+        diagnosisMethod:
+          type: string
+          enum:
+          - clinically-diagnosed
+          - skin-prick-test
+          - specific-ige
+          - oral-food-challenge
+          - elimination-and-reintroduction
+          - self-reported
+          - ''
+          description: How the allergy or intolerance was established, such as for judging the confidence
+            of a self-reported avoidance.
+        onsetOn:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of first known reaction, where known.
+        adrenalineAutoInjector:
+          type: boolean
+          description: Whether the patient carries an adrenaline auto-injector.
+        notes:
+          type: string
+          description: Free-text notes about this allergen for this patient.
+      required:
+      - patientId
+      - allergyId
+      - reaction
+      - severity
+      - kind
+      - diagnosisMethod
+      - adrenalineAutoInjector
+      - notes
+    PatientAllergyPatch:
+      type: object
+      description: Partial merge-patch fields for a PatientAllergy (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient table.
+        allergyId:
+          type: string
+          format: uuid
+          description: Foreign key to the allergy table.
+        reaction:
+          type: string
+          description: Reaction the patient experiences, such as urticaria, angioedema, vomiting, or abdominal
+            pain.
+        severity:
+          type: string
+          enum:
+          - mild
+          - moderate
+          - severe
+          - anaphylaxis
+          - ''
+          description: Severity of the reaction, where anaphylaxis fires the allergy-anaphylaxis-risk
+            safety flag.
+        kind:
+          type: string
+          enum:
+          - allergy
+          - intolerance
+          - avoidance-by-choice
+          - unknown
+          - ''
+          description: Whether this is a true allergy, an intolerance, or an avoidance by choice, because
+            the three lead to different dietetic advice.
+        diagnosisMethod:
+          type: string
+          enum:
+          - clinically-diagnosed
+          - skin-prick-test
+          - specific-ige
+          - oral-food-challenge
+          - elimination-and-reintroduction
+          - self-reported
+          - ''
+          description: How the allergy or intolerance was established, such as for judging the confidence
+            of a self-reported avoidance.
+        onsetOn:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of first known reaction, where known.
+        adrenalineAutoInjector:
+          type: boolean
+          description: Whether the patient carries an adrenaline auto-injector.
+        notes:
+          type: string
+          description: Free-text notes about this allergen for this patient.
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        givenName:
+          type: string
+          maxLength: 255
+          description: Given name or names. Blank if not recorded, or if the person has only one name.
+        familyName:
+          type: string
+          maxLength: 255
+          description: Family name, or the whole name if the person has only one name.
+        birthDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Birth date, such as for calculating age and for the paediatric safety flag.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - prefer-not-to-say
+          - ''
+          description: Sex, such as for sex-adjusted hand-grip strength cut-offs.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating body mass index (BMI).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight measurement in kg, such as for calculating body mass index (BMI).
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement, i.e. weight in kg divided by the square of height
+            in metres.
+        waistAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio
+            (WHR).
+        midUpperArmCircumferenceAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Mid-upper-arm circumference (MUAC) measurement in cm, such as for estimating the
+            MUST body mass index component when weighing is declined or impractical.
+        calfCircumferenceAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Calf circumference measurement in cm, such as for supporting the GLIM reduced-muscle-mass
+            phenotypic criterion.
+        preferredLanguage:
+          type:
+          - string
+          - 'null'
+          description: Preferred language, such as for deciding whether an interpreter is required.
+        ethnicity:
+          type:
+          - string
+          - 'null'
+          description: Ethnicity, such as for interpreting body mass index thresholds and for cultural
+            dietary requirements.
+      required:
+      - givenName
+      - familyName
+      - sex
     PatientMedication:
       type: object
       properties:
@@ -5384,6 +10184,232 @@ components:
       - adherence
       - notes
       description: Patient medication, i.e. one medication or supplement that one patient is taking.
+    PatientMedicationCreate:
+      type: object
+      description: Writable fields to create or replace a PatientMedication (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient table.
+        medicationId:
+          type: string
+          format: uuid
+          description: Foreign key to the medication table.
+        dose:
+          type: string
+          description: Dose as the patient takes it, such as "20 mg" or "one 125 ml bottle".
+        frequency:
+          type: string
+          description: Frequency as the patient takes it, such as "twice daily" or "as needed".
+        route:
+          type: string
+          enum:
+          - oral
+          - enteral-tube
+          - intravenous
+          - subcutaneous
+          - intramuscular
+          - topical
+          - other
+          - ''
+          description: Route of administration, such as oral or enteral tube.
+        startedOn:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the patient started taking this product, where known.
+        prescribedBy:
+          type: string
+          description: Who prescribed or recommended the product, or "self" for a self-selected supplement.
+        adherence:
+          type: string
+          enum:
+          - full
+          - partial
+          - none
+          - unknown
+          - ''
+          description: Reported adherence, such as for reviewing whether a prescribed oral nutritional
+            supplement is actually being taken.
+        notes:
+          type: string
+          description: Free-text notes about this product for this patient.
+      required:
+      - patientId
+      - medicationId
+      - dose
+      - frequency
+      - route
+      - prescribedBy
+      - adherence
+      - notes
+    PatientMedicationPatch:
+      type: object
+      description: Partial merge-patch fields for a PatientMedication (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient table.
+        medicationId:
+          type: string
+          format: uuid
+          description: Foreign key to the medication table.
+        dose:
+          type: string
+          description: Dose as the patient takes it, such as "20 mg" or "one 125 ml bottle".
+        frequency:
+          type: string
+          description: Frequency as the patient takes it, such as "twice daily" or "as needed".
+        route:
+          type: string
+          enum:
+          - oral
+          - enteral-tube
+          - intravenous
+          - subcutaneous
+          - intramuscular
+          - topical
+          - other
+          - ''
+          description: Route of administration, such as oral or enteral tube.
+        startedOn:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the patient started taking this product, where known.
+        prescribedBy:
+          type: string
+          description: Who prescribed or recommended the product, or "self" for a self-selected supplement.
+        adherence:
+          type: string
+          enum:
+          - full
+          - partial
+          - none
+          - unknown
+          - ''
+          description: Reported adherence, such as for reviewing whether a prescribed oral nutritional
+            supplement is actually being taken.
+        notes:
+          type: string
+          description: Free-text notes about this product for this patient.
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        givenName:
+          type: string
+          maxLength: 255
+          description: Given name or names. Blank if not recorded, or if the person has only one name.
+        familyName:
+          type: string
+          maxLength: 255
+          description: Family name, or the whole name if the person has only one name.
+        birthDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Birth date, such as for calculating age and for the paediatric safety flag.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - prefer-not-to-say
+          - ''
+          description: Sex, such as for sex-adjusted hand-grip strength cut-offs.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating body mass index (BMI).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight measurement in kg, such as for calculating body mass index (BMI).
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement, i.e. weight in kg divided by the square of height
+            in metres.
+        waistAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio
+            (WHR).
+        midUpperArmCircumferenceAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Mid-upper-arm circumference (MUAC) measurement in cm, such as for estimating the
+            MUST body mass index component when weighing is declined or impractical.
+        calfCircumferenceAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Calf circumference measurement in cm, such as for supporting the GLIM reduced-muscle-mass
+            phenotypic criterion.
+        preferredLanguage:
+          type:
+          - string
+          - 'null'
+          description: Preferred language, such as for deciding whether an interpreter is required.
+        ethnicity:
+          type:
+          - string
+          - 'null'
+          description: Ethnicity, such as for interpreting body mass index thresholds and for cultural
+            dietary requirements.
     Problem:
       type: object
       description: RFC 9457 problem details

@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Worker"
+              $ref: "#/components/schemas/WorkerCreate"
       responses:
         "200":
           description: The newly created Worker
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Worker"
+              $ref: "#/components/schemas/WorkerPatch"
       responses:
         "200":
           description: The updated Worker
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Worker"
+              $ref: "#/components/schemas/WorkerCreate"
       responses:
         "200":
           description: The updated Worker
@@ -388,3 +388,154 @@ components:
         - work_pattern
         - work_location
       description: Worker (the neurodivergent employee) who requests, or on whose behalf a manager requests, workplace reasonable adjustments.
+    WorkerCreate:
+      type: object
+      description: Writable fields to create or replace a Worker (server-managed id, created_at, and updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Name.
+        email:
+          type: [string, 'null']
+          description: Email address.
+        phone:
+          type: [string, 'null']
+          description: Phone number.
+        postal_address_as_full_text:
+          type: [string, 'null']
+          description: Postal address as full text.
+        country_as_iso_3166_1_alpha_2:
+          type: [string, 'null']
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type: [string, 'null']
+          description: Postal code, such as for validating the postal address.
+        employee_reference:
+          type: [string, 'null']
+          maxLength: 64
+          description: Employer-assigned employee / payroll reference, unique per worker.
+        job_title:
+          type: string
+          maxLength: 255
+          description: Job title / role of the worker.
+        department:
+          type: string
+          maxLength: 255
+          description: Department / team the worker belongs to.
+        employment_type:
+          type: string
+          enum:
+            - permanent
+            - fixed-term
+            - agency
+            - contractor
+            - apprentice
+            - volunteer
+            - other
+            - ""
+          description: "Employment type: permanent, fixed-term, agency, contractor, apprentice, volunteer, other."
+        work_pattern:
+          type: string
+          enum:
+            - full-time
+            - part-time
+            - shift
+            - flexible
+            - other
+            - ""
+          description: "Working pattern: full-time, part-time, shift, flexible, other."
+        work_location:
+          type: string
+          enum:
+            - office
+            - remote
+            - hybrid
+            - field
+            - other
+            - ""
+          description: "Primary work location: office, remote, hybrid, field, other."
+        employment_start_date:
+          type: [string, 'null']
+          format: date
+          description: Date the worker started employment.
+      required:
+        - name
+        - job_title
+        - department
+        - employment_type
+        - work_pattern
+        - work_location
+    WorkerPatch:
+      type: object
+      description: Partial merge-patch fields for a Worker (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Name.
+        email:
+          type: [string, 'null']
+          description: Email address.
+        phone:
+          type: [string, 'null']
+          description: Phone number.
+        postal_address_as_full_text:
+          type: [string, 'null']
+          description: Postal address as full text.
+        country_as_iso_3166_1_alpha_2:
+          type: [string, 'null']
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type: [string, 'null']
+          description: Postal code, such as for validating the postal address.
+        employee_reference:
+          type: [string, 'null']
+          maxLength: 64
+          description: Employer-assigned employee / payroll reference, unique per worker.
+        job_title:
+          type: string
+          maxLength: 255
+          description: Job title / role of the worker.
+        department:
+          type: string
+          maxLength: 255
+          description: Department / team the worker belongs to.
+        employment_type:
+          type: string
+          enum:
+            - permanent
+            - fixed-term
+            - agency
+            - contractor
+            - apprentice
+            - volunteer
+            - other
+            - ""
+          description: "Employment type: permanent, fixed-term, agency, contractor, apprentice, volunteer, other."
+        work_pattern:
+          type: string
+          enum:
+            - full-time
+            - part-time
+            - shift
+            - flexible
+            - other
+            - ""
+          description: "Working pattern: full-time, part-time, shift, flexible, other."
+        work_location:
+          type: string
+          enum:
+            - office
+            - remote
+            - hybrid
+            - field
+            - other
+            - ""
+          description: "Primary work location: office, remote, hybrid, field, other."
+        employment_start_date:
+          type: [string, 'null']
+          format: date
+          description: Date the worker started employment.

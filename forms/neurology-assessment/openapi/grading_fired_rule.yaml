@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/GradingFiredRule"
+              $ref: "#/components/schemas/GradingFiredRuleCreate"
       responses:
         "200":
           description: The newly created GradingFiredRule
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/GradingFiredRule"
+              $ref: "#/components/schemas/GradingFiredRulePatch"
       responses:
         "200":
           description: The updated GradingFiredRule
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/GradingFiredRule"
+              $ref: "#/components/schemas/GradingFiredRuleCreate"
       responses:
         "200":
           description: The updated GradingFiredRule
@@ -342,3 +342,63 @@ components:
         - description
         - severity_level
       description: Individual neurology grading rules that evaluated to true during NIHSS scoring.
+    GradingFiredRuleCreate:
+      type: object
+      description: Writable fields to create or replace a GradingFiredRule (server-managed id, created_at, and updated_at omitted).
+      properties:
+        grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grading result.
+        rule_id:
+          type: string
+          maxLength: 20
+          description: Identifier of the rule that fired (e.g. NEURO-NIHSS-001, NEURO-SEIZ-002, NEURO-HA-001).
+        category:
+          type: string
+          maxLength: 100
+          description: Category of the rule (e.g. NIHSS, Headache, Seizure, Motor, Cognitive).
+        description:
+          type: string
+          description: Human-readable description of the finding.
+        severity_level:
+          type: string
+          enum:
+            - mild
+            - moderate
+            - severe
+            - ""
+          description: "Severity level contributed by this rule: mild, moderate, or severe."
+      required:
+        - grade_id
+        - rule_id
+        - category
+        - description
+        - severity_level
+    GradingFiredRulePatch:
+      type: object
+      description: Partial merge-patch fields for a GradingFiredRule (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grading result.
+        rule_id:
+          type: string
+          maxLength: 20
+          description: Identifier of the rule that fired (e.g. NEURO-NIHSS-001, NEURO-SEIZ-002, NEURO-HA-001).
+        category:
+          type: string
+          maxLength: 100
+          description: Category of the rule (e.g. NIHSS, Headache, Seizure, Motor, Cognitive).
+        description:
+          type: string
+          description: Human-readable description of the finding.
+        severity_level:
+          type: string
+          enum:
+            - mild
+            - moderate
+            - severe
+            - ""
+          description: "Severity level contributed by this rule: mild, moderate, or severe."

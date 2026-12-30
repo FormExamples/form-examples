@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AdditionalFlag"
+              $ref: "#/components/schemas/AdditionalFlagCreate"
       responses:
         "200":
           description: The newly created AdditionalFlag
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AdditionalFlag"
+              $ref: "#/components/schemas/AdditionalFlagPatch"
       responses:
         "200":
           description: The updated AdditionalFlag
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AdditionalFlag"
+              $ref: "#/components/schemas/AdditionalFlagCreate"
       responses:
         "200":
           description: The updated AdditionalFlag
@@ -341,3 +341,61 @@ components:
         - message
         - priority
       description: Additional flags raised during vaccination assessment. Many-to-one child of grade.
+    AdditionalFlagCreate:
+      type: object
+      description: Writable fields to create or replace a AdditionalFlag (server-managed id, created_at, and updated_at omitted).
+      properties:
+        grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the grade table.
+        flag_id:
+          type: string
+          maxLength: 30
+          description: Identifier of the additional flag (e.g. FLAG-VAX-001).
+        category:
+          type: string
+          maxLength: 50
+          description: Category grouping for the flag.
+        message:
+          type: string
+          description: Human-readable message describing the flag.
+        priority:
+          type: string
+          enum:
+            - high
+            - medium
+            - low
+          description: "Flag priority: high, medium, or low."
+      required:
+        - grade_id
+        - flag_id
+        - category
+        - message
+        - priority
+    AdditionalFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a AdditionalFlag (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the grade table.
+        flag_id:
+          type: string
+          maxLength: 30
+          description: Identifier of the additional flag (e.g. FLAG-VAX-001).
+        category:
+          type: string
+          maxLength: 50
+          description: Category grouping for the flag.
+        message:
+          type: string
+          description: Human-readable message describing the flag.
+        priority:
+          type: string
+          enum:
+            - high
+            - medium
+            - low
+          description: "Flag priority: high, medium, or low."

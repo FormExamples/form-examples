@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AgileConsultingScorecardForHiringHelpGrade"
+              $ref: "#/components/schemas/AgileConsultingScorecardForHiringHelpGradeCreate"
       responses:
         "200":
           description: The newly created AgileConsultingScorecardForHiringHelpGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AgileConsultingScorecardForHiringHelpGrade"
+              $ref: "#/components/schemas/AgileConsultingScorecardForHiringHelpGradePatch"
       responses:
         "200":
           description: The updated AgileConsultingScorecardForHiringHelpGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AgileConsultingScorecardForHiringHelpGrade"
+              $ref: "#/components/schemas/AgileConsultingScorecardForHiringHelpGradeCreate"
       responses:
         "200":
           description: The updated AgileConsultingScorecardForHiringHelpGrade
@@ -389,3 +389,153 @@ components:
         - signed_by
         - graded_at
       description: Computed and signed-off grading result for an agile-consulting scorecard. One-to-one with agile_consulting_scorecard_for_hiring_help. Stores total score (0-16), manifesto subtotal (0-4), principles subtotal (0-12), the engine-computed and respondent-final readiness bands (low/borderline/medium/high), and a recommendation.
+    AgileConsultingScorecardForHiringHelpGradeCreate:
+      type: object
+      description: Writable fields to create or replace a AgileConsultingScorecardForHiringHelpGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        agile_consulting_scorecard_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent agile_consulting_scorecard_for_hiring_help row (unique, 1:1).
+        score_total:
+          type: [integer, 'null']
+          format: int32
+          description: "Total points across all 16 items, 0 to 16. One point per \"yes\" answer."
+        manifesto_subtotal:
+          type: [integer, 'null']
+          format: int32
+          description: Subtotal across the four Manifesto items (m1..m4), 0 to 4.
+        principles_subtotal:
+          type: [integer, 'null']
+          format: int32
+          description: Subtotal across the twelve Principles items (p1..p12), 0 to 12.
+        computed_band:
+          type: string
+          enum:
+            - low
+            - borderline
+            - medium
+            - high
+            - ""
+          description: "Readiness band computed by the engine: low (0-4), borderline (5), medium (6-10), high (11-16)."
+        final_band:
+          type: string
+          enum:
+            - low
+            - borderline
+            - medium
+            - high
+            - ""
+          description: Readiness band signed off by the respondent or sponsor (may equal or differ from computed).
+        override_reason:
+          type: string
+          maxLength: 500
+          description: Reason the final band differs from the computed band (mandatory when they differ).
+        recommendation:
+          type: string
+          enum:
+            - do-not-hire-yet
+            - do-homework-first
+            - trial-engagement
+            - hire-with-focus-areas
+            - reassess-in-3-months
+            - ""
+          description: "Procurement recommendation: do-not-hire-yet, do-homework-first, trial-engagement, hire-with-focus-areas, reassess-in-3-months."
+        recommended_focus_areas:
+          type: string
+          description: Free-text list of focus areas the consultant should prioritize, derived from any flags that fired.
+        review_notes:
+          type: string
+          description: Free-text reviewer summary notes.
+        signed_by:
+          type: string
+          maxLength: 255
+          description: Name or identifier of the person who signed off the grade.
+        signed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp of the electronic signature.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
+      required:
+        - agile_consulting_scorecard_id
+        - computed_band
+        - final_band
+        - override_reason
+        - recommendation
+        - recommended_focus_areas
+        - review_notes
+        - signed_by
+        - graded_at
+    AgileConsultingScorecardForHiringHelpGradePatch:
+      type: object
+      description: Partial merge-patch fields for a AgileConsultingScorecardForHiringHelpGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        agile_consulting_scorecard_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent agile_consulting_scorecard_for_hiring_help row (unique, 1:1).
+        score_total:
+          type: [integer, 'null']
+          format: int32
+          description: "Total points across all 16 items, 0 to 16. One point per \"yes\" answer."
+        manifesto_subtotal:
+          type: [integer, 'null']
+          format: int32
+          description: Subtotal across the four Manifesto items (m1..m4), 0 to 4.
+        principles_subtotal:
+          type: [integer, 'null']
+          format: int32
+          description: Subtotal across the twelve Principles items (p1..p12), 0 to 12.
+        computed_band:
+          type: string
+          enum:
+            - low
+            - borderline
+            - medium
+            - high
+            - ""
+          description: "Readiness band computed by the engine: low (0-4), borderline (5), medium (6-10), high (11-16)."
+        final_band:
+          type: string
+          enum:
+            - low
+            - borderline
+            - medium
+            - high
+            - ""
+          description: Readiness band signed off by the respondent or sponsor (may equal or differ from computed).
+        override_reason:
+          type: string
+          maxLength: 500
+          description: Reason the final band differs from the computed band (mandatory when they differ).
+        recommendation:
+          type: string
+          enum:
+            - do-not-hire-yet
+            - do-homework-first
+            - trial-engagement
+            - hire-with-focus-areas
+            - reassess-in-3-months
+            - ""
+          description: "Procurement recommendation: do-not-hire-yet, do-homework-first, trial-engagement, hire-with-focus-areas, reassess-in-3-months."
+        recommended_focus_areas:
+          type: string
+          description: Free-text list of focus areas the consultant should prioritize, derived from any flags that fired.
+        review_notes:
+          type: string
+          description: Free-text reviewer summary notes.
+        signed_by:
+          type: string
+          maxLength: 255
+          description: Name or identifier of the person who signed off the grade.
+        signed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp of the electronic signature.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.

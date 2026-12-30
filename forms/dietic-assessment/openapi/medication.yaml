@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Medication"
+              $ref: "#/components/schemas/MedicationCreate"
       responses:
         "200":
           description: The newly created Medication
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Medication"
+              $ref: "#/components/schemas/MedicationPatch"
       responses:
         "200":
           description: The updated Medication
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Medication"
+              $ref: "#/components/schemas/MedicationCreate"
       responses:
         "200":
           description: The updated Medication
@@ -346,3 +346,71 @@ components:
         - nutrient_interaction
         - description
       description: Medication, supplement, or nutrition product that a patient may be taking.
+    MedicationCreate:
+      type: object
+      description: Writable fields to create or replace a Medication (server-managed id, created_at, and updated_at omitted).
+      properties:
+        international_nonproprietary_name:
+          type: string
+          description: International Nonproprietary Name (INN) of the medication, as designated by the WHO.
+        brand_name:
+          type: string
+          description: Brand name as the patient knows the product, such as for reconciling a patient-reported supplement to its ingredient.
+        kind:
+          type: string
+          enum:
+            - prescription
+            - over-the-counter
+            - vitamin
+            - mineral
+            - herbal
+            - complementary
+            - oral-nutritional-supplement
+            - enteral-feed
+            - parenteral-nutrition
+            - other
+            - ""
+          description: Kind of product, such as prescription, over-the-counter, vitamin, mineral, herbal, or oral nutritional supplement.
+        nutrient_interaction:
+          type: string
+          description: Known drug-nutrient interaction, such as for firing the drug-nutrient-interaction safety flag.
+        description:
+          type: string
+          description: Description of the medication, including its uses and properties.
+      required:
+        - international_nonproprietary_name
+        - brand_name
+        - kind
+        - nutrient_interaction
+        - description
+    MedicationPatch:
+      type: object
+      description: Partial merge-patch fields for a Medication (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        international_nonproprietary_name:
+          type: string
+          description: International Nonproprietary Name (INN) of the medication, as designated by the WHO.
+        brand_name:
+          type: string
+          description: Brand name as the patient knows the product, such as for reconciling a patient-reported supplement to its ingredient.
+        kind:
+          type: string
+          enum:
+            - prescription
+            - over-the-counter
+            - vitamin
+            - mineral
+            - herbal
+            - complementary
+            - oral-nutritional-supplement
+            - enteral-feed
+            - parenteral-nutrition
+            - other
+            - ""
+          description: Kind of product, such as prescription, over-the-counter, vitamin, mineral, herbal, or oral nutritional supplement.
+        nutrient_interaction:
+          type: string
+          description: Known drug-nutrient interaction, such as for firing the drug-nutrient-interaction safety flag.
+        description:
+          type: string
+          description: Description of the medication, including its uses and properties.

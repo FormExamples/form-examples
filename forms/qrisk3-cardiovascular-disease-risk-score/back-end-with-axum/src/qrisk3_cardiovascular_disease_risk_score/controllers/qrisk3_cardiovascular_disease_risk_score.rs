@@ -182,6 +182,136 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub clinician_name: PatchValue<String>,
+    #[serde(default)]
+    pub clinician_role: PatchValue<String>,
+    #[serde(default)]
+    pub assessed_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub care_setting: PatchValue<String>,
+    #[serde(default)]
+    pub patient_identifier: PatchValue<String>,
+    #[serde(default)]
+    pub age: PatchNullable<f64>,
+    #[serde(default)]
+    pub sex: PatchValue<String>,
+    #[serde(default)]
+    pub ethnicity: PatchValue<String>,
+    #[serde(default)]
+    pub townsend_score: PatchNullable<f64>,
+    #[serde(default)]
+    pub postcode: PatchValue<String>,
+    #[serde(default)]
+    pub smoking_status: PatchValue<String>,
+    #[serde(default)]
+    pub body_mass_index: PatchNullable<f64>,
+    #[serde(default)]
+    pub diabetes_status: PatchValue<String>,
+    #[serde(default)]
+    pub cholesterol_hdl_ratio: PatchNullable<f64>,
+    #[serde(default)]
+    pub systolic_blood_pressure: PatchNullable<f64>,
+    #[serde(default)]
+    pub systolic_blood_pressure_sd: PatchNullable<f64>,
+    #[serde(default)]
+    pub on_blood_pressure_treatment: PatchValue<String>,
+    #[serde(default)]
+    pub family_history_chd: PatchValue<String>,
+    #[serde(default)]
+    pub atrial_fibrillation: PatchValue<String>,
+    #[serde(default)]
+    pub chronic_kidney_disease_stage: PatchValue<String>,
+    #[serde(default)]
+    pub migraine: PatchValue<String>,
+    #[serde(default)]
+    pub rheumatoid_arthritis: PatchValue<String>,
+    #[serde(default)]
+    pub systemic_lupus_erythematosus: PatchValue<String>,
+    #[serde(default)]
+    pub severe_mental_illness: PatchValue<String>,
+    #[serde(default)]
+    pub erectile_dysfunction: PatchValue<String>,
+    #[serde(default)]
+    pub on_atypical_antipsychotics: PatchValue<String>,
+    #[serde(default)]
+    pub on_corticosteroids: PatchValue<String>,
+    #[serde(default)]
+    pub has_established_cvd: PatchValue<String>,
+    #[serde(default)]
+    pub has_familial_hypercholesterolaemia: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_note: PatchValue<String>,
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchNullable<Uuid>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            clinician_name: self.clinician_name.apply(current.clinician_name),
+            clinician_role: self.clinician_role.apply(current.clinician_role),
+            assessed_at: self.assessed_at.apply(current.assessed_at),
+            care_setting: self.care_setting.apply(current.care_setting),
+            patient_identifier: self.patient_identifier.apply(current.patient_identifier),
+            age: self.age.apply(current.age),
+            sex: self.sex.apply(current.sex),
+            ethnicity: self.ethnicity.apply(current.ethnicity),
+            townsend_score: self.townsend_score.apply(current.townsend_score),
+            postcode: self.postcode.apply(current.postcode),
+            smoking_status: self.smoking_status.apply(current.smoking_status),
+            body_mass_index: self.body_mass_index.apply(current.body_mass_index),
+            diabetes_status: self.diabetes_status.apply(current.diabetes_status),
+            cholesterol_hdl_ratio: self
+                .cholesterol_hdl_ratio
+                .apply(current.cholesterol_hdl_ratio),
+            systolic_blood_pressure: self
+                .systolic_blood_pressure
+                .apply(current.systolic_blood_pressure),
+            systolic_blood_pressure_sd: self
+                .systolic_blood_pressure_sd
+                .apply(current.systolic_blood_pressure_sd),
+            on_blood_pressure_treatment: self
+                .on_blood_pressure_treatment
+                .apply(current.on_blood_pressure_treatment),
+            family_history_chd: self.family_history_chd.apply(current.family_history_chd),
+            atrial_fibrillation: self.atrial_fibrillation.apply(current.atrial_fibrillation),
+            chronic_kidney_disease_stage: self
+                .chronic_kidney_disease_stage
+                .apply(current.chronic_kidney_disease_stage),
+            migraine: self.migraine.apply(current.migraine),
+            rheumatoid_arthritis: self
+                .rheumatoid_arthritis
+                .apply(current.rheumatoid_arthritis),
+            systemic_lupus_erythematosus: self
+                .systemic_lupus_erythematosus
+                .apply(current.systemic_lupus_erythematosus),
+            severe_mental_illness: self
+                .severe_mental_illness
+                .apply(current.severe_mental_illness),
+            erectile_dysfunction: self
+                .erectile_dysfunction
+                .apply(current.erectile_dysfunction),
+            on_atypical_antipsychotics: self
+                .on_atypical_antipsychotics
+                .apply(current.on_atypical_antipsychotics),
+            on_corticosteroids: self.on_corticosteroids.apply(current.on_corticosteroids),
+            has_established_cvd: self.has_established_cvd.apply(current.has_established_cvd),
+            has_familial_hypercholesterolaemia: self
+                .has_familial_hypercholesterolaemia
+                .apply(current.has_familial_hypercholesterolaemia),
+            clinical_note: self.clinical_note.apply(current.clinical_note),
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+        }
+    }
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -190,6 +320,19 @@ pub async fn update(
 ) -> Result<Response> {
     params.validate().map_err(|e| unprocessable(&e))?;
     let item = params.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
     format::json(item)
 }
 
@@ -213,5 +356,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

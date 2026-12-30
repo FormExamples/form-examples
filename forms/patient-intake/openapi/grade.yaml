@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradeCreate"
       responses:
         "200":
           description: The newly created Grade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradePatch"
       responses:
         "200":
           description: The updated Grade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradeCreate"
       responses:
         "200":
           description: The updated Grade
@@ -338,3 +338,56 @@ components:
         - risk_factor_count
         - graded_at
       description: Computed risk level grading result for the patient intake assessment. One-to-one child of assessment.
+    GradeCreate:
+      type: object
+      description: Writable fields to create or replace a Grade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        risk_level:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Overall risk level: low (minimal risk factors), medium (some risk factors), high (significant risk factors requiring attention). Empty while an answer it needs is missing."
+        risk_factor_count:
+          type: integer
+          format: int32
+          description: Total number of risk factors identified during intake.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the risk grading was computed.
+      required:
+        - assessment_id
+        - risk_level
+        - risk_factor_count
+        - graded_at
+    GradePatch:
+      type: object
+      description: Partial merge-patch fields for a Grade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        risk_level:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Overall risk level: low (minimal risk factors), medium (some risk factors), high (significant risk factors requiring attention). Empty while an answer it needs is missing."
+        risk_factor_count:
+          type: integer
+          format: int32
+          description: Total number of risk factors identified during intake.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the risk grading was computed.

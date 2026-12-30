@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/WardRoundNote"
+              $ref: "#/components/schemas/WardRoundNoteCreate"
       responses:
         "200":
           description: The newly created WardRoundNote
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/WardRoundNote"
+              $ref: "#/components/schemas/WardRoundNotePatch"
       responses:
         "200":
           description: The updated WardRoundNote
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/WardRoundNote"
+              $ref: "#/components/schemas/WardRoundNoteCreate"
       responses:
         "200":
           description: The updated WardRoundNote
@@ -497,3 +497,353 @@ components:
         - discharge_not_estimable
         - clinical_note
       description: "Main ward-round-note record for one daily inpatient review: review header, patient and clinician identification, and the ten review components (overnight events, problem list, examination and NEWS2, investigations, VTE, medication, plan, escalation, estimated discharge) as free text and enum flags. Completeness grade, fired rules, and flags live in child tables."
+    WardRoundNoteCreate:
+      type: object
+      description: Writable fields to create or replace a WardRoundNote (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient this review documents (restrict delete).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the reviewing clinician (restrict delete); optional.
+        clinician_name:
+          type: string
+          description: "Name of the reviewing clinician (required component: header)."
+        clinician_grade:
+          type: string
+          enum:
+            - fy1
+            - fy2
+            - core-trainee
+            - specialty-registrar
+            - acp
+            - physician-associate
+            - consultant
+            - ""
+          description: "Grade of the reviewing clinician: fy1, fy2, core-trainee, specialty-registrar, acp, physician-associate, or consultant (required component: header)."
+        reviewed_at:
+          type: [string, 'null']
+          format: date-time
+          description: "Date and time of the review (required component: header)."
+        ward:
+          type: string
+          description: Ward or location where the review took place.
+        patient_identifier:
+          type: string
+          maxLength: 100
+          description: Local patient identifier as recorded on the entry.
+        admission_date:
+          type: [string, 'null']
+          format: date
+          description: Date of admission.
+        primary_diagnosis:
+          type: string
+          description: Reason for admission or working diagnosis.
+        overnight_events:
+          type: string
+          description: "Component 2: overnight events since the previous review (recommended component)."
+        no_overnight_events:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Explicit \"no overnight events\" flag (yes/no); yes documents component 2 as a deliberate negative."
+        problem_list:
+          type: string
+          description: "Component 3: current issues, problem list, and progress (required component: problems)."
+        examination_summary:
+          type: string
+          description: "Component 4: examination summary (required component: examination, with news2_total)."
+        news2_total:
+          type: [integer, 'null']
+          format: int32
+          description: "Component 4: latest NEWS2 total (0..20+); NULL when unrecorded."
+        news2_single_param_three:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether any single NEWS2 parameter scores 3 (yes/no); drives the deteriorating-NEWS2 flag.
+        observation_trend:
+          type: string
+          enum:
+            - improving
+            - stable
+            - deteriorating
+            - ""
+          description: "Component 4: observation trend: improving, stable, or deteriorating."
+        investigations_reviewed:
+          type: string
+          description: "Component 5: investigations and results reviewed (required component: investigations)."
+        no_investigations_outstanding:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Explicit \"none outstanding\" flag (yes/no); yes documents component 5 as a deliberate negative."
+        abnormal_result_flagged:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether an abnormal or critical result is present (yes/no); drives the abnormal-results-not-actioned flag.
+        abnormal_result_actioned:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether an action was recorded for the abnormal result (yes/no).
+        vte_status:
+          type: string
+          enum:
+            - assessed
+            - not-required
+            - not-done
+            - ""
+          description: "Component 6: VTE assessment status: assessed, not-required, or not-done (required component: vte)."
+        vte_prophylaxis_in_place:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether VTE prophylaxis is in place (yes/no).
+        medication_changes:
+          type: string
+          description: "Component 7: medication changes made on the review (required component: medication)."
+        no_medication_changes:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Explicit \"no medication changes\" flag (yes/no); yes documents component 7 as a deliberate negative."
+        plan_and_jobs:
+          type: string
+          description: "Component 8: plan and jobs for the day (required component: plan)."
+        escalation_status:
+          type: string
+          enum:
+            - for-full-escalation
+            - ward-level-ceiling
+            - dnacpr
+            - not-recorded
+            - ""
+          description: "Component 9: escalation / ceiling-of-care status: for-full-escalation, ward-level-ceiling, dnacpr, or not-recorded (required component: escalation)."
+        senior_review_present:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether a consultant or senior grade is named on the entry (yes/no); drives the no-senior-review flag.
+        estimated_discharge_date:
+          type: [string, 'null']
+          format: date
+          description: "Component 10: estimated date of discharge; NULL when not set (recommended component)."
+        discharge_not_estimable:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Explicit \"not yet estimable\" flag (yes/no); yes documents component 10 as a deliberate negative."
+        clinical_note:
+          type: string
+          description: Optional free-text summary note shown in the summary.
+      required:
+        - patient_id
+        - clinician_name
+        - clinician_grade
+        - ward
+        - patient_identifier
+        - primary_diagnosis
+        - overnight_events
+        - no_overnight_events
+        - problem_list
+        - examination_summary
+        - news2_single_param_three
+        - observation_trend
+        - investigations_reviewed
+        - no_investigations_outstanding
+        - abnormal_result_flagged
+        - abnormal_result_actioned
+        - vte_status
+        - vte_prophylaxis_in_place
+        - medication_changes
+        - no_medication_changes
+        - plan_and_jobs
+        - escalation_status
+        - senior_review_present
+        - discharge_not_estimable
+        - clinical_note
+    WardRoundNotePatch:
+      type: object
+      description: Partial merge-patch fields for a WardRoundNote (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient this review documents (restrict delete).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the reviewing clinician (restrict delete); optional.
+        clinician_name:
+          type: string
+          description: "Name of the reviewing clinician (required component: header)."
+        clinician_grade:
+          type: string
+          enum:
+            - fy1
+            - fy2
+            - core-trainee
+            - specialty-registrar
+            - acp
+            - physician-associate
+            - consultant
+            - ""
+          description: "Grade of the reviewing clinician: fy1, fy2, core-trainee, specialty-registrar, acp, physician-associate, or consultant (required component: header)."
+        reviewed_at:
+          type: [string, 'null']
+          format: date-time
+          description: "Date and time of the review (required component: header)."
+        ward:
+          type: string
+          description: Ward or location where the review took place.
+        patient_identifier:
+          type: string
+          maxLength: 100
+          description: Local patient identifier as recorded on the entry.
+        admission_date:
+          type: [string, 'null']
+          format: date
+          description: Date of admission.
+        primary_diagnosis:
+          type: string
+          description: Reason for admission or working diagnosis.
+        overnight_events:
+          type: string
+          description: "Component 2: overnight events since the previous review (recommended component)."
+        no_overnight_events:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Explicit \"no overnight events\" flag (yes/no); yes documents component 2 as a deliberate negative."
+        problem_list:
+          type: string
+          description: "Component 3: current issues, problem list, and progress (required component: problems)."
+        examination_summary:
+          type: string
+          description: "Component 4: examination summary (required component: examination, with news2_total)."
+        news2_total:
+          type: [integer, 'null']
+          format: int32
+          description: "Component 4: latest NEWS2 total (0..20+); NULL when unrecorded."
+        news2_single_param_three:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether any single NEWS2 parameter scores 3 (yes/no); drives the deteriorating-NEWS2 flag.
+        observation_trend:
+          type: string
+          enum:
+            - improving
+            - stable
+            - deteriorating
+            - ""
+          description: "Component 4: observation trend: improving, stable, or deteriorating."
+        investigations_reviewed:
+          type: string
+          description: "Component 5: investigations and results reviewed (required component: investigations)."
+        no_investigations_outstanding:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Explicit \"none outstanding\" flag (yes/no); yes documents component 5 as a deliberate negative."
+        abnormal_result_flagged:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether an abnormal or critical result is present (yes/no); drives the abnormal-results-not-actioned flag.
+        abnormal_result_actioned:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether an action was recorded for the abnormal result (yes/no).
+        vte_status:
+          type: string
+          enum:
+            - assessed
+            - not-required
+            - not-done
+            - ""
+          description: "Component 6: VTE assessment status: assessed, not-required, or not-done (required component: vte)."
+        vte_prophylaxis_in_place:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether VTE prophylaxis is in place (yes/no).
+        medication_changes:
+          type: string
+          description: "Component 7: medication changes made on the review (required component: medication)."
+        no_medication_changes:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Explicit \"no medication changes\" flag (yes/no); yes documents component 7 as a deliberate negative."
+        plan_and_jobs:
+          type: string
+          description: "Component 8: plan and jobs for the day (required component: plan)."
+        escalation_status:
+          type: string
+          enum:
+            - for-full-escalation
+            - ward-level-ceiling
+            - dnacpr
+            - not-recorded
+            - ""
+          description: "Component 9: escalation / ceiling-of-care status: for-full-escalation, ward-level-ceiling, dnacpr, or not-recorded (required component: escalation)."
+        senior_review_present:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether a consultant or senior grade is named on the entry (yes/no); drives the no-senior-review flag.
+        estimated_discharge_date:
+          type: [string, 'null']
+          format: date
+          description: "Component 10: estimated date of discharge; NULL when not set (recommended component)."
+        discharge_not_estimable:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Explicit \"not yet estimable\" flag (yes/no); yes documents component 10 as a deliberate negative."
+        clinical_note:
+          type: string
+          description: Optional free-text summary note shown in the summary.

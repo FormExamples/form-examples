@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/BowelCancerScreeningFitGrade"
+              $ref: "#/components/schemas/BowelCancerScreeningFitGradeCreate"
       responses:
         "200":
           description: The newly created BowelCancerScreeningFitGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/BowelCancerScreeningFitGrade"
+              $ref: "#/components/schemas/BowelCancerScreeningFitGradePatch"
       responses:
         "200":
           description: The updated BowelCancerScreeningFitGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/BowelCancerScreeningFitGrade"
+              $ref: "#/components/schemas/BowelCancerScreeningFitGradeCreate"
       responses:
         "200":
           description: The updated BowelCancerScreeningFitGrade
@@ -354,3 +354,86 @@ components:
         - status
         - graded_at
       description: "Computed result classification for a bowel-cancer-screening FIT record: result class, recommended management action, symptomatic-pathway indicator, and completeness status."
+    BowelCancerScreeningFitGradeCreate:
+      type: object
+      description: Writable fields to create or replace a BowelCancerScreeningFitGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        bowel_cancer_screening_fit_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent bowel-cancer-screening FIT record (unique, 1:1).
+        result_class:
+          type: string
+          enum:
+            - negative
+            - positive
+            - spoilt
+            - ""
+          description: "Result classification: negative (below threshold), positive (at or above threshold), spoilt (kit not returned or inadequate sample), or empty when returned and adequate but no numeric result."
+        management_action:
+          type: string
+          enum:
+            - routine-recall
+            - refer-colonoscopy
+            - repeat-kit
+            - ""
+          description: "Recommended management action: routine-recall (negative), refer-colonoscopy (positive), or repeat-kit (non-return, spoilt, or incomplete)."
+        symptomatic_pathway:
+          type: boolean
+          description: Whether the participant is routed to the urgent suspected-cancer pathway (red-flag symptoms present); set independently of the result class.
+        status:
+          type: string
+          enum:
+            - complete
+            - incomplete
+            - ""
+          description: "Completeness status: complete when the fields required for the reached branch are present; otherwise incomplete."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.
+      required:
+        - bowel_cancer_screening_fit_id
+        - result_class
+        - management_action
+        - symptomatic_pathway
+        - status
+        - graded_at
+    BowelCancerScreeningFitGradePatch:
+      type: object
+      description: Partial merge-patch fields for a BowelCancerScreeningFitGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        bowel_cancer_screening_fit_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent bowel-cancer-screening FIT record (unique, 1:1).
+        result_class:
+          type: string
+          enum:
+            - negative
+            - positive
+            - spoilt
+            - ""
+          description: "Result classification: negative (below threshold), positive (at or above threshold), spoilt (kit not returned or inadequate sample), or empty when returned and adequate but no numeric result."
+        management_action:
+          type: string
+          enum:
+            - routine-recall
+            - refer-colonoscopy
+            - repeat-kit
+            - ""
+          description: "Recommended management action: routine-recall (negative), refer-colonoscopy (positive), or repeat-kit (non-return, spoilt, or incomplete)."
+        symptomatic_pathway:
+          type: boolean
+          description: Whether the participant is routed to the urgent suspected-cancer pathway (red-flag symptoms present); set independently of the result class.
+        status:
+          type: string
+          enum:
+            - complete
+            - incomplete
+            - ""
+          description: "Completeness status: complete when the fields required for the reached branch are present; otherwise incomplete."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.

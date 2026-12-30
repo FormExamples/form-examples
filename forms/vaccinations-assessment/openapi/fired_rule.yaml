@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/FiredRule"
+              $ref: "#/components/schemas/FiredRuleCreate"
       responses:
         "200":
           description: The newly created FiredRule
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/FiredRule"
+              $ref: "#/components/schemas/FiredRulePatch"
       responses:
         "200":
           description: The updated FiredRule
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/FiredRule"
+              $ref: "#/components/schemas/FiredRuleCreate"
       responses:
         "200":
           description: The updated FiredRule
@@ -341,3 +341,61 @@ components:
         - description
         - concern_level
       description: Vaccination rules that fired during assessment grading. Many-to-one child of grade.
+    FiredRuleCreate:
+      type: object
+      description: Writable fields to create or replace a FiredRule (server-managed id, created_at, and updated_at omitted).
+      properties:
+        grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the grade table.
+        rule_id:
+          type: string
+          maxLength: 30
+          description: Identifier of the vaccination rule that fired (e.g. VAX-001).
+        category:
+          type: string
+          maxLength: 50
+          description: Category the rule belongs to (e.g. Childhood, Adult, Contraindication).
+        description:
+          type: string
+          description: Description.
+        concern_level:
+          type: string
+          enum:
+            - high
+            - medium
+            - low
+          description: "Concern level: high, medium, or low."
+      required:
+        - grade_id
+        - rule_id
+        - category
+        - description
+        - concern_level
+    FiredRulePatch:
+      type: object
+      description: Partial merge-patch fields for a FiredRule (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the grade table.
+        rule_id:
+          type: string
+          maxLength: 30
+          description: Identifier of the vaccination rule that fired (e.g. VAX-001).
+        category:
+          type: string
+          maxLength: 50
+          description: Category the rule belongs to (e.g. Childhood, Adult, Contraindication).
+        description:
+          type: string
+          description: Description.
+        concern_level:
+          type: string
+          enum:
+            - high
+            - medium
+            - low
+          description: "Concern level: high, medium, or low."

@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Reviewer"
+              $ref: "#/components/schemas/ReviewerCreate"
       responses:
         "200":
           description: The newly created Reviewer
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Reviewer"
+              $ref: "#/components/schemas/ReviewerPatch"
       responses:
         "200":
           description: The updated Reviewer
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Reviewer"
+              $ref: "#/components/schemas/ReviewerCreate"
       responses:
         "200":
           description: The updated Reviewer
@@ -340,3 +340,61 @@ components:
         - role
         - bar_or_license_number
       description: "Reviewer: the attorney, social worker, or facility staff member who reviews the directive for execution readiness."
+    ReviewerCreate:
+      type: object
+      description: Writable fields to create or replace a Reviewer (server-managed id, created_at, and updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Full name of the reviewer.
+        email:
+          type: [string, 'null']
+          description: Email address.
+        phone:
+          type: [string, 'null']
+          description: Phone number.
+        role:
+          type: string
+          enum:
+            - attorney
+            - paralegal
+            - social-worker
+            - nurse
+            - chaplain
+            - other
+            - ""
+          description: "Reviewer role: attorney, paralegal, social-worker, nurse, chaplain, or other."
+        bar_or_license_number:
+          type: string
+          description: State bar or professional license number, where applicable.
+      required:
+        - name
+        - role
+        - bar_or_license_number
+    ReviewerPatch:
+      type: object
+      description: Partial merge-patch fields for a Reviewer (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Full name of the reviewer.
+        email:
+          type: [string, 'null']
+          description: Email address.
+        phone:
+          type: [string, 'null']
+          description: Phone number.
+        role:
+          type: string
+          enum:
+            - attorney
+            - paralegal
+            - social-worker
+            - nurse
+            - chaplain
+            - other
+            - ""
+          description: "Reviewer role: attorney, paralegal, social-worker, nurse, chaplain, or other."
+        bar_or_license_number:
+          type: string
+          description: State bar or professional license number, where applicable.

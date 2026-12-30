@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Organizer"
+              $ref: "#/components/schemas/OrganizerCreate"
       responses:
         "200":
           description: The newly created Organizer
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Organizer"
+              $ref: "#/components/schemas/OrganizerPatch"
       responses:
         "200":
           description: The updated Organizer
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Organizer"
+              $ref: "#/components/schemas/OrganizerCreate"
       responses:
         "200":
           description: The updated Organizer
@@ -376,3 +376,127 @@ components:
         - timezone
         - preferred_contact
       description: "Person who schedules a meeting and signs the record. The analogue of patient in a clinical form: the subject of the assessment is the meeting itself, but the organizer is the human who scheduled it."
+    OrganizerCreate:
+      type: object
+      description: Writable fields to create or replace a Organizer (server-managed id, created_at, and updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Organizer full name.
+        email:
+          type: string
+          maxLength: 320
+          description: Organizer email address.
+        phone:
+          type: string
+          maxLength: 64
+          description: Organizer phone number.
+        role:
+          type: string
+          enum:
+            - organizer
+            - secretary
+            - chair
+            - facilitator
+            - project-manager
+            - scrum-master
+            - assistant
+            - team-lead
+            - executive
+            - clinician
+            - other
+            - ""
+          description: "Organizer role: organizer, secretary, chair, facilitator, project-manager, scrum-master, etc."
+        organisation:
+          type: string
+          maxLength: 255
+          description: Organisation, company, or trust the organizer belongs to.
+        team:
+          type: string
+          maxLength: 255
+          description: Team or department within the organisation.
+        location:
+          type: string
+          maxLength: 255
+          description: Physical or virtual base location of the organizer.
+        timezone:
+          type: string
+          maxLength: 64
+          description: IANA timezone identifier (e.g. Europe/London).
+        preferred_contact:
+          type: string
+          enum:
+            - email
+            - phone
+            - chat
+            - in-person
+            - ""
+          description: "Preferred contact channel: email, phone, chat, or in-person."
+      required:
+        - name
+        - email
+        - phone
+        - role
+        - organisation
+        - team
+        - location
+        - timezone
+        - preferred_contact
+    OrganizerPatch:
+      type: object
+      description: Partial merge-patch fields for a Organizer (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Organizer full name.
+        email:
+          type: string
+          maxLength: 320
+          description: Organizer email address.
+        phone:
+          type: string
+          maxLength: 64
+          description: Organizer phone number.
+        role:
+          type: string
+          enum:
+            - organizer
+            - secretary
+            - chair
+            - facilitator
+            - project-manager
+            - scrum-master
+            - assistant
+            - team-lead
+            - executive
+            - clinician
+            - other
+            - ""
+          description: "Organizer role: organizer, secretary, chair, facilitator, project-manager, scrum-master, etc."
+        organisation:
+          type: string
+          maxLength: 255
+          description: Organisation, company, or trust the organizer belongs to.
+        team:
+          type: string
+          maxLength: 255
+          description: Team or department within the organisation.
+        location:
+          type: string
+          maxLength: 255
+          description: Physical or virtual base location of the organizer.
+        timezone:
+          type: string
+          maxLength: 64
+          description: IANA timezone identifier (e.g. Europe/London).
+        preferred_contact:
+          type: string
+          enum:
+            - email
+            - phone
+            - chat
+            - in-person
+            - ""
+          description: "Preferred contact channel: email, phone, chat, or in-person."

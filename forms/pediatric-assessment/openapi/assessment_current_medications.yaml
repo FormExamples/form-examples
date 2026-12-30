@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentCurrentMedications"
+              $ref: "#/components/schemas/AssessmentCurrentMedicationsCreate"
       responses:
         "200":
           description: The newly created AssessmentCurrentMedications
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentCurrentMedications"
+              $ref: "#/components/schemas/AssessmentCurrentMedicationsPatch"
       responses:
         "200":
           description: The updated AssessmentCurrentMedications
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentCurrentMedications"
+              $ref: "#/components/schemas/AssessmentCurrentMedicationsCreate"
       responses:
         "200":
           description: The updated AssessmentCurrentMedications
@@ -368,3 +368,111 @@ components:
         - adverse_drug_reactions
         - additional_notes
       description: Current medications section header. One-to-one child of assessment.
+    AssessmentCurrentMedicationsCreate:
+      type: object
+      description: Writable fields to create or replace a AssessmentCurrentMedications (server-managed id, created_at, and updated_at omitted).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        takes_regular_medications:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the child takes any regular prescribed medications.
+        takes_over_the_counter:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the child takes any over-the-counter medications.
+        over_the_counter_details:
+          type: string
+          description: Over the counter details.
+        takes_supplements:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the child takes any vitamin or nutritional supplements.
+        supplement_details:
+          type: string
+          description: Supplement details.
+        medication_adherence:
+          type: string
+          enum:
+            - good
+            - fair
+            - poor
+            - ""
+          description: "Reported medication adherence: good, fair, poor, or empty."
+        adverse_drug_reactions:
+          type: string
+          description: Free-text description of any adverse drug reactions experienced.
+        additional_notes:
+          type: string
+          description: Additional notes.
+      required:
+        - assessment_id
+        - takes_regular_medications
+        - takes_over_the_counter
+        - over_the_counter_details
+        - takes_supplements
+        - supplement_details
+        - medication_adherence
+        - adverse_drug_reactions
+        - additional_notes
+    AssessmentCurrentMedicationsPatch:
+      type: object
+      description: Partial merge-patch fields for a AssessmentCurrentMedications (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        takes_regular_medications:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the child takes any regular prescribed medications.
+        takes_over_the_counter:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the child takes any over-the-counter medications.
+        over_the_counter_details:
+          type: string
+          description: Over the counter details.
+        takes_supplements:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the child takes any vitamin or nutritional supplements.
+        supplement_details:
+          type: string
+          description: Supplement details.
+        medication_adherence:
+          type: string
+          enum:
+            - good
+            - fair
+            - poor
+            - ""
+          description: "Reported medication adherence: good, fair, poor, or empty."
+        adverse_drug_reactions:
+          type: string
+          description: Free-text description of any adverse drug reactions experienced.
+        additional_notes:
+          type: string
+          description: Additional notes.

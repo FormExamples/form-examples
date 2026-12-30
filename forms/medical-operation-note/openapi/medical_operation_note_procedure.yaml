@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicalOperationNoteProcedure"
+              $ref: "#/components/schemas/MedicalOperationNoteProcedureCreate"
       responses:
         "200":
           description: The newly created MedicalOperationNoteProcedure
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicalOperationNoteProcedure"
+              $ref: "#/components/schemas/MedicalOperationNoteProcedurePatch"
       responses:
         "200":
           description: The updated MedicalOperationNoteProcedure
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicalOperationNoteProcedure"
+              $ref: "#/components/schemas/MedicalOperationNoteProcedureCreate"
       responses:
         "200":
           description: The updated MedicalOperationNoteProcedure
@@ -360,3 +360,97 @@ components:
         - laterality
         - sequence_index
       description: Planned and performed procedures linked to an operation note, with OPCS-4 coding and role (primary, secondary, unplanned).
+    MedicalOperationNoteProcedureCreate:
+      type: object
+      description: Writable fields to create or replace a MedicalOperationNoteProcedure (server-managed id, created_at, and updated_at omitted).
+      properties:
+        medical_operation_note_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent operation note.
+        role:
+          type: string
+          enum:
+            - planned-primary
+            - planned-secondary
+            - performed-primary
+            - performed-secondary
+            - unplanned
+            - ""
+          description: "Procedure role: planned-primary, planned-secondary, performed-primary, performed-secondary, or unplanned."
+        opcs4_code:
+          type: string
+          maxLength: 10
+          description: NHS Digital OPCS-4 procedure classification code.
+        name:
+          type: string
+          maxLength: 255
+          description: Short procedure name.
+        description:
+          type: string
+          description: Free-text procedure description.
+        laterality:
+          type: string
+          enum:
+            - left
+            - right
+            - bilateral
+            - midline
+            - na
+            - ""
+          description: "Procedure laterality: left, right, bilateral, midline, or na."
+        sequence_index:
+          type: integer
+          format: int32
+          description: Sequence order within the case (0-based).
+      required:
+        - medical_operation_note_id
+        - role
+        - opcs4_code
+        - name
+        - description
+        - laterality
+        - sequence_index
+    MedicalOperationNoteProcedurePatch:
+      type: object
+      description: Partial merge-patch fields for a MedicalOperationNoteProcedure (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        medical_operation_note_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent operation note.
+        role:
+          type: string
+          enum:
+            - planned-primary
+            - planned-secondary
+            - performed-primary
+            - performed-secondary
+            - unplanned
+            - ""
+          description: "Procedure role: planned-primary, planned-secondary, performed-primary, performed-secondary, or unplanned."
+        opcs4_code:
+          type: string
+          maxLength: 10
+          description: NHS Digital OPCS-4 procedure classification code.
+        name:
+          type: string
+          maxLength: 255
+          description: Short procedure name.
+        description:
+          type: string
+          description: Free-text procedure description.
+        laterality:
+          type: string
+          enum:
+            - left
+            - right
+            - bilateral
+            - midline
+            - na
+            - ""
+          description: "Procedure laterality: left, right, bilateral, midline, or na."
+        sequence_index:
+          type: integer
+          format: int32
+          description: Sequence order within the case (0-based).

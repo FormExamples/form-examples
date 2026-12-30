@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ExpenseReimbursement"
+              $ref: "#/components/schemas/ExpenseReimbursementCreate"
       responses:
         "200":
           description: The newly created ExpenseReimbursement
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ExpenseReimbursement"
+              $ref: "#/components/schemas/ExpenseReimbursementPatch"
       responses:
         "200":
           description: The updated ExpenseReimbursement
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ExpenseReimbursement"
+              $ref: "#/components/schemas/ExpenseReimbursementCreate"
       responses:
         "200":
           description: The updated ExpenseReimbursement
@@ -426,3 +426,223 @@ components:
         - declaration_receipts_attached
         - declaration_signed_name
       description: "Expense reimbursement claim: a worker asks the employer to repay money the worker spent personally on work-related expenses."
+    ExpenseReimbursementCreate:
+      type: object
+      description: Writable fields to create or replace a ExpenseReimbursement (server-managed id, created_at, and updated_at omitted).
+      properties:
+        worker_id:
+          type: string
+          format: uuid
+          description: Foreign key to the worker table.
+        manager_id:
+          type: string
+          format: uuid
+          description: Foreign key to the manager table.
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - under-review
+            - approved
+            - partially-approved
+            - rejected
+            - paid
+            - withdrawn
+            - ""
+          description: Lifecycle status of this row.
+        claim_date:
+          type: [string, 'null']
+          format: date
+          description: Claim date.
+        claim_period_start_date:
+          type: [string, 'null']
+          format: date
+          description: Claim period start date.
+        claim_period_end_date:
+          type: [string, 'null']
+          format: date
+          description: Claim period end date.
+        claim_title:
+          type: string
+          maxLength: 255
+          description: Claim title.
+        business_purpose:
+          type: string
+          description: Business purpose.
+        project_or_cost_code:
+          type: string
+          maxLength: 64
+          description: Project or cost code.
+        currency_as_iso_4217:
+          type: string
+          maxLength: 3
+          description: Currency as iso 4217.
+        total_amount:
+          type: [number, 'null']
+          format: double
+          description: Total amount.
+        total_vat_amount:
+          type: [number, 'null']
+          format: double
+          description: Total vat amount.
+        advance_already_received_amount:
+          type: [number, 'null']
+          format: double
+          description: Advance already received amount.
+        amount_to_repay:
+          type: [number, 'null']
+          format: double
+          description: Amount to repay.
+        repayment_method:
+          type: string
+          enum:
+            - payroll
+            - bank-transfer
+            - cheque
+            - cash
+            - other
+            - ""
+          description: "Repayment method. One of: payroll, bank-transfer, cheque, cash, other."
+        bank_account_name:
+          type: string
+          maxLength: 255
+          description: Bank account name.
+        bank_account_last_four:
+          type: [string, 'null']
+          maxLength: 4
+          description: Bank account last four.
+        declaration_expenses_were_incurred_wholly_for_work:
+          type: boolean
+          description: Declaration expenses were incurred wholly for work.
+        declaration_no_duplicate_claim:
+          type: boolean
+          description: Declaration no duplicate claim.
+        declaration_receipts_attached:
+          type: boolean
+          description: Declaration receipts attached.
+        declaration_signed_name:
+          type: string
+          maxLength: 255
+          description: Declaration signed name.
+        declaration_signed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Declaration signed at.
+      required:
+        - worker_id
+        - manager_id
+        - status
+        - claim_title
+        - business_purpose
+        - project_or_cost_code
+        - currency_as_iso_4217
+        - repayment_method
+        - bank_account_name
+        - declaration_expenses_were_incurred_wholly_for_work
+        - declaration_no_duplicate_claim
+        - declaration_receipts_attached
+        - declaration_signed_name
+    ExpenseReimbursementPatch:
+      type: object
+      description: Partial merge-patch fields for a ExpenseReimbursement (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        worker_id:
+          type: string
+          format: uuid
+          description: Foreign key to the worker table.
+        manager_id:
+          type: string
+          format: uuid
+          description: Foreign key to the manager table.
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - under-review
+            - approved
+            - partially-approved
+            - rejected
+            - paid
+            - withdrawn
+            - ""
+          description: Lifecycle status of this row.
+        claim_date:
+          type: [string, 'null']
+          format: date
+          description: Claim date.
+        claim_period_start_date:
+          type: [string, 'null']
+          format: date
+          description: Claim period start date.
+        claim_period_end_date:
+          type: [string, 'null']
+          format: date
+          description: Claim period end date.
+        claim_title:
+          type: string
+          maxLength: 255
+          description: Claim title.
+        business_purpose:
+          type: string
+          description: Business purpose.
+        project_or_cost_code:
+          type: string
+          maxLength: 64
+          description: Project or cost code.
+        currency_as_iso_4217:
+          type: string
+          maxLength: 3
+          description: Currency as iso 4217.
+        total_amount:
+          type: [number, 'null']
+          format: double
+          description: Total amount.
+        total_vat_amount:
+          type: [number, 'null']
+          format: double
+          description: Total vat amount.
+        advance_already_received_amount:
+          type: [number, 'null']
+          format: double
+          description: Advance already received amount.
+        amount_to_repay:
+          type: [number, 'null']
+          format: double
+          description: Amount to repay.
+        repayment_method:
+          type: string
+          enum:
+            - payroll
+            - bank-transfer
+            - cheque
+            - cash
+            - other
+            - ""
+          description: "Repayment method. One of: payroll, bank-transfer, cheque, cash, other."
+        bank_account_name:
+          type: string
+          maxLength: 255
+          description: Bank account name.
+        bank_account_last_four:
+          type: [string, 'null']
+          maxLength: 4
+          description: Bank account last four.
+        declaration_expenses_were_incurred_wholly_for_work:
+          type: boolean
+          description: Declaration expenses were incurred wholly for work.
+        declaration_no_duplicate_claim:
+          type: boolean
+          description: Declaration no duplicate claim.
+        declaration_receipts_attached:
+          type: boolean
+          description: Declaration receipts attached.
+        declaration_signed_name:
+          type: string
+          maxLength: 255
+          description: Declaration signed name.
+        declaration_signed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Declaration signed at.

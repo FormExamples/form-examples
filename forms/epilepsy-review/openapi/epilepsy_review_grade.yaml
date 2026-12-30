@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/EpilepsyReviewGrade"
+              $ref: "#/components/schemas/EpilepsyReviewGradeCreate"
       responses:
         "200":
           description: The newly created EpilepsyReviewGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/EpilepsyReviewGrade"
+              $ref: "#/components/schemas/EpilepsyReviewGradePatch"
       responses:
         "200":
           description: The updated EpilepsyReviewGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/EpilepsyReviewGrade"
+              $ref: "#/components/schemas/EpilepsyReviewGradeCreate"
       responses:
         "200":
           description: The updated EpilepsyReviewGrade
@@ -346,3 +346,72 @@ components:
         - review_status
         - graded_at
       description: "Computed seizure-control classification and completeness grading result for an epilepsy annual review: seizure control, review-completeness status, and the count of documented required domains. 1:1 with the parent review."
+    EpilepsyReviewGradeCreate:
+      type: object
+      description: Writable fields to create or replace a EpilepsyReviewGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        epilepsy_review_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent epilepsy review (unique, 1:1).
+        seizure_control:
+          type: string
+          enum:
+            - seizure-free
+            - controlled
+            - uncontrolled
+            - ""
+          description: "Seizure-control classification: seizure-free, controlled, or uncontrolled."
+        review_status:
+          type: string
+          enum:
+            - complete
+            - partial
+            - incomplete
+            - ""
+          description: "Review completeness: complete, partial, or incomplete."
+        completeness_score:
+          type: [integer, 'null']
+          format: int32
+          description: Count of documented required review domains.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+      required:
+        - epilepsy_review_id
+        - seizure_control
+        - review_status
+        - graded_at
+    EpilepsyReviewGradePatch:
+      type: object
+      description: Partial merge-patch fields for a EpilepsyReviewGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        epilepsy_review_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent epilepsy review (unique, 1:1).
+        seizure_control:
+          type: string
+          enum:
+            - seizure-free
+            - controlled
+            - uncontrolled
+            - ""
+          description: "Seizure-control classification: seizure-free, controlled, or uncontrolled."
+        review_status:
+          type: string
+          enum:
+            - complete
+            - partial
+            - incomplete
+            - ""
+          description: "Review completeness: complete, partial, or incomplete."
+        completeness_score:
+          type: [integer, 'null']
+          format: int32
+          description: Count of documented required review domains.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.

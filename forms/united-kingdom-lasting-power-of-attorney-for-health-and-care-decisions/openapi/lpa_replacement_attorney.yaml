@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/LpaReplacementAttorney"
+              $ref: "#/components/schemas/LpaReplacementAttorneyCreate"
       responses:
         "200":
           description: The newly created LpaReplacementAttorney
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/LpaReplacementAttorney"
+              $ref: "#/components/schemas/LpaReplacementAttorneyPatch"
       responses:
         "200":
           description: The updated LpaReplacementAttorney
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/LpaReplacementAttorney"
+              $ref: "#/components/schemas/LpaReplacementAttorneyCreate"
       responses:
         "200":
           description: The updated LpaReplacementAttorney
@@ -333,3 +333,46 @@ components:
         - order_position
         - replacement_trigger
       description: Join table linking an LPA to its replacement attorneys.
+    LpaReplacementAttorneyCreate:
+      type: object
+      description: Writable fields to create or replace a LpaReplacementAttorney (server-managed id, created_at, and updated_at omitted).
+      properties:
+        lpa_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent LPA.
+        replacement_attorney_id:
+          type: string
+          format: uuid
+          description: Foreign key to the replacement attorney.
+        order_position:
+          type: integer
+          format: int32
+          description: Order position 1-4 in which this replacement appears on the LP1H form.
+        replacement_trigger:
+          type: string
+          description: Free-text description of the conditions under which this replacement steps in. OPG accepts free text but unusual triggers raise R-MCA-INSTR-LAW.
+      required:
+        - lpa_id
+        - replacement_attorney_id
+        - order_position
+        - replacement_trigger
+    LpaReplacementAttorneyPatch:
+      type: object
+      description: Partial merge-patch fields for a LpaReplacementAttorney (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        lpa_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent LPA.
+        replacement_attorney_id:
+          type: string
+          format: uuid
+          description: Foreign key to the replacement attorney.
+        order_position:
+          type: integer
+          format: int32
+          description: Order position 1-4 in which this replacement appears on the LP1H form.
+        replacement_trigger:
+          type: string
+          description: Free-text description of the conditions under which this replacement steps in. OPG accepts free text but unusual triggers raise R-MCA-INSTR-LAW.

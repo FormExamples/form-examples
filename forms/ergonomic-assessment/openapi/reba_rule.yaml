@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/RebaRule"
+              $ref: "#/components/schemas/RebaRuleCreate"
       responses:
         "200":
           description: The newly created RebaRule
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/RebaRule"
+              $ref: "#/components/schemas/RebaRulePatch"
       responses:
         "200":
           description: The updated RebaRule
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/RebaRule"
+              $ref: "#/components/schemas/RebaRuleCreate"
       responses:
         "200":
           description: The updated RebaRule
@@ -331,3 +331,42 @@ components:
         - description
         - score
       description: Reference table of REBA scoring rules. Each rule has an ID, system, description, and score contribution.
+    RebaRuleCreate:
+      type: object
+      description: Writable fields to create or replace a RebaRule (server-managed id, created_at, and updated_at omitted).
+      properties:
+        code:
+          type: string
+          description: Rule code (e.g. REBA-NECK). UNIQUE stable identifier used by application code and audit records.
+        system:
+          type: string
+          description: Part of the REBA worksheet, e.g. Neck, Trunk, Load, Coupling, Activity.
+        description:
+          type: string
+          description: Human-readable description of the condition this rule detects.
+        score:
+          type: integer
+          format: int32
+          description: The most the item can score (0-15). The score given is on grading_fired_rule.
+      required:
+        - code
+        - system
+        - description
+        - score
+    RebaRulePatch:
+      type: object
+      description: Partial merge-patch fields for a RebaRule (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        code:
+          type: string
+          description: Rule code (e.g. REBA-NECK). UNIQUE stable identifier used by application code and audit records.
+        system:
+          type: string
+          description: Part of the REBA worksheet, e.g. Neck, Trunk, Load, Coupling, Activity.
+        description:
+          type: string
+          description: Human-readable description of the condition this rule detects.
+        score:
+          type: integer
+          format: int32
+          description: The most the item can score (0-15). The score given is on grading_fired_rule.

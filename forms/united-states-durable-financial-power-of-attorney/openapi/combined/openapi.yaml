@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Agent'
+              $ref: '#/components/schemas/AgentCreate'
       responses:
         '200':
           description: The newly created Agent
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Agent'
+              $ref: '#/components/schemas/AgentPatch'
       responses:
         '200':
           description: The updated Agent
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Agent'
+              $ref: '#/components/schemas/AgentCreate'
       responses:
         '200':
           description: The updated Agent
@@ -352,7 +352,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Principal'
+              $ref: '#/components/schemas/PrincipalCreate'
       responses:
         '200':
           description: The newly created Principal
@@ -436,7 +436,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Principal'
+              $ref: '#/components/schemas/PrincipalPatch'
       responses:
         '200':
           description: The updated Principal
@@ -483,7 +483,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Principal'
+              $ref: '#/components/schemas/PrincipalCreate'
       responses:
         '200':
           description: The updated Principal
@@ -611,7 +611,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedStatesDurableFinancialPowerOfAttorneyGradeFlag'
+              $ref: '#/components/schemas/UnitedStatesDurableFinancialPowerOfAttorneyGradeFlagCreate'
       responses:
         '200':
           description: The newly created UnitedStatesDurableFinancialPowerOfAttorneyGradeFlag
@@ -695,7 +695,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedStatesDurableFinancialPowerOfAttorneyGradeFlag'
+              $ref: '#/components/schemas/UnitedStatesDurableFinancialPowerOfAttorneyGradeFlagPatch'
       responses:
         '200':
           description: The updated UnitedStatesDurableFinancialPowerOfAttorneyGradeFlag
@@ -742,7 +742,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedStatesDurableFinancialPowerOfAttorneyGradeFlag'
+              $ref: '#/components/schemas/UnitedStatesDurableFinancialPowerOfAttorneyGradeFlagCreate'
       responses:
         '200':
           description: The updated UnitedStatesDurableFinancialPowerOfAttorneyGradeFlag
@@ -870,7 +870,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedStatesDurableFinancialPowerOfAttorneyGradeRule'
+              $ref: '#/components/schemas/UnitedStatesDurableFinancialPowerOfAttorneyGradeRuleCreate'
       responses:
         '200':
           description: The newly created UnitedStatesDurableFinancialPowerOfAttorneyGradeRule
@@ -954,7 +954,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedStatesDurableFinancialPowerOfAttorneyGradeRule'
+              $ref: '#/components/schemas/UnitedStatesDurableFinancialPowerOfAttorneyGradeRulePatch'
       responses:
         '200':
           description: The updated UnitedStatesDurableFinancialPowerOfAttorneyGradeRule
@@ -1001,7 +1001,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedStatesDurableFinancialPowerOfAttorneyGradeRule'
+              $ref: '#/components/schemas/UnitedStatesDurableFinancialPowerOfAttorneyGradeRuleCreate'
       responses:
         '200':
           description: The updated UnitedStatesDurableFinancialPowerOfAttorneyGradeRule
@@ -1128,7 +1128,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedStatesDurableFinancialPowerOfAttorneyGrade'
+              $ref: '#/components/schemas/UnitedStatesDurableFinancialPowerOfAttorneyGradeCreate'
       responses:
         '200':
           description: The newly created UnitedStatesDurableFinancialPowerOfAttorneyGrade
@@ -1212,7 +1212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedStatesDurableFinancialPowerOfAttorneyGrade'
+              $ref: '#/components/schemas/UnitedStatesDurableFinancialPowerOfAttorneyGradePatch'
       responses:
         '200':
           description: The updated UnitedStatesDurableFinancialPowerOfAttorneyGrade
@@ -1259,7 +1259,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedStatesDurableFinancialPowerOfAttorneyGrade'
+              $ref: '#/components/schemas/UnitedStatesDurableFinancialPowerOfAttorneyGradeCreate'
       responses:
         '200':
           description: The updated UnitedStatesDurableFinancialPowerOfAttorneyGrade
@@ -1386,7 +1386,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedStatesDurableFinancialPowerOfAttorney'
+              $ref: '#/components/schemas/UnitedStatesDurableFinancialPowerOfAttorneyCreate'
       responses:
         '200':
           description: The newly created UnitedStatesDurableFinancialPowerOfAttorney
@@ -1470,7 +1470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedStatesDurableFinancialPowerOfAttorney'
+              $ref: '#/components/schemas/UnitedStatesDurableFinancialPowerOfAttorneyPatch'
       responses:
         '200':
           description: The updated UnitedStatesDurableFinancialPowerOfAttorney
@@ -1517,7 +1517,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedStatesDurableFinancialPowerOfAttorney'
+              $ref: '#/components/schemas/UnitedStatesDurableFinancialPowerOfAttorneyCreate'
       responses:
         '200':
           description: The updated UnitedStatesDurableFinancialPowerOfAttorney
@@ -1632,6 +1632,79 @@ components:
       - name
       - relationship
       description: The agent (attorney-in-fact) named in a durable financial power of attorney.
+    AgentCreate:
+      type: object
+      description: Writable fields to create or replace a Agent (server-managed id, created_at, and updated_at
+        omitted).
+      properties:
+        name:
+          type: string
+          description: Full name of the agent.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        relationship:
+          type: string
+          enum:
+          - spouse
+          - child
+          - other-family
+          - friend
+          - professional
+          - financial-institution
+          - ''
+          description: 'Relationship to the principal: spouse, child, other-family, friend, professional,
+            or financial-institution.'
+      required:
+      - name
+      - relationship
+    AgentPatch:
+      type: object
+      description: Partial merge-patch fields for a Agent (omitted fields keep their stored values; explicit
+        null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Full name of the agent.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        relationship:
+          type: string
+          enum:
+          - spouse
+          - child
+          - other-family
+          - friend
+          - professional
+          - financial-institution
+          - ''
+          description: 'Relationship to the principal: spouse, child, other-family, friend, professional,
+            or financial-institution.'
     Principal:
       type: object
       properties:
@@ -1693,6 +1766,99 @@ components:
       - name
       - birthDate
       description: 'The principal: the person who signs the durable financial power of attorney.'
+    PrincipalCreate:
+      type: object
+      description: Writable fields to create or replace a Principal (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full legal name of the principal.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth of the principal.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        stateAsIso31662Us:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Home state as the two-letter United States postal code.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: ZIP code.
+      required:
+      - name
+      - birthDate
+    PrincipalPatch:
+      type: object
+      description: Partial merge-patch fields for a Principal (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full legal name of the principal.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth of the principal.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        stateAsIso31662Us:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Home state as the two-letter United States postal code.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: ZIP code.
     Problem:
       type: object
       description: RFC 9457 problem details
@@ -2096,6 +2262,365 @@ components:
       description: 'Main United States durable financial power of attorney record: principal, durability
         and effectiveness, agent and successor, general grants and hot powers, execution plan, and acceptance
         plan. Classification, fired rules, and flags live in child tables.'
+    UnitedStatesDurableFinancialPowerOfAttorneyCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedStatesDurableFinancialPowerOfAttorney
+        (server-managed id, created_at, and updated_at omitted).
+      properties:
+        principalId:
+          type: string
+          format: uuid
+          description: Foreign key to the principal who signs the instrument (restrict delete).
+        agentId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the primary agent (restrict delete); optional.
+        principalName:
+          type: string
+          description: Full legal name of the principal as written in the instrument.
+        dateOfBirth:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of birth of the principal.
+        state:
+          type: string
+          maxLength: 2
+          description: Governing state as the two-letter United States postal code; empty when unanswered.
+        principalAddress:
+          type: string
+          description: Principal address.
+        capacityConfirmed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the principal has capacity to sign and understands the document (yes/no).
+        durableStatement:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether the instrument is durable: its authority survives the principal incapacity
+            (yes/no).'
+        effectiveness:
+          type: string
+          enum:
+          - immediate
+          - springing
+          - ''
+          description: 'When the power takes effect: immediate on signing, or springing on a later event.'
+        springingTrigger:
+          type: string
+          enum:
+          - physician-certification
+          - named-person-declaration
+          - court-determination
+          - ''
+          description: 'Who determines the springing event: physician-certification, named-person-declaration,
+            or court-determination.'
+        statutoryNoticeIncluded:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the mandatory statutory notice text for the governing state is included
+            (yes/no).
+        agentName:
+          type: string
+          description: Full name of the primary agent.
+        agentRelationship:
+          type: string
+          enum:
+          - spouse
+          - child
+          - other-family
+          - friend
+          - professional
+          - financial-institution
+          - ''
+          description: Relationship of the agent to the principal.
+        agentIsAdult:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the agent is an adult individual (18 or older) or a qualifying institution
+            (yes/no).
+        agentSignedAcknowledgment:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the agent has signed the acknowledgment of duties required by some states
+            (yes/no).
+        successorAgentName:
+          type: string
+          description: Full name of the successor agent, if any.
+        coAgentsMode:
+          type: string
+          enum:
+          - sole
+          - jointly
+          - independently
+          - ''
+          description: 'How multiple agents act: sole, jointly, or independently.'
+        compensation:
+          type: string
+          enum:
+          - none
+          - reasonable
+          - fixed
+          - ''
+          description: 'Agent compensation: none, reasonable, or fixed.'
+        compensationAmount:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Fixed annual compensation in US dollars, when compensation is fixed.
+        grantBanking:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: General authority granted over banking and financial institutions (yes/no).
+        grantRealEstate:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: General authority granted over real estate (yes/no).
+        grantInvestments:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: General authority granted over stocks, bonds, and investments (yes/no).
+        grantBusiness:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: General authority granted over business operations (yes/no).
+        grantInsurance:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: General authority granted over insurance and annuities (yes/no).
+        grantTaxMatters:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: General authority granted over tax matters (yes/no).
+        grantBenefits:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: General authority granted over government and public benefits (yes/no).
+        grantRetirement:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: General authority granted over retirement plans (yes/no).
+        grantClaims:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: General authority granted over claims and litigation (yes/no).
+        grantPersonalProperty:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: General authority granted over personal property (yes/no).
+        hotCreateTrust:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Express grant of the hot power to create, amend, revoke, or terminate a trust (yes/no).
+        hotGift:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Express grant of the hot power to make gifts (yes/no).
+        hotSurvivorship:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Express grant of the hot power to create or change rights of survivorship (yes/no).
+        hotBeneficiary:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Express grant of the hot power to create or change a beneficiary designation (yes/no).
+        hotDelegate:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Express grant of the hot power to delegate the agent authority (yes/no).
+        hotAnnuityWaiver:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Express grant of the hot power to waive the principal right to a joint and survivor
+            annuity benefit (yes/no).
+        hotDisclaim:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Express grant of the hot power to disclaim property (yes/no).
+        hotPowersInitialed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the principal initials beside each hot power, required in Florida (yes/no).
+        giftLimitType:
+          type: string
+          enum:
+          - annual-exclusion
+          - fixed-amount
+          - unlimited
+          - none
+          - ''
+          description: 'Gift limit: annual-exclusion, fixed-amount, unlimited, or none.'
+        giftLimitAmount:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Fixed per-year gift limit in US dollars, when the limit is a fixed amount.
+        selfGiftingAllowed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the agent may make gifts to the agent (yes/no).
+        notaryArranged:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a notary acknowledgment is arranged for the principal signature (yes/no).
+        witnessCount:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of witnesses arranged, not counting the notary.
+        witnessIsAgent:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether any witness is an agent or successor agent (yes/no).
+        usedForRealEstate:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the instrument will be recorded for a real-estate transaction (yes/no).
+        bankFormCompleted:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - not-needed
+          - ''
+          description: 'Whether the financial institution own POA form is completed: yes, no, or not-needed.'
+        form2848Status:
+          type: string
+          enum:
+          - filed
+          - not-filed
+          - not-needed
+          - ''
+          description: 'Status of IRS Form 2848 for tax representation: filed, not-filed, or not-needed.'
+      required:
+      - principalId
+      - principalName
+      - state
+      - principalAddress
+      - capacityConfirmed
+      - durableStatement
+      - effectiveness
+      - springingTrigger
+      - statutoryNoticeIncluded
+      - agentName
+      - agentRelationship
+      - agentIsAdult
+      - agentSignedAcknowledgment
+      - successorAgentName
+      - coAgentsMode
+      - compensation
+      - grantBanking
+      - grantRealEstate
+      - grantInvestments
+      - grantBusiness
+      - grantInsurance
+      - grantTaxMatters
+      - grantBenefits
+      - grantRetirement
+      - grantClaims
+      - grantPersonalProperty
+      - hotCreateTrust
+      - hotGift
+      - hotSurvivorship
+      - hotBeneficiary
+      - hotDelegate
+      - hotAnnuityWaiver
+      - hotDisclaim
+      - hotPowersInitialed
+      - giftLimitType
+      - selfGiftingAllowed
+      - notaryArranged
+      - witnessIsAgent
+      - usedForRealEstate
+      - bankFormCompleted
+      - form2848Status
     UnitedStatesDurableFinancialPowerOfAttorneyGrade:
       type: object
       properties:
@@ -2148,6 +2673,44 @@ components:
       - gradedAt
       description: 'Computed execution-readiness classification: validity class, governing state rule
         applied, and whether an execution risk is indicated.'
+    UnitedStatesDurableFinancialPowerOfAttorneyGradeCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedStatesDurableFinancialPowerOfAttorneyGrade
+        (server-managed id, created_at, and updated_at omitted).
+      properties:
+        unitedStatesDurableFinancialPowerOfAttorneyId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent instrument (unique, 1:1).
+        validityClass:
+          type: string
+          enum:
+          - ready-to-execute
+          - incomplete
+          - execution-risk
+          - ''
+          description: 'Validity classification: ready-to-execute, incomplete, or execution-risk (execution-risk
+            takes precedence).'
+        governingState:
+          type: string
+          description: Name of the state rule applied, or Uniform default (verify) for an unknown state.
+        executionRiskIndicated:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether an execution risk is indicated (yes/no).
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.
+      required:
+      - unitedStatesDurableFinancialPowerOfAttorneyId
+      - validityClass
+      - governingState
+      - executionRiskIndicated
+      - gradedAt
     UnitedStatesDurableFinancialPowerOfAttorneyGradeFlag:
       type: object
       properties:
@@ -2213,6 +2776,133 @@ components:
       - suggestedAction
       description: Flagged issues raised independently of the validity class, with priority and a suggested
         action.
+    UnitedStatesDurableFinancialPowerOfAttorneyGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedStatesDurableFinancialPowerOfAttorneyGradeFlag
+        (server-managed id, created_at, and updated_at omitted).
+      properties:
+        unitedStatesDurableFinancialPowerOfAttorneyGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-NOTARIZATION-REQUIRED-001).
+        category:
+          type: string
+          enum:
+          - execution-formality
+          - effectiveness
+          - authority-scope
+          - agent
+          - gifting
+          - acceptance
+          - tax-representation
+          - jurisdiction
+          - other
+          - ''
+          description: 'Flag category: execution-formality, effectiveness, authority-scope, agent, gifting,
+            acceptance, tax-representation, jurisdiction, other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested action, for example have the signature acknowledged before a notary.
+      required:
+      - unitedStatesDurableFinancialPowerOfAttorneyGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    UnitedStatesDurableFinancialPowerOfAttorneyGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedStatesDurableFinancialPowerOfAttorneyGradeFlag
+        (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        unitedStatesDurableFinancialPowerOfAttorneyGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-NOTARIZATION-REQUIRED-001).
+        category:
+          type: string
+          enum:
+          - execution-formality
+          - effectiveness
+          - authority-scope
+          - agent
+          - gifting
+          - acceptance
+          - tax-representation
+          - jurisdiction
+          - other
+          - ''
+          description: 'Flag category: execution-formality, effectiveness, authority-scope, agent, gifting,
+            acceptance, tax-representation, jurisdiction, other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested action, for example have the signature acknowledged before a notary.
+    UnitedStatesDurableFinancialPowerOfAttorneyGradePatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedStatesDurableFinancialPowerOfAttorneyGrade (omitted
+        fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        unitedStatesDurableFinancialPowerOfAttorneyId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent instrument (unique, 1:1).
+        validityClass:
+          type: string
+          enum:
+          - ready-to-execute
+          - incomplete
+          - execution-risk
+          - ''
+          description: 'Validity classification: ready-to-execute, incomplete, or execution-risk (execution-risk
+            takes precedence).'
+        governingState:
+          type: string
+          description: Name of the state rule applied, or Uniform default (verify) for an unknown state.
+        executionRiskIndicated:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether an execution risk is indicated (yes/no).
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.
     UnitedStatesDurableFinancialPowerOfAttorneyGradeRule:
       type: object
       properties:
@@ -2268,3 +2958,396 @@ components:
       - description
       description: 'Audit trail of every classification rule that fired: instrument dimension, category,
         and description.'
+    UnitedStatesDurableFinancialPowerOfAttorneyGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedStatesDurableFinancialPowerOfAttorneyGradeRule
+        (server-managed id, created_at, and updated_at omitted).
+      properties:
+        unitedStatesDurableFinancialPowerOfAttorneyGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-NOTARY-MISSING-01).
+        dimension:
+          type: string
+          enum:
+          - execution
+          - effectiveness
+          - authority
+          - agent
+          - acceptance
+          - jurisdiction
+          - completeness
+          - classification
+          - ''
+          description: 'Instrument dimension the rule concerns: execution, effectiveness, authority, agent,
+            acceptance, jurisdiction, completeness, or classification.'
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category of the rule.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - unitedStatesDurableFinancialPowerOfAttorneyGradeId
+      - ruleId
+      - dimension
+      - category
+      - description
+    UnitedStatesDurableFinancialPowerOfAttorneyGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedStatesDurableFinancialPowerOfAttorneyGradeRule
+        (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        unitedStatesDurableFinancialPowerOfAttorneyGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-NOTARY-MISSING-01).
+        dimension:
+          type: string
+          enum:
+          - execution
+          - effectiveness
+          - authority
+          - agent
+          - acceptance
+          - jurisdiction
+          - completeness
+          - classification
+          - ''
+          description: 'Instrument dimension the rule concerns: execution, effectiveness, authority, agent,
+            acceptance, jurisdiction, completeness, or classification.'
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category of the rule.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    UnitedStatesDurableFinancialPowerOfAttorneyPatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedStatesDurableFinancialPowerOfAttorney (omitted
+        fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        principalId:
+          type: string
+          format: uuid
+          description: Foreign key to the principal who signs the instrument (restrict delete).
+        agentId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the primary agent (restrict delete); optional.
+        principalName:
+          type: string
+          description: Full legal name of the principal as written in the instrument.
+        dateOfBirth:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of birth of the principal.
+        state:
+          type: string
+          maxLength: 2
+          description: Governing state as the two-letter United States postal code; empty when unanswered.
+        principalAddress:
+          type: string
+          description: Principal address.
+        capacityConfirmed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the principal has capacity to sign and understands the document (yes/no).
+        durableStatement:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether the instrument is durable: its authority survives the principal incapacity
+            (yes/no).'
+        effectiveness:
+          type: string
+          enum:
+          - immediate
+          - springing
+          - ''
+          description: 'When the power takes effect: immediate on signing, or springing on a later event.'
+        springingTrigger:
+          type: string
+          enum:
+          - physician-certification
+          - named-person-declaration
+          - court-determination
+          - ''
+          description: 'Who determines the springing event: physician-certification, named-person-declaration,
+            or court-determination.'
+        statutoryNoticeIncluded:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the mandatory statutory notice text for the governing state is included
+            (yes/no).
+        agentName:
+          type: string
+          description: Full name of the primary agent.
+        agentRelationship:
+          type: string
+          enum:
+          - spouse
+          - child
+          - other-family
+          - friend
+          - professional
+          - financial-institution
+          - ''
+          description: Relationship of the agent to the principal.
+        agentIsAdult:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the agent is an adult individual (18 or older) or a qualifying institution
+            (yes/no).
+        agentSignedAcknowledgment:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the agent has signed the acknowledgment of duties required by some states
+            (yes/no).
+        successorAgentName:
+          type: string
+          description: Full name of the successor agent, if any.
+        coAgentsMode:
+          type: string
+          enum:
+          - sole
+          - jointly
+          - independently
+          - ''
+          description: 'How multiple agents act: sole, jointly, or independently.'
+        compensation:
+          type: string
+          enum:
+          - none
+          - reasonable
+          - fixed
+          - ''
+          description: 'Agent compensation: none, reasonable, or fixed.'
+        compensationAmount:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Fixed annual compensation in US dollars, when compensation is fixed.
+        grantBanking:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: General authority granted over banking and financial institutions (yes/no).
+        grantRealEstate:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: General authority granted over real estate (yes/no).
+        grantInvestments:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: General authority granted over stocks, bonds, and investments (yes/no).
+        grantBusiness:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: General authority granted over business operations (yes/no).
+        grantInsurance:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: General authority granted over insurance and annuities (yes/no).
+        grantTaxMatters:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: General authority granted over tax matters (yes/no).
+        grantBenefits:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: General authority granted over government and public benefits (yes/no).
+        grantRetirement:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: General authority granted over retirement plans (yes/no).
+        grantClaims:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: General authority granted over claims and litigation (yes/no).
+        grantPersonalProperty:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: General authority granted over personal property (yes/no).
+        hotCreateTrust:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Express grant of the hot power to create, amend, revoke, or terminate a trust (yes/no).
+        hotGift:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Express grant of the hot power to make gifts (yes/no).
+        hotSurvivorship:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Express grant of the hot power to create or change rights of survivorship (yes/no).
+        hotBeneficiary:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Express grant of the hot power to create or change a beneficiary designation (yes/no).
+        hotDelegate:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Express grant of the hot power to delegate the agent authority (yes/no).
+        hotAnnuityWaiver:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Express grant of the hot power to waive the principal right to a joint and survivor
+            annuity benefit (yes/no).
+        hotDisclaim:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Express grant of the hot power to disclaim property (yes/no).
+        hotPowersInitialed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the principal initials beside each hot power, required in Florida (yes/no).
+        giftLimitType:
+          type: string
+          enum:
+          - annual-exclusion
+          - fixed-amount
+          - unlimited
+          - none
+          - ''
+          description: 'Gift limit: annual-exclusion, fixed-amount, unlimited, or none.'
+        giftLimitAmount:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Fixed per-year gift limit in US dollars, when the limit is a fixed amount.
+        selfGiftingAllowed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the agent may make gifts to the agent (yes/no).
+        notaryArranged:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a notary acknowledgment is arranged for the principal signature (yes/no).
+        witnessCount:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of witnesses arranged, not counting the notary.
+        witnessIsAgent:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether any witness is an agent or successor agent (yes/no).
+        usedForRealEstate:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the instrument will be recorded for a real-estate transaction (yes/no).
+        bankFormCompleted:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - not-needed
+          - ''
+          description: 'Whether the financial institution own POA form is completed: yes, no, or not-needed.'
+        form2848Status:
+          type: string
+          enum:
+          - filed
+          - not-filed
+          - not-needed
+          - ''
+          description: 'Status of IRS Form 2848 for tax representation: filed, not-filed, or not-needed.'

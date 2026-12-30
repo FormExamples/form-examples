@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PostAnaesthesiaCareUnitRecordGradeRule"
+              $ref: "#/components/schemas/PostAnaesthesiaCareUnitRecordGradeRuleCreate"
       responses:
         "200":
           description: The newly created PostAnaesthesiaCareUnitRecordGradeRule
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PostAnaesthesiaCareUnitRecordGradeRule"
+              $ref: "#/components/schemas/PostAnaesthesiaCareUnitRecordGradeRulePatch"
       responses:
         "200":
           description: The updated PostAnaesthesiaCareUnitRecordGradeRule
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PostAnaesthesiaCareUnitRecordGradeRule"
+              $ref: "#/components/schemas/PostAnaesthesiaCareUnitRecordGradeRuleCreate"
       responses:
         "200":
           description: The updated PostAnaesthesiaCareUnitRecordGradeRule
@@ -351,3 +351,81 @@ components:
         - category
         - description
       description: "Audit trail of every grading rule that fired during PACU score computation: parameter, points contributed, category, and description."
+    PostAnaesthesiaCareUnitRecordGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a PostAnaesthesiaCareUnitRecordGradeRule (server-managed id, created_at, and updated_at omitted).
+      properties:
+        post_anaesthesia_care_unit_record_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-OXYGEN-SATURATION-2POINT-01).
+        parameter:
+          type: string
+          enum:
+            - activity
+            - respiration
+            - circulation
+            - consciousness
+            - padss
+            - readiness
+            - oxygenSaturation
+            - band
+          description: "Scored parameter the rule belongs to: activity, respiration, circulation, consciousness, padss, readiness, oxygenSaturation, or band."
+        points:
+          type: [integer, 'null']
+          format: int32
+          description: Points (0-2) contributed by this rule for its parameter.
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. aldrete-level, padss-level, readiness-band).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+        - post_anaesthesia_care_unit_record_grade_id
+        - rule_id
+        - parameter
+        - category
+        - description
+    PostAnaesthesiaCareUnitRecordGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a PostAnaesthesiaCareUnitRecordGradeRule (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        post_anaesthesia_care_unit_record_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-OXYGEN-SATURATION-2POINT-01).
+        parameter:
+          type: string
+          enum:
+            - activity
+            - respiration
+            - circulation
+            - consciousness
+            - padss
+            - readiness
+            - oxygenSaturation
+            - band
+          description: "Scored parameter the rule belongs to: activity, respiration, circulation, consciousness, padss, readiness, oxygenSaturation, or band."
+        points:
+          type: [integer, 'null']
+          format: int32
+          description: Points (0-2) contributed by this rule for its parameter.
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. aldrete-level, padss-level, readiness-band).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.

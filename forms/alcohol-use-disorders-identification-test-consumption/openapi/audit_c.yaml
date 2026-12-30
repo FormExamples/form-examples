@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AuditC"
+              $ref: "#/components/schemas/AuditCCreate"
       responses:
         "200":
           description: The newly created AuditC
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AuditC"
+              $ref: "#/components/schemas/AuditCPatch"
       responses:
         "200":
           description: The updated AuditC
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AuditC"
+              $ref: "#/components/schemas/AuditCCreate"
       responses:
         "200":
           description: The updated AuditC
@@ -387,3 +387,150 @@ components:
         - age_band
         - sex
       description: "Main AUDIT-C assessment record: assessment context, patient identification, and the three scored consumption item inputs (Q1 frequency of drinking, Q2 typical quantity, Q3 frequency of heavy episodic drinking). Uses the short table base audit_c to stay within PostgreSQL identifier limits."
+    AuditCCreate:
+      type: object
+      description: Writable fields to create or replace a AuditC (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being screened (delete restricted).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the administering clinician (optional; delete restricted).
+        clinician_name:
+          type: string
+          maxLength: 255
+          description: Name of the administering clinician as recorded on the assessment.
+        clinician_role:
+          type: string
+          enum:
+            - gp
+            - nurse
+            - healthcare-assistant
+            - other
+            - ""
+          description: "Role of the administering clinician: gp, nurse, healthcare-assistant, or other."
+        assessed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time the AUDIT-C screen was administered.
+        care_setting:
+          type: string
+          enum:
+            - primary-care
+            - emergency-department
+            - health-check
+            - inpatient
+            - other
+            - ""
+          description: "Care setting: primary-care, emergency-department, health-check, inpatient, or other."
+        administration_mode:
+          type: string
+          enum:
+            - self-completed
+            - interview
+            - ""
+          description: "How the screen was administered: self-completed by the patient or by interview."
+        patient_identifier:
+          type: string
+          maxLength: 100
+          description: Local patient identifier as recorded on the assessment.
+        age_band:
+          type: string
+          enum:
+            - 16-24
+            - 25-39
+            - 40-59
+            - 60-74
+            - 75-plus
+            - ""
+          description: "Adult age band: 16-24, 25-39, 40-59, 60-74, or 75-plus."
+        sex:
+          type: string
+          enum:
+            - female
+            - male
+            - intersex
+            - unknown
+            - ""
+          description: "Patient sex recorded for the assessment: female, male, intersex, or unknown. Selects the Q3 heavy-episode threshold (>= 6 units female, >= 8 units male) and the sex-specific low-cut flag."
+      required:
+        - patient_id
+        - clinician_name
+        - clinician_role
+        - care_setting
+        - administration_mode
+        - patient_identifier
+        - age_band
+        - sex
+    AuditCPatch:
+      type: object
+      description: Partial merge-patch fields for a AuditC (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being screened (delete restricted).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the administering clinician (optional; delete restricted).
+        clinician_name:
+          type: string
+          maxLength: 255
+          description: Name of the administering clinician as recorded on the assessment.
+        clinician_role:
+          type: string
+          enum:
+            - gp
+            - nurse
+            - healthcare-assistant
+            - other
+            - ""
+          description: "Role of the administering clinician: gp, nurse, healthcare-assistant, or other."
+        assessed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time the AUDIT-C screen was administered.
+        care_setting:
+          type: string
+          enum:
+            - primary-care
+            - emergency-department
+            - health-check
+            - inpatient
+            - other
+            - ""
+          description: "Care setting: primary-care, emergency-department, health-check, inpatient, or other."
+        administration_mode:
+          type: string
+          enum:
+            - self-completed
+            - interview
+            - ""
+          description: "How the screen was administered: self-completed by the patient or by interview."
+        patient_identifier:
+          type: string
+          maxLength: 100
+          description: Local patient identifier as recorded on the assessment.
+        age_band:
+          type: string
+          enum:
+            - 16-24
+            - 25-39
+            - 40-59
+            - 60-74
+            - 75-plus
+            - ""
+          description: "Adult age band: 16-24, 25-39, 40-59, 60-74, or 75-plus."
+        sex:
+          type: string
+          enum:
+            - female
+            - male
+            - intersex
+            - unknown
+            - ""
+          description: "Patient sex recorded for the assessment: female, male, intersex, or unknown. Selects the Q3 heavy-episode threshold (>= 6 units female, >= 8 units male) and the sex-specific low-cut flag."

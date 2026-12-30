@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ContraindicationsAllergies"
+              $ref: "#/components/schemas/ContraindicationsAllergiesCreate"
       responses:
         "200":
           description: The newly created ContraindicationsAllergies
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ContraindicationsAllergies"
+              $ref: "#/components/schemas/ContraindicationsAllergiesPatch"
       responses:
         "200":
           description: The updated ContraindicationsAllergies
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ContraindicationsAllergies"
+              $ref: "#/components/schemas/ContraindicationsAllergiesCreate"
       responses:
         "200":
           description: The updated ContraindicationsAllergies
@@ -385,3 +385,144 @@ components:
         - previous_anaphylaxis
         - anaphylaxis_details
       description: Contraindication and allergy screening for vaccination. One-to-one child of assessment.
+    ContraindicationsAllergiesCreate:
+      type: object
+      description: Writable fields to create or replace a ContraindicationsAllergies (server-managed id, created_at, and updated_at omitted).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        egg_allergy:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Egg allergy. One of: yes, no."
+        gelatin_allergy:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Gelatin allergy. One of: yes, no."
+        latex_allergy:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Latex allergy. One of: yes, no."
+        neomycin_allergy:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Neomycin allergy. One of: yes, no."
+        pregnant:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - notApplicable
+            - ""
+          description: "Pregnant. One of: yes, no, notApplicable."
+        pregnancy_weeks:
+          type: string
+          maxLength: 10
+          description: Pregnancy weeks.
+        severe_illness:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Severe illness. One of: yes, no."
+        previous_anaphylaxis:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Previous anaphylaxis. One of: yes, no."
+        anaphylaxis_details:
+          type: string
+          description: Anaphylaxis details.
+      required:
+        - assessment_id
+        - egg_allergy
+        - gelatin_allergy
+        - latex_allergy
+        - neomycin_allergy
+        - pregnant
+        - pregnancy_weeks
+        - severe_illness
+        - previous_anaphylaxis
+        - anaphylaxis_details
+    ContraindicationsAllergiesPatch:
+      type: object
+      description: Partial merge-patch fields for a ContraindicationsAllergies (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        egg_allergy:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Egg allergy. One of: yes, no."
+        gelatin_allergy:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Gelatin allergy. One of: yes, no."
+        latex_allergy:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Latex allergy. One of: yes, no."
+        neomycin_allergy:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Neomycin allergy. One of: yes, no."
+        pregnant:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - notApplicable
+            - ""
+          description: "Pregnant. One of: yes, no, notApplicable."
+        pregnancy_weeks:
+          type: string
+          maxLength: 10
+          description: Pregnancy weeks.
+        severe_illness:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Severe illness. One of: yes, no."
+        previous_anaphylaxis:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Previous anaphylaxis. One of: yes, no."
+        anaphylaxis_details:
+          type: string
+          description: Anaphylaxis details.

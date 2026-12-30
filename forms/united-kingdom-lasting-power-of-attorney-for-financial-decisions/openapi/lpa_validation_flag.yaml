@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/LpaValidationFlag"
+              $ref: "#/components/schemas/LpaValidationFlagCreate"
       responses:
         "200":
           description: The newly created LpaValidationFlag
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/LpaValidationFlag"
+              $ref: "#/components/schemas/LpaValidationFlagPatch"
       responses:
         "200":
           description: The updated LpaValidationFlag
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/LpaValidationFlag"
+              $ref: "#/components/schemas/LpaValidationFlagCreate"
       responses:
         "200":
           description: The updated LpaValidationFlag
@@ -344,3 +344,66 @@ components:
         - remediation_hint
         - fired_at
       description: LPA validation flag — non-blocking warning flags that fired during validation (e.g. SingleAttorneyNoReplacement, OnlyWhenNoCapacitySelected).
+    LpaValidationFlagCreate:
+      type: object
+      description: Writable fields to create or replace a LpaValidationFlag (server-managed id, created_at, and updated_at omitted).
+      properties:
+        lpa_id:
+          type: string
+          format: uuid
+          description: Foreign key to the lasting_power_of_attorney table; cascades on delete.
+        flag_name:
+          type: string
+          description: Programmatic name of the fired flag (e.g. SingleAttorneyNoReplacement, ReducedFeeWithoutLPA120A).
+        priority:
+          type: string
+          enum:
+            - low
+            - moderate
+            - high
+          description: "Severity priority of the flag. One of: low, moderate, high (flags never reach critical)."
+        category:
+          type: string
+          description: Free-text category grouping the flag belongs to (e.g. fee, witnesses, attorneys, instructions).
+        remediation_hint:
+          type: string
+          description: User-facing hint explaining how to clear the flag.
+        fired_at:
+          type: string
+          format: date-time
+          description: Timestamp when this flag fired during validation.
+      required:
+        - lpa_id
+        - flag_name
+        - priority
+        - category
+        - remediation_hint
+        - fired_at
+    LpaValidationFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a LpaValidationFlag (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        lpa_id:
+          type: string
+          format: uuid
+          description: Foreign key to the lasting_power_of_attorney table; cascades on delete.
+        flag_name:
+          type: string
+          description: Programmatic name of the fired flag (e.g. SingleAttorneyNoReplacement, ReducedFeeWithoutLPA120A).
+        priority:
+          type: string
+          enum:
+            - low
+            - moderate
+            - high
+          description: "Severity priority of the flag. One of: low, moderate, high (flags never reach critical)."
+        category:
+          type: string
+          description: Free-text category grouping the flag belongs to (e.g. fee, witnesses, attorneys, instructions).
+        remediation_hint:
+          type: string
+          description: User-facing hint explaining how to clear the flag.
+        fired_at:
+          type: string
+          format: date-time
+          description: Timestamp when this flag fired during validation.

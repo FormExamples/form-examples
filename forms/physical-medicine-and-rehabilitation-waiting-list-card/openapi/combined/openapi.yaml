@@ -94,7 +94,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -178,7 +178,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -225,7 +225,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -352,7 +352,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PmrWaitingListCardAppointment'
+              $ref: '#/components/schemas/PmrWaitingListCardAppointmentCreate'
       responses:
         '200':
           description: The newly created PmrWaitingListCardAppointment
@@ -436,7 +436,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PmrWaitingListCardAppointment'
+              $ref: '#/components/schemas/PmrWaitingListCardAppointmentPatch'
       responses:
         '200':
           description: The updated PmrWaitingListCardAppointment
@@ -483,7 +483,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PmrWaitingListCardAppointment'
+              $ref: '#/components/schemas/PmrWaitingListCardAppointmentCreate'
       responses:
         '200':
           description: The updated PmrWaitingListCardAppointment
@@ -610,7 +610,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PmrWaitingListCardGradeFlag'
+              $ref: '#/components/schemas/PmrWaitingListCardGradeFlagCreate'
       responses:
         '200':
           description: The newly created PmrWaitingListCardGradeFlag
@@ -694,7 +694,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PmrWaitingListCardGradeFlag'
+              $ref: '#/components/schemas/PmrWaitingListCardGradeFlagPatch'
       responses:
         '200':
           description: The updated PmrWaitingListCardGradeFlag
@@ -741,7 +741,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PmrWaitingListCardGradeFlag'
+              $ref: '#/components/schemas/PmrWaitingListCardGradeFlagCreate'
       responses:
         '200':
           description: The updated PmrWaitingListCardGradeFlag
@@ -868,7 +868,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PmrWaitingListCardGradeRule'
+              $ref: '#/components/schemas/PmrWaitingListCardGradeRuleCreate'
       responses:
         '200':
           description: The newly created PmrWaitingListCardGradeRule
@@ -952,7 +952,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PmrWaitingListCardGradeRule'
+              $ref: '#/components/schemas/PmrWaitingListCardGradeRulePatch'
       responses:
         '200':
           description: The updated PmrWaitingListCardGradeRule
@@ -999,7 +999,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PmrWaitingListCardGradeRule'
+              $ref: '#/components/schemas/PmrWaitingListCardGradeRuleCreate'
       responses:
         '200':
           description: The updated PmrWaitingListCardGradeRule
@@ -1126,7 +1126,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PmrWaitingListCardGrade'
+              $ref: '#/components/schemas/PmrWaitingListCardGradeCreate'
       responses:
         '200':
           description: The newly created PmrWaitingListCardGrade
@@ -1210,7 +1210,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PmrWaitingListCardGrade'
+              $ref: '#/components/schemas/PmrWaitingListCardGradePatch'
       responses:
         '200':
           description: The updated PmrWaitingListCardGrade
@@ -1257,7 +1257,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PmrWaitingListCardGrade'
+              $ref: '#/components/schemas/PmrWaitingListCardGradeCreate'
       responses:
         '200':
           description: The updated PmrWaitingListCardGrade
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PmrWaitingListCard'
+              $ref: '#/components/schemas/PmrWaitingListCardCreate'
       responses:
         '200':
           description: The newly created PmrWaitingListCard
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PmrWaitingListCard'
+              $ref: '#/components/schemas/PmrWaitingListCardPatch'
       responses:
         '200':
           description: The updated PmrWaitingListCard
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PmrWaitingListCard'
+              $ref: '#/components/schemas/PmrWaitingListCardCreate'
       responses:
         '200':
           description: The updated PmrWaitingListCard
@@ -1642,7 +1642,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Practitioner'
+              $ref: '#/components/schemas/PractitionerCreate'
       responses:
         '200':
           description: The newly created Practitioner
@@ -1726,7 +1726,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Practitioner'
+              $ref: '#/components/schemas/PractitionerPatch'
       responses:
         '200':
           description: The updated Practitioner
@@ -1773,7 +1773,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Practitioner'
+              $ref: '#/components/schemas/PractitionerCreate'
       responses:
         '200':
           description: The updated Practitioner
@@ -1936,6 +1936,170 @@ components:
       - accessibilityNeeds
       - preferredContactChannel
       description: Patient placed on a physical medicine and rehabilitation waiting list.
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Name.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: Sex recorded for clinical purposes.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        preferredLanguageAsIso6391:
+          type: string
+          maxLength: 2
+          description: Preferred written / spoken language as ISO 639-1 two-letter code.
+        interpreterRequired:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether an interpreter is required for clinical communication.
+        accessibilityNeeds:
+          type: string
+          description: Recorded accessibility needs (e.g. BSL, large print, easy read, step-free access).
+        preferredContactChannel:
+          type: string
+          enum:
+          - sms
+          - email
+          - phone
+          - letter
+          - nhs-app
+          - ''
+          description: Preferred channel for waiting-list and appointment communications.
+      required:
+      - name
+      - birthDate
+      - sex
+      - preferredLanguageAsIso6391
+      - interpreterRequired
+      - accessibilityNeeds
+      - preferredContactChannel
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Name.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: Sex recorded for clinical purposes.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        preferredLanguageAsIso6391:
+          type: string
+          maxLength: 2
+          description: Preferred written / spoken language as ISO 639-1 two-letter code.
+        interpreterRequired:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether an interpreter is required for clinical communication.
+        accessibilityNeeds:
+          type: string
+          description: Recorded accessibility needs (e.g. BSL, large print, easy read, step-free access).
+        preferredContactChannel:
+          type: string
+          enum:
+          - sms
+          - email
+          - phone
+          - letter
+          - nhs-app
+          - ''
+          description: Preferred channel for waiting-list and appointment communications.
     PmrWaitingListCard:
       type: object
       properties:
@@ -2231,6 +2395,355 @@ components:
       - accessNotes
       description: Scheduled or upcoming appointment attached to a waiting list card. A card may have
         zero or many appointments over its lifetime.
+    PmrWaitingListCardAppointmentCreate:
+      type: object
+      description: Writable fields to create or replace a PmrWaitingListCardAppointment (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        pmrWaitingListCardId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent waiting list card.
+        appointmentDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of the appointment.
+        appointmentTime:
+          type:
+          - string
+          - 'null'
+          format: time
+          description: Start time of the appointment.
+        durationMinutes:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Planned duration in minutes.
+        appointmentType:
+          type: string
+          enum:
+          - first-outpatient
+          - follow-up
+          - pre-assessment
+          - diagnostic
+          - treatment
+          - procedure
+          - admission
+          - telephone
+          - video
+          - other
+          - ''
+          description: 'Appointment type: first-outpatient, follow-up, pre-assessment, diagnostic, treatment,
+            procedure, admission, telephone, video, other.'
+        siteName:
+          type: string
+          maxLength: 255
+          description: Name of the site (hospital, clinic, or community location).
+        siteAddress:
+          type: string
+          description: Postal address of the site, suitable for printing on a patient letter.
+        clinicName:
+          type: string
+          maxLength: 255
+          description: Name of the clinic within the site.
+        room:
+          type: string
+          maxLength: 100
+          description: Room or location reference within the clinic.
+        clinicianName:
+          type: string
+          maxLength: 255
+          description: Name of the attending clinician, if known.
+        clinicianTeam:
+          type: string
+          maxLength: 255
+          description: Name of the clinical team, if assignment is by team rather than individual.
+        status:
+          type: string
+          enum:
+          - scheduled
+          - confirmed
+          - rebooked
+          - cancelled
+          - attended
+          - did-not-attend
+          description: 'Appointment status: scheduled, confirmed, rebooked, cancelled, attended, did-not-attend.'
+        travelNotes:
+          type: string
+          description: Free-text travel information for the patient (transport, parking).
+        accessNotes:
+          type: string
+          description: Free-text accessibility notes (step-free access, BSL interpreter booked, etc.).
+      required:
+      - pmrWaitingListCardId
+      - appointmentType
+      - siteName
+      - siteAddress
+      - clinicName
+      - room
+      - clinicianName
+      - clinicianTeam
+      - status
+      - travelNotes
+      - accessNotes
+    PmrWaitingListCardAppointmentPatch:
+      type: object
+      description: Partial merge-patch fields for a PmrWaitingListCardAppointment (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        pmrWaitingListCardId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent waiting list card.
+        appointmentDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of the appointment.
+        appointmentTime:
+          type:
+          - string
+          - 'null'
+          format: time
+          description: Start time of the appointment.
+        durationMinutes:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Planned duration in minutes.
+        appointmentType:
+          type: string
+          enum:
+          - first-outpatient
+          - follow-up
+          - pre-assessment
+          - diagnostic
+          - treatment
+          - procedure
+          - admission
+          - telephone
+          - video
+          - other
+          - ''
+          description: 'Appointment type: first-outpatient, follow-up, pre-assessment, diagnostic, treatment,
+            procedure, admission, telephone, video, other.'
+        siteName:
+          type: string
+          maxLength: 255
+          description: Name of the site (hospital, clinic, or community location).
+        siteAddress:
+          type: string
+          description: Postal address of the site, suitable for printing on a patient letter.
+        clinicName:
+          type: string
+          maxLength: 255
+          description: Name of the clinic within the site.
+        room:
+          type: string
+          maxLength: 100
+          description: Room or location reference within the clinic.
+        clinicianName:
+          type: string
+          maxLength: 255
+          description: Name of the attending clinician, if known.
+        clinicianTeam:
+          type: string
+          maxLength: 255
+          description: Name of the clinical team, if assignment is by team rather than individual.
+        status:
+          type: string
+          enum:
+          - scheduled
+          - confirmed
+          - rebooked
+          - cancelled
+          - attended
+          - did-not-attend
+          description: 'Appointment status: scheduled, confirmed, rebooked, cancelled, attended, did-not-attend.'
+        travelNotes:
+          type: string
+          description: Free-text travel information for the patient (transport, parking).
+        accessNotes:
+          type: string
+          description: Free-text accessibility notes (step-free access, BSL interpreter booked, etc.).
+    PmrWaitingListCardCreate:
+      type: object
+      description: Writable fields to create or replace a PmrWaitingListCard (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient placed on the list.
+        practitionerId:
+          type: string
+          format: uuid
+          description: Foreign key to the practitioner who placed the patient on the list.
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - reviewed
+          - closed
+          description: 'Lifecycle status: draft, submitted, reviewed, or closed.'
+        entryDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the practitioner entered the card.
+        entryTime:
+          type:
+          - string
+          - 'null'
+          format: time
+          description: Time the practitioner entered the card.
+        referralSource:
+          type: string
+          enum:
+          - gp
+          - consultant
+          - a-and-e
+          - self
+          - community
+          - screening
+          - other
+          - ''
+          description: 'Where the referral originated: gp, consultant, a-and-e, self, community, screening,
+            other.'
+        referralDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the referral was made.
+        referralLetterReference:
+          type: string
+          maxLength: 100
+          description: Reference number / identifier for the originating referral letter.
+        reasonForReferral:
+          type: string
+          description: Free-text reason for referral.
+        presentingCondition:
+          type: string
+          description: Free-text presenting condition / clinical summary.
+        icd10Code:
+          type: string
+          maxLength: 20
+          description: ICD-10 diagnostic code for the presenting condition.
+        snomedCtCode:
+          type: string
+          maxLength: 30
+          description: SNOMED CT clinical concept code for the presenting condition.
+        suspectedCancer:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether this is a suspected-cancer (two-week wait) referral.
+        listName:
+          type: string
+          maxLength: 255
+          description: Display name for the waiting list (e.g. "Orthopaedic — knee replacement").
+        specialty:
+          type: string
+          maxLength: 100
+          description: NHS specialty (e.g. "Trauma & Orthopaedics").
+        subSpecialty:
+          type: string
+          maxLength: 100
+          description: NHS sub-specialty (e.g. "Knee surgery").
+        procedureDescription:
+          type: string
+          description: Plain-language description of what the patient is waiting to do.
+        opcs4Code:
+          type: string
+          maxLength: 20
+          description: OPCS-4 procedure code if a specific procedure is planned.
+        clinicalPriority:
+          type: string
+          enum:
+          - P1a
+          - P1b
+          - P2
+          - P3
+          - P4
+          - P5
+          - P6
+          - ''
+          description: 'NHS England clinical priority: P1a, P1b, P2, P3, P4, P5, P6.'
+        rttClockStartDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Referral to Treatment (RTT) clock-start date. The date the patient joined the list.
+        expectedProcedureType:
+          type: string
+          enum:
+          - first-outpatient-appointment
+          - follow-up-appointment
+          - day-case-procedure
+          - inpatient-procedure
+          - diagnostic
+          - therapy
+          - multi-disciplinary-team-review
+          - other
+          - ''
+          description: Expected next event for the patient.
+        expectedWaitWeeks:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Expected wait, in weeks, communicated to the patient at entry.
+        consentToReminders:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has consented to appointment reminders.
+        communicationNotes:
+          type: string
+          description: Free-text communication preferences and notes.
+        additionalNotes:
+          type: string
+          description: Free-text practitioner sign-off notes.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of practitioner electronic signature.
+      required:
+      - patientId
+      - practitionerId
+      - status
+      - referralSource
+      - referralLetterReference
+      - reasonForReferral
+      - presentingCondition
+      - icd10Code
+      - snomedCtCode
+      - suspectedCancer
+      - listName
+      - specialty
+      - subSpecialty
+      - procedureDescription
+      - opcs4Code
+      - clinicalPriority
+      - expectedProcedureType
+      - consentToReminders
+      - communicationNotes
+      - additionalNotes
     PmrWaitingListCardGrade:
       type: object
       properties:
@@ -2325,6 +2838,85 @@ components:
       description: Computed grading result for a waiting list card. One-to-one child of the card. Stores
         the Waiting Time Status, clinical priority, and derived day / week counts used by the dashboard
         and patient view.
+    PmrWaitingListCardGradeCreate:
+      type: object
+      description: Writable fields to create or replace a PmrWaitingListCardGrade (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        pmrWaitingListCardId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent waiting list card (unique, 1:1).
+        waitingTimeStatus:
+          type: string
+          enum:
+          - within-target
+          - approaching-breach
+          - breached
+          - long-wait
+          - ''
+          description: 'Waiting Time Status band: within-target, approaching-breach, breached, long-wait.'
+        clinicalPriority:
+          type: string
+          enum:
+          - P1a
+          - P1b
+          - P2
+          - P3
+          - P4
+          - P5
+          - P6
+          - ''
+          description: Clinical priority that drove the calculation (echo of the input).
+        targetWaitWeeks:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Maximum permitted wait in weeks for the recorded clinical priority.
+        daysWaited:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Days elapsed since the RTT clock-start date.
+        weeksWaited:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weeks elapsed since the RTT clock-start date.
+        daysToTarget:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Days remaining until the priority-driven target wait is reached (negative if exceeded).
+        daysToBreach:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Days remaining until the 18-week RTT breach threshold is reached (negative if breached).
+        daysToAppointment:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Days until the next scheduled appointment (negative if in the past).
+        graderNotes:
+          type: string
+          description: Free-text grader notes (typically empty; populated when the engine cannot compute).
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
+      required:
+      - pmrWaitingListCardId
+      - waitingTimeStatus
+      - clinicalPriority
+      - graderNotes
+      - gradedAt
     PmrWaitingListCardGradeFlag:
       type: object
       properties:
@@ -2389,6 +2981,172 @@ components:
       - suggestedAction
       description: Safety / operational flags that fire independently of the Waiting Time Status, with
         priority and a suggested action for the booking team.
+    PmrWaitingListCardGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a PmrWaitingListCardGradeFlag (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        pmrWaitingListCardGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade row.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-BREACH-RISK-001).
+        category:
+          type: string
+          enum:
+          - breach-risk
+          - long-waiter-52-week
+          - priority-1-escalation
+          - two-week-wait-cancer
+          - missing-appointment
+          - accessibility-unmet
+          - interpreter-required
+          - contact-details-missing
+          - other
+          - ''
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested action (e.g. "contact patient to confirm next appointment").
+      required:
+      - pmrWaitingListCardGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    PmrWaitingListCardGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a PmrWaitingListCardGradeFlag (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        pmrWaitingListCardGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade row.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-BREACH-RISK-001).
+        category:
+          type: string
+          enum:
+          - breach-risk
+          - long-waiter-52-week
+          - priority-1-escalation
+          - two-week-wait-cancer
+          - missing-appointment
+          - accessibility-unmet
+          - interpreter-required
+          - contact-details-missing
+          - other
+          - ''
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested action (e.g. "contact patient to confirm next appointment").
+    PmrWaitingListCardGradePatch:
+      type: object
+      description: Partial merge-patch fields for a PmrWaitingListCardGrade (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        pmrWaitingListCardId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent waiting list card (unique, 1:1).
+        waitingTimeStatus:
+          type: string
+          enum:
+          - within-target
+          - approaching-breach
+          - breached
+          - long-wait
+          - ''
+          description: 'Waiting Time Status band: within-target, approaching-breach, breached, long-wait.'
+        clinicalPriority:
+          type: string
+          enum:
+          - P1a
+          - P1b
+          - P2
+          - P3
+          - P4
+          - P5
+          - P6
+          - ''
+          description: Clinical priority that drove the calculation (echo of the input).
+        targetWaitWeeks:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Maximum permitted wait in weeks for the recorded clinical priority.
+        daysWaited:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Days elapsed since the RTT clock-start date.
+        weeksWaited:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weeks elapsed since the RTT clock-start date.
+        daysToTarget:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Days remaining until the priority-driven target wait is reached (negative if exceeded).
+        daysToBreach:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Days remaining until the 18-week RTT breach threshold is reached (negative if breached).
+        daysToAppointment:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Days until the next scheduled appointment (negative if in the past).
+        graderNotes:
+          type: string
+          description: Free-text grader notes (typically empty; populated when the engine cannot compute).
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
     PmrWaitingListCardGradeRule:
       type: object
       properties:
@@ -2448,6 +3206,241 @@ components:
       - description
       description: Audit trail of every waiting-time-status / clinical-priority / long-wait rule that
         fired during grading of a waiting list card.
+    PmrWaitingListCardGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a PmrWaitingListCardGradeRule (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        pmrWaitingListCardGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade row.
+        ruleId:
+          type: string
+          maxLength: 50
+          description: Stable rule identifier (e.g. R-WTS-BREACHED-001).
+        instrument:
+          type: string
+          enum:
+          - waiting-time-status
+          - clinical-priority
+          - long-wait
+          description: 'Scoring instrument the rule belongs to: waiting-time-status, clinical-priority,
+            long-wait.'
+        band:
+          type: string
+          enum:
+          - within-target
+          - approaching-breach
+          - breached
+          - long-wait
+          - ''
+          description: Band contributed by this rule (e.g. breached).
+        category:
+          type: string
+          maxLength: 50
+          description: Category descriptor (e.g. rtt-18-week, priority-target, long-waiter).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - pmrWaitingListCardGradeId
+      - ruleId
+      - instrument
+      - band
+      - category
+      - description
+    PmrWaitingListCardGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a PmrWaitingListCardGradeRule (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        pmrWaitingListCardGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade row.
+        ruleId:
+          type: string
+          maxLength: 50
+          description: Stable rule identifier (e.g. R-WTS-BREACHED-001).
+        instrument:
+          type: string
+          enum:
+          - waiting-time-status
+          - clinical-priority
+          - long-wait
+          description: 'Scoring instrument the rule belongs to: waiting-time-status, clinical-priority,
+            long-wait.'
+        band:
+          type: string
+          enum:
+          - within-target
+          - approaching-breach
+          - breached
+          - long-wait
+          - ''
+          description: Band contributed by this rule (e.g. breached).
+        category:
+          type: string
+          maxLength: 50
+          description: Category descriptor (e.g. rtt-18-week, priority-target, long-waiter).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    PmrWaitingListCardPatch:
+      type: object
+      description: Partial merge-patch fields for a PmrWaitingListCard (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient placed on the list.
+        practitionerId:
+          type: string
+          format: uuid
+          description: Foreign key to the practitioner who placed the patient on the list.
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - reviewed
+          - closed
+          description: 'Lifecycle status: draft, submitted, reviewed, or closed.'
+        entryDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the practitioner entered the card.
+        entryTime:
+          type:
+          - string
+          - 'null'
+          format: time
+          description: Time the practitioner entered the card.
+        referralSource:
+          type: string
+          enum:
+          - gp
+          - consultant
+          - a-and-e
+          - self
+          - community
+          - screening
+          - other
+          - ''
+          description: 'Where the referral originated: gp, consultant, a-and-e, self, community, screening,
+            other.'
+        referralDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the referral was made.
+        referralLetterReference:
+          type: string
+          maxLength: 100
+          description: Reference number / identifier for the originating referral letter.
+        reasonForReferral:
+          type: string
+          description: Free-text reason for referral.
+        presentingCondition:
+          type: string
+          description: Free-text presenting condition / clinical summary.
+        icd10Code:
+          type: string
+          maxLength: 20
+          description: ICD-10 diagnostic code for the presenting condition.
+        snomedCtCode:
+          type: string
+          maxLength: 30
+          description: SNOMED CT clinical concept code for the presenting condition.
+        suspectedCancer:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether this is a suspected-cancer (two-week wait) referral.
+        listName:
+          type: string
+          maxLength: 255
+          description: Display name for the waiting list (e.g. "Orthopaedic — knee replacement").
+        specialty:
+          type: string
+          maxLength: 100
+          description: NHS specialty (e.g. "Trauma & Orthopaedics").
+        subSpecialty:
+          type: string
+          maxLength: 100
+          description: NHS sub-specialty (e.g. "Knee surgery").
+        procedureDescription:
+          type: string
+          description: Plain-language description of what the patient is waiting to do.
+        opcs4Code:
+          type: string
+          maxLength: 20
+          description: OPCS-4 procedure code if a specific procedure is planned.
+        clinicalPriority:
+          type: string
+          enum:
+          - P1a
+          - P1b
+          - P2
+          - P3
+          - P4
+          - P5
+          - P6
+          - ''
+          description: 'NHS England clinical priority: P1a, P1b, P2, P3, P4, P5, P6.'
+        rttClockStartDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Referral to Treatment (RTT) clock-start date. The date the patient joined the list.
+        expectedProcedureType:
+          type: string
+          enum:
+          - first-outpatient-appointment
+          - follow-up-appointment
+          - day-case-procedure
+          - inpatient-procedure
+          - diagnostic
+          - therapy
+          - multi-disciplinary-team-review
+          - other
+          - ''
+          description: Expected next event for the patient.
+        expectedWaitWeeks:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Expected wait, in weeks, communicated to the patient at entry.
+        consentToReminders:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has consented to appointment reminders.
+        communicationNotes:
+          type: string
+          description: Free-text communication preferences and notes.
+        additionalNotes:
+          type: string
+          description: Free-text practitioner sign-off notes.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of practitioner electronic signature.
     Practitioner:
       type: object
       properties:
@@ -2534,6 +3527,142 @@ components:
       - siteName
       description: Practitioner who completes a physical medicine and rehabilitation waiting list card
         on behalf of the patient.
+    PractitionerCreate:
+      type: object
+      description: Writable fields to create or replace a Practitioner (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        role:
+          type: string
+          enum:
+          - gp
+          - consultant
+          - specialist-nurse
+          - referral-coordinator
+          - booking-clerk
+          - rtt-validator
+          - other
+          - ''
+          description: 'Practitioner role: gp, consultant, specialist-nurse, referral-coordinator, booking-clerk,
+            rtt-validator, other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, other.'
+        registrationNumber:
+          type: string
+          maxLength: 50
+          description: Professional registration number.
+        organisationName:
+          type: string
+          maxLength: 255
+          description: Employing organisation (e.g. NHS trust name, GP practice name).
+        organisationOdsCode:
+          type: string
+          maxLength: 20
+          description: NHS Organisation Data Service (ODS) code for the organisation.
+        siteName:
+          type: string
+          maxLength: 255
+          description: Site or clinic name within the organisation.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+      - organisationName
+      - organisationOdsCode
+      - siteName
+    PractitionerPatch:
+      type: object
+      description: Partial merge-patch fields for a Practitioner (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        role:
+          type: string
+          enum:
+          - gp
+          - consultant
+          - specialist-nurse
+          - referral-coordinator
+          - booking-clerk
+          - rtt-validator
+          - other
+          - ''
+          description: 'Practitioner role: gp, consultant, specialist-nurse, referral-coordinator, booking-clerk,
+            rtt-validator, other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, other.'
+        registrationNumber:
+          type: string
+          maxLength: 50
+          description: Professional registration number.
+        organisationName:
+          type: string
+          maxLength: 255
+          description: Employing organisation (e.g. NHS trust name, GP practice name).
+        organisationOdsCode:
+          type: string
+          maxLength: 20
+          description: NHS Organisation Data Service (ODS) code for the organisation.
+        siteName:
+          type: string
+          maxLength: 255
+          description: Site or clinic name within the organisation.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format.
     Problem:
       type: object
       description: RFC 9457 problem details

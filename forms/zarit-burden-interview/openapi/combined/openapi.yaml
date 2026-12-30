@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -352,7 +352,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -436,7 +436,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -483,7 +483,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -610,7 +610,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ZaritBurdenInterviewGradeFlag'
+              $ref: '#/components/schemas/ZaritBurdenInterviewGradeFlagCreate'
       responses:
         '200':
           description: The newly created ZaritBurdenInterviewGradeFlag
@@ -694,7 +694,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ZaritBurdenInterviewGradeFlag'
+              $ref: '#/components/schemas/ZaritBurdenInterviewGradeFlagPatch'
       responses:
         '200':
           description: The updated ZaritBurdenInterviewGradeFlag
@@ -741,7 +741,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ZaritBurdenInterviewGradeFlag'
+              $ref: '#/components/schemas/ZaritBurdenInterviewGradeFlagCreate'
       responses:
         '200':
           description: The updated ZaritBurdenInterviewGradeFlag
@@ -868,7 +868,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ZaritBurdenInterviewGradeRule'
+              $ref: '#/components/schemas/ZaritBurdenInterviewGradeRuleCreate'
       responses:
         '200':
           description: The newly created ZaritBurdenInterviewGradeRule
@@ -952,7 +952,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ZaritBurdenInterviewGradeRule'
+              $ref: '#/components/schemas/ZaritBurdenInterviewGradeRulePatch'
       responses:
         '200':
           description: The updated ZaritBurdenInterviewGradeRule
@@ -999,7 +999,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ZaritBurdenInterviewGradeRule'
+              $ref: '#/components/schemas/ZaritBurdenInterviewGradeRuleCreate'
       responses:
         '200':
           description: The updated ZaritBurdenInterviewGradeRule
@@ -1126,7 +1126,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ZaritBurdenInterviewGrade'
+              $ref: '#/components/schemas/ZaritBurdenInterviewGradeCreate'
       responses:
         '200':
           description: The newly created ZaritBurdenInterviewGrade
@@ -1210,7 +1210,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ZaritBurdenInterviewGrade'
+              $ref: '#/components/schemas/ZaritBurdenInterviewGradePatch'
       responses:
         '200':
           description: The updated ZaritBurdenInterviewGrade
@@ -1257,7 +1257,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ZaritBurdenInterviewGrade'
+              $ref: '#/components/schemas/ZaritBurdenInterviewGradeCreate'
       responses:
         '200':
           description: The updated ZaritBurdenInterviewGrade
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ZaritBurdenInterview'
+              $ref: '#/components/schemas/ZaritBurdenInterviewCreate'
       responses:
         '200':
           description: The newly created ZaritBurdenInterview
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ZaritBurdenInterview'
+              $ref: '#/components/schemas/ZaritBurdenInterviewPatch'
       responses:
         '200':
           description: The updated ZaritBurdenInterview
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ZaritBurdenInterview'
+              $ref: '#/components/schemas/ZaritBurdenInterviewCreate'
       responses:
         '200':
           description: The updated ZaritBurdenInterview
@@ -1656,6 +1656,127 @@ components:
       - registrationNumber
       description: Clinician / practitioner identifying information for the practitioner administering
         the assessment.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Practitioner full name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - clinician
+          - nurse
+          - social-care
+          - carer-support
+          - other
+          - ''
+          description: 'Primary role of the administering practitioner: clinician, nurse, social-care,
+            carer-support, or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Practitioner full name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - clinician
+          - nurse
+          - social-care
+          - carer-support
+          - other
+          - ''
+          description: 'Primary role of the administering practitioner: clinician, nurse, social-care,
+            carer-support, or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
     Patient:
       type: object
       properties:
@@ -1756,6 +1877,173 @@ components:
       - allergiesSummary
       description: Patient demographic information for the care recipient assessed by the Zarit Burden
         Interview record.
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full name of the care recipient.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
+      required:
+      - name
+      - birthDate
+      - sex
+      - allergiesSummary
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full name of the care recipient.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
     Problem:
       type: object
       description: RFC 9457 problem details
@@ -2042,6 +2330,249 @@ components:
       - clinicalNote
       description: 'Main Zarit Burden Interview record: assessment context, carer and care-recipient identification,
         and the twenty-two 0-4 item ratings.'
+    ZaritBurdenInterviewCreate:
+      type: object
+      description: Writable fields to create or replace a ZaritBurdenInterview (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the care recipient being cared for (delete restricted).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the administering practitioner (optional; delete restricted).
+        practitionerName:
+          type: string
+          maxLength: 255
+          description: Name of the administering practitioner as recorded on the assessment.
+        practitionerRole:
+          type: string
+          enum:
+          - clinician
+          - nurse
+          - social-care
+          - carer-support
+          - other
+          - ''
+          description: 'Role of the administering practitioner: clinician, nurse, social-care, carer-support,
+            or other.'
+        assessedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the assessment was performed.
+        careSetting:
+          type: string
+          enum:
+          - memory-service
+          - community
+          - general-practice
+          - social-care
+          - other
+          - ''
+          description: 'Care setting: memory-service, community, general-practice, social-care, or other.'
+        instrumentForm:
+          type: string
+          enum:
+          - zbi22
+          - zbi12
+          description: 'Which item set is scored: zbi22 (full 22-item, default) or zbi12 (12-item short
+            form).'
+        carerIdentifier:
+          type: string
+          maxLength: 100
+          description: Local identifier for the carer completing the questionnaire.
+        carerRelationship:
+          type: string
+          enum:
+          - spouse-partner
+          - adult-child
+          - other-relative
+          - friend
+          - other
+          - ''
+          description: 'Carer relationship to the care recipient: spouse-partner, adult-child, other-relative,
+            friend, or other.'
+        carerCoResident:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether the carer lives with the care recipient: yes or no.'
+        careHoursPerWeek:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Approximate hours of care provided per week.
+        recipientIdentifier:
+          type: string
+          maxLength: 100
+          description: Local identifier for the care recipient.
+        recipientCondition:
+          type: string
+          enum:
+          - dementia
+          - chronic-illness
+          - disability
+          - other
+          - ''
+          description: 'Primary condition of the care recipient: dementia, chronic-illness, disability,
+            or other.'
+        item1:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Item 1 rating (0-4): feel asked to do more than you should for the relative.'
+        item2:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Item 2 rating (0-4): not enough time for yourself.'
+        item3:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Item 3 rating (0-4): stressed between caring and other responsibilities.'
+        item4:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Item 4 rating (0-4): embarrassed by the relative''s behaviour.'
+        item5:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Item 5 rating (0-4): angry when around the relative.'
+        item6:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Item 6 rating (0-4): relative affects your relationships with others negatively.'
+        item7:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Item 7 rating (0-4): afraid about what the future holds for the relative.'
+        item8:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Item 8 rating (0-4): the relative is dependent on you.'
+        item9:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Item 9 rating (0-4): strained when around the relative.'
+        item10:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Item 10 rating (0-4): your health has suffered because of caring.'
+        item11:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Item 11 rating (0-4): not as much privacy as you would like.'
+        item12:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Item 12 rating (0-4): social life has suffered.'
+        item13:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Item 13 rating (0-4): uncomfortable having friends over because of the relative.'
+        item14:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Item 14 rating (0-4): relative expects you to care as the only one they can depend
+            on.'
+        item15:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Item 15 rating (0-4): not enough money to care in addition to other expenses.'
+        item16:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Item 16 rating (0-4): unable to care for the relative much longer.'
+        item17:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Item 17 rating (0-4): lost control of your life since the relative''s illness.'
+        item18:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Item 18 rating (0-4): wish you could leave the care to someone else.'
+        item19:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Item 19 rating (0-4): uncertain about what to do for the relative.'
+        item20:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Item 20 rating (0-4): feel you should be doing more for the relative.'
+        item21:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Item 21 rating (0-4): feel you could do a better job caring.'
+        item22:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Item 22 rating (0-4): global burden — overall how burdened you feel caring.'
+        clinicalNote:
+          type: string
+          description: Free-text clinical note recorded with the assessment.
+      required:
+      - patientId
+      - practitionerName
+      - practitionerRole
+      - careSetting
+      - instrumentForm
+      - carerIdentifier
+      - carerRelationship
+      - carerCoResident
+      - recipientIdentifier
+      - recipientCondition
+      - clinicalNote
     ZaritBurdenInterviewGrade:
       type: object
       properties:
@@ -2104,6 +2635,54 @@ components:
       - gradedAt
       description: 'Computed Zarit Burden Interview grading result: total over the active item set, maximum
         score, derived burden band, and 12-item short-form subtotal.'
+    ZaritBurdenInterviewGradeCreate:
+      type: object
+      description: Writable fields to create or replace a ZaritBurdenInterviewGrade (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        zaritBurdenInterviewId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        totalScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Summed rating over the active item set: 0-88 for zbi22, 0-48 for zbi12.'
+        maxScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Maximum attainable score for the active item set: 88 for zbi22, 48 for zbi12.'
+        burdenBand:
+          type: string
+          enum:
+          - little-or-none
+          - mild-to-moderate
+          - moderate-to-severe
+          - severe
+          - lower
+          - high
+          - ''
+          description: 'Derived burden band: little-or-none, mild-to-moderate, moderate-to-severe, or
+            severe (zbi22); lower or high (zbi12).'
+        shortFormScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Summed rating over the 12-item short-form subset (items 1,2,3,6,9,10,11,12,17,20,21,22);
+            0-48 when complete, or NULL when not computed.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+      required:
+      - zaritBurdenInterviewId
+      - burdenBand
+      - gradedAt
     ZaritBurdenInterviewGradeFlag:
       type: object
       properties:
@@ -2167,6 +2746,141 @@ components:
       - suggestedAction
       description: Red-flag issues that fire independently of the burden band, with priority and a suggested
         action for the carer-support team.
+    ZaritBurdenInterviewGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a ZaritBurdenInterviewGradeFlag (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        zaritBurdenInterviewGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-SEVERE-BURDEN-001).
+        category:
+          type: string
+          enum:
+          - severe-burden
+          - carer-support-respite
+          - carer-mental-health-screen
+          - incomplete
+          - moderate-to-severe-burden
+          - high-global-burden
+          - other
+          - ''
+          description: 'Flag category: severe-burden, carer-support-respite, carer-mental-health-screen,
+            incomplete, moderate-to-severe-burden, high-global-burden, or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested action (e.g. "arrange urgent carer support and respite").
+      required:
+      - zaritBurdenInterviewGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    ZaritBurdenInterviewGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a ZaritBurdenInterviewGradeFlag (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        zaritBurdenInterviewGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-SEVERE-BURDEN-001).
+        category:
+          type: string
+          enum:
+          - severe-burden
+          - carer-support-respite
+          - carer-mental-health-screen
+          - incomplete
+          - moderate-to-severe-burden
+          - high-global-burden
+          - other
+          - ''
+          description: 'Flag category: severe-burden, carer-support-respite, carer-mental-health-screen,
+            incomplete, moderate-to-severe-burden, high-global-burden, or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested action (e.g. "arrange urgent carer support and respite").
+    ZaritBurdenInterviewGradePatch:
+      type: object
+      description: Partial merge-patch fields for a ZaritBurdenInterviewGrade (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        zaritBurdenInterviewId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        totalScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Summed rating over the active item set: 0-88 for zbi22, 0-48 for zbi12.'
+        maxScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Maximum attainable score for the active item set: 88 for zbi22, 48 for zbi12.'
+        burdenBand:
+          type: string
+          enum:
+          - little-or-none
+          - mild-to-moderate
+          - moderate-to-severe
+          - severe
+          - lower
+          - high
+          - ''
+          description: 'Derived burden band: little-or-none, mild-to-moderate, moderate-to-severe, or
+            severe (zbi22); lower or high (zbi12).'
+        shortFormScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Summed rating over the 12-item short-form subset (items 1,2,3,6,9,10,11,12,17,20,21,22);
+            0-48 when complete, or NULL when not computed.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
     ZaritBurdenInterviewGradeRule:
       type: object
       properties:
@@ -2219,3 +2933,305 @@ components:
       - description
       description: 'Audit trail of every grading rule that fired during Zarit Burden Interview computation:
         item number, points contributed, category, and description.'
+    ZaritBurdenInterviewGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a ZaritBurdenInterviewGradeRule (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        zaritBurdenInterviewGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-ITEM-22-FIRED-01).
+        itemNumber:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Item number (1-22) the fired rule belongs to, or NULL for a whole-form rule.
+        points:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points (0-4) contributed by this item to the total.
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. item-rating, short-form-item).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - zaritBurdenInterviewGradeId
+      - ruleId
+      - category
+      - description
+    ZaritBurdenInterviewGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a ZaritBurdenInterviewGradeRule (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        zaritBurdenInterviewGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-ITEM-22-FIRED-01).
+        itemNumber:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Item number (1-22) the fired rule belongs to, or NULL for a whole-form rule.
+        points:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points (0-4) contributed by this item to the total.
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. item-rating, short-form-item).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    ZaritBurdenInterviewPatch:
+      type: object
+      description: Partial merge-patch fields for a ZaritBurdenInterview (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the care recipient being cared for (delete restricted).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the administering practitioner (optional; delete restricted).
+        practitionerName:
+          type: string
+          maxLength: 255
+          description: Name of the administering practitioner as recorded on the assessment.
+        practitionerRole:
+          type: string
+          enum:
+          - clinician
+          - nurse
+          - social-care
+          - carer-support
+          - other
+          - ''
+          description: 'Role of the administering practitioner: clinician, nurse, social-care, carer-support,
+            or other.'
+        assessedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the assessment was performed.
+        careSetting:
+          type: string
+          enum:
+          - memory-service
+          - community
+          - general-practice
+          - social-care
+          - other
+          - ''
+          description: 'Care setting: memory-service, community, general-practice, social-care, or other.'
+        instrumentForm:
+          type: string
+          enum:
+          - zbi22
+          - zbi12
+          description: 'Which item set is scored: zbi22 (full 22-item, default) or zbi12 (12-item short
+            form).'
+        carerIdentifier:
+          type: string
+          maxLength: 100
+          description: Local identifier for the carer completing the questionnaire.
+        carerRelationship:
+          type: string
+          enum:
+          - spouse-partner
+          - adult-child
+          - other-relative
+          - friend
+          - other
+          - ''
+          description: 'Carer relationship to the care recipient: spouse-partner, adult-child, other-relative,
+            friend, or other.'
+        carerCoResident:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether the carer lives with the care recipient: yes or no.'
+        careHoursPerWeek:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Approximate hours of care provided per week.
+        recipientIdentifier:
+          type: string
+          maxLength: 100
+          description: Local identifier for the care recipient.
+        recipientCondition:
+          type: string
+          enum:
+          - dementia
+          - chronic-illness
+          - disability
+          - other
+          - ''
+          description: 'Primary condition of the care recipient: dementia, chronic-illness, disability,
+            or other.'
+        item1:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Item 1 rating (0-4): feel asked to do more than you should for the relative.'
+        item2:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Item 2 rating (0-4): not enough time for yourself.'
+        item3:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Item 3 rating (0-4): stressed between caring and other responsibilities.'
+        item4:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Item 4 rating (0-4): embarrassed by the relative''s behaviour.'
+        item5:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Item 5 rating (0-4): angry when around the relative.'
+        item6:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Item 6 rating (0-4): relative affects your relationships with others negatively.'
+        item7:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Item 7 rating (0-4): afraid about what the future holds for the relative.'
+        item8:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Item 8 rating (0-4): the relative is dependent on you.'
+        item9:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Item 9 rating (0-4): strained when around the relative.'
+        item10:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Item 10 rating (0-4): your health has suffered because of caring.'
+        item11:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Item 11 rating (0-4): not as much privacy as you would like.'
+        item12:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Item 12 rating (0-4): social life has suffered.'
+        item13:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Item 13 rating (0-4): uncomfortable having friends over because of the relative.'
+        item14:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Item 14 rating (0-4): relative expects you to care as the only one they can depend
+            on.'
+        item15:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Item 15 rating (0-4): not enough money to care in addition to other expenses.'
+        item16:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Item 16 rating (0-4): unable to care for the relative much longer.'
+        item17:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Item 17 rating (0-4): lost control of your life since the relative''s illness.'
+        item18:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Item 18 rating (0-4): wish you could leave the care to someone else.'
+        item19:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Item 19 rating (0-4): uncertain about what to do for the relative.'
+        item20:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Item 20 rating (0-4): feel you should be doing more for the relative.'
+        item21:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Item 21 rating (0-4): feel you could do a better job caring.'
+        item22:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Item 22 rating (0-4): global burden — overall how burdened you feel caring.'
+        clinicalNote:
+          type: string
+          description: Free-text clinical note recorded with the assessment.

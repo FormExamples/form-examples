@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Cholesterol"
+              $ref: "#/components/schemas/CholesterolCreate"
       responses:
         "200":
           description: The newly created Cholesterol
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Cholesterol"
+              $ref: "#/components/schemas/CholesterolPatch"
       responses:
         "200":
           description: The updated Cholesterol
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Cholesterol"
+              $ref: "#/components/schemas/CholesterolCreate"
       responses:
         "200":
           description: The updated Cholesterol
@@ -339,3 +339,60 @@ components:
         - assessment_id
         - on_statin
       description: Cholesterol lipid profile and statin therapy status.
+    CholesterolCreate:
+      type: object
+      description: Writable fields to create or replace a Cholesterol (server-managed id, created_at, and updated_at omitted).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        total_cholesterol:
+          type: [number, 'null']
+          format: double
+          description: Total cholesterol in mmol/L.
+        hdl_cholesterol:
+          type: [number, 'null']
+          format: double
+          description: HDL cholesterol in mmol/L.
+        total_hdl_ratio:
+          type: [number, 'null']
+          format: double
+          description: TC/HDL ratio (can be overridden or calculated).
+        on_statin:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the patient is currently on statin therapy.
+      required:
+        - assessment_id
+        - on_statin
+    CholesterolPatch:
+      type: object
+      description: Partial merge-patch fields for a Cholesterol (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        total_cholesterol:
+          type: [number, 'null']
+          format: double
+          description: Total cholesterol in mmol/L.
+        hdl_cholesterol:
+          type: [number, 'null']
+          format: double
+          description: HDL cholesterol in mmol/L.
+        total_hdl_ratio:
+          type: [number, 'null']
+          format: double
+          description: TC/HDL ratio (can be overridden or calculated).
+        on_statin:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the patient is currently on statin therapy.

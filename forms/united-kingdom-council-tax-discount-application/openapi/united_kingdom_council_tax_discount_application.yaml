@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedKingdomCouncilTaxDiscountApplication"
+              $ref: "#/components/schemas/UnitedKingdomCouncilTaxDiscountApplicationCreate"
       responses:
         "200":
           description: The newly created UnitedKingdomCouncilTaxDiscountApplication
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedKingdomCouncilTaxDiscountApplication"
+              $ref: "#/components/schemas/UnitedKingdomCouncilTaxDiscountApplicationPatch"
       responses:
         "200":
           description: The updated UnitedKingdomCouncilTaxDiscountApplication
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedKingdomCouncilTaxDiscountApplication"
+              $ref: "#/components/schemas/UnitedKingdomCouncilTaxDiscountApplicationCreate"
       responses:
         "200":
           description: The updated UnitedKingdomCouncilTaxDiscountApplication
@@ -520,3 +520,402 @@ components:
         - fraud_warning_acknowledged
         - declarant_name
       description: "Main United Kingdom Council Tax discount application: one application to an English billing authority for a Council Tax discount, exemption, disregard or reduction. It captures the claim type, the property, the evidence and the declaration; the occupant roster lives in the occupant table. The completeness and eligibility classification, the audit trail of fired rules and the flagged issues live in dedicated child tables. Eligibility is decided by the billing authority, not by this record."
+    UnitedKingdomCouncilTaxDiscountApplicationCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedKingdomCouncilTaxDiscountApplication (server-managed id, created_at, and updated_at omitted).
+      properties:
+        applicant_id:
+          type: string
+          format: uuid
+          description: Foreign key to the applicant (liable person).
+        billing_authority_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the billing authority the application is made to.
+        claim_type:
+          type: string
+          enum:
+            - single-person-discount
+            - all-disregarded-discount
+            - student-exemption
+            - severe-mental-impairment
+            - disabled-band-reduction
+            - care-leaver-relief
+            - council-tax-reduction
+            - ""
+          description: "Claim type: single-person-discount, all-disregarded-discount, student-exemption, severe-mental-impairment, disabled-band-reduction, care-leaver-relief or council-tax-reduction."
+        account_reference:
+          type: string
+          maxLength: 50
+          description: Council Tax account reference, if known.
+        application_date:
+          type: [string, 'null']
+          format: date
+          description: Date the application is made.
+        effective_date:
+          type: [string, 'null']
+          format: date
+          description: Date the discount should take effect from; earlier than the application date means backdating.
+        applicant_status:
+          type: string
+          enum:
+            - counted-adult
+            - full-time-student
+            - severely-mentally-impaired
+            - under-18
+            - apprentice
+            - education-18-19
+            - live-in-carer
+            - care-leaver
+            - other-disregarded
+            - ""
+          description: "The applicant's own status on the occupant roster: counted-adult or a disregarded status."
+        property_address_as_full_text:
+          type: string
+          description: Address of the property the Council Tax bill is for.
+        property_postcode:
+          type: string
+          maxLength: 10
+          description: Postcode of the property.
+        council_tax_band:
+          type: string
+          enum:
+            - A
+            - B
+            - C
+            - D
+            - E
+            - F
+            - G
+            - H
+            - ""
+          description: Council Tax valuation band of the property, A to H.
+        main_residence:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the property is the applicant's main home (yes/no).
+        liable_role:
+          type: string
+          enum:
+            - owner-occupier
+            - tenant
+            - landlord
+            - other
+            - ""
+          description: "Role of the applicant in paying the Council Tax: owner-occupier, tenant, landlord or other."
+        other_occupants:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether anyone other than the applicant lives in the property (yes/no); the occupant table holds them.
+        smi_certificate:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether a registered medical practitioner's certificate of severe mental impairment is held (yes/no).
+        qualifying_benefit:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the severely mentally impaired person receives a qualifying benefit (yes/no).
+        student_certificate:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether a course-provider student certificate is held (yes/no).
+        student_course_months:
+          type: [integer, 'null']
+          format: int32
+          description: Length of the student course in months.
+        student_hours_per_week:
+          type: [integer, 'null']
+          format: int32
+          description: Weekly hours of study on the student course.
+        disability_adaptation:
+          type: string
+          enum:
+            - extra-bathroom
+            - extra-kitchen
+            - extra-room
+            - wheelchair-space
+            - none
+            - ""
+          description: "Adaptation qualifying for the disabled band reduction: extra-bathroom, extra-kitchen, extra-room, wheelchair-space or none."
+        disabled_person_main_home:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the property is the main home of a disabled person (yes/no).
+        apprentice_declaration:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the employer's apprentice declaration is held (yes/no).
+        care_leaver_proof:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether proof from the looking-after local authority is held (yes/no).
+        care_leaver_age_years:
+          type: [integer, 'null']
+          format: int32
+          description: Age of the care leaver in years.
+        evidence_notes:
+          type: string
+          description: Free-text list of supporting documents.
+        declared_true:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Declaration that the information is true and complete (yes/no).
+        agrees_to_report_changes:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Agreement to report a change in circumstances within 21 days (yes/no).
+        fraud_warning_acknowledged:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Acknowledgement of the penalty and prosecution warning for false information (yes/no).
+        declarant_name:
+          type: string
+          description: Name of the person making the declaration.
+        declaration_date:
+          type: [string, 'null']
+          format: date
+          description: Date of the declaration.
+      required:
+        - applicant_id
+        - claim_type
+        - account_reference
+        - applicant_status
+        - property_address_as_full_text
+        - property_postcode
+        - council_tax_band
+        - main_residence
+        - liable_role
+        - other_occupants
+        - smi_certificate
+        - qualifying_benefit
+        - student_certificate
+        - disability_adaptation
+        - disabled_person_main_home
+        - apprentice_declaration
+        - care_leaver_proof
+        - evidence_notes
+        - declared_true
+        - agrees_to_report_changes
+        - fraud_warning_acknowledged
+        - declarant_name
+    UnitedKingdomCouncilTaxDiscountApplicationPatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedKingdomCouncilTaxDiscountApplication (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        applicant_id:
+          type: string
+          format: uuid
+          description: Foreign key to the applicant (liable person).
+        billing_authority_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the billing authority the application is made to.
+        claim_type:
+          type: string
+          enum:
+            - single-person-discount
+            - all-disregarded-discount
+            - student-exemption
+            - severe-mental-impairment
+            - disabled-band-reduction
+            - care-leaver-relief
+            - council-tax-reduction
+            - ""
+          description: "Claim type: single-person-discount, all-disregarded-discount, student-exemption, severe-mental-impairment, disabled-band-reduction, care-leaver-relief or council-tax-reduction."
+        account_reference:
+          type: string
+          maxLength: 50
+          description: Council Tax account reference, if known.
+        application_date:
+          type: [string, 'null']
+          format: date
+          description: Date the application is made.
+        effective_date:
+          type: [string, 'null']
+          format: date
+          description: Date the discount should take effect from; earlier than the application date means backdating.
+        applicant_status:
+          type: string
+          enum:
+            - counted-adult
+            - full-time-student
+            - severely-mentally-impaired
+            - under-18
+            - apprentice
+            - education-18-19
+            - live-in-carer
+            - care-leaver
+            - other-disregarded
+            - ""
+          description: "The applicant's own status on the occupant roster: counted-adult or a disregarded status."
+        property_address_as_full_text:
+          type: string
+          description: Address of the property the Council Tax bill is for.
+        property_postcode:
+          type: string
+          maxLength: 10
+          description: Postcode of the property.
+        council_tax_band:
+          type: string
+          enum:
+            - A
+            - B
+            - C
+            - D
+            - E
+            - F
+            - G
+            - H
+            - ""
+          description: Council Tax valuation band of the property, A to H.
+        main_residence:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the property is the applicant's main home (yes/no).
+        liable_role:
+          type: string
+          enum:
+            - owner-occupier
+            - tenant
+            - landlord
+            - other
+            - ""
+          description: "Role of the applicant in paying the Council Tax: owner-occupier, tenant, landlord or other."
+        other_occupants:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether anyone other than the applicant lives in the property (yes/no); the occupant table holds them.
+        smi_certificate:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether a registered medical practitioner's certificate of severe mental impairment is held (yes/no).
+        qualifying_benefit:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the severely mentally impaired person receives a qualifying benefit (yes/no).
+        student_certificate:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether a course-provider student certificate is held (yes/no).
+        student_course_months:
+          type: [integer, 'null']
+          format: int32
+          description: Length of the student course in months.
+        student_hours_per_week:
+          type: [integer, 'null']
+          format: int32
+          description: Weekly hours of study on the student course.
+        disability_adaptation:
+          type: string
+          enum:
+            - extra-bathroom
+            - extra-kitchen
+            - extra-room
+            - wheelchair-space
+            - none
+            - ""
+          description: "Adaptation qualifying for the disabled band reduction: extra-bathroom, extra-kitchen, extra-room, wheelchair-space or none."
+        disabled_person_main_home:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the property is the main home of a disabled person (yes/no).
+        apprentice_declaration:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the employer's apprentice declaration is held (yes/no).
+        care_leaver_proof:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether proof from the looking-after local authority is held (yes/no).
+        care_leaver_age_years:
+          type: [integer, 'null']
+          format: int32
+          description: Age of the care leaver in years.
+        evidence_notes:
+          type: string
+          description: Free-text list of supporting documents.
+        declared_true:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Declaration that the information is true and complete (yes/no).
+        agrees_to_report_changes:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Agreement to report a change in circumstances within 21 days (yes/no).
+        fraud_warning_acknowledged:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Acknowledgement of the penalty and prosecution warning for false information (yes/no).
+        declarant_name:
+          type: string
+          description: Name of the person making the declaration.
+        declaration_date:
+          type: [string, 'null']
+          format: date
+          description: Date of the declaration.

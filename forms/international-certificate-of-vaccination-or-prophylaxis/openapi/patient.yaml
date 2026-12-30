@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Patient"
+              $ref: "#/components/schemas/PatientCreate"
       responses:
         "200":
           description: The newly created Patient
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Patient"
+              $ref: "#/components/schemas/PatientPatch"
       responses:
         "200":
           description: The updated Patient
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Patient"
+              $ref: "#/components/schemas/PatientCreate"
       responses:
         "200":
           description: The updated Patient
@@ -391,3 +391,157 @@ components:
         - consented_to_data_sharing
         - signature_image_data_url
       description: Vaccinee identified on an International Certificate of Vaccination or Prophylaxis. The vaccinee may be a traveller of any age.
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and updated_at omitted).
+      properties:
+        family_name:
+          type: string
+          maxLength: 255
+          description: Surname (family name) exactly as it appears on the travel document.
+        given_name:
+          type: string
+          maxLength: 255
+          description: Given names (one or more) exactly as they appear on the travel document.
+        birth_date:
+          type: [string, 'null']
+          format: date
+          description: Date of birth, in the format day in figures, month in letters, year in figures.
+        sex:
+          type: string
+          enum:
+            - male
+            - female
+            - other
+            - unspecified
+            - ""
+          description: "Sex as recorded on the travel document: male, female, other, unspecified."
+        nationality_as_iso_3166_1_alpha_3:
+          type: string
+          maxLength: 3
+          description: Nationality as ISO 3166-1 alpha-3 three-letter country code (WHO model uses three-letter form).
+        travel_document_kind:
+          type: string
+          enum:
+            - passport
+            - national-id
+            - travel-document
+            - other
+            - ""
+          description: "Kind of travel document presented: passport, national-id, travel-document, other."
+        travel_document_number:
+          type: string
+          maxLength: 50
+          description: Number of the travel document presented at the vaccination encounter.
+        travel_document_issuer_as_iso_3166_1_alpha_3:
+          type: string
+          maxLength: 3
+          description: Country that issued the travel document, ISO 3166-1 alpha-3.
+        email:
+          type: [string, 'null']
+          description: Email address.
+        phone:
+          type: [string, 'null']
+          description: Phone number.
+        postal_address_as_full_text:
+          type: [string, 'null']
+          description: Postal address as full free-text.
+        country_as_iso_3166_1_alpha_2:
+          type: [string, 'null']
+          maxLength: 2
+          description: Country of residence for postal validation, ISO 3166-1 alpha-2.
+        postcode:
+          type: [string, 'null']
+          description: Postal code for the postal address.
+        consented_to_data_sharing:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the vaccinee has consented to onward sharing of the certificate data.
+        signature_image_data_url:
+          type: string
+          description: Vaccinee signature captured as a data URL (PNG) if signed digitally; empty if signed on paper.
+      required:
+        - family_name
+        - given_name
+        - sex
+        - nationality_as_iso_3166_1_alpha_3
+        - travel_document_kind
+        - travel_document_number
+        - travel_document_issuer_as_iso_3166_1_alpha_3
+        - consented_to_data_sharing
+        - signature_image_data_url
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        family_name:
+          type: string
+          maxLength: 255
+          description: Surname (family name) exactly as it appears on the travel document.
+        given_name:
+          type: string
+          maxLength: 255
+          description: Given names (one or more) exactly as they appear on the travel document.
+        birth_date:
+          type: [string, 'null']
+          format: date
+          description: Date of birth, in the format day in figures, month in letters, year in figures.
+        sex:
+          type: string
+          enum:
+            - male
+            - female
+            - other
+            - unspecified
+            - ""
+          description: "Sex as recorded on the travel document: male, female, other, unspecified."
+        nationality_as_iso_3166_1_alpha_3:
+          type: string
+          maxLength: 3
+          description: Nationality as ISO 3166-1 alpha-3 three-letter country code (WHO model uses three-letter form).
+        travel_document_kind:
+          type: string
+          enum:
+            - passport
+            - national-id
+            - travel-document
+            - other
+            - ""
+          description: "Kind of travel document presented: passport, national-id, travel-document, other."
+        travel_document_number:
+          type: string
+          maxLength: 50
+          description: Number of the travel document presented at the vaccination encounter.
+        travel_document_issuer_as_iso_3166_1_alpha_3:
+          type: string
+          maxLength: 3
+          description: Country that issued the travel document, ISO 3166-1 alpha-3.
+        email:
+          type: [string, 'null']
+          description: Email address.
+        phone:
+          type: [string, 'null']
+          description: Phone number.
+        postal_address_as_full_text:
+          type: [string, 'null']
+          description: Postal address as full free-text.
+        country_as_iso_3166_1_alpha_2:
+          type: [string, 'null']
+          maxLength: 2
+          description: Country of residence for postal validation, ISO 3166-1 alpha-2.
+        postcode:
+          type: [string, 'null']
+          description: Postal code for the postal address.
+        consented_to_data_sharing:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the vaccinee has consented to onward sharing of the certificate data.
+        signature_image_data_url:
+          type: string
+          description: Vaccinee signature captured as a data URL (PNG) if signed digitally; empty if signed on paper.

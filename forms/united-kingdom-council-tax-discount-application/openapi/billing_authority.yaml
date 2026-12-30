@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/BillingAuthority"
+              $ref: "#/components/schemas/BillingAuthorityCreate"
       responses:
         "200":
           description: The newly created BillingAuthority
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/BillingAuthority"
+              $ref: "#/components/schemas/BillingAuthorityPatch"
       responses:
         "200":
           description: The updated BillingAuthority
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/BillingAuthority"
+              $ref: "#/components/schemas/BillingAuthorityCreate"
       responses:
         "200":
           description: The updated BillingAuthority
@@ -331,3 +331,45 @@ components:
         - updated_at
         - name
       description: The billing authority (local council in England) that receives the application and decides eligibility.
+    BillingAuthorityCreate:
+      type: object
+      description: Writable fields to create or replace a BillingAuthority (server-managed id, created_at, and updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Name of the billing authority.
+        gss_code:
+          type: [string, 'null']
+          maxLength: 20
+          description: Office for National Statistics GSS code of the authority.
+        email:
+          type: [string, 'null']
+          description: Council Tax team email address.
+        phone:
+          type: [string, 'null']
+          description: Council Tax team phone number.
+        website_url:
+          type: [string, 'null']
+          description: Council Tax web page of the authority.
+      required:
+        - name
+    BillingAuthorityPatch:
+      type: object
+      description: Partial merge-patch fields for a BillingAuthority (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Name of the billing authority.
+        gss_code:
+          type: [string, 'null']
+          maxLength: 20
+          description: Office for National Statistics GSS code of the authority.
+        email:
+          type: [string, 'null']
+          description: Council Tax team email address.
+        phone:
+          type: [string, 'null']
+          description: Council Tax team phone number.
+        website_url:
+          type: [string, 'null']
+          description: Council Tax web page of the authority.

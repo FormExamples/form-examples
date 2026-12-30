@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/WardRoundNoteGradeRule"
+              $ref: "#/components/schemas/WardRoundNoteGradeRuleCreate"
       responses:
         "200":
           description: The newly created WardRoundNoteGradeRule
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/WardRoundNoteGradeRule"
+              $ref: "#/components/schemas/WardRoundNoteGradeRulePatch"
       responses:
         "200":
           description: The updated WardRoundNoteGradeRule
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/WardRoundNoteGradeRule"
+              $ref: "#/components/schemas/WardRoundNoteGradeRuleCreate"
       responses:
         "200":
           description: The updated WardRoundNoteGradeRule
@@ -351,3 +351,81 @@ components:
         - category
         - description
       description: "Audit trail of every completeness rule that fired during grading: component, category, and description."
+    WardRoundNoteGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a WardRoundNoteGradeRule (server-managed id, created_at, and updated_at omitted).
+      properties:
+        ward_round_note_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-PLAN-DOCUMENTED-01).
+        component:
+          type: string
+          enum:
+            - header
+            - problems
+            - examination
+            - investigations
+            - vte
+            - medication
+            - plan
+            - escalation
+            - overnight-events
+            - estimated-discharge
+            - completeness
+            - ""
+          description: "Review component the rule concerns: header, problems, examination, investigations, vte, medication, plan, escalation, overnight-events, estimated-discharge, or completeness."
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. required-component, recommended-component).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+        - ward_round_note_grade_id
+        - rule_id
+        - component
+        - category
+        - description
+    WardRoundNoteGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a WardRoundNoteGradeRule (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        ward_round_note_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-PLAN-DOCUMENTED-01).
+        component:
+          type: string
+          enum:
+            - header
+            - problems
+            - examination
+            - investigations
+            - vte
+            - medication
+            - plan
+            - escalation
+            - overnight-events
+            - estimated-discharge
+            - completeness
+            - ""
+          description: "Review component the rule concerns: header, problems, examination, investigations, vte, medication, plan, escalation, overnight-events, estimated-discharge, or completeness."
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. required-component, recommended-component).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.

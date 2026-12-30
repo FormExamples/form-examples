@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ValidationAdditionalFlag"
+              $ref: "#/components/schemas/ValidationAdditionalFlagCreate"
       responses:
         "200":
           description: The newly created ValidationAdditionalFlag
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ValidationAdditionalFlag"
+              $ref: "#/components/schemas/ValidationAdditionalFlagPatch"
       responses:
         "200":
           description: The updated ValidationAdditionalFlag
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ValidationAdditionalFlag"
+              $ref: "#/components/schemas/ValidationAdditionalFlagCreate"
       responses:
         "200":
           description: The updated ValidationAdditionalFlag
@@ -341,3 +341,61 @@ components:
         - message
         - priority
       description: Additional flags raised during validation. Many-to-one child of validation_result.
+    ValidationAdditionalFlagCreate:
+      type: object
+      description: Writable fields to create or replace a ValidationAdditionalFlag (server-managed id, created_at, and updated_at omitted).
+      properties:
+        validation_result_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent validation result.
+        flag_id:
+          type: string
+          maxLength: 30
+          description: Identifier of the additional flag.
+        category:
+          type: string
+          maxLength: 50
+          description: Category grouping for the flag.
+        message:
+          type: string
+          description: Human-readable message describing the flag.
+        priority:
+          type: string
+          enum:
+            - high
+            - medium
+            - low
+          description: "Flag priority: high, medium, or low."
+      required:
+        - validation_result_id
+        - flag_id
+        - category
+        - message
+        - priority
+    ValidationAdditionalFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a ValidationAdditionalFlag (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        validation_result_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent validation result.
+        flag_id:
+          type: string
+          maxLength: 30
+          description: Identifier of the additional flag.
+        category:
+          type: string
+          maxLength: 50
+          description: Category grouping for the flag.
+        message:
+          type: string
+          description: Human-readable message describing the flag.
+        priority:
+          type: string
+          enum:
+            - high
+            - medium
+            - low
+          description: "Flag priority: high, medium, or low."

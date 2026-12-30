@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/GeneralPractitionerReferralLetterGradeRule"
+              $ref: "#/components/schemas/GeneralPractitionerReferralLetterGradeRuleCreate"
       responses:
         "200":
           description: The newly created GeneralPractitionerReferralLetterGradeRule
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/GeneralPractitionerReferralLetterGradeRule"
+              $ref: "#/components/schemas/GeneralPractitionerReferralLetterGradeRulePatch"
       responses:
         "200":
           description: The updated GeneralPractitionerReferralLetterGradeRule
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/GeneralPractitionerReferralLetterGradeRule"
+              $ref: "#/components/schemas/GeneralPractitionerReferralLetterGradeRuleCreate"
       responses:
         "200":
           description: The updated GeneralPractitionerReferralLetterGradeRule
@@ -334,3 +334,48 @@ components:
         - category
         - description
       description: "Audit trail of every completeness rule that fired during grading: category and description."
+    GeneralPractitionerReferralLetterGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a GeneralPractitionerReferralLetterGradeRule (server-managed id, created_at, and updated_at omitted).
+      properties:
+        general_practitioner_referral_letter_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-MANDATORY-URGENCY-01).
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. mandatory-field, conditional-requirement, urgency-classification).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+        - general_practitioner_referral_letter_grade_id
+        - rule_id
+        - category
+        - description
+    GeneralPractitionerReferralLetterGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a GeneralPractitionerReferralLetterGradeRule (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        general_practitioner_referral_letter_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-MANDATORY-URGENCY-01).
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. mandatory-field, conditional-requirement, urgency-classification).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.

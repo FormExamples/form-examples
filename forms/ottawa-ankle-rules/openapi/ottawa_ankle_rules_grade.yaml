@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/OttawaAnkleRulesGrade"
+              $ref: "#/components/schemas/OttawaAnkleRulesGradeCreate"
       responses:
         "200":
           description: The newly created OttawaAnkleRulesGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/OttawaAnkleRulesGrade"
+              $ref: "#/components/schemas/OttawaAnkleRulesGradePatch"
       responses:
         "200":
           description: The updated OttawaAnkleRulesGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/OttawaAnkleRulesGrade"
+              $ref: "#/components/schemas/OttawaAnkleRulesGradeCreate"
       responses:
         "200":
           description: The updated OttawaAnkleRulesGrade
@@ -352,3 +352,82 @@ components:
         - recommended_action
         - graded_at
       description: "Computed Ottawa Ankle Rules decision result: the derived unable-to-bear-weight finding and the two independent imaging decisions. One-to-one with the parent assessment."
+    OttawaAnkleRulesGradeCreate:
+      type: object
+      description: Writable fields to create or replace a OttawaAnkleRulesGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        ottawa_ankle_rules_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        unable_to_bear_weight:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Derived: patient cannot take four steps both immediately after injury and at assessment (yes/no); contributes to both the ankle and foot decisions."
+        ankle_xray_indicated:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Decision: an ankle X-ray series is indicated (yes/no), true when malleolar-zone pain plus any of lateral tenderness, medial tenderness, or unable-to-bear-weight."
+        foot_xray_indicated:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Decision: a foot X-ray series is indicated (yes/no), true when midfoot-zone pain plus any of fifth-metatarsal-base tenderness, navicular tenderness, or unable-to-bear-weight."
+        recommended_action:
+          type: string
+          description: Recommended imaging action derived from the two decisions (e.g. request ankle and foot radiographs, no imaging indicated).
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the decision.
+      required:
+        - ottawa_ankle_rules_id
+        - unable_to_bear_weight
+        - ankle_xray_indicated
+        - foot_xray_indicated
+        - recommended_action
+        - graded_at
+    OttawaAnkleRulesGradePatch:
+      type: object
+      description: Partial merge-patch fields for a OttawaAnkleRulesGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        ottawa_ankle_rules_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        unable_to_bear_weight:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Derived: patient cannot take four steps both immediately after injury and at assessment (yes/no); contributes to both the ankle and foot decisions."
+        ankle_xray_indicated:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Decision: an ankle X-ray series is indicated (yes/no), true when malleolar-zone pain plus any of lateral tenderness, medial tenderness, or unable-to-bear-weight."
+        foot_xray_indicated:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Decision: a foot X-ray series is indicated (yes/no), true when midfoot-zone pain plus any of fifth-metatarsal-base tenderness, navicular tenderness, or unable-to-bear-weight."
+        recommended_action:
+          type: string
+          description: Recommended imaging action derived from the two decisions (e.g. request ankle and foot radiographs, no imaging indicated).
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the decision.

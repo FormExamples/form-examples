@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedStatesStandardCertificateOfDeathGradeFlag"
+              $ref: "#/components/schemas/UnitedStatesStandardCertificateOfDeathGradeFlagCreate"
       responses:
         "200":
           description: The newly created UnitedStatesStandardCertificateOfDeathGradeFlag
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedStatesStandardCertificateOfDeathGradeFlag"
+              $ref: "#/components/schemas/UnitedStatesStandardCertificateOfDeathGradeFlagPatch"
       responses:
         "200":
           description: The updated UnitedStatesStandardCertificateOfDeathGradeFlag
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedStatesStandardCertificateOfDeathGradeFlag"
+              $ref: "#/components/schemas/UnitedStatesStandardCertificateOfDeathGradeFlagCreate"
       responses:
         "200":
           description: The updated UnitedStatesStandardCertificateOfDeathGradeFlag
@@ -371,3 +371,120 @@ components:
         - description
         - suggested_action
       description: Flagged issues raised for a certificate, with category, priority, description, and suggested action.
+    UnitedStatesStandardCertificateOfDeathGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedStatesStandardCertificateOfDeathGradeFlag (server-managed id, created_at, and updated_at omitted).
+      properties:
+        united_states_standard_certificate_of_death_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flag_id:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-ME-REFERRAL-001).
+        category:
+          type: string
+          enum:
+            - medical-examiner-referral-required
+            - mechanism-of-death
+            - missing-part-i
+            - missing-manner
+            - illogical-sequence
+            - abbreviation-used
+            - nonspecific-cause
+            - missing-interval
+            - pregnancy-item
+            - tobacco-item
+            - injury-items
+            - manner-mismatch
+            - pending-determination
+            - incomplete-certifier
+            - incomplete-decedent
+            - incomplete-funeral-director
+            - date-inconsistency
+            - filing-deadline
+            - disposition
+            - certified-copies
+            - verify-state-rule
+            - other
+            - ""
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Flag priority: low, medium, or high."
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of the flagged issue.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: Suggested corrective action.
+      required:
+        - united_states_standard_certificate_of_death_grade_id
+        - flag_id
+        - category
+        - priority
+        - description
+        - suggested_action
+    UnitedStatesStandardCertificateOfDeathGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedStatesStandardCertificateOfDeathGradeFlag (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        united_states_standard_certificate_of_death_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flag_id:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-ME-REFERRAL-001).
+        category:
+          type: string
+          enum:
+            - medical-examiner-referral-required
+            - mechanism-of-death
+            - missing-part-i
+            - missing-manner
+            - illogical-sequence
+            - abbreviation-used
+            - nonspecific-cause
+            - missing-interval
+            - pregnancy-item
+            - tobacco-item
+            - injury-items
+            - manner-mismatch
+            - pending-determination
+            - incomplete-certifier
+            - incomplete-decedent
+            - incomplete-funeral-director
+            - date-inconsistency
+            - filing-deadline
+            - disposition
+            - certified-copies
+            - verify-state-rule
+            - other
+            - ""
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Flag priority: low, medium, or high."
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of the flagged issue.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: Suggested corrective action.

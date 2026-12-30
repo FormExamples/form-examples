@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/WellsScoreForDeepVeinThrombosisGrade"
+              $ref: "#/components/schemas/WellsScoreForDeepVeinThrombosisGradeCreate"
       responses:
         "200":
           description: The newly created WellsScoreForDeepVeinThrombosisGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/WellsScoreForDeepVeinThrombosisGrade"
+              $ref: "#/components/schemas/WellsScoreForDeepVeinThrombosisGradePatch"
       responses:
         "200":
           description: The updated WellsScoreForDeepVeinThrombosisGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/WellsScoreForDeepVeinThrombosisGrade"
+              $ref: "#/components/schemas/WellsScoreForDeepVeinThrombosisGradeCreate"
       responses:
         "200":
           description: The updated WellsScoreForDeepVeinThrombosisGrade
@@ -349,3 +349,77 @@ components:
         - recommended_pathway
         - graded_at
       description: "Computed Wells DVT grading result: total score, two-level band, three-level band, and recommended investigation pathway. One-to-one with the parent assessment."
+    WellsScoreForDeepVeinThrombosisGradeCreate:
+      type: object
+      description: Writable fields to create or replace a WellsScoreForDeepVeinThrombosisGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        wells_score_for_deep_vein_thrombosis_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        wells_score:
+          type: [integer, 'null']
+          format: int32
+          description: Total Wells score computed by the engine, range -2..9.
+        two_level_band:
+          type: string
+          enum:
+            - likely
+            - unlikely
+            - ""
+          description: "Two-level band: likely (score >= 2) or unlikely (score <= 1)."
+        three_level_band:
+          type: string
+          enum:
+            - low
+            - moderate
+            - high
+            - ""
+          description: "Informational three-level band: low (<= 0), moderate (1-2), or high (>= 3)."
+        recommended_pathway:
+          type: string
+          description: "Recommended investigation pathway: proximal leg vein ultrasound when likely, otherwise D-dimer."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+      required:
+        - wells_score_for_deep_vein_thrombosis_id
+        - two_level_band
+        - three_level_band
+        - recommended_pathway
+        - graded_at
+    WellsScoreForDeepVeinThrombosisGradePatch:
+      type: object
+      description: Partial merge-patch fields for a WellsScoreForDeepVeinThrombosisGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        wells_score_for_deep_vein_thrombosis_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        wells_score:
+          type: [integer, 'null']
+          format: int32
+          description: Total Wells score computed by the engine, range -2..9.
+        two_level_band:
+          type: string
+          enum:
+            - likely
+            - unlikely
+            - ""
+          description: "Two-level band: likely (score >= 2) or unlikely (score <= 1)."
+        three_level_band:
+          type: string
+          enum:
+            - low
+            - moderate
+            - high
+            - ""
+          description: "Informational three-level band: low (<= 0), moderate (1-2), or high (>= 3)."
+        recommended_pathway:
+          type: string
+          description: "Recommended investigation pathway: proximal leg vein ultrasound when likely, otherwise D-dimer."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.

@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/QuickSequentialOrganFailureAssessmentGrade"
+              $ref: "#/components/schemas/QuickSequentialOrganFailureAssessmentGradeCreate"
       responses:
         "200":
           description: The newly created QuickSequentialOrganFailureAssessmentGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/QuickSequentialOrganFailureAssessmentGrade"
+              $ref: "#/components/schemas/QuickSequentialOrganFailureAssessmentGradePatch"
       responses:
         "200":
           description: The updated QuickSequentialOrganFailureAssessmentGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/QuickSequentialOrganFailureAssessmentGrade"
+              $ref: "#/components/schemas/QuickSequentialOrganFailureAssessmentGradeCreate"
       responses:
         "200":
           description: The updated QuickSequentialOrganFailureAssessmentGrade
@@ -356,3 +356,92 @@ components:
         - threshold_met
         - graded_at
       description: "Computed qSOFA grading result: per-criterion 0-1 points, summed total (0-3), derived risk band (lower/higher), and whether the >= 2 escalation threshold was met."
+    QuickSequentialOrganFailureAssessmentGradeCreate:
+      type: object
+      description: Writable fields to create or replace a QuickSequentialOrganFailureAssessmentGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        quick_sequential_organ_failure_assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        respiratory_rate_point:
+          type: [integer, 'null']
+          format: int32
+          description: Point (0 or 1) awarded for criterion 1, respiratory rate (>= 22 breaths/min).
+        mentation_point:
+          type: [integer, 'null']
+          format: int32
+          description: Point (0 or 1) awarded for criterion 2, mentation (GCS < 15 or altered mentation).
+        systolic_blood_pressure_point:
+          type: [integer, 'null']
+          format: int32
+          description: Point (0 or 1) awarded for criterion 3, systolic blood pressure (<= 100 mmHg).
+        total_score:
+          type: [integer, 'null']
+          format: int32
+          description: Summed qSOFA score across the three criteria (0-3).
+        risk_band:
+          type: string
+          enum:
+            - lower
+            - higher
+            - ""
+          description: "Derived risk band: lower (< 2) or higher (>= 2)."
+        threshold_met:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the qSOFA >= 2 positive-screen escalation threshold was met: yes or no."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+      required:
+        - quick_sequential_organ_failure_assessment_id
+        - risk_band
+        - threshold_met
+        - graded_at
+    QuickSequentialOrganFailureAssessmentGradePatch:
+      type: object
+      description: Partial merge-patch fields for a QuickSequentialOrganFailureAssessmentGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        quick_sequential_organ_failure_assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        respiratory_rate_point:
+          type: [integer, 'null']
+          format: int32
+          description: Point (0 or 1) awarded for criterion 1, respiratory rate (>= 22 breaths/min).
+        mentation_point:
+          type: [integer, 'null']
+          format: int32
+          description: Point (0 or 1) awarded for criterion 2, mentation (GCS < 15 or altered mentation).
+        systolic_blood_pressure_point:
+          type: [integer, 'null']
+          format: int32
+          description: Point (0 or 1) awarded for criterion 3, systolic blood pressure (<= 100 mmHg).
+        total_score:
+          type: [integer, 'null']
+          format: int32
+          description: Summed qSOFA score across the three criteria (0-3).
+        risk_band:
+          type: string
+          enum:
+            - lower
+            - higher
+            - ""
+          description: "Derived risk band: lower (< 2) or higher (>= 2)."
+        threshold_met:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the qSOFA >= 2 positive-screen escalation threshold was met: yes or no."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.

@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CervicalScreening"
+              $ref: "#/components/schemas/CervicalScreeningCreate"
       responses:
         "200":
           description: The newly created CervicalScreening
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CervicalScreening"
+              $ref: "#/components/schemas/CervicalScreeningPatch"
       responses:
         "200":
           description: The updated CervicalScreening
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CervicalScreening"
+              $ref: "#/components/schemas/CervicalScreeningCreate"
       responses:
         "200":
           description: The updated CervicalScreening
@@ -451,3 +451,271 @@ components:
         - cytology_grade
         - clinical_context
       description: "Main cervical-screening record for one HPV-primary screening encounter: encounter context, patient identification, eligibility, consent, symptoms, sample adequacy, the primary hrHPV result, and reflex cytology. Result classification, fired rules, and flags live in child tables."
+    CervicalScreeningCreate:
+      type: object
+      description: Writable fields to create or replace a CervicalScreening (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient this screening documents (restrict delete).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the sample-taker clinician (restrict delete); optional.
+        care_setting:
+          type: string
+          enum:
+            - general-practice
+            - sexual-health
+            - other
+            - ""
+          description: "Care setting where the sample was taken: general-practice, sexual-health, or other."
+        sample_taker_role:
+          type: string
+          enum:
+            - practice-nurse
+            - gp
+            - smear-taker
+            - other
+            - ""
+          description: "Role of the person taking the sample: practice-nurse, gp, smear-taker, or other."
+        sample_taken_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time the screening sample was taken.
+        patient_identifier:
+          type: string
+          maxLength: 100
+          description: Local patient or encounter identifier as recorded on the record.
+        age:
+          type: [integer, 'null']
+          format: int32
+          description: Patient age in years; drives eligibility (25-64) and the recall interval.
+        recall_interval:
+          type: string
+          enum:
+            - three-yearly
+            - five-yearly
+            - not-applicable
+            - ""
+          description: "Age-appropriate routine recall interval: three-yearly (25-49), five-yearly (50-64), or not-applicable."
+        screen_due_date:
+          type: [string, 'null']
+          format: date
+          description: Date the screen was due.
+        last_screen_date:
+          type: [string, 'null']
+          format: date
+          description: Date of the most recent previous screening, when known.
+        overdue:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the screening is overdue (yes/no); drives the patient-overdue flag.
+        previously_ceased:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the person has been formally ceased from screening (yes/no); yes classifies as cease-not-eligible.
+        consent_given:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether informed consent to sample and process was given (yes/no); anything other than yes raises the missing-consent flag.
+        symptomatic:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the patient reports symptoms (abnormal bleeding, discharge, pain) (yes/no); yes raises the symptomatic-refer-regardless flag.
+        symptom_detail:
+          type: string
+          description: Free-text description of reported symptoms.
+        sample_adequacy:
+          type: string
+          enum:
+            - adequate
+            - inadequate
+            - ""
+          description: "Cytological sample adequacy: adequate or inadequate; an inadequate sample is never HPV-classified and is repeated."
+        inadequate_reason:
+          type: string
+          enum:
+            - insufficient-cells
+            - obscuring-blood
+            - inflammation
+            - labelling
+            - other
+            - ""
+          description: "Reason a sample was inadequate: insufficient-cells, obscuring-blood, inflammation, labelling, or other."
+        hpv_result:
+          type: string
+          enum:
+            - negative
+            - positive
+            - not-tested
+            - ""
+          description: "Primary high-risk HPV (hrHPV) result: negative, positive, or not-tested."
+        cytology_grade:
+          type: string
+          enum:
+            - negative
+            - borderline
+            - low-grade
+            - high-grade
+            - not-performed
+            - ""
+          description: "Reflex cytology dyskaryosis grade (recorded only when hpv_result is positive): negative, borderline, low-grade, high-grade, or not-performed."
+        clinical_context:
+          type: string
+          description: Optional free-text clinical context shown in the summary.
+      required:
+        - patient_id
+        - care_setting
+        - sample_taker_role
+        - patient_identifier
+        - recall_interval
+        - overdue
+        - previously_ceased
+        - consent_given
+        - symptomatic
+        - symptom_detail
+        - sample_adequacy
+        - inadequate_reason
+        - hpv_result
+        - cytology_grade
+        - clinical_context
+    CervicalScreeningPatch:
+      type: object
+      description: Partial merge-patch fields for a CervicalScreening (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient this screening documents (restrict delete).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the sample-taker clinician (restrict delete); optional.
+        care_setting:
+          type: string
+          enum:
+            - general-practice
+            - sexual-health
+            - other
+            - ""
+          description: "Care setting where the sample was taken: general-practice, sexual-health, or other."
+        sample_taker_role:
+          type: string
+          enum:
+            - practice-nurse
+            - gp
+            - smear-taker
+            - other
+            - ""
+          description: "Role of the person taking the sample: practice-nurse, gp, smear-taker, or other."
+        sample_taken_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time the screening sample was taken.
+        patient_identifier:
+          type: string
+          maxLength: 100
+          description: Local patient or encounter identifier as recorded on the record.
+        age:
+          type: [integer, 'null']
+          format: int32
+          description: Patient age in years; drives eligibility (25-64) and the recall interval.
+        recall_interval:
+          type: string
+          enum:
+            - three-yearly
+            - five-yearly
+            - not-applicable
+            - ""
+          description: "Age-appropriate routine recall interval: three-yearly (25-49), five-yearly (50-64), or not-applicable."
+        screen_due_date:
+          type: [string, 'null']
+          format: date
+          description: Date the screen was due.
+        last_screen_date:
+          type: [string, 'null']
+          format: date
+          description: Date of the most recent previous screening, when known.
+        overdue:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the screening is overdue (yes/no); drives the patient-overdue flag.
+        previously_ceased:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the person has been formally ceased from screening (yes/no); yes classifies as cease-not-eligible.
+        consent_given:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether informed consent to sample and process was given (yes/no); anything other than yes raises the missing-consent flag.
+        symptomatic:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the patient reports symptoms (abnormal bleeding, discharge, pain) (yes/no); yes raises the symptomatic-refer-regardless flag.
+        symptom_detail:
+          type: string
+          description: Free-text description of reported symptoms.
+        sample_adequacy:
+          type: string
+          enum:
+            - adequate
+            - inadequate
+            - ""
+          description: "Cytological sample adequacy: adequate or inadequate; an inadequate sample is never HPV-classified and is repeated."
+        inadequate_reason:
+          type: string
+          enum:
+            - insufficient-cells
+            - obscuring-blood
+            - inflammation
+            - labelling
+            - other
+            - ""
+          description: "Reason a sample was inadequate: insufficient-cells, obscuring-blood, inflammation, labelling, or other."
+        hpv_result:
+          type: string
+          enum:
+            - negative
+            - positive
+            - not-tested
+            - ""
+          description: "Primary high-risk HPV (hrHPV) result: negative, positive, or not-tested."
+        cytology_grade:
+          type: string
+          enum:
+            - negative
+            - borderline
+            - low-grade
+            - high-grade
+            - not-performed
+            - ""
+          description: "Reflex cytology dyskaryosis grade (recorded only when hpv_result is positive): negative, borderline, low-grade, high-grade, or not-performed."
+        clinical_context:
+          type: string
+          description: Optional free-text clinical context shown in the summary.

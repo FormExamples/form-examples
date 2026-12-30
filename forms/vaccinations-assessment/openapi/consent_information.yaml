@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ConsentInformation"
+              $ref: "#/components/schemas/ConsentInformationCreate"
       responses:
         "200":
           description: The newly created ConsentInformation
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ConsentInformation"
+              $ref: "#/components/schemas/ConsentInformationPatch"
       responses:
         "200":
           description: The updated ConsentInformation
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ConsentInformation"
+              $ref: "#/components/schemas/ConsentInformationCreate"
       responses:
         "200":
           description: The updated ConsentInformation
@@ -356,3 +356,93 @@ components:
         - consent_given
         - guardian_consent
       description: Consent quality scoring (1-5 Likert) and consent status. One-to-one child of assessment.
+    ConsentInformationCreate:
+      type: object
+      description: Writable fields to create or replace a ConsentInformation (server-managed id, created_at, and updated_at omitted).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        information_provided:
+          type: [integer, 'null']
+          format: int32
+          description: Information provided.
+        risks_explained:
+          type: [integer, 'null']
+          format: int32
+          description: Risks explained.
+        benefits_explained:
+          type: [integer, 'null']
+          format: int32
+          description: Benefits explained.
+        questions_answered:
+          type: [integer, 'null']
+          format: int32
+          description: Questions answered.
+        consent_given:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Consent given. One of: yes, no."
+        consent_date:
+          type: [string, 'null']
+          format: date
+          description: Consent date.
+        guardian_consent:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - notApplicable
+            - ""
+          description: "Guardian consent. One of: yes, no, notApplicable."
+      required:
+        - assessment_id
+        - consent_given
+        - guardian_consent
+    ConsentInformationPatch:
+      type: object
+      description: Partial merge-patch fields for a ConsentInformation (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        information_provided:
+          type: [integer, 'null']
+          format: int32
+          description: Information provided.
+        risks_explained:
+          type: [integer, 'null']
+          format: int32
+          description: Risks explained.
+        benefits_explained:
+          type: [integer, 'null']
+          format: int32
+          description: Benefits explained.
+        questions_answered:
+          type: [integer, 'null']
+          format: int32
+          description: Questions answered.
+        consent_given:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Consent given. One of: yes, no."
+        consent_date:
+          type: [string, 'null']
+          format: date
+          description: Consent date.
+        guardian_consent:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - notApplicable
+            - ""
+          description: "Guardian consent. One of: yes, no, notApplicable."

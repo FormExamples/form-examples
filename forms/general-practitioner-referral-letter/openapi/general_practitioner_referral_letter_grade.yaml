@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/GeneralPractitionerReferralLetterGrade"
+              $ref: "#/components/schemas/GeneralPractitionerReferralLetterGradeCreate"
       responses:
         "200":
           description: The newly created GeneralPractitionerReferralLetterGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/GeneralPractitionerReferralLetterGrade"
+              $ref: "#/components/schemas/GeneralPractitionerReferralLetterGradePatch"
       responses:
         "200":
           description: The updated GeneralPractitionerReferralLetterGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/GeneralPractitionerReferralLetterGrade"
+              $ref: "#/components/schemas/GeneralPractitionerReferralLetterGradeCreate"
       responses:
         "200":
           description: The updated GeneralPractitionerReferralLetterGrade
@@ -346,3 +346,72 @@ components:
         - urgency
         - graded_at
       description: "Computed documentation-completeness grading result for a referral letter: status (Complete/Incomplete), echoed urgency classification, and completeness percentage."
+    GeneralPractitionerReferralLetterGradeCreate:
+      type: object
+      description: Writable fields to create or replace a GeneralPractitionerReferralLetterGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        general_practitioner_referral_letter_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent referral letter (unique, 1:1).
+        status:
+          type: string
+          enum:
+            - Complete
+            - Incomplete
+            - ""
+          description: "Completeness status: Complete when every mandatory field is present, otherwise Incomplete."
+        urgency:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - two-week-wait
+            - emergency
+            - ""
+          description: "Echoed urgency classification: routine, urgent, two-week-wait, or emergency."
+        completeness_percent:
+          type: [integer, 'null']
+          format: int32
+          description: "Completeness percentage (0..100): present mandatory fields / total mandatory fields x 100."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+      required:
+        - general_practitioner_referral_letter_id
+        - status
+        - urgency
+        - graded_at
+    GeneralPractitionerReferralLetterGradePatch:
+      type: object
+      description: Partial merge-patch fields for a GeneralPractitionerReferralLetterGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        general_practitioner_referral_letter_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent referral letter (unique, 1:1).
+        status:
+          type: string
+          enum:
+            - Complete
+            - Incomplete
+            - ""
+          description: "Completeness status: Complete when every mandatory field is present, otherwise Incomplete."
+        urgency:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - two-week-wait
+            - emergency
+            - ""
+          description: "Echoed urgency classification: routine, urgent, two-week-wait, or emergency."
+        completeness_percent:
+          type: [integer, 'null']
+          format: int32
+          description: "Completeness percentage (0..100): present mandatory fields / total mandatory fields x 100."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.

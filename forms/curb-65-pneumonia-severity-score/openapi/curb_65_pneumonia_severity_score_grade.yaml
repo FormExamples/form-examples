@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Curb65PneumoniaSeverityScoreGrade"
+              $ref: "#/components/schemas/Curb65PneumoniaSeverityScoreGradeCreate"
       responses:
         "200":
           description: The newly created Curb65PneumoniaSeverityScoreGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Curb65PneumoniaSeverityScoreGrade"
+              $ref: "#/components/schemas/Curb65PneumoniaSeverityScoreGradePatch"
       responses:
         "200":
           description: The updated Curb65PneumoniaSeverityScoreGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Curb65PneumoniaSeverityScoreGrade"
+              $ref: "#/components/schemas/Curb65PneumoniaSeverityScoreGradeCreate"
       responses:
         "200":
           description: The updated Curb65PneumoniaSeverityScoreGrade
@@ -369,3 +369,117 @@ components:
         - recommended_setting
         - graded_at
       description: "Computed CURB-65 (or CRB-65 fallback) grading result: per-criterion 0-or-1 sub-scores, summed total, score variant used, derived mortality-risk band, and recommended site-of-care disposition."
+    Curb65PneumoniaSeverityScoreGradeCreate:
+      type: object
+      description: Writable fields to create or replace a Curb65PneumoniaSeverityScoreGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        curb_65_pneumonia_severity_score_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        confusion_score:
+          type: [integer, 'null']
+          format: int32
+          description: "Criterion C sub-score (0 or 1): 1 when new-onset confusion is present."
+        urea_score:
+          type: [integer, 'null']
+          format: int32
+          description: "Criterion U sub-score (0 or 1): 1 when serum urea > 7 mmol/L; omitted in the CRB-65 variant."
+        respiratory_rate_score:
+          type: [integer, 'null']
+          format: int32
+          description: "Criterion R sub-score (0 or 1): 1 when respiratory rate >= 30 breaths per minute."
+        blood_pressure_score:
+          type: [integer, 'null']
+          format: int32
+          description: "Criterion B sub-score (0 or 1): 1 when systolic < 90 or diastolic <= 60 mmHg."
+        age_score:
+          type: [integer, 'null']
+          format: int32
+          description: "Criterion A65 sub-score (0 or 1): 1 when age >= 65 years."
+        total_score:
+          type: [integer, 'null']
+          format: int32
+          description: "Summed severity score: 0-5 for the CURB-65 variant, 0-4 for the CRB-65 variant."
+        score_variant:
+          type: string
+          enum:
+            - curb-65
+            - crb-65
+            - ""
+          description: "Which score variant produced the total: curb-65 (urea measured) or crb-65 (urea not measured)."
+        risk_band:
+          type: string
+          enum:
+            - low
+            - intermediate
+            - high
+            - ""
+          description: "Derived mortality-risk band: low, intermediate, or high."
+        recommended_setting:
+          type: string
+          description: Recommended site-of-care disposition for the band (e.g. consider home/outpatient, short-stay/supervised, hospitalise).
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+      required:
+        - curb_65_pneumonia_severity_score_id
+        - score_variant
+        - risk_band
+        - recommended_setting
+        - graded_at
+    Curb65PneumoniaSeverityScoreGradePatch:
+      type: object
+      description: Partial merge-patch fields for a Curb65PneumoniaSeverityScoreGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        curb_65_pneumonia_severity_score_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        confusion_score:
+          type: [integer, 'null']
+          format: int32
+          description: "Criterion C sub-score (0 or 1): 1 when new-onset confusion is present."
+        urea_score:
+          type: [integer, 'null']
+          format: int32
+          description: "Criterion U sub-score (0 or 1): 1 when serum urea > 7 mmol/L; omitted in the CRB-65 variant."
+        respiratory_rate_score:
+          type: [integer, 'null']
+          format: int32
+          description: "Criterion R sub-score (0 or 1): 1 when respiratory rate >= 30 breaths per minute."
+        blood_pressure_score:
+          type: [integer, 'null']
+          format: int32
+          description: "Criterion B sub-score (0 or 1): 1 when systolic < 90 or diastolic <= 60 mmHg."
+        age_score:
+          type: [integer, 'null']
+          format: int32
+          description: "Criterion A65 sub-score (0 or 1): 1 when age >= 65 years."
+        total_score:
+          type: [integer, 'null']
+          format: int32
+          description: "Summed severity score: 0-5 for the CURB-65 variant, 0-4 for the CRB-65 variant."
+        score_variant:
+          type: string
+          enum:
+            - curb-65
+            - crb-65
+            - ""
+          description: "Which score variant produced the total: curb-65 (urea measured) or crb-65 (urea not measured)."
+        risk_band:
+          type: string
+          enum:
+            - low
+            - intermediate
+            - high
+            - ""
+          description: "Derived mortality-risk band: low, intermediate, or high."
+        recommended_setting:
+          type: string
+          description: Recommended site-of-care disposition for the band (e.g. consider home/outpatient, short-stay/supervised, hospitalise).
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.

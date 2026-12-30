@@ -80,7 +80,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Arc42DocumentationGradeFlag'
+              $ref: '#/components/schemas/Arc42DocumentationGradeFlagCreate'
       responses:
         '200':
           description: The newly created Arc42DocumentationGradeFlag
@@ -164,7 +164,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Arc42DocumentationGradeFlag'
+              $ref: '#/components/schemas/Arc42DocumentationGradeFlagPatch'
       responses:
         '200':
           description: The updated Arc42DocumentationGradeFlag
@@ -211,7 +211,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Arc42DocumentationGradeFlag'
+              $ref: '#/components/schemas/Arc42DocumentationGradeFlagCreate'
       responses:
         '200':
           description: The updated Arc42DocumentationGradeFlag
@@ -338,7 +338,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Arc42DocumentationGradeRule'
+              $ref: '#/components/schemas/Arc42DocumentationGradeRuleCreate'
       responses:
         '200':
           description: The newly created Arc42DocumentationGradeRule
@@ -422,7 +422,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Arc42DocumentationGradeRule'
+              $ref: '#/components/schemas/Arc42DocumentationGradeRulePatch'
       responses:
         '200':
           description: The updated Arc42DocumentationGradeRule
@@ -469,7 +469,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Arc42DocumentationGradeRule'
+              $ref: '#/components/schemas/Arc42DocumentationGradeRuleCreate'
       responses:
         '200':
           description: The updated Arc42DocumentationGradeRule
@@ -596,7 +596,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Arc42DocumentationGrade'
+              $ref: '#/components/schemas/Arc42DocumentationGradeCreate'
       responses:
         '200':
           description: The newly created Arc42DocumentationGrade
@@ -680,7 +680,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Arc42DocumentationGrade'
+              $ref: '#/components/schemas/Arc42DocumentationGradePatch'
       responses:
         '200':
           description: The updated Arc42DocumentationGrade
@@ -727,7 +727,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Arc42DocumentationGrade'
+              $ref: '#/components/schemas/Arc42DocumentationGradeCreate'
       responses:
         '200':
           description: The updated Arc42DocumentationGrade
@@ -854,7 +854,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Arc42Documentation'
+              $ref: '#/components/schemas/Arc42DocumentationCreate'
       responses:
         '200':
           description: The newly created Arc42Documentation
@@ -938,7 +938,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Arc42Documentation'
+              $ref: '#/components/schemas/Arc42DocumentationPatch'
       responses:
         '200':
           description: The updated Arc42Documentation
@@ -985,7 +985,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Arc42Documentation'
+              $ref: '#/components/schemas/Arc42DocumentationCreate'
       responses:
         '200':
           description: The updated Arc42Documentation
@@ -1112,7 +1112,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ArchitecturalDecision'
+              $ref: '#/components/schemas/ArchitecturalDecisionCreate'
       responses:
         '200':
           description: The newly created ArchitecturalDecision
@@ -1196,7 +1196,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ArchitecturalDecision'
+              $ref: '#/components/schemas/ArchitecturalDecisionPatch'
       responses:
         '200':
           description: The updated ArchitecturalDecision
@@ -1243,7 +1243,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ArchitecturalDecision'
+              $ref: '#/components/schemas/ArchitecturalDecisionCreate'
       responses:
         '200':
           description: The updated ArchitecturalDecision
@@ -1370,7 +1370,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Architecture'
+              $ref: '#/components/schemas/ArchitectureCreate'
       responses:
         '200':
           description: The newly created Architecture
@@ -1454,7 +1454,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Architecture'
+              $ref: '#/components/schemas/ArchitecturePatch'
       responses:
         '200':
           description: The updated Architecture
@@ -1501,7 +1501,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Architecture'
+              $ref: '#/components/schemas/ArchitectureCreate'
       responses:
         '200':
           description: The updated Architecture
@@ -1628,7 +1628,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BuildingBlock'
+              $ref: '#/components/schemas/BuildingBlockCreate'
       responses:
         '200':
           description: The newly created BuildingBlock
@@ -1712,7 +1712,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BuildingBlock'
+              $ref: '#/components/schemas/BuildingBlockPatch'
       responses:
         '200':
           description: The updated BuildingBlock
@@ -1759,7 +1759,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BuildingBlock'
+              $ref: '#/components/schemas/BuildingBlockCreate'
       responses:
         '200':
           description: The updated BuildingBlock
@@ -1886,7 +1886,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BusinessGoal'
+              $ref: '#/components/schemas/BusinessGoalCreate'
       responses:
         '200':
           description: The newly created BusinessGoal
@@ -1970,7 +1970,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BusinessGoal'
+              $ref: '#/components/schemas/BusinessGoalPatch'
       responses:
         '200':
           description: The updated BusinessGoal
@@ -2017,7 +2017,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BusinessGoal'
+              $ref: '#/components/schemas/BusinessGoalCreate'
       responses:
         '200':
           description: The updated BusinessGoal
@@ -2144,7 +2144,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ConstraintItem'
+              $ref: '#/components/schemas/ConstraintItemCreate'
       responses:
         '200':
           description: The newly created ConstraintItem
@@ -2228,7 +2228,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ConstraintItem'
+              $ref: '#/components/schemas/ConstraintItemPatch'
       responses:
         '200':
           description: The updated ConstraintItem
@@ -2275,7 +2275,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ConstraintItem'
+              $ref: '#/components/schemas/ConstraintItemCreate'
       responses:
         '200':
           description: The updated ConstraintItem
@@ -2402,7 +2402,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ContextPartner'
+              $ref: '#/components/schemas/ContextPartnerCreate'
       responses:
         '200':
           description: The newly created ContextPartner
@@ -2486,7 +2486,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ContextPartner'
+              $ref: '#/components/schemas/ContextPartnerPatch'
       responses:
         '200':
           description: The updated ContextPartner
@@ -2533,7 +2533,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ContextPartner'
+              $ref: '#/components/schemas/ContextPartnerCreate'
       responses:
         '200':
           description: The updated ContextPartner
@@ -2660,7 +2660,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/DeploymentNode'
+              $ref: '#/components/schemas/DeploymentNodeCreate'
       responses:
         '200':
           description: The newly created DeploymentNode
@@ -2744,7 +2744,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/DeploymentNode'
+              $ref: '#/components/schemas/DeploymentNodePatch'
       responses:
         '200':
           description: The updated DeploymentNode
@@ -2791,7 +2791,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/DeploymentNode'
+              $ref: '#/components/schemas/DeploymentNodeCreate'
       responses:
         '200':
           description: The updated DeploymentNode
@@ -2918,7 +2918,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GlossaryTerm'
+              $ref: '#/components/schemas/GlossaryTermCreate'
       responses:
         '200':
           description: The newly created GlossaryTerm
@@ -3002,7 +3002,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GlossaryTerm'
+              $ref: '#/components/schemas/GlossaryTermPatch'
       responses:
         '200':
           description: The updated GlossaryTerm
@@ -3049,7 +3049,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GlossaryTerm'
+              $ref: '#/components/schemas/GlossaryTermCreate'
       responses:
         '200':
           description: The updated GlossaryTerm
@@ -3189,7 +3189,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/QualityGoal'
+              $ref: '#/components/schemas/QualityGoalCreate'
       responses:
         '200':
           description: The newly created QualityGoal
@@ -3273,7 +3273,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/QualityGoal'
+              $ref: '#/components/schemas/QualityGoalPatch'
       responses:
         '200':
           description: The updated QualityGoal
@@ -3320,7 +3320,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/QualityGoal'
+              $ref: '#/components/schemas/QualityGoalCreate'
       responses:
         '200':
           description: The updated QualityGoal
@@ -3447,7 +3447,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/QualityScenario'
+              $ref: '#/components/schemas/QualityScenarioCreate'
       responses:
         '200':
           description: The newly created QualityScenario
@@ -3531,7 +3531,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/QualityScenario'
+              $ref: '#/components/schemas/QualityScenarioPatch'
       responses:
         '200':
           description: The updated QualityScenario
@@ -3578,7 +3578,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/QualityScenario'
+              $ref: '#/components/schemas/QualityScenarioCreate'
       responses:
         '200':
           description: The updated QualityScenario
@@ -3705,7 +3705,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/RiskItem'
+              $ref: '#/components/schemas/RiskItemCreate'
       responses:
         '200':
           description: The newly created RiskItem
@@ -3789,7 +3789,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/RiskItem'
+              $ref: '#/components/schemas/RiskItemPatch'
       responses:
         '200':
           description: The updated RiskItem
@@ -3836,7 +3836,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/RiskItem'
+              $ref: '#/components/schemas/RiskItemCreate'
       responses:
         '200':
           description: The updated RiskItem
@@ -3963,7 +3963,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/RuntimeScenario'
+              $ref: '#/components/schemas/RuntimeScenarioCreate'
       responses:
         '200':
           description: The newly created RuntimeScenario
@@ -4047,7 +4047,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/RuntimeScenario'
+              $ref: '#/components/schemas/RuntimeScenarioPatch'
       responses:
         '200':
           description: The updated RuntimeScenario
@@ -4094,7 +4094,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/RuntimeScenario'
+              $ref: '#/components/schemas/RuntimeScenarioCreate'
       responses:
         '200':
           description: The updated RuntimeScenario
@@ -4221,7 +4221,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Stakeholder'
+              $ref: '#/components/schemas/StakeholderCreate'
       responses:
         '200':
           description: The newly created Stakeholder
@@ -4305,7 +4305,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Stakeholder'
+              $ref: '#/components/schemas/StakeholderPatch'
       responses:
         '200':
           description: The updated Stakeholder
@@ -4352,7 +4352,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Stakeholder'
+              $ref: '#/components/schemas/StakeholderCreate'
       responses:
         '200':
           description: The updated Stakeholder
@@ -4479,7 +4479,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/TechnologyDecision'
+              $ref: '#/components/schemas/TechnologyDecisionCreate'
       responses:
         '200':
           description: The newly created TechnologyDecision
@@ -4563,7 +4563,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/TechnologyDecision'
+              $ref: '#/components/schemas/TechnologyDecisionPatch'
       responses:
         '200':
           description: The updated TechnologyDecision
@@ -4610,7 +4610,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/TechnologyDecision'
+              $ref: '#/components/schemas/TechnologyDecisionCreate'
       responses:
         '200':
           description: The updated TechnologyDecision
@@ -4777,6 +4777,96 @@ components:
       - additionalNotes
       - signedBy
       description: Snapshot of arc42 architecture documentation (prose fields and metadata).
+    Arc42DocumentationCreate:
+      type: object
+      description: Writable fields to create or replace a Arc42Documentation (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        architectureId:
+          type: string
+          format: uuid
+          description: Parent architecture (cascade-deleted).
+        authorName:
+          type: string
+          description: Name of the person who authored this documentation snapshot.
+        authorRole:
+          type: string
+          description: Role of the author (e.g. Lead Architect, Tech Lead).
+        documentDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date this documentation snapshot was produced.
+        introduction:
+          type: string
+          description: §1 Introduction & Goals — free-text introduction to the architecture.
+        businessContextDescription:
+          type: string
+          description: §3 Context & Scope — prose description of the business context and external business
+            partners.
+        technicalContextDescription:
+          type: string
+          description: §3 Context & Scope — prose description of the technical context and external interfaces.
+        solutionStrategySummary:
+          type: string
+          description: §4 Solution Strategy — summary of the key solution strategy decisions.
+        topLevelDecompositionSummary:
+          type: string
+          description: §4 Solution Strategy — prose summary of the top-level system decomposition approach.
+        buildingBlockOverview:
+          type: string
+          description: §5 Building Block View — prose overview of the top-level building block structure.
+        runtimeOverview:
+          type: string
+          description: §6 Runtime View — prose overview of the key runtime scenarios.
+        deploymentOverview:
+          type: string
+          description: §7 Deployment View — prose overview of the deployment environment and topology.
+        crosscuttingOverview:
+          type: string
+          description: §8 Crosscutting Concepts — prose overview of shared architectural patterns and
+            constraints.
+        qualityTreeSummary:
+          type: string
+          description: §10 Quality Requirements — prose summary of the quality attribute tree.
+        recommendation:
+          type: string
+          enum:
+          - proceed
+          - revise-first
+          - block
+          - ''
+          description: '§12 Sign-off — author recommendation: proceed, revise-first, or block.'
+        additionalNotes:
+          type: string
+          description: §12 Sign-off — free-text additional notes from the author.
+        signedBy:
+          type: string
+          description: §12 Sign-off — name of the person who signed off the documentation.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: §12 Sign-off — timestamp when the documentation was signed off.
+      required:
+      - architectureId
+      - authorName
+      - authorRole
+      - introduction
+      - businessContextDescription
+      - technicalContextDescription
+      - solutionStrategySummary
+      - topLevelDecompositionSummary
+      - buildingBlockOverview
+      - runtimeOverview
+      - deploymentOverview
+      - crosscuttingOverview
+      - qualityTreeSummary
+      - recommendation
+      - additionalNotes
+      - signedBy
     Arc42DocumentationGrade:
       type: object
       properties:
@@ -4935,6 +5025,150 @@ components:
       - completenessSection12
       description: 'Grading result for an arc42 documentation snapshot: computed and final maturity band
         plus per-section completeness.'
+    Arc42DocumentationGradeCreate:
+      type: object
+      description: Writable fields to create or replace a Arc42DocumentationGrade (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        arc42DocumentationId:
+          type: string
+          format: uuid
+          description: Parent documentation (1:1, cascade-deleted).
+        computedMaturity:
+          type: string
+          enum:
+          - draft
+          - reviewable
+          - ready
+          - mature
+          - ''
+          description: 'Maturity band computed by the scoring engine: draft, reviewable, ready, or mature.'
+        finalMaturity:
+          type: string
+          enum:
+          - draft
+          - reviewable
+          - ready
+          - mature
+          - ''
+          description: Final maturity band after any author override; equals computed_maturity when no
+            override is applied.
+        overrideReason:
+          type: string
+          description: Author-provided reason when final_maturity differs from computed_maturity.
+        completenessSection1:
+          type: string
+          enum:
+          - empty
+          - partial
+          - complete
+          - ''
+          description: '§1 Introduction & Goals completeness: empty, partial, or complete.'
+        completenessSection2:
+          type: string
+          enum:
+          - empty
+          - partial
+          - complete
+          - ''
+          description: '§2 Constraints completeness: empty, partial, or complete.'
+        completenessSection3:
+          type: string
+          enum:
+          - empty
+          - partial
+          - complete
+          - ''
+          description: '§3 Context & Scope completeness: empty, partial, or complete.'
+        completenessSection4:
+          type: string
+          enum:
+          - empty
+          - partial
+          - complete
+          - ''
+          description: '§4 Solution Strategy completeness: empty, partial, or complete.'
+        completenessSection5:
+          type: string
+          enum:
+          - empty
+          - partial
+          - complete
+          - ''
+          description: '§5 Building Block View completeness: empty, partial, or complete.'
+        completenessSection6:
+          type: string
+          enum:
+          - empty
+          - partial
+          - complete
+          - ''
+          description: '§6 Runtime View completeness: empty, partial, or complete.'
+        completenessSection7:
+          type: string
+          enum:
+          - empty
+          - partial
+          - complete
+          - ''
+          description: '§7 Deployment View completeness: empty, partial, or complete.'
+        completenessSection8:
+          type: string
+          enum:
+          - empty
+          - partial
+          - complete
+          - ''
+          description: '§8 Crosscutting Concepts completeness: empty, partial, or complete.'
+        completenessSection9:
+          type: string
+          enum:
+          - empty
+          - partial
+          - complete
+          - ''
+          description: '§9 Architectural Decisions completeness: empty, partial, or complete.'
+        completenessSection10:
+          type: string
+          enum:
+          - empty
+          - partial
+          - complete
+          - ''
+          description: '§10 Quality Requirements completeness: empty, partial, or complete.'
+        completenessSection11:
+          type: string
+          enum:
+          - empty
+          - partial
+          - complete
+          - ''
+          description: '§11 Risks & Technical Debt completeness: empty, partial, or complete.'
+        completenessSection12:
+          type: string
+          enum:
+          - empty
+          - partial
+          - complete
+          - ''
+          description: '§12 Glossary completeness: empty, partial, or complete.'
+      required:
+      - arc42DocumentationId
+      - computedMaturity
+      - finalMaturity
+      - overrideReason
+      - completenessSection1
+      - completenessSection2
+      - completenessSection3
+      - completenessSection4
+      - completenessSection5
+      - completenessSection6
+      - completenessSection7
+      - completenessSection8
+      - completenessSection9
+      - completenessSection10
+      - completenessSection11
+      - completenessSection12
     Arc42DocumentationGradeFlag:
       type: object
       properties:
@@ -4982,6 +5216,193 @@ components:
       - description
       description: Additional flag fired during arc42 documentation grading, independent of the maturity
         band.
+    Arc42DocumentationGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a Arc42DocumentationGradeFlag (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        arc42DocumentationGradeId:
+          type: string
+          format: uuid
+          description: Parent grade record (cascade-deleted).
+        ordinal:
+          type: integer
+          format: int32
+          description: Display/order index within the parent grade record.
+        category:
+          type: string
+          description: Category of the flag (e.g. missing-stakeholders, insufficient-adrs, no-deployment-view).
+        priority:
+          type: string
+          enum:
+          - high
+          - medium
+          - low
+          - ''
+          description: 'Priority of the flag: high, medium, or low.'
+        description:
+          type: string
+          description: Human-readable description of the architectural omission or concern flagged.
+      required:
+      - arc42DocumentationGradeId
+      - ordinal
+      - category
+      - priority
+      - description
+    Arc42DocumentationGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a Arc42DocumentationGradeFlag (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        arc42DocumentationGradeId:
+          type: string
+          format: uuid
+          description: Parent grade record (cascade-deleted).
+        ordinal:
+          type: integer
+          format: int32
+          description: Display/order index within the parent grade record.
+        category:
+          type: string
+          description: Category of the flag (e.g. missing-stakeholders, insufficient-adrs, no-deployment-view).
+        priority:
+          type: string
+          enum:
+          - high
+          - medium
+          - low
+          - ''
+          description: 'Priority of the flag: high, medium, or low.'
+        description:
+          type: string
+          description: Human-readable description of the architectural omission or concern flagged.
+    Arc42DocumentationGradePatch:
+      type: object
+      description: Partial merge-patch fields for a Arc42DocumentationGrade (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        arc42DocumentationId:
+          type: string
+          format: uuid
+          description: Parent documentation (1:1, cascade-deleted).
+        computedMaturity:
+          type: string
+          enum:
+          - draft
+          - reviewable
+          - ready
+          - mature
+          - ''
+          description: 'Maturity band computed by the scoring engine: draft, reviewable, ready, or mature.'
+        finalMaturity:
+          type: string
+          enum:
+          - draft
+          - reviewable
+          - ready
+          - mature
+          - ''
+          description: Final maturity band after any author override; equals computed_maturity when no
+            override is applied.
+        overrideReason:
+          type: string
+          description: Author-provided reason when final_maturity differs from computed_maturity.
+        completenessSection1:
+          type: string
+          enum:
+          - empty
+          - partial
+          - complete
+          - ''
+          description: '§1 Introduction & Goals completeness: empty, partial, or complete.'
+        completenessSection2:
+          type: string
+          enum:
+          - empty
+          - partial
+          - complete
+          - ''
+          description: '§2 Constraints completeness: empty, partial, or complete.'
+        completenessSection3:
+          type: string
+          enum:
+          - empty
+          - partial
+          - complete
+          - ''
+          description: '§3 Context & Scope completeness: empty, partial, or complete.'
+        completenessSection4:
+          type: string
+          enum:
+          - empty
+          - partial
+          - complete
+          - ''
+          description: '§4 Solution Strategy completeness: empty, partial, or complete.'
+        completenessSection5:
+          type: string
+          enum:
+          - empty
+          - partial
+          - complete
+          - ''
+          description: '§5 Building Block View completeness: empty, partial, or complete.'
+        completenessSection6:
+          type: string
+          enum:
+          - empty
+          - partial
+          - complete
+          - ''
+          description: '§6 Runtime View completeness: empty, partial, or complete.'
+        completenessSection7:
+          type: string
+          enum:
+          - empty
+          - partial
+          - complete
+          - ''
+          description: '§7 Deployment View completeness: empty, partial, or complete.'
+        completenessSection8:
+          type: string
+          enum:
+          - empty
+          - partial
+          - complete
+          - ''
+          description: '§8 Crosscutting Concepts completeness: empty, partial, or complete.'
+        completenessSection9:
+          type: string
+          enum:
+          - empty
+          - partial
+          - complete
+          - ''
+          description: '§9 Architectural Decisions completeness: empty, partial, or complete.'
+        completenessSection10:
+          type: string
+          enum:
+          - empty
+          - partial
+          - complete
+          - ''
+          description: '§10 Quality Requirements completeness: empty, partial, or complete.'
+        completenessSection11:
+          type: string
+          enum:
+          - empty
+          - partial
+          - complete
+          - ''
+          description: '§11 Risks & Technical Debt completeness: empty, partial, or complete.'
+        completenessSection12:
+          type: string
+          enum:
+          - empty
+          - partial
+          - complete
+          - ''
+          description: '§12 Glossary completeness: empty, partial, or complete.'
     Arc42DocumentationGradeRule:
       type: object
       properties:
@@ -5026,6 +5447,134 @@ components:
       - description
       description: Audit trail of grading rules that fired when computing the maturity of an arc42 documentation
         snapshot.
+    Arc42DocumentationGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a Arc42DocumentationGradeRule (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        arc42DocumentationGradeId:
+          type: string
+          format: uuid
+          description: Parent grade record (cascade-deleted).
+        ordinal:
+          type: integer
+          format: int32
+          description: Display/order index within the parent grade record.
+        ruleId:
+          type: string
+          description: Machine-readable identifier of the rule that fired (e.g. SECTION_1_EMPTY).
+        sectionNumber:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: arc42 section number (1–12) the rule applies to; NULL if cross-section.
+        description:
+          type: string
+          description: Human-readable description of why the rule fired.
+      required:
+      - arc42DocumentationGradeId
+      - ordinal
+      - ruleId
+      - description
+    Arc42DocumentationGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a Arc42DocumentationGradeRule (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        arc42DocumentationGradeId:
+          type: string
+          format: uuid
+          description: Parent grade record (cascade-deleted).
+        ordinal:
+          type: integer
+          format: int32
+          description: Display/order index within the parent grade record.
+        ruleId:
+          type: string
+          description: Machine-readable identifier of the rule that fired (e.g. SECTION_1_EMPTY).
+        sectionNumber:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: arc42 section number (1–12) the rule applies to; NULL if cross-section.
+        description:
+          type: string
+          description: Human-readable description of why the rule fired.
+    Arc42DocumentationPatch:
+      type: object
+      description: Partial merge-patch fields for a Arc42Documentation (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        architectureId:
+          type: string
+          format: uuid
+          description: Parent architecture (cascade-deleted).
+        authorName:
+          type: string
+          description: Name of the person who authored this documentation snapshot.
+        authorRole:
+          type: string
+          description: Role of the author (e.g. Lead Architect, Tech Lead).
+        documentDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date this documentation snapshot was produced.
+        introduction:
+          type: string
+          description: §1 Introduction & Goals — free-text introduction to the architecture.
+        businessContextDescription:
+          type: string
+          description: §3 Context & Scope — prose description of the business context and external business
+            partners.
+        technicalContextDescription:
+          type: string
+          description: §3 Context & Scope — prose description of the technical context and external interfaces.
+        solutionStrategySummary:
+          type: string
+          description: §4 Solution Strategy — summary of the key solution strategy decisions.
+        topLevelDecompositionSummary:
+          type: string
+          description: §4 Solution Strategy — prose summary of the top-level system decomposition approach.
+        buildingBlockOverview:
+          type: string
+          description: §5 Building Block View — prose overview of the top-level building block structure.
+        runtimeOverview:
+          type: string
+          description: §6 Runtime View — prose overview of the key runtime scenarios.
+        deploymentOverview:
+          type: string
+          description: §7 Deployment View — prose overview of the deployment environment and topology.
+        crosscuttingOverview:
+          type: string
+          description: §8 Crosscutting Concepts — prose overview of shared architectural patterns and
+            constraints.
+        qualityTreeSummary:
+          type: string
+          description: §10 Quality Requirements — prose summary of the quality attribute tree.
+        recommendation:
+          type: string
+          enum:
+          - proceed
+          - revise-first
+          - block
+          - ''
+          description: '§12 Sign-off — author recommendation: proceed, revise-first, or block.'
+        additionalNotes:
+          type: string
+          description: §12 Sign-off — free-text additional notes from the author.
+        signedBy:
+          type: string
+          description: §12 Sign-off — name of the person who signed off the documentation.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: §12 Sign-off — timestamp when the documentation was signed off.
     ArchitecturalDecision:
       type: object
       properties:
@@ -5083,6 +5632,84 @@ components:
       - consequences
       description: Architectural Decision Record (ADR) captured in §9 Architectural Decisions of the arc42
         documentation.
+    ArchitecturalDecisionCreate:
+      type: object
+      description: Writable fields to create or replace a ArchitecturalDecision (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        arc42DocumentationId:
+          type: string
+          format: uuid
+          description: Parent documentation (cascade-deleted).
+        ordinal:
+          type: integer
+          format: int32
+          description: Display/order index within the parent documentation.
+        title:
+          type: string
+          description: Short title of the architectural decision (e.g. Use PostgreSQL as primary database).
+        status:
+          type: string
+          enum:
+          - draft
+          - proposed
+          - accepted
+          - deprecated
+          - superseded
+          - ''
+          description: 'Lifecycle status of the ADR: draft, proposed, accepted, deprecated, or superseded.'
+        context:
+          type: string
+          description: Context explaining the problem or force that drove this decision.
+        decision:
+          type: string
+          description: The decision that was made.
+        consequences:
+          type: string
+          description: Consequences — positive and negative — of this decision.
+      required:
+      - arc42DocumentationId
+      - ordinal
+      - title
+      - status
+      - context
+      - decision
+      - consequences
+    ArchitecturalDecisionPatch:
+      type: object
+      description: Partial merge-patch fields for a ArchitecturalDecision (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        arc42DocumentationId:
+          type: string
+          format: uuid
+          description: Parent documentation (cascade-deleted).
+        ordinal:
+          type: integer
+          format: int32
+          description: Display/order index within the parent documentation.
+        title:
+          type: string
+          description: Short title of the architectural decision (e.g. Use PostgreSQL as primary database).
+        status:
+          type: string
+          enum:
+          - draft
+          - proposed
+          - accepted
+          - deprecated
+          - superseded
+          - ''
+          description: 'Lifecycle status of the ADR: draft, proposed, accepted, deprecated, or superseded.'
+        context:
+          type: string
+          description: Context explaining the problem or force that drove this decision.
+        decision:
+          type: string
+          description: The decision that was made.
+        consequences:
+          type: string
+          description: Consequences — positive and negative — of this decision.
     Architecture:
       type: object
       properties:
@@ -5127,6 +5754,62 @@ components:
       - status
       - description
       description: Software architecture being documented with arc42.
+    ArchitectureCreate:
+      type: object
+      description: Writable fields to create or replace a Architecture (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Architecture name.
+        version:
+          type: string
+          description: Documentation version (free text, e.g. semantic version).
+        owner:
+          type: string
+          description: Person or team responsible for the architecture.
+        status:
+          type: string
+          enum:
+          - draft
+          - active
+          - archived
+          - ''
+          description: 'Lifecycle status of the documented architecture: draft, active, or archived.'
+        description:
+          type: string
+          description: One-paragraph summary of the architecture.
+      required:
+      - name
+      - version
+      - owner
+      - status
+      - description
+    ArchitecturePatch:
+      type: object
+      description: Partial merge-patch fields for a Architecture (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Architecture name.
+        version:
+          type: string
+          description: Documentation version (free text, e.g. semantic version).
+        owner:
+          type: string
+          description: Person or team responsible for the architecture.
+        status:
+          type: string
+          enum:
+          - draft
+          - active
+          - archived
+          - ''
+          description: 'Lifecycle status of the documented architecture: draft, active, or archived.'
+        description:
+          type: string
+          description: One-paragraph summary of the architecture.
     BuildingBlock:
       type: object
       properties:
@@ -5175,6 +5858,70 @@ components:
       - responsibility
       - interfaces
       description: Building block captured in §5 Building Block View of the arc42 documentation.
+    BuildingBlockCreate:
+      type: object
+      description: Writable fields to create or replace a BuildingBlock (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        arc42DocumentationId:
+          type: string
+          format: uuid
+          description: Parent documentation (cascade-deleted).
+        ordinal:
+          type: integer
+          format: int32
+          description: Display/order index within the parent documentation.
+        parentId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Self-referential FK to the parent building block; NULL for top-level blocks (cascade-deleted
+            with parent).
+        name:
+          type: string
+          description: Name of the building block (e.g. component, subsystem, or module name).
+        responsibility:
+          type: string
+          description: Single-sentence description of what this building block is responsible for.
+        interfaces:
+          type: string
+          description: Description of the interfaces this building block exposes or consumes.
+      required:
+      - arc42DocumentationId
+      - ordinal
+      - name
+      - responsibility
+      - interfaces
+    BuildingBlockPatch:
+      type: object
+      description: Partial merge-patch fields for a BuildingBlock (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        arc42DocumentationId:
+          type: string
+          format: uuid
+          description: Parent documentation (cascade-deleted).
+        ordinal:
+          type: integer
+          format: int32
+          description: Display/order index within the parent documentation.
+        parentId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Self-referential FK to the parent building block; NULL for top-level blocks (cascade-deleted
+            with parent).
+        name:
+          type: string
+          description: Name of the building block (e.g. component, subsystem, or module name).
+        responsibility:
+          type: string
+          description: Single-sentence description of what this building block is responsible for.
+        interfaces:
+          type: string
+          description: Description of the interfaces this building block exposes or consumes.
     BusinessGoal:
       type: object
       properties:
@@ -5212,6 +5959,49 @@ components:
       - name
       - description
       description: Business goal captured in §1 Introduction & Goals of the arc42 documentation.
+    BusinessGoalCreate:
+      type: object
+      description: Writable fields to create or replace a BusinessGoal (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        arc42DocumentationId:
+          type: string
+          format: uuid
+          description: Parent documentation (cascade-deleted).
+        ordinal:
+          type: integer
+          format: int32
+          description: Display/order index within the parent documentation.
+        name:
+          type: string
+          description: Short name or title of the business goal.
+        description:
+          type: string
+          description: Detailed description of the business goal.
+      required:
+      - arc42DocumentationId
+      - ordinal
+      - name
+      - description
+    BusinessGoalPatch:
+      type: object
+      description: Partial merge-patch fields for a BusinessGoal (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        arc42DocumentationId:
+          type: string
+          format: uuid
+          description: Parent documentation (cascade-deleted).
+        ordinal:
+          type: integer
+          format: int32
+          description: Display/order index within the parent documentation.
+        name:
+          type: string
+          description: Short name or title of the business goal.
+        description:
+          type: string
+          description: Detailed description of the business goal.
     ConstraintItem:
       type: object
       properties:
@@ -5258,6 +6048,66 @@ components:
       - name
       - description
       description: Constraint item captured in §2 Constraints of the arc42 documentation.
+    ConstraintItemCreate:
+      type: object
+      description: Writable fields to create or replace a ConstraintItem (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        arc42DocumentationId:
+          type: string
+          format: uuid
+          description: Parent documentation (cascade-deleted).
+        ordinal:
+          type: integer
+          format: int32
+          description: Display/order index within the parent documentation.
+        kind:
+          type: string
+          enum:
+          - technical
+          - organizational
+          - convention
+          - ''
+          description: 'Kind of constraint: technical, organizational, or convention.'
+        name:
+          type: string
+          description: Short name or title of the constraint.
+        description:
+          type: string
+          description: Detailed description of the constraint and its impact on the architecture.
+      required:
+      - arc42DocumentationId
+      - ordinal
+      - kind
+      - name
+      - description
+    ConstraintItemPatch:
+      type: object
+      description: Partial merge-patch fields for a ConstraintItem (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        arc42DocumentationId:
+          type: string
+          format: uuid
+          description: Parent documentation (cascade-deleted).
+        ordinal:
+          type: integer
+          format: int32
+          description: Display/order index within the parent documentation.
+        kind:
+          type: string
+          enum:
+          - technical
+          - organizational
+          - convention
+          - ''
+          description: 'Kind of constraint: technical, organizational, or convention.'
+        name:
+          type: string
+          description: Short name or title of the constraint.
+        description:
+          type: string
+          description: Detailed description of the constraint and its impact on the architecture.
     ContextPartner:
       type: object
       properties:
@@ -5317,6 +6167,90 @@ components:
       - protocol
       - direction
       description: External context partner captured in §3 Context & Scope of the arc42 documentation.
+    ContextPartnerCreate:
+      type: object
+      description: Writable fields to create or replace a ContextPartner (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        arc42DocumentationId:
+          type: string
+          format: uuid
+          description: Parent documentation (cascade-deleted).
+        ordinal:
+          type: integer
+          format: int32
+          description: Display/order index within the parent documentation.
+        kind:
+          type: string
+          enum:
+          - business
+          - technical
+          - ''
+          description: 'Kind of context partner: business (external business system) or technical (external
+            technical interface).'
+        name:
+          type: string
+          description: Name of the external system, service, or organisation.
+        interfaceDescription:
+          type: string
+          description: Description of the interface between the architecture and this partner.
+        protocol:
+          type: string
+          description: Communication protocol used at this interface (e.g. REST, gRPC, SFTP).
+        direction:
+          type: string
+          enum:
+          - inbound
+          - outbound
+          - bidirectional
+          - ''
+          description: 'Direction of data or control flow: inbound, outbound, or bidirectional.'
+      required:
+      - arc42DocumentationId
+      - ordinal
+      - kind
+      - name
+      - interfaceDescription
+      - protocol
+      - direction
+    ContextPartnerPatch:
+      type: object
+      description: Partial merge-patch fields for a ContextPartner (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        arc42DocumentationId:
+          type: string
+          format: uuid
+          description: Parent documentation (cascade-deleted).
+        ordinal:
+          type: integer
+          format: int32
+          description: Display/order index within the parent documentation.
+        kind:
+          type: string
+          enum:
+          - business
+          - technical
+          - ''
+          description: 'Kind of context partner: business (external business system) or technical (external
+            technical interface).'
+        name:
+          type: string
+          description: Name of the external system, service, or organisation.
+        interfaceDescription:
+          type: string
+          description: Description of the interface between the architecture and this partner.
+        protocol:
+          type: string
+          description: Communication protocol used at this interface (e.g. REST, gRPC, SFTP).
+        direction:
+          type: string
+          enum:
+          - inbound
+          - outbound
+          - bidirectional
+          - ''
+          description: 'Direction of data or control flow: inbound, outbound, or bidirectional.'
     DeploymentNode:
       type: object
       properties:
@@ -5366,6 +6300,72 @@ components:
       - nodeName
       - responsibility
       description: Deployment node captured in §7 Deployment View of the arc42 documentation.
+    DeploymentNodeCreate:
+      type: object
+      description: Writable fields to create or replace a DeploymentNode (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        arc42DocumentationId:
+          type: string
+          format: uuid
+          description: Parent documentation (cascade-deleted).
+        ordinal:
+          type: integer
+          format: int32
+          description: Display/order index within the parent documentation.
+        environment:
+          type: string
+          enum:
+          - development
+          - staging
+          - production
+          - disaster-recovery
+          - other
+          - ''
+          description: 'Target environment for this deployment node: development, staging, production,
+            disaster-recovery, or other.'
+        nodeName:
+          type: string
+          description: Name of the deployment node (e.g. server hostname, Kubernetes cluster, cloud region).
+        responsibility:
+          type: string
+          description: What this deployment node is responsible for hosting or executing.
+      required:
+      - arc42DocumentationId
+      - ordinal
+      - environment
+      - nodeName
+      - responsibility
+    DeploymentNodePatch:
+      type: object
+      description: Partial merge-patch fields for a DeploymentNode (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        arc42DocumentationId:
+          type: string
+          format: uuid
+          description: Parent documentation (cascade-deleted).
+        ordinal:
+          type: integer
+          format: int32
+          description: Display/order index within the parent documentation.
+        environment:
+          type: string
+          enum:
+          - development
+          - staging
+          - production
+          - disaster-recovery
+          - other
+          - ''
+          description: 'Target environment for this deployment node: development, staging, production,
+            disaster-recovery, or other.'
+        nodeName:
+          type: string
+          description: Name of the deployment node (e.g. server hostname, Kubernetes cluster, cloud region).
+        responsibility:
+          type: string
+          description: What this deployment node is responsible for hosting or executing.
     GlossaryTerm:
       type: object
       properties:
@@ -5403,6 +6403,49 @@ components:
       - term
       - definition
       description: Glossary term captured in §12 Glossary of the arc42 documentation.
+    GlossaryTermCreate:
+      type: object
+      description: Writable fields to create or replace a GlossaryTerm (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        arc42DocumentationId:
+          type: string
+          format: uuid
+          description: Parent documentation (cascade-deleted).
+        ordinal:
+          type: integer
+          format: int32
+          description: Display/order index within the parent documentation.
+        term:
+          type: string
+          description: The domain or architectural term being defined.
+        definition:
+          type: string
+          description: Clear, concise definition of the term as used in this architecture.
+      required:
+      - arc42DocumentationId
+      - ordinal
+      - term
+      - definition
+    GlossaryTermPatch:
+      type: object
+      description: Partial merge-patch fields for a GlossaryTerm (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        arc42DocumentationId:
+          type: string
+          format: uuid
+          description: Parent documentation (cascade-deleted).
+        ordinal:
+          type: integer
+          format: int32
+          description: Display/order index within the parent documentation.
+        term:
+          type: string
+          description: The domain or architectural term being defined.
+        definition:
+          type: string
+          description: Clear, concise definition of the term as used in this architecture.
     Problem:
       type: object
       description: RFC 9457 problem details
@@ -5478,6 +6521,66 @@ components:
       - priority
       - scenario
       description: Quality goal captured in §1 Introduction & Goals of the arc42 documentation.
+    QualityGoalCreate:
+      type: object
+      description: Writable fields to create or replace a QualityGoal (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        arc42DocumentationId:
+          type: string
+          format: uuid
+          description: Parent documentation (cascade-deleted).
+        ordinal:
+          type: integer
+          format: int32
+          description: Display/order index within the parent documentation.
+        name:
+          type: string
+          description: Short name or title of the quality goal (e.g. Performance, Security).
+        priority:
+          type: string
+          enum:
+          - high
+          - medium
+          - low
+          - ''
+          description: 'Priority of this quality goal: high, medium, or low.'
+        scenario:
+          type: string
+          description: Concrete scenario illustrating when and how this quality goal applies.
+      required:
+      - arc42DocumentationId
+      - ordinal
+      - name
+      - priority
+      - scenario
+    QualityGoalPatch:
+      type: object
+      description: Partial merge-patch fields for a QualityGoal (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        arc42DocumentationId:
+          type: string
+          format: uuid
+          description: Parent documentation (cascade-deleted).
+        ordinal:
+          type: integer
+          format: int32
+          description: Display/order index within the parent documentation.
+        name:
+          type: string
+          description: Short name or title of the quality goal (e.g. Performance, Security).
+        priority:
+          type: string
+          enum:
+          - high
+          - medium
+          - low
+          - ''
+          description: 'Priority of this quality goal: high, medium, or low.'
+        scenario:
+          type: string
+          description: Concrete scenario illustrating when and how this quality goal applies.
     QualityScenario:
       type: object
       properties:
@@ -5527,6 +6630,70 @@ components:
       - response
       - measure
       description: Quality scenario captured in §10 Quality Requirements of the arc42 documentation.
+    QualityScenarioCreate:
+      type: object
+      description: Writable fields to create or replace a QualityScenario (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        arc42DocumentationId:
+          type: string
+          format: uuid
+          description: Parent documentation (cascade-deleted).
+        ordinal:
+          type: integer
+          format: int32
+          description: Display/order index within the parent documentation.
+        source:
+          type: string
+          description: Source of the stimulus (e.g. end user, external system, time-based event).
+        stimulus:
+          type: string
+          description: The stimulus or event that triggers the scenario.
+        artifact:
+          type: string
+          description: The system artifact or component being stimulated.
+        response:
+          type: string
+          description: The expected response of the system to the stimulus.
+        measure:
+          type: string
+          description: Measurable criterion defining when the response is acceptable.
+      required:
+      - arc42DocumentationId
+      - ordinal
+      - source
+      - stimulus
+      - artifact
+      - response
+      - measure
+    QualityScenarioPatch:
+      type: object
+      description: Partial merge-patch fields for a QualityScenario (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        arc42DocumentationId:
+          type: string
+          format: uuid
+          description: Parent documentation (cascade-deleted).
+        ordinal:
+          type: integer
+          format: int32
+          description: Display/order index within the parent documentation.
+        source:
+          type: string
+          description: Source of the stimulus (e.g. end user, external system, time-based event).
+        stimulus:
+          type: string
+          description: The stimulus or event that triggers the scenario.
+        artifact:
+          type: string
+          description: The system artifact or component being stimulated.
+        response:
+          type: string
+          description: The expected response of the system to the stimulus.
+        measure:
+          type: string
+          description: Measurable criterion defining when the response is acceptable.
     RiskItem:
       type: object
       properties:
@@ -5590,6 +6757,98 @@ components:
       - impact
       - mitigation
       description: Risk or technical debt item captured in §11 Risks & Technical Debt of the arc42 documentation.
+    RiskItemCreate:
+      type: object
+      description: Writable fields to create or replace a RiskItem (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        arc42DocumentationId:
+          type: string
+          format: uuid
+          description: Parent documentation (cascade-deleted).
+        ordinal:
+          type: integer
+          format: int32
+          description: Display/order index within the parent documentation.
+        kind:
+          type: string
+          enum:
+          - risk
+          - technical-debt
+          - ''
+          description: 'Kind of item: risk (future threat) or technical-debt (known liability).'
+        name:
+          type: string
+          description: Short name or title of the risk or technical debt item.
+        probability:
+          type: string
+          enum:
+          - high
+          - medium
+          - low
+          - ''
+          description: 'Likelihood of the risk materialising: high, medium, or low.'
+        impact:
+          type: string
+          enum:
+          - high
+          - medium
+          - low
+          - ''
+          description: 'Impact if the risk materialises: high, medium, or low.'
+        mitigation:
+          type: string
+          description: Action taken or planned to mitigate the risk or address the technical debt.
+      required:
+      - arc42DocumentationId
+      - ordinal
+      - kind
+      - name
+      - probability
+      - impact
+      - mitigation
+    RiskItemPatch:
+      type: object
+      description: Partial merge-patch fields for a RiskItem (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        arc42DocumentationId:
+          type: string
+          format: uuid
+          description: Parent documentation (cascade-deleted).
+        ordinal:
+          type: integer
+          format: int32
+          description: Display/order index within the parent documentation.
+        kind:
+          type: string
+          enum:
+          - risk
+          - technical-debt
+          - ''
+          description: 'Kind of item: risk (future threat) or technical-debt (known liability).'
+        name:
+          type: string
+          description: Short name or title of the risk or technical debt item.
+        probability:
+          type: string
+          enum:
+          - high
+          - medium
+          - low
+          - ''
+          description: 'Likelihood of the risk materialising: high, medium, or low.'
+        impact:
+          type: string
+          enum:
+          - high
+          - medium
+          - low
+          - ''
+          description: 'Impact if the risk materialises: high, medium, or low.'
+        mitigation:
+          type: string
+          description: Action taken or planned to mitigate the risk or address the technical debt.
     RuntimeScenario:
       type: object
       properties:
@@ -5631,6 +6890,56 @@ components:
       - triggerDescription
       - stepsSummary
       description: Runtime scenario captured in §6 Runtime View of the arc42 documentation.
+    RuntimeScenarioCreate:
+      type: object
+      description: Writable fields to create or replace a RuntimeScenario (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        arc42DocumentationId:
+          type: string
+          format: uuid
+          description: Parent documentation (cascade-deleted).
+        ordinal:
+          type: integer
+          format: int32
+          description: Display/order index within the parent documentation.
+        name:
+          type: string
+          description: Name of the runtime scenario (e.g. user login flow, batch job).
+        triggerDescription:
+          type: string
+          description: What event or condition triggers this runtime scenario.
+        stepsSummary:
+          type: string
+          description: Ordered prose summary of the steps or interactions in this scenario.
+      required:
+      - arc42DocumentationId
+      - ordinal
+      - name
+      - triggerDescription
+      - stepsSummary
+    RuntimeScenarioPatch:
+      type: object
+      description: Partial merge-patch fields for a RuntimeScenario (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        arc42DocumentationId:
+          type: string
+          format: uuid
+          description: Parent documentation (cascade-deleted).
+        ordinal:
+          type: integer
+          format: int32
+          description: Display/order index within the parent documentation.
+        name:
+          type: string
+          description: Name of the runtime scenario (e.g. user login flow, batch job).
+        triggerDescription:
+          type: string
+          description: What event or condition triggers this runtime scenario.
+        stepsSummary:
+          type: string
+          description: Ordered prose summary of the steps or interactions in this scenario.
     Stakeholder:
       type: object
       properties:
@@ -5672,6 +6981,56 @@ components:
       - role
       - concerns
       description: Stakeholder captured in §1 Introduction & Goals of the arc42 documentation.
+    StakeholderCreate:
+      type: object
+      description: Writable fields to create or replace a Stakeholder (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        arc42DocumentationId:
+          type: string
+          format: uuid
+          description: Parent documentation (cascade-deleted).
+        ordinal:
+          type: integer
+          format: int32
+          description: Display/order index within the parent documentation.
+        name:
+          type: string
+          description: Name or group name of the stakeholder.
+        role:
+          type: string
+          description: Role or position of the stakeholder in relation to the architecture.
+        concerns:
+          type: string
+          description: Key concerns, expectations, or interests this stakeholder has about the architecture.
+      required:
+      - arc42DocumentationId
+      - ordinal
+      - name
+      - role
+      - concerns
+    StakeholderPatch:
+      type: object
+      description: Partial merge-patch fields for a Stakeholder (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        arc42DocumentationId:
+          type: string
+          format: uuid
+          description: Parent documentation (cascade-deleted).
+        ordinal:
+          type: integer
+          format: int32
+          description: Display/order index within the parent documentation.
+        name:
+          type: string
+          description: Name or group name of the stakeholder.
+        role:
+          type: string
+          description: Role or position of the stakeholder in relation to the architecture.
+        concerns:
+          type: string
+          description: Key concerns, expectations, or interests this stakeholder has about the architecture.
     TechnologyDecision:
       type: object
       properties:
@@ -5713,3 +7072,53 @@ components:
       - choice
       - rationale
       description: Technology decision captured in §4 Solution Strategy of the arc42 documentation.
+    TechnologyDecisionCreate:
+      type: object
+      description: Writable fields to create or replace a TechnologyDecision (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        arc42DocumentationId:
+          type: string
+          format: uuid
+          description: Parent documentation (cascade-deleted).
+        ordinal:
+          type: integer
+          format: int32
+          description: Display/order index within the parent documentation.
+        category:
+          type: string
+          description: Category of the technology decision (e.g. language, database, framework, infrastructure).
+        choice:
+          type: string
+          description: The specific technology or approach chosen.
+        rationale:
+          type: string
+          description: Rationale explaining why this technology was chosen over alternatives.
+      required:
+      - arc42DocumentationId
+      - ordinal
+      - category
+      - choice
+      - rationale
+    TechnologyDecisionPatch:
+      type: object
+      description: Partial merge-patch fields for a TechnologyDecision (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        arc42DocumentationId:
+          type: string
+          format: uuid
+          description: Parent documentation (cascade-deleted).
+        ordinal:
+          type: integer
+          format: int32
+          description: Display/order index within the parent documentation.
+        category:
+          type: string
+          description: Category of the technology decision (e.g. language, database, framework, infrastructure).
+        choice:
+          type: string
+          description: The specific technology or approach chosen.
+        rationale:
+          type: string
+          description: Rationale explaining why this technology was chosen over alternatives.

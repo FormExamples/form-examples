@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicalRenalLivingDonorRequest"
+              $ref: "#/components/schemas/MedicalRenalLivingDonorRequestCreate"
       responses:
         "200":
           description: The newly created MedicalRenalLivingDonorRequest
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicalRenalLivingDonorRequest"
+              $ref: "#/components/schemas/MedicalRenalLivingDonorRequestPatch"
       responses:
         "200":
           description: The updated MedicalRenalLivingDonorRequest
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicalRenalLivingDonorRequest"
+              $ref: "#/components/schemas/MedicalRenalLivingDonorRequestCreate"
       responses:
         "200":
           description: The updated MedicalRenalLivingDonorRequest
@@ -464,3 +464,293 @@ components:
         - laboratory_sample_number
         - laboratory_identifiers_checked_by
       description: "Renal living-donor request: donor and recipient references, relationship, ABO groups, requester and sample-collection details, and laboratory-use fields. Requested tests are in the child table."
+    MedicalRenalLivingDonorRequestCreate:
+      type: object
+      description: Writable fields to create or replace a MedicalRenalLivingDonorRequest (server-managed id, created_at, and updated_at omitted).
+      properties:
+        donor_id:
+          type: string
+          format: uuid
+          description: Foreign key to the living donor.
+        recipient_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the intended recipient; NULL for an altruistic (non-directed) donor.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician.
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - received
+            - vetted
+            - rejected
+            - ""
+          description: "Request lifecycle status: draft, submitted, received, vetted, rejected."
+        request_date:
+          type: [string, 'null']
+          format: date
+          description: Date the request was made.
+        donation_pathway:
+          type: string
+          enum:
+            - directed
+            - altruistic
+            - paired-exchange
+            - ""
+          description: "Donation pathway: directed (to a named recipient), altruistic (non-directed), paired-exchange. Replaces the source form listing \"altruistic donor\" as a test."
+        relationship_of_donor_to_recipient:
+          type: string
+          maxLength: 255
+          description: Relationship of the donor to the recipient, free text (for example parent, sibling, spouse, friend, none).
+        recipient_transplant_centre_name:
+          type: string
+          maxLength: 255
+          description: Transplant centre of the recipient, when the recipient is treated elsewhere.
+        donor_abo_group:
+          type: string
+          enum:
+            - a
+            - b
+            - ab
+            - o
+            - unknown
+            - ""
+          description: "Donor ABO blood group, if known: a, b, ab, o, unknown."
+        recipient_abo_group:
+          type: string
+          enum:
+            - a
+            - b
+            - ab
+            - o
+            - unknown
+            - ""
+          description: "Recipient ABO blood group, if known: a, b, ab, o, unknown."
+        urgent_testing:
+          type: boolean
+          description: Whether the samples require urgent testing.
+        urgent_testing_reason:
+          type: string
+          maxLength: 500
+          description: Reason urgent testing is needed.
+        transplant_centre_name:
+          type: string
+          maxLength: 255
+          description: Name of the requesting transplant centre.
+        requested_by_signed_at:
+          type: [string, 'null']
+          format: date-time
+          description: When the requester signed the request.
+        consent_and_identity_confirmed:
+          type: boolean
+          description: Requester confirms informed consent was obtained from the donor and identity verified for the requested tests.
+        sample_collector_name:
+          type: string
+          maxLength: 255
+          description: Name of the person who collected the donor samples.
+        sample_collected_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time the donor samples were collected.
+        identifiers_on_sample_count:
+          type: [integer, 'null']
+          format: int32
+          description: Number of donor identifiers on the sample labels (minimum 3 required).
+        identifiers_on_form_count:
+          type: [integer, 'null']
+          format: int32
+          description: Number of donor identifiers on the request form (minimum 3 required).
+        sample_and_form_details_match:
+          type: boolean
+          description: Whether the details on the samples and the form match.
+        samples_edta_purple_count:
+          type: [integer, 'null']
+          format: int32
+          description: Number of purple-top EDTA tubes (addressograph-labelled) sent.
+        samples_edta_pink_hand_labelled_count:
+          type: [integer, 'null']
+          format: int32
+          description: Number of pink-top EDTA tubes (hand-labelled) sent.
+        samples_other_description:
+          type: string
+          maxLength: 255
+          description: Other sample types sent, if any.
+        laboratory_donor_identifier:
+          type: string
+          maxLength: 100
+          description: "Laboratory use: donor identifier assigned by the laboratory."
+        laboratory_recipient_identifier:
+          type: string
+          maxLength: 100
+          description: "Laboratory use: recipient identifier assigned by the laboratory."
+        laboratory_sample_number:
+          type: string
+          maxLength: 100
+          description: "Laboratory use: sample number."
+        laboratory_sample_received_at:
+          type: [string, 'null']
+          format: date-time
+          description: "Laboratory use: date and time the sample was received."
+        laboratory_identifiers_checked_by:
+          type: string
+          maxLength: 255
+          description: "Laboratory use: name of the person who checked the sample identifiers."
+      required:
+        - donor_id
+        - clinician_id
+        - status
+        - donation_pathway
+        - relationship_of_donor_to_recipient
+        - recipient_transplant_centre_name
+        - donor_abo_group
+        - recipient_abo_group
+        - urgent_testing
+        - urgent_testing_reason
+        - transplant_centre_name
+        - consent_and_identity_confirmed
+        - sample_collector_name
+        - sample_and_form_details_match
+        - samples_other_description
+        - laboratory_donor_identifier
+        - laboratory_recipient_identifier
+        - laboratory_sample_number
+        - laboratory_identifiers_checked_by
+    MedicalRenalLivingDonorRequestPatch:
+      type: object
+      description: Partial merge-patch fields for a MedicalRenalLivingDonorRequest (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        donor_id:
+          type: string
+          format: uuid
+          description: Foreign key to the living donor.
+        recipient_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the intended recipient; NULL for an altruistic (non-directed) donor.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician.
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - received
+            - vetted
+            - rejected
+            - ""
+          description: "Request lifecycle status: draft, submitted, received, vetted, rejected."
+        request_date:
+          type: [string, 'null']
+          format: date
+          description: Date the request was made.
+        donation_pathway:
+          type: string
+          enum:
+            - directed
+            - altruistic
+            - paired-exchange
+            - ""
+          description: "Donation pathway: directed (to a named recipient), altruistic (non-directed), paired-exchange. Replaces the source form listing \"altruistic donor\" as a test."
+        relationship_of_donor_to_recipient:
+          type: string
+          maxLength: 255
+          description: Relationship of the donor to the recipient, free text (for example parent, sibling, spouse, friend, none).
+        recipient_transplant_centre_name:
+          type: string
+          maxLength: 255
+          description: Transplant centre of the recipient, when the recipient is treated elsewhere.
+        donor_abo_group:
+          type: string
+          enum:
+            - a
+            - b
+            - ab
+            - o
+            - unknown
+            - ""
+          description: "Donor ABO blood group, if known: a, b, ab, o, unknown."
+        recipient_abo_group:
+          type: string
+          enum:
+            - a
+            - b
+            - ab
+            - o
+            - unknown
+            - ""
+          description: "Recipient ABO blood group, if known: a, b, ab, o, unknown."
+        urgent_testing:
+          type: boolean
+          description: Whether the samples require urgent testing.
+        urgent_testing_reason:
+          type: string
+          maxLength: 500
+          description: Reason urgent testing is needed.
+        transplant_centre_name:
+          type: string
+          maxLength: 255
+          description: Name of the requesting transplant centre.
+        requested_by_signed_at:
+          type: [string, 'null']
+          format: date-time
+          description: When the requester signed the request.
+        consent_and_identity_confirmed:
+          type: boolean
+          description: Requester confirms informed consent was obtained from the donor and identity verified for the requested tests.
+        sample_collector_name:
+          type: string
+          maxLength: 255
+          description: Name of the person who collected the donor samples.
+        sample_collected_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time the donor samples were collected.
+        identifiers_on_sample_count:
+          type: [integer, 'null']
+          format: int32
+          description: Number of donor identifiers on the sample labels (minimum 3 required).
+        identifiers_on_form_count:
+          type: [integer, 'null']
+          format: int32
+          description: Number of donor identifiers on the request form (minimum 3 required).
+        sample_and_form_details_match:
+          type: boolean
+          description: Whether the details on the samples and the form match.
+        samples_edta_purple_count:
+          type: [integer, 'null']
+          format: int32
+          description: Number of purple-top EDTA tubes (addressograph-labelled) sent.
+        samples_edta_pink_hand_labelled_count:
+          type: [integer, 'null']
+          format: int32
+          description: Number of pink-top EDTA tubes (hand-labelled) sent.
+        samples_other_description:
+          type: string
+          maxLength: 255
+          description: Other sample types sent, if any.
+        laboratory_donor_identifier:
+          type: string
+          maxLength: 100
+          description: "Laboratory use: donor identifier assigned by the laboratory."
+        laboratory_recipient_identifier:
+          type: string
+          maxLength: 100
+          description: "Laboratory use: recipient identifier assigned by the laboratory."
+        laboratory_sample_number:
+          type: string
+          maxLength: 100
+          description: "Laboratory use: sample number."
+        laboratory_sample_received_at:
+          type: [string, 'null']
+          format: date-time
+          description: "Laboratory use: date and time the sample was received."
+        laboratory_identifiers_checked_by:
+          type: string
+          maxLength: 255
+          description: "Laboratory use: name of the person who checked the sample identifiers."

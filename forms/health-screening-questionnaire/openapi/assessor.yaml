@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Assessor"
+              $ref: "#/components/schemas/AssessorCreate"
       responses:
         "200":
           description: The newly created Assessor
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Assessor"
+              $ref: "#/components/schemas/AssessorPatch"
       responses:
         "200":
           description: The updated Assessor
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Assessor"
+              $ref: "#/components/schemas/AssessorCreate"
       responses:
         "200":
           description: The updated Assessor
@@ -351,3 +351,81 @@ components:
         - registration_number
         - employer
       description: Assessor, i.e. the person who conducts the health screening questionnaire. Often not a clinician.
+    AssessorCreate:
+      type: object
+      description: Writable fields to create or replace a Assessor (server-managed id, created_at, and updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type: [string, 'null']
+          description: Email address.
+        phone:
+          type: [string, 'null']
+          description: Phone number.
+        role:
+          type: string
+          enum:
+            - occupational-health-nurse
+            - general-practitioner
+            - practice-nurse
+            - physiotherapist
+            - personal-trainer
+            - gym-instructor
+            - sports-therapist
+            - hr-officer
+            - other
+            - ""
+          description: Assessor role, spanning both clinical roles (occupational-health-nurse, general-practitioner, practice-nurse, physiotherapist) and non-clinical roles (personal-trainer, gym-instructor, sports-therapist, hr-officer).
+        registration_body:
+          type: string
+          description: Professional registration body, such as HCPC or NMC, where applicable. Blank for non-clinical assessors.
+        registration_number:
+          type: string
+          description: Professional registration number issued by the registration body, where applicable.
+        employer:
+          type: string
+          description: Employer, such as the employer commissioning an occupational-health screen, the gym or fitness studio, or the GP practice.
+      required:
+        - name
+        - role
+        - registration_body
+        - registration_number
+        - employer
+    AssessorPatch:
+      type: object
+      description: Partial merge-patch fields for a Assessor (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type: [string, 'null']
+          description: Email address.
+        phone:
+          type: [string, 'null']
+          description: Phone number.
+        role:
+          type: string
+          enum:
+            - occupational-health-nurse
+            - general-practitioner
+            - practice-nurse
+            - physiotherapist
+            - personal-trainer
+            - gym-instructor
+            - sports-therapist
+            - hr-officer
+            - other
+            - ""
+          description: Assessor role, spanning both clinical roles (occupational-health-nurse, general-practitioner, practice-nurse, physiotherapist) and non-clinical roles (personal-trainer, gym-instructor, sports-therapist, hr-officer).
+        registration_body:
+          type: string
+          description: Professional registration body, such as HCPC or NMC, where applicable. Blank for non-clinical assessors.
+        registration_number:
+          type: string
+          description: Professional registration number issued by the registration body, where applicable.
+        employer:
+          type: string
+          description: Employer, such as the employer commissioning an occupational-health screen, the gym or fitness studio, or the GP practice.

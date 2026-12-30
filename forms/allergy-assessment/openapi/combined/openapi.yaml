@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AssessmentAnaphylaxisEpisode'
+              $ref: '#/components/schemas/AssessmentAnaphylaxisEpisodeCreate'
       responses:
         '200':
           description: The newly created AssessmentAnaphylaxisEpisode
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AssessmentAnaphylaxisEpisode'
+              $ref: '#/components/schemas/AssessmentAnaphylaxisEpisodePatch'
       responses:
         '200':
           description: The updated AssessmentAnaphylaxisEpisode
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AssessmentAnaphylaxisEpisode'
+              $ref: '#/components/schemas/AssessmentAnaphylaxisEpisodeCreate'
       responses:
         '200':
           description: The updated AssessmentAnaphylaxisEpisode
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AssessmentAnaphylaxisHistory'
+              $ref: '#/components/schemas/AssessmentAnaphylaxisHistoryCreate'
       responses:
         '200':
           description: The newly created AssessmentAnaphylaxisHistory
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AssessmentAnaphylaxisHistory'
+              $ref: '#/components/schemas/AssessmentAnaphylaxisHistoryPatch'
       responses:
         '200':
           description: The updated AssessmentAnaphylaxisHistory
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AssessmentAnaphylaxisHistory'
+              $ref: '#/components/schemas/AssessmentAnaphylaxisHistoryCreate'
       responses:
         '200':
           description: The updated AssessmentAnaphylaxisHistory
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AssessmentCurrentManagement'
+              $ref: '#/components/schemas/AssessmentCurrentManagementCreate'
       responses:
         '200':
           description: The newly created AssessmentCurrentManagement
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AssessmentCurrentManagement'
+              $ref: '#/components/schemas/AssessmentCurrentManagementPatch'
       responses:
         '200':
           description: The updated AssessmentCurrentManagement
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AssessmentCurrentManagement'
+              $ref: '#/components/schemas/AssessmentCurrentManagementCreate'
       responses:
         '200':
           description: The updated AssessmentCurrentManagement
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AssessmentDrugAllergies'
+              $ref: '#/components/schemas/AssessmentDrugAllergiesCreate'
       responses:
         '200':
           description: The newly created AssessmentDrugAllergies
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AssessmentDrugAllergies'
+              $ref: '#/components/schemas/AssessmentDrugAllergiesPatch'
       responses:
         '200':
           description: The updated AssessmentDrugAllergies
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AssessmentDrugAllergies'
+              $ref: '#/components/schemas/AssessmentDrugAllergiesCreate'
       responses:
         '200':
           description: The updated AssessmentDrugAllergies
@@ -1113,7 +1113,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AssessmentDrugAllergyItem'
+              $ref: '#/components/schemas/AssessmentDrugAllergyItemCreate'
       responses:
         '200':
           description: The newly created AssessmentDrugAllergyItem
@@ -1197,7 +1197,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AssessmentDrugAllergyItem'
+              $ref: '#/components/schemas/AssessmentDrugAllergyItemPatch'
       responses:
         '200':
           description: The updated AssessmentDrugAllergyItem
@@ -1244,7 +1244,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AssessmentDrugAllergyItem'
+              $ref: '#/components/schemas/AssessmentDrugAllergyItemCreate'
       responses:
         '200':
           description: The updated AssessmentDrugAllergyItem
@@ -1371,7 +1371,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AssessmentFoodAllergies'
+              $ref: '#/components/schemas/AssessmentFoodAllergiesCreate'
       responses:
         '200':
           description: The newly created AssessmentFoodAllergies
@@ -1455,7 +1455,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AssessmentFoodAllergies'
+              $ref: '#/components/schemas/AssessmentFoodAllergiesPatch'
       responses:
         '200':
           description: The updated AssessmentFoodAllergies
@@ -1502,7 +1502,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AssessmentFoodAllergies'
+              $ref: '#/components/schemas/AssessmentFoodAllergiesCreate'
       responses:
         '200':
           description: The updated AssessmentFoodAllergies
@@ -1629,7 +1629,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AssessmentFoodAllergyItem'
+              $ref: '#/components/schemas/AssessmentFoodAllergyItemCreate'
       responses:
         '200':
           description: The newly created AssessmentFoodAllergyItem
@@ -1713,7 +1713,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AssessmentFoodAllergyItem'
+              $ref: '#/components/schemas/AssessmentFoodAllergyItemPatch'
       responses:
         '200':
           description: The updated AssessmentFoodAllergyItem
@@ -1760,7 +1760,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AssessmentFoodAllergyItem'
+              $ref: '#/components/schemas/AssessmentFoodAllergyItemCreate'
       responses:
         '200':
           description: The updated AssessmentFoodAllergyItem
@@ -1887,7 +1887,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AssessmentOtherMedication'
+              $ref: '#/components/schemas/AssessmentOtherMedicationCreate'
       responses:
         '200':
           description: The newly created AssessmentOtherMedication
@@ -1971,7 +1971,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AssessmentOtherMedication'
+              $ref: '#/components/schemas/AssessmentOtherMedicationPatch'
       responses:
         '200':
           description: The updated AssessmentOtherMedication
@@ -2018,7 +2018,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AssessmentOtherMedication'
+              $ref: '#/components/schemas/AssessmentOtherMedicationCreate'
       responses:
         '200':
           description: The updated AssessmentOtherMedication
@@ -2145,7 +2145,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AssessmentTestResultItem'
+              $ref: '#/components/schemas/AssessmentTestResultItemCreate'
       responses:
         '200':
           description: The newly created AssessmentTestResultItem
@@ -2229,7 +2229,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AssessmentTestResultItem'
+              $ref: '#/components/schemas/AssessmentTestResultItemPatch'
       responses:
         '200':
           description: The updated AssessmentTestResultItem
@@ -2276,7 +2276,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AssessmentTestResultItem'
+              $ref: '#/components/schemas/AssessmentTestResultItemCreate'
       responses:
         '200':
           description: The updated AssessmentTestResultItem
@@ -2403,7 +2403,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AssessmentTestingResults'
+              $ref: '#/components/schemas/AssessmentTestingResultsCreate'
       responses:
         '200':
           description: The newly created AssessmentTestingResults
@@ -2487,7 +2487,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AssessmentTestingResults'
+              $ref: '#/components/schemas/AssessmentTestingResultsPatch'
       responses:
         '200':
           description: The updated AssessmentTestingResults
@@ -2534,7 +2534,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AssessmentTestingResults'
+              $ref: '#/components/schemas/AssessmentTestingResultsCreate'
       responses:
         '200':
           description: The updated AssessmentTestingResults
@@ -2661,7 +2661,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Assessment'
+              $ref: '#/components/schemas/AssessmentCreate'
       responses:
         '200':
           description: The newly created Assessment
@@ -2745,7 +2745,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Assessment'
+              $ref: '#/components/schemas/AssessmentPatch'
       responses:
         '200':
           description: The updated Assessment
@@ -2792,7 +2792,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Assessment'
+              $ref: '#/components/schemas/AssessmentCreate'
       responses:
         '200':
           description: The updated Assessment
@@ -2919,7 +2919,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -3003,7 +3003,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -3050,7 +3050,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -3177,7 +3177,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Grade'
+              $ref: '#/components/schemas/GradeCreate'
       responses:
         '200':
           description: The newly created Grade
@@ -3261,7 +3261,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Grade'
+              $ref: '#/components/schemas/GradePatch'
       responses:
         '200':
           description: The updated Grade
@@ -3308,7 +3308,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Grade'
+              $ref: '#/components/schemas/GradeCreate'
       responses:
         '200':
           description: The updated Grade
@@ -3435,7 +3435,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GradingAdditionalFlag'
+              $ref: '#/components/schemas/GradingAdditionalFlagCreate'
       responses:
         '200':
           description: The newly created GradingAdditionalFlag
@@ -3519,7 +3519,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GradingAdditionalFlag'
+              $ref: '#/components/schemas/GradingAdditionalFlagPatch'
       responses:
         '200':
           description: The updated GradingAdditionalFlag
@@ -3566,7 +3566,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GradingAdditionalFlag'
+              $ref: '#/components/schemas/GradingAdditionalFlagCreate'
       responses:
         '200':
           description: The updated GradingAdditionalFlag
@@ -3693,7 +3693,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GradingFiredRule'
+              $ref: '#/components/schemas/GradingFiredRuleCreate'
       responses:
         '200':
           description: The newly created GradingFiredRule
@@ -3777,7 +3777,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GradingFiredRule'
+              $ref: '#/components/schemas/GradingFiredRulePatch'
       responses:
         '200':
           description: The updated GradingFiredRule
@@ -3824,7 +3824,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GradingFiredRule'
+              $ref: '#/components/schemas/GradingFiredRuleCreate'
       responses:
         '200':
           description: The updated GradingFiredRule
@@ -3964,7 +3964,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -4048,7 +4048,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -4095,7 +4095,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -4468,6 +4468,56 @@ components:
       - treatmentRequired
       - sortOrder
       description: Individual anaphylaxis episode with trigger, symptoms, and treatment details.
+    AssessmentAnaphylaxisEpisodeCreate:
+      type: object
+      description: Writable fields to create or replace a AssessmentAnaphylaxisEpisode (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        anaphylaxisHistoryId:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment_anaphylaxis_history table.
+        triggerDescription:
+          type: string
+          description: Trigger description.
+        symptoms:
+          type: string
+          description: Symptoms.
+        treatmentRequired:
+          type: string
+          description: Treatment required.
+        sortOrder:
+          type: integer
+          format: int32
+          description: Sort order.
+      required:
+      - anaphylaxisHistoryId
+      - triggerDescription
+      - symptoms
+      - treatmentRequired
+      - sortOrder
+    AssessmentAnaphylaxisEpisodePatch:
+      type: object
+      description: Partial merge-patch fields for a AssessmentAnaphylaxisEpisode (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        anaphylaxisHistoryId:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment_anaphylaxis_history table.
+        triggerDescription:
+          type: string
+          description: Trigger description.
+        symptoms:
+          type: string
+          description: Symptoms.
+        treatmentRequired:
+          type: string
+          description: Treatment required.
+        sortOrder:
+          type: integer
+          format: int32
+          description: Sort order.
     AssessmentAnaphylaxisHistory:
       type: object
       properties:
@@ -4523,6 +4573,337 @@ components:
       - actionPlanInPlace
       description: Anaphylaxis history section including auto-injector and action plan status. One-to-one
         child of assessment.
+    AssessmentAnaphylaxisHistoryCreate:
+      type: object
+      description: Writable fields to create or replace a AssessmentAnaphylaxisHistory (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        assessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        hasAnaphylaxisHistory:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Has anaphylaxis history. One of: yes, no.'
+        numberOfEpisodes:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of episodes.
+        adrenalineAutoInjectorPrescribed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Adrenaline auto injector prescribed. One of: yes, no.'
+        actionPlanInPlace:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Action plan in place. One of: yes, no.'
+      required:
+      - assessmentId
+      - hasAnaphylaxisHistory
+      - adrenalineAutoInjectorPrescribed
+      - actionPlanInPlace
+    AssessmentAnaphylaxisHistoryPatch:
+      type: object
+      description: Partial merge-patch fields for a AssessmentAnaphylaxisHistory (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        assessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        hasAnaphylaxisHistory:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Has anaphylaxis history. One of: yes, no.'
+        numberOfEpisodes:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of episodes.
+        adrenalineAutoInjectorPrescribed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Adrenaline auto injector prescribed. One of: yes, no.'
+        actionPlanInPlace:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Action plan in place. One of: yes, no.'
+    AssessmentCreate:
+      type: object
+      description: Writable fields to create or replace a Assessment (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient table.
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - reviewed
+          - urgent
+          description: Lifecycle status of this row.
+        ageOfOnset:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Age of onset.
+        knownAllergens:
+          type: string
+          description: Known allergens.
+        familyHistoryOfAtopy:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Family history of atopy. One of: yes, no.'
+        familyAtopyDetails:
+          type: string
+          description: Family atopy details.
+        familyHistoryOfAllergy:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Family history of allergy. One of: yes, no.'
+        familyAllergyDetails:
+          type: string
+          description: Family allergy details.
+        pollenAllergy:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Pollen allergy. One of: yes, no.'
+        dustMiteAllergy:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Dust mite allergy. One of: yes, no.'
+        mouldAllergy:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Mould allergy. One of: yes, no.'
+        animalDanderAllergy:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Animal dander allergy. One of: yes, no.'
+        latexAllergy:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Latex allergy. One of: yes, no.'
+        insectStingAllergy:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Insect sting allergy. One of: yes, no.'
+        insectStingSeverity:
+          type: string
+          enum:
+          - mild
+          - moderate
+          - severe
+          - anaphylaxis
+          - ''
+          description: 'Insect sting severity. One of: mild, moderate, severe, anaphylaxis.'
+        seasonalPattern:
+          type: string
+          enum:
+          - perennial
+          - spring
+          - summer
+          - autumn
+          - winter
+          - multiple
+          - ''
+          description: 'Seasonal pattern. One of: perennial, spring, summer, autumn, winter, multiple.'
+        otherEnvironmentalAllergens:
+          type: string
+          description: Other environmental allergens.
+        asthma:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Asthma. One of: yes, no.'
+        asthmaSeverity:
+          type: string
+          enum:
+          - mild
+          - moderate
+          - severe
+          - ''
+          description: 'Asthma severity. One of: mild, moderate, severe.'
+        eczema:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Eczema. One of: yes, no.'
+        eczemaSeverity:
+          type: string
+          enum:
+          - mild
+          - moderate
+          - severe
+          - ''
+          description: 'Eczema severity. One of: mild, moderate, severe.'
+        rhinitis:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Rhinitis. One of: yes, no.'
+        rhinitisSeverity:
+          type: string
+          enum:
+          - mild
+          - moderate
+          - severe
+          - ''
+          description: 'Rhinitis severity. One of: mild, moderate, severe.'
+        eosinophilicOesophagitis:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Eosinophilic oesophagitis. One of: yes, no.'
+        mastCellDisorders:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Mast cell disorders. One of: yes, no.'
+        mastCellDetails:
+          type: string
+          description: Mast cell details.
+        mentalHealthImpact:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Mental health impact. One of: yes, no.'
+        mentalHealthDetails:
+          type: string
+          description: Mental health details.
+        qualityOfLifeScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Quality of life score.
+        schoolWorkImpact:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'School work impact. One of: yes, no.'
+        schoolWorkImpactDetails:
+          type: string
+          description: School work impact details.
+        emergencyActionPlanStatus:
+          type: string
+          enum:
+          - in-place
+          - not-in-place
+          - needs-update
+          - ''
+          description: 'Emergency action plan status. One of: in-place, not-in-place, needs-update.'
+        trainingProvided:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Training provided. One of: yes, no.'
+        trainingDetails:
+          type: string
+          description: Training details.
+        followUpSchedule:
+          type: string
+          description: Follow up schedule.
+      required:
+      - patientId
+      - status
+      - knownAllergens
+      - familyHistoryOfAtopy
+      - familyAtopyDetails
+      - familyHistoryOfAllergy
+      - familyAllergyDetails
+      - pollenAllergy
+      - dustMiteAllergy
+      - mouldAllergy
+      - animalDanderAllergy
+      - latexAllergy
+      - insectStingAllergy
+      - insectStingSeverity
+      - seasonalPattern
+      - otherEnvironmentalAllergens
+      - asthma
+      - asthmaSeverity
+      - eczema
+      - eczemaSeverity
+      - rhinitis
+      - rhinitisSeverity
+      - eosinophilicOesophagitis
+      - mastCellDisorders
+      - mastCellDetails
+      - mentalHealthImpact
+      - mentalHealthDetails
+      - schoolWorkImpact
+      - schoolWorkImpactDetails
+      - emergencyActionPlanStatus
+      - trainingProvided
+      - trainingDetails
+      - followUpSchedule
     AssessmentCurrentManagement:
       type: object
       properties:
@@ -4604,6 +4985,129 @@ components:
       - allergenAvoidanceStrategies
       description: 'Current allergy management: medications, immunotherapy, biologics, and avoidance strategies.
         One-to-one child of assessment.'
+    AssessmentCurrentManagementCreate:
+      type: object
+      description: Writable fields to create or replace a AssessmentCurrentManagement (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        assessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        antihistamines:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Antihistamines. One of: yes, no.'
+        antihistamineDetails:
+          type: string
+          description: Antihistamine details.
+        nasalSteroids:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Nasal steroids. One of: yes, no.'
+        adrenalineAutoInjector:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Adrenaline auto injector. One of: yes, no.'
+        immunotherapy:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Immunotherapy. One of: yes, no.'
+        immunotherapyDetails:
+          type: string
+          description: Immunotherapy details.
+        biologics:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Biologics. One of: yes, no.'
+        biologicDetails:
+          type: string
+          description: Biologic details.
+        allergenAvoidanceStrategies:
+          type: string
+          description: Allergen avoidance strategies.
+      required:
+      - assessmentId
+      - antihistamines
+      - antihistamineDetails
+      - nasalSteroids
+      - adrenalineAutoInjector
+      - immunotherapy
+      - immunotherapyDetails
+      - biologics
+      - biologicDetails
+      - allergenAvoidanceStrategies
+    AssessmentCurrentManagementPatch:
+      type: object
+      description: Partial merge-patch fields for a AssessmentCurrentManagement (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        assessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        antihistamines:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Antihistamines. One of: yes, no.'
+        antihistamineDetails:
+          type: string
+          description: Antihistamine details.
+        nasalSteroids:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Nasal steroids. One of: yes, no.'
+        adrenalineAutoInjector:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Adrenaline auto injector. One of: yes, no.'
+        immunotherapy:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Immunotherapy. One of: yes, no.'
+        immunotherapyDetails:
+          type: string
+          description: Immunotherapy details.
+        biologics:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Biologics. One of: yes, no.'
+        biologicDetails:
+          type: string
+          description: Biologic details.
+        allergenAvoidanceStrategies:
+          type: string
+          description: Allergen avoidance strategies.
     AssessmentDrugAllergies:
       type: object
       properties:
@@ -4640,6 +5144,48 @@ components:
       - hasDrugAllergies
       - crossReactivityConcerns
       description: Drug allergies section header. One-to-one child of assessment.
+    AssessmentDrugAllergiesCreate:
+      type: object
+      description: Writable fields to create or replace a AssessmentDrugAllergies (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        assessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        hasDrugAllergies:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Has drug allergies. One of: yes, no.'
+        crossReactivityConcerns:
+          type: string
+          description: Cross reactivity concerns.
+      required:
+      - assessmentId
+      - hasDrugAllergies
+      - crossReactivityConcerns
+    AssessmentDrugAllergiesPatch:
+      type: object
+      description: Partial merge-patch fields for a AssessmentDrugAllergies (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        assessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        hasDrugAllergies:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Has drug allergies. One of: yes, no.'
+        crossReactivityConcerns:
+          type: string
+          description: Cross reactivity concerns.
     AssessmentDrugAllergyItem:
       type: object
       properties:
@@ -4698,6 +5244,88 @@ components:
       - alternativesTolerated
       - sortOrder
       description: Individual drug allergy entry with allergen, reaction type, and severity.
+    AssessmentDrugAllergyItemCreate:
+      type: object
+      description: Writable fields to create or replace a AssessmentDrugAllergyItem (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        drugAllergiesId:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment_drug_allergies table.
+        allergen:
+          type: string
+          maxLength: 255
+          description: Allergen.
+        reactionType:
+          type: string
+          maxLength: 255
+          description: Reaction type.
+        severity:
+          type: string
+          enum:
+          - mild
+          - moderate
+          - severe
+          - anaphylaxis
+          - ''
+          description: 'Reaction severity: mild, moderate, severe, anaphylaxis, or empty string.'
+        timing:
+          type: string
+          maxLength: 255
+          description: Timing.
+        alternativesTolerated:
+          type: string
+          description: Alternatives tolerated.
+        sortOrder:
+          type: integer
+          format: int32
+          description: Sort order.
+      required:
+      - drugAllergiesId
+      - allergen
+      - reactionType
+      - severity
+      - timing
+      - alternativesTolerated
+      - sortOrder
+    AssessmentDrugAllergyItemPatch:
+      type: object
+      description: Partial merge-patch fields for a AssessmentDrugAllergyItem (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        drugAllergiesId:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment_drug_allergies table.
+        allergen:
+          type: string
+          maxLength: 255
+          description: Allergen.
+        reactionType:
+          type: string
+          maxLength: 255
+          description: Reaction type.
+        severity:
+          type: string
+          enum:
+          - mild
+          - moderate
+          - severe
+          - anaphylaxis
+          - ''
+          description: 'Reaction severity: mild, moderate, severe, anaphylaxis, or empty string.'
+        timing:
+          type: string
+          maxLength: 255
+          description: Timing.
+        alternativesTolerated:
+          type: string
+          description: Alternatives tolerated.
+        sortOrder:
+          type: integer
+          format: int32
+          description: Sort order.
     AssessmentFoodAllergies:
       type: object
       properties:
@@ -4752,6 +5380,82 @@ components:
       - oralAllergySyndrome
       - dietaryRestrictions
       description: Food allergies section header including IgE classification. One-to-one child of assessment.
+    AssessmentFoodAllergiesCreate:
+      type: object
+      description: Writable fields to create or replace a AssessmentFoodAllergies (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        assessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        hasFoodAllergies:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Has food allergies. One of: yes, no.'
+        igeType:
+          type: string
+          enum:
+          - IgE-mediated
+          - non-IgE-mediated
+          - mixed
+          - unknown
+          - ''
+          description: 'Ige type. One of: IgE-mediated, non-IgE-mediated, mixed, unknown.'
+        oralAllergySyndrome:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Oral allergy syndrome. One of: yes, no.'
+        dietaryRestrictions:
+          type: string
+          description: Dietary restrictions.
+      required:
+      - assessmentId
+      - hasFoodAllergies
+      - igeType
+      - oralAllergySyndrome
+      - dietaryRestrictions
+    AssessmentFoodAllergiesPatch:
+      type: object
+      description: Partial merge-patch fields for a AssessmentFoodAllergies (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        assessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        hasFoodAllergies:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Has food allergies. One of: yes, no.'
+        igeType:
+          type: string
+          enum:
+          - IgE-mediated
+          - non-IgE-mediated
+          - mixed
+          - unknown
+          - ''
+          description: 'Ige type. One of: IgE-mediated, non-IgE-mediated, mixed, unknown.'
+        oralAllergySyndrome:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Oral allergy syndrome. One of: yes, no.'
+        dietaryRestrictions:
+          type: string
+          description: Dietary restrictions.
     AssessmentFoodAllergyItem:
       type: object
       properties:
@@ -4810,6 +5514,88 @@ components:
       - alternativesTolerated
       - sortOrder
       description: Individual food allergy entry with allergen, reaction type, and severity.
+    AssessmentFoodAllergyItemCreate:
+      type: object
+      description: Writable fields to create or replace a AssessmentFoodAllergyItem (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        foodAllergiesId:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment_food_allergies table.
+        allergen:
+          type: string
+          maxLength: 255
+          description: Allergen.
+        reactionType:
+          type: string
+          maxLength: 255
+          description: Reaction type.
+        severity:
+          type: string
+          enum:
+          - mild
+          - moderate
+          - severe
+          - anaphylaxis
+          - ''
+          description: 'Severity. One of: mild, moderate, severe, anaphylaxis.'
+        timing:
+          type: string
+          maxLength: 255
+          description: Timing.
+        alternativesTolerated:
+          type: string
+          description: Alternatives tolerated.
+        sortOrder:
+          type: integer
+          format: int32
+          description: Sort order.
+      required:
+      - foodAllergiesId
+      - allergen
+      - reactionType
+      - severity
+      - timing
+      - alternativesTolerated
+      - sortOrder
+    AssessmentFoodAllergyItemPatch:
+      type: object
+      description: Partial merge-patch fields for a AssessmentFoodAllergyItem (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        foodAllergiesId:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment_food_allergies table.
+        allergen:
+          type: string
+          maxLength: 255
+          description: Allergen.
+        reactionType:
+          type: string
+          maxLength: 255
+          description: Reaction type.
+        severity:
+          type: string
+          enum:
+          - mild
+          - moderate
+          - severe
+          - anaphylaxis
+          - ''
+          description: 'Severity. One of: mild, moderate, severe, anaphylaxis.'
+        timing:
+          type: string
+          maxLength: 255
+          description: Timing.
+        alternativesTolerated:
+          type: string
+          description: Alternatives tolerated.
+        sortOrder:
+          type: integer
+          format: int32
+          description: Sort order.
     AssessmentOtherMedication:
       type: object
       properties:
@@ -4854,6 +5640,282 @@ components:
       - frequency
       - sortOrder
       description: Other medications the patient is taking, with name, dose, and frequency.
+    AssessmentOtherMedicationCreate:
+      type: object
+      description: Writable fields to create or replace a AssessmentOtherMedication (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        currentManagementId:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment_current_management table.
+        medicationName:
+          type: string
+          maxLength: 255
+          description: Medication name.
+        dose:
+          type: string
+          maxLength: 255
+          description: Dose.
+        frequency:
+          type: string
+          maxLength: 255
+          description: Frequency.
+        sortOrder:
+          type: integer
+          format: int32
+          description: Sort order.
+      required:
+      - currentManagementId
+      - medicationName
+      - dose
+      - frequency
+      - sortOrder
+    AssessmentOtherMedicationPatch:
+      type: object
+      description: Partial merge-patch fields for a AssessmentOtherMedication (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        currentManagementId:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment_current_management table.
+        medicationName:
+          type: string
+          maxLength: 255
+          description: Medication name.
+        dose:
+          type: string
+          maxLength: 255
+          description: Dose.
+        frequency:
+          type: string
+          maxLength: 255
+          description: Frequency.
+        sortOrder:
+          type: integer
+          format: int32
+          description: Sort order.
+    AssessmentPatch:
+      type: object
+      description: Partial merge-patch fields for a Assessment (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient table.
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - reviewed
+          - urgent
+          description: Lifecycle status of this row.
+        ageOfOnset:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Age of onset.
+        knownAllergens:
+          type: string
+          description: Known allergens.
+        familyHistoryOfAtopy:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Family history of atopy. One of: yes, no.'
+        familyAtopyDetails:
+          type: string
+          description: Family atopy details.
+        familyHistoryOfAllergy:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Family history of allergy. One of: yes, no.'
+        familyAllergyDetails:
+          type: string
+          description: Family allergy details.
+        pollenAllergy:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Pollen allergy. One of: yes, no.'
+        dustMiteAllergy:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Dust mite allergy. One of: yes, no.'
+        mouldAllergy:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Mould allergy. One of: yes, no.'
+        animalDanderAllergy:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Animal dander allergy. One of: yes, no.'
+        latexAllergy:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Latex allergy. One of: yes, no.'
+        insectStingAllergy:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Insect sting allergy. One of: yes, no.'
+        insectStingSeverity:
+          type: string
+          enum:
+          - mild
+          - moderate
+          - severe
+          - anaphylaxis
+          - ''
+          description: 'Insect sting severity. One of: mild, moderate, severe, anaphylaxis.'
+        seasonalPattern:
+          type: string
+          enum:
+          - perennial
+          - spring
+          - summer
+          - autumn
+          - winter
+          - multiple
+          - ''
+          description: 'Seasonal pattern. One of: perennial, spring, summer, autumn, winter, multiple.'
+        otherEnvironmentalAllergens:
+          type: string
+          description: Other environmental allergens.
+        asthma:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Asthma. One of: yes, no.'
+        asthmaSeverity:
+          type: string
+          enum:
+          - mild
+          - moderate
+          - severe
+          - ''
+          description: 'Asthma severity. One of: mild, moderate, severe.'
+        eczema:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Eczema. One of: yes, no.'
+        eczemaSeverity:
+          type: string
+          enum:
+          - mild
+          - moderate
+          - severe
+          - ''
+          description: 'Eczema severity. One of: mild, moderate, severe.'
+        rhinitis:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Rhinitis. One of: yes, no.'
+        rhinitisSeverity:
+          type: string
+          enum:
+          - mild
+          - moderate
+          - severe
+          - ''
+          description: 'Rhinitis severity. One of: mild, moderate, severe.'
+        eosinophilicOesophagitis:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Eosinophilic oesophagitis. One of: yes, no.'
+        mastCellDisorders:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Mast cell disorders. One of: yes, no.'
+        mastCellDetails:
+          type: string
+          description: Mast cell details.
+        mentalHealthImpact:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Mental health impact. One of: yes, no.'
+        mentalHealthDetails:
+          type: string
+          description: Mental health details.
+        qualityOfLifeScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Quality of life score.
+        schoolWorkImpact:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'School work impact. One of: yes, no.'
+        schoolWorkImpactDetails:
+          type: string
+          description: School work impact details.
+        emergencyActionPlanStatus:
+          type: string
+          enum:
+          - in-place
+          - not-in-place
+          - needs-update
+          - ''
+          description: 'Emergency action plan status. One of: in-place, not-in-place, needs-update.'
+        trainingProvided:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Training provided. One of: yes, no.'
+        trainingDetails:
+          type: string
+          description: Training details.
+        followUpSchedule:
+          type: string
+          description: Follow up schedule.
     AssessmentTestResultItem:
       type: object
       properties:
@@ -4898,6 +5960,62 @@ components:
       - result
       - sortOrder
       description: Individual test result entry with test type, allergen tested, and result.
+    AssessmentTestResultItemCreate:
+      type: object
+      description: Writable fields to create or replace a AssessmentTestResultItem (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        testingResultsId:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment_testing_results table.
+        testType:
+          type: string
+          maxLength: 255
+          description: Test type.
+        allergen:
+          type: string
+          maxLength: 255
+          description: Allergen.
+        result:
+          type: string
+          maxLength: 255
+          description: Result.
+        sortOrder:
+          type: integer
+          format: int32
+          description: Sort order.
+      required:
+      - testingResultsId
+      - testType
+      - allergen
+      - result
+      - sortOrder
+    AssessmentTestResultItemPatch:
+      type: object
+      description: Partial merge-patch fields for a AssessmentTestResultItem (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        testingResultsId:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment_testing_results table.
+        testType:
+          type: string
+          maxLength: 255
+          description: Test type.
+        allergen:
+          type: string
+          maxLength: 255
+          description: Allergen.
+        result:
+          type: string
+          maxLength: 255
+          description: Result.
+        sortOrder:
+          type: integer
+          format: int32
+          description: Sort order.
     AssessmentTestingResults:
       type: object
       properties:
@@ -4963,6 +6081,101 @@ components:
       - patchTestsDone
       description: 'Testing results section: which allergy tests have been performed. One-to-one child
         of assessment.'
+    AssessmentTestingResultsCreate:
+      type: object
+      description: Writable fields to create or replace a AssessmentTestingResults (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        assessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        skinPrickTestsDone:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Skin prick tests done. One of: yes, no.'
+        specificIgeDone:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Specific ige done. One of: yes, no.'
+        componentResolvedDiagnosticsDone:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Component resolved diagnostics done. One of: yes, no.'
+        challengeTestsDone:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Challenge tests done. One of: yes, no.'
+        patchTestsDone:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Patch tests done. One of: yes, no.'
+      required:
+      - assessmentId
+      - skinPrickTestsDone
+      - specificIgeDone
+      - componentResolvedDiagnosticsDone
+      - challengeTestsDone
+      - patchTestsDone
+    AssessmentTestingResultsPatch:
+      type: object
+      description: Partial merge-patch fields for a AssessmentTestingResults (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        assessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        skinPrickTestsDone:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Skin prick tests done. One of: yes, no.'
+        specificIgeDone:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Specific ige done. One of: yes, no.'
+        componentResolvedDiagnosticsDone:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Component resolved diagnostics done. One of: yes, no.'
+        challengeTestsDone:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Challenge tests done. One of: yes, no.'
+        patchTestsDone:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Patch tests done. One of: yes, no.'
     Clinician:
       type: object
       properties:
@@ -5046,6 +6259,141 @@ components:
       - registrationBody
       - registrationNumber
       description: Clinician
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - anaesthetist
+          - surgeon
+          - preop-nurse
+          - perioperative-physician
+          - geriatrician
+          - pharmacist
+          - other
+          - ''
+          description: Clinician role.
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: Clinician registration body.
+        registrationNumber:
+          type: string
+          description: Clinician registration number.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - anaesthetist
+          - surgeon
+          - preop-nurse
+          - perioperative-physician
+          - geriatrician
+          - pharmacist
+          - other
+          - ''
+          description: Clinician role.
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: Clinician registration body.
+        registrationNumber:
+          type: string
+          description: Clinician registration number.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
     Grade:
       type: object
       properties:
@@ -5090,6 +6438,63 @@ components:
       - allergyBurdenScore
       - gradedAt
       description: Computed allergy severity grading result. One-to-one child of assessment.
+    GradeCreate:
+      type: object
+      description: Writable fields to create or replace a Grade (server-managed id, created_at, and updated_at
+        omitted).
+      properties:
+        assessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        severityLevel:
+          type: string
+          enum:
+          - mild
+          - moderate
+          - severe
+          - ''
+          description: 'Overall severity classification: mild, moderate, or severe. Empty while an answer
+            it needs is missing.'
+        allergyBurdenScore:
+          type: integer
+          format: int32
+          description: Weighted allergy burden score across all allergen categories.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the grading was computed.
+      required:
+      - assessmentId
+      - severityLevel
+      - allergyBurdenScore
+      - gradedAt
+    GradePatch:
+      type: object
+      description: Partial merge-patch fields for a Grade (omitted fields keep their stored values; explicit
+        null clears nullable fields).
+      properties:
+        assessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        severityLevel:
+          type: string
+          enum:
+          - mild
+          - moderate
+          - severe
+          - ''
+          description: 'Overall severity classification: mild, moderate, or severe. Empty while an answer
+            it needs is missing.'
+        allergyBurdenScore:
+          type: integer
+          format: int32
+          description: Weighted allergy burden score across all allergen categories.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the grading was computed.
     GradingAdditionalFlag:
       type: object
       properties:
@@ -5136,6 +6541,66 @@ components:
       - message
       - priority
       description: Additional safety-critical flags detected during allergy assessment grading.
+    GradingAdditionalFlagCreate:
+      type: object
+      description: Writable fields to create or replace a GradingAdditionalFlag (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        gradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the grade table.
+        flagId:
+          type: string
+          maxLength: 30
+          description: Identifier of the flag (e.g. FLAG-ANAPH-001, FLAG-LATEX-001).
+        category:
+          type: string
+          maxLength: 100
+          description: Category of the flag (e.g. Anaphylaxis, Drug Allergy, Environmental).
+        message:
+          type: string
+          description: Message.
+        priority:
+          type: string
+          enum:
+          - high
+          - medium
+          - low
+          description: 'Priority level: high, medium, or low.'
+      required:
+      - gradeId
+      - flagId
+      - category
+      - message
+      - priority
+    GradingAdditionalFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a GradingAdditionalFlag (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        gradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the grade table.
+        flagId:
+          type: string
+          maxLength: 30
+          description: Identifier of the flag (e.g. FLAG-ANAPH-001, FLAG-LATEX-001).
+        category:
+          type: string
+          maxLength: 100
+          description: Category of the flag (e.g. Anaphylaxis, Drug Allergy, Environmental).
+        message:
+          type: string
+          description: Message.
+        priority:
+          type: string
+          enum:
+          - high
+          - medium
+          - low
+          description: 'Priority level: high, medium, or low.'
     GradingFiredRule:
       type: object
       properties:
@@ -5183,6 +6648,68 @@ components:
       - description
       - severityLevel
       description: Individual allergy severity classification rules that evaluated to true during grading.
+    GradingFiredRuleCreate:
+      type: object
+      description: Writable fields to create or replace a GradingFiredRule (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        gradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the grade table.
+        ruleId:
+          type: string
+          maxLength: 20
+          description: Identifier of the rule that fired (e.g. AN-001, DA-002).
+        category:
+          type: string
+          maxLength: 100
+          description: Category of the rule (e.g. Anaphylaxis, Drug Allergy, Environmental).
+        description:
+          type: string
+          description: Description.
+        severityLevel:
+          type: string
+          enum:
+          - mild
+          - moderate
+          - severe
+          - ''
+          description: 'Severity level contributed by this rule: mild, moderate, or severe.'
+      required:
+      - gradeId
+      - ruleId
+      - category
+      - description
+      - severityLevel
+    GradingFiredRulePatch:
+      type: object
+      description: Partial merge-patch fields for a GradingFiredRule (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        gradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the grade table.
+        ruleId:
+          type: string
+          maxLength: 20
+          description: Identifier of the rule that fired (e.g. AN-001, DA-002).
+        category:
+          type: string
+          maxLength: 100
+          description: Category of the rule (e.g. Anaphylaxis, Drug Allergy, Environmental).
+        description:
+          type: string
+          description: Description.
+        severityLevel:
+          type: string
+          enum:
+          - mild
+          - moderate
+          - severe
+          - ''
+          description: 'Severity level contributed by this rule: mild, moderate, or severe.'
     Patient:
       type: object
       properties:
@@ -5286,6 +6813,182 @@ components:
       - familyName
       - birthDate
       description: Patient
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        givenName:
+          type: string
+          maxLength: 255
+          description: Given name or names. Blank if not recorded, or if the person has only one name.
+        familyName:
+          type: string
+          maxLength: 255
+          description: Family name, or the whole name if the person has only one name.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        waistAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio
+            (WHR).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating waist-height ratio (WHR).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight as kg.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement.
+        waistHeightRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist-height ratio (WHR) measurement.
+        vo2Max:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: VO2 max measurement.
+      required:
+      - givenName
+      - familyName
+      - birthDate
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        givenName:
+          type: string
+          maxLength: 255
+          description: Given name or names. Blank if not recorded, or if the person has only one name.
+        familyName:
+          type: string
+          maxLength: 255
+          description: Family name, or the whole name if the person has only one name.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        waistAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio
+            (WHR).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating waist-height ratio (WHR).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight as kg.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement.
+        waistHeightRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist-height ratio (WHR) measurement.
+        vo2Max:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: VO2 max measurement.
     Problem:
       type: object
       description: RFC 9457 problem details

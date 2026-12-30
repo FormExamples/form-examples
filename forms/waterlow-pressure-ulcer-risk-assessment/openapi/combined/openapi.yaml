@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -352,7 +352,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -436,7 +436,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -483,7 +483,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -610,7 +610,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/WaterlowPressureUlcerRiskAssessmentGradeFlag'
+              $ref: '#/components/schemas/WaterlowPressureUlcerRiskAssessmentGradeFlagCreate'
       responses:
         '200':
           description: The newly created WaterlowPressureUlcerRiskAssessmentGradeFlag
@@ -694,7 +694,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/WaterlowPressureUlcerRiskAssessmentGradeFlag'
+              $ref: '#/components/schemas/WaterlowPressureUlcerRiskAssessmentGradeFlagPatch'
       responses:
         '200':
           description: The updated WaterlowPressureUlcerRiskAssessmentGradeFlag
@@ -741,7 +741,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/WaterlowPressureUlcerRiskAssessmentGradeFlag'
+              $ref: '#/components/schemas/WaterlowPressureUlcerRiskAssessmentGradeFlagCreate'
       responses:
         '200':
           description: The updated WaterlowPressureUlcerRiskAssessmentGradeFlag
@@ -868,7 +868,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/WaterlowPressureUlcerRiskAssessmentGradeRule'
+              $ref: '#/components/schemas/WaterlowPressureUlcerRiskAssessmentGradeRuleCreate'
       responses:
         '200':
           description: The newly created WaterlowPressureUlcerRiskAssessmentGradeRule
@@ -952,7 +952,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/WaterlowPressureUlcerRiskAssessmentGradeRule'
+              $ref: '#/components/schemas/WaterlowPressureUlcerRiskAssessmentGradeRulePatch'
       responses:
         '200':
           description: The updated WaterlowPressureUlcerRiskAssessmentGradeRule
@@ -999,7 +999,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/WaterlowPressureUlcerRiskAssessmentGradeRule'
+              $ref: '#/components/schemas/WaterlowPressureUlcerRiskAssessmentGradeRuleCreate'
       responses:
         '200':
           description: The updated WaterlowPressureUlcerRiskAssessmentGradeRule
@@ -1126,7 +1126,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/WaterlowPressureUlcerRiskAssessmentGrade'
+              $ref: '#/components/schemas/WaterlowPressureUlcerRiskAssessmentGradeCreate'
       responses:
         '200':
           description: The newly created WaterlowPressureUlcerRiskAssessmentGrade
@@ -1210,7 +1210,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/WaterlowPressureUlcerRiskAssessmentGrade'
+              $ref: '#/components/schemas/WaterlowPressureUlcerRiskAssessmentGradePatch'
       responses:
         '200':
           description: The updated WaterlowPressureUlcerRiskAssessmentGrade
@@ -1257,7 +1257,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/WaterlowPressureUlcerRiskAssessmentGrade'
+              $ref: '#/components/schemas/WaterlowPressureUlcerRiskAssessmentGradeCreate'
       responses:
         '200':
           description: The updated WaterlowPressureUlcerRiskAssessmentGrade
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/WaterlowPressureUlcerRiskAssessment'
+              $ref: '#/components/schemas/WaterlowPressureUlcerRiskAssessmentCreate'
       responses:
         '200':
           description: The newly created WaterlowPressureUlcerRiskAssessment
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/WaterlowPressureUlcerRiskAssessment'
+              $ref: '#/components/schemas/WaterlowPressureUlcerRiskAssessmentPatch'
       responses:
         '200':
           description: The updated WaterlowPressureUlcerRiskAssessment
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/WaterlowPressureUlcerRiskAssessment'
+              $ref: '#/components/schemas/WaterlowPressureUlcerRiskAssessmentCreate'
       responses:
         '200':
           description: The updated WaterlowPressureUlcerRiskAssessment
@@ -1654,6 +1654,125 @@ components:
       - registrationBody
       - registrationNumber
       description: Clinician identifying information for the assessing clinician.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Clinician full name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - registered-nurse
+          - healthcare-assistant
+          - tissue-viability
+          - other
+          - ''
+          description: 'Primary clinical role: registered-nurse, healthcare-assistant, tissue-viability,
+            or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Clinician full name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - registered-nurse
+          - healthcare-assistant
+          - tissue-viability
+          - other
+          - ''
+          description: 'Primary clinical role: registered-nurse, healthcare-assistant, tissue-viability,
+            or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
     Patient:
       type: object
       properties:
@@ -1754,6 +1873,173 @@ components:
       - allergiesSummary
       description: Patient demographic information used by the Waterlow pressure ulcer risk assessment
         record.
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
+      required:
+      - name
+      - birthDate
+      - sex
+      - allergiesSummary
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
     Problem:
       type: object
       description: RFC 9457 problem details
@@ -1987,6 +2273,195 @@ components:
       description: 'Main Waterlow pressure ulcer risk assessment record: assessment context, patient identification,
         the five weighted core category inputs, the four special-risk group inputs, and the existing-pressure-damage
         flag.'
+    WaterlowPressureUlcerRiskAssessmentCreate:
+      type: object
+      description: Writable fields to create or replace a WaterlowPressureUlcerRiskAssessment (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being assessed (delete restricted).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the assessing clinician (optional; delete restricted).
+        nurseName:
+          type: string
+          maxLength: 255
+          description: Name of the assessing nurse as recorded on the assessment.
+        nurseRole:
+          type: string
+          enum:
+          - registered-nurse
+          - healthcare-assistant
+          - tissue-viability
+          - other
+          - ''
+          description: 'Role of the assessing nurse: registered-nurse, healthcare-assistant, tissue-viability,
+            or other.'
+        assessedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the assessment was performed.
+        careSetting:
+          type: string
+          enum:
+          - acute-ward
+          - community
+          - care-home
+          - hospice
+          - other
+          - ''
+          description: 'Care setting: acute-ward, community, care-home, hospice, or other.'
+        assessmentReason:
+          type: string
+          enum:
+          - admission
+          - routine
+          - change-in-condition
+          - ''
+          description: 'Reason the assessment was performed: admission, routine, or change-in-condition.'
+        patientIdentifier:
+          type: string
+          maxLength: 100
+          description: Local patient identifier as recorded on the assessment.
+        ageBand:
+          type: string
+          enum:
+          - 14-49
+          - 50-64
+          - 65-74
+          - 75-80
+          - 81-plus
+          - ''
+          description: 'Adult age band scoring the age category: 14-49, 50-64, 65-74, 75-80, or 81-plus.'
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - ''
+          description: 'Patient sex scoring the sex category: female or male.'
+        buildWeightForHeight:
+          type: string
+          enum:
+          - average
+          - above-average
+          - obese
+          - below-average
+          - ''
+          description: 'Core category — build / weight for height (BMI proxy): average, above-average,
+            obese, or below-average.'
+        skinType:
+          type: string
+          maxLength: 100
+          description: 'Core category — skin type / visual risk area: healthy, tissue-paper, dry, oedematous,
+            clammy-pyrexial, discoloured, or broken. Several can apply, as a comma-separated list.'
+        continence:
+          type: string
+          enum:
+          - complete-catheterised
+          - incontinent-urine
+          - incontinent-faeces
+          - doubly-incontinent
+          - ''
+          description: 'Core category — continence: complete-catheterised, incontinent-urine, incontinent-faeces,
+            or doubly-incontinent.'
+        mobility:
+          type: string
+          maxLength: 100
+          description: 'Core category — mobility: fully-mobile, restless, apathetic, restricted, bedbound,
+            or chairbound. Several can apply, as a comma-separated list.'
+        recentWeightLoss:
+          type: string
+          enum:
+          - 'no'
+          - 'yes'
+          - unsure
+          - ''
+          description: 'Malnutrition screening: recent weight loss (no, yes, or unsure).'
+        weightLossAmount:
+          type: string
+          enum:
+          - 0-5-to-5-kg
+          - 5-to-10-kg
+          - 10-to-15-kg
+          - over-15-kg
+          - unsure
+          - ''
+          description: 'Malnutrition screening: amount of weight lost (0-5-to-5-kg is 0.5 to 5 kg).'
+        eatingPoorly:
+          type: string
+          enum:
+          - 'no'
+          - 'yes'
+          - ''
+          description: 'Malnutrition screening: eating poorly or lack of appetite (no or yes).'
+        tissueMalnutrition:
+          type: string
+          maxLength: 150
+          description: 'Special-risk group — tissue malnutrition: none, smoking, anaemia, peripheral-vascular-disease,
+            single-organ-failure, multiple-organ-failure, or terminal-cachexia. Several can apply, as
+            a comma-separated list.'
+        neurologicalDeficit:
+          type: string
+          enum:
+          - none
+          - mild
+          - moderate
+          - severe
+          - ''
+          description: 'Special-risk group — neurological deficit: none, mild, moderate, or severe.'
+        majorSurgeryTrauma:
+          type: string
+          maxLength: 100
+          description: 'Special-risk group — major surgery or trauma: none, orthopaedic-spinal, on-table-over-2h,
+            or on-table-over-6h. Several can apply, as a comma-separated list.'
+        medication:
+          type: string
+          enum:
+          - none
+          - high-dose-steroids-cytotoxics-anti-inflammatory
+          - ''
+          description: 'Special-risk group — medication: none, or high-dose-steroids-cytotoxics-anti-inflammatory.'
+        existingPressureDamage:
+          type: string
+          enum:
+          - 'no'
+          - 'yes'
+          - ''
+          description: 'Whether existing pressure damage is present: no or yes. Drives an existing-pressure-damage
+            flag.'
+        clinicalNote:
+          type: string
+          description: Free-text clinical note recorded with the assessment.
+      required:
+      - patientId
+      - nurseName
+      - nurseRole
+      - careSetting
+      - assessmentReason
+      - patientIdentifier
+      - ageBand
+      - sex
+      - buildWeightForHeight
+      - skinType
+      - continence
+      - mobility
+      - recentWeightLoss
+      - weightLossAmount
+      - eatingPoorly
+      - tissueMalnutrition
+      - neurologicalDeficit
+      - majorSurgeryTrauma
+      - medication
+      - existingPressureDamage
+      - clinicalNote
     WaterlowPressureUlcerRiskAssessmentGrade:
       type: object
       properties:
@@ -2106,6 +2581,111 @@ components:
       - gradedAt
       description: 'Computed Waterlow grading result: per-category points, summed Waterlow total, derived
         risk band, and recommended prevention actions.'
+    WaterlowPressureUlcerRiskAssessmentGradeCreate:
+      type: object
+      description: Writable fields to create or replace a WaterlowPressureUlcerRiskAssessmentGrade (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        waterlowPressureUlcerRiskAssessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        buildPoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points contributed by the build / weight for height category.
+        skinPoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points contributed by the skin type category.
+        sexPoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points contributed by the sex sub-category of the sex-and-age category.
+        agePoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points contributed by the age sub-category of the sex-and-age category.
+        continencePoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points contributed by the continence category.
+        mobilityPoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points contributed by the mobility category.
+        nutritionPoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points contributed by malnutrition screening.
+        tissueMalnutritionPoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points contributed by the tissue malnutrition special-risk group.
+        neurologicalDeficitPoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points contributed by the neurological deficit special-risk group.
+        majorSurgeryTraumaPoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points contributed by the major surgery or trauma special-risk group.
+        medicationPoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points contributed by the medication special-risk group.
+        totalScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Summed Waterlow score across all core categories and special-risk groups (higher
+            means higher risk).
+        riskBand:
+          type: string
+          enum:
+          - low
+          - at-risk
+          - high
+          - very-high
+          - ''
+          description: 'Derived risk band: low (< 10), at-risk (10-14), high (15-19), or very-high (>=
+            20). Empty while an answer it needs is missing.'
+        preventionActions:
+          type: string
+          description: Recommended prevention actions (support surface, repositioning, skin care) for
+            the derived band.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+      required:
+      - waterlowPressureUlcerRiskAssessmentId
+      - riskBand
+      - preventionActions
+      - gradedAt
     WaterlowPressureUlcerRiskAssessmentGradeFlag:
       type: object
       properties:
@@ -2168,6 +2748,195 @@ components:
       - suggestedAction
       description: Red-flag issues that fire independently of the total score, with priority and a suggested
         action for the clinical team.
+    WaterlowPressureUlcerRiskAssessmentGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a WaterlowPressureUlcerRiskAssessmentGradeFlag
+        (server-managed id, created_at, and updated_at omitted).
+      properties:
+        waterlowPressureUlcerRiskAssessmentGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-VERY-HIGH-RISK-001).
+        category:
+          type: string
+          enum:
+          - very-high-risk
+          - high-risk
+          - at-risk
+          - existing-pressure-damage
+          - multiple-special-risks
+          - incomplete
+          - other
+          - ''
+          description: Flag category (see CHECK constraint for enumeration).
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "institute high-specification dynamic support surface").
+      required:
+      - waterlowPressureUlcerRiskAssessmentGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    WaterlowPressureUlcerRiskAssessmentGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a WaterlowPressureUlcerRiskAssessmentGradeFlag (omitted
+        fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        waterlowPressureUlcerRiskAssessmentGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-VERY-HIGH-RISK-001).
+        category:
+          type: string
+          enum:
+          - very-high-risk
+          - high-risk
+          - at-risk
+          - existing-pressure-damage
+          - multiple-special-risks
+          - incomplete
+          - other
+          - ''
+          description: Flag category (see CHECK constraint for enumeration).
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "institute high-specification dynamic support surface").
+    WaterlowPressureUlcerRiskAssessmentGradePatch:
+      type: object
+      description: Partial merge-patch fields for a WaterlowPressureUlcerRiskAssessmentGrade (omitted
+        fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        waterlowPressureUlcerRiskAssessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        buildPoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points contributed by the build / weight for height category.
+        skinPoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points contributed by the skin type category.
+        sexPoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points contributed by the sex sub-category of the sex-and-age category.
+        agePoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points contributed by the age sub-category of the sex-and-age category.
+        continencePoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points contributed by the continence category.
+        mobilityPoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points contributed by the mobility category.
+        nutritionPoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points contributed by malnutrition screening.
+        tissueMalnutritionPoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points contributed by the tissue malnutrition special-risk group.
+        neurologicalDeficitPoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points contributed by the neurological deficit special-risk group.
+        majorSurgeryTraumaPoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points contributed by the major surgery or trauma special-risk group.
+        medicationPoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points contributed by the medication special-risk group.
+        totalScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Summed Waterlow score across all core categories and special-risk groups (higher
+            means higher risk).
+        riskBand:
+          type: string
+          enum:
+          - low
+          - at-risk
+          - high
+          - very-high
+          - ''
+          description: 'Derived risk band: low (< 10), at-risk (10-14), high (15-19), or very-high (>=
+            20). Empty while an answer it needs is missing.'
+        preventionActions:
+          type: string
+          description: Recommended prevention actions (support surface, repositioning, skin care) for
+            the derived band.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
     WaterlowPressureUlcerRiskAssessmentGradeRule:
       type: object
       properties:
@@ -2232,3 +3001,264 @@ components:
       - description
       description: 'Audit trail of every grading rule that fired during Waterlow computation: category,
         points contributed, label, and description.'
+    WaterlowPressureUlcerRiskAssessmentGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a WaterlowPressureUlcerRiskAssessmentGradeRule
+        (server-managed id, created_at, and updated_at omitted).
+      properties:
+        waterlowPressureUlcerRiskAssessmentGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-MOBILITY-BEDBOUND-01).
+        category:
+          type: string
+          enum:
+          - build
+          - skin
+          - sex
+          - age
+          - continence
+          - mobility
+          - tissue-malnutrition
+          - neurological-deficit
+          - major-surgery-trauma
+          - medication
+          - band
+          - nutrition
+          description: 'Scored category the rule belongs to: build, skin, sex, age, continence, mobility,
+            tissue-malnutrition, neurological-deficit, major-surgery-trauma, medication, band, or nutrition.'
+        points:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points contributed by this rule for its category.
+        label:
+          type: string
+          maxLength: 100
+          description: Human-readable label of the selected option that contributed the points.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - waterlowPressureUlcerRiskAssessmentGradeId
+      - ruleId
+      - category
+      - label
+      - description
+    WaterlowPressureUlcerRiskAssessmentGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a WaterlowPressureUlcerRiskAssessmentGradeRule (omitted
+        fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        waterlowPressureUlcerRiskAssessmentGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-MOBILITY-BEDBOUND-01).
+        category:
+          type: string
+          enum:
+          - build
+          - skin
+          - sex
+          - age
+          - continence
+          - mobility
+          - tissue-malnutrition
+          - neurological-deficit
+          - major-surgery-trauma
+          - medication
+          - band
+          - nutrition
+          description: 'Scored category the rule belongs to: build, skin, sex, age, continence, mobility,
+            tissue-malnutrition, neurological-deficit, major-surgery-trauma, medication, band, or nutrition.'
+        points:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points contributed by this rule for its category.
+        label:
+          type: string
+          maxLength: 100
+          description: Human-readable label of the selected option that contributed the points.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    WaterlowPressureUlcerRiskAssessmentPatch:
+      type: object
+      description: Partial merge-patch fields for a WaterlowPressureUlcerRiskAssessment (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being assessed (delete restricted).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the assessing clinician (optional; delete restricted).
+        nurseName:
+          type: string
+          maxLength: 255
+          description: Name of the assessing nurse as recorded on the assessment.
+        nurseRole:
+          type: string
+          enum:
+          - registered-nurse
+          - healthcare-assistant
+          - tissue-viability
+          - other
+          - ''
+          description: 'Role of the assessing nurse: registered-nurse, healthcare-assistant, tissue-viability,
+            or other.'
+        assessedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the assessment was performed.
+        careSetting:
+          type: string
+          enum:
+          - acute-ward
+          - community
+          - care-home
+          - hospice
+          - other
+          - ''
+          description: 'Care setting: acute-ward, community, care-home, hospice, or other.'
+        assessmentReason:
+          type: string
+          enum:
+          - admission
+          - routine
+          - change-in-condition
+          - ''
+          description: 'Reason the assessment was performed: admission, routine, or change-in-condition.'
+        patientIdentifier:
+          type: string
+          maxLength: 100
+          description: Local patient identifier as recorded on the assessment.
+        ageBand:
+          type: string
+          enum:
+          - 14-49
+          - 50-64
+          - 65-74
+          - 75-80
+          - 81-plus
+          - ''
+          description: 'Adult age band scoring the age category: 14-49, 50-64, 65-74, 75-80, or 81-plus.'
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - ''
+          description: 'Patient sex scoring the sex category: female or male.'
+        buildWeightForHeight:
+          type: string
+          enum:
+          - average
+          - above-average
+          - obese
+          - below-average
+          - ''
+          description: 'Core category — build / weight for height (BMI proxy): average, above-average,
+            obese, or below-average.'
+        skinType:
+          type: string
+          maxLength: 100
+          description: 'Core category — skin type / visual risk area: healthy, tissue-paper, dry, oedematous,
+            clammy-pyrexial, discoloured, or broken. Several can apply, as a comma-separated list.'
+        continence:
+          type: string
+          enum:
+          - complete-catheterised
+          - incontinent-urine
+          - incontinent-faeces
+          - doubly-incontinent
+          - ''
+          description: 'Core category — continence: complete-catheterised, incontinent-urine, incontinent-faeces,
+            or doubly-incontinent.'
+        mobility:
+          type: string
+          maxLength: 100
+          description: 'Core category — mobility: fully-mobile, restless, apathetic, restricted, bedbound,
+            or chairbound. Several can apply, as a comma-separated list.'
+        recentWeightLoss:
+          type: string
+          enum:
+          - 'no'
+          - 'yes'
+          - unsure
+          - ''
+          description: 'Malnutrition screening: recent weight loss (no, yes, or unsure).'
+        weightLossAmount:
+          type: string
+          enum:
+          - 0-5-to-5-kg
+          - 5-to-10-kg
+          - 10-to-15-kg
+          - over-15-kg
+          - unsure
+          - ''
+          description: 'Malnutrition screening: amount of weight lost (0-5-to-5-kg is 0.5 to 5 kg).'
+        eatingPoorly:
+          type: string
+          enum:
+          - 'no'
+          - 'yes'
+          - ''
+          description: 'Malnutrition screening: eating poorly or lack of appetite (no or yes).'
+        tissueMalnutrition:
+          type: string
+          maxLength: 150
+          description: 'Special-risk group — tissue malnutrition: none, smoking, anaemia, peripheral-vascular-disease,
+            single-organ-failure, multiple-organ-failure, or terminal-cachexia. Several can apply, as
+            a comma-separated list.'
+        neurologicalDeficit:
+          type: string
+          enum:
+          - none
+          - mild
+          - moderate
+          - severe
+          - ''
+          description: 'Special-risk group — neurological deficit: none, mild, moderate, or severe.'
+        majorSurgeryTrauma:
+          type: string
+          maxLength: 100
+          description: 'Special-risk group — major surgery or trauma: none, orthopaedic-spinal, on-table-over-2h,
+            or on-table-over-6h. Several can apply, as a comma-separated list.'
+        medication:
+          type: string
+          enum:
+          - none
+          - high-dose-steroids-cytotoxics-anti-inflammatory
+          - ''
+          description: 'Special-risk group — medication: none, or high-dose-steroids-cytotoxics-anti-inflammatory.'
+        existingPressureDamage:
+          type: string
+          enum:
+          - 'no'
+          - 'yes'
+          - ''
+          description: 'Whether existing pressure damage is present: no or yes. Drives an existing-pressure-damage
+            flag.'
+        clinicalNote:
+          type: string
+          description: Free-text clinical note recorded with the assessment.

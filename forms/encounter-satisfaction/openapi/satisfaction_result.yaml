@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/SatisfactionResult"
+              $ref: "#/components/schemas/SatisfactionResultCreate"
       responses:
         "200":
           description: The newly created SatisfactionResult
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/SatisfactionResult"
+              $ref: "#/components/schemas/SatisfactionResultPatch"
       responses:
         "200":
           description: The updated SatisfactionResult
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/SatisfactionResult"
+              $ref: "#/components/schemas/SatisfactionResultCreate"
       responses:
         "200":
           description: The updated SatisfactionResult
@@ -350,3 +350,78 @@ components:
         - domain_scores
         - scored_at
       description: 1:1 with encounter_satisfaction. Computed ESS score with category and per-domain breakdown.
+    SatisfactionResultCreate:
+      type: object
+      description: Writable fields to create or replace a SatisfactionResult (server-managed id, created_at, and updated_at omitted).
+      properties:
+        encounter_satisfaction_id:
+          type: string
+          format: uuid
+          description: FK to encounter_satisfaction (UNIQUE = 1:1 relationship).
+        composite_score:
+          type: number
+          format: double
+          description: ESS composite score (1.0-5.0). Mean of all answered Likert questions. 0 if no responses.
+        category:
+          type: string
+          enum:
+            - Excellent
+            - Good
+            - Fair
+            - Poor
+            - Very Poor
+            - No responses
+            - ""
+          description: "Satisfaction category: Excellent (4.5-5.0), Good (3.5-4.4), Fair (2.5-3.4), Poor (1.5-2.4), Very Poor (1.0-1.4), No responses."
+        answered_count:
+          type: integer
+          format: int32
+          description: Number of Likert questions answered out of 19 total.
+        domain_scores:
+          type: array
+          description: JSONB array of per-domain score objects. Each object has domain, mean, count, and questions array.
+        scored_at:
+          type: string
+          format: date-time
+          description: Timestamp when the ESS scoring engine produced this result.
+      required:
+        - encounter_satisfaction_id
+        - composite_score
+        - category
+        - answered_count
+        - domain_scores
+        - scored_at
+    SatisfactionResultPatch:
+      type: object
+      description: Partial merge-patch fields for a SatisfactionResult (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        encounter_satisfaction_id:
+          type: string
+          format: uuid
+          description: FK to encounter_satisfaction (UNIQUE = 1:1 relationship).
+        composite_score:
+          type: number
+          format: double
+          description: ESS composite score (1.0-5.0). Mean of all answered Likert questions. 0 if no responses.
+        category:
+          type: string
+          enum:
+            - Excellent
+            - Good
+            - Fair
+            - Poor
+            - Very Poor
+            - No responses
+            - ""
+          description: "Satisfaction category: Excellent (4.5-5.0), Good (3.5-4.4), Fair (2.5-3.4), Poor (1.5-2.4), Very Poor (1.0-1.4), No responses."
+        answered_count:
+          type: integer
+          format: int32
+          description: Number of Likert questions answered out of 19 total.
+        domain_scores:
+          type: array
+          description: JSONB array of per-domain score objects. Each object has domain, mean, count, and questions array.
+        scored_at:
+          type: string
+          format: date-time
+          description: Timestamp when the ESS scoring engine produced this result.

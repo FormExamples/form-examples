@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AllergySkinTestRequest"
+              $ref: "#/components/schemas/AllergySkinTestRequestCreate"
       responses:
         "200":
           description: The newly created AllergySkinTestRequest
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AllergySkinTestRequest"
+              $ref: "#/components/schemas/AllergySkinTestRequestPatch"
       responses:
         "200":
           description: The updated AllergySkinTestRequest
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AllergySkinTestRequest"
+              $ref: "#/components/schemas/AllergySkinTestRequestCreate"
       responses:
         "200":
           description: The updated AllergySkinTestRequest
@@ -461,3 +461,282 @@ components:
         - requester_contact
         - notes
       description: Allergy skin test request (referral) for skin-prick, intradermal, patch, specific-IgE blood, or drug-provocation testing. Captures the requested test type, allergen panels, the clinical indication and question, antihistamine / beta-blocker / skin-disease validity-and-safety history, and triage urgency.
+    AllergySkinTestRequestCreate:
+      type: object
+      description: Writable fields to create or replace a AllergySkinTestRequest (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - vetted
+            - scheduled
+            - rejected
+            - ""
+          description: "Request lifecycle status: draft, submitted, vetted, scheduled, rejected."
+        site_name:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+            - outpatient
+            - inpatient
+            - community
+            - emergency
+            - ""
+          description: "Care setting: outpatient, inpatient, community, emergency."
+        referral_date:
+          type: [string, 'null']
+          format: date
+          description: Date the referral was made.
+        requested_by_date:
+          type: [string, 'null']
+          format: date
+          description: Date by which the test is requested to be performed.
+        test_type:
+          type: string
+          enum:
+            - skin-prick-test
+            - intradermal-test
+            - patch-test
+            - specific-ige-blood
+            - drug-provocation-challenge
+            - other
+            - ""
+          description: "Requested test type: skin-prick-test, intradermal-test, patch-test, specific-ige-blood, drug-provocation-challenge, other."
+        allergen_aeroallergens:
+          type: boolean
+          description: Whether aeroallergen testing is requested (pollens, house dust mite, animal dander, moulds).
+        allergen_food:
+          type: boolean
+          description: Whether food allergen testing is requested.
+        allergen_drug:
+          type: boolean
+          description: Whether drug allergen testing is requested.
+        allergen_venom:
+          type: boolean
+          description: Whether insect venom allergen testing is requested.
+        allergen_latex:
+          type: boolean
+          description: Whether latex allergen testing is requested.
+        allergen_contact:
+          type: boolean
+          description: Whether contact-allergen patch testing is requested.
+        primary_indication:
+          type: string
+          enum:
+            - suspected-food-allergy
+            - suspected-drug-allergy
+            - rhinitis-asthma
+            - anaphylaxis-investigation
+            - venom-allergy
+            - contact-dermatitis
+            - urticaria
+            - other
+            - ""
+          description: Primary clinical indication, used for appropriateness scoring.
+        clinical_question:
+          type: string
+          maxLength: 1000
+          description: Specific clinical question the test should answer (highest-value field).
+        clinical_details:
+          type: string
+          maxLength: 1000
+          description: "Relevant clinical details: history, reaction description, timing, suspected triggers."
+        previous_anaphylaxis:
+          type: boolean
+          description: Whether the patient has a history of anaphylaxis (resuscitation-readiness flag).
+        on_antihistamines:
+          type: boolean
+          description: Whether the patient is currently taking antihistamines (invalidates skin-prick / intradermal tests).
+        on_beta_blocker:
+          type: boolean
+          description: Whether the patient is taking a beta-blocker (impairs adrenaline response in anaphylaxis).
+        current_skin_disease:
+          type: boolean
+          description: Whether the patient has active skin disease at the test site (e.g. eczema, dermographism).
+        screen_complete:
+          type: boolean
+          description: Every question behind the validity and safety band was asked; unticked ones do not apply.
+        urgency:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - ""
+          description: "Requested triage urgency: routine, urgent."
+        supervising_consultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requester_contact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.
+      required:
+        - patient_id
+        - clinician_id
+        - status
+        - site_name
+        - setting
+        - test_type
+        - allergen_aeroallergens
+        - allergen_food
+        - allergen_drug
+        - allergen_venom
+        - allergen_latex
+        - allergen_contact
+        - primary_indication
+        - clinical_question
+        - clinical_details
+        - previous_anaphylaxis
+        - on_antihistamines
+        - on_beta_blocker
+        - current_skin_disease
+        - screen_complete
+        - urgency
+        - supervising_consultant
+        - requester_contact
+        - notes
+    AllergySkinTestRequestPatch:
+      type: object
+      description: Partial merge-patch fields for a AllergySkinTestRequest (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - vetted
+            - scheduled
+            - rejected
+            - ""
+          description: "Request lifecycle status: draft, submitted, vetted, scheduled, rejected."
+        site_name:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+            - outpatient
+            - inpatient
+            - community
+            - emergency
+            - ""
+          description: "Care setting: outpatient, inpatient, community, emergency."
+        referral_date:
+          type: [string, 'null']
+          format: date
+          description: Date the referral was made.
+        requested_by_date:
+          type: [string, 'null']
+          format: date
+          description: Date by which the test is requested to be performed.
+        test_type:
+          type: string
+          enum:
+            - skin-prick-test
+            - intradermal-test
+            - patch-test
+            - specific-ige-blood
+            - drug-provocation-challenge
+            - other
+            - ""
+          description: "Requested test type: skin-prick-test, intradermal-test, patch-test, specific-ige-blood, drug-provocation-challenge, other."
+        allergen_aeroallergens:
+          type: boolean
+          description: Whether aeroallergen testing is requested (pollens, house dust mite, animal dander, moulds).
+        allergen_food:
+          type: boolean
+          description: Whether food allergen testing is requested.
+        allergen_drug:
+          type: boolean
+          description: Whether drug allergen testing is requested.
+        allergen_venom:
+          type: boolean
+          description: Whether insect venom allergen testing is requested.
+        allergen_latex:
+          type: boolean
+          description: Whether latex allergen testing is requested.
+        allergen_contact:
+          type: boolean
+          description: Whether contact-allergen patch testing is requested.
+        primary_indication:
+          type: string
+          enum:
+            - suspected-food-allergy
+            - suspected-drug-allergy
+            - rhinitis-asthma
+            - anaphylaxis-investigation
+            - venom-allergy
+            - contact-dermatitis
+            - urticaria
+            - other
+            - ""
+          description: Primary clinical indication, used for appropriateness scoring.
+        clinical_question:
+          type: string
+          maxLength: 1000
+          description: Specific clinical question the test should answer (highest-value field).
+        clinical_details:
+          type: string
+          maxLength: 1000
+          description: "Relevant clinical details: history, reaction description, timing, suspected triggers."
+        previous_anaphylaxis:
+          type: boolean
+          description: Whether the patient has a history of anaphylaxis (resuscitation-readiness flag).
+        on_antihistamines:
+          type: boolean
+          description: Whether the patient is currently taking antihistamines (invalidates skin-prick / intradermal tests).
+        on_beta_blocker:
+          type: boolean
+          description: Whether the patient is taking a beta-blocker (impairs adrenaline response in anaphylaxis).
+        current_skin_disease:
+          type: boolean
+          description: Whether the patient has active skin disease at the test site (e.g. eczema, dermographism).
+        screen_complete:
+          type: boolean
+          description: Every question behind the validity and safety band was asked; unticked ones do not apply.
+        urgency:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - ""
+          description: "Requested triage urgency: routine, urgent."
+        supervising_consultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requester_contact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.

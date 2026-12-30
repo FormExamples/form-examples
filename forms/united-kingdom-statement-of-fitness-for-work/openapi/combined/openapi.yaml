@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalPractice'
+              $ref: '#/components/schemas/MedicalPracticeCreate'
       responses:
         '200':
           description: The newly created MedicalPractice
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalPractice'
+              $ref: '#/components/schemas/MedicalPracticePatch'
       responses:
         '200':
           description: The updated MedicalPractice
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalPractice'
+              $ref: '#/components/schemas/MedicalPracticeCreate'
       responses:
         '200':
           description: The updated MedicalPractice
@@ -610,7 +610,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -694,7 +694,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -741,7 +741,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -868,7 +868,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomStatementOfFitnessForWorkGradeFlag'
+              $ref: '#/components/schemas/UnitedKingdomStatementOfFitnessForWorkGradeFlagCreate'
       responses:
         '200':
           description: The newly created UnitedKingdomStatementOfFitnessForWorkGradeFlag
@@ -952,7 +952,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomStatementOfFitnessForWorkGradeFlag'
+              $ref: '#/components/schemas/UnitedKingdomStatementOfFitnessForWorkGradeFlagPatch'
       responses:
         '200':
           description: The updated UnitedKingdomStatementOfFitnessForWorkGradeFlag
@@ -999,7 +999,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomStatementOfFitnessForWorkGradeFlag'
+              $ref: '#/components/schemas/UnitedKingdomStatementOfFitnessForWorkGradeFlagCreate'
       responses:
         '200':
           description: The updated UnitedKingdomStatementOfFitnessForWorkGradeFlag
@@ -1126,7 +1126,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomStatementOfFitnessForWorkGradeRule'
+              $ref: '#/components/schemas/UnitedKingdomStatementOfFitnessForWorkGradeRuleCreate'
       responses:
         '200':
           description: The newly created UnitedKingdomStatementOfFitnessForWorkGradeRule
@@ -1210,7 +1210,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomStatementOfFitnessForWorkGradeRule'
+              $ref: '#/components/schemas/UnitedKingdomStatementOfFitnessForWorkGradeRulePatch'
       responses:
         '200':
           description: The updated UnitedKingdomStatementOfFitnessForWorkGradeRule
@@ -1257,7 +1257,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomStatementOfFitnessForWorkGradeRule'
+              $ref: '#/components/schemas/UnitedKingdomStatementOfFitnessForWorkGradeRuleCreate'
       responses:
         '200':
           description: The updated UnitedKingdomStatementOfFitnessForWorkGradeRule
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomStatementOfFitnessForWorkGrade'
+              $ref: '#/components/schemas/UnitedKingdomStatementOfFitnessForWorkGradeCreate'
       responses:
         '200':
           description: The newly created UnitedKingdomStatementOfFitnessForWorkGrade
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomStatementOfFitnessForWorkGrade'
+              $ref: '#/components/schemas/UnitedKingdomStatementOfFitnessForWorkGradePatch'
       responses:
         '200':
           description: The updated UnitedKingdomStatementOfFitnessForWorkGrade
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomStatementOfFitnessForWorkGrade'
+              $ref: '#/components/schemas/UnitedKingdomStatementOfFitnessForWorkGradeCreate'
       responses:
         '200':
           description: The updated UnitedKingdomStatementOfFitnessForWorkGrade
@@ -1642,7 +1642,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomStatementOfFitnessForWork'
+              $ref: '#/components/schemas/UnitedKingdomStatementOfFitnessForWorkCreate'
       responses:
         '200':
           description: The newly created UnitedKingdomStatementOfFitnessForWork
@@ -1726,7 +1726,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomStatementOfFitnessForWork'
+              $ref: '#/components/schemas/UnitedKingdomStatementOfFitnessForWorkPatch'
       responses:
         '200':
           description: The updated UnitedKingdomStatementOfFitnessForWork
@@ -1773,7 +1773,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomStatementOfFitnessForWork'
+              $ref: '#/components/schemas/UnitedKingdomStatementOfFitnessForWorkCreate'
       responses:
         '200':
           description: The updated UnitedKingdomStatementOfFitnessForWork
@@ -1922,6 +1922,144 @@ components:
       - registrationNumber
       - isPrivatePractice
       description: Healthcare professional issuing the fit note (doctor, nurse, OT, pharmacist, or physiotherapist).
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Full name of the issuing clinician (mandatory per DWP policy 3.7).
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address (typically the practice).
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        profession:
+          type: string
+          enum:
+          - doctor
+          - nurse
+          - occupational_therapist
+          - pharmacist
+          - physiotherapist
+          - other
+          - ''
+          description: 'Profession: doctor, nurse, occupational_therapist, pharmacist, physiotherapist,
+            or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Regulator: GMC (doctors), NMC (nurses), HCPC (OTs/physios), GPhC (pharmacists).'
+        registrationNumber:
+          type: string
+          description: Registration number issued by the regulator.
+        isPrivatePractice:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the clinician is operating in private practice (non-NHS).
+      required:
+      - name
+      - profession
+      - registrationBody
+      - registrationNumber
+      - isPrivatePractice
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Full name of the issuing clinician (mandatory per DWP policy 3.7).
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address (typically the practice).
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        profession:
+          type: string
+          enum:
+          - doctor
+          - nurse
+          - occupational_therapist
+          - pharmacist
+          - physiotherapist
+          - other
+          - ''
+          description: 'Profession: doctor, nurse, occupational_therapist, pharmacist, physiotherapist,
+            or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Regulator: GMC (doctors), NMC (nurses), HCPC (OTs/physios), GPhC (pharmacists).'
+        registrationNumber:
+          type: string
+          description: Registration number issued by the regulator.
+        isPrivatePractice:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the clinician is operating in private practice (non-NHS).
     MedicalPractice:
       type: object
       properties:
@@ -1990,6 +2128,112 @@ components:
       - postalAddressAsFullText
       - setting
       description: The medical practice that owns the fit note (mandatory per DWP policy 3.7).
+    MedicalPracticeCreate:
+      type: object
+      description: Writable fields to create or replace a MedicalPractice (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Practice or organisation name as printed on the fit note.
+        postalAddressAsFullText:
+          type: string
+          description: Practice postal address.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 (typically GB).
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Practice postcode.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Practice phone number.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Practice email address.
+        odsCode:
+          type:
+          - string
+          - 'null'
+          description: NHS Organisation Data Service (ODS) code identifying the practice.
+        setting:
+          type: string
+          enum:
+          - primary_care
+          - secondary_care_inpatient
+          - secondary_care_discharge
+          - occupational_health
+          - pharmacy
+          - community_clinic
+          - private_practice
+          - other
+          - ''
+          description: 'Care setting: primary_care, secondary_care_inpatient, secondary_care_discharge,
+            occupational_health, pharmacy, community_clinic, or private_practice.'
+      required:
+      - name
+      - postalAddressAsFullText
+      - setting
+    MedicalPracticePatch:
+      type: object
+      description: Partial merge-patch fields for a MedicalPractice (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Practice or organisation name as printed on the fit note.
+        postalAddressAsFullText:
+          type: string
+          description: Practice postal address.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 (typically GB).
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Practice postcode.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Practice phone number.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Practice email address.
+        odsCode:
+          type:
+          - string
+          - 'null'
+          description: NHS Organisation Data Service (ODS) code identifying the practice.
+        setting:
+          type: string
+          enum:
+          - primary_care
+          - secondary_care_inpatient
+          - secondary_care_discharge
+          - occupational_health
+          - pharmacy
+          - community_clinic
+          - private_practice
+          - other
+          - ''
+          description: 'Care setting: primary_care, secondary_care_inpatient, secondary_care_discharge,
+            occupational_health, pharmacy, community_clinic, or private_practice.'
     Patient:
       type: object
       properties:
@@ -2062,6 +2306,122 @@ components:
       - updatedAt
       - name
       description: Patient who is the subject of the fit note.
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full name as recorded on the fit note.
+        birthDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of birth, optional on Med 3 if NHS number is supplied.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address for digital fit-note delivery.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single block of text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 code (typically GB).
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code for address validation.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        employerName:
+          type:
+          - string
+          - 'null'
+          description: Patient-reported employer name, useful for occupational-health triage.
+        occupation:
+          type:
+          - string
+          - 'null'
+          description: Patient-reported occupation, supports tailoring of workplace adaptations.
+      required:
+      - name
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full name as recorded on the fit note.
+        birthDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of birth, optional on Med 3 if NHS number is supplied.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address for digital fit-note delivery.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single block of text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 code (typically GB).
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code for address validation.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        employerName:
+          type:
+          - string
+          - 'null'
+          description: Patient-reported employer name, useful for occupational-health triage.
+        occupation:
+          type:
+          - string
+          - 'null'
+          description: Patient-reported occupation, supports tailoring of workplace adaptations.
     Problem:
       type: object
       description: RFC 9457 problem details
@@ -2369,6 +2729,270 @@ components:
       - clinicianSignatureSvg
       description: UK Statement of Fitness for Work (Med 3 / fit note). A single assessment record covering
         diagnosis, fitness category, adaptations, period, and follow-up.
+    UnitedKingdomStatementOfFitnessForWorkCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedKingdomStatementOfFitnessForWork (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient who is the subject of the fit note.
+        clinicianId:
+          type: string
+          format: uuid
+          description: Foreign key to the issuing clinician.
+        medicalPracticeId:
+          type: string
+          format: uuid
+          description: Foreign key to the medical practice owning the fit note.
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - issued
+          - duplicate
+          - cancelled
+          description: 'Lifecycle status: draft, submitted, issued, duplicate, or cancelled.'
+        assessmentDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the assessment was performed (Step 3).
+        assessmentMethod:
+          type: string
+          enum:
+          - in_person
+          - video_call
+          - telephone
+          - written_report_from_other_hcp
+          - ''
+          description: 'Assessment modality (DWP policy 3.1): in_person, video_call, telephone, or written_report_from_other_hcp.'
+        generalFitnessConsidered:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the clinician considered fitness for work in general rather than just the
+            current job (DWP policy 5.1).
+        diagnosisText:
+          type: string
+          description: Free-text description of the condition causing the absence (Step 4).
+        diagnosisSnomedCode:
+          type: string
+          maxLength: 20
+          description: Optional SNOMED CT concept identifier from the NHS Digital fit-note refset.
+        diagnosisSnomedDisplay:
+          type: string
+          maxLength: 255
+          description: Optional preferred display name for the SNOMED CT concept.
+        diagnosisCategory:
+          type: string
+          enum:
+          - mental_health
+          - musculoskeletal
+          - respiratory
+          - cardiovascular
+          - neoplasm
+          - infection
+          - injury
+          - pregnancy
+          - neurological
+          - gastrointestinal
+          - endocrine
+          - other
+          - ''
+          description: Coarse diagnosis category used by the grading engine.
+        conditionFirstRecordedDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the condition was first recorded; drives the "first 6 months" rule (DWP policy
+            3.3).
+        isAutomaticDisability:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the condition is automatically classed as a disability (HIV / cancer /
+            MS — Equality Act 2010 s.6).
+        isNonMedical:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Clinician flag that the underlying problem is non-medical and not certifiable (DWP
+            policy 3.6).
+        fitnessForWork:
+          type: string
+          enum:
+          - not_fit
+          - may_be_fit
+          - ''
+          description: 'Fitness category (Step 5): not_fit or may_be_fit. The form cannot say "fit for
+            work" (DWP policy 3.2).'
+        adaptationPhasedReturn:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Adaptation tick box (Step 6): a phased return to work.'
+        adaptationAlteredHours:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Adaptation tick box (Step 6): altered hours.'
+        adaptationAmendedDuties:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Adaptation tick box (Step 6): amended duties.'
+        adaptationWorkplaceAdaptations:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Adaptation tick box (Step 6): workplace adaptations.'
+        comments:
+          type: string
+          description: Free-text advice (Step 7) describing the functional impact of the condition (DWP
+            policy 5.6).
+        periodType:
+          type: string
+          enum:
+          - duration
+          - from_to
+          - ''
+          description: 'Period entry mode (Step 8): duration (e.g. 4 weeks) or from_to (e.g. 2026-05-18
+            to 2026-06-15).'
+        periodDurationValue:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Numeric period duration value when period_type = duration.
+        periodDurationUnit:
+          type: string
+          enum:
+          - days
+          - weeks
+          - months
+          - ''
+          description: 'Period duration unit when period_type = duration: days, weeks, or months.'
+        periodFrom:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Period start date when period_type = from_to.
+        periodTo:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Period end date when period_type = from_to.
+        willAssessAgain:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the clinician intends to reassess at the end of the period (Step 9).
+        plannedReviewDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Planned date for the follow-up assessment.
+        issuedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp when the fit note was issued to the patient.
+        issuedVia:
+          type: string
+          enum:
+          - digital
+          - printed_computer_generated
+          - printed_handwritten
+          - ''
+          description: 'Delivery channel: digital, printed_computer_generated, or printed_handwritten.'
+        issueSetting:
+          type: string
+          enum:
+          - primary_care
+          - secondary_care_discharge
+          - occupational_health
+          - pharmacy
+          - community
+          - ''
+          description: Care setting in which the fit note was issued.
+        isDuplicateOf:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: If this is a duplicate (DWP policy 3.7 — only if the original was lost), points
+            to the original fit note.
+        safeguardingConcern:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the clinician flagged a safeguarding concern during the assessment.
+        safeguardingNotes:
+          type: string
+          description: Free-text notes describing the safeguarding concern (not printed on the fit note).
+        clinicianSignatureSvg:
+          type: string
+          description: Electronic signature captured as SVG path data, when issued_via = digital.
+        clinicianSignedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp the clinician applied the electronic signature.
+      required:
+      - patientId
+      - clinicianId
+      - medicalPracticeId
+      - status
+      - assessmentMethod
+      - generalFitnessConsidered
+      - diagnosisText
+      - diagnosisSnomedCode
+      - diagnosisSnomedDisplay
+      - diagnosisCategory
+      - isAutomaticDisability
+      - isNonMedical
+      - fitnessForWork
+      - adaptationPhasedReturn
+      - adaptationAlteredHours
+      - adaptationAmendedDuties
+      - adaptationWorkplaceAdaptations
+      - comments
+      - periodType
+      - periodDurationUnit
+      - willAssessAgain
+      - issuedVia
+      - issueSetting
+      - safeguardingConcern
+      - safeguardingNotes
+      - clinicianSignatureSvg
     UnitedKingdomStatementOfFitnessForWorkGrade:
       type: object
       properties:
@@ -2499,6 +3123,122 @@ components:
       - clinicianFinalRecommendation
       description: 'Computed grading result for a fit note: fitness category, adaptation intensity, period
         compliance, and overall recommendation.'
+    UnitedKingdomStatementOfFitnessForWorkGradeCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedKingdomStatementOfFitnessForWorkGrade
+        (server-managed id, created_at, and updated_at omitted).
+      properties:
+        unitedKingdomStatementOfFitnessForWorkId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent fit note (one-to-one).
+        fitnessCategory:
+          type: string
+          enum:
+          - not_fit
+          - may_be_fit
+          - ''
+          description: 'Fitness category computed from the form: not_fit or may_be_fit.'
+        adaptationIntensity:
+          type: string
+          enum:
+          - none
+          - light
+          - moderate
+          - substantial
+          - comprehensive
+          - ''
+          description: Adaptation intensity classification based on the number of tick boxes selected.
+        adaptationCount:
+          type: integer
+          format: int32
+          description: Number of adaptation tick boxes selected (0-4).
+        periodDays:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Computed period length in calendar days.
+        periodCompliance:
+          type: string
+          enum:
+          - self_cert_range
+          - compliant
+          - exceeds_initial_max
+          - long_term
+          - very_long_term
+          - ''
+          description: 'Compliance category for the period: self_cert_range, compliant, exceeds_initial_max,
+            long_term, or very_long_term.'
+        recommendation:
+          type: string
+          enum:
+          - standard
+          - refer_occupational_health
+          - refer_access_to_work
+          - refer_employment_advisor
+          - review_for_validity
+          - ''
+          description: 'Engine recommendation: standard, refer_occupational_health, refer_access_to_work,
+            refer_employment_advisor, or review_for_validity.'
+        isWithinFirstSixMonthsOfCondition:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the assessment falls within the first six months of the condition (drives
+            the 3-month max rule).
+        isValid:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the fit note passes the validity checks (name, profession, practice address
+            all present).
+        graderNotes:
+          type: string
+          description: Free-text notes from the engine.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp the engine last computed the result.
+        clinicianOverride:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the clinician overrode the engine recommendation.
+        clinicianOverrideReason:
+          type: string
+          maxLength: 500
+          description: Required justification when the clinician overrode the engine recommendation.
+        clinicianFinalRecommendation:
+          type: string
+          enum:
+          - standard
+          - refer_occupational_health
+          - refer_access_to_work
+          - refer_employment_advisor
+          - review_for_validity
+          - ''
+          description: Clinician-signed-off recommendation (may equal or differ from the engine recommendation).
+      required:
+      - unitedKingdomStatementOfFitnessForWorkId
+      - fitnessCategory
+      - adaptationIntensity
+      - adaptationCount
+      - periodCompliance
+      - recommendation
+      - isWithinFirstSixMonthsOfCondition
+      - isValid
+      - graderNotes
+      - gradedAt
+      - clinicianOverride
+      - clinicianOverrideReason
+      - clinicianFinalRecommendation
     UnitedKingdomStatementOfFitnessForWorkGradeFlag:
       type: object
       properties:
@@ -2573,6 +3313,221 @@ components:
       - suggestedAction
       description: Safety-critical flags fired independently of the fitness category, with priority and
         suggested action.
+    UnitedKingdomStatementOfFitnessForWorkGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedKingdomStatementOfFitnessForWorkGradeFlag
+        (server-managed id, created_at, and updated_at omitted).
+      properties:
+        unitedKingdomStatementOfFitnessForWorkGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade row.
+        flagId:
+          type: string
+          maxLength: 60
+          description: Stable flag identifier (e.g. F-AUTOMATIC-DISABILITY-001).
+        category:
+          type: string
+          enum:
+          - invalid_no_name
+          - invalid_no_profession
+          - invalid_no_practice_address
+          - may_be_fit_no_adaptations
+          - may_be_fit_no_comments
+          - non_medical_reason_detected
+          - automatic_disability
+          - duration_exceeds_3_months_in_first_6_months
+          - self_cert_range
+          - long_absence_four_weeks
+          - long_absence_twelve_weeks
+          - private_practice
+          - secondary_care_discharge
+          - new_authority_hcp
+          - mental_health_condition
+          - driving_restriction_recommended
+          - safeguarding_concern
+          - ongoing_review_required
+          - other
+          - ''
+          description: Flag category — see the eighteen-flag catalogue in index.md.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, or high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what triggered the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested action (e.g. "consider Access to Work referral").
+      required:
+      - unitedKingdomStatementOfFitnessForWorkGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    UnitedKingdomStatementOfFitnessForWorkGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedKingdomStatementOfFitnessForWorkGradeFlag (omitted
+        fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        unitedKingdomStatementOfFitnessForWorkGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade row.
+        flagId:
+          type: string
+          maxLength: 60
+          description: Stable flag identifier (e.g. F-AUTOMATIC-DISABILITY-001).
+        category:
+          type: string
+          enum:
+          - invalid_no_name
+          - invalid_no_profession
+          - invalid_no_practice_address
+          - may_be_fit_no_adaptations
+          - may_be_fit_no_comments
+          - non_medical_reason_detected
+          - automatic_disability
+          - duration_exceeds_3_months_in_first_6_months
+          - self_cert_range
+          - long_absence_four_weeks
+          - long_absence_twelve_weeks
+          - private_practice
+          - secondary_care_discharge
+          - new_authority_hcp
+          - mental_health_condition
+          - driving_restriction_recommended
+          - safeguarding_concern
+          - ongoing_review_required
+          - other
+          - ''
+          description: Flag category — see the eighteen-flag catalogue in index.md.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, or high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what triggered the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested action (e.g. "consider Access to Work referral").
+    UnitedKingdomStatementOfFitnessForWorkGradePatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedKingdomStatementOfFitnessForWorkGrade (omitted
+        fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        unitedKingdomStatementOfFitnessForWorkId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent fit note (one-to-one).
+        fitnessCategory:
+          type: string
+          enum:
+          - not_fit
+          - may_be_fit
+          - ''
+          description: 'Fitness category computed from the form: not_fit or may_be_fit.'
+        adaptationIntensity:
+          type: string
+          enum:
+          - none
+          - light
+          - moderate
+          - substantial
+          - comprehensive
+          - ''
+          description: Adaptation intensity classification based on the number of tick boxes selected.
+        adaptationCount:
+          type: integer
+          format: int32
+          description: Number of adaptation tick boxes selected (0-4).
+        periodDays:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Computed period length in calendar days.
+        periodCompliance:
+          type: string
+          enum:
+          - self_cert_range
+          - compliant
+          - exceeds_initial_max
+          - long_term
+          - very_long_term
+          - ''
+          description: 'Compliance category for the period: self_cert_range, compliant, exceeds_initial_max,
+            long_term, or very_long_term.'
+        recommendation:
+          type: string
+          enum:
+          - standard
+          - refer_occupational_health
+          - refer_access_to_work
+          - refer_employment_advisor
+          - review_for_validity
+          - ''
+          description: 'Engine recommendation: standard, refer_occupational_health, refer_access_to_work,
+            refer_employment_advisor, or review_for_validity.'
+        isWithinFirstSixMonthsOfCondition:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the assessment falls within the first six months of the condition (drives
+            the 3-month max rule).
+        isValid:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the fit note passes the validity checks (name, profession, practice address
+            all present).
+        graderNotes:
+          type: string
+          description: Free-text notes from the engine.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp the engine last computed the result.
+        clinicianOverride:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the clinician overrode the engine recommendation.
+        clinicianOverrideReason:
+          type: string
+          maxLength: 500
+          description: Required justification when the clinician overrode the engine recommendation.
+        clinicianFinalRecommendation:
+          type: string
+          enum:
+          - standard
+          - refer_occupational_health
+          - refer_access_to_work
+          - refer_employment_advisor
+          - review_for_validity
+          - ''
+          description: Clinician-signed-off recommendation (may equal or differ from the engine recommendation).
     UnitedKingdomStatementOfFitnessForWorkGradeRule:
       type: object
       properties:
@@ -2627,3 +3582,314 @@ components:
       - description
       description: Audit trail of every grading rule that fired for a fit note (validity, adaptation,
         period, or safety).
+    UnitedKingdomStatementOfFitnessForWorkGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedKingdomStatementOfFitnessForWorkGradeRule
+        (server-managed id, created_at, and updated_at omitted).
+      properties:
+        unitedKingdomStatementOfFitnessForWorkGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade row.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-VALID-NAME-001, R-PERIOD-MAX-001).
+        ruleSet:
+          type: string
+          enum:
+          - validity
+          - adaptation
+          - period
+          - safety
+          - ''
+          description: 'Rule set: validity, adaptation, period, or safety.'
+        severity:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Rule severity contribution: low, medium, or high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - unitedKingdomStatementOfFitnessForWorkGradeId
+      - ruleId
+      - ruleSet
+      - severity
+      - description
+    UnitedKingdomStatementOfFitnessForWorkGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedKingdomStatementOfFitnessForWorkGradeRule (omitted
+        fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        unitedKingdomStatementOfFitnessForWorkGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade row.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-VALID-NAME-001, R-PERIOD-MAX-001).
+        ruleSet:
+          type: string
+          enum:
+          - validity
+          - adaptation
+          - period
+          - safety
+          - ''
+          description: 'Rule set: validity, adaptation, period, or safety.'
+        severity:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Rule severity contribution: low, medium, or high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    UnitedKingdomStatementOfFitnessForWorkPatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedKingdomStatementOfFitnessForWork (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient who is the subject of the fit note.
+        clinicianId:
+          type: string
+          format: uuid
+          description: Foreign key to the issuing clinician.
+        medicalPracticeId:
+          type: string
+          format: uuid
+          description: Foreign key to the medical practice owning the fit note.
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - issued
+          - duplicate
+          - cancelled
+          description: 'Lifecycle status: draft, submitted, issued, duplicate, or cancelled.'
+        assessmentDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the assessment was performed (Step 3).
+        assessmentMethod:
+          type: string
+          enum:
+          - in_person
+          - video_call
+          - telephone
+          - written_report_from_other_hcp
+          - ''
+          description: 'Assessment modality (DWP policy 3.1): in_person, video_call, telephone, or written_report_from_other_hcp.'
+        generalFitnessConsidered:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the clinician considered fitness for work in general rather than just the
+            current job (DWP policy 5.1).
+        diagnosisText:
+          type: string
+          description: Free-text description of the condition causing the absence (Step 4).
+        diagnosisSnomedCode:
+          type: string
+          maxLength: 20
+          description: Optional SNOMED CT concept identifier from the NHS Digital fit-note refset.
+        diagnosisSnomedDisplay:
+          type: string
+          maxLength: 255
+          description: Optional preferred display name for the SNOMED CT concept.
+        diagnosisCategory:
+          type: string
+          enum:
+          - mental_health
+          - musculoskeletal
+          - respiratory
+          - cardiovascular
+          - neoplasm
+          - infection
+          - injury
+          - pregnancy
+          - neurological
+          - gastrointestinal
+          - endocrine
+          - other
+          - ''
+          description: Coarse diagnosis category used by the grading engine.
+        conditionFirstRecordedDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the condition was first recorded; drives the "first 6 months" rule (DWP policy
+            3.3).
+        isAutomaticDisability:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the condition is automatically classed as a disability (HIV / cancer /
+            MS — Equality Act 2010 s.6).
+        isNonMedical:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Clinician flag that the underlying problem is non-medical and not certifiable (DWP
+            policy 3.6).
+        fitnessForWork:
+          type: string
+          enum:
+          - not_fit
+          - may_be_fit
+          - ''
+          description: 'Fitness category (Step 5): not_fit or may_be_fit. The form cannot say "fit for
+            work" (DWP policy 3.2).'
+        adaptationPhasedReturn:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Adaptation tick box (Step 6): a phased return to work.'
+        adaptationAlteredHours:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Adaptation tick box (Step 6): altered hours.'
+        adaptationAmendedDuties:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Adaptation tick box (Step 6): amended duties.'
+        adaptationWorkplaceAdaptations:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Adaptation tick box (Step 6): workplace adaptations.'
+        comments:
+          type: string
+          description: Free-text advice (Step 7) describing the functional impact of the condition (DWP
+            policy 5.6).
+        periodType:
+          type: string
+          enum:
+          - duration
+          - from_to
+          - ''
+          description: 'Period entry mode (Step 8): duration (e.g. 4 weeks) or from_to (e.g. 2026-05-18
+            to 2026-06-15).'
+        periodDurationValue:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Numeric period duration value when period_type = duration.
+        periodDurationUnit:
+          type: string
+          enum:
+          - days
+          - weeks
+          - months
+          - ''
+          description: 'Period duration unit when period_type = duration: days, weeks, or months.'
+        periodFrom:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Period start date when period_type = from_to.
+        periodTo:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Period end date when period_type = from_to.
+        willAssessAgain:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the clinician intends to reassess at the end of the period (Step 9).
+        plannedReviewDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Planned date for the follow-up assessment.
+        issuedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp when the fit note was issued to the patient.
+        issuedVia:
+          type: string
+          enum:
+          - digital
+          - printed_computer_generated
+          - printed_handwritten
+          - ''
+          description: 'Delivery channel: digital, printed_computer_generated, or printed_handwritten.'
+        issueSetting:
+          type: string
+          enum:
+          - primary_care
+          - secondary_care_discharge
+          - occupational_health
+          - pharmacy
+          - community
+          - ''
+          description: Care setting in which the fit note was issued.
+        isDuplicateOf:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: If this is a duplicate (DWP policy 3.7 — only if the original was lost), points
+            to the original fit note.
+        safeguardingConcern:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the clinician flagged a safeguarding concern during the assessment.
+        safeguardingNotes:
+          type: string
+          description: Free-text notes describing the safeguarding concern (not printed on the fit note).
+        clinicianSignatureSvg:
+          type: string
+          description: Electronic signature captured as SVG path data, when issued_via = digital.
+        clinicianSignedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp the clinician applied the electronic signature.

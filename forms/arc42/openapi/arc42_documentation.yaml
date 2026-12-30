@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Arc42Documentation"
+              $ref: "#/components/schemas/Arc42DocumentationCreate"
       responses:
         "200":
           description: The newly created Arc42Documentation
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Arc42Documentation"
+              $ref: "#/components/schemas/Arc42DocumentationPatch"
       responses:
         "200":
           description: The updated Arc42Documentation
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Arc42Documentation"
+              $ref: "#/components/schemas/Arc42DocumentationCreate"
       responses:
         "200":
           description: The updated Arc42Documentation
@@ -392,3 +392,152 @@ components:
         - additional_notes
         - signed_by
       description: Snapshot of arc42 architecture documentation (prose fields and metadata).
+    Arc42DocumentationCreate:
+      type: object
+      description: Writable fields to create or replace a Arc42Documentation (server-managed id, created_at, and updated_at omitted).
+      properties:
+        architecture_id:
+          type: string
+          format: uuid
+          description: Parent architecture (cascade-deleted).
+        author_name:
+          type: string
+          description: Name of the person who authored this documentation snapshot.
+        author_role:
+          type: string
+          description: Role of the author (e.g. Lead Architect, Tech Lead).
+        document_date:
+          type: [string, 'null']
+          format: date
+          description: Date this documentation snapshot was produced.
+        introduction:
+          type: string
+          description: §1 Introduction & Goals — free-text introduction to the architecture.
+        business_context_description:
+          type: string
+          description: §3 Context & Scope — prose description of the business context and external business partners.
+        technical_context_description:
+          type: string
+          description: §3 Context & Scope — prose description of the technical context and external interfaces.
+        solution_strategy_summary:
+          type: string
+          description: §4 Solution Strategy — summary of the key solution strategy decisions.
+        top_level_decomposition_summary:
+          type: string
+          description: §4 Solution Strategy — prose summary of the top-level system decomposition approach.
+        building_block_overview:
+          type: string
+          description: §5 Building Block View — prose overview of the top-level building block structure.
+        runtime_overview:
+          type: string
+          description: §6 Runtime View — prose overview of the key runtime scenarios.
+        deployment_overview:
+          type: string
+          description: §7 Deployment View — prose overview of the deployment environment and topology.
+        crosscutting_overview:
+          type: string
+          description: §8 Crosscutting Concepts — prose overview of shared architectural patterns and constraints.
+        quality_tree_summary:
+          type: string
+          description: §10 Quality Requirements — prose summary of the quality attribute tree.
+        recommendation:
+          type: string
+          enum:
+            - proceed
+            - revise-first
+            - block
+            - ""
+          description: "§12 Sign-off — author recommendation: proceed, revise-first, or block."
+        additional_notes:
+          type: string
+          description: §12 Sign-off — free-text additional notes from the author.
+        signed_by:
+          type: string
+          description: §12 Sign-off — name of the person who signed off the documentation.
+        signed_at:
+          type: [string, 'null']
+          format: date-time
+          description: §12 Sign-off — timestamp when the documentation was signed off.
+      required:
+        - architecture_id
+        - author_name
+        - author_role
+        - introduction
+        - business_context_description
+        - technical_context_description
+        - solution_strategy_summary
+        - top_level_decomposition_summary
+        - building_block_overview
+        - runtime_overview
+        - deployment_overview
+        - crosscutting_overview
+        - quality_tree_summary
+        - recommendation
+        - additional_notes
+        - signed_by
+    Arc42DocumentationPatch:
+      type: object
+      description: Partial merge-patch fields for a Arc42Documentation (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        architecture_id:
+          type: string
+          format: uuid
+          description: Parent architecture (cascade-deleted).
+        author_name:
+          type: string
+          description: Name of the person who authored this documentation snapshot.
+        author_role:
+          type: string
+          description: Role of the author (e.g. Lead Architect, Tech Lead).
+        document_date:
+          type: [string, 'null']
+          format: date
+          description: Date this documentation snapshot was produced.
+        introduction:
+          type: string
+          description: §1 Introduction & Goals — free-text introduction to the architecture.
+        business_context_description:
+          type: string
+          description: §3 Context & Scope — prose description of the business context and external business partners.
+        technical_context_description:
+          type: string
+          description: §3 Context & Scope — prose description of the technical context and external interfaces.
+        solution_strategy_summary:
+          type: string
+          description: §4 Solution Strategy — summary of the key solution strategy decisions.
+        top_level_decomposition_summary:
+          type: string
+          description: §4 Solution Strategy — prose summary of the top-level system decomposition approach.
+        building_block_overview:
+          type: string
+          description: §5 Building Block View — prose overview of the top-level building block structure.
+        runtime_overview:
+          type: string
+          description: §6 Runtime View — prose overview of the key runtime scenarios.
+        deployment_overview:
+          type: string
+          description: §7 Deployment View — prose overview of the deployment environment and topology.
+        crosscutting_overview:
+          type: string
+          description: §8 Crosscutting Concepts — prose overview of shared architectural patterns and constraints.
+        quality_tree_summary:
+          type: string
+          description: §10 Quality Requirements — prose summary of the quality attribute tree.
+        recommendation:
+          type: string
+          enum:
+            - proceed
+            - revise-first
+            - block
+            - ""
+          description: "§12 Sign-off — author recommendation: proceed, revise-first, or block."
+        additional_notes:
+          type: string
+          description: §12 Sign-off — free-text additional notes from the author.
+        signed_by:
+          type: string
+          description: §12 Sign-off — name of the person who signed off the documentation.
+        signed_at:
+          type: [string, 'null']
+          format: date-time
+          description: §12 Sign-off — timestamp when the documentation was signed off.

@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/DeploymentNode"
+              $ref: "#/components/schemas/DeploymentNodeCreate"
       responses:
         "200":
           description: The newly created DeploymentNode
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/DeploymentNode"
+              $ref: "#/components/schemas/DeploymentNodePatch"
       responses:
         "200":
           description: The updated DeploymentNode
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/DeploymentNode"
+              $ref: "#/components/schemas/DeploymentNodeCreate"
       responses:
         "200":
           description: The updated DeploymentNode
@@ -343,3 +343,65 @@ components:
         - node_name
         - responsibility
       description: Deployment node captured in §7 Deployment View of the arc42 documentation.
+    DeploymentNodeCreate:
+      type: object
+      description: Writable fields to create or replace a DeploymentNode (server-managed id, created_at, and updated_at omitted).
+      properties:
+        arc42_documentation_id:
+          type: string
+          format: uuid
+          description: Parent documentation (cascade-deleted).
+        ordinal:
+          type: integer
+          format: int32
+          description: Display/order index within the parent documentation.
+        environment:
+          type: string
+          enum:
+            - development
+            - staging
+            - production
+            - disaster-recovery
+            - other
+            - ""
+          description: "Target environment for this deployment node: development, staging, production, disaster-recovery, or other."
+        node_name:
+          type: string
+          description: Name of the deployment node (e.g. server hostname, Kubernetes cluster, cloud region).
+        responsibility:
+          type: string
+          description: What this deployment node is responsible for hosting or executing.
+      required:
+        - arc42_documentation_id
+        - ordinal
+        - environment
+        - node_name
+        - responsibility
+    DeploymentNodePatch:
+      type: object
+      description: Partial merge-patch fields for a DeploymentNode (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        arc42_documentation_id:
+          type: string
+          format: uuid
+          description: Parent documentation (cascade-deleted).
+        ordinal:
+          type: integer
+          format: int32
+          description: Display/order index within the parent documentation.
+        environment:
+          type: string
+          enum:
+            - development
+            - staging
+            - production
+            - disaster-recovery
+            - other
+            - ""
+          description: "Target environment for this deployment node: development, staging, production, disaster-recovery, or other."
+        node_name:
+          type: string
+          description: Name of the deployment node (e.g. server hostname, Kubernetes cluster, cloud region).
+        responsibility:
+          type: string
+          description: What this deployment node is responsible for hosting or executing.

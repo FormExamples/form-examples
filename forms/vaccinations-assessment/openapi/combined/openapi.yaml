@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AdditionalFlag'
+              $ref: '#/components/schemas/AdditionalFlagCreate'
       responses:
         '200':
           description: The newly created AdditionalFlag
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AdditionalFlag'
+              $ref: '#/components/schemas/AdditionalFlagPatch'
       responses:
         '200':
           description: The updated AdditionalFlag
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AdditionalFlag'
+              $ref: '#/components/schemas/AdditionalFlagCreate'
       responses:
         '200':
           description: The updated AdditionalFlag
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AdministrationRecord'
+              $ref: '#/components/schemas/AdministrationRecordCreate'
       responses:
         '200':
           description: The newly created AdministrationRecord
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AdministrationRecord'
+              $ref: '#/components/schemas/AdministrationRecordPatch'
       responses:
         '200':
           description: The updated AdministrationRecord
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AdministrationRecord'
+              $ref: '#/components/schemas/AdministrationRecordCreate'
       responses:
         '200':
           description: The updated AdministrationRecord
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AdultVaccinations'
+              $ref: '#/components/schemas/AdultVaccinationsCreate'
       responses:
         '200':
           description: The newly created AdultVaccinations
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AdultVaccinations'
+              $ref: '#/components/schemas/AdultVaccinationsPatch'
       responses:
         '200':
           description: The updated AdultVaccinations
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AdultVaccinations'
+              $ref: '#/components/schemas/AdultVaccinationsCreate'
       responses:
         '200':
           description: The updated AdultVaccinations
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Assessment'
+              $ref: '#/components/schemas/AssessmentCreate'
       responses:
         '200':
           description: The newly created Assessment
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Assessment'
+              $ref: '#/components/schemas/AssessmentPatch'
       responses:
         '200':
           description: The updated Assessment
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Assessment'
+              $ref: '#/components/schemas/AssessmentCreate'
       responses:
         '200':
           description: The updated Assessment
@@ -1113,7 +1113,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ChildhoodVaccinations'
+              $ref: '#/components/schemas/ChildhoodVaccinationsCreate'
       responses:
         '200':
           description: The newly created ChildhoodVaccinations
@@ -1197,7 +1197,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ChildhoodVaccinations'
+              $ref: '#/components/schemas/ChildhoodVaccinationsPatch'
       responses:
         '200':
           description: The updated ChildhoodVaccinations
@@ -1244,7 +1244,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ChildhoodVaccinations'
+              $ref: '#/components/schemas/ChildhoodVaccinationsCreate'
       responses:
         '200':
           description: The updated ChildhoodVaccinations
@@ -1371,7 +1371,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ClinicalReview'
+              $ref: '#/components/schemas/ClinicalReviewCreate'
       responses:
         '200':
           description: The newly created ClinicalReview
@@ -1455,7 +1455,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ClinicalReview'
+              $ref: '#/components/schemas/ClinicalReviewPatch'
       responses:
         '200':
           description: The updated ClinicalReview
@@ -1502,7 +1502,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ClinicalReview'
+              $ref: '#/components/schemas/ClinicalReviewCreate'
       responses:
         '200':
           description: The updated ClinicalReview
@@ -1629,7 +1629,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -1713,7 +1713,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -1760,7 +1760,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -1887,7 +1887,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ConsentInformation'
+              $ref: '#/components/schemas/ConsentInformationCreate'
       responses:
         '200':
           description: The newly created ConsentInformation
@@ -1971,7 +1971,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ConsentInformation'
+              $ref: '#/components/schemas/ConsentInformationPatch'
       responses:
         '200':
           description: The updated ConsentInformation
@@ -2018,7 +2018,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ConsentInformation'
+              $ref: '#/components/schemas/ConsentInformationCreate'
       responses:
         '200':
           description: The updated ConsentInformation
@@ -2145,7 +2145,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ContraindicationsAllergies'
+              $ref: '#/components/schemas/ContraindicationsAllergiesCreate'
       responses:
         '200':
           description: The newly created ContraindicationsAllergies
@@ -2229,7 +2229,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ContraindicationsAllergies'
+              $ref: '#/components/schemas/ContraindicationsAllergiesPatch'
       responses:
         '200':
           description: The updated ContraindicationsAllergies
@@ -2276,7 +2276,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ContraindicationsAllergies'
+              $ref: '#/components/schemas/ContraindicationsAllergiesCreate'
       responses:
         '200':
           description: The updated ContraindicationsAllergies
@@ -2403,7 +2403,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/FiredRule'
+              $ref: '#/components/schemas/FiredRuleCreate'
       responses:
         '200':
           description: The newly created FiredRule
@@ -2487,7 +2487,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/FiredRule'
+              $ref: '#/components/schemas/FiredRulePatch'
       responses:
         '200':
           description: The updated FiredRule
@@ -2534,7 +2534,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/FiredRule'
+              $ref: '#/components/schemas/FiredRuleCreate'
       responses:
         '200':
           description: The updated FiredRule
@@ -2661,7 +2661,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Grade'
+              $ref: '#/components/schemas/GradeCreate'
       responses:
         '200':
           description: The newly created Grade
@@ -2745,7 +2745,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Grade'
+              $ref: '#/components/schemas/GradePatch'
       responses:
         '200':
           description: The updated Grade
@@ -2792,7 +2792,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Grade'
+              $ref: '#/components/schemas/GradeCreate'
       responses:
         '200':
           description: The updated Grade
@@ -2919,7 +2919,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ImmunizationHistory'
+              $ref: '#/components/schemas/ImmunizationHistoryCreate'
       responses:
         '200':
           description: The newly created ImmunizationHistory
@@ -3003,7 +3003,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ImmunizationHistory'
+              $ref: '#/components/schemas/ImmunizationHistoryPatch'
       responses:
         '200':
           description: The updated ImmunizationHistory
@@ -3050,7 +3050,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ImmunizationHistory'
+              $ref: '#/components/schemas/ImmunizationHistoryCreate'
       responses:
         '200':
           description: The updated ImmunizationHistory
@@ -3177,7 +3177,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/OccupationalVaccinations'
+              $ref: '#/components/schemas/OccupationalVaccinationsCreate'
       responses:
         '200':
           description: The newly created OccupationalVaccinations
@@ -3261,7 +3261,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/OccupationalVaccinations'
+              $ref: '#/components/schemas/OccupationalVaccinationsPatch'
       responses:
         '200':
           description: The updated OccupationalVaccinations
@@ -3308,7 +3308,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/OccupationalVaccinations'
+              $ref: '#/components/schemas/OccupationalVaccinationsCreate'
       responses:
         '200':
           description: The updated OccupationalVaccinations
@@ -3448,7 +3448,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -3532,7 +3532,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -3579,7 +3579,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -3706,7 +3706,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/TravelVaccinations'
+              $ref: '#/components/schemas/TravelVaccinationsCreate'
       responses:
         '200':
           description: The newly created TravelVaccinations
@@ -3790,7 +3790,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/TravelVaccinations'
+              $ref: '#/components/schemas/TravelVaccinationsPatch'
       responses:
         '200':
           description: The updated TravelVaccinations
@@ -3837,7 +3837,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/TravelVaccinations'
+              $ref: '#/components/schemas/TravelVaccinationsCreate'
       responses:
         '200':
           description: The updated TravelVaccinations
@@ -3947,6 +3947,66 @@ components:
       - message
       - priority
       description: Additional flags raised during vaccination assessment. Many-to-one child of grade.
+    AdditionalFlagCreate:
+      type: object
+      description: Writable fields to create or replace a AdditionalFlag (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        gradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the grade table.
+        flagId:
+          type: string
+          maxLength: 30
+          description: Identifier of the additional flag (e.g. FLAG-VAX-001).
+        category:
+          type: string
+          maxLength: 50
+          description: Category grouping for the flag.
+        message:
+          type: string
+          description: Human-readable message describing the flag.
+        priority:
+          type: string
+          enum:
+          - high
+          - medium
+          - low
+          description: 'Flag priority: high, medium, or low.'
+      required:
+      - gradeId
+      - flagId
+      - category
+      - message
+      - priority
+    AdditionalFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a AdditionalFlag (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        gradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the grade table.
+        flagId:
+          type: string
+          maxLength: 30
+          description: Identifier of the additional flag (e.g. FLAG-VAX-001).
+        category:
+          type: string
+          maxLength: 50
+          description: Category grouping for the flag.
+        message:
+          type: string
+          description: Human-readable message describing the flag.
+        priority:
+          type: string
+          enum:
+          - high
+          - medium
+          - low
+          description: 'Flag priority: high, medium, or low.'
     AdministrationRecord:
       type: object
       properties:
@@ -4034,6 +4094,144 @@ components:
       - administeredBy
       description: Vaccine administration details including batch, site, and route. One-to-one child of
         assessment.
+    AdministrationRecordCreate:
+      type: object
+      description: Writable fields to create or replace a AdministrationRecord (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        assessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        vaccineName:
+          type: string
+          maxLength: 255
+          description: Vaccine name.
+        batchNumber:
+          type: string
+          maxLength: 50
+          description: Batch number.
+        expiryDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Expiry date.
+        administrationSite:
+          type: string
+          enum:
+          - leftDeltoid
+          - rightDeltoid
+          - leftThigh
+          - rightThigh
+          - oral
+          - nasal
+          - ''
+          description: 'Administration site. One of: leftDeltoid, rightDeltoid, leftThigh, rightThigh,
+            oral, nasal.'
+        administrationRoute:
+          type: string
+          enum:
+          - intramuscular
+          - subcutaneous
+          - intradermal
+          - oral
+          - nasal
+          - ''
+          description: 'Administration route. One of: intramuscular, subcutaneous, intradermal, oral,
+            nasal.'
+        doseNumber:
+          type: string
+          enum:
+          - '1'
+          - '2'
+          - '3'
+          - booster
+          - ''
+          description: 'Dose number. One of: 1, 2, 3, booster.'
+        administeredBy:
+          type: string
+          maxLength: 255
+          description: Administered by.
+        administrationDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Administration date.
+      required:
+      - assessmentId
+      - vaccineName
+      - batchNumber
+      - administrationSite
+      - administrationRoute
+      - doseNumber
+      - administeredBy
+    AdministrationRecordPatch:
+      type: object
+      description: Partial merge-patch fields for a AdministrationRecord (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        assessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        vaccineName:
+          type: string
+          maxLength: 255
+          description: Vaccine name.
+        batchNumber:
+          type: string
+          maxLength: 50
+          description: Batch number.
+        expiryDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Expiry date.
+        administrationSite:
+          type: string
+          enum:
+          - leftDeltoid
+          - rightDeltoid
+          - leftThigh
+          - rightThigh
+          - oral
+          - nasal
+          - ''
+          description: 'Administration site. One of: leftDeltoid, rightDeltoid, leftThigh, rightThigh,
+            oral, nasal.'
+        administrationRoute:
+          type: string
+          enum:
+          - intramuscular
+          - subcutaneous
+          - intradermal
+          - oral
+          - nasal
+          - ''
+          description: 'Administration route. One of: intramuscular, subcutaneous, intradermal, oral,
+            nasal.'
+        doseNumber:
+          type: string
+          enum:
+          - '1'
+          - '2'
+          - '3'
+          - booster
+          - ''
+          description: 'Dose number. One of: 1, 2, 3, booster.'
+        administeredBy:
+          type: string
+          maxLength: 255
+          description: Administered by.
+        administrationDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Administration date.
     AdultVaccinations:
       type: object
       properties:
@@ -4101,6 +4299,110 @@ components:
       - assessmentId
       description: Adult vaccination status (0=Not Given, 1=Partial, 2=Complete). One-to-one child of
         assessment.
+    AdultVaccinationsCreate:
+      type: object
+      description: Writable fields to create or replace a AdultVaccinations (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        assessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        tdIpvBooster:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Td ipv booster.
+        hpv:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Hpv.
+        meningitisAcwy:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Meningitis acwy.
+        influenzaAnnual:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Influenza annual.
+        covid19:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Covid19.
+        shingles:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Shingles.
+        pneumococcalPpv:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Pneumococcal ppv.
+      required:
+      - assessmentId
+    AdultVaccinationsPatch:
+      type: object
+      description: Partial merge-patch fields for a AdultVaccinations (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        assessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        tdIpvBooster:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Td ipv booster.
+        hpv:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Hpv.
+        meningitisAcwy:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Meningitis acwy.
+        influenzaAnnual:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Influenza annual.
+        covid19:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Covid19.
+        shingles:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Shingles.
+        pneumococcalPpv:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Pneumococcal ppv.
     Assessment:
       type: object
       properties:
@@ -4133,6 +4435,41 @@ components:
       - patientId
       - status
       description: Vaccination assessment form. Parent entity for all form sections.
+    AssessmentCreate:
+      type: object
+      description: Writable fields to create or replace a Assessment (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient who owns this assessment.
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - reviewed
+          description: 'Lifecycle status: draft, submitted, or reviewed.'
+      required:
+      - patientId
+      - status
+    AssessmentPatch:
+      type: object
+      description: Partial merge-patch fields for a Assessment (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient who owns this assessment.
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - reviewed
+          description: 'Lifecycle status: draft, submitted, or reviewed.'
     ChildhoodVaccinations:
       type: object
       properties:
@@ -4200,6 +4537,110 @@ components:
       - assessmentId
       description: Childhood vaccination status (0=Not Given, 1=Partial, 2=Complete). One-to-one child
         of assessment.
+    ChildhoodVaccinationsCreate:
+      type: object
+      description: Writable fields to create or replace a ChildhoodVaccinations (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        assessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        dtapIpvHibHepb:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Dtap ipv hib hepb.
+        pneumococcal:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Pneumococcal.
+        rotavirus:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Rotavirus.
+        meningitisB:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Meningitis b.
+        mmr:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Mmr.
+        hibMenc:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Hib menc.
+        preschoolBooster:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Preschool booster.
+      required:
+      - assessmentId
+    ChildhoodVaccinationsPatch:
+      type: object
+      description: Partial merge-patch fields for a ChildhoodVaccinations (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        assessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        dtapIpvHibHepb:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Dtap ipv hib hepb.
+        pneumococcal:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Pneumococcal.
+        rotavirus:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Rotavirus.
+        meningitisB:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Meningitis b.
+        mmr:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Mmr.
+        hibMenc:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Hib menc.
+        preschoolBooster:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Preschool booster.
     ClinicalReview:
       type: object
       properties:
@@ -4274,6 +4715,118 @@ components:
       - reviewingClinician
       description: Clinical review including post-vaccination observation and referral needs. One-to-one
         child of assessment.
+    ClinicalReviewCreate:
+      type: object
+      description: Writable fields to create or replace a ClinicalReview (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        assessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        postVaccinationObservation:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Post vaccination observation.
+        immediateReaction:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Immediate reaction. One of: yes, no.'
+        reactionDetails:
+          type: string
+          description: Reaction details.
+        nextDoseDue:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Next dose due.
+        catchUpScheduleNeeded:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Catch up schedule needed. One of: yes, no.'
+        referralNeeded:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Referral needed. One of: yes, no.'
+        clinicianNotes:
+          type: string
+          description: Clinician notes.
+        reviewingClinician:
+          type: string
+          maxLength: 255
+          description: Reviewing clinician.
+      required:
+      - assessmentId
+      - immediateReaction
+      - reactionDetails
+      - catchUpScheduleNeeded
+      - referralNeeded
+      - clinicianNotes
+      - reviewingClinician
+    ClinicalReviewPatch:
+      type: object
+      description: Partial merge-patch fields for a ClinicalReview (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        assessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        postVaccinationObservation:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Post vaccination observation.
+        immediateReaction:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Immediate reaction. One of: yes, no.'
+        reactionDetails:
+          type: string
+          description: Reaction details.
+        nextDoseDue:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Next dose due.
+        catchUpScheduleNeeded:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Catch up schedule needed. One of: yes, no.'
+        referralNeeded:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Referral needed. One of: yes, no.'
+        clinicianNotes:
+          type: string
+          description: Clinician notes.
+        reviewingClinician:
+          type: string
+          maxLength: 255
+          description: Reviewing clinician.
     Clinician:
       type: object
       properties:
@@ -4357,6 +4910,141 @@ components:
       - registrationBody
       - registrationNumber
       description: Clinician
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - anaesthetist
+          - surgeon
+          - preop-nurse
+          - perioperative-physician
+          - geriatrician
+          - pharmacist
+          - other
+          - ''
+          description: Clinician role.
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: Clinician registration body.
+        registrationNumber:
+          type: string
+          description: Clinician registration number.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - anaesthetist
+          - surgeon
+          - preop-nurse
+          - perioperative-physician
+          - geriatrician
+          - pharmacist
+          - other
+          - ''
+          description: Clinician role.
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: Clinician registration body.
+        registrationNumber:
+          type: string
+          description: Clinician registration number.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
     ConsentInformation:
       type: object
       properties:
@@ -4428,6 +5116,118 @@ components:
       - consentGiven
       - guardianConsent
       description: Consent quality scoring (1-5 Likert) and consent status. One-to-one child of assessment.
+    ConsentInformationCreate:
+      type: object
+      description: Writable fields to create or replace a ConsentInformation (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        assessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        informationProvided:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Information provided.
+        risksExplained:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Risks explained.
+        benefitsExplained:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Benefits explained.
+        questionsAnswered:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Questions answered.
+        consentGiven:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Consent given. One of: yes, no.'
+        consentDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Consent date.
+        guardianConsent:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - notApplicable
+          - ''
+          description: 'Guardian consent. One of: yes, no, notApplicable.'
+      required:
+      - assessmentId
+      - consentGiven
+      - guardianConsent
+    ConsentInformationPatch:
+      type: object
+      description: Partial merge-patch fields for a ConsentInformation (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        assessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        informationProvided:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Information provided.
+        risksExplained:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Risks explained.
+        benefitsExplained:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Benefits explained.
+        questionsAnswered:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Questions answered.
+        consentGiven:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Consent given. One of: yes, no.'
+        consentDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Consent date.
+        guardianConsent:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - notApplicable
+          - ''
+          description: 'Guardian consent. One of: yes, no, notApplicable.'
     ContraindicationsAllergies:
       type: object
       properties:
@@ -4518,6 +5318,149 @@ components:
       - previousAnaphylaxis
       - anaphylaxisDetails
       description: Contraindication and allergy screening for vaccination. One-to-one child of assessment.
+    ContraindicationsAllergiesCreate:
+      type: object
+      description: Writable fields to create or replace a ContraindicationsAllergies (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        assessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        eggAllergy:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Egg allergy. One of: yes, no.'
+        gelatinAllergy:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Gelatin allergy. One of: yes, no.'
+        latexAllergy:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Latex allergy. One of: yes, no.'
+        neomycinAllergy:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Neomycin allergy. One of: yes, no.'
+        pregnant:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - notApplicable
+          - ''
+          description: 'Pregnant. One of: yes, no, notApplicable.'
+        pregnancyWeeks:
+          type: string
+          maxLength: 10
+          description: Pregnancy weeks.
+        severeIllness:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Severe illness. One of: yes, no.'
+        previousAnaphylaxis:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Previous anaphylaxis. One of: yes, no.'
+        anaphylaxisDetails:
+          type: string
+          description: Anaphylaxis details.
+      required:
+      - assessmentId
+      - eggAllergy
+      - gelatinAllergy
+      - latexAllergy
+      - neomycinAllergy
+      - pregnant
+      - pregnancyWeeks
+      - severeIllness
+      - previousAnaphylaxis
+      - anaphylaxisDetails
+    ContraindicationsAllergiesPatch:
+      type: object
+      description: Partial merge-patch fields for a ContraindicationsAllergies (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        assessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        eggAllergy:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Egg allergy. One of: yes, no.'
+        gelatinAllergy:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Gelatin allergy. One of: yes, no.'
+        latexAllergy:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Latex allergy. One of: yes, no.'
+        neomycinAllergy:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Neomycin allergy. One of: yes, no.'
+        pregnant:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - notApplicable
+          - ''
+          description: 'Pregnant. One of: yes, no, notApplicable.'
+        pregnancyWeeks:
+          type: string
+          maxLength: 10
+          description: Pregnancy weeks.
+        severeIllness:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Severe illness. One of: yes, no.'
+        previousAnaphylaxis:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Previous anaphylaxis. One of: yes, no.'
+        anaphylaxisDetails:
+          type: string
+          description: Anaphylaxis details.
     FiredRule:
       type: object
       properties:
@@ -4564,6 +5507,66 @@ components:
       - description
       - concernLevel
       description: Vaccination rules that fired during assessment grading. Many-to-one child of grade.
+    FiredRuleCreate:
+      type: object
+      description: Writable fields to create or replace a FiredRule (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        gradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the grade table.
+        ruleId:
+          type: string
+          maxLength: 30
+          description: Identifier of the vaccination rule that fired (e.g. VAX-001).
+        category:
+          type: string
+          maxLength: 50
+          description: Category the rule belongs to (e.g. Childhood, Adult, Contraindication).
+        description:
+          type: string
+          description: Description.
+        concernLevel:
+          type: string
+          enum:
+          - high
+          - medium
+          - low
+          description: 'Concern level: high, medium, or low.'
+      required:
+      - gradeId
+      - ruleId
+      - category
+      - description
+      - concernLevel
+    FiredRulePatch:
+      type: object
+      description: Partial merge-patch fields for a FiredRule (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        gradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the grade table.
+        ruleId:
+          type: string
+          maxLength: 30
+          description: Identifier of the vaccination rule that fired (e.g. VAX-001).
+        category:
+          type: string
+          maxLength: 50
+          description: Category the rule belongs to (e.g. Childhood, Adult, Contraindication).
+        description:
+          type: string
+          description: Description.
+        concernLevel:
+          type: string
+          enum:
+          - high
+          - medium
+          - low
+          description: 'Concern level: high, medium, or low.'
     Grade:
       type: object
       properties:
@@ -4612,6 +5615,70 @@ components:
       - vaccinationScore
       description: Grading result summarizing vaccination level and composite score. One-to-one child
         of assessment.
+    GradeCreate:
+      type: object
+      description: Writable fields to create or replace a Grade (server-managed id, created_at, and updated_at
+        omitted).
+      properties:
+        assessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        vaccinationLevel:
+          type: string
+          enum:
+          - upToDate
+          - partiallyComplete
+          - overdue
+          - contraindicated
+          - draft
+          - ''
+          description: 'Vaccination compliance level: upToDate, partiallyComplete, overdue, contraindicated,
+            or draft.'
+        vaccinationScore:
+          type: integer
+          format: int32
+          description: Composite vaccination score (0-100).
+        gradedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Graded at.
+      required:
+      - assessmentId
+      - vaccinationLevel
+      - vaccinationScore
+    GradePatch:
+      type: object
+      description: Partial merge-patch fields for a Grade (omitted fields keep their stored values; explicit
+        null clears nullable fields).
+      properties:
+        assessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        vaccinationLevel:
+          type: string
+          enum:
+          - upToDate
+          - partiallyComplete
+          - overdue
+          - contraindicated
+          - draft
+          - ''
+          description: 'Vaccination compliance level: upToDate, partiallyComplete, overdue, contraindicated,
+            or draft.'
+        vaccinationScore:
+          type: integer
+          format: int32
+          description: Composite vaccination score (0-100).
+        gradedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Graded at.
     ImmunizationHistory:
       type: object
       properties:
@@ -4687,6 +5754,120 @@ components:
       - immunocompromisedDetails
       description: Immunization history including record source and adverse reaction screening. One-to-one
         child of assessment.
+    ImmunizationHistoryCreate:
+      type: object
+      description: Writable fields to create or replace a ImmunizationHistory (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        assessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        hasVaccinationRecord:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - unknown
+          - ''
+          description: 'Has vaccination record. One of: yes, no, unknown.'
+        recordSource:
+          type: string
+          enum:
+          - redBook
+          - gpRecords
+          - nhsApp
+          - patientRecall
+          - other
+          - ''
+          description: 'Record source. One of: redBook, gpRecords, nhsApp, patientRecall, other.'
+        lastReviewDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Last review date.
+        previousAdverseReactions:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Previous adverse reactions. One of: yes, no.'
+        adverseReactionDetails:
+          type: string
+          description: Adverse reaction details.
+        immunocompromised:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Immunocompromised. One of: yes, no.'
+        immunocompromisedDetails:
+          type: string
+          description: Immunocompromised details.
+      required:
+      - assessmentId
+      - hasVaccinationRecord
+      - recordSource
+      - previousAdverseReactions
+      - adverseReactionDetails
+      - immunocompromised
+      - immunocompromisedDetails
+    ImmunizationHistoryPatch:
+      type: object
+      description: Partial merge-patch fields for a ImmunizationHistory (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        assessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        hasVaccinationRecord:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - unknown
+          - ''
+          description: 'Has vaccination record. One of: yes, no, unknown.'
+        recordSource:
+          type: string
+          enum:
+          - redBook
+          - gpRecords
+          - nhsApp
+          - patientRecall
+          - other
+          - ''
+          description: 'Record source. One of: redBook, gpRecords, nhsApp, patientRecall, other.'
+        lastReviewDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Last review date.
+        previousAdverseReactions:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Previous adverse reactions. One of: yes, no.'
+        adverseReactionDetails:
+          type: string
+          description: Adverse reaction details.
+        immunocompromised:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Immunocompromised. One of: yes, no.'
+        immunocompromisedDetails:
+          type: string
+          description: Immunocompromised details.
     OccupationalVaccinations:
       type: object
       properties:
@@ -4749,6 +5930,98 @@ components:
       - healthcareWorker
       description: Occupational vaccination status including healthcare worker screening. One-to-one child
         of assessment.
+    OccupationalVaccinationsCreate:
+      type: object
+      description: Writable fields to create or replace a OccupationalVaccinations (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        assessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        occupation:
+          type: string
+          maxLength: 255
+          description: Occupation.
+        healthcareWorker:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Healthcare worker. One of: yes, no.'
+        hepatitisBOccupational:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Hepatitis b occupational.
+        influenzaOccupational:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Influenza occupational.
+        varicella:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Varicella.
+        bcgTuberculosis:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Bcg tuberculosis.
+      required:
+      - assessmentId
+      - occupation
+      - healthcareWorker
+    OccupationalVaccinationsPatch:
+      type: object
+      description: Partial merge-patch fields for a OccupationalVaccinations (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        assessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        occupation:
+          type: string
+          maxLength: 255
+          description: Occupation.
+        healthcareWorker:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Healthcare worker. One of: yes, no.'
+        hepatitisBOccupational:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Hepatitis b occupational.
+        influenzaOccupational:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Influenza occupational.
+        varicella:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Varicella.
+        bcgTuberculosis:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Bcg tuberculosis.
     Patient:
       type: object
       properties:
@@ -4847,6 +6120,173 @@ components:
       - name
       - birthDate
       description: Patient
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Name.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        waistAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio
+            (WHR).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating waist-height ratio (WHR).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight as kg.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement.
+        waistHeightRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist-height ratio (WHR) measurement.
+        vo2Max:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: VO2 max measurement.
+      required:
+      - name
+      - birthDate
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Name.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        waistAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio
+            (WHR).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating waist-height ratio (WHR).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight as kg.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement.
+        waistHeightRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist-height ratio (WHR) measurement.
+        vo2Max:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: VO2 max measurement.
     Problem:
       type: object
       description: RFC 9457 problem details
@@ -4949,3 +6389,119 @@ components:
       - travelPlanned
       - travelDestination
       description: Travel vaccination status and destination information. One-to-one child of assessment.
+    TravelVaccinationsCreate:
+      type: object
+      description: Writable fields to create or replace a TravelVaccinations (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        assessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        travelPlanned:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Travel planned. One of: yes, no.'
+        travelDestination:
+          type: string
+          maxLength: 255
+          description: Travel destination.
+        hepatitisA:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Hepatitis a.
+        hepatitisB:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Hepatitis b.
+        typhoid:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Typhoid.
+        yellowFever:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Yellow fever.
+        rabies:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Rabies.
+        japaneseEncephalitis:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Japanese encephalitis.
+      required:
+      - assessmentId
+      - travelPlanned
+      - travelDestination
+    TravelVaccinationsPatch:
+      type: object
+      description: Partial merge-patch fields for a TravelVaccinations (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        assessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        travelPlanned:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Travel planned. One of: yes, no.'
+        travelDestination:
+          type: string
+          maxLength: 255
+          description: Travel destination.
+        hepatitisA:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Hepatitis a.
+        hepatitisB:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Hepatitis b.
+        typhoid:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Typhoid.
+        yellowFever:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Yellow fever.
+        rabies:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Rabies.
+        japaneseEncephalitis:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Japanese encephalitis.

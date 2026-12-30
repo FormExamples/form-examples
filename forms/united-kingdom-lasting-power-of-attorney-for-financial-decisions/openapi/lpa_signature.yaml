@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/LpaSignature"
+              $ref: "#/components/schemas/LpaSignatureCreate"
       responses:
         "200":
           description: The newly created LpaSignature
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/LpaSignature"
+              $ref: "#/components/schemas/LpaSignaturePatch"
       responses:
         "200":
           description: The updated LpaSignature
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/LpaSignature"
+              $ref: "#/components/schemas/LpaSignatureCreate"
       responses:
         "200":
           description: The updated LpaSignature
@@ -357,3 +357,91 @@ components:
         - signed_on_behalf_full_name
         - is_witnessed
       description: LPA signature — one row per signing event on the LP1F deed or registration application; the audit trail for sections 9, 10, 11 and 15.
+    LpaSignatureCreate:
+      type: object
+      description: Writable fields to create or replace a LpaSignature (server-managed id, created_at, and updated_at omitted).
+      properties:
+        lpa_id:
+          type: string
+          format: uuid
+          description: Foreign key to the lasting_power_of_attorney table; cascades on delete.
+        signatory_person_id:
+          type: string
+          format: uuid
+          description: Foreign key to the person table — the person who signed.
+        role:
+          type: string
+          enum:
+            - donor
+            - certificate_provider
+            - attorney
+            - replacement_attorney
+            - applicant
+            - signing_on_behalf_of_donor
+            - trust_corporation_authorised_person
+          description: "Role under which this signature was given. One of: donor, certificate_provider, attorney, replacement_attorney, applicant, signing_on_behalf_of_donor, trust_corporation_authorised_person."
+        lp1f_section:
+          type: integer
+          format: int32
+          description: "LP1F section in which this signature appears. One of: 9 (donor), 10 (certificate provider), 11 (attorneys and replacements), 15 (registration applicant)."
+        signature_blob_path:
+          type: string
+          description: Server-side file reference to the stored signature image / blob.
+        signed_on:
+          type: [string, 'null']
+          format: date
+          description: Date on which the signature was given; used to enforce the LPA Regulations 2007 reg. 9(6) signing order.
+        signed_on_behalf_full_name:
+          type: string
+          description: Full name of the person who physically signed when role = signing_on_behalf_of_donor (donor cannot sign — requires LPC sheet 3).
+        is_witnessed:
+          type: boolean
+          description: TRUE if this signature requires and has a corresponding lpa_witness row; FALSE for the certificate-provider signature which is not witnessed.
+      required:
+        - lpa_id
+        - signatory_person_id
+        - role
+        - lp1f_section
+        - signature_blob_path
+        - signed_on_behalf_full_name
+        - is_witnessed
+    LpaSignaturePatch:
+      type: object
+      description: Partial merge-patch fields for a LpaSignature (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        lpa_id:
+          type: string
+          format: uuid
+          description: Foreign key to the lasting_power_of_attorney table; cascades on delete.
+        signatory_person_id:
+          type: string
+          format: uuid
+          description: Foreign key to the person table — the person who signed.
+        role:
+          type: string
+          enum:
+            - donor
+            - certificate_provider
+            - attorney
+            - replacement_attorney
+            - applicant
+            - signing_on_behalf_of_donor
+            - trust_corporation_authorised_person
+          description: "Role under which this signature was given. One of: donor, certificate_provider, attorney, replacement_attorney, applicant, signing_on_behalf_of_donor, trust_corporation_authorised_person."
+        lp1f_section:
+          type: integer
+          format: int32
+          description: "LP1F section in which this signature appears. One of: 9 (donor), 10 (certificate provider), 11 (attorneys and replacements), 15 (registration applicant)."
+        signature_blob_path:
+          type: string
+          description: Server-side file reference to the stored signature image / blob.
+        signed_on:
+          type: [string, 'null']
+          format: date
+          description: Date on which the signature was given; used to enforce the LPA Regulations 2007 reg. 9(6) signing order.
+        signed_on_behalf_full_name:
+          type: string
+          description: Full name of the person who physically signed when role = signing_on_behalf_of_donor (donor cannot sign — requires LPC sheet 3).
+        is_witnessed:
+          type: boolean
+          description: TRUE if this signature requires and has a corresponding lpa_witness row; FALSE for the certificate-provider signature which is not witnessed.

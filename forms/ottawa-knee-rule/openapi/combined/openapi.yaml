@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -352,7 +352,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/OttawaKneeRuleGradeFlag'
+              $ref: '#/components/schemas/OttawaKneeRuleGradeFlagCreate'
       responses:
         '200':
           description: The newly created OttawaKneeRuleGradeFlag
@@ -436,7 +436,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/OttawaKneeRuleGradeFlag'
+              $ref: '#/components/schemas/OttawaKneeRuleGradeFlagPatch'
       responses:
         '200':
           description: The updated OttawaKneeRuleGradeFlag
@@ -483,7 +483,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/OttawaKneeRuleGradeFlag'
+              $ref: '#/components/schemas/OttawaKneeRuleGradeFlagCreate'
       responses:
         '200':
           description: The updated OttawaKneeRuleGradeFlag
@@ -610,7 +610,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/OttawaKneeRuleGradeRule'
+              $ref: '#/components/schemas/OttawaKneeRuleGradeRuleCreate'
       responses:
         '200':
           description: The newly created OttawaKneeRuleGradeRule
@@ -694,7 +694,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/OttawaKneeRuleGradeRule'
+              $ref: '#/components/schemas/OttawaKneeRuleGradeRulePatch'
       responses:
         '200':
           description: The updated OttawaKneeRuleGradeRule
@@ -741,7 +741,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/OttawaKneeRuleGradeRule'
+              $ref: '#/components/schemas/OttawaKneeRuleGradeRuleCreate'
       responses:
         '200':
           description: The updated OttawaKneeRuleGradeRule
@@ -868,7 +868,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/OttawaKneeRuleGrade'
+              $ref: '#/components/schemas/OttawaKneeRuleGradeCreate'
       responses:
         '200':
           description: The newly created OttawaKneeRuleGrade
@@ -952,7 +952,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/OttawaKneeRuleGrade'
+              $ref: '#/components/schemas/OttawaKneeRuleGradePatch'
       responses:
         '200':
           description: The updated OttawaKneeRuleGrade
@@ -999,7 +999,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/OttawaKneeRuleGrade'
+              $ref: '#/components/schemas/OttawaKneeRuleGradeCreate'
       responses:
         '200':
           description: The updated OttawaKneeRuleGrade
@@ -1126,7 +1126,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/OttawaKneeRule'
+              $ref: '#/components/schemas/OttawaKneeRuleCreate'
       responses:
         '200':
           description: The newly created OttawaKneeRule
@@ -1210,7 +1210,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/OttawaKneeRule'
+              $ref: '#/components/schemas/OttawaKneeRulePatch'
       responses:
         '200':
           description: The updated OttawaKneeRule
@@ -1257,7 +1257,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/OttawaKneeRule'
+              $ref: '#/components/schemas/OttawaKneeRuleCreate'
       responses:
         '200':
           description: The updated OttawaKneeRule
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -1655,6 +1655,127 @@ components:
       - registrationBody
       - registrationNumber
       description: Clinician identifying information for the assessing clinician.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Clinician full name as recorded in the rota.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - doctor
+          - nurse-practitioner
+          - physiotherapist
+          - paramedic
+          - other
+          - ''
+          description: 'Primary clinical role: doctor, nurse-practitioner, physiotherapist, paramedic,
+            or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Clinician full name as recorded in the rota.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - doctor
+          - nurse-practitioner
+          - physiotherapist
+          - paramedic
+          - other
+          - ''
+          description: 'Primary clinical role: doctor, nurse-practitioner, physiotherapist, paramedic,
+            or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
     OttawaKneeRule:
       type: object
       properties:
@@ -1806,6 +1927,143 @@ components:
       - clinicalNotes
       description: 'Main Ottawa Knee Rule assessment record: identification, context, and the five objective
         bedside criterion inputs. A decision rule (ANY-of), not a score.'
+    OttawaKneeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a OttawaKneeRule (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being assessed (restricts delete).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the assessing clinician (restricts delete).
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - amended
+          - signed
+          - ''
+          description: 'Workflow status: draft, submitted, amended, or signed.'
+        patientIdentifier:
+          type: string
+          maxLength: 64
+          description: Local patient identifier as recorded at the point of assessment.
+        assessedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the assessment was carried out.
+        careSetting:
+          type: string
+          enum:
+          - emergency-department
+          - minor-injuries-unit
+          - urgent-care
+          - other
+          - ''
+          description: 'Care setting: emergency-department, minor-injuries-unit, urgent-care, or other.'
+        injuryMechanism:
+          type: string
+          enum:
+          - blunt-trauma
+          - twisting
+          - fall
+          - other
+          - ''
+          description: 'Mechanism of injury: blunt-trauma, twisting, fall, or other.'
+        hoursSinceInjury:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Hours elapsed since the injury; supports the applicability check (the rule is validated
+            for acute injury).
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Patient sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        injuredSide:
+          type: string
+          enum:
+          - left
+          - right
+          - ''
+          description: 'Injured knee side: left or right.'
+        ageYears:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Criterion 1: patient age in years; the criterion fires when age >= 55. Null when
+            unanswered.'
+        patellarTenderness:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Criterion 2 input: tenderness at the patella. Fires the isolated-patellar criterion
+            only when other_bony_tenderness is no.'
+        otherBonyTenderness:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Criterion 2 modifier: bony tenderness other than the patella; when yes it prevents
+            the isolated-patellar criterion from firing and raises a flag.'
+        fibularHeadTenderness:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Criterion 3: tenderness at the head of the fibula.'
+        unableToFlex90:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Criterion 4: inability to flex the knee to 90 degrees.'
+        unableToBearWeight:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Criterion 5: inability to bear weight (take four steps) both immediately after
+            injury and in the emergency department.'
+        clinicalNotes:
+          type: string
+          description: Free-text clinical notes captured alongside the assessment.
+      required:
+      - patientId
+      - status
+      - patientIdentifier
+      - careSetting
+      - injuryMechanism
+      - sex
+      - injuredSide
+      - patellarTenderness
+      - otherBonyTenderness
+      - fibularHeadTenderness
+      - unableToFlex90
+      - unableToBearWeight
+      - clinicalNotes
     OttawaKneeRuleGrade:
       type: object
       properties:
@@ -1858,6 +2116,44 @@ components:
       - gradedAt
       description: 'Computed Ottawa Knee Rule grading result: the binary imaging decision (xray_indicated)
         and decision label. One-to-one with the parent assessment.'
+    OttawaKneeRuleGradeCreate:
+      type: object
+      description: Writable fields to create or replace a OttawaKneeRuleGrade (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        ottawaKneeRuleId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        xrayIndicated:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether a knee radiograph is indicated: yes when any one criterion fires, no when
+            all five are absent.'
+        decision:
+          type: string
+          enum:
+          - xray-indicated
+          - xray-not-indicated
+          - ''
+          description: 'Decision label: xray-indicated or xray-not-indicated.'
+        recommendedAction:
+          type: string
+          description: 'Recommended action: obtain a knee radiograph per local protocol when indicated,
+            otherwise imaging is not required by the rule.'
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+      required:
+      - ottawaKneeRuleId
+      - xrayIndicated
+      - decision
+      - recommendedAction
+      - gradedAt
     OttawaKneeRuleGradeFlag:
       type: object
       properties:
@@ -1921,6 +2217,129 @@ components:
       - suggestedAction
       description: Clinically significant flags that fire independently of the imaging decision, with
         priority and a suggested action for the assessing team.
+    OttawaKneeRuleGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a OttawaKneeRuleGradeFlag (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        ottawaKneeRuleGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-XRAY-INDICATED-001).
+        category:
+          type: string
+          enum:
+          - xray-indicated
+          - unable-to-bear-weight
+          - other-bony-tenderness
+          - applicability
+          - incomplete
+          - other
+          - ''
+          description: 'Flag category: xray-indicated, unable-to-bear-weight, other-bony-tenderness, applicability,
+            incomplete, or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "obtain a knee radiograph per local protocol",
+            "complete the outstanding criterion inputs").
+      required:
+      - ottawaKneeRuleGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    OttawaKneeRuleGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a OttawaKneeRuleGradeFlag (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        ottawaKneeRuleGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-XRAY-INDICATED-001).
+        category:
+          type: string
+          enum:
+          - xray-indicated
+          - unable-to-bear-weight
+          - other-bony-tenderness
+          - applicability
+          - incomplete
+          - other
+          - ''
+          description: 'Flag category: xray-indicated, unable-to-bear-weight, other-bony-tenderness, applicability,
+            incomplete, or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "obtain a knee radiograph per local protocol",
+            "complete the outstanding criterion inputs").
+    OttawaKneeRuleGradePatch:
+      type: object
+      description: Partial merge-patch fields for a OttawaKneeRuleGrade (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        ottawaKneeRuleId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        xrayIndicated:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether a knee radiograph is indicated: yes when any one criterion fires, no when
+            all five are absent.'
+        decision:
+          type: string
+          enum:
+          - xray-indicated
+          - xray-not-indicated
+          - ''
+          description: 'Decision label: xray-indicated or xray-not-indicated.'
+        recommendedAction:
+          type: string
+          description: 'Recommended action: obtain a knee radiograph per local protocol when indicated,
+            otherwise imaging is not required by the rule.'
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
     OttawaKneeRuleGradeRule:
       type: object
       properties:
@@ -1989,6 +2408,229 @@ components:
       - description
       description: 'Audit trail of every decision rule evaluated during Ottawa Knee Rule computation:
         instrument, criterion, whether it fired, category, and description.'
+    OttawaKneeRuleGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a OttawaKneeRuleGradeRule (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        ottawaKneeRuleGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-AGE-01, R-ISOLATED-PATELLAR-01).
+        instrument:
+          type: string
+          enum:
+          - criterion
+          - composite
+          - ''
+          description: 'Decision instrument the rule belongs to: criterion (one of the five) or composite
+            (the ANY-of decision).'
+        criterion:
+          type: string
+          enum:
+          - age
+          - isolated-patellar-tenderness
+          - fibular-head-tenderness
+          - flexion
+          - weight-bearing
+          - decision
+          - other
+          - ''
+          description: 'Criterion the rule relates to: age, isolated-patellar-tenderness, fibular-head-tenderness,
+            flexion, weight-bearing, or decision.'
+        fired:
+          type: boolean
+          description: Whether this criterion was present (true) and therefore contributed to indicating
+            imaging.
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. age, bony-tenderness, range-of-motion, weight-bearing, decision).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired or did not fire.
+      required:
+      - ottawaKneeRuleGradeId
+      - ruleId
+      - instrument
+      - criterion
+      - fired
+      - category
+      - description
+    OttawaKneeRuleGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a OttawaKneeRuleGradeRule (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        ottawaKneeRuleGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-AGE-01, R-ISOLATED-PATELLAR-01).
+        instrument:
+          type: string
+          enum:
+          - criterion
+          - composite
+          - ''
+          description: 'Decision instrument the rule belongs to: criterion (one of the five) or composite
+            (the ANY-of decision).'
+        criterion:
+          type: string
+          enum:
+          - age
+          - isolated-patellar-tenderness
+          - fibular-head-tenderness
+          - flexion
+          - weight-bearing
+          - decision
+          - other
+          - ''
+          description: 'Criterion the rule relates to: age, isolated-patellar-tenderness, fibular-head-tenderness,
+            flexion, weight-bearing, or decision.'
+        fired:
+          type: boolean
+          description: Whether this criterion was present (true) and therefore contributed to indicating
+            imaging.
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. age, bony-tenderness, range-of-motion, weight-bearing, decision).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired or did not fire.
+    OttawaKneeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a OttawaKneeRule (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being assessed (restricts delete).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the assessing clinician (restricts delete).
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - amended
+          - signed
+          - ''
+          description: 'Workflow status: draft, submitted, amended, or signed.'
+        patientIdentifier:
+          type: string
+          maxLength: 64
+          description: Local patient identifier as recorded at the point of assessment.
+        assessedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the assessment was carried out.
+        careSetting:
+          type: string
+          enum:
+          - emergency-department
+          - minor-injuries-unit
+          - urgent-care
+          - other
+          - ''
+          description: 'Care setting: emergency-department, minor-injuries-unit, urgent-care, or other.'
+        injuryMechanism:
+          type: string
+          enum:
+          - blunt-trauma
+          - twisting
+          - fall
+          - other
+          - ''
+          description: 'Mechanism of injury: blunt-trauma, twisting, fall, or other.'
+        hoursSinceInjury:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Hours elapsed since the injury; supports the applicability check (the rule is validated
+            for acute injury).
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Patient sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        injuredSide:
+          type: string
+          enum:
+          - left
+          - right
+          - ''
+          description: 'Injured knee side: left or right.'
+        ageYears:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Criterion 1: patient age in years; the criterion fires when age >= 55. Null when
+            unanswered.'
+        patellarTenderness:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Criterion 2 input: tenderness at the patella. Fires the isolated-patellar criterion
+            only when other_bony_tenderness is no.'
+        otherBonyTenderness:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Criterion 2 modifier: bony tenderness other than the patella; when yes it prevents
+            the isolated-patellar criterion from firing and raises a flag.'
+        fibularHeadTenderness:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Criterion 3: tenderness at the head of the fibula.'
+        unableToFlex90:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Criterion 4: inability to flex the knee to 90 degrees.'
+        unableToBearWeight:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Criterion 5: inability to bear weight (take four steps) both immediately after
+            injury and in the emergency department.'
+        clinicalNotes:
+          type: string
+          description: Free-text clinical notes captured alongside the assessment.
     Patient:
       type: object
       properties:
@@ -2088,6 +2730,173 @@ components:
       - sex
       - allergiesSummary
       description: Patient demographic information used by the Ottawa Knee Rule assessment record.
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name as recorded on the wristband.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
+      required:
+      - name
+      - birthDate
+      - sex
+      - allergiesSummary
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name as recorded on the wristband.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
     Problem:
       type: object
       description: RFC 9457 problem details

@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedKingdomVehicleRegistrationApplicationGrade"
+              $ref: "#/components/schemas/UnitedKingdomVehicleRegistrationApplicationGradeCreate"
       responses:
         "200":
           description: The newly created UnitedKingdomVehicleRegistrationApplicationGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedKingdomVehicleRegistrationApplicationGrade"
+              $ref: "#/components/schemas/UnitedKingdomVehicleRegistrationApplicationGradePatch"
       responses:
         "200":
           description: The updated UnitedKingdomVehicleRegistrationApplicationGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedKingdomVehicleRegistrationApplicationGrade"
+              $ref: "#/components/schemas/UnitedKingdomVehicleRegistrationApplicationGradeCreate"
       responses:
         "200":
           description: The updated UnitedKingdomVehicleRegistrationApplicationGrade
@@ -342,3 +342,64 @@ components:
         - missing_item_count
         - graded_at
       description: Computed completeness and validity classification for a vehicle registration application (ready-to-submit, incomplete, needs-supporting-documents), the fee due, and the count of missing items.
+    UnitedKingdomVehicleRegistrationApplicationGradeCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedKingdomVehicleRegistrationApplicationGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        united_kingdom_vehicle_registration_application_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent application (unique, 1:1).
+        validity_class:
+          type: string
+          enum:
+            - ready-to-submit
+            - incomplete
+            - needs-supporting-documents
+            - ""
+          description: "Validity classification: ready-to-submit, incomplete, or needs-supporting-documents (incomplete takes precedence)."
+        fee_due_as_pence:
+          type: [integer, 'null']
+          format: int32
+          description: Fee the DVLA requires for this application, in pence.
+        missing_item_count:
+          type: integer
+          format: int32
+          description: Number of missing data items and documents found.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.
+      required:
+        - united_kingdom_vehicle_registration_application_id
+        - validity_class
+        - missing_item_count
+        - graded_at
+    UnitedKingdomVehicleRegistrationApplicationGradePatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedKingdomVehicleRegistrationApplicationGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        united_kingdom_vehicle_registration_application_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent application (unique, 1:1).
+        validity_class:
+          type: string
+          enum:
+            - ready-to-submit
+            - incomplete
+            - needs-supporting-documents
+            - ""
+          description: "Validity classification: ready-to-submit, incomplete, or needs-supporting-documents (incomplete takes precedence)."
+        fee_due_as_pence:
+          type: [integer, 'null']
+          format: int32
+          description: Fee the DVLA requires for this application, in pence.
+        missing_item_count:
+          type: integer
+          format: int32
+          description: Number of missing data items and documents found.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.

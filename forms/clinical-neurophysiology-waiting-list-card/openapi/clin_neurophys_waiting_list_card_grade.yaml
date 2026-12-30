@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ClinNeurophysWaitingListCardGrade"
+              $ref: "#/components/schemas/ClinNeurophysWaitingListCardGradeCreate"
       responses:
         "200":
           description: The newly created ClinNeurophysWaitingListCardGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ClinNeurophysWaitingListCardGrade"
+              $ref: "#/components/schemas/ClinNeurophysWaitingListCardGradePatch"
       responses:
         "200":
           description: The updated ClinNeurophysWaitingListCardGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ClinNeurophysWaitingListCardGrade"
+              $ref: "#/components/schemas/ClinNeurophysWaitingListCardGradeCreate"
       responses:
         "200":
           description: The updated ClinNeurophysWaitingListCardGrade
@@ -375,3 +375,129 @@ components:
         - grader_notes
         - graded_at
       description: Computed grading result for a waiting list card. One-to-one child of the card. Stores the Waiting Time Status, clinical priority, and derived day / week counts used by the dashboard and patient view.
+    ClinNeurophysWaitingListCardGradeCreate:
+      type: object
+      description: Writable fields to create or replace a ClinNeurophysWaitingListCardGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        clin_neurophys_waiting_list_card_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent waiting list card (unique, 1:1).
+        waiting_time_status:
+          type: string
+          enum:
+            - within-target
+            - approaching-breach
+            - breached
+            - long-wait
+            - ""
+          description: "Waiting Time Status band: within-target, approaching-breach, breached, long-wait."
+        clinical_priority:
+          type: string
+          enum:
+            - P1a
+            - P1b
+            - P2
+            - P3
+            - P4
+            - P5
+            - P6
+            - ""
+          description: Clinical priority that drove the calculation (echo of the input).
+        target_wait_weeks:
+          type: [number, 'null']
+          format: double
+          description: Maximum permitted wait in weeks for the recorded clinical priority.
+        days_waited:
+          type: [integer, 'null']
+          format: int32
+          description: Days elapsed since the RTT clock-start date.
+        weeks_waited:
+          type: [number, 'null']
+          format: double
+          description: Weeks elapsed since the RTT clock-start date.
+        days_to_target:
+          type: [integer, 'null']
+          format: int32
+          description: Days remaining until the priority-driven target wait is reached (negative if exceeded).
+        days_to_breach:
+          type: [integer, 'null']
+          format: int32
+          description: Days remaining until the 18-week RTT breach threshold is reached (negative if breached).
+        days_to_appointment:
+          type: [integer, 'null']
+          format: int32
+          description: Days until the next scheduled appointment (negative if in the past).
+        grader_notes:
+          type: string
+          description: Free-text grader notes (typically empty; populated when the engine cannot compute).
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
+      required:
+        - clin_neurophys_waiting_list_card_id
+        - waiting_time_status
+        - clinical_priority
+        - grader_notes
+        - graded_at
+    ClinNeurophysWaitingListCardGradePatch:
+      type: object
+      description: Partial merge-patch fields for a ClinNeurophysWaitingListCardGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        clin_neurophys_waiting_list_card_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent waiting list card (unique, 1:1).
+        waiting_time_status:
+          type: string
+          enum:
+            - within-target
+            - approaching-breach
+            - breached
+            - long-wait
+            - ""
+          description: "Waiting Time Status band: within-target, approaching-breach, breached, long-wait."
+        clinical_priority:
+          type: string
+          enum:
+            - P1a
+            - P1b
+            - P2
+            - P3
+            - P4
+            - P5
+            - P6
+            - ""
+          description: Clinical priority that drove the calculation (echo of the input).
+        target_wait_weeks:
+          type: [number, 'null']
+          format: double
+          description: Maximum permitted wait in weeks for the recorded clinical priority.
+        days_waited:
+          type: [integer, 'null']
+          format: int32
+          description: Days elapsed since the RTT clock-start date.
+        weeks_waited:
+          type: [number, 'null']
+          format: double
+          description: Weeks elapsed since the RTT clock-start date.
+        days_to_target:
+          type: [integer, 'null']
+          format: int32
+          description: Days remaining until the priority-driven target wait is reached (negative if exceeded).
+        days_to_breach:
+          type: [integer, 'null']
+          format: int32
+          description: Days remaining until the 18-week RTT breach threshold is reached (negative if breached).
+        days_to_appointment:
+          type: [integer, 'null']
+          format: int32
+          description: Days until the next scheduled appointment (negative if in the past).
+        grader_notes:
+          type: string
+          description: Free-text grader notes (typically empty; populated when the engine cannot compute).
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.

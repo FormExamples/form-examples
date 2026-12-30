@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/NewbornBloodSpotScreeningGradeRule"
+              $ref: "#/components/schemas/NewbornBloodSpotScreeningGradeRuleCreate"
       responses:
         "200":
           description: The newly created NewbornBloodSpotScreeningGradeRule
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/NewbornBloodSpotScreeningGradeRule"
+              $ref: "#/components/schemas/NewbornBloodSpotScreeningGradeRulePatch"
       responses:
         "200":
           description: The updated NewbornBloodSpotScreeningGradeRule
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/NewbornBloodSpotScreeningGradeRule"
+              $ref: "#/components/schemas/NewbornBloodSpotScreeningGradeRuleCreate"
       responses:
         "200":
           description: The updated NewbornBloodSpotScreeningGradeRule
@@ -345,3 +345,69 @@ components:
         - category
         - description
       description: "Audit trail of every classification rule that fired during grading: pathway stage, category, and description."
+    NewbornBloodSpotScreeningGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a NewbornBloodSpotScreeningGradeRule (server-managed id, created_at, and updated_at omitted).
+      properties:
+        newborn_blood_spot_screening_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-OUTCOME-REFERRAL-01).
+        stage:
+          type: string
+          enum:
+            - condition
+            - outcome
+            - referral
+            - sample-quality
+            - completeness
+            - ""
+          description: "Pathway stage the rule concerns: condition, outcome, referral, sample-quality, or completeness."
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. classification, precedence, conditional-requirement).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+        - newborn_blood_spot_screening_grade_id
+        - rule_id
+        - stage
+        - category
+        - description
+    NewbornBloodSpotScreeningGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a NewbornBloodSpotScreeningGradeRule (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        newborn_blood_spot_screening_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-OUTCOME-REFERRAL-01).
+        stage:
+          type: string
+          enum:
+            - condition
+            - outcome
+            - referral
+            - sample-quality
+            - completeness
+            - ""
+          description: "Pathway stage the rule concerns: condition, outcome, referral, sample-quality, or completeness."
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. classification, precedence, conditional-requirement).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.

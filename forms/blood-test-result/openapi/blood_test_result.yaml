@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/BloodTestResult"
+              $ref: "#/components/schemas/BloodTestResultCreate"
       responses:
         "200":
           description: The newly created BloodTestResult
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/BloodTestResult"
+              $ref: "#/components/schemas/BloodTestResultPatch"
       responses:
         "200":
           description: The updated BloodTestResult
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/BloodTestResult"
+              $ref: "#/components/schemas/BloodTestResultCreate"
       responses:
         "200":
           description: The updated BloodTestResult
@@ -504,3 +504,374 @@ components:
         - critical_result_communicated
         - reported_to
       description: Blood / pathology test result (report). Captures the specimen, clinical history, the quantitative analyte result values (full blood count, urea & electrolytes / renal, liver function, inflammation, glycaemic, endocrine, haematinics, and coagulation), the overall interpretation summary with abnormal- and critical-value flags, the narrative and impression, recommended follow-up, and critical-result communication. This is the source-of-truth record that the four-axis interpretation grade is computed from.
+    BloodTestResultCreate:
+      type: object
+      description: Writable fields to create or replace a BloodTestResult (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the reporting clinician (pathologist / reporting biomedical or clinical scientist / authorising clinician).
+        originating_request_reference:
+          type: string
+          maxLength: 255
+          description: Free-text reference linking this report back to the originating blood-test request (referral / test order).
+        report_status:
+          type: string
+          enum:
+            - preliminary
+            - final
+            - amended
+            - cancelled
+            - ""
+          description: "Report lifecycle status: preliminary, final, amended, cancelled."
+        performed_date:
+          type: [string, 'null']
+          format: date
+          description: Date the specimen was collected / the test was performed.
+        reported_date:
+          type: [string, 'null']
+          format: date
+          description: Date the report was authored / authorised.
+        specimen_type:
+          type: string
+          enum:
+            - serum
+            - plasma
+            - whole-blood
+            - ""
+          description: "Specimen type analysed: serum, plasma, whole-blood."
+        specimen_condition:
+          type: string
+          enum:
+            - satisfactory
+            - haemolysed
+            - lipaemic
+            - clotted
+            - insufficient
+            - ""
+          description: "Specimen condition / quality: satisfactory, haemolysed, lipaemic, clotted, insufficient."
+        clinical_history:
+          type: string
+          maxLength: 1000
+          description: Clinical history and the question the test was performed to answer.
+        haemoglobin_g_l:
+          type: [number, 'null']
+          format: double
+          description: Haemoglobin concentration in g/L (FBC). Adult reference approx. 130-180 (male) / 115-160 (female) g/L.
+        white_cell_count:
+          type: [number, 'null']
+          format: double
+          description: Total white cell count in x10^9/L (FBC). Adult reference approx. 4.0-11.0.
+        platelets:
+          type: [number, 'null']
+          format: double
+          description: Platelet count in x10^9/L (FBC). Adult reference approx. 150-400.
+        neutrophils:
+          type: [number, 'null']
+          format: double
+          description: Absolute neutrophil count in x10^9/L (FBC). Adult reference approx. 2.0-7.5.
+        sodium_mmol_l:
+          type: [number, 'null']
+          format: double
+          description: Serum / plasma sodium in mmol/L (U&E). Adult reference approx. 133-146.
+        potassium_mmol_l:
+          type: [number, 'null']
+          format: double
+          description: Serum / plasma potassium in mmol/L (U&E). Adult reference approx. 3.5-5.3.
+        urea_mmol_l:
+          type: [number, 'null']
+          format: double
+          description: Serum / plasma urea in mmol/L (U&E). Adult reference approx. 2.5-7.8.
+        creatinine_umol_l:
+          type: [number, 'null']
+          format: double
+          description: Serum / plasma creatinine in umol/L (renal). Adult reference approx. 60-110.
+        egfr:
+          type: [number, 'null']
+          format: double
+          description: Estimated glomerular filtration rate in mL/min/1.73m^2 (renal). >=90 normal; <60 indicates reduced function.
+        alt_u_l:
+          type: [number, 'null']
+          format: double
+          description: Alanine aminotransferase in U/L (LFT). Adult reference approx. <=40-50.
+        alkaline_phosphatase:
+          type: [number, 'null']
+          format: double
+          description: Alkaline phosphatase in U/L (LFT). Adult reference approx. 30-130.
+        bilirubin_umol_l:
+          type: [number, 'null']
+          format: double
+          description: Total bilirubin in umol/L (LFT). Adult reference approx. <=21.
+        albumin_g_l:
+          type: [number, 'null']
+          format: double
+          description: Serum albumin in g/L (LFT). Adult reference approx. 35-50.
+        c_reactive_protein:
+          type: [number, 'null']
+          format: double
+          description: C-reactive protein in mg/L (inflammation). Adult reference approx. <5.
+        hba1c_mmol_mol:
+          type: [number, 'null']
+          format: double
+          description: Glycated haemoglobin (HbA1c) in mmol/mol (IFCC). <42 normal; 42-47 prediabetes; >=48 diabetes range.
+        glucose_mmol_l:
+          type: [number, 'null']
+          format: double
+          description: Plasma glucose in mmol/L. Fasting reference approx. 3.9-5.5.
+        tsh:
+          type: [number, 'null']
+          format: double
+          description: Thyroid-stimulating hormone in mU/L (endocrine). Adult reference approx. 0.3-4.2.
+        ferritin:
+          type: [number, 'null']
+          format: double
+          description: Serum ferritin in ug/L (haematinics). Adult reference approx. 15-300 (varies by sex).
+        inr:
+          type: [number, 'null']
+          format: double
+          description: International normalised ratio (coagulation). Reference approx. 0.8-1.2 when not anticoagulated.
+        overall_result_status:
+          type: string
+          enum:
+            - normal
+            - abnormal
+            - critical
+            - ""
+          description: "Overall result status summarised by the reporter: normal, abnormal, critical."
+        abnormal_results_present:
+          type: boolean
+          description: Whether one or more analyte results fall outside their reference range.
+        critical_value_present:
+          type: boolean
+          description: Whether one or more analyte results breach a critical (panic) value requiring urgent communication.
+        critical_value_detail:
+          type: string
+          maxLength: 1000
+          description: Free-text detail of which critical (panic) value(s) were breached.
+        findings_narrative:
+          type: string
+          maxLength: 2000
+          description: Narrative description of the result findings (the body of the report).
+        comparison_with_previous:
+          type: string
+          maxLength: 1000
+          description: Comparison with relevant previous results (trend / delta).
+        impression:
+          type: string
+          maxLength: 2000
+          description: Summary impression / conclusion answering the clinical question.
+        reporting_category:
+          type: string
+          maxLength: 50
+          description: Structured-reporting category label (e.g. an eGFR CKD stage or a diabetes glycaemic band).
+        recommended_follow_up:
+          type: string
+          maxLength: 1000
+          description: Recommended follow-up testing, referral, or management.
+        critical_result_communicated:
+          type: boolean
+          description: Whether a critical / urgent / unexpected significant result was communicated directly to the requester.
+        reported_to:
+          type: string
+          maxLength: 500
+          description: Who the critical / urgent result was communicated to, with date and time if applicable.
+      required:
+        - patient_id
+        - clinician_id
+        - originating_request_reference
+        - report_status
+        - specimen_type
+        - specimen_condition
+        - clinical_history
+        - overall_result_status
+        - abnormal_results_present
+        - critical_value_present
+        - critical_value_detail
+        - findings_narrative
+        - comparison_with_previous
+        - impression
+        - reporting_category
+        - recommended_follow_up
+        - critical_result_communicated
+        - reported_to
+    BloodTestResultPatch:
+      type: object
+      description: Partial merge-patch fields for a BloodTestResult (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the reporting clinician (pathologist / reporting biomedical or clinical scientist / authorising clinician).
+        originating_request_reference:
+          type: string
+          maxLength: 255
+          description: Free-text reference linking this report back to the originating blood-test request (referral / test order).
+        report_status:
+          type: string
+          enum:
+            - preliminary
+            - final
+            - amended
+            - cancelled
+            - ""
+          description: "Report lifecycle status: preliminary, final, amended, cancelled."
+        performed_date:
+          type: [string, 'null']
+          format: date
+          description: Date the specimen was collected / the test was performed.
+        reported_date:
+          type: [string, 'null']
+          format: date
+          description: Date the report was authored / authorised.
+        specimen_type:
+          type: string
+          enum:
+            - serum
+            - plasma
+            - whole-blood
+            - ""
+          description: "Specimen type analysed: serum, plasma, whole-blood."
+        specimen_condition:
+          type: string
+          enum:
+            - satisfactory
+            - haemolysed
+            - lipaemic
+            - clotted
+            - insufficient
+            - ""
+          description: "Specimen condition / quality: satisfactory, haemolysed, lipaemic, clotted, insufficient."
+        clinical_history:
+          type: string
+          maxLength: 1000
+          description: Clinical history and the question the test was performed to answer.
+        haemoglobin_g_l:
+          type: [number, 'null']
+          format: double
+          description: Haemoglobin concentration in g/L (FBC). Adult reference approx. 130-180 (male) / 115-160 (female) g/L.
+        white_cell_count:
+          type: [number, 'null']
+          format: double
+          description: Total white cell count in x10^9/L (FBC). Adult reference approx. 4.0-11.0.
+        platelets:
+          type: [number, 'null']
+          format: double
+          description: Platelet count in x10^9/L (FBC). Adult reference approx. 150-400.
+        neutrophils:
+          type: [number, 'null']
+          format: double
+          description: Absolute neutrophil count in x10^9/L (FBC). Adult reference approx. 2.0-7.5.
+        sodium_mmol_l:
+          type: [number, 'null']
+          format: double
+          description: Serum / plasma sodium in mmol/L (U&E). Adult reference approx. 133-146.
+        potassium_mmol_l:
+          type: [number, 'null']
+          format: double
+          description: Serum / plasma potassium in mmol/L (U&E). Adult reference approx. 3.5-5.3.
+        urea_mmol_l:
+          type: [number, 'null']
+          format: double
+          description: Serum / plasma urea in mmol/L (U&E). Adult reference approx. 2.5-7.8.
+        creatinine_umol_l:
+          type: [number, 'null']
+          format: double
+          description: Serum / plasma creatinine in umol/L (renal). Adult reference approx. 60-110.
+        egfr:
+          type: [number, 'null']
+          format: double
+          description: Estimated glomerular filtration rate in mL/min/1.73m^2 (renal). >=90 normal; <60 indicates reduced function.
+        alt_u_l:
+          type: [number, 'null']
+          format: double
+          description: Alanine aminotransferase in U/L (LFT). Adult reference approx. <=40-50.
+        alkaline_phosphatase:
+          type: [number, 'null']
+          format: double
+          description: Alkaline phosphatase in U/L (LFT). Adult reference approx. 30-130.
+        bilirubin_umol_l:
+          type: [number, 'null']
+          format: double
+          description: Total bilirubin in umol/L (LFT). Adult reference approx. <=21.
+        albumin_g_l:
+          type: [number, 'null']
+          format: double
+          description: Serum albumin in g/L (LFT). Adult reference approx. 35-50.
+        c_reactive_protein:
+          type: [number, 'null']
+          format: double
+          description: C-reactive protein in mg/L (inflammation). Adult reference approx. <5.
+        hba1c_mmol_mol:
+          type: [number, 'null']
+          format: double
+          description: Glycated haemoglobin (HbA1c) in mmol/mol (IFCC). <42 normal; 42-47 prediabetes; >=48 diabetes range.
+        glucose_mmol_l:
+          type: [number, 'null']
+          format: double
+          description: Plasma glucose in mmol/L. Fasting reference approx. 3.9-5.5.
+        tsh:
+          type: [number, 'null']
+          format: double
+          description: Thyroid-stimulating hormone in mU/L (endocrine). Adult reference approx. 0.3-4.2.
+        ferritin:
+          type: [number, 'null']
+          format: double
+          description: Serum ferritin in ug/L (haematinics). Adult reference approx. 15-300 (varies by sex).
+        inr:
+          type: [number, 'null']
+          format: double
+          description: International normalised ratio (coagulation). Reference approx. 0.8-1.2 when not anticoagulated.
+        overall_result_status:
+          type: string
+          enum:
+            - normal
+            - abnormal
+            - critical
+            - ""
+          description: "Overall result status summarised by the reporter: normal, abnormal, critical."
+        abnormal_results_present:
+          type: boolean
+          description: Whether one or more analyte results fall outside their reference range.
+        critical_value_present:
+          type: boolean
+          description: Whether one or more analyte results breach a critical (panic) value requiring urgent communication.
+        critical_value_detail:
+          type: string
+          maxLength: 1000
+          description: Free-text detail of which critical (panic) value(s) were breached.
+        findings_narrative:
+          type: string
+          maxLength: 2000
+          description: Narrative description of the result findings (the body of the report).
+        comparison_with_previous:
+          type: string
+          maxLength: 1000
+          description: Comparison with relevant previous results (trend / delta).
+        impression:
+          type: string
+          maxLength: 2000
+          description: Summary impression / conclusion answering the clinical question.
+        reporting_category:
+          type: string
+          maxLength: 50
+          description: Structured-reporting category label (e.g. an eGFR CKD stage or a diabetes glycaemic band).
+        recommended_follow_up:
+          type: string
+          maxLength: 1000
+          description: Recommended follow-up testing, referral, or management.
+        critical_result_communicated:
+          type: boolean
+          description: Whether a critical / urgent / unexpected significant result was communicated directly to the requester.
+        reported_to:
+          type: string
+          maxLength: 500
+          description: Who the critical / urgent result was communicated to, with date and time if applicable.

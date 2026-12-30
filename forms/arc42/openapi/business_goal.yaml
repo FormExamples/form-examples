@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/BusinessGoal"
+              $ref: "#/components/schemas/BusinessGoalCreate"
       responses:
         "200":
           description: The newly created BusinessGoal
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/BusinessGoal"
+              $ref: "#/components/schemas/BusinessGoalPatch"
       responses:
         "200":
           description: The updated BusinessGoal
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/BusinessGoal"
+              $ref: "#/components/schemas/BusinessGoalCreate"
       responses:
         "200":
           description: The updated BusinessGoal
@@ -332,3 +332,44 @@ components:
         - name
         - description
       description: Business goal captured in §1 Introduction & Goals of the arc42 documentation.
+    BusinessGoalCreate:
+      type: object
+      description: Writable fields to create or replace a BusinessGoal (server-managed id, created_at, and updated_at omitted).
+      properties:
+        arc42_documentation_id:
+          type: string
+          format: uuid
+          description: Parent documentation (cascade-deleted).
+        ordinal:
+          type: integer
+          format: int32
+          description: Display/order index within the parent documentation.
+        name:
+          type: string
+          description: Short name or title of the business goal.
+        description:
+          type: string
+          description: Detailed description of the business goal.
+      required:
+        - arc42_documentation_id
+        - ordinal
+        - name
+        - description
+    BusinessGoalPatch:
+      type: object
+      description: Partial merge-patch fields for a BusinessGoal (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        arc42_documentation_id:
+          type: string
+          format: uuid
+          description: Parent documentation (cascade-deleted).
+        ordinal:
+          type: integer
+          format: int32
+          description: Display/order index within the parent documentation.
+        name:
+          type: string
+          description: Short name or title of the business goal.
+        description:
+          type: string
+          description: Detailed description of the business goal.

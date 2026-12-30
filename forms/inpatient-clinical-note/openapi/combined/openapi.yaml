@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/InpatientClinicalNoteGradeFlag'
+              $ref: '#/components/schemas/InpatientClinicalNoteGradeFlagCreate'
       responses:
         '200':
           description: The newly created InpatientClinicalNoteGradeFlag
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/InpatientClinicalNoteGradeFlag'
+              $ref: '#/components/schemas/InpatientClinicalNoteGradeFlagPatch'
       responses:
         '200':
           description: The updated InpatientClinicalNoteGradeFlag
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/InpatientClinicalNoteGradeFlag'
+              $ref: '#/components/schemas/InpatientClinicalNoteGradeFlagCreate'
       responses:
         '200':
           description: The updated InpatientClinicalNoteGradeFlag
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/InpatientClinicalNoteGradeRule'
+              $ref: '#/components/schemas/InpatientClinicalNoteGradeRuleCreate'
       responses:
         '200':
           description: The newly created InpatientClinicalNoteGradeRule
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/InpatientClinicalNoteGradeRule'
+              $ref: '#/components/schemas/InpatientClinicalNoteGradeRulePatch'
       responses:
         '200':
           description: The updated InpatientClinicalNoteGradeRule
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/InpatientClinicalNoteGradeRule'
+              $ref: '#/components/schemas/InpatientClinicalNoteGradeRuleCreate'
       responses:
         '200':
           description: The updated InpatientClinicalNoteGradeRule
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/InpatientClinicalNoteGrade'
+              $ref: '#/components/schemas/InpatientClinicalNoteGradeCreate'
       responses:
         '200':
           description: The newly created InpatientClinicalNoteGrade
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/InpatientClinicalNoteGrade'
+              $ref: '#/components/schemas/InpatientClinicalNoteGradePatch'
       responses:
         '200':
           description: The updated InpatientClinicalNoteGrade
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/InpatientClinicalNoteGrade'
+              $ref: '#/components/schemas/InpatientClinicalNoteGradeCreate'
       responses:
         '200':
           description: The updated InpatientClinicalNoteGrade
@@ -1113,7 +1113,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/InpatientClinicalNoteInvestigation'
+              $ref: '#/components/schemas/InpatientClinicalNoteInvestigationCreate'
       responses:
         '200':
           description: The newly created InpatientClinicalNoteInvestigation
@@ -1197,7 +1197,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/InpatientClinicalNoteInvestigation'
+              $ref: '#/components/schemas/InpatientClinicalNoteInvestigationPatch'
       responses:
         '200':
           description: The updated InpatientClinicalNoteInvestigation
@@ -1244,7 +1244,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/InpatientClinicalNoteInvestigation'
+              $ref: '#/components/schemas/InpatientClinicalNoteInvestigationCreate'
       responses:
         '200':
           description: The updated InpatientClinicalNoteInvestigation
@@ -1371,7 +1371,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/InpatientClinicalNoteJob'
+              $ref: '#/components/schemas/InpatientClinicalNoteJobCreate'
       responses:
         '200':
           description: The newly created InpatientClinicalNoteJob
@@ -1455,7 +1455,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/InpatientClinicalNoteJob'
+              $ref: '#/components/schemas/InpatientClinicalNoteJobPatch'
       responses:
         '200':
           description: The updated InpatientClinicalNoteJob
@@ -1502,7 +1502,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/InpatientClinicalNoteJob'
+              $ref: '#/components/schemas/InpatientClinicalNoteJobCreate'
       responses:
         '200':
           description: The updated InpatientClinicalNoteJob
@@ -1629,7 +1629,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/InpatientClinicalNoteMedicationChange'
+              $ref: '#/components/schemas/InpatientClinicalNoteMedicationChangeCreate'
       responses:
         '200':
           description: The newly created InpatientClinicalNoteMedicationChange
@@ -1713,7 +1713,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/InpatientClinicalNoteMedicationChange'
+              $ref: '#/components/schemas/InpatientClinicalNoteMedicationChangePatch'
       responses:
         '200':
           description: The updated InpatientClinicalNoteMedicationChange
@@ -1760,7 +1760,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/InpatientClinicalNoteMedicationChange'
+              $ref: '#/components/schemas/InpatientClinicalNoteMedicationChangeCreate'
       responses:
         '200':
           description: The updated InpatientClinicalNoteMedicationChange
@@ -1887,7 +1887,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/InpatientClinicalNoteProblem'
+              $ref: '#/components/schemas/InpatientClinicalNoteProblemCreate'
       responses:
         '200':
           description: The newly created InpatientClinicalNoteProblem
@@ -1971,7 +1971,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/InpatientClinicalNoteProblem'
+              $ref: '#/components/schemas/InpatientClinicalNoteProblemPatch'
       responses:
         '200':
           description: The updated InpatientClinicalNoteProblem
@@ -2018,7 +2018,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/InpatientClinicalNoteProblem'
+              $ref: '#/components/schemas/InpatientClinicalNoteProblemCreate'
       responses:
         '200':
           description: The updated InpatientClinicalNoteProblem
@@ -2145,7 +2145,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/InpatientClinicalNote'
+              $ref: '#/components/schemas/InpatientClinicalNoteCreate'
       responses:
         '200':
           description: The newly created InpatientClinicalNote
@@ -2229,7 +2229,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/InpatientClinicalNote'
+              $ref: '#/components/schemas/InpatientClinicalNotePatch'
       responses:
         '200':
           description: The updated InpatientClinicalNote
@@ -2276,7 +2276,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/InpatientClinicalNote'
+              $ref: '#/components/schemas/InpatientClinicalNoteCreate'
       responses:
         '200':
           description: The updated InpatientClinicalNote
@@ -2486,7 +2486,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -2570,7 +2570,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -2617,7 +2617,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -2793,6 +2793,195 @@ components:
       - registrationNumber
       description: Clinician identifying information for the author of an inpatient clinical note, the
         responsible consultant, and any named senior reviewer.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Clinician full name as recorded on the note.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - foundation-doctor
+          - core-trainee
+          - specialty-registrar
+          - consultant
+          - acp
+          - physician-associate
+          - nurse
+          - nurse-practitioner
+          - pharmacist
+          - allied-health-professional
+          - other
+          - ''
+          description: 'Professional role: foundation-doctor, core-trainee, specialty-registrar, consultant,
+            acp (advanced clinical practitioner), physician-associate, nurse, nurse-practitioner, pharmacist,
+            allied-health-professional, or other.'
+        grade:
+          type: string
+          enum:
+          - FY1
+          - FY2
+          - CT1
+          - CT2
+          - CT3
+          - ST1
+          - ST2
+          - ST3
+          - ST4
+          - ST5
+          - ST6
+          - ST7
+          - ST8
+          - SAS
+          - consultant
+          - other
+          - ''
+          description: 'Training or employment grade: FY1, FY2, CT1..CT3, ST1..ST8, SAS, consultant, or
+            other.'
+        specialty:
+          type: string
+          maxLength: 60
+          description: Clinical specialty the clinician works in.
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
+      required:
+      - name
+      - role
+      - grade
+      - specialty
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Clinician full name as recorded on the note.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - foundation-doctor
+          - core-trainee
+          - specialty-registrar
+          - consultant
+          - acp
+          - physician-associate
+          - nurse
+          - nurse-practitioner
+          - pharmacist
+          - allied-health-professional
+          - other
+          - ''
+          description: 'Professional role: foundation-doctor, core-trainee, specialty-registrar, consultant,
+            acp (advanced clinical practitioner), physician-associate, nurse, nurse-practitioner, pharmacist,
+            allied-health-professional, or other.'
+        grade:
+          type: string
+          enum:
+          - FY1
+          - FY2
+          - CT1
+          - CT2
+          - CT3
+          - ST1
+          - ST2
+          - ST3
+          - ST4
+          - ST5
+          - ST6
+          - ST7
+          - ST8
+          - SAS
+          - consultant
+          - other
+          - ''
+          description: 'Training or employment grade: FY1, FY2, CT1..CT3, ST1..ST8, SAS, consultant, or
+            other.'
+        specialty:
+          type: string
+          maxLength: 60
+          description: Clinical specialty the clinician works in.
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
     InpatientClinicalNote:
       type: object
       properties:
@@ -3686,6 +3875,883 @@ components:
         history, observations and NEWS2, examination findings, risk assessments, clinical impression,
         plan and escalation, communication, and sign-off. Problems, medication changes, investigations,
         and jobs live in child tables.'
+    InpatientClinicalNoteCreate:
+      type: object
+      description: Writable fields to create or replace a InpatientClinicalNote (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient the note is about.
+        authorId:
+          type: string
+          format: uuid
+          description: Foreign key to the clinician who authored the note.
+        responsibleConsultantId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the consultant responsible for the patient, when recorded.
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - amended
+          - signed
+          description: 'Record status: draft, submitted, amended, or signed. A correction is written as
+            a new amended note rather than an edit in place.'
+        noteType:
+          type: string
+          enum:
+          - admission-clerking
+          - progress
+          - consult
+          - event
+          - procedure
+          - handover
+          - transfer
+          - discharge-planning
+          - ''
+          description: 'Note type, which determines the required-component set: admission-clerking, progress,
+            consult, event, procedure, handover, transfer, or discharge-planning.'
+        hospitalName:
+          type: string
+          maxLength: 255
+          description: Hospital where the note was written.
+        wardName:
+          type: string
+          maxLength: 100
+          description: Ward where the patient is located.
+        bedNumber:
+          type: string
+          maxLength: 20
+          description: Bed or bay identifier.
+        noteAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp the note refers to, i.e. when the clinical events occurred. Distinct
+            from created_at, which is when the entry was written.
+        authorName:
+          type: string
+          maxLength: 255
+          description: Author full name as written on the note.
+        authorGrade:
+          type: string
+          enum:
+          - FY1
+          - FY2
+          - CT1
+          - CT2
+          - CT3
+          - ST1
+          - ST2
+          - ST3
+          - ST4
+          - ST5
+          - ST6
+          - ST7
+          - ST8
+          - SAS
+          - consultant
+          - acp
+          - physician-associate
+          - nurse
+          - other
+          - ''
+          description: Author training or employment grade.
+        authorRegistrationNumber:
+          type: string
+          maxLength: 40
+          description: Author professional registration number (GMC, NMC, HCPC, or GPhC).
+        parentSpecialty:
+          type: string
+          maxLength: 60
+          description: Specialty of the team the patient is under.
+        responsibleConsultantName:
+          type: string
+          maxLength: 255
+          description: Name of the responsible consultant as written on the note.
+        consultQuestion:
+          type: string
+          description: 'For a consult note: the clinical question the parent team asked.'
+        consultRequestingTeam:
+          type: string
+          maxLength: 100
+          description: 'For a consult note: the team that requested the opinion.'
+        procedurePerformed:
+          type: string
+          maxLength: 255
+          description: 'For a procedure note: the bedside procedure performed. Theatre procedures belong
+            in the medical-operation-note form.'
+        procedureDetail:
+          type: string
+          description: 'For a procedure note: technique, site, equipment, and findings.'
+        procedureConsent:
+          type: string
+          enum:
+          - written
+          - verbal
+          - implied
+          - emergency-no-consent
+          - best-interests
+          - ''
+          description: 'For a procedure note: consent basis (written, verbal, implied, emergency-no-consent,
+            or best-interests).'
+        procedureComplications:
+          type: string
+          description: 'For a procedure note: complications encountered, or an explicit none.'
+        transferFromWard:
+          type: string
+          maxLength: 100
+          description: 'For a transfer note: the ward or hospital the patient is leaving.'
+        transferToWard:
+          type: string
+          maxLength: 100
+          description: 'For a transfer note: the ward or hospital the patient is going to.'
+        transferReason:
+          type: string
+          description: 'For a transfer note: the clinical or operational reason for the transfer.'
+        admissionAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp the admission episode began. Length of stay is derived in code, never
+            stored.
+        admittingSpecialty:
+          type: string
+          maxLength: 60
+          description: Specialty the patient was admitted under.
+        admissionMethod:
+          type: string
+          enum:
+          - emergency-department
+          - gp-referral
+          - elective
+          - transfer-in
+          - clinic
+          - maternity
+          - other
+          - ''
+          description: 'How the patient was admitted: emergency-department, gp-referral, elective, transfer-in,
+            clinic, maternity, or other.'
+        admissionReason:
+          type: string
+          description: Presenting problem or reason for admission.
+        intervalHistory:
+          type: string
+          description: Events since the previous entry.
+        noIntervalEvents:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Explicit negative: no events since the previous entry. Counts as documenting the
+            interval-history component.'
+        overnightEvents:
+          type: string
+          description: Events overnight, as handed over by the night team or nursing staff.
+        patientReportedSymptoms:
+          type: string
+          description: Symptoms as reported by the patient.
+        nursingConcerns:
+          type: string
+          description: Concerns raised by the nursing team.
+        painScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Patient-reported pain score, 0..10.
+        sleepQuality:
+          type: string
+          enum:
+          - good
+          - fair
+          - poor
+          - none
+          - ''
+          description: 'Sleep quality: good, fair, poor, or none.'
+        oralIntake:
+          type: string
+          enum:
+          - normal
+          - reduced
+          - minimal
+          - nil-by-mouth
+          - ''
+          description: 'Oral intake: normal, reduced, minimal, or nil-by-mouth.'
+        bowelsLastOpened:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the bowels were last opened.
+        mobilityStatus:
+          type: string
+          enum:
+          - independent
+          - stick
+          - frame
+          - assistance-of-one
+          - assistance-of-two
+          - hoist
+          - bed-bound
+          - ''
+          description: 'Current mobility: independent, stick, frame, assistance-of-one, assistance-of-two,
+            hoist, or bed-bound.'
+        observedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp the observation set was taken.
+        respiratoryRate:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Respiratory rate in breaths per minute (NEWS2 parameter).
+        oxygenSaturation:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Peripheral oxygen saturation as a percentage (NEWS2 parameter).
+        spo2Scale:
+          type: string
+          enum:
+          - scale-1
+          - scale-2
+          - ''
+          description: 'NEWS2 SpO2 scale: scale-1 by default, or scale-2 for prescribed target saturation
+            88-92% in confirmed hypercapnic respiratory failure.'
+        oxygenDelivery:
+          type: string
+          enum:
+          - air
+          - nasal-cannula
+          - simple-mask
+          - venturi
+          - non-rebreathe
+          - high-flow-nasal
+          - niv
+          - invasive-ventilation
+          - ''
+          description: Oxygen delivery device, or air when the patient is on room air (NEWS2 air-or-oxygen
+            parameter).
+        oxygenFlowLitresPerMinute:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Oxygen flow rate in litres per minute.
+        systolicBloodPressure:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Systolic blood pressure in mmHg (NEWS2 parameter).
+        diastolicBloodPressure:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Diastolic blood pressure in mmHg. Recorded for completeness; not a NEWS2 parameter.
+        pulseRate:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Pulse rate in beats per minute (NEWS2 parameter).
+        acvpu:
+          type: string
+          enum:
+          - alert
+          - confusion
+          - voice
+          - pain
+          - unresponsive
+          - ''
+          description: 'Consciousness on the ACVPU scale: alert, confusion, voice, pain, or unresponsive
+            (NEWS2 parameter).'
+        temperatureCelsius:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Temperature in degrees Celsius (NEWS2 parameter).
+        news2Total:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: NEWS2 aggregate score as entered from the ward chart, 0..20. An entered total always
+            wins over a derived one.
+        news2DerivedTotal:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: NEWS2 aggregate derived by the engine from the seven parameters, 0..20. Reported
+            alongside the entered total so a discrepancy is visible rather than silently resolved.
+        news2Trend:
+          type: string
+          enum:
+          - improving
+          - stable
+          - worsening
+          - unknown
+          - ''
+          description: 'Direction of travel against the previous score: improving, stable, worsening,
+            or unknown.'
+        news2Applicable:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether NEWS2 applies to this patient. NEWS2 is not validated in pregnancy, in
+            children under 16, or in spinal-cord injury.
+        news2NotApplicableReason:
+          type: string
+          maxLength: 255
+          description: Reason NEWS2 was deliberately not used.
+        examinationGeneral:
+          type: string
+          description: General appearance and overall examination findings.
+        examinationCardiovascular:
+          type: string
+          description: Cardiovascular examination findings.
+        examinationRespiratory:
+          type: string
+          description: Respiratory examination findings.
+        examinationAbdominal:
+          type: string
+          description: Abdominal examination findings.
+        examinationNeurological:
+          type: string
+          description: Neurological examination findings.
+        examinationMusculoskeletal:
+          type: string
+          description: Musculoskeletal examination findings.
+        examinationSkinAndWounds:
+          type: string
+          description: Skin, pressure-area, and wound examination findings.
+        examinationLinesAndDrains:
+          type: string
+          description: Findings for indwelling lines, catheters, and drains.
+        examinationOther:
+          type: string
+          description: Any other examination findings.
+        noInvestigationsReviewed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Explicit negative: no investigations were reviewed. Counts as documenting the
+            investigations component.'
+        noMedicationChanges:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Explicit negative: no medication changes were made. Counts as documenting the
+            medications component.'
+        allergyChecked:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the allergy status was checked before prescribing.
+        medicinesReconciliationStatus:
+          type: string
+          enum:
+          - done
+          - partial
+          - not-done
+          - not-applicable
+          - ''
+          description: 'Medicines reconciliation status: done, partial, not-done, or not-applicable.'
+        antimicrobialReviewStatus:
+          type: string
+          enum:
+          - not-applicable
+          - due
+          - done
+          - overdue
+          - ''
+          description: 'Antimicrobial stewardship review status per NICE NG15: not-applicable, due, done,
+            or overdue.'
+        antimicrobialReviewAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of the antimicrobial review, or the date it falls due.
+        vteStatus:
+          type: string
+          enum:
+          - done
+          - not-done
+          - not-applicable
+          - ''
+          description: 'VTE risk assessment status per NICE NG89: done, not-done, or not-applicable. Sole
+            predicate for the risk-assessments completeness component.'
+        vteProphylaxis:
+          type: string
+          enum:
+          - pharmacological
+          - mechanical
+          - both
+          - none
+          - contraindicated
+          - ''
+          description: 'VTE prophylaxis in place: pharmacological, mechanical, both, none, or contraindicated.'
+        vteAssessedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp the VTE risk assessment was performed.
+        vteNotes:
+          type: string
+          description: Free-text notes on the VTE assessment, including contraindications.
+        fallsRisk:
+          type: string
+          enum:
+          - low
+          - moderate
+          - high
+          - not-assessed
+          - ''
+          description: 'Falls risk band per NICE CG161: low, moderate, high, or not-assessed.'
+        fallsInterventions:
+          type: string
+          description: Falls-prevention interventions in place.
+        pressureUlcerRisk:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - not-assessed
+          - ''
+          description: 'Pressure-ulcer risk band per NICE CG179: low, medium, high, or not-assessed.'
+        skinIntegrity:
+          type: string
+          enum:
+          - intact
+          - at-risk
+          - damaged
+          - ''
+          description: 'Skin integrity: intact, at-risk, or damaged.'
+        pressureUlcerGrade:
+          type: string
+          enum:
+          - none
+          - '1'
+          - '2'
+          - '3'
+          - '4'
+          - unstageable
+          - deep-tissue-injury
+          - ''
+          description: 'Pressure-ulcer category if present: none, 1, 2, 3, 4, unstageable, or deep-tissue-injury.'
+        pressureUlcerSites:
+          type: string
+          maxLength: 255
+          description: Anatomical sites of any pressure damage.
+        deliriumScreen:
+          type: string
+          enum:
+          - negative
+          - possible-delirium
+          - probable-delirium
+          - cognitive-impairment
+          - not-assessed
+          - ''
+          description: 'Delirium screen outcome per NICE CG103: negative, possible-delirium, probable-delirium,
+            cognitive-impairment, or not-assessed.'
+        delirium4atScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 4AT delirium screening score, 0..12. The full instrument lives in the four-a-test-for-delirium
+            form.
+        deliriumNotes:
+          type: string
+          description: Free-text notes on cognition and delirium.
+        nutritionScreen:
+          type: string
+          enum:
+          - low-risk
+          - medium-risk
+          - high-risk
+          - not-assessed
+          - ''
+          description: 'Nutrition screening band: low-risk, medium-risk, high-risk, or not-assessed.'
+        mustScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Malnutrition Universal Screening Tool (MUST) score, 0..6.
+        nutritionPlan:
+          type: string
+          description: Nutrition and hydration plan.
+        infectionStatus:
+          type: string
+          enum:
+          - none
+          - suspected
+          - confirmed
+          - ''
+          description: 'Infection status: none, suspected, or confirmed.'
+        isolationStatus:
+          type: string
+          enum:
+          - none
+          - source
+          - protective
+          - cohort
+          - ''
+          description: 'Isolation status: none, source, protective, or cohort. Must travel with a transfer
+            note.'
+        organism:
+          type: string
+          maxLength: 255
+          description: Organism identified or suspected.
+        infectionPrecautions:
+          type: string
+          description: Infection-control precautions in place.
+        safeguardingConcern:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a safeguarding concern has been identified.
+        safeguardingNotes:
+          type: string
+          description: Free-text safeguarding notes.
+        safeguardingReferralMade:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a safeguarding referral has been made.
+        clinicalImpression:
+          type: string
+          description: Clinical impression. Required for any grade above incomplete.
+        differentialDiagnosis:
+          type: string
+          description: Differential diagnosis under consideration.
+        responseToTreatment:
+          type: string
+          enum:
+          - improving
+          - unchanged
+          - deteriorating
+          - too-early
+          - ''
+          description: 'Response to treatment so far: improving, unchanged, deteriorating, or too-early.'
+        newOxygenRequirement:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has a new oxygen requirement. Raises the acuity band to escalate.
+        newConfusion:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the confusion is new. Combined with an ACVPU below alert, raises the acuity
+            band to escalate.
+        sepsisScreen:
+          type: string
+          enum:
+          - positive
+          - negative
+          - not-done
+          - ''
+          description: 'Sepsis screen outcome per NICE NG51: positive, negative, or not-done. A positive
+            screen raises the acuity band to escalate.'
+        arrestCall:
+          type: string
+          enum:
+          - none
+          - cardiac
+          - respiratory
+          - peri-arrest
+          - ''
+          description: 'Arrest call made: none, cardiac, respiratory, or peri-arrest. Any call other than
+            none raises the acuity band to critical.'
+        criticalCareReferral:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a critical-care outreach or ICU referral has been made. Raises the acuity
+            band to critical.
+        newOrganSupport:
+          type: string
+          enum:
+          - none
+          - respiratory
+          - cardiovascular
+          - renal
+          - neurological
+          - multiple
+          - ''
+          description: 'New organ support started: none, respiratory, cardiovascular, renal, neurological,
+            or multiple. Anything other than none raises the acuity band to critical.'
+        plan:
+          type: string
+          description: Overall management plan. Required for any grade above incomplete; individual jobs
+            live in the job child table.
+        escalationStatus:
+          type: string
+          enum:
+          - for-full-escalation
+          - for-ward-based-care
+          - for-hdu
+          - for-icu
+          - palliative
+          - under-review
+          - ''
+          description: 'Escalation status: for-full-escalation, for-ward-based-care, for-hdu, for-icu,
+            palliative, or under-review.'
+        escalationAction:
+          type: string
+          description: Escalation action actually taken. Its absence at an escalate or critical acuity
+            band raises a high-priority flag.
+        ceilingOfCare:
+          type: string
+          enum:
+          - full-active-treatment
+          - ward-based-care
+          - non-invasive-ventilation
+          - organ-support
+          - symptom-control
+          - ''
+          description: 'Agreed ceiling of care: full-active-treatment, ward-based-care, non-invasive-ventilation,
+            organ-support, or symptom-control.'
+        respectStatus:
+          type: string
+          enum:
+          - in-place
+          - not-in-place
+          - under-discussion
+          - not-applicable
+          - ''
+          description: 'ReSPECT plan status: in-place, not-in-place, under-discussion, or not-applicable.'
+        dnacprStatus:
+          type: string
+          enum:
+          - for-cpr
+          - dnacpr
+          - under-discussion
+          - ''
+          description: 'Resuscitation status: for-cpr, dnacpr, or under-discussion.'
+        seniorReviewNeeded:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a senior review is needed.
+        seniorReviewBy:
+          type: string
+          maxLength: 255
+          description: Name and grade of the senior who reviewed or is to review.
+        seniorReviewAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of the senior review.
+        estimatedDischargeDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Estimated date of discharge.
+        dischargePlanningNotes:
+          type: string
+          description: 'Discharge-planning notes: destination, package of care, equipment, and outstanding
+            blockers.'
+        familyCommunication:
+          type: string
+          description: What was discussed with the family or next of kin, and with whom.
+        patientCommunication:
+          type: string
+          description: What was discussed with the patient.
+        teamHandover:
+          type: string
+          description: Handover to the incoming team.
+        consentStatus:
+          type: string
+          enum:
+          - consented
+          - declined
+          - lacks-capacity
+          - best-interests
+          - not-applicable
+          - ''
+          description: 'Consent basis for the decisions recorded: consented, declined, lacks-capacity,
+            best-interests, or not-applicable.'
+        capacityAssessed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a mental-capacity assessment was performed for a capacity-dependent decision.
+        capacityNotes:
+          type: string
+          description: Free-text notes on the capacity assessment.
+        authorOverrideAcuity:
+          type: string
+          enum:
+          - stable
+          - watch
+          - escalate
+          - critical
+          - ''
+          description: Author override of the computed acuity band. The computed band is retained in the
+            grade table so the override is visible in audit. The completeness status is never overridable.
+        authorOverrideReason:
+          type: string
+          description: Reason for the acuity override. Required whenever an override is set.
+        attestationText:
+          type: string
+          description: Attestation statement the author signed.
+        electronicSignature:
+          type: string
+          description: Electronic signature of the author.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp the note was signed.
+      required:
+      - patientId
+      - authorId
+      - status
+      - noteType
+      - hospitalName
+      - wardName
+      - bedNumber
+      - authorName
+      - authorGrade
+      - authorRegistrationNumber
+      - parentSpecialty
+      - responsibleConsultantName
+      - consultQuestion
+      - consultRequestingTeam
+      - procedurePerformed
+      - procedureDetail
+      - procedureConsent
+      - procedureComplications
+      - transferFromWard
+      - transferToWard
+      - transferReason
+      - admittingSpecialty
+      - admissionMethod
+      - admissionReason
+      - intervalHistory
+      - noIntervalEvents
+      - overnightEvents
+      - patientReportedSymptoms
+      - nursingConcerns
+      - sleepQuality
+      - oralIntake
+      - mobilityStatus
+      - spo2Scale
+      - oxygenDelivery
+      - acvpu
+      - news2Trend
+      - news2Applicable
+      - news2NotApplicableReason
+      - examinationGeneral
+      - examinationCardiovascular
+      - examinationRespiratory
+      - examinationAbdominal
+      - examinationNeurological
+      - examinationMusculoskeletal
+      - examinationSkinAndWounds
+      - examinationLinesAndDrains
+      - examinationOther
+      - noInvestigationsReviewed
+      - noMedicationChanges
+      - allergyChecked
+      - medicinesReconciliationStatus
+      - antimicrobialReviewStatus
+      - vteStatus
+      - vteProphylaxis
+      - vteNotes
+      - fallsRisk
+      - fallsInterventions
+      - pressureUlcerRisk
+      - skinIntegrity
+      - pressureUlcerGrade
+      - pressureUlcerSites
+      - deliriumScreen
+      - deliriumNotes
+      - nutritionScreen
+      - nutritionPlan
+      - infectionStatus
+      - isolationStatus
+      - organism
+      - infectionPrecautions
+      - safeguardingConcern
+      - safeguardingNotes
+      - safeguardingReferralMade
+      - clinicalImpression
+      - differentialDiagnosis
+      - responseToTreatment
+      - newOxygenRequirement
+      - newConfusion
+      - sepsisScreen
+      - arrestCall
+      - criticalCareReferral
+      - newOrganSupport
+      - plan
+      - escalationStatus
+      - escalationAction
+      - ceilingOfCare
+      - respectStatus
+      - dnacprStatus
+      - seniorReviewNeeded
+      - seniorReviewBy
+      - dischargePlanningNotes
+      - familyCommunication
+      - patientCommunication
+      - teamHandover
+      - consentStatus
+      - capacityAssessed
+      - capacityNotes
+      - authorOverrideAcuity
+      - authorOverrideReason
+      - attestationText
+      - electronicSignature
     InpatientClinicalNoteGrade:
       type: object
       properties:
@@ -3870,6 +4936,175 @@ components:
       description: 'Computed grading result for an inpatient clinical note: documentation-completeness
         status and percentage over the note-type-specific required-component set, max-band clinical acuity
         band, NEWS2 aggregate, and per-component presence flags.'
+    InpatientClinicalNoteGradeCreate:
+      type: object
+      description: Writable fields to create or replace a InpatientClinicalNoteGrade (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        inpatientClinicalNoteId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent inpatient clinical note (unique, 1:1).
+        status:
+          type: string
+          enum:
+          - complete
+          - partial
+          - incomplete
+          - ''
+          description: 'Completeness status: complete, partial, or incomplete. Never overridable: it is
+            a mechanical property of the record, not a clinical judgement.'
+        completenessPercent:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Completeness percentage (0..100): documented required components / required components
+            x 100, rounded.'
+        requiredComponentCount:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of components required for this note type. Varies from 9 to 11 by note type.
+        documentedComponentCount:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of required components actually documented.
+        acuityBand:
+          type: string
+          enum:
+          - stable
+          - watch
+          - escalate
+          - critical
+          - ''
+          description: 'Final clinical acuity band: stable, watch, escalate, or critical. Equals computed_acuity_band
+            unless the author recorded an override.'
+        computedAcuityBand:
+          type: string
+          enum:
+          - stable
+          - watch
+          - escalate
+          - critical
+          - ''
+          description: Acuity band as computed by the max-band engine, retained so that an author override
+            is visible in audit. Empty when nothing it needs is recorded.
+        news2Total:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: NEWS2 aggregate the acuity band was computed from, 0..20.
+        headerDocumented:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the header component is documented (yes/no).
+        intervalHistoryDocumented:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the interval-history component is documented (yes/no).
+        observationsDocumented:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the observations component is documented (yes/no).
+        examinationDocumented:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the examination component is documented (yes/no).
+        investigationsDocumented:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the investigations component is documented (yes/no).
+        problemsDocumented:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the problems component is documented (yes/no).
+        medicationsDocumented:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the medications component is documented (yes/no).
+        riskAssessmentsDocumented:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the risk-assessments component is documented (yes/no).
+        impressionDocumented:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the impression component is documented (yes/no).
+        planDocumented:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the plan component is documented (yes/no).
+        escalationDocumented:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the escalation component is documented (yes/no).
+        communicationDocumented:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the communication component is documented (yes/no).
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+      required:
+      - inpatientClinicalNoteId
+      - status
+      - acuityBand
+      - computedAcuityBand
+      - headerDocumented
+      - intervalHistoryDocumented
+      - observationsDocumented
+      - examinationDocumented
+      - investigationsDocumented
+      - problemsDocumented
+      - medicationsDocumented
+      - riskAssessmentsDocumented
+      - impressionDocumented
+      - planDocumented
+      - escalationDocumented
+      - communicationDocumented
+      - gradedAt
     InpatientClinicalNoteGradeFlag:
       type: object
       properties:
@@ -3939,6 +5174,260 @@ components:
       - suggestedAction
       description: Safety flags that fire independently of the completeness status and the acuity band,
         with priority and a suggested action for the clinician or governance team.
+    InpatientClinicalNoteGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a InpatientClinicalNoteGradeFlag (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        inpatientClinicalNoteGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-VTE-NOT-ASSESSED-001).
+        category:
+          type: string
+          enum:
+          - deteriorating-news2-no-escalation
+          - sepsis-screen-positive-no-action
+          - vte-not-assessed
+          - abnormal-result-not-actioned
+          - no-plan-documented
+          - allergy-not-checked
+          - no-senior-review
+          - ceiling-of-care-undocumented
+          - antimicrobial-review-overdue
+          - no-capacity-assessment
+          - long-stay-no-discharge-plan
+          - incomplete-entry
+          - other
+          - ''
+          description: Flag category, one of the twelve defined in the spec, or other.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, or high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical or governance action (e.g. "escalate to the senior on call",
+            "complete the VTE assessment").
+      required:
+      - inpatientClinicalNoteGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    InpatientClinicalNoteGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a InpatientClinicalNoteGradeFlag (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        inpatientClinicalNoteGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-VTE-NOT-ASSESSED-001).
+        category:
+          type: string
+          enum:
+          - deteriorating-news2-no-escalation
+          - sepsis-screen-positive-no-action
+          - vte-not-assessed
+          - abnormal-result-not-actioned
+          - no-plan-documented
+          - allergy-not-checked
+          - no-senior-review
+          - ceiling-of-care-undocumented
+          - antimicrobial-review-overdue
+          - no-capacity-assessment
+          - long-stay-no-discharge-plan
+          - incomplete-entry
+          - other
+          - ''
+          description: Flag category, one of the twelve defined in the spec, or other.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, or high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical or governance action (e.g. "escalate to the senior on call",
+            "complete the VTE assessment").
+    InpatientClinicalNoteGradePatch:
+      type: object
+      description: Partial merge-patch fields for a InpatientClinicalNoteGrade (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        inpatientClinicalNoteId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent inpatient clinical note (unique, 1:1).
+        status:
+          type: string
+          enum:
+          - complete
+          - partial
+          - incomplete
+          - ''
+          description: 'Completeness status: complete, partial, or incomplete. Never overridable: it is
+            a mechanical property of the record, not a clinical judgement.'
+        completenessPercent:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Completeness percentage (0..100): documented required components / required components
+            x 100, rounded.'
+        requiredComponentCount:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of components required for this note type. Varies from 9 to 11 by note type.
+        documentedComponentCount:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of required components actually documented.
+        acuityBand:
+          type: string
+          enum:
+          - stable
+          - watch
+          - escalate
+          - critical
+          - ''
+          description: 'Final clinical acuity band: stable, watch, escalate, or critical. Equals computed_acuity_band
+            unless the author recorded an override.'
+        computedAcuityBand:
+          type: string
+          enum:
+          - stable
+          - watch
+          - escalate
+          - critical
+          - ''
+          description: Acuity band as computed by the max-band engine, retained so that an author override
+            is visible in audit. Empty when nothing it needs is recorded.
+        news2Total:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: NEWS2 aggregate the acuity band was computed from, 0..20.
+        headerDocumented:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the header component is documented (yes/no).
+        intervalHistoryDocumented:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the interval-history component is documented (yes/no).
+        observationsDocumented:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the observations component is documented (yes/no).
+        examinationDocumented:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the examination component is documented (yes/no).
+        investigationsDocumented:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the investigations component is documented (yes/no).
+        problemsDocumented:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the problems component is documented (yes/no).
+        medicationsDocumented:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the medications component is documented (yes/no).
+        riskAssessmentsDocumented:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the risk-assessments component is documented (yes/no).
+        impressionDocumented:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the impression component is documented (yes/no).
+        planDocumented:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the plan component is documented (yes/no).
+        escalationDocumented:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the escalation component is documented (yes/no).
+        communicationDocumented:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the communication component is documented (yes/no).
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
     InpatientClinicalNoteGradeResponse:
       type: object
       required:
@@ -4058,6 +5547,128 @@ components:
       - description
       description: 'Audit trail of every rule that fired during grading, from either the completeness
         engine or the acuity engine: engine, component, proposed band, category, and description.'
+    InpatientClinicalNoteGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a InpatientClinicalNoteGradeRule (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        inpatientClinicalNoteGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-PLAN-DOCUMENTED-01, A-NEWS2-HIGH).
+        engine:
+          type: string
+          enum:
+          - completeness
+          - acuity
+          - ''
+          description: 'Which engine fired the rule: completeness or acuity.'
+        component:
+          type: string
+          enum:
+          - header
+          - interval-history
+          - observations
+          - examination
+          - investigations
+          - problems
+          - medications
+          - risk-assessments
+          - impression
+          - plan
+          - escalation
+          - communication
+          - completeness
+          - acuity
+          - ''
+          description: Note component the rule concerns, or completeness/acuity for whole-engine rules.
+        band:
+          type: string
+          enum:
+          - stable
+          - watch
+          - escalate
+          - critical
+          - ''
+          description: For an acuity rule, the band the rule proposed. The final band is the maximum across
+            all fired acuity rules.
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. required-component, recommended-component, news2, deterioration-marker).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - inpatientClinicalNoteGradeId
+      - ruleId
+      - engine
+      - component
+      - band
+      - category
+      - description
+    InpatientClinicalNoteGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a InpatientClinicalNoteGradeRule (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        inpatientClinicalNoteGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-PLAN-DOCUMENTED-01, A-NEWS2-HIGH).
+        engine:
+          type: string
+          enum:
+          - completeness
+          - acuity
+          - ''
+          description: 'Which engine fired the rule: completeness or acuity.'
+        component:
+          type: string
+          enum:
+          - header
+          - interval-history
+          - observations
+          - examination
+          - investigations
+          - problems
+          - medications
+          - risk-assessments
+          - impression
+          - plan
+          - escalation
+          - communication
+          - completeness
+          - acuity
+          - ''
+          description: Note component the rule concerns, or completeness/acuity for whole-engine rules.
+        band:
+          type: string
+          enum:
+          - stable
+          - watch
+          - escalate
+          - critical
+          - ''
+          description: For an acuity rule, the band the rule proposed. The final band is the maximum across
+            all fired acuity rules.
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. required-component, recommended-component, news2, deterioration-marker).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
     InpatientClinicalNoteInvestigation:
       type: object
       properties:
@@ -4145,6 +5756,143 @@ components:
       - actionTaken
       description: 'Investigations-reviewed rows for an inpatient clinical note: one row per result looked
         at, with whether it was abnormal, whether it was actioned, and the action taken.'
+    InpatientClinicalNoteInvestigationCreate:
+      type: object
+      description: Writable fields to create or replace a InpatientClinicalNoteInvestigation (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        inpatientClinicalNoteId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent inpatient clinical note.
+        sortOrder:
+          type: integer
+          format: int32
+          description: Display order of the investigation within the list, ascending.
+        testName:
+          type: string
+          maxLength: 255
+          description: Name of the test or investigation.
+        category:
+          type: string
+          enum:
+          - haematology
+          - biochemistry
+          - microbiology
+          - imaging
+          - histopathology
+          - physiology
+          - point-of-care
+          - other
+          - ''
+          description: 'Investigation category: haematology, biochemistry, microbiology, imaging, histopathology,
+            physiology, point-of-care, or other.'
+        requestedDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the investigation was requested.
+        resultDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the result became available.
+        resultSummary:
+          type: string
+          description: Summary of the result as reviewed by the clinician.
+        abnormal:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the result is abnormal.
+        actioned:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the result has been actioned. An abnormal result that is not actioned raises
+            a high-priority safety flag.
+        actionTaken:
+          type: string
+          description: The action taken in response to the result.
+      required:
+      - inpatientClinicalNoteId
+      - sortOrder
+      - testName
+      - category
+      - resultSummary
+      - abnormal
+      - actioned
+      - actionTaken
+    InpatientClinicalNoteInvestigationPatch:
+      type: object
+      description: Partial merge-patch fields for a InpatientClinicalNoteInvestigation (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        inpatientClinicalNoteId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent inpatient clinical note.
+        sortOrder:
+          type: integer
+          format: int32
+          description: Display order of the investigation within the list, ascending.
+        testName:
+          type: string
+          maxLength: 255
+          description: Name of the test or investigation.
+        category:
+          type: string
+          enum:
+          - haematology
+          - biochemistry
+          - microbiology
+          - imaging
+          - histopathology
+          - physiology
+          - point-of-care
+          - other
+          - ''
+          description: 'Investigation category: haematology, biochemistry, microbiology, imaging, histopathology,
+            physiology, point-of-care, or other.'
+        requestedDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the investigation was requested.
+        resultDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the result became available.
+        resultSummary:
+          type: string
+          description: Summary of the result as reviewed by the clinician.
+        abnormal:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the result is abnormal.
+        actioned:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the result has been actioned. An abnormal result that is not actioned raises
+            a high-priority safety flag.
+        actionTaken:
+          type: string
+          description: The action taken in response to the result.
     InpatientClinicalNoteJob:
       type: object
       properties:
@@ -4235,6 +5983,149 @@ components:
       - notes
       description: 'Outstanding-job rows for an inpatient clinical note: one row per task the entry generates,
         with owner, priority, due time, and status, so the jobs list can be handed over between shifts.'
+    InpatientClinicalNoteJobCreate:
+      type: object
+      description: Writable fields to create or replace a InpatientClinicalNoteJob (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        inpatientClinicalNoteId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent inpatient clinical note.
+        sortOrder:
+          type: integer
+          format: int32
+          description: Display order of the job within the list, ascending.
+        job:
+          type: string
+          maxLength: 500
+          description: The task to be done.
+        category:
+          type: string
+          enum:
+          - investigation
+          - referral
+          - prescribing
+          - procedure
+          - review
+          - communication
+          - discharge-planning
+          - other
+          - ''
+          description: 'Job category: investigation, referral, prescribing, procedure, review, communication,
+            discharge-planning, or other.'
+        owner:
+          type: string
+          maxLength: 255
+          description: Person or team responsible for the job.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Job priority: low, medium, or high.'
+        dueAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp the job is due by.
+        status:
+          type: string
+          enum:
+          - outstanding
+          - in-progress
+          - done
+          - cancelled
+          - ''
+          description: 'Job status: outstanding, in-progress, done, or cancelled.'
+        completedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp the job was completed.
+        notes:
+          type: string
+          description: Free-text notes on the job.
+      required:
+      - inpatientClinicalNoteId
+      - sortOrder
+      - job
+      - category
+      - owner
+      - priority
+      - status
+      - notes
+    InpatientClinicalNoteJobPatch:
+      type: object
+      description: Partial merge-patch fields for a InpatientClinicalNoteJob (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        inpatientClinicalNoteId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent inpatient clinical note.
+        sortOrder:
+          type: integer
+          format: int32
+          description: Display order of the job within the list, ascending.
+        job:
+          type: string
+          maxLength: 500
+          description: The task to be done.
+        category:
+          type: string
+          enum:
+          - investigation
+          - referral
+          - prescribing
+          - procedure
+          - review
+          - communication
+          - discharge-planning
+          - other
+          - ''
+          description: 'Job category: investigation, referral, prescribing, procedure, review, communication,
+            discharge-planning, or other.'
+        owner:
+          type: string
+          maxLength: 255
+          description: Person or team responsible for the job.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Job priority: low, medium, or high.'
+        dueAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp the job is due by.
+        status:
+          type: string
+          enum:
+          - outstanding
+          - in-progress
+          - done
+          - cancelled
+          - ''
+          description: 'Job status: outstanding, in-progress, done, or cancelled.'
+        completedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp the job was completed.
+        notes:
+          type: string
+          description: Free-text notes on the job.
     InpatientClinicalNoteMedicationChange:
       type: object
       properties:
@@ -4345,6 +6236,960 @@ components:
       description: 'Prescribing-change rows for an inpatient clinical note: one row per drug started,
         stopped, dose-changed, held, switched, or explicitly continued, with indication, route, and review
         date.'
+    InpatientClinicalNoteMedicationChangeCreate:
+      type: object
+      description: Writable fields to create or replace a InpatientClinicalNoteMedicationChange (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        inpatientClinicalNoteId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent inpatient clinical note.
+        sortOrder:
+          type: integer
+          format: int32
+          description: Display order of the change within the list, ascending.
+        drugName:
+          type: string
+          maxLength: 255
+          description: Drug name, generic where possible.
+        action:
+          type: string
+          enum:
+          - started
+          - stopped
+          - dose-changed
+          - held
+          - continued
+          - switched
+          - ''
+          description: 'Prescribing action: started, stopped, dose-changed, held, continued, or switched.'
+        dose:
+          type: string
+          maxLength: 60
+          description: Dose as prescribed.
+        route:
+          type: string
+          enum:
+          - oral
+          - intravenous
+          - intramuscular
+          - subcutaneous
+          - topical
+          - inhaled
+          - rectal
+          - nasogastric
+          - sublingual
+          - other
+          - ''
+          description: 'Route of administration: oral, intravenous, intramuscular, subcutaneous, topical,
+            inhaled, rectal, nasogastric, sublingual, or other.'
+        frequency:
+          type: string
+          maxLength: 60
+          description: Dosing frequency as prescribed.
+        indication:
+          type: string
+          maxLength: 255
+          description: Indication for the drug. Required by NICE NG15 for every antimicrobial.
+        isAntimicrobial:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the drug is an antimicrobial, which brings it under the NICE NG15 stewardship
+            review requirement.
+        reviewDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the prescription falls due for review.
+        stopDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Planned stop date, where a course length is defined.
+        dmdCode:
+          type: string
+          maxLength: 30
+          description: Dictionary of Medicines and Devices (dm+d) code, where coded.
+        notes:
+          type: string
+          description: Free-text notes on the change, including the reason for it.
+      required:
+      - inpatientClinicalNoteId
+      - sortOrder
+      - drugName
+      - action
+      - dose
+      - route
+      - frequency
+      - indication
+      - isAntimicrobial
+      - dmdCode
+      - notes
+    InpatientClinicalNoteMedicationChangePatch:
+      type: object
+      description: Partial merge-patch fields for a InpatientClinicalNoteMedicationChange (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        inpatientClinicalNoteId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent inpatient clinical note.
+        sortOrder:
+          type: integer
+          format: int32
+          description: Display order of the change within the list, ascending.
+        drugName:
+          type: string
+          maxLength: 255
+          description: Drug name, generic where possible.
+        action:
+          type: string
+          enum:
+          - started
+          - stopped
+          - dose-changed
+          - held
+          - continued
+          - switched
+          - ''
+          description: 'Prescribing action: started, stopped, dose-changed, held, continued, or switched.'
+        dose:
+          type: string
+          maxLength: 60
+          description: Dose as prescribed.
+        route:
+          type: string
+          enum:
+          - oral
+          - intravenous
+          - intramuscular
+          - subcutaneous
+          - topical
+          - inhaled
+          - rectal
+          - nasogastric
+          - sublingual
+          - other
+          - ''
+          description: 'Route of administration: oral, intravenous, intramuscular, subcutaneous, topical,
+            inhaled, rectal, nasogastric, sublingual, or other.'
+        frequency:
+          type: string
+          maxLength: 60
+          description: Dosing frequency as prescribed.
+        indication:
+          type: string
+          maxLength: 255
+          description: Indication for the drug. Required by NICE NG15 for every antimicrobial.
+        isAntimicrobial:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the drug is an antimicrobial, which brings it under the NICE NG15 stewardship
+            review requirement.
+        reviewDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the prescription falls due for review.
+        stopDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Planned stop date, where a course length is defined.
+        dmdCode:
+          type: string
+          maxLength: 30
+          description: Dictionary of Medicines and Devices (dm+d) code, where coded.
+        notes:
+          type: string
+          description: Free-text notes on the change, including the reason for it.
+    InpatientClinicalNotePatch:
+      type: object
+      description: Partial merge-patch fields for a InpatientClinicalNote (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient the note is about.
+        authorId:
+          type: string
+          format: uuid
+          description: Foreign key to the clinician who authored the note.
+        responsibleConsultantId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the consultant responsible for the patient, when recorded.
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - amended
+          - signed
+          description: 'Record status: draft, submitted, amended, or signed. A correction is written as
+            a new amended note rather than an edit in place.'
+        noteType:
+          type: string
+          enum:
+          - admission-clerking
+          - progress
+          - consult
+          - event
+          - procedure
+          - handover
+          - transfer
+          - discharge-planning
+          - ''
+          description: 'Note type, which determines the required-component set: admission-clerking, progress,
+            consult, event, procedure, handover, transfer, or discharge-planning.'
+        hospitalName:
+          type: string
+          maxLength: 255
+          description: Hospital where the note was written.
+        wardName:
+          type: string
+          maxLength: 100
+          description: Ward where the patient is located.
+        bedNumber:
+          type: string
+          maxLength: 20
+          description: Bed or bay identifier.
+        noteAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp the note refers to, i.e. when the clinical events occurred. Distinct
+            from created_at, which is when the entry was written.
+        authorName:
+          type: string
+          maxLength: 255
+          description: Author full name as written on the note.
+        authorGrade:
+          type: string
+          enum:
+          - FY1
+          - FY2
+          - CT1
+          - CT2
+          - CT3
+          - ST1
+          - ST2
+          - ST3
+          - ST4
+          - ST5
+          - ST6
+          - ST7
+          - ST8
+          - SAS
+          - consultant
+          - acp
+          - physician-associate
+          - nurse
+          - other
+          - ''
+          description: Author training or employment grade.
+        authorRegistrationNumber:
+          type: string
+          maxLength: 40
+          description: Author professional registration number (GMC, NMC, HCPC, or GPhC).
+        parentSpecialty:
+          type: string
+          maxLength: 60
+          description: Specialty of the team the patient is under.
+        responsibleConsultantName:
+          type: string
+          maxLength: 255
+          description: Name of the responsible consultant as written on the note.
+        consultQuestion:
+          type: string
+          description: 'For a consult note: the clinical question the parent team asked.'
+        consultRequestingTeam:
+          type: string
+          maxLength: 100
+          description: 'For a consult note: the team that requested the opinion.'
+        procedurePerformed:
+          type: string
+          maxLength: 255
+          description: 'For a procedure note: the bedside procedure performed. Theatre procedures belong
+            in the medical-operation-note form.'
+        procedureDetail:
+          type: string
+          description: 'For a procedure note: technique, site, equipment, and findings.'
+        procedureConsent:
+          type: string
+          enum:
+          - written
+          - verbal
+          - implied
+          - emergency-no-consent
+          - best-interests
+          - ''
+          description: 'For a procedure note: consent basis (written, verbal, implied, emergency-no-consent,
+            or best-interests).'
+        procedureComplications:
+          type: string
+          description: 'For a procedure note: complications encountered, or an explicit none.'
+        transferFromWard:
+          type: string
+          maxLength: 100
+          description: 'For a transfer note: the ward or hospital the patient is leaving.'
+        transferToWard:
+          type: string
+          maxLength: 100
+          description: 'For a transfer note: the ward or hospital the patient is going to.'
+        transferReason:
+          type: string
+          description: 'For a transfer note: the clinical or operational reason for the transfer.'
+        admissionAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp the admission episode began. Length of stay is derived in code, never
+            stored.
+        admittingSpecialty:
+          type: string
+          maxLength: 60
+          description: Specialty the patient was admitted under.
+        admissionMethod:
+          type: string
+          enum:
+          - emergency-department
+          - gp-referral
+          - elective
+          - transfer-in
+          - clinic
+          - maternity
+          - other
+          - ''
+          description: 'How the patient was admitted: emergency-department, gp-referral, elective, transfer-in,
+            clinic, maternity, or other.'
+        admissionReason:
+          type: string
+          description: Presenting problem or reason for admission.
+        intervalHistory:
+          type: string
+          description: Events since the previous entry.
+        noIntervalEvents:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Explicit negative: no events since the previous entry. Counts as documenting the
+            interval-history component.'
+        overnightEvents:
+          type: string
+          description: Events overnight, as handed over by the night team or nursing staff.
+        patientReportedSymptoms:
+          type: string
+          description: Symptoms as reported by the patient.
+        nursingConcerns:
+          type: string
+          description: Concerns raised by the nursing team.
+        painScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Patient-reported pain score, 0..10.
+        sleepQuality:
+          type: string
+          enum:
+          - good
+          - fair
+          - poor
+          - none
+          - ''
+          description: 'Sleep quality: good, fair, poor, or none.'
+        oralIntake:
+          type: string
+          enum:
+          - normal
+          - reduced
+          - minimal
+          - nil-by-mouth
+          - ''
+          description: 'Oral intake: normal, reduced, minimal, or nil-by-mouth.'
+        bowelsLastOpened:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the bowels were last opened.
+        mobilityStatus:
+          type: string
+          enum:
+          - independent
+          - stick
+          - frame
+          - assistance-of-one
+          - assistance-of-two
+          - hoist
+          - bed-bound
+          - ''
+          description: 'Current mobility: independent, stick, frame, assistance-of-one, assistance-of-two,
+            hoist, or bed-bound.'
+        observedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp the observation set was taken.
+        respiratoryRate:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Respiratory rate in breaths per minute (NEWS2 parameter).
+        oxygenSaturation:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Peripheral oxygen saturation as a percentage (NEWS2 parameter).
+        spo2Scale:
+          type: string
+          enum:
+          - scale-1
+          - scale-2
+          - ''
+          description: 'NEWS2 SpO2 scale: scale-1 by default, or scale-2 for prescribed target saturation
+            88-92% in confirmed hypercapnic respiratory failure.'
+        oxygenDelivery:
+          type: string
+          enum:
+          - air
+          - nasal-cannula
+          - simple-mask
+          - venturi
+          - non-rebreathe
+          - high-flow-nasal
+          - niv
+          - invasive-ventilation
+          - ''
+          description: Oxygen delivery device, or air when the patient is on room air (NEWS2 air-or-oxygen
+            parameter).
+        oxygenFlowLitresPerMinute:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Oxygen flow rate in litres per minute.
+        systolicBloodPressure:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Systolic blood pressure in mmHg (NEWS2 parameter).
+        diastolicBloodPressure:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Diastolic blood pressure in mmHg. Recorded for completeness; not a NEWS2 parameter.
+        pulseRate:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Pulse rate in beats per minute (NEWS2 parameter).
+        acvpu:
+          type: string
+          enum:
+          - alert
+          - confusion
+          - voice
+          - pain
+          - unresponsive
+          - ''
+          description: 'Consciousness on the ACVPU scale: alert, confusion, voice, pain, or unresponsive
+            (NEWS2 parameter).'
+        temperatureCelsius:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Temperature in degrees Celsius (NEWS2 parameter).
+        news2Total:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: NEWS2 aggregate score as entered from the ward chart, 0..20. An entered total always
+            wins over a derived one.
+        news2DerivedTotal:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: NEWS2 aggregate derived by the engine from the seven parameters, 0..20. Reported
+            alongside the entered total so a discrepancy is visible rather than silently resolved.
+        news2Trend:
+          type: string
+          enum:
+          - improving
+          - stable
+          - worsening
+          - unknown
+          - ''
+          description: 'Direction of travel against the previous score: improving, stable, worsening,
+            or unknown.'
+        news2Applicable:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether NEWS2 applies to this patient. NEWS2 is not validated in pregnancy, in
+            children under 16, or in spinal-cord injury.
+        news2NotApplicableReason:
+          type: string
+          maxLength: 255
+          description: Reason NEWS2 was deliberately not used.
+        examinationGeneral:
+          type: string
+          description: General appearance and overall examination findings.
+        examinationCardiovascular:
+          type: string
+          description: Cardiovascular examination findings.
+        examinationRespiratory:
+          type: string
+          description: Respiratory examination findings.
+        examinationAbdominal:
+          type: string
+          description: Abdominal examination findings.
+        examinationNeurological:
+          type: string
+          description: Neurological examination findings.
+        examinationMusculoskeletal:
+          type: string
+          description: Musculoskeletal examination findings.
+        examinationSkinAndWounds:
+          type: string
+          description: Skin, pressure-area, and wound examination findings.
+        examinationLinesAndDrains:
+          type: string
+          description: Findings for indwelling lines, catheters, and drains.
+        examinationOther:
+          type: string
+          description: Any other examination findings.
+        noInvestigationsReviewed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Explicit negative: no investigations were reviewed. Counts as documenting the
+            investigations component.'
+        noMedicationChanges:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Explicit negative: no medication changes were made. Counts as documenting the
+            medications component.'
+        allergyChecked:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the allergy status was checked before prescribing.
+        medicinesReconciliationStatus:
+          type: string
+          enum:
+          - done
+          - partial
+          - not-done
+          - not-applicable
+          - ''
+          description: 'Medicines reconciliation status: done, partial, not-done, or not-applicable.'
+        antimicrobialReviewStatus:
+          type: string
+          enum:
+          - not-applicable
+          - due
+          - done
+          - overdue
+          - ''
+          description: 'Antimicrobial stewardship review status per NICE NG15: not-applicable, due, done,
+            or overdue.'
+        antimicrobialReviewAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of the antimicrobial review, or the date it falls due.
+        vteStatus:
+          type: string
+          enum:
+          - done
+          - not-done
+          - not-applicable
+          - ''
+          description: 'VTE risk assessment status per NICE NG89: done, not-done, or not-applicable. Sole
+            predicate for the risk-assessments completeness component.'
+        vteProphylaxis:
+          type: string
+          enum:
+          - pharmacological
+          - mechanical
+          - both
+          - none
+          - contraindicated
+          - ''
+          description: 'VTE prophylaxis in place: pharmacological, mechanical, both, none, or contraindicated.'
+        vteAssessedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp the VTE risk assessment was performed.
+        vteNotes:
+          type: string
+          description: Free-text notes on the VTE assessment, including contraindications.
+        fallsRisk:
+          type: string
+          enum:
+          - low
+          - moderate
+          - high
+          - not-assessed
+          - ''
+          description: 'Falls risk band per NICE CG161: low, moderate, high, or not-assessed.'
+        fallsInterventions:
+          type: string
+          description: Falls-prevention interventions in place.
+        pressureUlcerRisk:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - not-assessed
+          - ''
+          description: 'Pressure-ulcer risk band per NICE CG179: low, medium, high, or not-assessed.'
+        skinIntegrity:
+          type: string
+          enum:
+          - intact
+          - at-risk
+          - damaged
+          - ''
+          description: 'Skin integrity: intact, at-risk, or damaged.'
+        pressureUlcerGrade:
+          type: string
+          enum:
+          - none
+          - '1'
+          - '2'
+          - '3'
+          - '4'
+          - unstageable
+          - deep-tissue-injury
+          - ''
+          description: 'Pressure-ulcer category if present: none, 1, 2, 3, 4, unstageable, or deep-tissue-injury.'
+        pressureUlcerSites:
+          type: string
+          maxLength: 255
+          description: Anatomical sites of any pressure damage.
+        deliriumScreen:
+          type: string
+          enum:
+          - negative
+          - possible-delirium
+          - probable-delirium
+          - cognitive-impairment
+          - not-assessed
+          - ''
+          description: 'Delirium screen outcome per NICE CG103: negative, possible-delirium, probable-delirium,
+            cognitive-impairment, or not-assessed.'
+        delirium4atScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 4AT delirium screening score, 0..12. The full instrument lives in the four-a-test-for-delirium
+            form.
+        deliriumNotes:
+          type: string
+          description: Free-text notes on cognition and delirium.
+        nutritionScreen:
+          type: string
+          enum:
+          - low-risk
+          - medium-risk
+          - high-risk
+          - not-assessed
+          - ''
+          description: 'Nutrition screening band: low-risk, medium-risk, high-risk, or not-assessed.'
+        mustScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Malnutrition Universal Screening Tool (MUST) score, 0..6.
+        nutritionPlan:
+          type: string
+          description: Nutrition and hydration plan.
+        infectionStatus:
+          type: string
+          enum:
+          - none
+          - suspected
+          - confirmed
+          - ''
+          description: 'Infection status: none, suspected, or confirmed.'
+        isolationStatus:
+          type: string
+          enum:
+          - none
+          - source
+          - protective
+          - cohort
+          - ''
+          description: 'Isolation status: none, source, protective, or cohort. Must travel with a transfer
+            note.'
+        organism:
+          type: string
+          maxLength: 255
+          description: Organism identified or suspected.
+        infectionPrecautions:
+          type: string
+          description: Infection-control precautions in place.
+        safeguardingConcern:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a safeguarding concern has been identified.
+        safeguardingNotes:
+          type: string
+          description: Free-text safeguarding notes.
+        safeguardingReferralMade:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a safeguarding referral has been made.
+        clinicalImpression:
+          type: string
+          description: Clinical impression. Required for any grade above incomplete.
+        differentialDiagnosis:
+          type: string
+          description: Differential diagnosis under consideration.
+        responseToTreatment:
+          type: string
+          enum:
+          - improving
+          - unchanged
+          - deteriorating
+          - too-early
+          - ''
+          description: 'Response to treatment so far: improving, unchanged, deteriorating, or too-early.'
+        newOxygenRequirement:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has a new oxygen requirement. Raises the acuity band to escalate.
+        newConfusion:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the confusion is new. Combined with an ACVPU below alert, raises the acuity
+            band to escalate.
+        sepsisScreen:
+          type: string
+          enum:
+          - positive
+          - negative
+          - not-done
+          - ''
+          description: 'Sepsis screen outcome per NICE NG51: positive, negative, or not-done. A positive
+            screen raises the acuity band to escalate.'
+        arrestCall:
+          type: string
+          enum:
+          - none
+          - cardiac
+          - respiratory
+          - peri-arrest
+          - ''
+          description: 'Arrest call made: none, cardiac, respiratory, or peri-arrest. Any call other than
+            none raises the acuity band to critical.'
+        criticalCareReferral:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a critical-care outreach or ICU referral has been made. Raises the acuity
+            band to critical.
+        newOrganSupport:
+          type: string
+          enum:
+          - none
+          - respiratory
+          - cardiovascular
+          - renal
+          - neurological
+          - multiple
+          - ''
+          description: 'New organ support started: none, respiratory, cardiovascular, renal, neurological,
+            or multiple. Anything other than none raises the acuity band to critical.'
+        plan:
+          type: string
+          description: Overall management plan. Required for any grade above incomplete; individual jobs
+            live in the job child table.
+        escalationStatus:
+          type: string
+          enum:
+          - for-full-escalation
+          - for-ward-based-care
+          - for-hdu
+          - for-icu
+          - palliative
+          - under-review
+          - ''
+          description: 'Escalation status: for-full-escalation, for-ward-based-care, for-hdu, for-icu,
+            palliative, or under-review.'
+        escalationAction:
+          type: string
+          description: Escalation action actually taken. Its absence at an escalate or critical acuity
+            band raises a high-priority flag.
+        ceilingOfCare:
+          type: string
+          enum:
+          - full-active-treatment
+          - ward-based-care
+          - non-invasive-ventilation
+          - organ-support
+          - symptom-control
+          - ''
+          description: 'Agreed ceiling of care: full-active-treatment, ward-based-care, non-invasive-ventilation,
+            organ-support, or symptom-control.'
+        respectStatus:
+          type: string
+          enum:
+          - in-place
+          - not-in-place
+          - under-discussion
+          - not-applicable
+          - ''
+          description: 'ReSPECT plan status: in-place, not-in-place, under-discussion, or not-applicable.'
+        dnacprStatus:
+          type: string
+          enum:
+          - for-cpr
+          - dnacpr
+          - under-discussion
+          - ''
+          description: 'Resuscitation status: for-cpr, dnacpr, or under-discussion.'
+        seniorReviewNeeded:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a senior review is needed.
+        seniorReviewBy:
+          type: string
+          maxLength: 255
+          description: Name and grade of the senior who reviewed or is to review.
+        seniorReviewAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of the senior review.
+        estimatedDischargeDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Estimated date of discharge.
+        dischargePlanningNotes:
+          type: string
+          description: 'Discharge-planning notes: destination, package of care, equipment, and outstanding
+            blockers.'
+        familyCommunication:
+          type: string
+          description: What was discussed with the family or next of kin, and with whom.
+        patientCommunication:
+          type: string
+          description: What was discussed with the patient.
+        teamHandover:
+          type: string
+          description: Handover to the incoming team.
+        consentStatus:
+          type: string
+          enum:
+          - consented
+          - declined
+          - lacks-capacity
+          - best-interests
+          - not-applicable
+          - ''
+          description: 'Consent basis for the decisions recorded: consented, declined, lacks-capacity,
+            best-interests, or not-applicable.'
+        capacityAssessed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a mental-capacity assessment was performed for a capacity-dependent decision.
+        capacityNotes:
+          type: string
+          description: Free-text notes on the capacity assessment.
+        authorOverrideAcuity:
+          type: string
+          enum:
+          - stable
+          - watch
+          - escalate
+          - critical
+          - ''
+          description: Author override of the computed acuity band. The computed band is retained in the
+            grade table so the override is visible in audit. The completeness status is never overridable.
+        authorOverrideReason:
+          type: string
+          description: Reason for the acuity override. Required whenever an override is set.
+        attestationText:
+          type: string
+          description: Attestation statement the author signed.
+        electronicSignature:
+          type: string
+          description: Electronic signature of the author.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp the note was signed.
     InpatientClinicalNoteProblem:
       type: object
       properties:
@@ -4428,6 +7273,135 @@ components:
       - progressCommentary
       description: 'Problem-list rows for an inpatient clinical note: one row per active, resolving, resolved,
         or chronic problem, with category, priority, onset, and progress commentary.'
+    InpatientClinicalNoteProblemCreate:
+      type: object
+      description: Writable fields to create or replace a InpatientClinicalNoteProblem (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        inpatientClinicalNoteId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent inpatient clinical note.
+        sortOrder:
+          type: integer
+          format: int32
+          description: Display order of the problem within the list, ascending.
+        problem:
+          type: string
+          maxLength: 255
+          description: The problem as stated by the clinician.
+        category:
+          type: string
+          enum:
+          - presenting
+          - comorbidity
+          - complication
+          - hospital-acquired
+          - social
+          - psychological
+          - other
+          - ''
+          description: 'Problem category: presenting, comorbidity, complication, hospital-acquired, social,
+            psychological, or other.'
+        status:
+          type: string
+          enum:
+          - active
+          - resolving
+          - resolved
+          - chronic
+          - ''
+          description: 'Problem status: active, resolving, resolved, or chronic.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Clinical priority: low, medium, or high.'
+        onsetDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the problem began, where known.
+        snomedCode:
+          type: string
+          maxLength: 30
+          description: SNOMED CT concept identifier for the problem, where coded.
+        progressCommentary:
+          type: string
+          description: Commentary on how the problem has progressed since the previous note.
+      required:
+      - inpatientClinicalNoteId
+      - sortOrder
+      - problem
+      - category
+      - status
+      - priority
+      - snomedCode
+      - progressCommentary
+    InpatientClinicalNoteProblemPatch:
+      type: object
+      description: Partial merge-patch fields for a InpatientClinicalNoteProblem (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        inpatientClinicalNoteId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent inpatient clinical note.
+        sortOrder:
+          type: integer
+          format: int32
+          description: Display order of the problem within the list, ascending.
+        problem:
+          type: string
+          maxLength: 255
+          description: The problem as stated by the clinician.
+        category:
+          type: string
+          enum:
+          - presenting
+          - comorbidity
+          - complication
+          - hospital-acquired
+          - social
+          - psychological
+          - other
+          - ''
+          description: 'Problem category: presenting, comorbidity, complication, hospital-acquired, social,
+            psychological, or other.'
+        status:
+          type: string
+          enum:
+          - active
+          - resolving
+          - resolved
+          - chronic
+          - ''
+          description: 'Problem status: active, resolving, resolved, or chronic.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Clinical priority: low, medium, or high.'
+        onsetDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the problem began, where known.
+        snomedCode:
+          type: string
+          maxLength: 30
+          description: SNOMED CT concept identifier for the problem, where coded.
+        progressCommentary:
+          type: string
+          description: Commentary on how the problem has progressed since the previous note.
     Patient:
       type: object
       properties:
@@ -4527,6 +7501,173 @@ components:
       - sex
       - allergiesSummary
       description: Patient demographic information used by the inpatient-clinical-note record.
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
+      required:
+      - name
+      - birthDate
+      - sex
+      - allergiesSummary
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
     Problem:
       type: object
       description: RFC 9457 problem details

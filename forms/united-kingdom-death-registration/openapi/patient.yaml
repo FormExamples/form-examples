@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Patient"
+              $ref: "#/components/schemas/PatientCreate"
       responses:
         "200":
           description: The newly created Patient
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Patient"
+              $ref: "#/components/schemas/PatientPatch"
       responses:
         "200":
           description: The updated Patient
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Patient"
+              $ref: "#/components/schemas/PatientCreate"
       responses:
         "200":
           description: The updated Patient
@@ -347,3 +347,76 @@ components:
         - name
         - sex
       description: The deceased person whose death is being registered in England and Wales.
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full name of the deceased as it will appear on the register entry.
+        birth_date:
+          type: [string, 'null']
+          format: date
+          description: Date of birth of the deceased; null when not known.
+        sex:
+          type: string
+          enum:
+            - female
+            - male
+            - other
+            - unknown
+            - ""
+          description: "Sex recorded for the deceased: female, male, other, or unknown."
+        postal_address_as_full_text:
+          type: [string, 'null']
+          description: Usual address of the deceased as a single text block.
+        country_as_iso_3166_1_alpha_2:
+          type: [string, 'null']
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type: [string, 'null']
+          description: Postal code of the usual address.
+        united_kingdom_nhs_number:
+          type: [string, 'null']
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+      required:
+        - name
+        - sex
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full name of the deceased as it will appear on the register entry.
+        birth_date:
+          type: [string, 'null']
+          format: date
+          description: Date of birth of the deceased; null when not known.
+        sex:
+          type: string
+          enum:
+            - female
+            - male
+            - other
+            - unknown
+            - ""
+          description: "Sex recorded for the deceased: female, male, other, or unknown."
+        postal_address_as_full_text:
+          type: [string, 'null']
+          description: Usual address of the deceased as a single text block.
+        country_as_iso_3166_1_alpha_2:
+          type: [string, 'null']
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type: [string, 'null']
+          description: Postal code of the usual address.
+        united_kingdom_nhs_number:
+          type: [string, 'null']
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.

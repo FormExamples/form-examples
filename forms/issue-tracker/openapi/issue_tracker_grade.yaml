@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/IssueTrackerGrade"
+              $ref: "#/components/schemas/IssueTrackerGradeCreate"
       responses:
         "200":
           description: The newly created IssueTrackerGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/IssueTrackerGrade"
+              $ref: "#/components/schemas/IssueTrackerGradePatch"
       responses:
         "200":
           description: The updated IssueTrackerGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/IssueTrackerGrade"
+              $ref: "#/components/schemas/IssueTrackerGradeCreate"
       responses:
         "200":
           description: The updated IssueTrackerGrade
@@ -409,3 +409,193 @@ components:
         - signed_by
         - graded_at
       description: Computed and signed-off grading result for an issue. One-to-one with issue_tracker. Stores both engine-computed and triager-final composite priority, the seven dimension scores, and a triage recommendation.
+    IssueTrackerGradeCreate:
+      type: object
+      description: Writable fields to create or replace a IssueTrackerGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        issue_tracker_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent issue_tracker row (unique, 1:1).
+        score_by_priority_rank:
+          type: [integer, 'null']
+          format: int32
+          description: "Score 1 of 7: priority rank — echoed from issue_tracker for dashboard joins."
+        score_by_severity_of_impact:
+          type: [integer, 'null']
+          format: int32
+          description: "Score 2 of 7: severity of impact 1-5 — echoed from issue_tracker."
+        score_by_magnitude_of_damage:
+          type: [integer, 'null']
+          format: int32
+          description: "Score 3 of 7: magnitude of damage 1-10 — echoed from issue_tracker."
+        score_by_harm_grade:
+          type: [integer, 'null']
+          format: int32
+          description: "Score 4 of 7: NHS LFPSE harm grade 0-4 — echoed from issue_tracker."
+        score_by_failure_condition:
+          type: string
+          enum:
+            - A
+            - B
+            - C
+            - D
+            - E
+            - ""
+          description: "Score 5 of 7: FAA / EASA failure condition A-E — echoed from issue_tracker."
+        score_by_moscow_requirement:
+          type: [integer, 'null']
+          format: int32
+          description: "Score 6 of 7: MoSCoW prioritisation 1-4 — echoed from issue_tracker."
+        score_by_frequency_percent:
+          type: [number, 'null']
+          format: double
+          description: "Score 7 of 7: frequency percent 0-100 — echoed from issue_tracker."
+        computed_composite_priority:
+          type: string
+          enum:
+            - low
+            - moderate
+            - high
+            - critical
+            - ""
+          description: "Composite priority computed by the engine using the max-grade algorithm: low, moderate, high, or critical."
+        final_composite_priority:
+          type: string
+          enum:
+            - low
+            - moderate
+            - high
+            - critical
+            - ""
+          description: Composite priority signed off by the triager (may equal or differ from computed).
+        override_reason:
+          type: string
+          maxLength: 500
+          description: Reason the triager set final differently from computed (mandatory when they differ).
+        recommendation:
+          type: string
+          enum:
+            - proceed
+            - mitigate-first
+            - escalate
+            - wontfix
+            - duplicate
+            - cancel
+            - ""
+          description: "Overall recommendation: proceed, mitigate-first, escalate, wontfix, duplicate, or cancel."
+        triage_notes:
+          type: string
+          description: Free-text triager summary notes.
+        signed_by:
+          type: string
+          maxLength: 255
+          description: Name or identifier of the triager who signed off.
+        signed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp of the triager electronic signature.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
+      required:
+        - issue_tracker_id
+        - score_by_failure_condition
+        - computed_composite_priority
+        - final_composite_priority
+        - override_reason
+        - recommendation
+        - triage_notes
+        - signed_by
+        - graded_at
+    IssueTrackerGradePatch:
+      type: object
+      description: Partial merge-patch fields for a IssueTrackerGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        issue_tracker_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent issue_tracker row (unique, 1:1).
+        score_by_priority_rank:
+          type: [integer, 'null']
+          format: int32
+          description: "Score 1 of 7: priority rank — echoed from issue_tracker for dashboard joins."
+        score_by_severity_of_impact:
+          type: [integer, 'null']
+          format: int32
+          description: "Score 2 of 7: severity of impact 1-5 — echoed from issue_tracker."
+        score_by_magnitude_of_damage:
+          type: [integer, 'null']
+          format: int32
+          description: "Score 3 of 7: magnitude of damage 1-10 — echoed from issue_tracker."
+        score_by_harm_grade:
+          type: [integer, 'null']
+          format: int32
+          description: "Score 4 of 7: NHS LFPSE harm grade 0-4 — echoed from issue_tracker."
+        score_by_failure_condition:
+          type: string
+          enum:
+            - A
+            - B
+            - C
+            - D
+            - E
+            - ""
+          description: "Score 5 of 7: FAA / EASA failure condition A-E — echoed from issue_tracker."
+        score_by_moscow_requirement:
+          type: [integer, 'null']
+          format: int32
+          description: "Score 6 of 7: MoSCoW prioritisation 1-4 — echoed from issue_tracker."
+        score_by_frequency_percent:
+          type: [number, 'null']
+          format: double
+          description: "Score 7 of 7: frequency percent 0-100 — echoed from issue_tracker."
+        computed_composite_priority:
+          type: string
+          enum:
+            - low
+            - moderate
+            - high
+            - critical
+            - ""
+          description: "Composite priority computed by the engine using the max-grade algorithm: low, moderate, high, or critical."
+        final_composite_priority:
+          type: string
+          enum:
+            - low
+            - moderate
+            - high
+            - critical
+            - ""
+          description: Composite priority signed off by the triager (may equal or differ from computed).
+        override_reason:
+          type: string
+          maxLength: 500
+          description: Reason the triager set final differently from computed (mandatory when they differ).
+        recommendation:
+          type: string
+          enum:
+            - proceed
+            - mitigate-first
+            - escalate
+            - wontfix
+            - duplicate
+            - cancel
+            - ""
+          description: "Overall recommendation: proceed, mitigate-first, escalate, wontfix, duplicate, or cancel."
+        triage_notes:
+          type: string
+          description: Free-text triager summary notes.
+        signed_by:
+          type: string
+          maxLength: 255
+          description: Name or identifier of the triager who signed off.
+        signed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp of the triager electronic signature.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.

@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicationReconciliationInformationSource"
+              $ref: "#/components/schemas/MedicationReconciliationInformationSourceCreate"
       responses:
         "200":
           description: The newly created MedicationReconciliationInformationSource
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicationReconciliationInformationSource"
+              $ref: "#/components/schemas/MedicationReconciliationInformationSourcePatch"
       responses:
         "200":
           description: The updated MedicationReconciliationInformationSource
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicationReconciliationInformationSource"
+              $ref: "#/components/schemas/MedicationReconciliationInformationSourceCreate"
       responses:
         "200":
           description: The updated MedicationReconciliationInformationSource
@@ -338,3 +338,57 @@ components:
         - source_type
         - verified
       description: Information sources used to build the best-possible medication history (BPMH), cascading from the parent reconciliation.
+    MedicationReconciliationInformationSourceCreate:
+      type: object
+      description: Writable fields to create or replace a MedicationReconciliationInformationSource (server-managed id, created_at, and updated_at omitted).
+      properties:
+        medication_reconciliation_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent medication reconciliation.
+        source_type:
+          type: string
+          enum:
+            - patient-interview
+            - carer-interview
+            - gp-record
+            - repeat-prescription
+            - community-pharmacy
+            - dispensing-history
+            - previous-discharge-summary
+            - own-drugs-bag
+            - care-home-mar
+            - ""
+          description: "Type of source: patient-interview, carer-interview, gp-record, repeat-prescription, community-pharmacy, dispensing-history, previous-discharge-summary, own-drugs-bag, or care-home-mar."
+        verified:
+          type: boolean
+          description: Whether the source was directly checked by the reconciling clinician.
+      required:
+        - medication_reconciliation_id
+        - source_type
+        - verified
+    MedicationReconciliationInformationSourcePatch:
+      type: object
+      description: Partial merge-patch fields for a MedicationReconciliationInformationSource (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        medication_reconciliation_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent medication reconciliation.
+        source_type:
+          type: string
+          enum:
+            - patient-interview
+            - carer-interview
+            - gp-record
+            - repeat-prescription
+            - community-pharmacy
+            - dispensing-history
+            - previous-discharge-summary
+            - own-drugs-bag
+            - care-home-mar
+            - ""
+          description: "Type of source: patient-interview, carer-interview, gp-record, repeat-prescription, community-pharmacy, dispensing-history, previous-discharge-summary, own-drugs-bag, or care-home-mar."
+        verified:
+          type: boolean
+          description: Whether the source was directly checked by the reconciling clinician.

@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/DexaBoneDensityTestRequest"
+              $ref: "#/components/schemas/DexaBoneDensityTestRequestCreate"
       responses:
         "200":
           description: The newly created DexaBoneDensityTestRequest
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/DexaBoneDensityTestRequest"
+              $ref: "#/components/schemas/DexaBoneDensityTestRequestPatch"
       responses:
         "200":
           description: The updated DexaBoneDensityTestRequest
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/DexaBoneDensityTestRequest"
+              $ref: "#/components/schemas/DexaBoneDensityTestRequestCreate"
       responses:
         "200":
           description: The updated DexaBoneDensityTestRequest
@@ -462,3 +462,290 @@ components:
         - requester_contact
         - notes
       description: DEXA / DXA bone-densitometry (osteoporosis) scan request (referral). Captures the requested scan region, the clinical indication and question, fracture-risk factors (FRAX inputs), previous DEXA history, and triage urgency.
+    DexaBoneDensityTestRequestCreate:
+      type: object
+      description: Writable fields to create or replace a DexaBoneDensityTestRequest (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - vetted
+            - scheduled
+            - rejected
+            - ""
+          description: "Request lifecycle status: draft, submitted, vetted, scheduled, rejected."
+        site_name:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+            - outpatient
+            - inpatient
+            - community
+            - emergency
+            - ""
+          description: "Care setting: outpatient, inpatient, community, emergency."
+        referral_date:
+          type: [string, 'null']
+          format: date
+          description: Date the referral was made.
+        requested_by_date:
+          type: [string, 'null']
+          format: date
+          description: Date by which the scan is requested to be performed.
+        scan_region:
+          type: string
+          enum:
+            - hip
+            - spine
+            - hip-and-spine
+            - forearm
+            - whole-body
+            - other
+            - ""
+          description: "Requested DEXA scan region: hip, spine, hip-and-spine, forearm, whole-body, other."
+        primary_indication:
+          type: string
+          enum:
+            - osteoporosis-screening
+            - fragility-fracture
+            - long-term-steroids
+            - early-menopause
+            - high-frax-risk
+            - monitoring-treatment
+            - secondary-osteoporosis
+            - other
+            - ""
+          description: "Primary clinical indication, used for appropriateness scoring: osteoporosis-screening, fragility-fracture, long-term-steroids, early-menopause, high-frax-risk, monitoring-treatment, secondary-osteoporosis, other."
+        clinical_question:
+          type: string
+          maxLength: 1000
+          description: Specific clinical question the scan should answer (highest-value field).
+        relevant_history:
+          type: string
+          maxLength: 1000
+          description: Relevant medical, surgical, and fracture history.
+        frax_major_fracture_percent:
+          type: [number, 'null']
+          format: double
+          description: FRAX 10-year major osteoporotic fracture probability as a percentage (0-100).
+        previous_fragility_fracture:
+          type: boolean
+          description: Whether the patient has had a previous fragility fracture (low-trauma).
+        long_term_steroids:
+          type: boolean
+          description: Whether the patient is on long-term oral glucocorticoid (steroid) therapy.
+        menopause_status:
+          type: string
+          enum:
+            - pre
+            - peri
+            - post
+            - not-applicable
+            - ""
+          description: "Menopause status: pre, peri, post, not-applicable."
+        parental_hip_fracture:
+          type: boolean
+          description: Whether a parent had a hip fracture (FRAX risk factor).
+        weight_kg:
+          type: [number, 'null']
+          format: double
+          description: Body weight in kilograms (FRAX input; low weight raises fracture risk).
+        previous_dexa:
+          type: string
+          enum:
+            - none
+            - normal
+            - osteopenia
+            - osteoporosis
+            - unknown
+            - ""
+          description: "Result of any previous DEXA: none, normal, osteopenia, osteoporosis, unknown."
+        previous_dexa_date:
+          type: [string, 'null']
+          format: date
+          description: Date of the most recent previous DEXA scan.
+        urgency:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - ""
+          description: "Requested triage urgency: routine, urgent."
+        supervising_consultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requester_contact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.
+      required:
+        - patient_id
+        - clinician_id
+        - status
+        - site_name
+        - setting
+        - scan_region
+        - primary_indication
+        - clinical_question
+        - relevant_history
+        - previous_fragility_fracture
+        - long_term_steroids
+        - menopause_status
+        - parental_hip_fracture
+        - previous_dexa
+        - urgency
+        - supervising_consultant
+        - requester_contact
+        - notes
+    DexaBoneDensityTestRequestPatch:
+      type: object
+      description: Partial merge-patch fields for a DexaBoneDensityTestRequest (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - vetted
+            - scheduled
+            - rejected
+            - ""
+          description: "Request lifecycle status: draft, submitted, vetted, scheduled, rejected."
+        site_name:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+            - outpatient
+            - inpatient
+            - community
+            - emergency
+            - ""
+          description: "Care setting: outpatient, inpatient, community, emergency."
+        referral_date:
+          type: [string, 'null']
+          format: date
+          description: Date the referral was made.
+        requested_by_date:
+          type: [string, 'null']
+          format: date
+          description: Date by which the scan is requested to be performed.
+        scan_region:
+          type: string
+          enum:
+            - hip
+            - spine
+            - hip-and-spine
+            - forearm
+            - whole-body
+            - other
+            - ""
+          description: "Requested DEXA scan region: hip, spine, hip-and-spine, forearm, whole-body, other."
+        primary_indication:
+          type: string
+          enum:
+            - osteoporosis-screening
+            - fragility-fracture
+            - long-term-steroids
+            - early-menopause
+            - high-frax-risk
+            - monitoring-treatment
+            - secondary-osteoporosis
+            - other
+            - ""
+          description: "Primary clinical indication, used for appropriateness scoring: osteoporosis-screening, fragility-fracture, long-term-steroids, early-menopause, high-frax-risk, monitoring-treatment, secondary-osteoporosis, other."
+        clinical_question:
+          type: string
+          maxLength: 1000
+          description: Specific clinical question the scan should answer (highest-value field).
+        relevant_history:
+          type: string
+          maxLength: 1000
+          description: Relevant medical, surgical, and fracture history.
+        frax_major_fracture_percent:
+          type: [number, 'null']
+          format: double
+          description: FRAX 10-year major osteoporotic fracture probability as a percentage (0-100).
+        previous_fragility_fracture:
+          type: boolean
+          description: Whether the patient has had a previous fragility fracture (low-trauma).
+        long_term_steroids:
+          type: boolean
+          description: Whether the patient is on long-term oral glucocorticoid (steroid) therapy.
+        menopause_status:
+          type: string
+          enum:
+            - pre
+            - peri
+            - post
+            - not-applicable
+            - ""
+          description: "Menopause status: pre, peri, post, not-applicable."
+        parental_hip_fracture:
+          type: boolean
+          description: Whether a parent had a hip fracture (FRAX risk factor).
+        weight_kg:
+          type: [number, 'null']
+          format: double
+          description: Body weight in kilograms (FRAX input; low weight raises fracture risk).
+        previous_dexa:
+          type: string
+          enum:
+            - none
+            - normal
+            - osteopenia
+            - osteoporosis
+            - unknown
+            - ""
+          description: "Result of any previous DEXA: none, normal, osteopenia, osteoporosis, unknown."
+        previous_dexa_date:
+          type: [string, 'null']
+          format: date
+          description: Date of the most recent previous DEXA scan.
+        urgency:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - ""
+          description: "Requested triage urgency: routine, urgent."
+        supervising_consultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requester_contact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.

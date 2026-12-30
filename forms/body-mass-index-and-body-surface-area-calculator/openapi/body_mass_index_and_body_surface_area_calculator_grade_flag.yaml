@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/BodyMassIndexAndBodySurfaceAreaCalculatorGradeFlag"
+              $ref: "#/components/schemas/BodyMassIndexAndBodySurfaceAreaCalculatorGradeFlagCreate"
       responses:
         "200":
           description: The newly created BodyMassIndexAndBodySurfaceAreaCalculatorGradeFlag
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/BodyMassIndexAndBodySurfaceAreaCalculatorGradeFlag"
+              $ref: "#/components/schemas/BodyMassIndexAndBodySurfaceAreaCalculatorGradeFlagPatch"
       responses:
         "200":
           description: The updated BodyMassIndexAndBodySurfaceAreaCalculatorGradeFlag
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/BodyMassIndexAndBodySurfaceAreaCalculatorGradeFlag"
+              $ref: "#/components/schemas/BodyMassIndexAndBodySurfaceAreaCalculatorGradeFlagCreate"
       responses:
         "200":
           description: The updated BodyMassIndexAndBodySurfaceAreaCalculatorGradeFlag
@@ -357,3 +357,92 @@ components:
         - description
         - suggested_action
       description: Safety-critical flags that fire independently of the BMI category, with priority and a suggested action for the recording clinician.
+    BodyMassIndexAndBodySurfaceAreaCalculatorGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a BodyMassIndexAndBodySurfaceAreaCalculatorGradeFlag (server-managed id, created_at, and updated_at omitted).
+      properties:
+        body_mass_index_and_body_surface_area_calculator_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flag_id:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-SEVERE-OBESITY-001).
+        category:
+          type: string
+          enum:
+            - severe-obesity
+            - underweight
+            - extreme-value
+            - asian-high-risk
+            - asian-increased-risk
+            - incomplete
+            - incomplete-data
+            - other
+            - ""
+          description: "Flag category: severe-obesity, underweight, extreme-value, asian-high-risk, asian-increased-risk, incomplete, incomplete-data, or other."
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Priority: low, medium, high."
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: "Suggested clinical action (e.g. \"consider specialist weight-management referral\")."
+      required:
+        - body_mass_index_and_body_surface_area_calculator_grade_id
+        - flag_id
+        - category
+        - priority
+        - description
+        - suggested_action
+    BodyMassIndexAndBodySurfaceAreaCalculatorGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a BodyMassIndexAndBodySurfaceAreaCalculatorGradeFlag (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        body_mass_index_and_body_surface_area_calculator_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flag_id:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-SEVERE-OBESITY-001).
+        category:
+          type: string
+          enum:
+            - severe-obesity
+            - underweight
+            - extreme-value
+            - asian-high-risk
+            - asian-increased-risk
+            - incomplete
+            - incomplete-data
+            - other
+            - ""
+          description: "Flag category: severe-obesity, underweight, extreme-value, asian-high-risk, asian-increased-risk, incomplete, incomplete-data, or other."
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Priority: low, medium, high."
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: "Suggested clinical action (e.g. \"consider specialist weight-management referral\")."

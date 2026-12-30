@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/NationalEarlyWarningScore2Grade"
+              $ref: "#/components/schemas/NationalEarlyWarningScore2GradeCreate"
       responses:
         "200":
           description: The newly created NationalEarlyWarningScore2Grade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/NationalEarlyWarningScore2Grade"
+              $ref: "#/components/schemas/NationalEarlyWarningScore2GradePatch"
       responses:
         "200":
           description: The updated NationalEarlyWarningScore2Grade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/NationalEarlyWarningScore2Grade"
+              $ref: "#/components/schemas/NationalEarlyWarningScore2GradeCreate"
       responses:
         "200":
           description: The updated NationalEarlyWarningScore2Grade
@@ -382,3 +382,142 @@ components:
         - recommendation
         - graded_at
       description: "Computed NEWS2 grading result: per-parameter subscores, aggregate total (0-20+), red-score indicator, derived clinical-risk band, and RCP-recommended monitoring frequency and escalation response. One row per observation record (1:1)."
+    NationalEarlyWarningScore2GradeCreate:
+      type: object
+      description: Writable fields to create or replace a NationalEarlyWarningScore2Grade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        national_early_warning_score_2_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent observation record (unique, 1:1).
+        aggregate_score:
+          type: [integer, 'null']
+          format: int32
+          description: "Aggregate NEWS2 total (0-20+): sum of the six parameter subscores plus the supplemental-oxygen weighting; NULL until computed."
+        respiratory_rate_score:
+          type: [integer, 'null']
+          format: int32
+          description: Respiration-rate subscore (0-3); NULL when the observation was not recorded.
+        spo2_score:
+          type: [integer, 'null']
+          format: int32
+          description: Oxygen-saturation subscore (0-3), scored against the selected SpO2 scale; NULL when not recorded.
+        oxygen_score:
+          type: [integer, 'null']
+          format: int32
+          description: "Supplemental-oxygen weighting: 2 when on oxygen, otherwise 0."
+        blood_pressure_score:
+          type: [integer, 'null']
+          format: int32
+          description: Systolic-blood-pressure subscore (0-3); NULL when not recorded.
+        pulse_score:
+          type: [integer, 'null']
+          format: int32
+          description: Pulse subscore (0-3); NULL when not recorded.
+        consciousness_score:
+          type: [integer, 'null']
+          format: int32
+          description: "Consciousness (ACVPU) subscore: 3 for any value other than A (alert), otherwise 0; NULL when not recorded."
+        temperature_score:
+          type: [integer, 'null']
+          format: int32
+          description: Temperature subscore (0-3); NULL when not recorded.
+        any_single_parameter_three:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Red score: whether any single parameter scored 3, which escalates the band to at least low-medium."
+        risk_band:
+          type: string
+          enum:
+            - low
+            - low-medium
+            - medium
+            - high
+            - ""
+          description: "Derived clinical-risk band (worst of aggregate band and red-score band): low, low-medium, medium, or high."
+        monitoring_frequency:
+          type: string
+          description: RCP-recommended monitoring frequency (e.g. 12-hourly, 4-6 hourly, 1-hourly, continuous).
+        recommendation:
+          type: string
+          description: RCP-recommended clinical response and escalation for the risk band.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+      required:
+        - national_early_warning_score_2_id
+        - any_single_parameter_three
+        - risk_band
+        - monitoring_frequency
+        - recommendation
+        - graded_at
+    NationalEarlyWarningScore2GradePatch:
+      type: object
+      description: Partial merge-patch fields for a NationalEarlyWarningScore2Grade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        national_early_warning_score_2_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent observation record (unique, 1:1).
+        aggregate_score:
+          type: [integer, 'null']
+          format: int32
+          description: "Aggregate NEWS2 total (0-20+): sum of the six parameter subscores plus the supplemental-oxygen weighting; NULL until computed."
+        respiratory_rate_score:
+          type: [integer, 'null']
+          format: int32
+          description: Respiration-rate subscore (0-3); NULL when the observation was not recorded.
+        spo2_score:
+          type: [integer, 'null']
+          format: int32
+          description: Oxygen-saturation subscore (0-3), scored against the selected SpO2 scale; NULL when not recorded.
+        oxygen_score:
+          type: [integer, 'null']
+          format: int32
+          description: "Supplemental-oxygen weighting: 2 when on oxygen, otherwise 0."
+        blood_pressure_score:
+          type: [integer, 'null']
+          format: int32
+          description: Systolic-blood-pressure subscore (0-3); NULL when not recorded.
+        pulse_score:
+          type: [integer, 'null']
+          format: int32
+          description: Pulse subscore (0-3); NULL when not recorded.
+        consciousness_score:
+          type: [integer, 'null']
+          format: int32
+          description: "Consciousness (ACVPU) subscore: 3 for any value other than A (alert), otherwise 0; NULL when not recorded."
+        temperature_score:
+          type: [integer, 'null']
+          format: int32
+          description: Temperature subscore (0-3); NULL when not recorded.
+        any_single_parameter_three:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Red score: whether any single parameter scored 3, which escalates the band to at least low-medium."
+        risk_band:
+          type: string
+          enum:
+            - low
+            - low-medium
+            - medium
+            - high
+            - ""
+          description: "Derived clinical-risk band (worst of aggregate band and red-score band): low, low-medium, medium, or high."
+        monitoring_frequency:
+          type: string
+          description: RCP-recommended monitoring frequency (e.g. 12-hourly, 4-6 hourly, 1-hourly, continuous).
+        recommendation:
+          type: string
+          description: RCP-recommended clinical response and escalation for the risk band.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.

@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Applicant"
+              $ref: "#/components/schemas/ApplicantCreate"
       responses:
         "200":
           description: The newly created Applicant
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Applicant"
+              $ref: "#/components/schemas/ApplicantPatch"
       responses:
         "200":
           description: The updated Applicant
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Applicant"
+              $ref: "#/components/schemas/ApplicantCreate"
       responses:
         "200":
           description: The updated Applicant
@@ -362,3 +362,103 @@ components:
         - identification_type
         - identification_number
       description: "The owner of the vehicle named on a vehicle title and registration application: an individual or a business."
+    ApplicantCreate:
+      type: object
+      description: Writable fields to create or replace a Applicant (server-managed id, created_at, and updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Full legal name of the owner (an individual or a business).
+        owner_type:
+          type: string
+          enum:
+            - individual
+            - business
+            - ""
+          description: "Owner type: individual or business."
+        birth_date:
+          type: [string, 'null']
+          format: date
+          description: Date of birth of an individual owner; empty for a business.
+        email:
+          type: [string, 'null']
+          description: Email address.
+        phone:
+          type: [string, 'null']
+          description: Phone number.
+        postal_address_as_full_text:
+          type: [string, 'null']
+          description: Mailing address as a single text block.
+        state_code:
+          type: string
+          maxLength: 2
+          description: Two-letter code of the state of residence.
+        postcode:
+          type: [string, 'null']
+          description: ZIP code.
+        identification_type:
+          type: string
+          enum:
+            - drivers-license
+            - state-id
+            - passport
+            - fein
+            - other
+            - ""
+          description: "Identification presented: driver license, state ID, passport, federal employer identification number, or other."
+        identification_number:
+          type: string
+          description: Identification number as shown on the document presented.
+      required:
+        - name
+        - owner_type
+        - state_code
+        - identification_type
+        - identification_number
+    ApplicantPatch:
+      type: object
+      description: Partial merge-patch fields for a Applicant (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Full legal name of the owner (an individual or a business).
+        owner_type:
+          type: string
+          enum:
+            - individual
+            - business
+            - ""
+          description: "Owner type: individual or business."
+        birth_date:
+          type: [string, 'null']
+          format: date
+          description: Date of birth of an individual owner; empty for a business.
+        email:
+          type: [string, 'null']
+          description: Email address.
+        phone:
+          type: [string, 'null']
+          description: Phone number.
+        postal_address_as_full_text:
+          type: [string, 'null']
+          description: Mailing address as a single text block.
+        state_code:
+          type: string
+          maxLength: 2
+          description: Two-letter code of the state of residence.
+        postcode:
+          type: [string, 'null']
+          description: ZIP code.
+        identification_type:
+          type: string
+          enum:
+            - drivers-license
+            - state-id
+            - passport
+            - fein
+            - other
+            - ""
+          description: "Identification presented: driver license, state ID, passport, federal employer identification number, or other."
+        identification_number:
+          type: string
+          description: Identification number as shown on the document presented.

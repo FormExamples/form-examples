@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Lpa"
+              $ref: "#/components/schemas/LpaCreate"
       responses:
         "200":
           description: The newly created Lpa
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Lpa"
+              $ref: "#/components/schemas/LpaPatch"
       responses:
         "200":
           description: The updated Lpa
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Lpa"
+              $ref: "#/components/schemas/LpaCreate"
       responses:
         "200":
           description: The updated Lpa
@@ -365,3 +365,108 @@ components:
         - opg_reference
         - notes
       description: Header row for a Lasting Power of Attorney for Health and Welfare under the Mental Capacity Act 2005.
+    LpaCreate:
+      type: object
+      description: Writable fields to create or replace a Lpa (server-managed id, created_at, and updated_at omitted).
+      properties:
+        donor_id:
+          type: string
+          format: uuid
+          description: Foreign key to the donor.
+        certificate_provider_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the certificate provider. Nullable while the LPA is still in draft and the certificate provider has not been chosen.
+        form_version:
+          type: string
+          maxLength: 20
+          description: Version of the LP1H form template used (e.g. LP1H-2024).
+        jurisdiction:
+          type: string
+          enum:
+            - england
+            - wales
+            - ""
+          description: "Jurisdiction: england or wales (Mental Capacity Act 2005 applies to both)."
+        status:
+          type: string
+          enum:
+            - draft
+            - awaiting-signatures
+            - ready-to-register
+            - submitted-to-opg
+            - registered
+            - rejected
+            - revoked
+          description: Lifecycle status of the LPA instrument.
+        opg_reference:
+          type: string
+          maxLength: 50
+          description: Office of the Public Guardian reference number once registered.
+        registered_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp at which the OPG registered this LPA.
+        effective_from:
+          type: [string, 'null']
+          format: date-time
+          description: Earliest date the LPA can be used (after registration and loss of capacity).
+        notes:
+          type: string
+          description: Free-text notes from the donor, solicitor, or case manager.
+      required:
+        - donor_id
+        - form_version
+        - jurisdiction
+        - status
+        - opg_reference
+        - notes
+    LpaPatch:
+      type: object
+      description: Partial merge-patch fields for a Lpa (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        donor_id:
+          type: string
+          format: uuid
+          description: Foreign key to the donor.
+        certificate_provider_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the certificate provider. Nullable while the LPA is still in draft and the certificate provider has not been chosen.
+        form_version:
+          type: string
+          maxLength: 20
+          description: Version of the LP1H form template used (e.g. LP1H-2024).
+        jurisdiction:
+          type: string
+          enum:
+            - england
+            - wales
+            - ""
+          description: "Jurisdiction: england or wales (Mental Capacity Act 2005 applies to both)."
+        status:
+          type: string
+          enum:
+            - draft
+            - awaiting-signatures
+            - ready-to-register
+            - submitted-to-opg
+            - registered
+            - rejected
+            - revoked
+          description: Lifecycle status of the LPA instrument.
+        opg_reference:
+          type: string
+          maxLength: 50
+          description: Office of the Public Guardian reference number once registered.
+        registered_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp at which the OPG registered this LPA.
+        effective_from:
+          type: [string, 'null']
+          format: date-time
+          description: Earliest date the LPA can be used (after registration and loss of capacity).
+        notes:
+          type: string
+          description: Free-text notes from the donor, solicitor, or case manager.

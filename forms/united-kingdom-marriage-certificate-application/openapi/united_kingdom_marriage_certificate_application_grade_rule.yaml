@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedKingdomMarriageCertificateApplicationGradeRule"
+              $ref: "#/components/schemas/UnitedKingdomMarriageCertificateApplicationGradeRuleCreate"
       responses:
         "200":
           description: The newly created UnitedKingdomMarriageCertificateApplicationGradeRule
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedKingdomMarriageCertificateApplicationGradeRule"
+              $ref: "#/components/schemas/UnitedKingdomMarriageCertificateApplicationGradeRulePatch"
       responses:
         "200":
           description: The updated UnitedKingdomMarriageCertificateApplicationGradeRule
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedKingdomMarriageCertificateApplicationGradeRule"
+              $ref: "#/components/schemas/UnitedKingdomMarriageCertificateApplicationGradeRuleCreate"
       responses:
         "200":
           description: The updated UnitedKingdomMarriageCertificateApplicationGradeRule
@@ -347,3 +347,73 @@ components:
         - category
         - description
       description: "Audit trail of every validity rule that fired during classification: application dimension, category, and description."
+    UnitedKingdomMarriageCertificateApplicationGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedKingdomMarriageCertificateApplicationGradeRule (server-managed id, created_at, and updated_at omitted).
+      properties:
+        united_kingdom_marriage_certificate_application_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-MISSING-PART-IA-01).
+        dimension:
+          type: string
+          enum:
+            - eligibility
+            - evidence
+            - timing
+            - completeness
+            - logistics
+            - certificate
+            - classification
+            - ""
+          description: "Application dimension the rule concerns: eligibility, evidence, timing, completeness, logistics, certificate, or classification."
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. party-under-18, notice-period-too-short, prior-relationship-evidence-missing).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+        - united_kingdom_marriage_certificate_application_grade_id
+        - rule_id
+        - dimension
+        - category
+        - description
+    UnitedKingdomMarriageCertificateApplicationGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedKingdomMarriageCertificateApplicationGradeRule (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        united_kingdom_marriage_certificate_application_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-MISSING-PART-IA-01).
+        dimension:
+          type: string
+          enum:
+            - eligibility
+            - evidence
+            - timing
+            - completeness
+            - logistics
+            - certificate
+            - classification
+            - ""
+          description: "Application dimension the rule concerns: eligibility, evidence, timing, completeness, logistics, certificate, or classification."
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. party-under-18, notice-period-too-short, prior-relationship-evidence-missing).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.

@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Informant"
+              $ref: "#/components/schemas/InformantCreate"
       responses:
         "200":
           description: The newly created Informant
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Informant"
+              $ref: "#/components/schemas/InformantPatch"
       responses:
         "200":
           description: The updated Informant
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Informant"
+              $ref: "#/components/schemas/InformantCreate"
       responses:
         "200":
           description: The updated Informant
@@ -347,3 +347,76 @@ components:
         - name
         - relationship
       description: The informant who gives the particulars of the death to the registrar.
+    InformantCreate:
+      type: object
+      description: Writable fields to create or replace a Informant (server-managed id, created_at, and updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Full name of the informant.
+        email:
+          type: [string, 'null']
+          description: Email address.
+        phone:
+          type: [string, 'null']
+          description: Phone number.
+        postal_address_as_full_text:
+          type: [string, 'null']
+          description: Postal address as a single text block.
+        country_as_iso_3166_1_alpha_2:
+          type: [string, 'null']
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type: [string, 'null']
+          description: Postal code.
+        relationship:
+          type: string
+          enum:
+            - relative-present-at-death
+            - relative-in-attendance
+            - relative-in-district
+            - person-present-at-death
+            - occupier-of-premises
+            - person-arranging-funeral
+            - not-qualified
+            - ""
+          description: "Basis on which the person is an informant: a qualified category under section 16 of the 1953 Act, or not-qualified."
+      required:
+        - name
+        - relationship
+    InformantPatch:
+      type: object
+      description: Partial merge-patch fields for a Informant (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Full name of the informant.
+        email:
+          type: [string, 'null']
+          description: Email address.
+        phone:
+          type: [string, 'null']
+          description: Phone number.
+        postal_address_as_full_text:
+          type: [string, 'null']
+          description: Postal address as a single text block.
+        country_as_iso_3166_1_alpha_2:
+          type: [string, 'null']
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type: [string, 'null']
+          description: Postal code.
+        relationship:
+          type: string
+          enum:
+            - relative-present-at-death
+            - relative-in-attendance
+            - relative-in-district
+            - person-present-at-death
+            - occupier-of-premises
+            - person-arranging-funeral
+            - not-qualified
+            - ""
+          description: "Basis on which the person is an informant: a qualified category under section 16 of the 1953 Act, or not-qualified."

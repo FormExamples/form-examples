@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/OutpatientOutcomeGrade"
+              $ref: "#/components/schemas/OutpatientOutcomeGradeCreate"
       responses:
         "200":
           description: The newly created OutpatientOutcomeGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/OutpatientOutcomeGrade"
+              $ref: "#/components/schemas/OutpatientOutcomeGradePatch"
       responses:
         "200":
           description: The updated OutpatientOutcomeGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/OutpatientOutcomeGrade"
+              $ref: "#/components/schemas/OutpatientOutcomeGradeCreate"
       responses:
         "200":
           description: The updated OutpatientOutcomeGrade
@@ -383,3 +383,142 @@ components:
         - result_notes
         - graded_at
       description: "Outpatient Outcome Composite Grade (OOCG) result: four per-domain letter grades and the overall grade (worst-of-four)."
+    OutpatientOutcomeGradeCreate:
+      type: object
+      description: Writable fields to create or replace a OutpatientOutcomeGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        outpatient_outcome_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        overall_grade:
+          type: string
+          enum:
+            - A
+            - B
+            - C
+            - D
+            - E
+            - ""
+          description: Overall OOCG grade A (best) - E (worst); equals the worst per-domain grade.
+        clinical_grade:
+          type: string
+          enum:
+            - A
+            - B
+            - C
+            - D
+            - E
+            - ""
+          description: Clinical-domain grade A-E (A=Resolved, B=Improved, C=Unchanged, D=Worsened, E=Died).
+        prom_grade:
+          type: string
+          enum:
+            - A
+            - B
+            - C
+            - D
+            - E
+            - ""
+          description: PROM-domain composite grade A-E over EQ-5D-5L, GRC, and PROMIS.
+        prem_grade:
+          type: string
+          enum:
+            - A
+            - B
+            - C
+            - D
+            - E
+            - ""
+          description: PREM-domain grade A-E from FFT response.
+        operational_grade:
+          type: string
+          enum:
+            - A
+            - B
+            - C
+            - D
+            - E
+            - ""
+          description: Operational-domain grade A-E from attendance outcome + wait vs target + modality.
+        result_notes:
+          type: string
+          description: Free-text clinician notes accompanying the grading result.
+        graded_at:
+          type: string
+          format: date-time
+          description: Graded at.
+      required:
+        - outpatient_outcome_id
+        - overall_grade
+        - clinical_grade
+        - prom_grade
+        - prem_grade
+        - operational_grade
+        - result_notes
+        - graded_at
+    OutpatientOutcomeGradePatch:
+      type: object
+      description: Partial merge-patch fields for a OutpatientOutcomeGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        outpatient_outcome_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        overall_grade:
+          type: string
+          enum:
+            - A
+            - B
+            - C
+            - D
+            - E
+            - ""
+          description: Overall OOCG grade A (best) - E (worst); equals the worst per-domain grade.
+        clinical_grade:
+          type: string
+          enum:
+            - A
+            - B
+            - C
+            - D
+            - E
+            - ""
+          description: Clinical-domain grade A-E (A=Resolved, B=Improved, C=Unchanged, D=Worsened, E=Died).
+        prom_grade:
+          type: string
+          enum:
+            - A
+            - B
+            - C
+            - D
+            - E
+            - ""
+          description: PROM-domain composite grade A-E over EQ-5D-5L, GRC, and PROMIS.
+        prem_grade:
+          type: string
+          enum:
+            - A
+            - B
+            - C
+            - D
+            - E
+            - ""
+          description: PREM-domain grade A-E from FFT response.
+        operational_grade:
+          type: string
+          enum:
+            - A
+            - B
+            - C
+            - D
+            - E
+            - ""
+          description: Operational-domain grade A-E from attendance outcome + wait vs target + modality.
+        result_notes:
+          type: string
+          description: Free-text clinician notes accompanying the grading result.
+        graded_at:
+          type: string
+          format: date-time
+          description: Graded at.

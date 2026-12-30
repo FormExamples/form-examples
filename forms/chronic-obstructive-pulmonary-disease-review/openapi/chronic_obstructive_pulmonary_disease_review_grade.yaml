@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ChronicObstructivePulmonaryDiseaseReviewGrade"
+              $ref: "#/components/schemas/ChronicObstructivePulmonaryDiseaseReviewGradeCreate"
       responses:
         "200":
           description: The newly created ChronicObstructivePulmonaryDiseaseReviewGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ChronicObstructivePulmonaryDiseaseReviewGrade"
+              $ref: "#/components/schemas/ChronicObstructivePulmonaryDiseaseReviewGradePatch"
       responses:
         "200":
           description: The updated ChronicObstructivePulmonaryDiseaseReviewGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ChronicObstructivePulmonaryDiseaseReviewGrade"
+              $ref: "#/components/schemas/ChronicObstructivePulmonaryDiseaseReviewGradeCreate"
       responses:
         "200":
           description: The updated ChronicObstructivePulmonaryDiseaseReviewGrade
@@ -368,3 +368,114 @@ components:
         - review_status
         - graded_at
       description: "Computed GOLD airflow-grade, ABE-group and completeness grading result for a COPD annual review: GOLD airflow-limitation grade (1-4), symptom and exacerbation axes, combined ABE assessment group, and review-completeness status. 1:1 with the parent review."
+    ChronicObstructivePulmonaryDiseaseReviewGradeCreate:
+      type: object
+      description: Writable fields to create or replace a ChronicObstructivePulmonaryDiseaseReviewGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        chronic_obstructive_pulmonary_disease_review_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent COPD review (unique, 1:1).
+        gold_airflow_grade:
+          type: string
+          enum:
+            - "1"
+            - "2"
+            - "3"
+            - "4"
+            - ""
+          description: "GOLD airflow-limitation grade banded from FEV1 % predicted: 1 (>=80), 2 (>=50), 3 (>=30), 4 (<30); empty when FEV1 % predicted is unrecorded."
+        symptom_burden:
+          type: string
+          enum:
+            - low
+            - high
+            - ""
+          description: "Symptom axis: high when mMRC >= 2 or CAT >= 10, else low."
+        exacerbation_risk:
+          type: string
+          enum:
+            - low
+            - high
+            - ""
+          description: "Exacerbation axis: high when >= 2 moderate or >= 1 hospitalised exacerbation in 12 months, else low."
+        abe_group:
+          type: [string, 'null']
+          enum:
+            - A
+            - B
+            - E
+            - ""
+            - null
+          description: "Combined ABE assessment group: E when exacerbation risk high; else B when symptom burden high; else A (null when no symptom/exacerbation data)."
+        review_status:
+          type: string
+          enum:
+            - complete
+            - partial
+            - incomplete
+            - ""
+          description: "Review completeness: complete, partial, or incomplete."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+      required:
+        - chronic_obstructive_pulmonary_disease_review_id
+        - gold_airflow_grade
+        - symptom_burden
+        - exacerbation_risk
+        - review_status
+        - graded_at
+    ChronicObstructivePulmonaryDiseaseReviewGradePatch:
+      type: object
+      description: Partial merge-patch fields for a ChronicObstructivePulmonaryDiseaseReviewGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        chronic_obstructive_pulmonary_disease_review_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent COPD review (unique, 1:1).
+        gold_airflow_grade:
+          type: string
+          enum:
+            - "1"
+            - "2"
+            - "3"
+            - "4"
+            - ""
+          description: "GOLD airflow-limitation grade banded from FEV1 % predicted: 1 (>=80), 2 (>=50), 3 (>=30), 4 (<30); empty when FEV1 % predicted is unrecorded."
+        symptom_burden:
+          type: string
+          enum:
+            - low
+            - high
+            - ""
+          description: "Symptom axis: high when mMRC >= 2 or CAT >= 10, else low."
+        exacerbation_risk:
+          type: string
+          enum:
+            - low
+            - high
+            - ""
+          description: "Exacerbation axis: high when >= 2 moderate or >= 1 hospitalised exacerbation in 12 months, else low."
+        abe_group:
+          type: [string, 'null']
+          enum:
+            - A
+            - B
+            - E
+            - ""
+            - null
+          description: "Combined ABE assessment group: E when exacerbation risk high; else B when symptom burden high; else A (null when no symptom/exacerbation data)."
+        review_status:
+          type: string
+          enum:
+            - complete
+            - partial
+            - incomplete
+            - ""
+          description: "Review completeness: complete, partial, or incomplete."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.

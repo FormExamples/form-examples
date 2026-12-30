@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/LearningDisabilityAnnualHealthCheckGradeRule"
+              $ref: "#/components/schemas/LearningDisabilityAnnualHealthCheckGradeRuleCreate"
       responses:
         "200":
           description: The newly created LearningDisabilityAnnualHealthCheckGradeRule
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/LearningDisabilityAnnualHealthCheckGradeRule"
+              $ref: "#/components/schemas/LearningDisabilityAnnualHealthCheckGradeRulePatch"
       responses:
         "200":
           description: The updated LearningDisabilityAnnualHealthCheckGradeRule
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/LearningDisabilityAnnualHealthCheckGradeRule"
+              $ref: "#/components/schemas/LearningDisabilityAnnualHealthCheckGradeRuleCreate"
       responses:
         "200":
           description: The updated LearningDisabilityAnnualHealthCheckGradeRule
@@ -347,3 +347,72 @@ components:
         - category
         - description
       description: "Audit trail of every completeness rule that fired during grading: required component, whether it was completed, category, and description."
+    LearningDisabilityAnnualHealthCheckGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a LearningDisabilityAnnualHealthCheckGradeRule (server-managed id, created_at, and updated_at omitted).
+      properties:
+        learning_disability_annual_health_check_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-PHYSICAL-HEALTH-01).
+        component:
+          type: string
+          maxLength: 50
+          description: Required component the rule concerns (e.g. reasonable-adjustments, physical-health, medication-review).
+        completed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the required component was completed (yes/no).
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. required-component).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+        - learning_disability_annual_health_check_grade_id
+        - rule_id
+        - component
+        - completed
+        - category
+        - description
+    LearningDisabilityAnnualHealthCheckGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a LearningDisabilityAnnualHealthCheckGradeRule (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        learning_disability_annual_health_check_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-PHYSICAL-HEALTH-01).
+        component:
+          type: string
+          maxLength: 50
+          description: Required component the rule concerns (e.g. reasonable-adjustments, physical-health, medication-review).
+        completed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the required component was completed (yes/no).
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. required-component).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.

@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PvtRule"
+              $ref: "#/components/schemas/PvtRuleCreate"
       responses:
         "200":
           description: The newly created PvtRule
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PvtRule"
+              $ref: "#/components/schemas/PvtRulePatch"
       responses:
         "200":
           description: The updated PvtRule
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PvtRule"
+              $ref: "#/components/schemas/PvtRuleCreate"
       responses:
         "200":
           description: The updated PvtRule
@@ -334,3 +334,48 @@ components:
         - description
         - risk_level
       description: Catalogue of 20 PVT risk rules evaluated during PREVENT risk grading.
+    PvtRuleCreate:
+      type: object
+      description: Writable fields to create or replace a PvtRule (server-managed id, created_at, and updated_at omitted).
+      properties:
+        code:
+          type: string
+          description: Human-readable rule code (e.g. DM-001). UNIQUE stable identifier used by application code and audit records.
+        category:
+          type: string
+          description: Clinical category (e.g. Blood Pressure, Cholesterol, Renal Function).
+        description:
+          type: string
+          description: Human-readable description of the rule condition.
+        risk_level:
+          type: string
+          enum:
+            - high
+            - medium
+            - low
+          description: "Risk level: high, medium, or low."
+      required:
+        - code
+        - category
+        - description
+        - risk_level
+    PvtRulePatch:
+      type: object
+      description: Partial merge-patch fields for a PvtRule (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        code:
+          type: string
+          description: Human-readable rule code (e.g. DM-001). UNIQUE stable identifier used by application code and audit records.
+        category:
+          type: string
+          description: Clinical category (e.g. Blood Pressure, Cholesterol, Renal Function).
+        description:
+          type: string
+          description: Human-readable description of the rule condition.
+        risk_level:
+          type: string
+          enum:
+            - high
+            - medium
+            - low
+          description: "Risk level: high, medium, or low."

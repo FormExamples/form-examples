@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/RockallScoreForUpperGastrointestinalBleeding"
+              $ref: "#/components/schemas/RockallScoreForUpperGastrointestinalBleedingCreate"
       responses:
         "200":
           description: The newly created RockallScoreForUpperGastrointestinalBleeding
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/RockallScoreForUpperGastrointestinalBleeding"
+              $ref: "#/components/schemas/RockallScoreForUpperGastrointestinalBleedingPatch"
       responses:
         "200":
           description: The updated RockallScoreForUpperGastrointestinalBleeding
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/RockallScoreForUpperGastrointestinalBleeding"
+              $ref: "#/components/schemas/RockallScoreForUpperGastrointestinalBleedingCreate"
       responses:
         "200":
           description: The updated RockallScoreForUpperGastrointestinalBleeding
@@ -422,3 +422,216 @@ components:
         - stigmata_recent_haemorrhage
         - clinical_note
       description: "Main Rockall assessment record: assessment context, patient identification, the three clinical parameter inputs (age, shock, comorbidity), and the two endoscopic parameter inputs (diagnosis, stigmata of recent haemorrhage)."
+    RockallScoreForUpperGastrointestinalBleedingCreate:
+      type: object
+      description: Writable fields to create or replace a RockallScoreForUpperGastrointestinalBleeding (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being assessed (delete restricted).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the assessing clinician (optional; delete restricted).
+        clinician_name:
+          type: string
+          maxLength: 255
+          description: Name of the assessing clinician as recorded on the assessment.
+        clinician_role:
+          type: string
+          enum:
+            - doctor
+            - nurse
+            - gastroenterologist
+            - endoscopist
+            - other
+            - ""
+          description: "Role of the assessing clinician: doctor, nurse, gastroenterologist, endoscopist, or other."
+        assessed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time the assessment was performed.
+        care_setting:
+          type: string
+          enum:
+            - emergency-department
+            - ward
+            - endoscopy-unit
+            - other
+            - ""
+          description: "Care setting: emergency-department, ward, endoscopy-unit, or other."
+        presenting_complaint:
+          type: string
+          description: Presenting complaint free text (e.g. haematemesis, melaena, coffee-ground vomiting).
+        patient_identifier:
+          type: string
+          maxLength: 100
+          description: Local patient identifier as recorded on the assessment.
+        age_years:
+          type: [integer, 'null']
+          format: int32
+          description: Clinical parameter — patient age in whole years; scores 0 (<60), 1 (60-79), or 2 (>=80).
+        sex:
+          type: string
+          enum:
+            - female
+            - male
+            - intersex
+            - unknown
+            - ""
+          description: "Patient sex recorded for the assessment: female, male, intersex, or unknown."
+        systolic_blood_pressure_mmhg:
+          type: [integer, 'null']
+          format: int32
+          description: Clinical parameter (shock) — systolic blood pressure in mmHg; SBP < 100 scores 2 (hypotension).
+        heart_rate_bpm:
+          type: [integer, 'null']
+          format: int32
+          description: Clinical parameter (shock) — pulse in beats per minute; HR >= 100 scores 1 (tachycardia) when not hypotensive.
+        comorbidity:
+          type: string
+          enum:
+            - none
+            - major
+            - severe
+            - ""
+          description: "Clinical parameter — comorbidity: none (0), major (cardiac failure / ischaemic heart disease / any major comorbidity, 2), or severe (renal failure / liver failure / disseminated malignancy, 3)."
+        endoscopy_performed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether endoscopy has been performed (yes / no); gates computation of the full post-endoscopy score.
+        diagnosis:
+          type: string
+          enum:
+            - mallory-weiss-or-none
+            - all-other
+            - upper-gi-malignancy
+            - ""
+          description: "Endoscopic parameter (full score only) — diagnosis: mallory-weiss-or-none (0), all-other (1), or upper-gi-malignancy (2)."
+        stigmata_recent_haemorrhage:
+          type: string
+          enum:
+            - none-or-dark-spot
+            - high-risk
+            - ""
+          description: "Endoscopic parameter (full score only) — stigmata of recent haemorrhage: none-or-dark-spot (0) or high-risk (blood in upper GI tract, adherent clot, or visible / spurting vessel, 2)."
+        clinical_note:
+          type: string
+          description: Free-text clinical note recorded with the assessment.
+      required:
+        - patient_id
+        - clinician_name
+        - clinician_role
+        - care_setting
+        - presenting_complaint
+        - patient_identifier
+        - sex
+        - comorbidity
+        - endoscopy_performed
+        - diagnosis
+        - stigmata_recent_haemorrhage
+        - clinical_note
+    RockallScoreForUpperGastrointestinalBleedingPatch:
+      type: object
+      description: Partial merge-patch fields for a RockallScoreForUpperGastrointestinalBleeding (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being assessed (delete restricted).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the assessing clinician (optional; delete restricted).
+        clinician_name:
+          type: string
+          maxLength: 255
+          description: Name of the assessing clinician as recorded on the assessment.
+        clinician_role:
+          type: string
+          enum:
+            - doctor
+            - nurse
+            - gastroenterologist
+            - endoscopist
+            - other
+            - ""
+          description: "Role of the assessing clinician: doctor, nurse, gastroenterologist, endoscopist, or other."
+        assessed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time the assessment was performed.
+        care_setting:
+          type: string
+          enum:
+            - emergency-department
+            - ward
+            - endoscopy-unit
+            - other
+            - ""
+          description: "Care setting: emergency-department, ward, endoscopy-unit, or other."
+        presenting_complaint:
+          type: string
+          description: Presenting complaint free text (e.g. haematemesis, melaena, coffee-ground vomiting).
+        patient_identifier:
+          type: string
+          maxLength: 100
+          description: Local patient identifier as recorded on the assessment.
+        age_years:
+          type: [integer, 'null']
+          format: int32
+          description: Clinical parameter — patient age in whole years; scores 0 (<60), 1 (60-79), or 2 (>=80).
+        sex:
+          type: string
+          enum:
+            - female
+            - male
+            - intersex
+            - unknown
+            - ""
+          description: "Patient sex recorded for the assessment: female, male, intersex, or unknown."
+        systolic_blood_pressure_mmhg:
+          type: [integer, 'null']
+          format: int32
+          description: Clinical parameter (shock) — systolic blood pressure in mmHg; SBP < 100 scores 2 (hypotension).
+        heart_rate_bpm:
+          type: [integer, 'null']
+          format: int32
+          description: Clinical parameter (shock) — pulse in beats per minute; HR >= 100 scores 1 (tachycardia) when not hypotensive.
+        comorbidity:
+          type: string
+          enum:
+            - none
+            - major
+            - severe
+            - ""
+          description: "Clinical parameter — comorbidity: none (0), major (cardiac failure / ischaemic heart disease / any major comorbidity, 2), or severe (renal failure / liver failure / disseminated malignancy, 3)."
+        endoscopy_performed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether endoscopy has been performed (yes / no); gates computation of the full post-endoscopy score.
+        diagnosis:
+          type: string
+          enum:
+            - mallory-weiss-or-none
+            - all-other
+            - upper-gi-malignancy
+            - ""
+          description: "Endoscopic parameter (full score only) — diagnosis: mallory-weiss-or-none (0), all-other (1), or upper-gi-malignancy (2)."
+        stigmata_recent_haemorrhage:
+          type: string
+          enum:
+            - none-or-dark-spot
+            - high-risk
+            - ""
+          description: "Endoscopic parameter (full score only) — stigmata of recent haemorrhage: none-or-dark-spot (0) or high-risk (blood in upper GI tract, adherent clot, or visible / spurting vessel, 2)."
+        clinical_note:
+          type: string
+          description: Free-text clinical note recorded with the assessment.

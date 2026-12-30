@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicalOperationNoteStep"
+              $ref: "#/components/schemas/MedicalOperationNoteStepCreate"
       responses:
         "200":
           description: The newly created MedicalOperationNoteStep
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicalOperationNoteStep"
+              $ref: "#/components/schemas/MedicalOperationNoteStepPatch"
       responses:
         "200":
           description: The updated MedicalOperationNoteStep
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicalOperationNoteStep"
+              $ref: "#/components/schemas/MedicalOperationNoteStepCreate"
       responses:
         "200":
           description: The updated MedicalOperationNoteStep
@@ -333,3 +333,46 @@ components:
         - title
         - description
       description: Numbered free-text operative technique steps for an operation note.
+    MedicalOperationNoteStepCreate:
+      type: object
+      description: Writable fields to create or replace a MedicalOperationNoteStep (server-managed id, created_at, and updated_at omitted).
+      properties:
+        medical_operation_note_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent operation note.
+        step_number:
+          type: integer
+          format: int32
+          description: Step ordinal within the case (1-based).
+        title:
+          type: string
+          maxLength: 255
+          description: "Short step title (e.g. \"Incision\", \"Mobilisation\", \"Closure\")."
+        description:
+          type: string
+          description: Free-text description of what was done at this step.
+      required:
+        - medical_operation_note_id
+        - step_number
+        - title
+        - description
+    MedicalOperationNoteStepPatch:
+      type: object
+      description: Partial merge-patch fields for a MedicalOperationNoteStep (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        medical_operation_note_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent operation note.
+        step_number:
+          type: integer
+          format: int32
+          description: Step ordinal within the case (1-based).
+        title:
+          type: string
+          maxLength: 255
+          description: "Short step title (e.g. \"Incision\", \"Mobilisation\", \"Closure\")."
+        description:
+          type: string
+          description: Free-text description of what was done at this step.

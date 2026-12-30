@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedKingdomVehicleBillOfSaleGradeFlag"
+              $ref: "#/components/schemas/UnitedKingdomVehicleBillOfSaleGradeFlagCreate"
       responses:
         "200":
           description: The newly created UnitedKingdomVehicleBillOfSaleGradeFlag
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedKingdomVehicleBillOfSaleGradeFlag"
+              $ref: "#/components/schemas/UnitedKingdomVehicleBillOfSaleGradeFlagPatch"
       responses:
         "200":
           description: The updated UnitedKingdomVehicleBillOfSaleGradeFlag
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedKingdomVehicleBillOfSaleGradeFlag"
+              $ref: "#/components/schemas/UnitedKingdomVehicleBillOfSaleGradeFlagCreate"
       responses:
         "200":
           description: The updated UnitedKingdomVehicleBillOfSaleGradeFlag
@@ -365,3 +365,108 @@ components:
         - description
         - suggested_action
       description: Flagged issues raised independently of the classification, with a priority and a suggested action.
+    UnitedKingdomVehicleBillOfSaleGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedKingdomVehicleBillOfSaleGradeFlag (server-managed id, created_at, and updated_at omitted).
+      properties:
+        united_kingdom_vehicle_bill_of_sale_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flag_id:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-NO-VIN-001).
+        category:
+          type: string
+          enum:
+            - no-vin
+            - no-mileage
+            - finance-outstanding
+            - finance-unchecked
+            - v5c-missing
+            - v5c-mismatch
+            - seller-not-keeper
+            - payment-risk
+            - unsigned
+            - description-mismatch
+            - mot-issue
+            - trader-sale
+            - keeper-slip
+            - dvla-notification
+            - faults-not-recorded
+            - other
+            - ""
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Flag priority: low, medium, or high."
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of the flagged issue.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: Suggested action for the seller or buyer.
+      required:
+        - united_kingdom_vehicle_bill_of_sale_grade_id
+        - flag_id
+        - category
+        - priority
+        - description
+        - suggested_action
+    UnitedKingdomVehicleBillOfSaleGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedKingdomVehicleBillOfSaleGradeFlag (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        united_kingdom_vehicle_bill_of_sale_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flag_id:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-NO-VIN-001).
+        category:
+          type: string
+          enum:
+            - no-vin
+            - no-mileage
+            - finance-outstanding
+            - finance-unchecked
+            - v5c-missing
+            - v5c-mismatch
+            - seller-not-keeper
+            - payment-risk
+            - unsigned
+            - description-mismatch
+            - mot-issue
+            - trader-sale
+            - keeper-slip
+            - dvla-notification
+            - faults-not-recorded
+            - other
+            - ""
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Flag priority: low, medium, or high."
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of the flagged issue.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: Suggested action for the seller or buyer.

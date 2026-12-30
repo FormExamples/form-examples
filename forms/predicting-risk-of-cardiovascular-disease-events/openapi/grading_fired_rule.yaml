@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/GradingFiredRule"
+              $ref: "#/components/schemas/GradingFiredRuleCreate"
       responses:
         "200":
           description: The newly created GradingFiredRule
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/GradingFiredRule"
+              $ref: "#/components/schemas/GradingFiredRulePatch"
       responses:
         "200":
           description: The updated GradingFiredRule
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/GradingFiredRule"
+              $ref: "#/components/schemas/GradingFiredRuleCreate"
       responses:
         "200":
           description: The updated GradingFiredRule
@@ -338,3 +338,56 @@ components:
         - rule_description
         - rule_risk_level
       description: Many-to-one with grade. Each row is one PVT risk rule that fired. Denormalized for audit.
+    GradingFiredRuleCreate:
+      type: object
+      description: Writable fields to create or replace a GradingFiredRule (server-managed id, created_at, and updated_at omitted).
+      properties:
+        grade_id:
+          type: string
+          format: uuid
+          description: FK to grade. One result may have many fired rules.
+        rule_code:
+          type: [string, 'null']
+          description: FK to pvt_rule catalogue. SET NULL on delete so audit rows survive rule removal.
+        rule_category:
+          type: string
+          description: Clinical category at grading time (denormalized from pvt_rule).
+        rule_description:
+          type: string
+          description: Rule description at grading time (denormalized from pvt_rule).
+        rule_risk_level:
+          type: string
+          enum:
+            - high
+            - medium
+            - low
+          description: "Risk level at grading time: high, medium, or low (denormalized from pvt_rule)."
+      required:
+        - grade_id
+        - rule_category
+        - rule_description
+        - rule_risk_level
+    GradingFiredRulePatch:
+      type: object
+      description: Partial merge-patch fields for a GradingFiredRule (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        grade_id:
+          type: string
+          format: uuid
+          description: FK to grade. One result may have many fired rules.
+        rule_code:
+          type: [string, 'null']
+          description: FK to pvt_rule catalogue. SET NULL on delete so audit rows survive rule removal.
+        rule_category:
+          type: string
+          description: Clinical category at grading time (denormalized from pvt_rule).
+        rule_description:
+          type: string
+          description: Rule description at grading time (denormalized from pvt_rule).
+        rule_risk_level:
+          type: string
+          enum:
+            - high
+            - medium
+            - low
+          description: "Risk level at grading time: high, medium, or low (denormalized from pvt_rule)."

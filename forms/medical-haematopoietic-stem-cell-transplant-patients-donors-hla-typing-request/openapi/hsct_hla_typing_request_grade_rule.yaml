@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/HsctHlaTypingRequestGradeRule"
+              $ref: "#/components/schemas/HsctHlaTypingRequestGradeRuleCreate"
       responses:
         "200":
           description: The newly created HsctHlaTypingRequestGradeRule
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/HsctHlaTypingRequestGradeRule"
+              $ref: "#/components/schemas/HsctHlaTypingRequestGradeRulePatch"
       responses:
         "200":
           description: The updated HsctHlaTypingRequestGradeRule
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/HsctHlaTypingRequestGradeRule"
+              $ref: "#/components/schemas/HsctHlaTypingRequestGradeRuleCreate"
       responses:
         "200":
           description: The updated HsctHlaTypingRequestGradeRule
@@ -344,3 +344,67 @@ components:
         - category
         - description
       description: Audit trail of every appropriateness / identity / completeness / triage rule that fired for this request.
+    HsctHlaTypingRequestGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a HsctHlaTypingRequestGradeRule (server-managed id, created_at, and updated_at omitted).
+      properties:
+        grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (for example R-ID-3PT-01).
+        axis:
+          type: string
+          enum:
+            - appropriateness
+            - identity
+            - completeness
+            - triage
+            - ""
+          description: "Scoring axis: appropriateness, identity, completeness, triage."
+        category:
+          type: string
+          maxLength: 50
+          description: Category the rule relates to.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+        - grade_id
+        - rule_id
+        - axis
+        - category
+        - description
+    HsctHlaTypingRequestGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a HsctHlaTypingRequestGradeRule (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (for example R-ID-3PT-01).
+        axis:
+          type: string
+          enum:
+            - appropriateness
+            - identity
+            - completeness
+            - triage
+            - ""
+          description: "Scoring axis: appropriateness, identity, completeness, triage."
+        category:
+          type: string
+          maxLength: 50
+          description: Category the rule relates to.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.

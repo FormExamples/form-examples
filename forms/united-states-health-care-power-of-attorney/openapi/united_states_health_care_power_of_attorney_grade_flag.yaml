@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedStatesHealthCarePowerOfAttorneyGradeFlag"
+              $ref: "#/components/schemas/UnitedStatesHealthCarePowerOfAttorneyGradeFlagCreate"
       responses:
         "200":
           description: The newly created UnitedStatesHealthCarePowerOfAttorneyGradeFlag
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedStatesHealthCarePowerOfAttorneyGradeFlag"
+              $ref: "#/components/schemas/UnitedStatesHealthCarePowerOfAttorneyGradeFlagPatch"
       responses:
         "200":
           description: The updated UnitedStatesHealthCarePowerOfAttorneyGradeFlag
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedStatesHealthCarePowerOfAttorneyGradeFlag"
+              $ref: "#/components/schemas/UnitedStatesHealthCarePowerOfAttorneyGradeFlagCreate"
       responses:
         "200":
           description: The updated UnitedStatesHealthCarePowerOfAttorneyGradeFlag
@@ -364,3 +364,106 @@ components:
         - description
         - suggested_action
       description: Flagged issues that fire independently of the readiness class, with priority and a suggested action.
+    UnitedStatesHealthCarePowerOfAttorneyGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedStatesHealthCarePowerOfAttorneyGradeFlag (server-managed id, created_at, and updated_at omitted).
+      properties:
+        united_states_health_care_power_of_attorney_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flag_id:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-HCPOA-003).
+        category:
+          type: string
+          enum:
+            - capacity
+            - agent-eligibility
+            - witness-eligibility
+            - execution-formalities
+            - facility-rule
+            - missing-required
+            - successor-agent
+            - hipaa
+            - treatment-wishes
+            - polst
+            - organ-donation
+            - state-rule
+            - revocation
+            - distribution
+            - other
+            - ""
+          description: "Flag category: capacity, agent-eligibility, witness-eligibility, execution-formalities, facility-rule, missing-required, successor-agent, hipaa, treatment-wishes, polst, organ-donation, state-rule, revocation, distribution, or other."
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Priority: low, medium, high."
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: "Suggested action (e.g. \"replace the barred witness\", \"name a successor agent\")."
+      required:
+        - united_states_health_care_power_of_attorney_grade_id
+        - flag_id
+        - category
+        - priority
+        - description
+        - suggested_action
+    UnitedStatesHealthCarePowerOfAttorneyGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedStatesHealthCarePowerOfAttorneyGradeFlag (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        united_states_health_care_power_of_attorney_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flag_id:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-HCPOA-003).
+        category:
+          type: string
+          enum:
+            - capacity
+            - agent-eligibility
+            - witness-eligibility
+            - execution-formalities
+            - facility-rule
+            - missing-required
+            - successor-agent
+            - hipaa
+            - treatment-wishes
+            - polst
+            - organ-donation
+            - state-rule
+            - revocation
+            - distribution
+            - other
+            - ""
+          description: "Flag category: capacity, agent-eligibility, witness-eligibility, execution-formalities, facility-rule, missing-required, successor-agent, hipaa, treatment-wishes, polst, organ-donation, state-rule, revocation, distribution, or other."
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Priority: low, medium, high."
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: "Suggested action (e.g. \"replace the barred witness\", \"name a successor agent\")."

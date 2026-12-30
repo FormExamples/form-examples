@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradeCreate"
       responses:
         "200":
           description: The newly created Grade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradePatch"
       responses:
         "200":
           description: The updated Grade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradeCreate"
       responses:
         "200":
           description: The updated Grade
@@ -342,3 +342,65 @@ components:
         - overall_severity
         - graded_at
       description: Computed sundowner syndrome grading result. CMAI score 29-203 and NPI score 0-144 with overall severity classification. One-to-one child of assessment.
+    GradeCreate:
+      type: object
+      description: Writable fields to create or replace a Grade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        cmai_score:
+          type: [integer, 'null']
+          format: int32
+          description: Cohen-Mansfield Agitation Inventory total score (29-203).
+        npi_total_score:
+          type: [integer, 'null']
+          format: int32
+          description: Neuropsychiatric Inventory total score (0-144).
+        overall_severity:
+          type: string
+          enum:
+            - mild
+            - moderate
+            - severe
+            - critical
+            - ""
+          description: "Overall sundowner severity: mild, moderate, severe, critical, or empty."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the grading was computed.
+      required:
+        - assessment_id
+        - overall_severity
+        - graded_at
+    GradePatch:
+      type: object
+      description: Partial merge-patch fields for a Grade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        cmai_score:
+          type: [integer, 'null']
+          format: int32
+          description: Cohen-Mansfield Agitation Inventory total score (29-203).
+        npi_total_score:
+          type: [integer, 'null']
+          format: int32
+          description: Neuropsychiatric Inventory total score (0-144).
+        overall_severity:
+          type: string
+          enum:
+            - mild
+            - moderate
+            - severe
+            - critical
+            - ""
+          description: "Overall sundowner severity: mild, moderate, severe, critical, or empty."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the grading was computed.

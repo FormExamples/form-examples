@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Clinician"
+              $ref: "#/components/schemas/ClinicianCreate"
       responses:
         "200":
           description: The newly created Clinician
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Clinician"
+              $ref: "#/components/schemas/ClinicianPatch"
       responses:
         "200":
           description: The updated Clinician
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Clinician"
+              $ref: "#/components/schemas/ClinicianCreate"
       responses:
         "200":
           description: The updated Clinician
@@ -373,3 +373,125 @@ components:
         - registration_number
         - signature_image_data_url
       description: Supervising clinician authorised to issue an International Certificate of Vaccination or Prophylaxis on behalf of a WHO-designated centre.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Full name of the supervising clinician as it appears on the registration certificate.
+        professional_status:
+          type: string
+          enum:
+            - MD
+            - DO
+            - RN
+            - NP
+            - PA
+            - Pharmacist
+            - Paramedic
+            - other
+            - ""
+          description: "Professional status: MD, DO, RN, NP, PA, Pharmacist, Paramedic, other."
+        email:
+          type: [string, 'null']
+          description: Email address.
+        phone:
+          type: [string, 'null']
+          description: Phone number.
+        postal_address_as_full_text:
+          type: [string, 'null']
+          description: Postal address as full free-text.
+        country_as_iso_3166_1_alpha_2:
+          type: [string, 'null']
+          maxLength: 2
+          description: Country code for the postal address, ISO 3166-1 alpha-2.
+        postcode:
+          type: [string, 'null']
+          description: Postal code for the postal address.
+        registration_body:
+          type: string
+          enum:
+            - GMC
+            - NMC
+            - HCPC
+            - GPhC
+            - state-medical-board
+            - national-medical-council
+            - other
+            - ""
+          description: Statutory registration body for the clinician.
+        registration_number:
+          type: string
+          description: Clinician registration number issued by the registration body.
+        signature_image_data_url:
+          type: string
+          description: Reference handwritten signature captured as a data URL for inclusion on the certificate.
+        united_kingdom_nhs_number:
+          type: [string, 'null']
+          maxLength: 12
+          description: United Kingdom NHS number for the clinician where applicable.
+      required:
+        - name
+        - professional_status
+        - registration_body
+        - registration_number
+        - signature_image_data_url
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Full name of the supervising clinician as it appears on the registration certificate.
+        professional_status:
+          type: string
+          enum:
+            - MD
+            - DO
+            - RN
+            - NP
+            - PA
+            - Pharmacist
+            - Paramedic
+            - other
+            - ""
+          description: "Professional status: MD, DO, RN, NP, PA, Pharmacist, Paramedic, other."
+        email:
+          type: [string, 'null']
+          description: Email address.
+        phone:
+          type: [string, 'null']
+          description: Phone number.
+        postal_address_as_full_text:
+          type: [string, 'null']
+          description: Postal address as full free-text.
+        country_as_iso_3166_1_alpha_2:
+          type: [string, 'null']
+          maxLength: 2
+          description: Country code for the postal address, ISO 3166-1 alpha-2.
+        postcode:
+          type: [string, 'null']
+          description: Postal code for the postal address.
+        registration_body:
+          type: string
+          enum:
+            - GMC
+            - NMC
+            - HCPC
+            - GPhC
+            - state-medical-board
+            - national-medical-council
+            - other
+            - ""
+          description: Statutory registration body for the clinician.
+        registration_number:
+          type: string
+          description: Clinician registration number issued by the registration body.
+        signature_image_data_url:
+          type: string
+          description: Reference handwritten signature captured as a data URL for inclusion on the certificate.
+        united_kingdom_nhs_number:
+          type: [string, 'null']
+          maxLength: 12
+          description: United Kingdom NHS number for the clinician where applicable.

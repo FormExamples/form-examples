@@ -80,6 +80,38 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub rule_id: PatchValue<String>,
+    #[serde(default)]
+    pub component: PatchValue<String>,
+    #[serde(default)]
+    pub contribution: PatchNullable<f64>,
+    #[serde(default)]
+    pub category: PatchValue<String>,
+    #[serde(default)]
+    pub description: PatchValue<String>,
+    #[serde(default)]
+    pub qrisk3_cardiovascular_disease_risk_score_grade_id: PatchValue<Uuid>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            rule_id: self.rule_id.apply(current.rule_id),
+            component: self.component.apply(current.component),
+            contribution: self.contribution.apply(current.contribution),
+            category: self.category.apply(current.category),
+            description: self.description.apply(current.description),
+            qrisk3_cardiovascular_disease_risk_score_grade_id: self
+                .qrisk3_cardiovascular_disease_risk_score_grade_id
+                .apply(current.qrisk3_cardiovascular_disease_risk_score_grade_id),
+        }
+    }
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -88,6 +120,19 @@ pub async fn update(
 ) -> Result<Response> {
     params.validate().map_err(|e| unprocessable(&e))?;
     let item = params.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
     format::json(item)
 }
 
@@ -111,5 +156,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

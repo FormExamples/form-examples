@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/EdinburghPostnatalDepressionScale"
+              $ref: "#/components/schemas/EdinburghPostnatalDepressionScaleCreate"
       responses:
         "200":
           description: The newly created EdinburghPostnatalDepressionScale
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/EdinburghPostnatalDepressionScale"
+              $ref: "#/components/schemas/EdinburghPostnatalDepressionScalePatch"
       responses:
         "200":
           description: The updated EdinburghPostnatalDepressionScale
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/EdinburghPostnatalDepressionScale"
+              $ref: "#/components/schemas/EdinburghPostnatalDepressionScaleCreate"
       responses:
         "200":
           description: The updated EdinburghPostnatalDepressionScale
@@ -440,3 +440,254 @@ components:
         - assistance_needed
         - clinical_note
       description: "Main EPDS assessment record: assessment context, respondent identification, and the ten already-reverse-corrected item responses (0-3 each, higher = more symptomatic)."
+    EdinburghPostnatalDepressionScaleCreate:
+      type: object
+      description: Writable fields to create or replace a EdinburghPostnatalDepressionScale (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being assessed (delete restricted).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the administering clinician (optional; delete restricted).
+        clinician_name:
+          type: string
+          maxLength: 255
+          description: Name of the administering clinician as recorded on the assessment.
+        clinician_role:
+          type: string
+          enum:
+            - midwife
+            - health-visitor
+            - gp
+            - perinatal-mh
+            - other
+            - ""
+          description: "Role of the administering clinician: midwife, health-visitor, gp, perinatal-mh, or other."
+        care_setting:
+          type: string
+          enum:
+            - maternity
+            - community
+            - general-practice
+            - perinatal-mh
+            - other
+            - ""
+          description: "Care setting: maternity, community, general-practice, perinatal-mh, or other."
+        assessed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time the assessment was performed.
+        perinatal_stage:
+          type: string
+          enum:
+            - antenatal
+            - postnatal
+            - ""
+          description: "Perinatal stage at assessment: antenatal or postnatal."
+        perinatal_week:
+          type: [number, 'null']
+          format: double
+          description: Gestational week (antenatal) or postnatal week at assessment.
+        respondent_identifier:
+          type: string
+          maxLength: 100
+          description: Local respondent identifier as recorded on the assessment.
+        age_band:
+          type: string
+          enum:
+            - under-20
+            - 20-29
+            - 30-39
+            - 40-plus
+            - ""
+          description: "Respondent age band: under-20, 20-29, 30-39, or 40-plus."
+        preferred_language:
+          type: string
+          maxLength: 100
+          description: Language the EPDS was completed in.
+        assistance_needed:
+          type: string
+          enum:
+            - none
+            - interpreter
+            - clinician-read
+            - other
+            - ""
+          description: "Assistance used to complete the EPDS: none, interpreter, clinician-read, or other."
+        item_1:
+          type: [integer, 'null']
+          format: int32
+          description: Item 1 (able to laugh, normal-scored) response 0-3; NULL when unanswered.
+        item_2:
+          type: [integer, 'null']
+          format: int32
+          description: Item 2 (looked forward with enjoyment, normal-scored) response 0-3; NULL when unanswered.
+        item_3:
+          type: [integer, 'null']
+          format: int32
+          description: Item 3 (blamed myself unnecessarily, reverse-scored) response 0-3; NULL when unanswered.
+        item_4:
+          type: [integer, 'null']
+          format: int32
+          description: Item 4 (anxious or worried, normal-scored) response 0-3; NULL when unanswered.
+        item_5:
+          type: [integer, 'null']
+          format: int32
+          description: Item 5 (scared or panicky, reverse-scored) response 0-3; NULL when unanswered.
+        item_6:
+          type: [integer, 'null']
+          format: int32
+          description: Item 6 (things getting on top of me, reverse-scored) response 0-3; NULL when unanswered.
+        item_7:
+          type: [integer, 'null']
+          format: int32
+          description: Item 7 (unhappy, difficulty sleeping, reverse-scored) response 0-3; NULL when unanswered.
+        item_8:
+          type: [integer, 'null']
+          format: int32
+          description: Item 8 (sad or miserable, reverse-scored) response 0-3; NULL when unanswered.
+        item_9:
+          type: [integer, 'null']
+          format: int32
+          description: Item 9 (so unhappy, crying, reverse-scored) response 0-3; NULL when unanswered.
+        item_10:
+          type: [integer, 'null']
+          format: int32
+          description: Item 10 (thoughts of self-harm, reverse-scored) response 0-3; any value > 0 raises the mandatory self-harm safety flag. NULL when unanswered.
+        clinical_note:
+          type: string
+          description: Free-text clinical note recorded with the assessment.
+      required:
+        - patient_id
+        - clinician_name
+        - clinician_role
+        - care_setting
+        - perinatal_stage
+        - respondent_identifier
+        - age_band
+        - preferred_language
+        - assistance_needed
+        - clinical_note
+    EdinburghPostnatalDepressionScalePatch:
+      type: object
+      description: Partial merge-patch fields for a EdinburghPostnatalDepressionScale (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being assessed (delete restricted).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the administering clinician (optional; delete restricted).
+        clinician_name:
+          type: string
+          maxLength: 255
+          description: Name of the administering clinician as recorded on the assessment.
+        clinician_role:
+          type: string
+          enum:
+            - midwife
+            - health-visitor
+            - gp
+            - perinatal-mh
+            - other
+            - ""
+          description: "Role of the administering clinician: midwife, health-visitor, gp, perinatal-mh, or other."
+        care_setting:
+          type: string
+          enum:
+            - maternity
+            - community
+            - general-practice
+            - perinatal-mh
+            - other
+            - ""
+          description: "Care setting: maternity, community, general-practice, perinatal-mh, or other."
+        assessed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time the assessment was performed.
+        perinatal_stage:
+          type: string
+          enum:
+            - antenatal
+            - postnatal
+            - ""
+          description: "Perinatal stage at assessment: antenatal or postnatal."
+        perinatal_week:
+          type: [number, 'null']
+          format: double
+          description: Gestational week (antenatal) or postnatal week at assessment.
+        respondent_identifier:
+          type: string
+          maxLength: 100
+          description: Local respondent identifier as recorded on the assessment.
+        age_band:
+          type: string
+          enum:
+            - under-20
+            - 20-29
+            - 30-39
+            - 40-plus
+            - ""
+          description: "Respondent age band: under-20, 20-29, 30-39, or 40-plus."
+        preferred_language:
+          type: string
+          maxLength: 100
+          description: Language the EPDS was completed in.
+        assistance_needed:
+          type: string
+          enum:
+            - none
+            - interpreter
+            - clinician-read
+            - other
+            - ""
+          description: "Assistance used to complete the EPDS: none, interpreter, clinician-read, or other."
+        item_1:
+          type: [integer, 'null']
+          format: int32
+          description: Item 1 (able to laugh, normal-scored) response 0-3; NULL when unanswered.
+        item_2:
+          type: [integer, 'null']
+          format: int32
+          description: Item 2 (looked forward with enjoyment, normal-scored) response 0-3; NULL when unanswered.
+        item_3:
+          type: [integer, 'null']
+          format: int32
+          description: Item 3 (blamed myself unnecessarily, reverse-scored) response 0-3; NULL when unanswered.
+        item_4:
+          type: [integer, 'null']
+          format: int32
+          description: Item 4 (anxious or worried, normal-scored) response 0-3; NULL when unanswered.
+        item_5:
+          type: [integer, 'null']
+          format: int32
+          description: Item 5 (scared or panicky, reverse-scored) response 0-3; NULL when unanswered.
+        item_6:
+          type: [integer, 'null']
+          format: int32
+          description: Item 6 (things getting on top of me, reverse-scored) response 0-3; NULL when unanswered.
+        item_7:
+          type: [integer, 'null']
+          format: int32
+          description: Item 7 (unhappy, difficulty sleeping, reverse-scored) response 0-3; NULL when unanswered.
+        item_8:
+          type: [integer, 'null']
+          format: int32
+          description: Item 8 (sad or miserable, reverse-scored) response 0-3; NULL when unanswered.
+        item_9:
+          type: [integer, 'null']
+          format: int32
+          description: Item 9 (so unhappy, crying, reverse-scored) response 0-3; NULL when unanswered.
+        item_10:
+          type: [integer, 'null']
+          format: int32
+          description: Item 10 (thoughts of self-harm, reverse-scored) response 0-3; any value > 0 raises the mandatory self-harm safety flag. NULL when unanswered.
+        clinical_note:
+          type: string
+          description: Free-text clinical note recorded with the assessment.

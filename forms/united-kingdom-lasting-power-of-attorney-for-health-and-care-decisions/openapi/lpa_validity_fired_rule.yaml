@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/LpaValidityFiredRule"
+              $ref: "#/components/schemas/LpaValidityFiredRuleCreate"
       responses:
         "200":
           description: The newly created LpaValidityFiredRule
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/LpaValidityFiredRule"
+              $ref: "#/components/schemas/LpaValidityFiredRulePatch"
       responses:
         "200":
           description: The updated LpaValidityFiredRule
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/LpaValidityFiredRule"
+              $ref: "#/components/schemas/LpaValidityFiredRuleCreate"
       responses:
         "200":
           description: The updated LpaValidityFiredRule
@@ -359,3 +359,95 @@ components:
         - description
         - suggested_correction
       description: Audit trail of every statutory rule that fired during the most recent validity computation.
+    LpaValidityFiredRuleCreate:
+      type: object
+      description: Writable fields to create or replace a LpaValidityFiredRule (server-managed id, created_at, and updated_at omitted).
+      properties:
+        lpa_validity_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent validity result.
+        rule_id:
+          type: string
+          maxLength: 50
+          description: Stable rule identifier (e.g. R-MCA-S9-AGE, R-MCA-CP-FAM, R-MCA-LST-CHOICE).
+        severity:
+          type: string
+          enum:
+            - fatal
+            - high
+            - medium
+            - informational
+            - ""
+          description: "Severity: fatal invalidates the LPA; high requires correction before registration; medium and informational do not block."
+        rule_family:
+          type: string
+          enum:
+            - donor
+            - attorney
+            - certificate-provider
+            - signature-order
+            - instruction
+            - registration
+            - ""
+          description: Engine rule family the rule belongs to.
+        source_citation:
+          type: string
+          maxLength: 255
+          description: "Statute / regulation / OPG note that the rule encodes (e.g. \"MCA 2005 s.9(2)(c)\")."
+        description:
+          type: string
+          description: Human-readable description of why the rule fired.
+        suggested_correction:
+          type: string
+          description: Hint to the user about how to fix the underlying field.
+      required:
+        - lpa_validity_id
+        - rule_id
+        - severity
+        - rule_family
+        - source_citation
+        - description
+        - suggested_correction
+    LpaValidityFiredRulePatch:
+      type: object
+      description: Partial merge-patch fields for a LpaValidityFiredRule (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        lpa_validity_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent validity result.
+        rule_id:
+          type: string
+          maxLength: 50
+          description: Stable rule identifier (e.g. R-MCA-S9-AGE, R-MCA-CP-FAM, R-MCA-LST-CHOICE).
+        severity:
+          type: string
+          enum:
+            - fatal
+            - high
+            - medium
+            - informational
+            - ""
+          description: "Severity: fatal invalidates the LPA; high requires correction before registration; medium and informational do not block."
+        rule_family:
+          type: string
+          enum:
+            - donor
+            - attorney
+            - certificate-provider
+            - signature-order
+            - instruction
+            - registration
+            - ""
+          description: Engine rule family the rule belongs to.
+        source_citation:
+          type: string
+          maxLength: 255
+          description: "Statute / regulation / OPG note that the rule encodes (e.g. \"MCA 2005 s.9(2)(c)\")."
+        description:
+          type: string
+          description: Human-readable description of why the rule fired.
+        suggested_correction:
+          type: string
+          description: Hint to the user about how to fix the underlying field.

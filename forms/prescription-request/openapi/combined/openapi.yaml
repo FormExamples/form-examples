@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Grade'
+              $ref: '#/components/schemas/GradeCreate'
       responses:
         '200':
           description: The newly created Grade
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Grade'
+              $ref: '#/components/schemas/GradePatch'
       responses:
         '200':
           description: The updated Grade
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Grade'
+              $ref: '#/components/schemas/GradeCreate'
       responses:
         '200':
           description: The updated Grade
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GradingAdditionalFlag'
+              $ref: '#/components/schemas/GradingAdditionalFlagCreate'
       responses:
         '200':
           description: The newly created GradingAdditionalFlag
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GradingAdditionalFlag'
+              $ref: '#/components/schemas/GradingAdditionalFlagPatch'
       responses:
         '200':
           description: The updated GradingAdditionalFlag
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GradingAdditionalFlag'
+              $ref: '#/components/schemas/GradingAdditionalFlagCreate'
       responses:
         '200':
           description: The updated GradingAdditionalFlag
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GradingFiredRule'
+              $ref: '#/components/schemas/GradingFiredRuleCreate'
       responses:
         '200':
           description: The newly created GradingFiredRule
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GradingFiredRule'
+              $ref: '#/components/schemas/GradingFiredRulePatch'
       responses:
         '200':
           description: The updated GradingFiredRule
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GradingFiredRule'
+              $ref: '#/components/schemas/GradingFiredRuleCreate'
       responses:
         '200':
           description: The updated GradingFiredRule
@@ -1126,7 +1126,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -1210,7 +1210,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -1257,7 +1257,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PrescriptionDetails'
+              $ref: '#/components/schemas/PrescriptionDetailsCreate'
       responses:
         '200':
           description: The newly created PrescriptionDetails
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PrescriptionDetails'
+              $ref: '#/components/schemas/PrescriptionDetailsPatch'
       responses:
         '200':
           description: The updated PrescriptionDetails
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PrescriptionDetails'
+              $ref: '#/components/schemas/PrescriptionDetailsCreate'
       responses:
         '200':
           description: The updated PrescriptionDetails
@@ -1642,7 +1642,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PrescriptionRequestType'
+              $ref: '#/components/schemas/PrescriptionRequestTypeCreate'
       responses:
         '200':
           description: The newly created PrescriptionRequestType
@@ -1726,7 +1726,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PrescriptionRequestType'
+              $ref: '#/components/schemas/PrescriptionRequestTypePatch'
       responses:
         '200':
           description: The updated PrescriptionRequestType
@@ -1773,7 +1773,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PrescriptionRequestType'
+              $ref: '#/components/schemas/PrescriptionRequestTypeCreate'
       responses:
         '200':
           description: The updated PrescriptionRequestType
@@ -1900,7 +1900,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PrescriptionRequest'
+              $ref: '#/components/schemas/PrescriptionRequestCreate'
       responses:
         '200':
           description: The newly created PrescriptionRequest
@@ -1984,7 +1984,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PrescriptionRequest'
+              $ref: '#/components/schemas/PrescriptionRequestPatch'
       responses:
         '200':
           description: The updated PrescriptionRequest
@@ -2031,7 +2031,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PrescriptionRequest'
+              $ref: '#/components/schemas/PrescriptionRequestCreate'
       responses:
         '200':
           description: The updated PrescriptionRequest
@@ -2158,7 +2158,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PrescriptionSubstitutionOptions'
+              $ref: '#/components/schemas/PrescriptionSubstitutionOptionsCreate'
       responses:
         '200':
           description: The newly created PrescriptionSubstitutionOptions
@@ -2242,7 +2242,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PrescriptionSubstitutionOptions'
+              $ref: '#/components/schemas/PrescriptionSubstitutionOptionsPatch'
       responses:
         '200':
           description: The updated PrescriptionSubstitutionOptions
@@ -2289,7 +2289,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PrescriptionSubstitutionOptions'
+              $ref: '#/components/schemas/PrescriptionSubstitutionOptionsCreate'
       responses:
         '200':
           description: The updated PrescriptionSubstitutionOptions
@@ -2440,6 +2440,148 @@ components:
       - registrationBody
       - registrationNumber
       description: Clinician
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        givenName:
+          type: string
+          description: Given name or names. Blank if not recorded, or if the person has only one name.
+        familyName:
+          type: string
+          description: Family name, or the whole name if the person has only one name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - anaesthetist
+          - surgeon
+          - preop-nurse
+          - perioperative-physician
+          - geriatrician
+          - pharmacist
+          - other
+          - ''
+          description: Clinician role.
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: Clinician registration body.
+        registrationNumber:
+          type: string
+          description: Clinician registration number.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
+      required:
+      - givenName
+      - familyName
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        givenName:
+          type: string
+          description: Given name or names. Blank if not recorded, or if the person has only one name.
+        familyName:
+          type: string
+          description: Family name, or the whole name if the person has only one name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - anaesthetist
+          - surgeon
+          - preop-nurse
+          - perioperative-physician
+          - geriatrician
+          - pharmacist
+          - other
+          - ''
+          description: Clinician role.
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: Clinician registration body.
+        registrationNumber:
+          type: string
+          description: Clinician registration number.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
     Grade:
       type: object
       properties:
@@ -2483,6 +2625,59 @@ components:
       - gradedAt
       description: Computed priority classification result for the prescription request. One-to-one child
         of prescription_request.
+    GradeCreate:
+      type: object
+      description: Writable fields to create or replace a Grade (server-managed id, created_at, and updated_at
+        omitted).
+      properties:
+        prescriptionRequestId:
+          type: string
+          format: uuid
+          description: Foreign key to the prescription_request table.
+        priorityLevel:
+          type: string
+          enum:
+          - routine
+          - urgent
+          - emergency
+          description: 'Overall priority: routine, urgent, or emergency.'
+        ruleCount:
+          type: integer
+          format: int32
+          description: Total number of classification rules that fired.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the priority classification was computed.
+      required:
+      - prescriptionRequestId
+      - priorityLevel
+      - ruleCount
+      - gradedAt
+    GradePatch:
+      type: object
+      description: Partial merge-patch fields for a Grade (omitted fields keep their stored values; explicit
+        null clears nullable fields).
+      properties:
+        prescriptionRequestId:
+          type: string
+          format: uuid
+          description: Foreign key to the prescription_request table.
+        priorityLevel:
+          type: string
+          enum:
+          - routine
+          - urgent
+          - emergency
+          description: 'Overall priority: routine, urgent, or emergency.'
+        ruleCount:
+          type: integer
+          format: int32
+          description: Total number of classification rules that fired.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the priority classification was computed.
     GradingAdditionalFlag:
       type: object
       properties:
@@ -2529,6 +2724,66 @@ components:
       - message
       - priority
       description: Additional flags detected during prescription request grading.
+    GradingAdditionalFlagCreate:
+      type: object
+      description: Writable fields to create or replace a GradingAdditionalFlag (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        gradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the grade table.
+        flagId:
+          type: string
+          maxLength: 30
+          description: Identifier of the flag (e.g. FLAG-NOSUB-001).
+        category:
+          type: string
+          maxLength: 100
+          description: Category of the flag (e.g. Substitution, Completeness, Emergency).
+        message:
+          type: string
+          description: Human-readable description of the flagged issue.
+        priority:
+          type: string
+          enum:
+          - high
+          - medium
+          - low
+          description: 'Priority level: high, medium, or low.'
+      required:
+      - gradeId
+      - flagId
+      - category
+      - message
+      - priority
+    GradingAdditionalFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a GradingAdditionalFlag (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        gradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the grade table.
+        flagId:
+          type: string
+          maxLength: 30
+          description: Identifier of the flag (e.g. FLAG-NOSUB-001).
+        category:
+          type: string
+          maxLength: 100
+          description: Category of the flag (e.g. Substitution, Completeness, Emergency).
+        message:
+          type: string
+          description: Human-readable description of the flagged issue.
+        priority:
+          type: string
+          enum:
+          - high
+          - medium
+          - low
+          description: 'Priority level: high, medium, or low.'
     GradingFiredRule:
       type: object
       properties:
@@ -2577,6 +2832,68 @@ components:
       - severityLevel
       description: Individual priority classification rules that fired during grading of the prescription
         request.
+    GradingFiredRuleCreate:
+      type: object
+      description: Writable fields to create or replace a GradingFiredRule (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        gradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the grade table.
+        ruleId:
+          type: string
+          maxLength: 20
+          description: Identifier of the rule that fired (e.g. RX-EM-001).
+        category:
+          type: string
+          maxLength: 100
+          description: Category of the rule (e.g. Emergency, Substitution, Completeness).
+        description:
+          type: string
+          description: Human-readable description of the rule.
+        severityLevel:
+          type: string
+          enum:
+          - routine
+          - urgent
+          - emergency
+          - ''
+          description: 'Priority level contributed by this rule: routine, urgent, emergency, or empty.'
+      required:
+      - gradeId
+      - ruleId
+      - category
+      - description
+      - severityLevel
+    GradingFiredRulePatch:
+      type: object
+      description: Partial merge-patch fields for a GradingFiredRule (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        gradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the grade table.
+        ruleId:
+          type: string
+          maxLength: 20
+          description: Identifier of the rule that fired (e.g. RX-EM-001).
+        category:
+          type: string
+          maxLength: 100
+          description: Category of the rule (e.g. Emergency, Substitution, Completeness).
+        description:
+          type: string
+          description: Human-readable description of the rule.
+        severityLevel:
+          type: string
+          enum:
+          - routine
+          - urgent
+          - emergency
+          - ''
+          description: 'Priority level contributed by this rule: routine, urgent, emergency, or empty.'
     Patient:
       type: object
       properties:
@@ -2680,6 +2997,182 @@ components:
       - familyName
       - birthDate
       description: Patient
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        givenName:
+          type: string
+          maxLength: 255
+          description: Given name or names. Blank if not recorded, or if the person has only one name.
+        familyName:
+          type: string
+          maxLength: 255
+          description: Family name, or the whole name if the person has only one name.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        waistAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio
+            (WHR).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating waist-height ratio (WHR).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight as kg.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement.
+        waistHeightRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist-height ratio (WHR) measurement.
+        vo2Max:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: VO2 max measurement.
+      required:
+      - givenName
+      - familyName
+      - birthDate
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        givenName:
+          type: string
+          maxLength: 255
+          description: Given name or names. Blank if not recorded, or if the person has only one name.
+        familyName:
+          type: string
+          maxLength: 255
+          description: Family name, or the whole name if the person has only one name.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        waistAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio
+            (WHR).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating waist-height ratio (WHR).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight as kg.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement.
+        waistHeightRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist-height ratio (WHR) measurement.
+        vo2Max:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: VO2 max measurement.
     PrescriptionDetails:
       type: object
       properties:
@@ -2746,6 +3239,102 @@ components:
       - treatmentInstructions
       description: Medication, dosage, and treatment details for a prescription request. One-to-one child
         of prescription_request.
+    PrescriptionDetailsCreate:
+      type: object
+      description: Writable fields to create or replace a PrescriptionDetails (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        prescriptionRequestId:
+          type: string
+          format: uuid
+          description: Foreign key to the prescription_request table.
+        requestDate:
+          type: string
+          format: date
+          description: Date the prescription is requested for.
+        medicationName:
+          type: string
+          maxLength: 500
+          description: Name of the medication being prescribed.
+        dosage:
+          type: string
+          maxLength: 255
+          description: Dosage amount and unit (e.g. 500mg, 10ml).
+        frequency:
+          type: string
+          maxLength: 255
+          description: How often the medication should be taken (e.g. BD, TDS, OD).
+        routeOfAdministration:
+          type: string
+          enum:
+          - oral
+          - topical
+          - intravenous
+          - intramuscular
+          - subcutaneous
+          - inhaled
+          - rectal
+          - sublingual
+          - transdermal
+          - other
+          - ''
+          description: 'Route: oral, topical, intravenous, intramuscular, subcutaneous, inhaled, rectal,
+            sublingual, transdermal, other, or empty.'
+        treatmentInstructions:
+          type: string
+          description: Free-text treatment instructions for the patient.
+      required:
+      - prescriptionRequestId
+      - requestDate
+      - medicationName
+      - dosage
+      - frequency
+      - routeOfAdministration
+      - treatmentInstructions
+    PrescriptionDetailsPatch:
+      type: object
+      description: Partial merge-patch fields for a PrescriptionDetails (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        prescriptionRequestId:
+          type: string
+          format: uuid
+          description: Foreign key to the prescription_request table.
+        requestDate:
+          type: string
+          format: date
+          description: Date the prescription is requested for.
+        medicationName:
+          type: string
+          maxLength: 500
+          description: Name of the medication being prescribed.
+        dosage:
+          type: string
+          maxLength: 255
+          description: Dosage amount and unit (e.g. 500mg, 10ml).
+        frequency:
+          type: string
+          maxLength: 255
+          description: How often the medication should be taken (e.g. BD, TDS, OD).
+        routeOfAdministration:
+          type: string
+          enum:
+          - oral
+          - topical
+          - intravenous
+          - intramuscular
+          - subcutaneous
+          - inhaled
+          - rectal
+          - sublingual
+          - transdermal
+          - other
+          - ''
+          description: 'Route: oral, topical, intravenous, intramuscular, subcutaneous, inhaled, rectal,
+            sublingual, transdermal, other, or empty.'
+        treatmentInstructions:
+          type: string
+          description: Free-text treatment instructions for the patient.
     PrescriptionRequest:
       type: object
       properties:
@@ -2786,6 +3375,54 @@ components:
       - status
       description: Top-level prescription request linking patient and clinician. Parent entity for all
         prescription sections.
+    PrescriptionRequestCreate:
+      type: object
+      description: Writable fields to create or replace a PrescriptionRequest (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient requesting the prescription.
+        clinicianId:
+          type: string
+          format: uuid
+          description: Foreign key to the prescribing clinician.
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - reviewed
+          - approved
+          - rejected
+          description: 'Lifecycle status: draft, submitted, reviewed, approved, or rejected.'
+      required:
+      - patientId
+      - clinicianId
+      - status
+    PrescriptionRequestPatch:
+      type: object
+      description: Partial merge-patch fields for a PrescriptionRequest (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient requesting the prescription.
+        clinicianId:
+          type: string
+          format: uuid
+          description: Foreign key to the prescribing clinician.
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - reviewed
+          - approved
+          - rejected
+          description: 'Lifecycle status: draft, submitted, reviewed, approved, or rejected.'
     PrescriptionRequestType:
       type: object
       properties:
@@ -2830,6 +3467,63 @@ components:
       - isEmergency
       - additionalNotes
       description: Request type flags for a prescription request. One-to-one child of prescription_request.
+    PrescriptionRequestTypeCreate:
+      type: object
+      description: Writable fields to create or replace a PrescriptionRequestType (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        prescriptionRequestId:
+          type: string
+          format: uuid
+          description: Foreign key to the prescription_request table.
+        isNewPrescription:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether this is a new prescription (yes) or a refill (no).
+        isEmergency:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether this is an emergency prescription request: yes, no, or empty.'
+        additionalNotes:
+          type: string
+          description: Additional notes about the request.
+      required:
+      - prescriptionRequestId
+      - isNewPrescription
+      - isEmergency
+      - additionalNotes
+    PrescriptionRequestTypePatch:
+      type: object
+      description: Partial merge-patch fields for a PrescriptionRequestType (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        prescriptionRequestId:
+          type: string
+          format: uuid
+          description: Foreign key to the prescription_request table.
+        isNewPrescription:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether this is a new prescription (yes) or a refill (no).
+        isEmergency:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether this is an emergency prescription request: yes, no, or empty.'
+        additionalNotes:
+          type: string
+          description: Additional notes about the request.
     PrescriptionSubstitutionOptions:
       type: object
       properties:
@@ -2882,6 +3576,78 @@ components:
       - allowDosageAdjustment
       - substitutionNotes
       description: Substitution preferences for a prescription request. One-to-one child of prescription_request.
+    PrescriptionSubstitutionOptionsCreate:
+      type: object
+      description: Writable fields to create or replace a PrescriptionSubstitutionOptions (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        prescriptionRequestId:
+          type: string
+          format: uuid
+          description: Foreign key to the prescription_request table.
+        allowBrandSubstitution:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether a different brand name is acceptable: yes, no, or empty.'
+        allowGenericSubstitution:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether a generic equivalent is acceptable: yes, no, or empty.'
+        allowDosageAdjustment:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether a different dosage is acceptable: yes, no, or empty.'
+        substitutionNotes:
+          type: string
+          description: Additional notes about substitution preferences.
+      required:
+      - prescriptionRequestId
+      - allowBrandSubstitution
+      - allowGenericSubstitution
+      - allowDosageAdjustment
+      - substitutionNotes
+    PrescriptionSubstitutionOptionsPatch:
+      type: object
+      description: Partial merge-patch fields for a PrescriptionSubstitutionOptions (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        prescriptionRequestId:
+          type: string
+          format: uuid
+          description: Foreign key to the prescription_request table.
+        allowBrandSubstitution:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether a different brand name is acceptable: yes, no, or empty.'
+        allowGenericSubstitution:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether a generic equivalent is acceptable: yes, no, or empty.'
+        allowDosageAdjustment:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether a different dosage is acceptable: yes, no, or empty.'
+        substitutionNotes:
+          type: string
+          description: Additional notes about substitution preferences.
     Problem:
       type: object
       description: RFC 9457 problem details

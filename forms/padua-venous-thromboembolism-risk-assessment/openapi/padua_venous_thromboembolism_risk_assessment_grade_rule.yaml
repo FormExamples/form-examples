@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PaduaVenousThromboembolismRiskAssessmentGradeRule"
+              $ref: "#/components/schemas/PaduaVenousThromboembolismRiskAssessmentGradeRuleCreate"
       responses:
         "200":
           description: The newly created PaduaVenousThromboembolismRiskAssessmentGradeRule
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PaduaVenousThromboembolismRiskAssessmentGradeRule"
+              $ref: "#/components/schemas/PaduaVenousThromboembolismRiskAssessmentGradeRulePatch"
       responses:
         "200":
           description: The updated PaduaVenousThromboembolismRiskAssessmentGradeRule
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PaduaVenousThromboembolismRiskAssessmentGradeRule"
+              $ref: "#/components/schemas/PaduaVenousThromboembolismRiskAssessmentGradeRuleCreate"
       responses:
         "200":
           description: The updated PaduaVenousThromboembolismRiskAssessmentGradeRule
@@ -355,3 +355,89 @@ components:
         - category
         - description
       description: "Audit trail of every grading rule that fired during Padua computation: factor, points contributed, category, and description."
+    PaduaVenousThromboembolismRiskAssessmentGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a PaduaVenousThromboembolismRiskAssessmentGradeRule (server-managed id, created_at, and updated_at omitted).
+      properties:
+        padua_venous_thromboembolism_risk_assessment_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 60
+          description: Stable rule identifier (e.g. R-ACTIVE-CANCER-01).
+        factor:
+          type: string
+          enum:
+            - obesity
+            - band
+            - activeCancer
+            - previousVte
+            - reducedMobility
+            - knownThrombophilia
+            - recentTraumaOrSurgery
+            - elderlyAge
+            - heartOrRespiratoryFailure
+            - acuteMiOrIschaemicStroke
+            - acuteInfectionOrRheumatological
+            - ongoingHormonalTreatment
+          description: Weighted factor the rule belongs to (see CHECK constraint for enumeration), or band for the risk-band classification.
+        points:
+          type: [integer, 'null']
+          format: int32
+          description: Points contributed by this rule for its factor.
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. weighted-factor, band).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+        - padua_venous_thromboembolism_risk_assessment_grade_id
+        - rule_id
+        - factor
+        - category
+        - description
+    PaduaVenousThromboembolismRiskAssessmentGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a PaduaVenousThromboembolismRiskAssessmentGradeRule (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        padua_venous_thromboembolism_risk_assessment_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 60
+          description: Stable rule identifier (e.g. R-ACTIVE-CANCER-01).
+        factor:
+          type: string
+          enum:
+            - obesity
+            - band
+            - activeCancer
+            - previousVte
+            - reducedMobility
+            - knownThrombophilia
+            - recentTraumaOrSurgery
+            - elderlyAge
+            - heartOrRespiratoryFailure
+            - acuteMiOrIschaemicStroke
+            - acuteInfectionOrRheumatological
+            - ongoingHormonalTreatment
+          description: Weighted factor the rule belongs to (see CHECK constraint for enumeration), or band for the risk-band classification.
+        points:
+          type: [integer, 'null']
+          format: int32
+          description: Points contributed by this rule for its factor.
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. weighted-factor, band).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.

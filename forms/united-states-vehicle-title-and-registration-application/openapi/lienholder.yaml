@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Lienholder"
+              $ref: "#/components/schemas/LienholderCreate"
       responses:
         "200":
           description: The newly created Lienholder
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Lienholder"
+              $ref: "#/components/schemas/LienholderPatch"
       responses:
         "200":
           description: The updated Lienholder
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Lienholder"
+              $ref: "#/components/schemas/LienholderCreate"
       responses:
         "200":
           description: The updated Lienholder
@@ -339,3 +339,59 @@ components:
         - state_code
         - electronic_lien_identifier
       description: "The lienholder: the bank, credit union, or finance company holding a security interest in the vehicle."
+    LienholderCreate:
+      type: object
+      description: Writable fields to create or replace a Lienholder (server-managed id, created_at, and updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Exact name of the lienholder as it should print on the title.
+        email:
+          type: [string, 'null']
+          description: Email address.
+        phone:
+          type: [string, 'null']
+          description: Phone number.
+        postal_address_as_full_text:
+          type: [string, 'null']
+          description: Lienholder mailing address as a single text block.
+        state_code:
+          type: string
+          maxLength: 2
+          description: Two-letter code of the lienholder's state.
+        postcode:
+          type: [string, 'null']
+          description: ZIP code.
+        electronic_lien_identifier:
+          type: string
+          description: Identifier the state assigns for electronic lien and title participation; empty when none.
+      required:
+        - name
+        - state_code
+        - electronic_lien_identifier
+    LienholderPatch:
+      type: object
+      description: Partial merge-patch fields for a Lienholder (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Exact name of the lienholder as it should print on the title.
+        email:
+          type: [string, 'null']
+          description: Email address.
+        phone:
+          type: [string, 'null']
+          description: Phone number.
+        postal_address_as_full_text:
+          type: [string, 'null']
+          description: Lienholder mailing address as a single text block.
+        state_code:
+          type: string
+          maxLength: 2
+          description: Two-letter code of the lienholder's state.
+        postcode:
+          type: [string, 'null']
+          description: ZIP code.
+        electronic_lien_identifier:
+          type: string
+          description: Identifier the state assigns for electronic lien and title participation; empty when none.

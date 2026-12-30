@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradeCreate"
       responses:
         "200":
           description: The newly created Grade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradePatch"
       responses:
         "200":
           description: The updated Grade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradeCreate"
       responses:
         "200":
           description: The updated Grade
@@ -363,3 +363,105 @@ components:
         - risk_level
         - graded_at
       description: Computed PHQ-9 and GAD-7 grading result for the mental health assessment. One-to-one child of assessment.
+    GradeCreate:
+      type: object
+      description: Writable fields to create or replace a Grade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        phq9_total_score:
+          type: [integer, 'null']
+          format: int32
+          description: PHQ-9 total score (0-27). Null while an answer it needs is missing.
+        phq9_severity:
+          type: string
+          enum:
+            - minimal
+            - mild
+            - moderate
+            - moderately-severe
+            - severe
+            - ""
+          description: "PHQ-9 severity: minimal (0-4), mild (5-9), moderate (10-14), moderately-severe (15-19), severe (20-27)."
+        gad7_total_score:
+          type: [integer, 'null']
+          format: int32
+          description: GAD-7 total score (0-21). Null while an answer it needs is missing.
+        gad7_severity:
+          type: string
+          enum:
+            - minimal
+            - mild
+            - moderate
+            - severe
+            - ""
+          description: "GAD-7 severity: minimal (0-4), mild (5-9), moderate (10-14), severe (15-21)."
+        risk_level:
+          type: string
+          enum:
+            - low
+            - moderate
+            - high
+            - imminent
+            - ""
+          description: "Overall risk level from risk assessment: low, moderate, high, imminent, or empty string."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the grading was computed.
+      required:
+        - assessment_id
+        - phq9_severity
+        - gad7_severity
+        - risk_level
+        - graded_at
+    GradePatch:
+      type: object
+      description: Partial merge-patch fields for a Grade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        phq9_total_score:
+          type: [integer, 'null']
+          format: int32
+          description: PHQ-9 total score (0-27). Null while an answer it needs is missing.
+        phq9_severity:
+          type: string
+          enum:
+            - minimal
+            - mild
+            - moderate
+            - moderately-severe
+            - severe
+            - ""
+          description: "PHQ-9 severity: minimal (0-4), mild (5-9), moderate (10-14), moderately-severe (15-19), severe (20-27)."
+        gad7_total_score:
+          type: [integer, 'null']
+          format: int32
+          description: GAD-7 total score (0-21). Null while an answer it needs is missing.
+        gad7_severity:
+          type: string
+          enum:
+            - minimal
+            - mild
+            - moderate
+            - severe
+            - ""
+          description: "GAD-7 severity: minimal (0-4), mild (5-9), moderate (10-14), severe (15-21)."
+        risk_level:
+          type: string
+          enum:
+            - low
+            - moderate
+            - high
+            - imminent
+            - ""
+          description: "Overall risk level from risk assessment: low, moderate, high, imminent, or empty string."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the grading was computed.

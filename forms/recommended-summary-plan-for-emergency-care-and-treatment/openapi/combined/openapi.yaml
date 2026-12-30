@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -352,7 +352,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -436,7 +436,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -483,7 +483,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -610,7 +610,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Respect'
+              $ref: '#/components/schemas/RespectCreate'
       responses:
         '200':
           description: The newly created Respect
@@ -694,7 +694,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Respect'
+              $ref: '#/components/schemas/RespectPatch'
       responses:
         '200':
           description: The updated Respect
@@ -741,7 +741,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Respect'
+              $ref: '#/components/schemas/RespectCreate'
       responses:
         '200':
           description: The updated Respect
@@ -868,7 +868,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/RespectGradeFlag'
+              $ref: '#/components/schemas/RespectGradeFlagCreate'
       responses:
         '200':
           description: The newly created RespectGradeFlag
@@ -952,7 +952,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/RespectGradeFlag'
+              $ref: '#/components/schemas/RespectGradeFlagPatch'
       responses:
         '200':
           description: The updated RespectGradeFlag
@@ -999,7 +999,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/RespectGradeFlag'
+              $ref: '#/components/schemas/RespectGradeFlagCreate'
       responses:
         '200':
           description: The updated RespectGradeFlag
@@ -1126,7 +1126,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/RespectGradeRule'
+              $ref: '#/components/schemas/RespectGradeRuleCreate'
       responses:
         '200':
           description: The newly created RespectGradeRule
@@ -1210,7 +1210,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/RespectGradeRule'
+              $ref: '#/components/schemas/RespectGradeRulePatch'
       responses:
         '200':
           description: The updated RespectGradeRule
@@ -1257,7 +1257,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/RespectGradeRule'
+              $ref: '#/components/schemas/RespectGradeRuleCreate'
       responses:
         '200':
           description: The updated RespectGradeRule
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/RespectGrade'
+              $ref: '#/components/schemas/RespectGradeCreate'
       responses:
         '200':
           description: The newly created RespectGrade
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/RespectGrade'
+              $ref: '#/components/schemas/RespectGradePatch'
       responses:
         '200':
           description: The updated RespectGrade
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/RespectGrade'
+              $ref: '#/components/schemas/RespectGradeCreate'
       responses:
         '200':
           description: The updated RespectGrade
@@ -1653,6 +1653,121 @@ components:
       - registrationNumber
       description: Clinician identifying information for the clinician who completed and signed the ReSPECT
         plan and any senior clinician who endorsed it.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Clinician full name as recorded on the plan.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - doctor
+          - nurse
+          - paramedic
+          - other
+          - ''
+          description: 'Primary clinical role: doctor, nurse, paramedic, or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Clinician full name as recorded on the plan.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - doctor
+          - nurse
+          - paramedic
+          - other
+          - ''
+          description: 'Primary clinical role: doctor, nurse, paramedic, or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
     Patient:
       type: object
       properties:
@@ -1753,6 +1868,173 @@ components:
       - allergiesSummary
       description: Patient demographic information for the person the ReSPECT emergency care and treatment
         plan is about.
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
+      required:
+      - name
+      - birthDate
+      - sex
+      - allergiesSummary
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
     Problem:
       type: object
       description: RFC 9457 problem details
@@ -1991,6 +2273,198 @@ components:
         recommendations, CPR recommendation, ceilings of treatment, capacity and involvement, and clinician
         sign-off. Completeness grade, fired rules, and flags live in child tables. The short base name
         `respect` is used because the full slug would exceed PostgreSQL''s 63-byte identifier limit.'
+    RespectCreate:
+      type: object
+      description: Writable fields to create or replace a Respect (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient this plan is about (restrict delete).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the clinician who completed and signed the plan (restrict delete);
+            optional.
+        personName:
+          type: string
+          description: 'Personal details: name of the person the plan is about.'
+        dateOfBirth:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: 'Personal details: the person''s date of birth.'
+        identifier:
+          type: string
+          description: 'Personal details: NHS / CHI number or local identifier.'
+        address:
+          type: string
+          description: 'Personal details: usual residence.'
+        keyContact:
+          type: string
+          description: 'Personal details: key contact / next-of-kin details.'
+        healthSummary:
+          type: string
+          description: 'Summary of relevant health: brief clinical summary (mandatory content).'
+        diagnoses:
+          type: string
+          description: 'Summary of relevant health: relevant diagnoses.'
+        existingDocuments:
+          type: string
+          description: 'Summary of relevant health: existing documents such as ADRT, LPA, or organ-donation
+            wishes.'
+        whatMatters:
+          type: string
+          description: 'Preferences: the person''s values, priorities, and fears.'
+        carePreferences:
+          type: string
+          description: 'Preferences: the person''s preferences for care.'
+        priorityBalance:
+          type: string
+          enum:
+          - sustain-life
+          - balanced
+          - comfort
+          - ''
+          description: 'Clinical recommendations: balance of priorities from life-sustaining to comfort
+            (sustain-life, balanced, or comfort).'
+        recommendedInterventions:
+          type: string
+          description: 'Clinical recommendations: interventions recommended.'
+        notRecommendedInterventions:
+          type: string
+          description: 'Clinical recommendations: interventions not recommended.'
+        cprRecommendation:
+          type: string
+          enum:
+          - attempt
+          - do-not-attempt
+          - ''
+          description: 'CPR recommendation: attempt CPR, do-not-attempt CPR, or empty when undocumented
+            (the most safety-critical field).'
+        cprRationale:
+          type: string
+          description: 'CPR recommendation: clinical rationale for the recommendation.'
+        cprDiscussed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'CPR recommendation: whether the recommendation was discussed with the person or
+            their proxy (yes/no).'
+        hospitalTransfer:
+          type: string
+          enum:
+          - appropriate
+          - not-appropriate
+          - ''
+          description: 'Ceilings of treatment: whether hospital transfer is appropriate or not-appropriate.'
+        criticalCareAdmission:
+          type: string
+          enum:
+          - appropriate
+          - not-appropriate
+          - ''
+          description: 'Ceilings of treatment: whether critical-care admission is appropriate or not-appropriate.'
+        treatmentCeilings:
+          type: string
+          description: 'Ceilings of treatment: other agreed limits on treatment.'
+        hasCapacity:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Capacity and involvement: whether the person has capacity for this decision (yes/no);
+            drives the conditional capacity rule.'
+        capacityAssessment:
+          type: string
+          description: 'Capacity and involvement: assessment recorded where the person lacks capacity
+            (Mental Capacity Act 2005).'
+        involvement:
+          type: string
+          enum:
+          - person
+          - legal-proxy
+          - consultees
+          - ''
+          description: 'Capacity and involvement: who was involved in the decision (person, legal-proxy,
+            or consultees).'
+        proxyDetails:
+          type: string
+          description: 'Capacity and involvement: welfare attorney, deputy, or consultee details.'
+        clinicianName:
+          type: string
+          description: 'Clinician sign-off: name of the completing clinician.'
+        clinicianRole:
+          type: string
+          enum:
+          - doctor
+          - nurse
+          - paramedic
+          - other
+          - ''
+          description: 'Clinician sign-off: role of the completing clinician (doctor, nurse, paramedic,
+            or other).'
+        clinicianRegistration:
+          type: string
+          description: 'Clinician sign-off: GMC / NMC / HCPC registration number.'
+        signature:
+          type: string
+          description: 'Clinician sign-off: electronic signature; required for the plan to be valid.'
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: 'Clinician sign-off: date and time the plan was signed.'
+        seniorEndorsement:
+          type: string
+          description: 'Clinician sign-off: senior clinician endorsement.'
+        emergencyContacts:
+          type: string
+          description: 'Clinician sign-off: emergency contacts.'
+        reviewDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: 'Clinician sign-off: planned review date; drives the review-date-passed flag.'
+      required:
+      - patientId
+      - personName
+      - identifier
+      - address
+      - keyContact
+      - healthSummary
+      - diagnoses
+      - existingDocuments
+      - whatMatters
+      - carePreferences
+      - priorityBalance
+      - recommendedInterventions
+      - notRecommendedInterventions
+      - cprRecommendation
+      - cprRationale
+      - cprDiscussed
+      - hospitalTransfer
+      - criticalCareAdmission
+      - treatmentCeilings
+      - hasCapacity
+      - capacityAssessment
+      - involvement
+      - proxyDetails
+      - clinicianName
+      - clinicianRole
+      - clinicianRegistration
+      - signature
+      - seniorEndorsement
+      - emergencyContacts
     RespectGrade:
       type: object
       properties:
@@ -2036,6 +2510,37 @@ components:
       - gradedAt
       description: 'Computed documentation-completeness result for a ReSPECT plan: status (complete when
         all eight mandatory rules are satisfied, otherwise incomplete) and completeness percentage.'
+    RespectGradeCreate:
+      type: object
+      description: Writable fields to create or replace a RespectGrade (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        respectId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent ReSPECT plan (unique, 1:1).
+        status:
+          type: string
+          enum:
+          - complete
+          - incomplete
+          - ''
+          description: 'Completeness status: complete (all mandatory rules satisfied) or incomplete.'
+        completenessPercent:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Completeness percentage (0..100): populated mandatory fields / total mandatory
+            fields x 100, reported for both statuses.'
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+      required:
+      - respectId
+      - status
+      - gradedAt
     RespectGradeFlag:
       type: object
       properties:
@@ -2100,6 +2605,126 @@ components:
       - suggestedAction
       description: Safety and governance flags that fire independently of the completeness status, with
         priority and a suggested action for the clinician or governance team.
+    RespectGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a RespectGradeFlag (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        respectGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-CPR-NOT-DOCUMENTED-001).
+        category:
+          type: string
+          enum:
+          - cpr-not-documented
+          - capacity-missing
+          - no-clinician-signature
+          - dnacpr-without-discussion
+          - review-date-passed
+          - health-summary-missing
+          - other
+          - ''
+          description: 'Flag category: cpr-not-documented, capacity-missing, no-clinician-signature, dnacpr-without-discussion,
+            review-date-passed, health-summary-missing, or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical or governance action (e.g. "document a CPR recommendation",
+            "obtain a clinician signature").
+      required:
+      - respectGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    RespectGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a RespectGradeFlag (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        respectGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-CPR-NOT-DOCUMENTED-001).
+        category:
+          type: string
+          enum:
+          - cpr-not-documented
+          - capacity-missing
+          - no-clinician-signature
+          - dnacpr-without-discussion
+          - review-date-passed
+          - health-summary-missing
+          - other
+          - ''
+          description: 'Flag category: cpr-not-documented, capacity-missing, no-clinician-signature, dnacpr-without-discussion,
+            review-date-passed, health-summary-missing, or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical or governance action (e.g. "document a CPR recommendation",
+            "obtain a clinician signature").
+    RespectGradePatch:
+      type: object
+      description: Partial merge-patch fields for a RespectGrade (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        respectId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent ReSPECT plan (unique, 1:1).
+        status:
+          type: string
+          enum:
+          - complete
+          - incomplete
+          - ''
+          description: 'Completeness status: complete (all mandatory rules satisfied) or incomplete.'
+        completenessPercent:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Completeness percentage (0..100): populated mandatory fields / total mandatory
+            fields x 100, reported for both statuses.'
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
     RespectGradeRule:
       type: object
       properties:
@@ -2164,3 +2789,258 @@ components:
       - description
       description: 'Audit trail of every mandatory rule evaluated during grading: rule identifier, plan
         section, whether it was satisfied, category, and description.'
+    RespectGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a RespectGradeRule (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        respectGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R1-IDENTITY, R5-CPR).
+        section:
+          type: string
+          enum:
+          - identity
+          - health
+          - preferences
+          - recommendations
+          - cpr
+          - ceilings
+          - capacity
+          - sign-off
+          - completeness
+          - ''
+          description: 'Plan section the rule concerns: identity, health, preferences, recommendations,
+            cpr, ceilings, capacity, sign-off, or completeness.'
+        satisfied:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the mandatory rule was satisfied (yes/no).
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. mandatory-rule, conditional-requirement).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of the rule and why it passed or failed.
+      required:
+      - respectGradeId
+      - ruleId
+      - section
+      - satisfied
+      - category
+      - description
+    RespectGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a RespectGradeRule (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        respectGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R1-IDENTITY, R5-CPR).
+        section:
+          type: string
+          enum:
+          - identity
+          - health
+          - preferences
+          - recommendations
+          - cpr
+          - ceilings
+          - capacity
+          - sign-off
+          - completeness
+          - ''
+          description: 'Plan section the rule concerns: identity, health, preferences, recommendations,
+            cpr, ceilings, capacity, sign-off, or completeness.'
+        satisfied:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the mandatory rule was satisfied (yes/no).
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. mandatory-rule, conditional-requirement).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of the rule and why it passed or failed.
+    RespectPatch:
+      type: object
+      description: Partial merge-patch fields for a Respect (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient this plan is about (restrict delete).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the clinician who completed and signed the plan (restrict delete);
+            optional.
+        personName:
+          type: string
+          description: 'Personal details: name of the person the plan is about.'
+        dateOfBirth:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: 'Personal details: the person''s date of birth.'
+        identifier:
+          type: string
+          description: 'Personal details: NHS / CHI number or local identifier.'
+        address:
+          type: string
+          description: 'Personal details: usual residence.'
+        keyContact:
+          type: string
+          description: 'Personal details: key contact / next-of-kin details.'
+        healthSummary:
+          type: string
+          description: 'Summary of relevant health: brief clinical summary (mandatory content).'
+        diagnoses:
+          type: string
+          description: 'Summary of relevant health: relevant diagnoses.'
+        existingDocuments:
+          type: string
+          description: 'Summary of relevant health: existing documents such as ADRT, LPA, or organ-donation
+            wishes.'
+        whatMatters:
+          type: string
+          description: 'Preferences: the person''s values, priorities, and fears.'
+        carePreferences:
+          type: string
+          description: 'Preferences: the person''s preferences for care.'
+        priorityBalance:
+          type: string
+          enum:
+          - sustain-life
+          - balanced
+          - comfort
+          - ''
+          description: 'Clinical recommendations: balance of priorities from life-sustaining to comfort
+            (sustain-life, balanced, or comfort).'
+        recommendedInterventions:
+          type: string
+          description: 'Clinical recommendations: interventions recommended.'
+        notRecommendedInterventions:
+          type: string
+          description: 'Clinical recommendations: interventions not recommended.'
+        cprRecommendation:
+          type: string
+          enum:
+          - attempt
+          - do-not-attempt
+          - ''
+          description: 'CPR recommendation: attempt CPR, do-not-attempt CPR, or empty when undocumented
+            (the most safety-critical field).'
+        cprRationale:
+          type: string
+          description: 'CPR recommendation: clinical rationale for the recommendation.'
+        cprDiscussed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'CPR recommendation: whether the recommendation was discussed with the person or
+            their proxy (yes/no).'
+        hospitalTransfer:
+          type: string
+          enum:
+          - appropriate
+          - not-appropriate
+          - ''
+          description: 'Ceilings of treatment: whether hospital transfer is appropriate or not-appropriate.'
+        criticalCareAdmission:
+          type: string
+          enum:
+          - appropriate
+          - not-appropriate
+          - ''
+          description: 'Ceilings of treatment: whether critical-care admission is appropriate or not-appropriate.'
+        treatmentCeilings:
+          type: string
+          description: 'Ceilings of treatment: other agreed limits on treatment.'
+        hasCapacity:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Capacity and involvement: whether the person has capacity for this decision (yes/no);
+            drives the conditional capacity rule.'
+        capacityAssessment:
+          type: string
+          description: 'Capacity and involvement: assessment recorded where the person lacks capacity
+            (Mental Capacity Act 2005).'
+        involvement:
+          type: string
+          enum:
+          - person
+          - legal-proxy
+          - consultees
+          - ''
+          description: 'Capacity and involvement: who was involved in the decision (person, legal-proxy,
+            or consultees).'
+        proxyDetails:
+          type: string
+          description: 'Capacity and involvement: welfare attorney, deputy, or consultee details.'
+        clinicianName:
+          type: string
+          description: 'Clinician sign-off: name of the completing clinician.'
+        clinicianRole:
+          type: string
+          enum:
+          - doctor
+          - nurse
+          - paramedic
+          - other
+          - ''
+          description: 'Clinician sign-off: role of the completing clinician (doctor, nurse, paramedic,
+            or other).'
+        clinicianRegistration:
+          type: string
+          description: 'Clinician sign-off: GMC / NMC / HCPC registration number.'
+        signature:
+          type: string
+          description: 'Clinician sign-off: electronic signature; required for the plan to be valid.'
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: 'Clinician sign-off: date and time the plan was signed.'
+        seniorEndorsement:
+          type: string
+          description: 'Clinician sign-off: senior clinician endorsement.'
+        emergencyContacts:
+          type: string
+          description: 'Clinician sign-off: emergency contacts.'
+        reviewDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: 'Clinician sign-off: planned review date; drives the review-date-passed flag.'

@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/BodyMassIndexAndBodySurfaceAreaCalculatorGradeRule"
+              $ref: "#/components/schemas/BodyMassIndexAndBodySurfaceAreaCalculatorGradeRuleCreate"
       responses:
         "200":
           description: The newly created BodyMassIndexAndBodySurfaceAreaCalculatorGradeRule
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/BodyMassIndexAndBodySurfaceAreaCalculatorGradeRule"
+              $ref: "#/components/schemas/BodyMassIndexAndBodySurfaceAreaCalculatorGradeRulePatch"
       responses:
         "200":
           description: The updated BodyMassIndexAndBodySurfaceAreaCalculatorGradeRule
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/BodyMassIndexAndBodySurfaceAreaCalculatorGradeRule"
+              $ref: "#/components/schemas/BodyMassIndexAndBodySurfaceAreaCalculatorGradeRuleCreate"
       responses:
         "200":
           description: The updated BodyMassIndexAndBodySurfaceAreaCalculatorGradeRule
@@ -360,3 +360,98 @@ components:
         - category
         - description
       description: "Audit trail of every rule that fired during anthropometry computation: instrument, band, category, and description."
+    BodyMassIndexAndBodySurfaceAreaCalculatorGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a BodyMassIndexAndBodySurfaceAreaCalculatorGradeRule (server-managed id, created_at, and updated_at omitted).
+      properties:
+        body_mass_index_and_body_surface_area_calculator_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-BMI-BAND-OVERWEIGHT-01).
+        instrument:
+          type: string
+          enum:
+            - bmi
+            - bsa
+            - classification
+            - threshold
+            - composite
+            - bmi-category
+            - asian-threshold
+          description: "Instrument the rule belongs to: bmi, bsa, classification, threshold, composite, bmi-category, or asian-threshold."
+        band:
+          type: string
+          enum:
+            - underweight
+            - normal
+            - overweight
+            - obese-class-1
+            - obese-class-2
+            - obese-class-3
+            - asian-increased-risk
+            - asian-high-risk
+            - ""
+          description: "BMI category band contributed by this rule: underweight, normal, overweight, obese-class-1, obese-class-2, obese-class-3, asian-increased-risk, or asian-high-risk."
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. who-band, asian-threshold, plausibility, missing-input).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+        - body_mass_index_and_body_surface_area_calculator_grade_id
+        - rule_id
+        - instrument
+        - band
+        - category
+        - description
+    BodyMassIndexAndBodySurfaceAreaCalculatorGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a BodyMassIndexAndBodySurfaceAreaCalculatorGradeRule (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        body_mass_index_and_body_surface_area_calculator_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-BMI-BAND-OVERWEIGHT-01).
+        instrument:
+          type: string
+          enum:
+            - bmi
+            - bsa
+            - classification
+            - threshold
+            - composite
+            - bmi-category
+            - asian-threshold
+          description: "Instrument the rule belongs to: bmi, bsa, classification, threshold, composite, bmi-category, or asian-threshold."
+        band:
+          type: string
+          enum:
+            - underweight
+            - normal
+            - overweight
+            - obese-class-1
+            - obese-class-2
+            - obese-class-3
+            - asian-increased-risk
+            - asian-high-risk
+            - ""
+          description: "BMI category band contributed by this rule: underweight, normal, overweight, obese-class-1, obese-class-2, obese-class-3, asian-increased-risk, or asian-high-risk."
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. who-band, asian-threshold, plausibility, missing-input).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.

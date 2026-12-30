@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ChronicKidneyDiseaseReview"
+              $ref: "#/components/schemas/ChronicKidneyDiseaseReviewCreate"
       responses:
         "200":
           description: The newly created ChronicKidneyDiseaseReview
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ChronicKidneyDiseaseReview"
+              $ref: "#/components/schemas/ChronicKidneyDiseaseReviewPatch"
       responses:
         "200":
           description: The updated ChronicKidneyDiseaseReview
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ChronicKidneyDiseaseReview"
+              $ref: "#/components/schemas/ChronicKidneyDiseaseReviewCreate"
       responses:
         "200":
           description: The updated ChronicKidneyDiseaseReview
@@ -547,3 +547,459 @@ components:
         - referral_decision
         - clinical_note
       description: "Main chronic kidney disease annual-review record (NICE NG203): patient and clinician identification, review context, the two KDIGO staging measurements (current eGFR and urine ACR), the prior eGFR for the decline check, blood pressure, a structured medication review, and the core CKD bloods. The derived G-stage, albuminuria stage, KDIGO risk zone, completeness grade, fired rules, and flags live in child tables."
+    ChronicKidneyDiseaseReviewCreate:
+      type: object
+      description: Writable fields to create or replace a ChronicKidneyDiseaseReview (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient this review documents (restrict delete).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the reviewing clinician (restrict delete); optional.
+        clinician_name:
+          type: string
+          maxLength: 200
+          description: Name of the reviewing clinician as recorded on the review.
+        clinician_role:
+          type: string
+          enum:
+            - gp
+            - nurse
+            - pharmacist
+            - nephrology
+            - other
+            - ""
+          description: "Reviewing clinician role: gp, nurse, pharmacist, nephrology, or other."
+        reviewed_at:
+          type: [string, 'null']
+          format: date
+          description: Date the CKD review was conducted.
+        care_setting:
+          type: string
+          enum:
+            - general-practice
+            - long-term-conditions-clinic
+            - community-nephrology
+            - other
+            - ""
+          description: "Care setting of the review: general-practice, long-term-conditions-clinic, community-nephrology, or other."
+        review_type:
+          type: string
+          enum:
+            - annual
+            - interval
+            - post-referral
+            - ""
+          description: "Review type: annual, interval, or post-referral."
+        patient_identifier:
+          type: string
+          maxLength: 100
+          description: NHS number or local patient identifier as recorded on the review.
+        age_band:
+          type: string
+          enum:
+            - 18-39
+            - 40-59
+            - 60-79
+            - ">=80"
+            - ""
+          description: "Adult age band: 18-39, 40-59, 60-79, or >=80."
+        sex:
+          type: string
+          enum:
+            - female
+            - male
+            - intersex
+            - unknown
+            - ""
+          description: "Patient sex: female, male, intersex, or unknown."
+        diabetes_status:
+          type: string
+          enum:
+            - none
+            - type1
+            - type2
+            - ""
+          description: "Diabetes status: none, type1, or type2. It does not change the blood-pressure target."
+        primary_cause:
+          type: string
+          enum:
+            - diabetic
+            - hypertensive
+            - glomerular
+            - polycystic
+            - obstructive
+            - unknown
+            - other
+            - ""
+          description: "Primary cause of CKD: diabetic, hypertensive, glomerular, polycystic, obstructive, unknown, or other."
+        months_since_diagnosis:
+          type: [integer, 'null']
+          format: int32
+          description: Duration of known CKD in months.
+        egfr:
+          type: [number, 'null']
+          format: double
+          description: Current estimated glomerular filtration rate in mL/min/1.73m^2; maps to the G-stage.
+        egfr_sample_date:
+          type: [string, 'null']
+          format: date
+          description: Date of the current eGFR sample.
+        previous_egfr:
+          type: [number, 'null']
+          format: double
+          description: Prior estimated glomerular filtration rate in mL/min/1.73m^2, used for the rapid-decline check.
+        previous_egfr_date:
+          type: [string, 'null']
+          format: date
+          description: Date of the prior eGFR sample.
+        acr:
+          type: [number, 'null']
+          format: double
+          description: Urine albumin:creatinine ratio in mg/mmol; maps to the albuminuria stage.
+        acr_sample_date:
+          type: [string, 'null']
+          format: date
+          description: Date of the urine ACR sample.
+        acr_measured:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the urine ACR was measured at this review (yes/no).
+        systolic_blood_pressure:
+          type: [integer, 'null']
+          format: int32
+          description: Systolic blood pressure in mmHg.
+        diastolic_blood_pressure:
+          type: [integer, 'null']
+          format: int32
+          description: Diastolic blood pressure in mmHg.
+        acei_or_arb_prescribed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - contraindicated
+            - ""
+          description: "ACE inhibitor or ARB (RAAS blockade) status: yes, no, or contraindicated."
+        sglt2i_prescribed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - not-indicated
+            - ""
+          description: "SGLT2 inhibitor status: yes, no, or not-indicated."
+        statin_prescribed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - declined
+            - ""
+          description: "Statin (cardiovascular risk) status: yes, no, or declined."
+        nephrotoxic_drug_present:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether a nephrotoxic drug (e.g. NSAID, certain antibiotics) is present (yes/no).
+        nephrotoxic_dose_adjusted:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - not-applicable
+            - ""
+          description: "Whether any nephrotoxic drug was dose-adjusted or held: yes, no, or not-applicable."
+        medication_review_completed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether a structured medication review was documented (yes/no).
+        hba1c:
+          type: [number, 'null']
+          format: double
+          description: HbA1c in mmol/mol (glycaemic control).
+        potassium:
+          type: [number, 'null']
+          format: double
+          description: Serum potassium in mmol/L (hyperkalaemia check).
+        bicarbonate:
+          type: [number, 'null']
+          format: double
+          description: Serum bicarbonate in mmol/L (acidosis check).
+        calcium:
+          type: [number, 'null']
+          format: double
+          description: Serum calcium in mmol/L (CKD-MBD).
+        phosphate:
+          type: [number, 'null']
+          format: double
+          description: Serum phosphate in mmol/L (CKD-MBD).
+        pth:
+          type: [number, 'null']
+          format: double
+          description: Parathyroid hormone in pmol/L (CKD-MBD).
+        haemoglobin:
+          type: [number, 'null']
+          format: double
+          description: Haemoglobin in g/L (anaemia of CKD check).
+        referral_decision:
+          type: string
+          enum:
+            - none
+            - monitor
+            - refer-nephrology
+            - already-under-nephrology
+            - ""
+          description: "Referral decision: none, monitor, refer-nephrology, or already-under-nephrology."
+        clinical_note:
+          type: string
+          description: Optional free-text clinical note or narrative shown in the summary.
+      required:
+        - patient_id
+        - clinician_name
+        - clinician_role
+        - care_setting
+        - review_type
+        - patient_identifier
+        - age_band
+        - sex
+        - diabetes_status
+        - primary_cause
+        - acr_measured
+        - acei_or_arb_prescribed
+        - sglt2i_prescribed
+        - statin_prescribed
+        - nephrotoxic_drug_present
+        - nephrotoxic_dose_adjusted
+        - medication_review_completed
+        - referral_decision
+        - clinical_note
+    ChronicKidneyDiseaseReviewPatch:
+      type: object
+      description: Partial merge-patch fields for a ChronicKidneyDiseaseReview (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient this review documents (restrict delete).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the reviewing clinician (restrict delete); optional.
+        clinician_name:
+          type: string
+          maxLength: 200
+          description: Name of the reviewing clinician as recorded on the review.
+        clinician_role:
+          type: string
+          enum:
+            - gp
+            - nurse
+            - pharmacist
+            - nephrology
+            - other
+            - ""
+          description: "Reviewing clinician role: gp, nurse, pharmacist, nephrology, or other."
+        reviewed_at:
+          type: [string, 'null']
+          format: date
+          description: Date the CKD review was conducted.
+        care_setting:
+          type: string
+          enum:
+            - general-practice
+            - long-term-conditions-clinic
+            - community-nephrology
+            - other
+            - ""
+          description: "Care setting of the review: general-practice, long-term-conditions-clinic, community-nephrology, or other."
+        review_type:
+          type: string
+          enum:
+            - annual
+            - interval
+            - post-referral
+            - ""
+          description: "Review type: annual, interval, or post-referral."
+        patient_identifier:
+          type: string
+          maxLength: 100
+          description: NHS number or local patient identifier as recorded on the review.
+        age_band:
+          type: string
+          enum:
+            - 18-39
+            - 40-59
+            - 60-79
+            - ">=80"
+            - ""
+          description: "Adult age band: 18-39, 40-59, 60-79, or >=80."
+        sex:
+          type: string
+          enum:
+            - female
+            - male
+            - intersex
+            - unknown
+            - ""
+          description: "Patient sex: female, male, intersex, or unknown."
+        diabetes_status:
+          type: string
+          enum:
+            - none
+            - type1
+            - type2
+            - ""
+          description: "Diabetes status: none, type1, or type2. It does not change the blood-pressure target."
+        primary_cause:
+          type: string
+          enum:
+            - diabetic
+            - hypertensive
+            - glomerular
+            - polycystic
+            - obstructive
+            - unknown
+            - other
+            - ""
+          description: "Primary cause of CKD: diabetic, hypertensive, glomerular, polycystic, obstructive, unknown, or other."
+        months_since_diagnosis:
+          type: [integer, 'null']
+          format: int32
+          description: Duration of known CKD in months.
+        egfr:
+          type: [number, 'null']
+          format: double
+          description: Current estimated glomerular filtration rate in mL/min/1.73m^2; maps to the G-stage.
+        egfr_sample_date:
+          type: [string, 'null']
+          format: date
+          description: Date of the current eGFR sample.
+        previous_egfr:
+          type: [number, 'null']
+          format: double
+          description: Prior estimated glomerular filtration rate in mL/min/1.73m^2, used for the rapid-decline check.
+        previous_egfr_date:
+          type: [string, 'null']
+          format: date
+          description: Date of the prior eGFR sample.
+        acr:
+          type: [number, 'null']
+          format: double
+          description: Urine albumin:creatinine ratio in mg/mmol; maps to the albuminuria stage.
+        acr_sample_date:
+          type: [string, 'null']
+          format: date
+          description: Date of the urine ACR sample.
+        acr_measured:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the urine ACR was measured at this review (yes/no).
+        systolic_blood_pressure:
+          type: [integer, 'null']
+          format: int32
+          description: Systolic blood pressure in mmHg.
+        diastolic_blood_pressure:
+          type: [integer, 'null']
+          format: int32
+          description: Diastolic blood pressure in mmHg.
+        acei_or_arb_prescribed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - contraindicated
+            - ""
+          description: "ACE inhibitor or ARB (RAAS blockade) status: yes, no, or contraindicated."
+        sglt2i_prescribed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - not-indicated
+            - ""
+          description: "SGLT2 inhibitor status: yes, no, or not-indicated."
+        statin_prescribed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - declined
+            - ""
+          description: "Statin (cardiovascular risk) status: yes, no, or declined."
+        nephrotoxic_drug_present:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether a nephrotoxic drug (e.g. NSAID, certain antibiotics) is present (yes/no).
+        nephrotoxic_dose_adjusted:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - not-applicable
+            - ""
+          description: "Whether any nephrotoxic drug was dose-adjusted or held: yes, no, or not-applicable."
+        medication_review_completed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether a structured medication review was documented (yes/no).
+        hba1c:
+          type: [number, 'null']
+          format: double
+          description: HbA1c in mmol/mol (glycaemic control).
+        potassium:
+          type: [number, 'null']
+          format: double
+          description: Serum potassium in mmol/L (hyperkalaemia check).
+        bicarbonate:
+          type: [number, 'null']
+          format: double
+          description: Serum bicarbonate in mmol/L (acidosis check).
+        calcium:
+          type: [number, 'null']
+          format: double
+          description: Serum calcium in mmol/L (CKD-MBD).
+        phosphate:
+          type: [number, 'null']
+          format: double
+          description: Serum phosphate in mmol/L (CKD-MBD).
+        pth:
+          type: [number, 'null']
+          format: double
+          description: Parathyroid hormone in pmol/L (CKD-MBD).
+        haemoglobin:
+          type: [number, 'null']
+          format: double
+          description: Haemoglobin in g/L (anaemia of CKD check).
+        referral_decision:
+          type: string
+          enum:
+            - none
+            - monitor
+            - refer-nephrology
+            - already-under-nephrology
+            - ""
+          description: "Referral decision: none, monitor, refer-nephrology, or already-under-nephrology."
+        clinical_note:
+          type: string
+          description: Optional free-text clinical note or narrative shown in the summary.

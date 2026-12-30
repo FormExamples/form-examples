@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/DiabetesRule"
+              $ref: "#/components/schemas/DiabetesRuleCreate"
       responses:
         "200":
           description: The newly created DiabetesRule
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/DiabetesRule"
+              $ref: "#/components/schemas/DiabetesRulePatch"
       responses:
         "200":
           description: The updated DiabetesRule
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/DiabetesRule"
+              $ref: "#/components/schemas/DiabetesRuleCreate"
       responses:
         "200":
           description: The updated DiabetesRule
@@ -334,3 +334,48 @@ components:
         - description
         - concern_level
       description: Reference catalogue of all 22 diabetes assessment rules (DM-001 to DM-022). Seeded at deployment.
+    DiabetesRuleCreate:
+      type: object
+      description: Writable fields to create or replace a DiabetesRule (server-managed id, created_at, and updated_at omitted).
+      properties:
+        code:
+          type: string
+          description: Human-readable rule code (e.g. DM-001). UNIQUE stable identifier used by application code and audit records.
+        category:
+          type: string
+          description: Clinical category the rule evaluates (e.g. Glycaemic Control, Foot, Renal).
+        description:
+          type: string
+          description: Human-readable description of what the rule detects.
+        concern_level:
+          type: string
+          enum:
+            - high
+            - medium
+            - low
+          description: "Clinical concern level when rule fires: high, medium, or low."
+      required:
+        - code
+        - category
+        - description
+        - concern_level
+    DiabetesRulePatch:
+      type: object
+      description: Partial merge-patch fields for a DiabetesRule (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        code:
+          type: string
+          description: Human-readable rule code (e.g. DM-001). UNIQUE stable identifier used by application code and audit records.
+        category:
+          type: string
+          description: Clinical category the rule evaluates (e.g. Glycaemic Control, Foot, Renal).
+        description:
+          type: string
+          description: Human-readable description of what the rule detects.
+        concern_level:
+          type: string
+          enum:
+            - high
+            - medium
+            - low
+          description: "Clinical concern level when rule fires: high, medium, or low."

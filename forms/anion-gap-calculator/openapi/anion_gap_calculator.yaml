@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AnionGapCalculator"
+              $ref: "#/components/schemas/AnionGapCalculatorCreate"
       responses:
         "200":
           description: The newly created AnionGapCalculator
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AnionGapCalculator"
+              $ref: "#/components/schemas/AnionGapCalculatorPatch"
       responses:
         "200":
           description: The updated AnionGapCalculator
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AnionGapCalculator"
+              $ref: "#/components/schemas/AnionGapCalculatorCreate"
       responses:
         "200":
           description: The updated AnionGapCalculator
@@ -412,3 +412,199 @@ components:
         - sex
         - include_potassium
       description: "Main anion-gap calculation record: context and identification, plus the electrolyte-panel inputs (sodium, chloride, bicarbonate, optional potassium) and the optional albumin used for the correction."
+    AnionGapCalculatorCreate:
+      type: object
+      description: Writable fields to create or replace a AnionGapCalculator (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient this calculation is for (restricted delete).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the clinician who recorded the calculation (optional, restricted delete).
+        clinician_name:
+          type: string
+          maxLength: 255
+          description: Assessing clinician name as recorded on the form.
+        clinician_role:
+          type: string
+          enum:
+            - doctor
+            - nurse
+            - scientist
+            - pharmacist
+            - other
+            - ""
+          description: "Assessing clinician role: doctor, nurse, scientist, pharmacist, or other."
+        calculated_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time the calculation was performed.
+        care_setting:
+          type: string
+          enum:
+            - emergency-department
+            - ward
+            - intensive-care
+            - laboratory
+            - other
+            - ""
+          description: "Care setting: emergency-department, ward, intensive-care, laboratory, or other."
+        clinical_context:
+          type: string
+          description: Free-text indication or clinical context for the calculation.
+        patient_identifier:
+          type: string
+          maxLength: 100
+          description: Local patient identifier as recorded on the form.
+        age_band:
+          type: string
+          enum:
+            - 18-39
+            - 40-64
+            - 65-74
+            - 75-84
+            - 85-plus
+            - ""
+          description: "Adult age band: 18-39, 40-64, 65-74, 75-84, or 85-plus."
+        sex:
+          type: string
+          enum:
+            - female
+            - male
+            - intersex
+            - unknown
+            - ""
+          description: "Patient sex recorded for clinical purposes: female, male, intersex, or unknown."
+        sodium_mmol_l:
+          type: [number, 'null']
+          format: double
+          description: Serum sodium in mmol/L; required input (null when unanswered).
+        potassium_mmol_l:
+          type: [number, 'null']
+          format: double
+          description: Serum potassium in mmol/L; optional input that selects the potassium-inclusive formula and reference range (null when unanswered).
+        chloride_mmol_l:
+          type: [number, 'null']
+          format: double
+          description: Serum chloride in mmol/L; required input (null when unanswered).
+        bicarbonate_mmol_l:
+          type: [number, 'null']
+          format: double
+          description: Serum bicarbonate (HCO3-) in mmol/L; required input (null when unanswered).
+        albumin_g_l:
+          type: [number, 'null']
+          format: double
+          description: Serum albumin in g/L; optional input that enables the albumin correction (null when unanswered).
+        include_potassium:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether potassium is included in the anion-gap formula: yes or no."
+      required:
+        - patient_id
+        - clinician_name
+        - clinician_role
+        - care_setting
+        - clinical_context
+        - patient_identifier
+        - age_band
+        - sex
+        - include_potassium
+    AnionGapCalculatorPatch:
+      type: object
+      description: Partial merge-patch fields for a AnionGapCalculator (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient this calculation is for (restricted delete).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the clinician who recorded the calculation (optional, restricted delete).
+        clinician_name:
+          type: string
+          maxLength: 255
+          description: Assessing clinician name as recorded on the form.
+        clinician_role:
+          type: string
+          enum:
+            - doctor
+            - nurse
+            - scientist
+            - pharmacist
+            - other
+            - ""
+          description: "Assessing clinician role: doctor, nurse, scientist, pharmacist, or other."
+        calculated_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time the calculation was performed.
+        care_setting:
+          type: string
+          enum:
+            - emergency-department
+            - ward
+            - intensive-care
+            - laboratory
+            - other
+            - ""
+          description: "Care setting: emergency-department, ward, intensive-care, laboratory, or other."
+        clinical_context:
+          type: string
+          description: Free-text indication or clinical context for the calculation.
+        patient_identifier:
+          type: string
+          maxLength: 100
+          description: Local patient identifier as recorded on the form.
+        age_band:
+          type: string
+          enum:
+            - 18-39
+            - 40-64
+            - 65-74
+            - 75-84
+            - 85-plus
+            - ""
+          description: "Adult age band: 18-39, 40-64, 65-74, 75-84, or 85-plus."
+        sex:
+          type: string
+          enum:
+            - female
+            - male
+            - intersex
+            - unknown
+            - ""
+          description: "Patient sex recorded for clinical purposes: female, male, intersex, or unknown."
+        sodium_mmol_l:
+          type: [number, 'null']
+          format: double
+          description: Serum sodium in mmol/L; required input (null when unanswered).
+        potassium_mmol_l:
+          type: [number, 'null']
+          format: double
+          description: Serum potassium in mmol/L; optional input that selects the potassium-inclusive formula and reference range (null when unanswered).
+        chloride_mmol_l:
+          type: [number, 'null']
+          format: double
+          description: Serum chloride in mmol/L; required input (null when unanswered).
+        bicarbonate_mmol_l:
+          type: [number, 'null']
+          format: double
+          description: Serum bicarbonate (HCO3-) in mmol/L; required input (null when unanswered).
+        albumin_g_l:
+          type: [number, 'null']
+          format: double
+          description: Serum albumin in g/L; optional input that enables the albumin correction (null when unanswered).
+        include_potassium:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether potassium is included in the anion-gap formula: yes or no."

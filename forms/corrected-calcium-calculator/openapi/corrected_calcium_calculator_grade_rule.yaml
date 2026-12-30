@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CorrectedCalciumCalculatorGradeRule"
+              $ref: "#/components/schemas/CorrectedCalciumCalculatorGradeRuleCreate"
       responses:
         "200":
           description: The newly created CorrectedCalciumCalculatorGradeRule
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CorrectedCalciumCalculatorGradeRule"
+              $ref: "#/components/schemas/CorrectedCalciumCalculatorGradeRulePatch"
       responses:
         "200":
           description: The updated CorrectedCalciumCalculatorGradeRule
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CorrectedCalciumCalculatorGradeRule"
+              $ref: "#/components/schemas/CorrectedCalciumCalculatorGradeRuleCreate"
       responses:
         "200":
           description: The updated CorrectedCalciumCalculatorGradeRule
@@ -353,3 +353,84 @@ components:
         - category
         - description
       description: "Audit trail of every rule that fired during corrected-calcium computation: instrument, band, category, and description."
+    CorrectedCalciumCalculatorGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a CorrectedCalciumCalculatorGradeRule (server-managed id, created_at, and updated_at omitted).
+      properties:
+        corrected_calcium_calculator_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-CLASSIFY-HYPERCALCAEMIA-01).
+        instrument:
+          type: string
+          enum:
+            - correction
+            - classification
+            - severity
+            - composite
+          description: "Instrument the rule belongs to: correction, classification, severity, or composite."
+        band:
+          type: string
+          enum:
+            - hypocalcaemia
+            - normal
+            - hypercalcaemia
+            - unknown
+            - ""
+          description: "Classification band contributed by this rule: hypocalcaemia, normal, or hypercalcaemia. Empty while an answer it needs is missing. Rows stored before 2026-12-23 may hold unknown."
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. reference-range, severity-threshold, missing-input).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+        - corrected_calcium_calculator_grade_id
+        - rule_id
+        - instrument
+        - band
+        - category
+        - description
+    CorrectedCalciumCalculatorGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a CorrectedCalciumCalculatorGradeRule (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        corrected_calcium_calculator_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-CLASSIFY-HYPERCALCAEMIA-01).
+        instrument:
+          type: string
+          enum:
+            - correction
+            - classification
+            - severity
+            - composite
+          description: "Instrument the rule belongs to: correction, classification, severity, or composite."
+        band:
+          type: string
+          enum:
+            - hypocalcaemia
+            - normal
+            - hypercalcaemia
+            - unknown
+            - ""
+          description: "Classification band contributed by this rule: hypocalcaemia, normal, or hypercalcaemia. Empty while an answer it needs is missing. Rows stored before 2026-12-23 may hold unknown."
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. reference-range, severity-threshold, missing-input).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.

@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/EyePrescription"
+              $ref: "#/components/schemas/EyePrescriptionCreate"
       responses:
         "200":
           description: The newly created EyePrescription
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/EyePrescription"
+              $ref: "#/components/schemas/EyePrescriptionPatch"
       responses:
         "200":
           description: The updated EyePrescription
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/EyePrescription"
+              $ref: "#/components/schemas/EyePrescriptionCreate"
       responses:
         "200":
           description: The updated EyePrescription
@@ -380,3 +380,135 @@ components:
         - prior_prescription_on_file
         - notes
       description: Spectacle prescription header; one row per issued prescription.
+    EyePrescriptionCreate:
+      type: object
+      description: Writable fields to create or replace a EyePrescription (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient table.
+        prescriber_id:
+          type: string
+          format: uuid
+          description: Foreign key to the prescriber table.
+        status:
+          type: string
+          enum:
+            - draft
+            - active
+            - cancelled
+            - superseded
+            - expired
+            - entered-in-error
+          description: "Prescription lifecycle status: draft, active, cancelled, superseded, expired, entered-in-error."
+        examination_date:
+          type: string
+          format: date
+          description: Date the sight test was performed.
+        examination_time:
+          type: [string, 'null']
+          format: time
+          description: Time of day the sight test was performed.
+        issue_date:
+          type: string
+          format: date
+          description: Date the prescription was issued (usually same day as examination).
+        expiry_date:
+          type: string
+          format: date
+          description: Date the prescription expires (default issue + 2 years; 1 year if age < 16 or >= 70).
+        reason_for_sight_test:
+          type: string
+          enum:
+            - routine
+            - symptoms
+            - follow-up
+            - pre-employment
+            - driving-licence
+            - after-pathology
+            - second-opinion
+            - other
+            - ""
+          description: "Reason for the sight test: routine, symptoms, follow-up, pre-employment, driving-licence, after-pathology, second-opinion, other."
+        prior_prescription_on_file:
+          type: boolean
+          description: Whether a prior prescription is on file for this patient (used to detect significant change).
+        prior_prescription_date:
+          type: [string, 'null']
+          format: date
+          description: Date of the prior prescription, if any.
+        notes:
+          type: string
+          description: Free-text prescriber notes.
+      required:
+        - patient_id
+        - prescriber_id
+        - status
+        - examination_date
+        - issue_date
+        - expiry_date
+        - reason_for_sight_test
+        - prior_prescription_on_file
+        - notes
+    EyePrescriptionPatch:
+      type: object
+      description: Partial merge-patch fields for a EyePrescription (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient table.
+        prescriber_id:
+          type: string
+          format: uuid
+          description: Foreign key to the prescriber table.
+        status:
+          type: string
+          enum:
+            - draft
+            - active
+            - cancelled
+            - superseded
+            - expired
+            - entered-in-error
+          description: "Prescription lifecycle status: draft, active, cancelled, superseded, expired, entered-in-error."
+        examination_date:
+          type: string
+          format: date
+          description: Date the sight test was performed.
+        examination_time:
+          type: [string, 'null']
+          format: time
+          description: Time of day the sight test was performed.
+        issue_date:
+          type: string
+          format: date
+          description: Date the prescription was issued (usually same day as examination).
+        expiry_date:
+          type: string
+          format: date
+          description: Date the prescription expires (default issue + 2 years; 1 year if age < 16 or >= 70).
+        reason_for_sight_test:
+          type: string
+          enum:
+            - routine
+            - symptoms
+            - follow-up
+            - pre-employment
+            - driving-licence
+            - after-pathology
+            - second-opinion
+            - other
+            - ""
+          description: "Reason for the sight test: routine, symptoms, follow-up, pre-employment, driving-licence, after-pathology, second-opinion, other."
+        prior_prescription_on_file:
+          type: boolean
+          description: Whether a prior prescription is on file for this patient (used to detect significant change).
+        prior_prescription_date:
+          type: [string, 'null']
+          format: date
+          description: Date of the prior prescription, if any.
+        notes:
+          type: string
+          description: Free-text prescriber notes.

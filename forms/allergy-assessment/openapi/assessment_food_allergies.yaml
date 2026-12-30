@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentFoodAllergies"
+              $ref: "#/components/schemas/AssessmentFoodAllergiesCreate"
       responses:
         "200":
           description: The newly created AssessmentFoodAllergies
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentFoodAllergies"
+              $ref: "#/components/schemas/AssessmentFoodAllergiesPatch"
       responses:
         "200":
           description: The updated AssessmentFoodAllergies
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentFoodAllergies"
+              $ref: "#/components/schemas/AssessmentFoodAllergiesCreate"
       responses:
         "200":
           description: The updated AssessmentFoodAllergies
@@ -349,3 +349,77 @@ components:
         - oral_allergy_syndrome
         - dietary_restrictions
       description: Food allergies section header including IgE classification. One-to-one child of assessment.
+    AssessmentFoodAllergiesCreate:
+      type: object
+      description: Writable fields to create or replace a AssessmentFoodAllergies (server-managed id, created_at, and updated_at omitted).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        has_food_allergies:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Has food allergies. One of: yes, no."
+        ige_type:
+          type: string
+          enum:
+            - IgE-mediated
+            - non-IgE-mediated
+            - mixed
+            - unknown
+            - ""
+          description: "Ige type. One of: IgE-mediated, non-IgE-mediated, mixed, unknown."
+        oral_allergy_syndrome:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Oral allergy syndrome. One of: yes, no."
+        dietary_restrictions:
+          type: string
+          description: Dietary restrictions.
+      required:
+        - assessment_id
+        - has_food_allergies
+        - ige_type
+        - oral_allergy_syndrome
+        - dietary_restrictions
+    AssessmentFoodAllergiesPatch:
+      type: object
+      description: Partial merge-patch fields for a AssessmentFoodAllergies (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        has_food_allergies:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Has food allergies. One of: yes, no."
+        ige_type:
+          type: string
+          enum:
+            - IgE-mediated
+            - non-IgE-mediated
+            - mixed
+            - unknown
+            - ""
+          description: "Ige type. One of: IgE-mediated, non-IgE-mediated, mixed, unknown."
+        oral_allergy_syndrome:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Oral allergy syndrome. One of: yes, no."
+        dietary_restrictions:
+          type: string
+          description: Dietary restrictions.

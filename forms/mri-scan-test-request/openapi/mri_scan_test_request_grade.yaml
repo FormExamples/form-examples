@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MriScanTestRequestGrade"
+              $ref: "#/components/schemas/MriScanTestRequestGradeCreate"
       responses:
         "200":
           description: The newly created MriScanTestRequestGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MriScanTestRequestGrade"
+              $ref: "#/components/schemas/MriScanTestRequestGradePatch"
       responses:
         "200":
           description: The updated MriScanTestRequestGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MriScanTestRequestGrade"
+              $ref: "#/components/schemas/MriScanTestRequestGradeCreate"
       responses:
         "200":
           description: The updated MriScanTestRequestGrade
@@ -393,3 +393,161 @@ components:
         - clinician_notes
         - graded_at
       description: "Computed four-axis grading result: appropriateness (ACR 1-9), MRI safety, request completeness, and triage priority."
+    MriScanTestRequestGradeCreate:
+      type: object
+      description: Writable fields to create or replace a MriScanTestRequestGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        mri_scan_test_request_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent request (unique, 1:1).
+        appropriateness_score:
+          type: [integer, 'null']
+          format: int32
+          description: ACR Appropriateness Criteria score (1-9).
+        appropriateness_band:
+          type: string
+          enum:
+            - usually-appropriate
+            - may-be-appropriate
+            - usually-not-appropriate
+            - ""
+          description: "Appropriateness band: usually-appropriate (7-9), may-be-appropriate (4-6), usually-not-appropriate (1-3)."
+        mri_safety_band:
+          type: string
+          enum:
+            - cleared
+            - conditional
+            - needs-mri-physics-review
+            - contraindicated
+            - ""
+          description: "MRI safety band: cleared, conditional, needs-mri-physics-review, contraindicated."
+        contrast_renal_flag:
+          type: string
+          enum:
+            - none
+            - caution
+            - contraindicated
+            - unknown
+            - ""
+          description: "Gadolinium-versus-eGFR / NSF risk: none, caution (eGFR 30-60), contraindicated (eGFR < 30), unknown."
+        completeness_percent:
+          type: [integer, 'null']
+          format: int32
+          description: Request completeness as a percentage of mandatory fields (0-100).
+        triage_tier:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - emergency
+            - ""
+          description: "Assigned triage tier: routine, urgent, emergency."
+        target_timeframe:
+          type: string
+          maxLength: 50
+          description: Target timeframe for the scan implied by the triage tier.
+        recommendation:
+          type: string
+          enum:
+            - accept
+            - query-referrer
+            - redirect
+            - reject
+            - ""
+          description: "Vetting recommendation: accept, query-referrer, redirect, reject."
+        clinician_notes:
+          type: string
+          description: Free-text vetting notes.
+        signed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp of vetting clinician electronic signature.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
+      required:
+        - mri_scan_test_request_id
+        - appropriateness_band
+        - mri_safety_band
+        - contrast_renal_flag
+        - triage_tier
+        - target_timeframe
+        - recommendation
+        - clinician_notes
+        - graded_at
+    MriScanTestRequestGradePatch:
+      type: object
+      description: Partial merge-patch fields for a MriScanTestRequestGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        mri_scan_test_request_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent request (unique, 1:1).
+        appropriateness_score:
+          type: [integer, 'null']
+          format: int32
+          description: ACR Appropriateness Criteria score (1-9).
+        appropriateness_band:
+          type: string
+          enum:
+            - usually-appropriate
+            - may-be-appropriate
+            - usually-not-appropriate
+            - ""
+          description: "Appropriateness band: usually-appropriate (7-9), may-be-appropriate (4-6), usually-not-appropriate (1-3)."
+        mri_safety_band:
+          type: string
+          enum:
+            - cleared
+            - conditional
+            - needs-mri-physics-review
+            - contraindicated
+            - ""
+          description: "MRI safety band: cleared, conditional, needs-mri-physics-review, contraindicated."
+        contrast_renal_flag:
+          type: string
+          enum:
+            - none
+            - caution
+            - contraindicated
+            - unknown
+            - ""
+          description: "Gadolinium-versus-eGFR / NSF risk: none, caution (eGFR 30-60), contraindicated (eGFR < 30), unknown."
+        completeness_percent:
+          type: [integer, 'null']
+          format: int32
+          description: Request completeness as a percentage of mandatory fields (0-100).
+        triage_tier:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - emergency
+            - ""
+          description: "Assigned triage tier: routine, urgent, emergency."
+        target_timeframe:
+          type: string
+          maxLength: 50
+          description: Target timeframe for the scan implied by the triage tier.
+        recommendation:
+          type: string
+          enum:
+            - accept
+            - query-referrer
+            - redirect
+            - reject
+            - ""
+          description: "Vetting recommendation: accept, query-referrer, redirect, reject."
+        clinician_notes:
+          type: string
+          description: Free-text vetting notes.
+        signed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp of vetting clinician electronic signature.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.

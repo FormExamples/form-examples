@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/WaterlowPressureUlcerRiskAssessmentGrade"
+              $ref: "#/components/schemas/WaterlowPressureUlcerRiskAssessmentGradeCreate"
       responses:
         "200":
           description: The newly created WaterlowPressureUlcerRiskAssessmentGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/WaterlowPressureUlcerRiskAssessmentGrade"
+              $ref: "#/components/schemas/WaterlowPressureUlcerRiskAssessmentGradePatch"
       responses:
         "200":
           description: The updated WaterlowPressureUlcerRiskAssessmentGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/WaterlowPressureUlcerRiskAssessmentGrade"
+              $ref: "#/components/schemas/WaterlowPressureUlcerRiskAssessmentGradeCreate"
       responses:
         "200":
           description: The updated WaterlowPressureUlcerRiskAssessmentGrade
@@ -386,3 +386,152 @@ components:
         - prevention_actions
         - graded_at
       description: "Computed Waterlow grading result: per-category points, summed Waterlow total, derived risk band, and recommended prevention actions."
+    WaterlowPressureUlcerRiskAssessmentGradeCreate:
+      type: object
+      description: Writable fields to create or replace a WaterlowPressureUlcerRiskAssessmentGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        waterlow_pressure_ulcer_risk_assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        build_points:
+          type: [integer, 'null']
+          format: int32
+          description: Points contributed by the build / weight for height category.
+        skin_points:
+          type: [integer, 'null']
+          format: int32
+          description: Points contributed by the skin type category.
+        sex_points:
+          type: [integer, 'null']
+          format: int32
+          description: Points contributed by the sex sub-category of the sex-and-age category.
+        age_points:
+          type: [integer, 'null']
+          format: int32
+          description: Points contributed by the age sub-category of the sex-and-age category.
+        continence_points:
+          type: [integer, 'null']
+          format: int32
+          description: Points contributed by the continence category.
+        mobility_points:
+          type: [integer, 'null']
+          format: int32
+          description: Points contributed by the mobility category.
+        nutrition_points:
+          type: [integer, 'null']
+          format: int32
+          description: Points contributed by malnutrition screening.
+        tissue_malnutrition_points:
+          type: [integer, 'null']
+          format: int32
+          description: Points contributed by the tissue malnutrition special-risk group.
+        neurological_deficit_points:
+          type: [integer, 'null']
+          format: int32
+          description: Points contributed by the neurological deficit special-risk group.
+        major_surgery_trauma_points:
+          type: [integer, 'null']
+          format: int32
+          description: Points contributed by the major surgery or trauma special-risk group.
+        medication_points:
+          type: [integer, 'null']
+          format: int32
+          description: Points contributed by the medication special-risk group.
+        total_score:
+          type: [integer, 'null']
+          format: int32
+          description: Summed Waterlow score across all core categories and special-risk groups (higher means higher risk).
+        risk_band:
+          type: string
+          enum:
+            - low
+            - at-risk
+            - high
+            - very-high
+            - ""
+          description: "Derived risk band: low (< 10), at-risk (10-14), high (15-19), or very-high (>= 20). Empty while an answer it needs is missing."
+        prevention_actions:
+          type: string
+          description: Recommended prevention actions (support surface, repositioning, skin care) for the derived band.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+      required:
+        - waterlow_pressure_ulcer_risk_assessment_id
+        - risk_band
+        - prevention_actions
+        - graded_at
+    WaterlowPressureUlcerRiskAssessmentGradePatch:
+      type: object
+      description: Partial merge-patch fields for a WaterlowPressureUlcerRiskAssessmentGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        waterlow_pressure_ulcer_risk_assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        build_points:
+          type: [integer, 'null']
+          format: int32
+          description: Points contributed by the build / weight for height category.
+        skin_points:
+          type: [integer, 'null']
+          format: int32
+          description: Points contributed by the skin type category.
+        sex_points:
+          type: [integer, 'null']
+          format: int32
+          description: Points contributed by the sex sub-category of the sex-and-age category.
+        age_points:
+          type: [integer, 'null']
+          format: int32
+          description: Points contributed by the age sub-category of the sex-and-age category.
+        continence_points:
+          type: [integer, 'null']
+          format: int32
+          description: Points contributed by the continence category.
+        mobility_points:
+          type: [integer, 'null']
+          format: int32
+          description: Points contributed by the mobility category.
+        nutrition_points:
+          type: [integer, 'null']
+          format: int32
+          description: Points contributed by malnutrition screening.
+        tissue_malnutrition_points:
+          type: [integer, 'null']
+          format: int32
+          description: Points contributed by the tissue malnutrition special-risk group.
+        neurological_deficit_points:
+          type: [integer, 'null']
+          format: int32
+          description: Points contributed by the neurological deficit special-risk group.
+        major_surgery_trauma_points:
+          type: [integer, 'null']
+          format: int32
+          description: Points contributed by the major surgery or trauma special-risk group.
+        medication_points:
+          type: [integer, 'null']
+          format: int32
+          description: Points contributed by the medication special-risk group.
+        total_score:
+          type: [integer, 'null']
+          format: int32
+          description: Summed Waterlow score across all core categories and special-risk groups (higher means higher risk).
+        risk_band:
+          type: string
+          enum:
+            - low
+            - at-risk
+            - high
+            - very-high
+            - ""
+          description: "Derived risk band: low (< 10), at-risk (10-14), high (15-19), or very-high (>= 20). Empty while an answer it needs is missing."
+        prevention_actions:
+          type: string
+          description: Recommended prevention actions (support surface, repositioning, skin care) for the derived band.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.

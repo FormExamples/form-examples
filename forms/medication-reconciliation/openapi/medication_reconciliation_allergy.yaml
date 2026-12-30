@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicationReconciliationAllergy"
+              $ref: "#/components/schemas/MedicationReconciliationAllergyCreate"
       responses:
         "200":
           description: The newly created MedicationReconciliationAllergy
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicationReconciliationAllergy"
+              $ref: "#/components/schemas/MedicationReconciliationAllergyPatch"
       responses:
         "200":
           description: The updated MedicationReconciliationAllergy
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicationReconciliationAllergy"
+              $ref: "#/components/schemas/MedicationReconciliationAllergyCreate"
       responses:
         "200":
           description: The updated MedicationReconciliationAllergy
@@ -343,3 +343,66 @@ components:
         - reaction_type
         - severity
       description: Drug allergies and adverse reactions recorded for the patient, cascading from the parent reconciliation.
+    MedicationReconciliationAllergyCreate:
+      type: object
+      description: Writable fields to create or replace a MedicationReconciliationAllergy (server-managed id, created_at, and updated_at omitted).
+      properties:
+        medication_reconciliation_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent medication reconciliation.
+        substance:
+          type: string
+          description: Drug or drug class the patient reacts to.
+        reaction_type:
+          type: string
+          enum:
+            - allergy
+            - intolerance
+            - adverse-effect
+            - unknown
+            - ""
+          description: "Reaction type: allergy, intolerance, adverse-effect, or unknown."
+        severity:
+          type: string
+          enum:
+            - mild
+            - moderate
+            - severe
+            - anaphylaxis
+            - ""
+          description: "Reaction severity: mild, moderate, severe, or anaphylaxis."
+      required:
+        - medication_reconciliation_id
+        - substance
+        - reaction_type
+        - severity
+    MedicationReconciliationAllergyPatch:
+      type: object
+      description: Partial merge-patch fields for a MedicationReconciliationAllergy (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        medication_reconciliation_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent medication reconciliation.
+        substance:
+          type: string
+          description: Drug or drug class the patient reacts to.
+        reaction_type:
+          type: string
+          enum:
+            - allergy
+            - intolerance
+            - adverse-effect
+            - unknown
+            - ""
+          description: "Reaction type: allergy, intolerance, adverse-effect, or unknown."
+        severity:
+          type: string
+          enum:
+            - mild
+            - moderate
+            - severe
+            - anaphylaxis
+            - ""
+          description: "Reaction severity: mild, moderate, severe, or anaphylaxis."

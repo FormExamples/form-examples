@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Occupant"
+              $ref: "#/components/schemas/OccupantCreate"
       responses:
         "200":
           description: The newly created Occupant
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Occupant"
+              $ref: "#/components/schemas/OccupantPatch"
       responses:
         "200":
           description: The updated Occupant
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Occupant"
+              $ref: "#/components/schemas/OccupantCreate"
       responses:
         "200":
           description: The updated Occupant
@@ -351,3 +351,82 @@ components:
         - status
         - evidence_held
       description: One person on the occupant roster of a Council Tax discount application, other than the applicant, with their status and whether evidence is held.
+    OccupantCreate:
+      type: object
+      description: Writable fields to create or replace a Occupant (server-managed id, created_at, and updated_at omitted).
+      properties:
+        united_kingdom_council_tax_discount_application_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent application.
+        name:
+          type: string
+          maxLength: 255
+          description: Full name of the occupant.
+        birth_date:
+          type: [string, 'null']
+          format: date
+          description: Date of birth of the occupant.
+        status:
+          type: string
+          enum:
+            - counted-adult
+            - full-time-student
+            - severely-mentally-impaired
+            - under-18
+            - apprentice
+            - education-18-19
+            - live-in-carer
+            - care-leaver
+            - other-disregarded
+            - ""
+          description: "Status of the occupant: counted-adult or a disregarded status."
+        evidence_held:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether evidence of the occupant's status is held (yes/no).
+      required:
+        - united_kingdom_council_tax_discount_application_id
+        - name
+        - status
+        - evidence_held
+    OccupantPatch:
+      type: object
+      description: Partial merge-patch fields for a Occupant (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        united_kingdom_council_tax_discount_application_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent application.
+        name:
+          type: string
+          maxLength: 255
+          description: Full name of the occupant.
+        birth_date:
+          type: [string, 'null']
+          format: date
+          description: Date of birth of the occupant.
+        status:
+          type: string
+          enum:
+            - counted-adult
+            - full-time-student
+            - severely-mentally-impaired
+            - under-18
+            - apprentice
+            - education-18-19
+            - live-in-carer
+            - care-leaver
+            - other-disregarded
+            - ""
+          description: "Status of the occupant: counted-adult or a disregarded status."
+        evidence_held:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether evidence of the occupant's status is held (yes/no).

@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/VisitInformation"
+              $ref: "#/components/schemas/VisitInformationCreate"
       responses:
         "200":
           description: The newly created VisitInformation
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/VisitInformation"
+              $ref: "#/components/schemas/VisitInformationPatch"
       responses:
         "200":
           description: The updated VisitInformation
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/VisitInformation"
+              $ref: "#/components/schemas/VisitInformationCreate"
       responses:
         "200":
           description: The updated VisitInformation
@@ -355,3 +355,88 @@ components:
         - reason_for_visit
         - first_visit
       description: 1:1 with encounter_satisfaction. Details about the healthcare visit being rated.
+    VisitInformationCreate:
+      type: object
+      description: Writable fields to create or replace a VisitInformation (server-managed id, created_at, and updated_at omitted).
+      properties:
+        encounter_satisfaction_id:
+          type: string
+          format: uuid
+          description: FK to encounter_satisfaction (UNIQUE = 1:1 relationship).
+        visit_date:
+          type: [string, 'null']
+          format: date
+          description: Date of the healthcare visit. NULL if not recorded.
+        department:
+          type: string
+          description: Department or clinic name.
+        provider_name:
+          type: string
+          description: Name of the healthcare provider.
+        visit_type:
+          type: string
+          enum:
+            - routine-checkup
+            - follow-up
+            - urgent-care
+            - specialist-referral
+            - procedure
+            - other
+            - ""
+          description: "Type of visit: routine-checkup, follow-up, urgent-care, specialist-referral, procedure, other, or empty string."
+        reason_for_visit:
+          type: string
+          description: Free-text description of the reason for the visit.
+        first_visit:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether this was the patients first visit to this provider: yes, no, or empty string."
+      required:
+        - encounter_satisfaction_id
+        - department
+        - provider_name
+        - visit_type
+        - reason_for_visit
+        - first_visit
+    VisitInformationPatch:
+      type: object
+      description: Partial merge-patch fields for a VisitInformation (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        encounter_satisfaction_id:
+          type: string
+          format: uuid
+          description: FK to encounter_satisfaction (UNIQUE = 1:1 relationship).
+        visit_date:
+          type: [string, 'null']
+          format: date
+          description: Date of the healthcare visit. NULL if not recorded.
+        department:
+          type: string
+          description: Department or clinic name.
+        provider_name:
+          type: string
+          description: Name of the healthcare provider.
+        visit_type:
+          type: string
+          enum:
+            - routine-checkup
+            - follow-up
+            - urgent-care
+            - specialist-referral
+            - procedure
+            - other
+            - ""
+          description: "Type of visit: routine-checkup, follow-up, urgent-care, specialist-referral, procedure, other, or empty string."
+        reason_for_visit:
+          type: string
+          description: Free-text description of the reason for the visit.
+        first_visit:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether this was the patients first visit to this provider: yes, no, or empty string."

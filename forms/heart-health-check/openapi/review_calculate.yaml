@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ReviewCalculate"
+              $ref: "#/components/schemas/ReviewCalculateCreate"
       responses:
         "200":
           description: The newly created ReviewCalculate
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ReviewCalculate"
+              $ref: "#/components/schemas/ReviewCalculatePatch"
       responses:
         "200":
           description: The updated ReviewCalculate
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ReviewCalculate"
+              $ref: "#/components/schemas/ReviewCalculateCreate"
       responses:
         "200":
           description: The updated ReviewCalculate
@@ -336,3 +336,53 @@ components:
         - clinician_name
         - clinical_notes
       description: Clinician review information and AUDIT alcohol screening score.
+    ReviewCalculateCreate:
+      type: object
+      description: Writable fields to create or replace a ReviewCalculate (server-managed id, created_at, and updated_at omitted).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        clinician_name:
+          type: string
+          maxLength: 255
+          description: Name of the reviewing clinician.
+        review_date:
+          type: [string, 'null']
+          format: date
+          description: Date of the clinical review.
+        clinical_notes:
+          type: string
+          description: Free-text clinical notes from the reviewing clinician.
+        audit_score:
+          type: [integer, 'null']
+          format: int32
+          description: AUDIT (Alcohol Use Disorders Identification Test) score (0-40).
+      required:
+        - assessment_id
+        - clinician_name
+        - clinical_notes
+    ReviewCalculatePatch:
+      type: object
+      description: Partial merge-patch fields for a ReviewCalculate (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        clinician_name:
+          type: string
+          maxLength: 255
+          description: Name of the reviewing clinician.
+        review_date:
+          type: [string, 'null']
+          format: date
+          description: Date of the clinical review.
+        clinical_notes:
+          type: string
+          description: Free-text clinical notes from the reviewing clinician.
+        audit_score:
+          type: [integer, 'null']
+          format: int32
+          description: AUDIT (Alcohol Use Disorders Identification Test) score (0-40).

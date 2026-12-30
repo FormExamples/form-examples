@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/BiopsyTestRequest"
+              $ref: "#/components/schemas/BiopsyTestRequestCreate"
       responses:
         "200":
           description: The newly created BiopsyTestRequest
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/BiopsyTestRequest"
+              $ref: "#/components/schemas/BiopsyTestRequestPatch"
       responses:
         "200":
           description: The updated BiopsyTestRequest
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/BiopsyTestRequest"
+              $ref: "#/components/schemas/BiopsyTestRequestCreate"
       responses:
         "200":
           description: The updated BiopsyTestRequest
@@ -496,3 +496,352 @@ components:
         - requester_contact
         - notes
       description: Tissue biopsy procedure / pathology request (referral). Captures the requested procedure (site, method, laterality), the clinical indication and question, lesion description, bleeding / coagulation status, and triage urgency.
+    BiopsyTestRequestCreate:
+      type: object
+      description: Writable fields to create or replace a BiopsyTestRequest (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - vetted
+            - scheduled
+            - rejected
+            - ""
+          description: "Request lifecycle status: draft, submitted, vetted, scheduled, rejected."
+        site_name:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+            - outpatient
+            - inpatient
+            - community
+            - emergency
+            - ""
+          description: "Care setting: outpatient, inpatient, community, emergency."
+        referral_date:
+          type: [string, 'null']
+          format: date
+          description: Date the referral was made.
+        requested_by_date:
+          type: [string, 'null']
+          format: date
+          description: Date by which the biopsy is requested to be performed.
+        biopsy_site:
+          type: string
+          enum:
+            - skin
+            - breast
+            - lymph-node
+            - liver
+            - kidney
+            - prostate
+            - lung
+            - bone-marrow
+            - gi-tract
+            - thyroid
+            - soft-tissue
+            - other
+            - ""
+          description: "Anatomical biopsy site: skin, breast, lymph-node, liver, kidney, prostate, lung, bone-marrow, gi-tract, thyroid, soft-tissue, other."
+        biopsy_method:
+          type: string
+          enum:
+            - punch
+            - excision
+            - incision
+            - core-needle
+            - fine-needle-aspiration
+            - image-guided
+            - endoscopic
+            - other
+            - ""
+          description: "Biopsy method / technique: punch, excision, incision, core-needle, fine-needle-aspiration, image-guided, endoscopic, other."
+        laterality:
+          type: string
+          enum:
+            - left
+            - right
+            - bilateral
+            - not-applicable
+            - ""
+          description: "Laterality of the target: left, right, bilateral, not-applicable."
+        primary_indication:
+          type: string
+          enum:
+            - suspected-malignancy
+            - cancer-staging
+            - suspected-infection
+            - inflammatory-disease
+            - transplant-monitoring
+            - lymphadenopathy
+            - characterise-lesion
+            - other
+            - ""
+          description: Primary clinical indication, used for appropriateness scoring.
+        clinical_question:
+          type: string
+          maxLength: 1000
+          description: Specific clinical question the biopsy should answer (highest-value field).
+        relevant_history:
+          type: string
+          maxLength: 1000
+          description: Relevant medical, surgical, and oncological history.
+        lesion_description:
+          type: string
+          maxLength: 1000
+          description: Description of the target lesion (size, location, imaging correlate).
+        imaging_guidance_required:
+          type: boolean
+          description: Whether image guidance (ultrasound / CT / MRI) is required to target the lesion.
+        taking_anticoagulant:
+          type: boolean
+          description: Whether the patient is taking an anticoagulant (e.g. warfarin, DOAC).
+        anticoagulant_agent:
+          type: string
+          maxLength: 255
+          description: Name of the anticoagulant agent, if any.
+        taking_antiplatelet:
+          type: boolean
+          description: Whether the patient is taking an antiplatelet agent (e.g. clopidogrel).
+        antiplatelet_agent:
+          type: string
+          maxLength: 255
+          description: Name of the antiplatelet agent, if any.
+        inr:
+          type: [number, 'null']
+          format: double
+          description: International normalised ratio (INR), affecting bleeding-risk stratification.
+        platelet_count:
+          type: [number, 'null']
+          format: double
+          description: Platelet count (x10^9/L), affecting bleeding-risk stratification.
+        bleeding_disorder:
+          type: boolean
+          description: Whether the patient has a known bleeding disorder / coagulopathy.
+        immunosuppressed:
+          type: boolean
+          description: Whether the patient is immunosuppressed.
+        screen_complete:
+          type: boolean
+          description: Every question behind the bleeding-risk band was asked; unticked ones do not apply.
+        urgency:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - two-week-wait
+            - emergency
+            - ""
+          description: "Requested triage urgency: routine, urgent, two-week-wait, emergency."
+        supervising_consultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requester_contact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.
+      required:
+        - patient_id
+        - clinician_id
+        - status
+        - site_name
+        - setting
+        - biopsy_site
+        - biopsy_method
+        - laterality
+        - primary_indication
+        - clinical_question
+        - relevant_history
+        - lesion_description
+        - imaging_guidance_required
+        - taking_anticoagulant
+        - anticoagulant_agent
+        - taking_antiplatelet
+        - antiplatelet_agent
+        - bleeding_disorder
+        - immunosuppressed
+        - screen_complete
+        - urgency
+        - supervising_consultant
+        - requester_contact
+        - notes
+    BiopsyTestRequestPatch:
+      type: object
+      description: Partial merge-patch fields for a BiopsyTestRequest (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - vetted
+            - scheduled
+            - rejected
+            - ""
+          description: "Request lifecycle status: draft, submitted, vetted, scheduled, rejected."
+        site_name:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+            - outpatient
+            - inpatient
+            - community
+            - emergency
+            - ""
+          description: "Care setting: outpatient, inpatient, community, emergency."
+        referral_date:
+          type: [string, 'null']
+          format: date
+          description: Date the referral was made.
+        requested_by_date:
+          type: [string, 'null']
+          format: date
+          description: Date by which the biopsy is requested to be performed.
+        biopsy_site:
+          type: string
+          enum:
+            - skin
+            - breast
+            - lymph-node
+            - liver
+            - kidney
+            - prostate
+            - lung
+            - bone-marrow
+            - gi-tract
+            - thyroid
+            - soft-tissue
+            - other
+            - ""
+          description: "Anatomical biopsy site: skin, breast, lymph-node, liver, kidney, prostate, lung, bone-marrow, gi-tract, thyroid, soft-tissue, other."
+        biopsy_method:
+          type: string
+          enum:
+            - punch
+            - excision
+            - incision
+            - core-needle
+            - fine-needle-aspiration
+            - image-guided
+            - endoscopic
+            - other
+            - ""
+          description: "Biopsy method / technique: punch, excision, incision, core-needle, fine-needle-aspiration, image-guided, endoscopic, other."
+        laterality:
+          type: string
+          enum:
+            - left
+            - right
+            - bilateral
+            - not-applicable
+            - ""
+          description: "Laterality of the target: left, right, bilateral, not-applicable."
+        primary_indication:
+          type: string
+          enum:
+            - suspected-malignancy
+            - cancer-staging
+            - suspected-infection
+            - inflammatory-disease
+            - transplant-monitoring
+            - lymphadenopathy
+            - characterise-lesion
+            - other
+            - ""
+          description: Primary clinical indication, used for appropriateness scoring.
+        clinical_question:
+          type: string
+          maxLength: 1000
+          description: Specific clinical question the biopsy should answer (highest-value field).
+        relevant_history:
+          type: string
+          maxLength: 1000
+          description: Relevant medical, surgical, and oncological history.
+        lesion_description:
+          type: string
+          maxLength: 1000
+          description: Description of the target lesion (size, location, imaging correlate).
+        imaging_guidance_required:
+          type: boolean
+          description: Whether image guidance (ultrasound / CT / MRI) is required to target the lesion.
+        taking_anticoagulant:
+          type: boolean
+          description: Whether the patient is taking an anticoagulant (e.g. warfarin, DOAC).
+        anticoagulant_agent:
+          type: string
+          maxLength: 255
+          description: Name of the anticoagulant agent, if any.
+        taking_antiplatelet:
+          type: boolean
+          description: Whether the patient is taking an antiplatelet agent (e.g. clopidogrel).
+        antiplatelet_agent:
+          type: string
+          maxLength: 255
+          description: Name of the antiplatelet agent, if any.
+        inr:
+          type: [number, 'null']
+          format: double
+          description: International normalised ratio (INR), affecting bleeding-risk stratification.
+        platelet_count:
+          type: [number, 'null']
+          format: double
+          description: Platelet count (x10^9/L), affecting bleeding-risk stratification.
+        bleeding_disorder:
+          type: boolean
+          description: Whether the patient has a known bleeding disorder / coagulopathy.
+        immunosuppressed:
+          type: boolean
+          description: Whether the patient is immunosuppressed.
+        screen_complete:
+          type: boolean
+          description: Every question behind the bleeding-risk band was asked; unticked ones do not apply.
+        urgency:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - two-week-wait
+            - emergency
+            - ""
+          description: "Requested triage urgency: routine, urgent, two-week-wait, emergency."
+        supervising_consultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requester_contact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.

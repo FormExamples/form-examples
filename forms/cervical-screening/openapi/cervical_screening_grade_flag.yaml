@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CervicalScreeningGradeFlag"
+              $ref: "#/components/schemas/CervicalScreeningGradeFlagCreate"
       responses:
         "200":
           description: The newly created CervicalScreeningGradeFlag
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CervicalScreeningGradeFlag"
+              $ref: "#/components/schemas/CervicalScreeningGradeFlagPatch"
       responses:
         "200":
           description: The updated CervicalScreeningGradeFlag
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CervicalScreeningGradeFlag"
+              $ref: "#/components/schemas/CervicalScreeningGradeFlagCreate"
       responses:
         "200":
           description: The updated CervicalScreeningGradeFlag
@@ -358,3 +358,94 @@ components:
         - description
         - suggested_action
       description: Safety flags that fire independently of the result class, with priority and a suggested action for the sample-taker or screening service.
+    CervicalScreeningGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a CervicalScreeningGradeFlag (server-managed id, created_at, and updated_at omitted).
+      properties:
+        cervical_screening_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flag_id:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-URGENT-COLPOSCOPY-001).
+        category:
+          type: string
+          enum:
+            - urgent-colposcopy
+            - symptomatic-refer-regardless
+            - missing-consent
+            - inadequate-sample
+            - patient-overdue
+            - age-outside-range
+            - incomplete
+            - cytology-outstanding
+            - other
+            - ""
+          description: "Flag category: urgent-colposcopy, symptomatic-refer-regardless, missing-consent, inadequate-sample, patient-overdue, age-outside-range, incomplete, cytology-outstanding, or other."
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Priority: low, medium, high."
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: "Suggested clinical or service action (e.g. \"refer urgently for colposcopy\", \"record informed consent\")."
+      required:
+        - cervical_screening_grade_id
+        - flag_id
+        - category
+        - priority
+        - description
+        - suggested_action
+    CervicalScreeningGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a CervicalScreeningGradeFlag (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        cervical_screening_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flag_id:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-URGENT-COLPOSCOPY-001).
+        category:
+          type: string
+          enum:
+            - urgent-colposcopy
+            - symptomatic-refer-regardless
+            - missing-consent
+            - inadequate-sample
+            - patient-overdue
+            - age-outside-range
+            - incomplete
+            - cytology-outstanding
+            - other
+            - ""
+          description: "Flag category: urgent-colposcopy, symptomatic-refer-regardless, missing-consent, inadequate-sample, patient-overdue, age-outside-range, incomplete, cytology-outstanding, or other."
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Priority: low, medium, high."
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: "Suggested clinical or service action (e.g. \"refer urgently for colposcopy\", \"record informed consent\")."

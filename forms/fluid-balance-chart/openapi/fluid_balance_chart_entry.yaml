@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/FluidBalanceChartEntry"
+              $ref: "#/components/schemas/FluidBalanceChartEntryCreate"
       responses:
         "200":
           description: The newly created FluidBalanceChartEntry
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/FluidBalanceChartEntry"
+              $ref: "#/components/schemas/FluidBalanceChartEntryPatch"
       responses:
         "200":
           description: The updated FluidBalanceChartEntry
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/FluidBalanceChartEntry"
+              $ref: "#/components/schemas/FluidBalanceChartEntryCreate"
       responses:
         "200":
           description: The updated FluidBalanceChartEntry
@@ -355,3 +355,90 @@ components:
         - category
         - description
       description: Timed intake and output line items for a fluid balance chart; cascades from the parent chart.
+    FluidBalanceChartEntryCreate:
+      type: object
+      description: Writable fields to create or replace a FluidBalanceChartEntry (server-managed id, created_at, and updated_at omitted).
+      properties:
+        fluid_balance_chart_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent fluid balance chart.
+        entry_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time the volume was recorded.
+        direction:
+          type: string
+          enum:
+            - intake
+            - output
+            - ""
+          description: "Direction of the volume: intake or output."
+        category:
+          type: string
+          enum:
+            - oral
+            - iv
+            - enteral
+            - blood-products
+            - other-intake
+            - urine
+            - drains
+            - vomit-ng
+            - stool
+            - insensible-other
+            - ""
+          description: "Fluid category: intake (oral, iv, enteral, blood-products, other-intake) or output (urine, drains, vomit-ng, stool, insensible-other)."
+        description:
+          type: string
+          description: Optional route or free-text description of the recorded volume.
+        volume_ml:
+          type: [number, 'null']
+          format: double
+          description: Recorded volume in millilitres; null when not recorded.
+      required:
+        - fluid_balance_chart_id
+        - direction
+        - category
+        - description
+    FluidBalanceChartEntryPatch:
+      type: object
+      description: Partial merge-patch fields for a FluidBalanceChartEntry (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        fluid_balance_chart_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent fluid balance chart.
+        entry_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time the volume was recorded.
+        direction:
+          type: string
+          enum:
+            - intake
+            - output
+            - ""
+          description: "Direction of the volume: intake or output."
+        category:
+          type: string
+          enum:
+            - oral
+            - iv
+            - enteral
+            - blood-products
+            - other-intake
+            - urine
+            - drains
+            - vomit-ng
+            - stool
+            - insensible-other
+            - ""
+          description: "Fluid category: intake (oral, iv, enteral, blood-products, other-intake) or output (urine, drains, vomit-ng, stool, insensible-other)."
+        description:
+          type: string
+          description: Optional route or free-text description of the recorded volume.
+        volume_ml:
+          type: [number, 'null']
+          format: double
+          description: Recorded volume in millilitres; null when not recorded.

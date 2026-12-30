@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ArchitectureDecisionRecordNote"
+              $ref: "#/components/schemas/ArchitectureDecisionRecordNoteCreate"
       responses:
         "200":
           description: The newly created ArchitectureDecisionRecordNote
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ArchitectureDecisionRecordNote"
+              $ref: "#/components/schemas/ArchitectureDecisionRecordNotePatch"
       responses:
         "200":
           description: The updated ArchitectureDecisionRecordNote
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ArchitectureDecisionRecordNote"
+              $ref: "#/components/schemas/ArchitectureDecisionRecordNoteCreate"
       responses:
         "200":
           description: The updated ArchitectureDecisionRecordNote
@@ -332,3 +332,44 @@ components:
         - noted_by
         - body
       description: "Tyree & Akerman section 14: append-only discussion notes captured during socialisation."
+    ArchitectureDecisionRecordNoteCreate:
+      type: object
+      description: Writable fields to create or replace a ArchitectureDecisionRecordNote (server-managed id, created_at, and updated_at omitted).
+      properties:
+        architecture_decision_record_id:
+          type: string
+          format: uuid
+          description: Foreign key to architecture_decision_record.id.
+        noted_at:
+          type: string
+          format: date-time
+          description: Timestamp when the note was made (may differ from created_at if backdated).
+        noted_by:
+          type: string
+          description: Name of the person who made the note.
+        body:
+          type: string
+          description: Note body text.
+      required:
+        - architecture_decision_record_id
+        - noted_at
+        - noted_by
+        - body
+    ArchitectureDecisionRecordNotePatch:
+      type: object
+      description: Partial merge-patch fields for a ArchitectureDecisionRecordNote (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        architecture_decision_record_id:
+          type: string
+          format: uuid
+          description: Foreign key to architecture_decision_record.id.
+        noted_at:
+          type: string
+          format: date-time
+          description: Timestamp when the note was made (may differ from created_at if backdated).
+        noted_by:
+          type: string
+          description: Name of the person who made the note.
+        body:
+          type: string
+          description: Note body text.

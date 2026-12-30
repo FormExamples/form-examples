@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicalFitNoteGrade"
+              $ref: "#/components/schemas/MedicalFitNoteGradeCreate"
       responses:
         "200":
           description: The newly created MedicalFitNoteGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicalFitNoteGrade"
+              $ref: "#/components/schemas/MedicalFitNoteGradePatch"
       responses:
         "200":
           description: The updated MedicalFitNoteGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicalFitNoteGrade"
+              $ref: "#/components/schemas/MedicalFitNoteGradeCreate"
       responses:
         "200":
           description: The updated MedicalFitNoteGrade
@@ -349,3 +349,78 @@ components:
         - approval_status
         - graded_at
       description: Medical fit note grade.
+    MedicalFitNoteGradeCreate:
+      type: object
+      description: Writable fields to create or replace a MedicalFitNoteGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        medical_fit_note_id:
+          type: string
+          format: uuid
+          description: Foreign key to the medical_fit_note table.
+        outcome:
+          type: string
+          enum:
+            - not-fit-for-work
+            - may-be-fit-for-work
+            - ""
+          description: "Outcome. One of: not-fit-for-work, may-be-fit-for-work."
+        approval_status:
+          type: string
+          enum:
+            - approved
+            - needs-completion
+            - blocked
+            - ""
+          description: "Approval status. One of: approved, needs-completion, blocked."
+        duration_days:
+          type: [integer, 'null']
+          format: int32
+          description: Duration days.
+        adjustment_count:
+          type: [integer, 'null']
+          format: int32
+          description: Adjustment count.
+        graded_at:
+          type: string
+          format: date-time
+          description: Graded at.
+      required:
+        - medical_fit_note_id
+        - outcome
+        - approval_status
+        - graded_at
+    MedicalFitNoteGradePatch:
+      type: object
+      description: Partial merge-patch fields for a MedicalFitNoteGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        medical_fit_note_id:
+          type: string
+          format: uuid
+          description: Foreign key to the medical_fit_note table.
+        outcome:
+          type: string
+          enum:
+            - not-fit-for-work
+            - may-be-fit-for-work
+            - ""
+          description: "Outcome. One of: not-fit-for-work, may-be-fit-for-work."
+        approval_status:
+          type: string
+          enum:
+            - approved
+            - needs-completion
+            - blocked
+            - ""
+          description: "Approval status. One of: approved, needs-completion, blocked."
+        duration_days:
+          type: [integer, 'null']
+          format: int32
+          description: Duration days.
+        adjustment_count:
+          type: [integer, 'null']
+          format: int32
+          description: Adjustment count.
+        graded_at:
+          type: string
+          format: date-time
+          description: Graded at.

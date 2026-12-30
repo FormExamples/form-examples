@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Manufacturer"
+              $ref: "#/components/schemas/ManufacturerCreate"
       responses:
         "200":
           description: The newly created Manufacturer
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Manufacturer"
+              $ref: "#/components/schemas/ManufacturerPatch"
       responses:
         "200":
           description: The updated Manufacturer
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Manufacturer"
+              $ref: "#/components/schemas/ManufacturerCreate"
       responses:
         "200":
           description: The updated Manufacturer
@@ -346,3 +346,72 @@ components:
         - authorized_representative_name
         - united_kingdom_responsible_person_name
       description: Manufacturer.
+    ManufacturerCreate:
+      type: object
+      description: Writable fields to create or replace a Manufacturer (server-managed id, created_at, and updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type: [string, 'null']
+          description: Email.
+        phone:
+          type: [string, 'null']
+          description: Phone.
+        postal_address_as_full_text:
+          type: [string, 'null']
+          description: Postal address as full text.
+        country_as_iso_3166_1_alpha_2:
+          type: [string, 'null']
+          maxLength: 2
+          description: Country as iso 3166 1 alpha 2.
+        postcode:
+          type: [string, 'null']
+          description: Postcode.
+        single_registration_number:
+          type: string
+          description: Single registration number.
+        authorized_representative_name:
+          type: string
+          description: Authorized representative name.
+        united_kingdom_responsible_person_name:
+          type: string
+          description: United kingdom responsible person name.
+      required:
+        - name
+        - single_registration_number
+        - authorized_representative_name
+        - united_kingdom_responsible_person_name
+    ManufacturerPatch:
+      type: object
+      description: Partial merge-patch fields for a Manufacturer (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type: [string, 'null']
+          description: Email.
+        phone:
+          type: [string, 'null']
+          description: Phone.
+        postal_address_as_full_text:
+          type: [string, 'null']
+          description: Postal address as full text.
+        country_as_iso_3166_1_alpha_2:
+          type: [string, 'null']
+          maxLength: 2
+          description: Country as iso 3166 1 alpha 2.
+        postcode:
+          type: [string, 'null']
+          description: Postcode.
+        single_registration_number:
+          type: string
+          description: Single registration number.
+        authorized_representative_name:
+          type: string
+          description: Authorized representative name.
+        united_kingdom_responsible_person_name:
+          type: string
+          description: United kingdom responsible person name.

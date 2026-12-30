@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ParklandFormulaForBurns"
+              $ref: "#/components/schemas/ParklandFormulaForBurnsCreate"
       responses:
         "200":
           description: The newly created ParklandFormulaForBurns
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ParklandFormulaForBurns"
+              $ref: "#/components/schemas/ParklandFormulaForBurnsPatch"
       responses:
         "200":
           description: The updated ParklandFormulaForBurns
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ParklandFormulaForBurns"
+              $ref: "#/components/schemas/ParklandFormulaForBurnsCreate"
       responses:
         "200":
           description: The updated ParklandFormulaForBurns
@@ -431,3 +431,234 @@ components:
         - circumferential_or_deep
         - mechanism
       description: "Main Parkland-formula burns record: context and identification, plus the body weight, %TBSA, and time-of-injury inputs and the injury-feature flags."
+    ParklandFormulaForBurnsCreate:
+      type: object
+      description: Writable fields to create or replace a ParklandFormulaForBurns (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient this calculation is for (restricted delete).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the clinician who recorded the calculation (optional, restricted delete).
+        clinician_name:
+          type: string
+          maxLength: 255
+          description: Assessing clinician name as recorded on the form.
+        clinician_role:
+          type: string
+          enum:
+            - doctor
+            - nurse
+            - paramedic
+            - other
+            - ""
+          description: "Assessing clinician role: doctor, nurse, paramedic, or other."
+        care_setting:
+          type: string
+          enum:
+            - emergency-department
+            - burns-unit
+            - intensive-care
+            - retrieval
+            - other
+            - ""
+          description: "Care setting: emergency-department, burns-unit, intensive-care, retrieval, or other."
+        assessed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time the calculation was assessed (used with injury_at to derive hours since injury).
+        patient_identifier:
+          type: string
+          maxLength: 100
+          description: Local patient identifier as recorded on the form.
+        age_band:
+          type: string
+          enum:
+            - adult
+            - child
+            - ""
+          description: "Age band that selects the major-burn referral threshold: adult (>=15% TBSA) or child (>=10% TBSA)."
+        sex:
+          type: string
+          enum:
+            - female
+            - male
+            - intersex
+            - unknown
+            - ""
+          description: "Patient sex recorded for clinical purposes: female, male, intersex, or unknown."
+        weight_kg:
+          type: [number, 'null']
+          format: double
+          description: Body weight in kilograms used in the Parkland formula (null when unanswered).
+        tbsa_percent:
+          type: [number, 'null']
+          format: double
+          description: Percentage total body surface area burned (partial-thickness or deeper; superficial excluded), 0-100 (null when unanswered).
+        tbsa_method:
+          type: string
+          enum:
+            - rule-of-nines
+            - lund-browder
+            - other
+            - ""
+          description: "Method used to estimate %TBSA: rule-of-nines, lund-browder, or other."
+        injury_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time the burn occurred; the 8h/16h phase split is measured from this instant (null when unanswered).
+        injury_time_known:
+          type: string
+          enum:
+            - known
+            - estimated
+            - ""
+          description: Whether the time of injury is known or estimated.
+        inhalation_suspected:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether inhalation / airway injury is suspected: yes or no."
+        circumferential_or_deep:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether a circumferential or deep burn is present (escharotomy risk): yes or no."
+        mechanism:
+          type: string
+          enum:
+            - thermal
+            - electrical
+            - chemical
+            - other
+            - ""
+          description: "Burn mechanism: thermal, electrical, chemical, or other."
+      required:
+        - patient_id
+        - clinician_name
+        - clinician_role
+        - care_setting
+        - patient_identifier
+        - age_band
+        - sex
+        - tbsa_method
+        - injury_time_known
+        - inhalation_suspected
+        - circumferential_or_deep
+        - mechanism
+    ParklandFormulaForBurnsPatch:
+      type: object
+      description: Partial merge-patch fields for a ParklandFormulaForBurns (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient this calculation is for (restricted delete).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the clinician who recorded the calculation (optional, restricted delete).
+        clinician_name:
+          type: string
+          maxLength: 255
+          description: Assessing clinician name as recorded on the form.
+        clinician_role:
+          type: string
+          enum:
+            - doctor
+            - nurse
+            - paramedic
+            - other
+            - ""
+          description: "Assessing clinician role: doctor, nurse, paramedic, or other."
+        care_setting:
+          type: string
+          enum:
+            - emergency-department
+            - burns-unit
+            - intensive-care
+            - retrieval
+            - other
+            - ""
+          description: "Care setting: emergency-department, burns-unit, intensive-care, retrieval, or other."
+        assessed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time the calculation was assessed (used with injury_at to derive hours since injury).
+        patient_identifier:
+          type: string
+          maxLength: 100
+          description: Local patient identifier as recorded on the form.
+        age_band:
+          type: string
+          enum:
+            - adult
+            - child
+            - ""
+          description: "Age band that selects the major-burn referral threshold: adult (>=15% TBSA) or child (>=10% TBSA)."
+        sex:
+          type: string
+          enum:
+            - female
+            - male
+            - intersex
+            - unknown
+            - ""
+          description: "Patient sex recorded for clinical purposes: female, male, intersex, or unknown."
+        weight_kg:
+          type: [number, 'null']
+          format: double
+          description: Body weight in kilograms used in the Parkland formula (null when unanswered).
+        tbsa_percent:
+          type: [number, 'null']
+          format: double
+          description: Percentage total body surface area burned (partial-thickness or deeper; superficial excluded), 0-100 (null when unanswered).
+        tbsa_method:
+          type: string
+          enum:
+            - rule-of-nines
+            - lund-browder
+            - other
+            - ""
+          description: "Method used to estimate %TBSA: rule-of-nines, lund-browder, or other."
+        injury_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time the burn occurred; the 8h/16h phase split is measured from this instant (null when unanswered).
+        injury_time_known:
+          type: string
+          enum:
+            - known
+            - estimated
+            - ""
+          description: Whether the time of injury is known or estimated.
+        inhalation_suspected:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether inhalation / airway injury is suspected: yes or no."
+        circumferential_or_deep:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether a circumferential or deep burn is present (escharotomy risk): yes or no."
+        mechanism:
+          type: string
+          enum:
+            - thermal
+            - electrical
+            - chemical
+            - other
+            - ""
+          description: "Burn mechanism: thermal, electrical, chemical, or other."

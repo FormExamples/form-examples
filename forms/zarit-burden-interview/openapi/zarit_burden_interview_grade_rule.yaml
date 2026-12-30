@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ZaritBurdenInterviewGradeRule"
+              $ref: "#/components/schemas/ZaritBurdenInterviewGradeRuleCreate"
       responses:
         "200":
           description: The newly created ZaritBurdenInterviewGradeRule
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ZaritBurdenInterviewGradeRule"
+              $ref: "#/components/schemas/ZaritBurdenInterviewGradeRulePatch"
       responses:
         "200":
           description: The updated ZaritBurdenInterviewGradeRule
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ZaritBurdenInterviewGradeRule"
+              $ref: "#/components/schemas/ZaritBurdenInterviewGradeRuleCreate"
       responses:
         "200":
           description: The updated ZaritBurdenInterviewGradeRule
@@ -342,3 +342,64 @@ components:
         - category
         - description
       description: "Audit trail of every grading rule that fired during Zarit Burden Interview computation: item number, points contributed, category, and description."
+    ZaritBurdenInterviewGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a ZaritBurdenInterviewGradeRule (server-managed id, created_at, and updated_at omitted).
+      properties:
+        zarit_burden_interview_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-ITEM-22-FIRED-01).
+        item_number:
+          type: [integer, 'null']
+          format: int32
+          description: Item number (1-22) the fired rule belongs to, or NULL for a whole-form rule.
+        points:
+          type: [integer, 'null']
+          format: int32
+          description: Points (0-4) contributed by this item to the total.
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. item-rating, short-form-item).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+        - zarit_burden_interview_grade_id
+        - rule_id
+        - category
+        - description
+    ZaritBurdenInterviewGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a ZaritBurdenInterviewGradeRule (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        zarit_burden_interview_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-ITEM-22-FIRED-01).
+        item_number:
+          type: [integer, 'null']
+          format: int32
+          description: Item number (1-22) the fired rule belongs to, or NULL for a whole-form rule.
+        points:
+          type: [integer, 'null']
+          format: int32
+          description: Points (0-4) contributed by this item to the total.
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. item-rating, short-form-item).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.

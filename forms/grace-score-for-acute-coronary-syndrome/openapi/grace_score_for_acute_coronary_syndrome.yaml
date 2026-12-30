@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/GraceScoreForAcuteCoronarySyndrome"
+              $ref: "#/components/schemas/GraceScoreForAcuteCoronarySyndromeCreate"
       responses:
         "200":
           description: The newly created GraceScoreForAcuteCoronarySyndrome
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/GraceScoreForAcuteCoronarySyndrome"
+              $ref: "#/components/schemas/GraceScoreForAcuteCoronarySyndromePatch"
       responses:
         "200":
           description: The updated GraceScoreForAcuteCoronarySyndrome
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/GraceScoreForAcuteCoronarySyndrome"
+              $ref: "#/components/schemas/GraceScoreForAcuteCoronarySyndromeCreate"
       responses:
         "200":
           description: The updated GraceScoreForAcuteCoronarySyndrome
@@ -440,3 +440,251 @@ components:
         - elevated_cardiac_enzymes
         - clinical_note
       description: "Main GRACE assessment record: assessment context, patient identification, and the eight GRACE variable inputs (age, heart rate, systolic blood pressure, serum creatinine, Killip class, cardiac arrest at admission, ST-segment deviation, elevated cardiac enzymes)."
+    GraceScoreForAcuteCoronarySyndromeCreate:
+      type: object
+      description: Writable fields to create or replace a GraceScoreForAcuteCoronarySyndrome (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being assessed (delete restricted).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the assessing clinician (optional; delete restricted).
+        clinician_name:
+          type: string
+          maxLength: 255
+          description: Name of the assessing clinician as recorded on the assessment.
+        clinician_role:
+          type: string
+          enum:
+            - emergency-physician
+            - acute-physician
+            - cardiologist
+            - nurse
+            - other
+            - ""
+          description: "Role of the assessing clinician: emergency-physician, acute-physician, cardiologist, nurse, or other."
+        assessed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time the assessment was performed.
+        care_setting:
+          type: string
+          enum:
+            - emergency-department
+            - acute-medical-unit
+            - coronary-care-unit
+            - cardiology-ward
+            - other
+            - ""
+          description: "Care setting: emergency-department, acute-medical-unit, coronary-care-unit, cardiology-ward, or other."
+        presentation_type:
+          type: string
+          enum:
+            - nstemi
+            - unstable-angina
+            - stemi
+            - ""
+          description: "Acute coronary syndrome presentation: nstemi, unstable-angina, or stemi."
+        patient_identifier:
+          type: string
+          maxLength: 100
+          description: Local patient identifier as recorded on the assessment.
+        age_years:
+          type: [integer, 'null']
+          format: int32
+          description: Variable 1 — patient age in whole years.
+        sex:
+          type: string
+          enum:
+            - female
+            - male
+            - intersex
+            - unknown
+            - ""
+          description: "Patient sex recorded for the assessment: female, male, intersex, or unknown."
+        heart_rate:
+          type: [integer, 'null']
+          format: int32
+          description: Variable 2 — admission heart rate in beats per minute.
+        systolic_blood_pressure:
+          type: [integer, 'null']
+          format: int32
+          description: "Variable 3 — admission systolic blood pressure in mmHg (inverse weight: lower pressure scores higher)."
+        serum_creatinine:
+          type: [number, 'null']
+          format: double
+          description: Variable 4 — measured serum creatinine (raw value; unit held separately). Normalised to mg/dL before banding.
+        serum_creatinine_unit:
+          type: string
+          enum:
+            - mg/dL
+            - umol/L
+            - ""
+          description: "Unit for the serum creatinine value: mg/dL or umol/L (umol/L divided by 88.4 to obtain mg/dL)."
+        killip_class:
+          type: string
+          enum:
+            - I
+            - II
+            - III
+            - IV
+            - ""
+          description: "Variable 5 — Killip class of heart-failure severity: I, II, III, or IV."
+        cardiac_arrest_at_admission:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Variable 6 — cardiac arrest at admission: yes or no."
+        st_segment_deviation:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Variable 7 — ST-segment deviation on the admission ECG: yes or no."
+        elevated_cardiac_enzymes:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Variable 8 — elevated cardiac enzymes / troponin: yes or no."
+        clinical_note:
+          type: string
+          description: Free-text clinical note recorded with the assessment.
+      required:
+        - patient_id
+        - clinician_name
+        - clinician_role
+        - care_setting
+        - presentation_type
+        - patient_identifier
+        - sex
+        - serum_creatinine_unit
+        - killip_class
+        - cardiac_arrest_at_admission
+        - st_segment_deviation
+        - elevated_cardiac_enzymes
+        - clinical_note
+    GraceScoreForAcuteCoronarySyndromePatch:
+      type: object
+      description: Partial merge-patch fields for a GraceScoreForAcuteCoronarySyndrome (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being assessed (delete restricted).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the assessing clinician (optional; delete restricted).
+        clinician_name:
+          type: string
+          maxLength: 255
+          description: Name of the assessing clinician as recorded on the assessment.
+        clinician_role:
+          type: string
+          enum:
+            - emergency-physician
+            - acute-physician
+            - cardiologist
+            - nurse
+            - other
+            - ""
+          description: "Role of the assessing clinician: emergency-physician, acute-physician, cardiologist, nurse, or other."
+        assessed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time the assessment was performed.
+        care_setting:
+          type: string
+          enum:
+            - emergency-department
+            - acute-medical-unit
+            - coronary-care-unit
+            - cardiology-ward
+            - other
+            - ""
+          description: "Care setting: emergency-department, acute-medical-unit, coronary-care-unit, cardiology-ward, or other."
+        presentation_type:
+          type: string
+          enum:
+            - nstemi
+            - unstable-angina
+            - stemi
+            - ""
+          description: "Acute coronary syndrome presentation: nstemi, unstable-angina, or stemi."
+        patient_identifier:
+          type: string
+          maxLength: 100
+          description: Local patient identifier as recorded on the assessment.
+        age_years:
+          type: [integer, 'null']
+          format: int32
+          description: Variable 1 — patient age in whole years.
+        sex:
+          type: string
+          enum:
+            - female
+            - male
+            - intersex
+            - unknown
+            - ""
+          description: "Patient sex recorded for the assessment: female, male, intersex, or unknown."
+        heart_rate:
+          type: [integer, 'null']
+          format: int32
+          description: Variable 2 — admission heart rate in beats per minute.
+        systolic_blood_pressure:
+          type: [integer, 'null']
+          format: int32
+          description: "Variable 3 — admission systolic blood pressure in mmHg (inverse weight: lower pressure scores higher)."
+        serum_creatinine:
+          type: [number, 'null']
+          format: double
+          description: Variable 4 — measured serum creatinine (raw value; unit held separately). Normalised to mg/dL before banding.
+        serum_creatinine_unit:
+          type: string
+          enum:
+            - mg/dL
+            - umol/L
+            - ""
+          description: "Unit for the serum creatinine value: mg/dL or umol/L (umol/L divided by 88.4 to obtain mg/dL)."
+        killip_class:
+          type: string
+          enum:
+            - I
+            - II
+            - III
+            - IV
+            - ""
+          description: "Variable 5 — Killip class of heart-failure severity: I, II, III, or IV."
+        cardiac_arrest_at_admission:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Variable 6 — cardiac arrest at admission: yes or no."
+        st_segment_deviation:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Variable 7 — ST-segment deviation on the admission ECG: yes or no."
+        elevated_cardiac_enzymes:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Variable 8 — elevated cardiac enzymes / troponin: yes or no."
+        clinical_note:
+          type: string
+          description: Free-text clinical note recorded with the assessment.

@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/EyeVisionTestRequestGradeFlag"
+              $ref: "#/components/schemas/EyeVisionTestRequestGradeFlagCreate"
       responses:
         "200":
           description: The newly created EyeVisionTestRequestGradeFlag
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/EyeVisionTestRequestGradeFlag"
+              $ref: "#/components/schemas/EyeVisionTestRequestGradeFlagPatch"
       responses:
         "200":
           description: The updated EyeVisionTestRequestGradeFlag
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/EyeVisionTestRequestGradeFlag"
+              $ref: "#/components/schemas/EyeVisionTestRequestGradeFlagCreate"
       responses:
         "200":
           description: The updated EyeVisionTestRequestGradeFlag
@@ -356,3 +356,90 @@ components:
         - description
         - suggested_action
       description: Safety-critical flags that fire independently of the four axes, with priority and a suggested action for the eye-care team.
+    EyeVisionTestRequestGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a EyeVisionTestRequestGradeFlag (server-managed id, created_at, and updated_at omitted).
+      properties:
+        eye_vision_test_request_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flag_id:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-SUDDEN-VISUAL-LOSS-001).
+        category:
+          type: string
+          enum:
+            - sudden-visual-loss-emergency
+            - retinal-detachment-symptoms
+            - acute-painful-red-eye
+            - suspected-giant-cell-arteritis
+            - missing-indication
+            - missing-clinical-question
+            - other
+            - ""
+          description: "Flag category: sudden-visual-loss-emergency, retinal-detachment-symptoms, acute-painful-red-eye, suspected-giant-cell-arteritis, missing-indication, missing-clinical-question, other."
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Priority: low, medium, high."
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: "Suggested clinical action (e.g. \"arrange same-day emergency eye assessment\")."
+      required:
+        - eye_vision_test_request_grade_id
+        - flag_id
+        - category
+        - priority
+        - description
+        - suggested_action
+    EyeVisionTestRequestGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a EyeVisionTestRequestGradeFlag (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        eye_vision_test_request_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flag_id:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-SUDDEN-VISUAL-LOSS-001).
+        category:
+          type: string
+          enum:
+            - sudden-visual-loss-emergency
+            - retinal-detachment-symptoms
+            - acute-painful-red-eye
+            - suspected-giant-cell-arteritis
+            - missing-indication
+            - missing-clinical-question
+            - other
+            - ""
+          description: "Flag category: sudden-visual-loss-emergency, retinal-detachment-symptoms, acute-painful-red-eye, suspected-giant-cell-arteritis, missing-indication, missing-clinical-question, other."
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Priority: low, medium, high."
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: "Suggested clinical action (e.g. \"arrange same-day emergency eye assessment\")."

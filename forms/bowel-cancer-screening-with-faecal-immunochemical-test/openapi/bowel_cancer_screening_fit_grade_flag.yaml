@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/BowelCancerScreeningFitGradeFlag"
+              $ref: "#/components/schemas/BowelCancerScreeningFitGradeFlagCreate"
       responses:
         "200":
           description: The newly created BowelCancerScreeningFitGradeFlag
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/BowelCancerScreeningFitGradeFlag"
+              $ref: "#/components/schemas/BowelCancerScreeningFitGradeFlagPatch"
       responses:
         "200":
           description: The updated BowelCancerScreeningFitGradeFlag
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/BowelCancerScreeningFitGradeFlag"
+              $ref: "#/components/schemas/BowelCancerScreeningFitGradeFlagCreate"
       responses:
         "200":
           description: The updated BowelCancerScreeningFitGradeFlag
@@ -355,3 +355,88 @@ components:
         - description
         - suggested_action
       description: Safety flags that fire independently of the result class, with priority and a suggested action for the reviewing clinician or screening service.
+    BowelCancerScreeningFitGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a BowelCancerScreeningFitGradeFlag (server-managed id, created_at, and updated_at omitted).
+      properties:
+        bowel_cancer_screening_fit_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flag_id:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-POSITIVE-COLONOSCOPY-001).
+        category:
+          type: string
+          enum:
+            - positive-colonoscopy-referral
+            - symptomatic-suspected-cancer
+            - non-return
+            - spoilt-kit
+            - incomplete
+            - other
+            - ""
+          description: "Flag category: positive-colonoscopy-referral, symptomatic-suspected-cancer, non-return, spoilt-kit, incomplete, or other."
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Priority: low, medium, high."
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: "Suggested clinical or service action (e.g. \"refer for colonoscopy\", \"reissue FIT kit\")."
+      required:
+        - bowel_cancer_screening_fit_grade_id
+        - flag_id
+        - category
+        - priority
+        - description
+        - suggested_action
+    BowelCancerScreeningFitGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a BowelCancerScreeningFitGradeFlag (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        bowel_cancer_screening_fit_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flag_id:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-POSITIVE-COLONOSCOPY-001).
+        category:
+          type: string
+          enum:
+            - positive-colonoscopy-referral
+            - symptomatic-suspected-cancer
+            - non-return
+            - spoilt-kit
+            - incomplete
+            - other
+            - ""
+          description: "Flag category: positive-colonoscopy-referral, symptomatic-suspected-cancer, non-return, spoilt-kit, incomplete, or other."
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Priority: low, medium, high."
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: "Suggested clinical or service action (e.g. \"refer for colonoscopy\", \"reissue FIT kit\")."

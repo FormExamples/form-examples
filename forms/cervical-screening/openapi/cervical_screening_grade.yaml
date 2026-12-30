@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CervicalScreeningGrade"
+              $ref: "#/components/schemas/CervicalScreeningGradeCreate"
       responses:
         "200":
           description: The newly created CervicalScreeningGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CervicalScreeningGrade"
+              $ref: "#/components/schemas/CervicalScreeningGradePatch"
       responses:
         "200":
           description: The updated CervicalScreeningGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CervicalScreeningGrade"
+              $ref: "#/components/schemas/CervicalScreeningGradeCreate"
       responses:
         "200":
           description: The updated CervicalScreeningGrade
@@ -360,3 +360,99 @@ components:
         - status
         - graded_at
       description: "Computed result classification for a cervical-screening record: result class, recommended management action, and completeness status."
+    CervicalScreeningGradeCreate:
+      type: object
+      description: Writable fields to create or replace a CervicalScreeningGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        cervical_screening_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent cervical-screening record (unique, 1:1).
+        result_class:
+          type: string
+          enum:
+            - inadequate
+            - hpv-negative
+            - hpv-positive-cytology-normal
+            - hpv-positive-cytology-abnormal-low
+            - hpv-positive-cytology-abnormal-high
+            - hpv-positive-cytology-pending
+            - cease-not-eligible
+            - pending
+            - ""
+          description: "Result classification: inadequate, hpv-negative, hpv-positive-cytology-normal, hpv-positive-cytology-abnormal-low, hpv-positive-cytology-abnormal-high, hpv-positive-cytology-pending, cease-not-eligible, or pending."
+        management_action:
+          type: string
+          enum:
+            - routine-recall
+            - early-repeat-12-months
+            - colposcopy-referral
+            - urgent-colposcopy-referral
+            - repeat-sample-3-months
+            - cease-screening
+            - awaiting-cytology
+            - awaiting-result
+            - ""
+          description: "Recommended management action: routine-recall, early-repeat-12-months, colposcopy-referral, urgent-colposcopy-referral, repeat-sample-3-months, cease-screening, awaiting-cytology, or awaiting-result."
+        status:
+          type: string
+          enum:
+            - complete
+            - incomplete
+            - ""
+          description: "Completeness status: complete when eligibility, consent, adequacy, and the required result fields for the reached branch are all present; otherwise incomplete."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.
+      required:
+        - cervical_screening_id
+        - result_class
+        - management_action
+        - status
+        - graded_at
+    CervicalScreeningGradePatch:
+      type: object
+      description: Partial merge-patch fields for a CervicalScreeningGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        cervical_screening_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent cervical-screening record (unique, 1:1).
+        result_class:
+          type: string
+          enum:
+            - inadequate
+            - hpv-negative
+            - hpv-positive-cytology-normal
+            - hpv-positive-cytology-abnormal-low
+            - hpv-positive-cytology-abnormal-high
+            - hpv-positive-cytology-pending
+            - cease-not-eligible
+            - pending
+            - ""
+          description: "Result classification: inadequate, hpv-negative, hpv-positive-cytology-normal, hpv-positive-cytology-abnormal-low, hpv-positive-cytology-abnormal-high, hpv-positive-cytology-pending, cease-not-eligible, or pending."
+        management_action:
+          type: string
+          enum:
+            - routine-recall
+            - early-repeat-12-months
+            - colposcopy-referral
+            - urgent-colposcopy-referral
+            - repeat-sample-3-months
+            - cease-screening
+            - awaiting-cytology
+            - awaiting-result
+            - ""
+          description: "Recommended management action: routine-recall, early-repeat-12-months, colposcopy-referral, urgent-colposcopy-referral, repeat-sample-3-months, cease-screening, awaiting-cytology, or awaiting-result."
+        status:
+          type: string
+          enum:
+            - complete
+            - incomplete
+            - ""
+          description: "Completeness status: complete when eligibility, consent, adequacy, and the required result fields for the reached branch are all present; otherwise incomplete."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.

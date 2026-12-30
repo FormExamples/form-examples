@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ChildSafeguardingReferralGradeFlag'
+              $ref: '#/components/schemas/ChildSafeguardingReferralGradeFlagCreate'
       responses:
         '200':
           description: The newly created ChildSafeguardingReferralGradeFlag
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ChildSafeguardingReferralGradeFlag'
+              $ref: '#/components/schemas/ChildSafeguardingReferralGradeFlagPatch'
       responses:
         '200':
           description: The updated ChildSafeguardingReferralGradeFlag
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ChildSafeguardingReferralGradeFlag'
+              $ref: '#/components/schemas/ChildSafeguardingReferralGradeFlagCreate'
       responses:
         '200':
           description: The updated ChildSafeguardingReferralGradeFlag
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ChildSafeguardingReferralGradeRule'
+              $ref: '#/components/schemas/ChildSafeguardingReferralGradeRuleCreate'
       responses:
         '200':
           description: The newly created ChildSafeguardingReferralGradeRule
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ChildSafeguardingReferralGradeRule'
+              $ref: '#/components/schemas/ChildSafeguardingReferralGradeRulePatch'
       responses:
         '200':
           description: The updated ChildSafeguardingReferralGradeRule
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ChildSafeguardingReferralGradeRule'
+              $ref: '#/components/schemas/ChildSafeguardingReferralGradeRuleCreate'
       responses:
         '200':
           description: The updated ChildSafeguardingReferralGradeRule
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ChildSafeguardingReferralGrade'
+              $ref: '#/components/schemas/ChildSafeguardingReferralGradeCreate'
       responses:
         '200':
           description: The newly created ChildSafeguardingReferralGrade
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ChildSafeguardingReferralGrade'
+              $ref: '#/components/schemas/ChildSafeguardingReferralGradePatch'
       responses:
         '200':
           description: The updated ChildSafeguardingReferralGrade
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ChildSafeguardingReferralGrade'
+              $ref: '#/components/schemas/ChildSafeguardingReferralGradeCreate'
       responses:
         '200':
           description: The updated ChildSafeguardingReferralGrade
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ChildSafeguardingReferral'
+              $ref: '#/components/schemas/ChildSafeguardingReferralCreate'
       responses:
         '200':
           description: The newly created ChildSafeguardingReferral
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ChildSafeguardingReferral'
+              $ref: '#/components/schemas/ChildSafeguardingReferralPatch'
       responses:
         '200':
           description: The updated ChildSafeguardingReferral
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ChildSafeguardingReferral'
+              $ref: '#/components/schemas/ChildSafeguardingReferralCreate'
       responses:
         '200':
           description: The updated ChildSafeguardingReferral
@@ -1113,7 +1113,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -1197,7 +1197,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -1244,7 +1244,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -1816,6 +1816,227 @@ components:
         household, the concern or allegation, category of abuse, presenting evidence, immediate risk and
         safety, consent and information-sharing basis, who else is informed, and the action requested.
         Grade, fired rules, and flags live in child tables.'
+    ChildSafeguardingReferralCreate:
+      type: object
+      description: Writable fields to create or replace a ChildSafeguardingReferral (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the child this referral concerns (restrict delete).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the referrer making the referral (restrict delete); optional.
+        referrerOrganisation:
+          type: string
+          description: Employing organisation of the referrer.
+        referredAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the referral was made.
+        relationshipToChild:
+          type: string
+          description: How the referrer knows the child.
+        childAge:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Age of the child in years, used as a fallback when the date of birth is unknown.
+        childSetting:
+          type: string
+          description: Education or care setting the child attends (school, nursery, college).
+        childReference:
+          type: string
+          description: NHS number or local unique reference for the child.
+        childEthnicity:
+          type: string
+          description: Self-described ethnicity of the child where known.
+        childFirstLanguage:
+          type: string
+          description: First language of the child, recorded for any interpreter need.
+        childDisability:
+          type: string
+          description: Disability or communication need of the child.
+        carers:
+          type: string
+          description: Parents or carers with parental responsibility.
+        householdMembers:
+          type: string
+          description: Other members of the household.
+        otherChildren:
+          type: string
+          description: Siblings or other children in the household.
+        professionalsInvolved:
+          type: string
+          description: Professionals already involved (GP, school, existing social worker).
+        concernDescription:
+          type: string
+          description: What the concern or allegation is (mandatory for a valid referral).
+        concernOnset:
+          type: string
+          description: When and how the concern came to light.
+        childDisclosed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the child disclosed abuse (yes/no); yes raises the disclosure-of-abuse
+            flag and drives urgent classification.
+        referrerObservations:
+          type: string
+          description: Direct observations recorded by the referrer.
+        primaryCategory:
+          type: string
+          enum:
+          - physical
+          - emotional
+          - sexual
+          - neglect
+          - ''
+          description: 'Primary category of abuse (mandatory): physical, emotional, sexual, or neglect.'
+        additionalCategories:
+          type: string
+          description: Any further categories of abuse beyond the primary category.
+        presentingEvidence:
+          type: string
+          description: Indicators and evidence presenting the concern.
+        immediateDanger:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the child is in immediate danger (mandatory, yes/no); yes classifies the
+            referral as an emergency.
+        childWhereabouts:
+          type: string
+          description: Where the child is now.
+        whoWithChild:
+          type: string
+          description: Who is currently with the child.
+        allegedPersonInContact:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - unknown
+          - ''
+          description: Whether the alleged person is in contact with the child (yes/no/unknown); yes drives
+            urgent classification.
+        otherChildrenAtRisk:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - unknown
+          - ''
+          description: Whether siblings or other children are at risk (yes/no/unknown); yes raises the
+            other-children-at-risk flag and drives urgent classification.
+        consentSought:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether consent to refer was sought (yes/no).
+        consentStatus:
+          type: string
+          enum:
+          - given
+          - refused
+          - not-sought
+          - ''
+          description: 'Consent status: given, refused, or not-sought.'
+        sharingBasisWithoutConsent:
+          type: string
+          enum:
+          - risk-of-serious-harm
+          - seeking-consent-increases-risk
+          - not-applicable
+          - ''
+          description: 'Lawful basis for sharing without consent (mandatory when consent is not given):
+            risk-of-serious-harm, seeking-consent-increases-risk, or not-applicable.'
+        familyAware:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the child or family is aware of the referral (yes/no).
+        unsafeToInformReason:
+          type: string
+          description: Why informing the child or family would increase risk.
+        agenciesContacted:
+          type: string
+          description: Agencies already contacted (police, health, education).
+        strategyDiscussionHeld:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a strategy discussion has already been held (yes/no).
+        previousSafeguardingHistory:
+          type: string
+          description: Prior safeguarding involvement if known; non-empty raises the previous-history
+            flag.
+        requestedAction:
+          type: string
+          description: Action requested of children's social care.
+        referrerDeclaration:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the referrer confirms the accuracy of the referral (yes/no).
+        notes:
+          type: string
+          description: Free-text notes shown in the summary.
+      required:
+      - patientId
+      - referrerOrganisation
+      - relationshipToChild
+      - childSetting
+      - childReference
+      - childEthnicity
+      - childFirstLanguage
+      - childDisability
+      - carers
+      - householdMembers
+      - otherChildren
+      - professionalsInvolved
+      - concernDescription
+      - concernOnset
+      - childDisclosed
+      - referrerObservations
+      - primaryCategory
+      - additionalCategories
+      - presentingEvidence
+      - immediateDanger
+      - childWhereabouts
+      - whoWithChild
+      - allegedPersonInContact
+      - otherChildrenAtRisk
+      - consentSought
+      - consentStatus
+      - sharingBasisWithoutConsent
+      - familyAware
+      - unsafeToInformReason
+      - agenciesContacted
+      - strategyDiscussionHeld
+      - previousSafeguardingHistory
+      - requestedAction
+      - referrerDeclaration
+      - notes
     ChildSafeguardingReferralGrade:
       type: object
       properties:
@@ -1873,6 +2094,48 @@ components:
       description: 'Computed grading result for a child safeguarding referral: completeness/validity status
         (complete/partial/incomplete), urgency classification (emergency/urgent/standard), and completeness
         percentage.'
+    ChildSafeguardingReferralGradeCreate:
+      type: object
+      description: Writable fields to create or replace a ChildSafeguardingReferralGrade (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        childSafeguardingReferralId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent referral (unique, 1:1).
+        status:
+          type: string
+          enum:
+          - complete
+          - partial
+          - incomplete
+          - ''
+          description: 'Completeness/validity status: complete, partial, or incomplete.'
+        urgency:
+          type: string
+          enum:
+          - emergency
+          - urgent
+          - standard
+          - ''
+          description: 'Urgency classification: emergency (s47 + emergency services), urgent (s47 enquiry),
+            or standard (s17 assessment). Always computed, even when the referral is incomplete.'
+        completenessPercent:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Completeness percentage (0..100): answered mandatory and recommended fields /
+            total mandatory and recommended fields x 100.'
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+      required:
+      - childSafeguardingReferralId
+      - status
+      - urgency
+      - gradedAt
     ChildSafeguardingReferralGradeFlag:
       type: object
       properties:
@@ -1939,6 +2202,140 @@ components:
       - suggestedAction
       description: Safeguarding flags that fire independently of the completeness status and urgency,
         each with a priority and a suggested action for the referrer or receiving social-care team.
+    ChildSafeguardingReferralGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a ChildSafeguardingReferralGradeFlag (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        childSafeguardingReferralGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-IMMEDIATE-DANGER-001).
+        category:
+          type: string
+          enum:
+          - immediate-danger
+          - disclosure-of-abuse
+          - sexual-abuse-category
+          - other-children-at-risk
+          - no-consent-basis
+          - mandatory-field-missing
+          - child-unaware-unsafe
+          - previous-history
+          - other
+          - ''
+          description: 'Flag category: immediate-danger, disclosure-of-abuse, sexual-abuse-category, other-children-at-risk,
+            no-consent-basis, mandatory-field-missing, child-unaware-unsafe, previous-history, or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested safeguarding action (e.g. "escalate to emergency services now", "record
+            a lawful basis for sharing without consent").
+      required:
+      - childSafeguardingReferralGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    ChildSafeguardingReferralGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a ChildSafeguardingReferralGradeFlag (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        childSafeguardingReferralGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-IMMEDIATE-DANGER-001).
+        category:
+          type: string
+          enum:
+          - immediate-danger
+          - disclosure-of-abuse
+          - sexual-abuse-category
+          - other-children-at-risk
+          - no-consent-basis
+          - mandatory-field-missing
+          - child-unaware-unsafe
+          - previous-history
+          - other
+          - ''
+          description: 'Flag category: immediate-danger, disclosure-of-abuse, sexual-abuse-category, other-children-at-risk,
+            no-consent-basis, mandatory-field-missing, child-unaware-unsafe, previous-history, or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested safeguarding action (e.g. "escalate to emergency services now", "record
+            a lawful basis for sharing without consent").
+    ChildSafeguardingReferralGradePatch:
+      type: object
+      description: Partial merge-patch fields for a ChildSafeguardingReferralGrade (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        childSafeguardingReferralId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent referral (unique, 1:1).
+        status:
+          type: string
+          enum:
+          - complete
+          - partial
+          - incomplete
+          - ''
+          description: 'Completeness/validity status: complete, partial, or incomplete.'
+        urgency:
+          type: string
+          enum:
+          - emergency
+          - urgent
+          - standard
+          - ''
+          description: 'Urgency classification: emergency (s47 + emergency services), urgent (s47 enquiry),
+            or standard (s17 assessment). Always computed, even when the referral is incomplete.'
+        completenessPercent:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Completeness percentage (0..100): answered mandatory and recommended fields /
+            total mandatory and recommended fields x 100.'
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
     ChildSafeguardingReferralGradeRule:
       type: object
       properties:
@@ -1995,6 +2392,269 @@ components:
       - description
       description: 'Audit trail of every grading rule that fired during grading: section, category, and
         description.'
+    ChildSafeguardingReferralGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a ChildSafeguardingReferralGradeRule (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        childSafeguardingReferralGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-CONSENT-BASIS-01).
+        section:
+          type: string
+          enum:
+          - referrer
+          - child
+          - concern
+          - category
+          - risk
+          - consent
+          - informed
+          - completeness
+          - urgency
+          - ''
+          description: 'Referral section the rule concerns: referrer, child, concern, category, risk,
+            consent, informed, completeness, or urgency.'
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. mandatory-field, consent-basis, urgency-trigger).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - childSafeguardingReferralGradeId
+      - ruleId
+      - section
+      - category
+      - description
+    ChildSafeguardingReferralGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a ChildSafeguardingReferralGradeRule (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        childSafeguardingReferralGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-CONSENT-BASIS-01).
+        section:
+          type: string
+          enum:
+          - referrer
+          - child
+          - concern
+          - category
+          - risk
+          - consent
+          - informed
+          - completeness
+          - urgency
+          - ''
+          description: 'Referral section the rule concerns: referrer, child, concern, category, risk,
+            consent, informed, completeness, or urgency.'
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. mandatory-field, consent-basis, urgency-trigger).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    ChildSafeguardingReferralPatch:
+      type: object
+      description: Partial merge-patch fields for a ChildSafeguardingReferral (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the child this referral concerns (restrict delete).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the referrer making the referral (restrict delete); optional.
+        referrerOrganisation:
+          type: string
+          description: Employing organisation of the referrer.
+        referredAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the referral was made.
+        relationshipToChild:
+          type: string
+          description: How the referrer knows the child.
+        childAge:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Age of the child in years, used as a fallback when the date of birth is unknown.
+        childSetting:
+          type: string
+          description: Education or care setting the child attends (school, nursery, college).
+        childReference:
+          type: string
+          description: NHS number or local unique reference for the child.
+        childEthnicity:
+          type: string
+          description: Self-described ethnicity of the child where known.
+        childFirstLanguage:
+          type: string
+          description: First language of the child, recorded for any interpreter need.
+        childDisability:
+          type: string
+          description: Disability or communication need of the child.
+        carers:
+          type: string
+          description: Parents or carers with parental responsibility.
+        householdMembers:
+          type: string
+          description: Other members of the household.
+        otherChildren:
+          type: string
+          description: Siblings or other children in the household.
+        professionalsInvolved:
+          type: string
+          description: Professionals already involved (GP, school, existing social worker).
+        concernDescription:
+          type: string
+          description: What the concern or allegation is (mandatory for a valid referral).
+        concernOnset:
+          type: string
+          description: When and how the concern came to light.
+        childDisclosed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the child disclosed abuse (yes/no); yes raises the disclosure-of-abuse
+            flag and drives urgent classification.
+        referrerObservations:
+          type: string
+          description: Direct observations recorded by the referrer.
+        primaryCategory:
+          type: string
+          enum:
+          - physical
+          - emotional
+          - sexual
+          - neglect
+          - ''
+          description: 'Primary category of abuse (mandatory): physical, emotional, sexual, or neglect.'
+        additionalCategories:
+          type: string
+          description: Any further categories of abuse beyond the primary category.
+        presentingEvidence:
+          type: string
+          description: Indicators and evidence presenting the concern.
+        immediateDanger:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the child is in immediate danger (mandatory, yes/no); yes classifies the
+            referral as an emergency.
+        childWhereabouts:
+          type: string
+          description: Where the child is now.
+        whoWithChild:
+          type: string
+          description: Who is currently with the child.
+        allegedPersonInContact:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - unknown
+          - ''
+          description: Whether the alleged person is in contact with the child (yes/no/unknown); yes drives
+            urgent classification.
+        otherChildrenAtRisk:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - unknown
+          - ''
+          description: Whether siblings or other children are at risk (yes/no/unknown); yes raises the
+            other-children-at-risk flag and drives urgent classification.
+        consentSought:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether consent to refer was sought (yes/no).
+        consentStatus:
+          type: string
+          enum:
+          - given
+          - refused
+          - not-sought
+          - ''
+          description: 'Consent status: given, refused, or not-sought.'
+        sharingBasisWithoutConsent:
+          type: string
+          enum:
+          - risk-of-serious-harm
+          - seeking-consent-increases-risk
+          - not-applicable
+          - ''
+          description: 'Lawful basis for sharing without consent (mandatory when consent is not given):
+            risk-of-serious-harm, seeking-consent-increases-risk, or not-applicable.'
+        familyAware:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the child or family is aware of the referral (yes/no).
+        unsafeToInformReason:
+          type: string
+          description: Why informing the child or family would increase risk.
+        agenciesContacted:
+          type: string
+          description: Agencies already contacted (police, health, education).
+        strategyDiscussionHeld:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a strategy discussion has already been held (yes/no).
+        previousSafeguardingHistory:
+          type: string
+          description: Prior safeguarding involvement if known; non-empty raises the previous-history
+            flag.
+        requestedAction:
+          type: string
+          description: Action requested of children's social care.
+        referrerDeclaration:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the referrer confirms the accuracy of the referral (yes/no).
+        notes:
+          type: string
+          description: Free-text notes shown in the summary.
     Clinician:
       type: object
       properties:
@@ -2077,6 +2737,137 @@ components:
       - registrationNumber
       description: Referrer identifying information for the professional making the child safeguarding
         referral.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Referrer full name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Referrer email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Referrer phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - education
+          - health
+          - social-care
+          - police
+          - early-years
+          - allied-health
+          - voluntary-sector
+          - other
+          - ''
+          description: 'Referrer professional sector: education, health, social-care, police, early-years,
+            allied-health, voluntary-sector, or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - SWE
+          - other
+          - ''
+          description: 'Professional registration body, where applicable: GMC, NMC, HCPC, GPhC, SWE, or
+            other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Referrer full name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Referrer email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Referrer phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - education
+          - health
+          - social-care
+          - police
+          - early-years
+          - allied-health
+          - voluntary-sector
+          - other
+          - ''
+          description: 'Referrer professional sector: education, health, social-care, police, early-years,
+            allied-health, voluntary-sector, or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - SWE
+          - other
+          - ''
+          description: 'Professional registration body, where applicable: GMC, NMC, HCPC, GPhC, SWE, or
+            other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
     Patient:
       type: object
       properties:
@@ -2176,6 +2967,173 @@ components:
       - sex
       - allergiesSummary
       description: Child demographic information for the child the safeguarding referral concerns.
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full name of the child.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth of the child.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for the child: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address, where held.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number, where held.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Home address of the child as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital or unique reference number for the child.
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
+      required:
+      - name
+      - birthDate
+      - sex
+      - allergiesSummary
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full name of the child.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth of the child.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for the child: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address, where held.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number, where held.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Home address of the child as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital or unique reference number for the child.
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
     Problem:
       type: object
       description: RFC 9457 problem details

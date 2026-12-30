@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Applicant"
+              $ref: "#/components/schemas/ApplicantCreate"
       responses:
         "200":
           description: The newly created Applicant
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Applicant"
+              $ref: "#/components/schemas/ApplicantPatch"
       responses:
         "200":
           description: The updated Applicant
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Applicant"
+              $ref: "#/components/schemas/ApplicantCreate"
       responses:
         "200":
           description: The updated Applicant
@@ -366,3 +366,111 @@ components:
         - identity_document_type
         - address_document_type
       description: "Applicant (person making the application to the DVLA) for a vehicle registration application: name, date of birth, address, and identity documents supplied."
+    ApplicantCreate:
+      type: object
+      description: Writable fields to create or replace a Applicant (server-managed id, created_at, and updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full name of the applicant as it appears on their identity document.
+        birth_date:
+          type: string
+          format: date
+          description: Date of birth of the applicant.
+        email:
+          type: [string, 'null']
+          description: Email address.
+        phone:
+          type: [string, 'null']
+          description: Phone number.
+        postal_address_as_full_text:
+          type: [string, 'null']
+          description: Postal address as a single text block.
+        country_as_iso_3166_1_alpha_2:
+          type: [string, 'null']
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type: [string, 'null']
+          description: Postal code.
+        driving_licence_number:
+          type: string
+          maxLength: 20
+          description: Great Britain driving licence number (16 characters) when the applicant holds a photocard licence, else empty.
+        identity_document_type:
+          type: string
+          enum:
+            - photocard-driving-licence
+            - passport
+            - other-name-document
+            - none
+            - ""
+          description: "Identity document supplied: photocard-driving-licence, passport, other-name-document, or none."
+        address_document_type:
+          type: string
+          enum:
+            - photocard-driving-licence
+            - utility-bill
+            - bank-statement
+            - council-tax-bill
+            - none
+            - ""
+          description: "Proof-of-address document supplied: photocard-driving-licence, utility-bill, bank-statement, council-tax-bill, or none."
+      required:
+        - name
+        - birth_date
+        - driving_licence_number
+        - identity_document_type
+        - address_document_type
+    ApplicantPatch:
+      type: object
+      description: Partial merge-patch fields for a Applicant (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full name of the applicant as it appears on their identity document.
+        birth_date:
+          type: string
+          format: date
+          description: Date of birth of the applicant.
+        email:
+          type: [string, 'null']
+          description: Email address.
+        phone:
+          type: [string, 'null']
+          description: Phone number.
+        postal_address_as_full_text:
+          type: [string, 'null']
+          description: Postal address as a single text block.
+        country_as_iso_3166_1_alpha_2:
+          type: [string, 'null']
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type: [string, 'null']
+          description: Postal code.
+        driving_licence_number:
+          type: string
+          maxLength: 20
+          description: Great Britain driving licence number (16 characters) when the applicant holds a photocard licence, else empty.
+        identity_document_type:
+          type: string
+          enum:
+            - photocard-driving-licence
+            - passport
+            - other-name-document
+            - none
+            - ""
+          description: "Identity document supplied: photocard-driving-licence, passport, other-name-document, or none."
+        address_document_type:
+          type: string
+          enum:
+            - photocard-driving-licence
+            - utility-bill
+            - bank-statement
+            - council-tax-bill
+            - none
+            - ""
+          description: "Proof-of-address document supplied: photocard-driving-licence, utility-bill, bank-statement, council-tax-bill, or none."

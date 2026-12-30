@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/HistoryAndPhysicalExaminationGradeFlag"
+              $ref: "#/components/schemas/HistoryAndPhysicalExaminationGradeFlagCreate"
       responses:
         "200":
           description: The newly created HistoryAndPhysicalExaminationGradeFlag
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/HistoryAndPhysicalExaminationGradeFlag"
+              $ref: "#/components/schemas/HistoryAndPhysicalExaminationGradeFlagPatch"
       responses:
         "200":
           description: The updated HistoryAndPhysicalExaminationGradeFlag
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/HistoryAndPhysicalExaminationGradeFlag"
+              $ref: "#/components/schemas/HistoryAndPhysicalExaminationGradeFlagCreate"
       responses:
         "200":
           description: The updated HistoryAndPhysicalExaminationGradeFlag
@@ -356,3 +356,90 @@ components:
         - description
         - suggested_action
       description: Safety flags that fire independently of the completeness status, with priority and a suggested action. The allergies-not-documented and no-impression-or-plan categories are blocking (they force an incomplete status).
+    HistoryAndPhysicalExaminationGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a HistoryAndPhysicalExaminationGradeFlag (server-managed id, created_at, and updated_at omitted).
+      properties:
+        history_and_physical_examination_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flag_id:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-ALLERGIES-NOT-DOCUMENTED-001).
+        category:
+          type: string
+          enum:
+            - allergies-not-documented
+            - no-impression-or-plan
+            - red-flag-no-plan
+            - abnormal-vitals
+            - incomplete-systems-exam
+            - incomplete-history
+            - other
+            - ""
+          description: "Flag category: allergies-not-documented, no-impression-or-plan, red-flag-no-plan, abnormal-vitals, incomplete-systems-exam, incomplete-history, or other."
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Priority: low, medium, high."
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: "Suggested clinical or governance action (e.g. \"document allergy status\", \"record an impression and management plan\")."
+      required:
+        - history_and_physical_examination_grade_id
+        - flag_id
+        - category
+        - priority
+        - description
+        - suggested_action
+    HistoryAndPhysicalExaminationGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a HistoryAndPhysicalExaminationGradeFlag (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        history_and_physical_examination_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flag_id:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-ALLERGIES-NOT-DOCUMENTED-001).
+        category:
+          type: string
+          enum:
+            - allergies-not-documented
+            - no-impression-or-plan
+            - red-flag-no-plan
+            - abnormal-vitals
+            - incomplete-systems-exam
+            - incomplete-history
+            - other
+            - ""
+          description: "Flag category: allergies-not-documented, no-impression-or-plan, red-flag-no-plan, abnormal-vitals, incomplete-systems-exam, incomplete-history, or other."
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Priority: low, medium, high."
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: "Suggested clinical or governance action (e.g. \"document allergy status\", \"record an impression and management plan\")."

@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AnaestheticRecordTimedObservation"
+              $ref: "#/components/schemas/AnaestheticRecordTimedObservationCreate"
       responses:
         "200":
           description: The newly created AnaestheticRecordTimedObservation
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AnaestheticRecordTimedObservation"
+              $ref: "#/components/schemas/AnaestheticRecordTimedObservationPatch"
       responses:
         "200":
           description: The updated AnaestheticRecordTimedObservation
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AnaestheticRecordTimedObservation"
+              $ref: "#/components/schemas/AnaestheticRecordTimedObservationCreate"
       responses:
         "200":
           description: The updated AnaestheticRecordTimedObservation
@@ -355,3 +355,93 @@ components:
         - updated_at
         - anaesthetic_record_id
       description: "Timed physiological observations charted during the anaesthetic: time plus monitored values."
+    AnaestheticRecordTimedObservationCreate:
+      type: object
+      description: Writable fields to create or replace a AnaestheticRecordTimedObservation (server-managed id, created_at, and updated_at omitted).
+      properties:
+        anaesthetic_record_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent anaesthetic record.
+        observed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp of the timed observation.
+        systolic_blood_pressure:
+          type: [number, 'null']
+          format: double
+          description: Systolic blood pressure in mmHg.
+        diastolic_blood_pressure:
+          type: [number, 'null']
+          format: double
+          description: Diastolic blood pressure in mmHg.
+        heart_rate:
+          type: [number, 'null']
+          format: double
+          description: Heart rate in beats per minute.
+        spo2:
+          type: [number, 'null']
+          format: double
+          description: Peripheral oxygen saturation (SpO2) as a percentage.
+        end_tidal_co2:
+          type: [number, 'null']
+          format: double
+          description: End-tidal carbon dioxide in kPa.
+        temperature:
+          type: [number, 'null']
+          format: double
+          description: Core temperature in degrees Celsius.
+        agent_percent:
+          type: [number, 'null']
+          format: double
+          description: Inspired or expired volatile agent concentration as a percentage.
+        fresh_gas_flow_l:
+          type: [number, 'null']
+          format: double
+          description: Fresh gas flow in litres per minute.
+      required:
+        - anaesthetic_record_id
+    AnaestheticRecordTimedObservationPatch:
+      type: object
+      description: Partial merge-patch fields for a AnaestheticRecordTimedObservation (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        anaesthetic_record_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent anaesthetic record.
+        observed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp of the timed observation.
+        systolic_blood_pressure:
+          type: [number, 'null']
+          format: double
+          description: Systolic blood pressure in mmHg.
+        diastolic_blood_pressure:
+          type: [number, 'null']
+          format: double
+          description: Diastolic blood pressure in mmHg.
+        heart_rate:
+          type: [number, 'null']
+          format: double
+          description: Heart rate in beats per minute.
+        spo2:
+          type: [number, 'null']
+          format: double
+          description: Peripheral oxygen saturation (SpO2) as a percentage.
+        end_tidal_co2:
+          type: [number, 'null']
+          format: double
+          description: End-tidal carbon dioxide in kPa.
+        temperature:
+          type: [number, 'null']
+          format: double
+          description: Core temperature in degrees Celsius.
+        agent_percent:
+          type: [number, 'null']
+          format: double
+          description: Inspired or expired volatile agent concentration as a percentage.
+        fresh_gas_flow_l:
+          type: [number, 'null']
+          format: double
+          description: Fresh gas flow in litres per minute.

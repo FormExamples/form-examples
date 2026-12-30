@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CardiologyResponse'
+              $ref: '#/components/schemas/CardiologyResponseCreate'
       responses:
         '200':
           description: The newly created CardiologyResponse
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CardiologyResponse'
+              $ref: '#/components/schemas/CardiologyResponsePatch'
       responses:
         '200':
           description: The updated CardiologyResponse
@@ -536,6 +536,164 @@ components:
         performed, structured findings, the diagnosis, the key left-ventricular ejection fraction measurement,
         the management plan and follow-up, and critical-result communication. This is the source-of-truth
         record that the four-axis interpretation grade is computed from.
+    CardiologyResponseCreate:
+      type: object
+      description: Writable fields to create or replace a CardiologyResponse (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinicianId:
+          type: string
+          format: uuid
+          description: Foreign key to the responding cardiology clinician (author / signer).
+        originatingRequestReference:
+          type: string
+          maxLength: 255
+          description: Free-text reference linking this response back to the originating cardiology referral
+            request.
+        responseStatus:
+          type: string
+          enum:
+          - preliminary
+          - final
+          - amended
+          - cancelled
+          - ''
+          description: 'Response lifecycle status: preliminary, final, amended, cancelled.'
+        consultationType:
+          type: string
+          enum:
+          - clinic-review
+          - advice-and-guidance
+          - telephone
+          - inpatient-review
+          - virtual
+          - ''
+          description: 'Type of cardiology consultation: clinic-review, advice-and-guidance, telephone,
+            inpatient-review, virtual.'
+        assessedDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the patient was assessed / reviewed.
+        respondedDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the response was authored / signed.
+        clinicalSummary:
+          type: string
+          maxLength: 2000
+          description: Narrative clinical summary of the assessment.
+        examinationFindings:
+          type: string
+          maxLength: 1000
+          description: Cardiovascular examination findings.
+        investigationsPerformed:
+          type: string
+          maxLength: 1000
+          description: Investigations performed or reviewed (e.g. ECG, echocardiogram, stress test) and
+            their findings.
+        ischaemiaOrCad:
+          type: boolean
+          description: 'Structured finding: ischaemia or coronary artery disease present.'
+        significantArrhythmia:
+          type: boolean
+          description: 'Structured finding: significant arrhythmia present.'
+        reducedEjectionFraction:
+          type: boolean
+          description: 'Structured finding: reduced left-ventricular ejection fraction.'
+        significantValveDisease:
+          type: boolean
+          description: 'Structured finding: significant (moderate or severe) valve disease.'
+        structuralAbnormality:
+          type: boolean
+          description: 'Structured finding: structural cardiac abnormality (e.g. cardiomyopathy, congenital).'
+        uncontrolledHypertension:
+          type: boolean
+          description: 'Structured finding: uncontrolled hypertension.'
+        nonCardiacCause:
+          type: boolean
+          description: 'Structured finding: a non-cardiac cause was identified or judged most likely.'
+        primaryDiagnosisCategory:
+          type: string
+          enum:
+          - coronary-artery-disease
+          - heart-failure
+          - arrhythmia
+          - valve-disease
+          - hypertension
+          - cardiomyopathy
+          - non-cardiac
+          - no-abnormality
+          - other
+          - ''
+          description: 'Primary diagnosis category: coronary-artery-disease, heart-failure, arrhythmia,
+            valve-disease, hypertension, cardiomyopathy, non-cardiac, no-abnormality, other.'
+        diagnosisNarrative:
+          type: string
+          maxLength: 2000
+          description: Narrative diagnosis answering the referral clinical question.
+        lvEjectionFractionPercent:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Left-ventricular ejection fraction as a percentage (0-100), the key prognostic
+            measurement.
+        managementPlan:
+          type: string
+          maxLength: 2000
+          description: Management plan including investigations arranged and treatment.
+        medicationChanges:
+          type: string
+          maxLength: 1000
+          description: Medication changes recommended or made.
+        recommendedFollowUp:
+          type: string
+          maxLength: 1000
+          description: Recommended follow-up, including who should action it and when.
+        criticalResult:
+          type: boolean
+          description: Whether a critical or unexpected significant cardiac result is present (e.g. critical
+            arrhythmia, severe aortic stenosis, acute coronary syndrome).
+        criticalResultCommunicated:
+          type: boolean
+          description: Whether the critical result was communicated directly to the referrer / responsible
+            team.
+        reportedTo:
+          type: string
+          maxLength: 500
+          description: Who the critical / urgent result was communicated to, with date and time if applicable.
+      required:
+      - patientId
+      - clinicianId
+      - originatingRequestReference
+      - responseStatus
+      - consultationType
+      - clinicalSummary
+      - examinationFindings
+      - investigationsPerformed
+      - ischaemiaOrCad
+      - significantArrhythmia
+      - reducedEjectionFraction
+      - significantValveDisease
+      - structuralAbnormality
+      - uncontrolledHypertension
+      - nonCardiacCause
+      - primaryDiagnosisCategory
+      - diagnosisNarrative
+      - managementPlan
+      - medicationChanges
+      - recommendedFollowUp
+      - criticalResult
+      - criticalResultCommunicated
+      - reportedTo
     CardiologyResponseDashboardRow:
       type: object
       required:
@@ -765,6 +923,140 @@ components:
       - description
       description: Audit trail of every classification / severity / completeness / follow-up rule that
         fired for this response.
+    CardiologyResponsePatch:
+      type: object
+      description: Partial merge-patch fields for a CardiologyResponse (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinicianId:
+          type: string
+          format: uuid
+          description: Foreign key to the responding cardiology clinician (author / signer).
+        originatingRequestReference:
+          type: string
+          maxLength: 255
+          description: Free-text reference linking this response back to the originating cardiology referral
+            request.
+        responseStatus:
+          type: string
+          enum:
+          - preliminary
+          - final
+          - amended
+          - cancelled
+          - ''
+          description: 'Response lifecycle status: preliminary, final, amended, cancelled.'
+        consultationType:
+          type: string
+          enum:
+          - clinic-review
+          - advice-and-guidance
+          - telephone
+          - inpatient-review
+          - virtual
+          - ''
+          description: 'Type of cardiology consultation: clinic-review, advice-and-guidance, telephone,
+            inpatient-review, virtual.'
+        assessedDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the patient was assessed / reviewed.
+        respondedDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the response was authored / signed.
+        clinicalSummary:
+          type: string
+          maxLength: 2000
+          description: Narrative clinical summary of the assessment.
+        examinationFindings:
+          type: string
+          maxLength: 1000
+          description: Cardiovascular examination findings.
+        investigationsPerformed:
+          type: string
+          maxLength: 1000
+          description: Investigations performed or reviewed (e.g. ECG, echocardiogram, stress test) and
+            their findings.
+        ischaemiaOrCad:
+          type: boolean
+          description: 'Structured finding: ischaemia or coronary artery disease present.'
+        significantArrhythmia:
+          type: boolean
+          description: 'Structured finding: significant arrhythmia present.'
+        reducedEjectionFraction:
+          type: boolean
+          description: 'Structured finding: reduced left-ventricular ejection fraction.'
+        significantValveDisease:
+          type: boolean
+          description: 'Structured finding: significant (moderate or severe) valve disease.'
+        structuralAbnormality:
+          type: boolean
+          description: 'Structured finding: structural cardiac abnormality (e.g. cardiomyopathy, congenital).'
+        uncontrolledHypertension:
+          type: boolean
+          description: 'Structured finding: uncontrolled hypertension.'
+        nonCardiacCause:
+          type: boolean
+          description: 'Structured finding: a non-cardiac cause was identified or judged most likely.'
+        primaryDiagnosisCategory:
+          type: string
+          enum:
+          - coronary-artery-disease
+          - heart-failure
+          - arrhythmia
+          - valve-disease
+          - hypertension
+          - cardiomyopathy
+          - non-cardiac
+          - no-abnormality
+          - other
+          - ''
+          description: 'Primary diagnosis category: coronary-artery-disease, heart-failure, arrhythmia,
+            valve-disease, hypertension, cardiomyopathy, non-cardiac, no-abnormality, other.'
+        diagnosisNarrative:
+          type: string
+          maxLength: 2000
+          description: Narrative diagnosis answering the referral clinical question.
+        lvEjectionFractionPercent:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Left-ventricular ejection fraction as a percentage (0-100), the key prognostic
+            measurement.
+        managementPlan:
+          type: string
+          maxLength: 2000
+          description: Management plan including investigations arranged and treatment.
+        medicationChanges:
+          type: string
+          maxLength: 1000
+          description: Medication changes recommended or made.
+        recommendedFollowUp:
+          type: string
+          maxLength: 1000
+          description: Recommended follow-up, including who should action it and when.
+        criticalResult:
+          type: boolean
+          description: Whether a critical or unexpected significant cardiac result is present (e.g. critical
+            arrhythmia, severe aortic stenosis, acute coronary syndrome).
+        criticalResultCommunicated:
+          type: boolean
+          description: Whether the critical result was communicated directly to the referrer / responsible
+            team.
+        reportedTo:
+          type: string
+          maxLength: 500
+          description: Who the critical / urgent result was communicated to, with date and time if applicable.
     CardiologyResponseResult:
       type: object
       required:

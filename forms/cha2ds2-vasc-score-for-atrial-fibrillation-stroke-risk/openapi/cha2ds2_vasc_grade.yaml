@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Cha2ds2VascGrade"
+              $ref: "#/components/schemas/Cha2ds2VascGradeCreate"
       responses:
         "200":
           description: The newly created Cha2ds2VascGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Cha2ds2VascGrade"
+              $ref: "#/components/schemas/Cha2ds2VascGradePatch"
       responses:
         "200":
           description: The updated Cha2ds2VascGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Cha2ds2VascGrade"
+              $ref: "#/components/schemas/Cha2ds2VascGradeCreate"
       responses:
         "200":
           description: The updated Cha2ds2VascGrade
@@ -373,3 +373,126 @@ components:
         - anticoagulation_recommendation
         - graded_at
       description: "Computed CHA2DS2-VASc grading result: per-criterion sub-scores, summed total (0-9), derived risk band, looked-up annual stroke rate, and anticoagulation recommendation."
+    Cha2ds2VascGradeCreate:
+      type: object
+      description: Writable fields to create or replace a Cha2ds2VascGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        cha2ds2_vasc_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        congestive_heart_failure_points:
+          type: [integer, 'null']
+          format: int32
+          description: Points (0 or 1) awarded for criterion C, congestive heart failure / LV dysfunction.
+        hypertension_points:
+          type: [integer, 'null']
+          format: int32
+          description: Points (0 or 1) awarded for criterion H, hypertension.
+        age_points:
+          type: [integer, 'null']
+          format: int32
+          description: Points (0, 1, or 2) awarded for the age criterion (2 for >= 75, 1 for 65-74, 0 otherwise); mutually exclusive bands.
+        diabetes_points:
+          type: [integer, 'null']
+          format: int32
+          description: Points (0 or 1) awarded for criterion D, diabetes mellitus.
+        stroke_points:
+          type: [integer, 'null']
+          format: int32
+          description: Points (0 or 2) awarded for criterion S2, prior stroke / TIA / thromboembolism.
+        vascular_disease_points:
+          type: [integer, 'null']
+          format: int32
+          description: Points (0 or 1) awarded for criterion V, vascular disease.
+        sex_points:
+          type: [integer, 'null']
+          format: int32
+          description: Points (0 or 1) awarded for the sex category (1 for female).
+        total_score:
+          type: [integer, 'null']
+          format: int32
+          description: Summed CHA2DS2-VASc score across the criteria (0-9 when complete).
+        risk_band:
+          type: string
+          enum:
+            - low
+            - intermediate
+            - high
+            - ""
+          description: "Derived risk band: low, intermediate, or high."
+        annual_stroke_risk_percent:
+          type: [number, 'null']
+          format: double
+          description: Estimated annual ischaemic-stroke rate as a percentage, looked up by total score (Lip et al., Stroke 2010;41:2731-2738).
+        anticoagulation_recommendation:
+          type: string
+          description: "Anticoagulation recommendation mirroring the risk band: none (low), consider (intermediate), or recommended (high)."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+      required:
+        - cha2ds2_vasc_id
+        - risk_band
+        - anticoagulation_recommendation
+        - graded_at
+    Cha2ds2VascGradePatch:
+      type: object
+      description: Partial merge-patch fields for a Cha2ds2VascGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        cha2ds2_vasc_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        congestive_heart_failure_points:
+          type: [integer, 'null']
+          format: int32
+          description: Points (0 or 1) awarded for criterion C, congestive heart failure / LV dysfunction.
+        hypertension_points:
+          type: [integer, 'null']
+          format: int32
+          description: Points (0 or 1) awarded for criterion H, hypertension.
+        age_points:
+          type: [integer, 'null']
+          format: int32
+          description: Points (0, 1, or 2) awarded for the age criterion (2 for >= 75, 1 for 65-74, 0 otherwise); mutually exclusive bands.
+        diabetes_points:
+          type: [integer, 'null']
+          format: int32
+          description: Points (0 or 1) awarded for criterion D, diabetes mellitus.
+        stroke_points:
+          type: [integer, 'null']
+          format: int32
+          description: Points (0 or 2) awarded for criterion S2, prior stroke / TIA / thromboembolism.
+        vascular_disease_points:
+          type: [integer, 'null']
+          format: int32
+          description: Points (0 or 1) awarded for criterion V, vascular disease.
+        sex_points:
+          type: [integer, 'null']
+          format: int32
+          description: Points (0 or 1) awarded for the sex category (1 for female).
+        total_score:
+          type: [integer, 'null']
+          format: int32
+          description: Summed CHA2DS2-VASc score across the criteria (0-9 when complete).
+        risk_band:
+          type: string
+          enum:
+            - low
+            - intermediate
+            - high
+            - ""
+          description: "Derived risk band: low, intermediate, or high."
+        annual_stroke_risk_percent:
+          type: [number, 'null']
+          format: double
+          description: Estimated annual ischaemic-stroke rate as a percentage, looked up by total score (Lip et al., Stroke 2010;41:2731-2738).
+        anticoagulation_recommendation:
+          type: string
+          description: "Anticoagulation recommendation mirroring the risk band: none (low), consider (intermediate), or recommended (high)."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.

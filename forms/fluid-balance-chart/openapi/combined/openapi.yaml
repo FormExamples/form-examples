@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/FluidBalanceChartEntry'
+              $ref: '#/components/schemas/FluidBalanceChartEntryCreate'
       responses:
         '200':
           description: The newly created FluidBalanceChartEntry
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/FluidBalanceChartEntry'
+              $ref: '#/components/schemas/FluidBalanceChartEntryPatch'
       responses:
         '200':
           description: The updated FluidBalanceChartEntry
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/FluidBalanceChartEntry'
+              $ref: '#/components/schemas/FluidBalanceChartEntryCreate'
       responses:
         '200':
           description: The updated FluidBalanceChartEntry
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/FluidBalanceChartGradeFlag'
+              $ref: '#/components/schemas/FluidBalanceChartGradeFlagCreate'
       responses:
         '200':
           description: The newly created FluidBalanceChartGradeFlag
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/FluidBalanceChartGradeFlag'
+              $ref: '#/components/schemas/FluidBalanceChartGradeFlagPatch'
       responses:
         '200':
           description: The updated FluidBalanceChartGradeFlag
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/FluidBalanceChartGradeFlag'
+              $ref: '#/components/schemas/FluidBalanceChartGradeFlagCreate'
       responses:
         '200':
           description: The updated FluidBalanceChartGradeFlag
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/FluidBalanceChartGradeRule'
+              $ref: '#/components/schemas/FluidBalanceChartGradeRuleCreate'
       responses:
         '200':
           description: The newly created FluidBalanceChartGradeRule
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/FluidBalanceChartGradeRule'
+              $ref: '#/components/schemas/FluidBalanceChartGradeRulePatch'
       responses:
         '200':
           description: The updated FluidBalanceChartGradeRule
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/FluidBalanceChartGradeRule'
+              $ref: '#/components/schemas/FluidBalanceChartGradeRuleCreate'
       responses:
         '200':
           description: The updated FluidBalanceChartGradeRule
@@ -1113,7 +1113,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/FluidBalanceChartGrade'
+              $ref: '#/components/schemas/FluidBalanceChartGradeCreate'
       responses:
         '200':
           description: The newly created FluidBalanceChartGrade
@@ -1197,7 +1197,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/FluidBalanceChartGrade'
+              $ref: '#/components/schemas/FluidBalanceChartGradePatch'
       responses:
         '200':
           description: The updated FluidBalanceChartGrade
@@ -1244,7 +1244,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/FluidBalanceChartGrade'
+              $ref: '#/components/schemas/FluidBalanceChartGradeCreate'
       responses:
         '200':
           description: The updated FluidBalanceChartGrade
@@ -1371,7 +1371,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/FluidBalanceChart'
+              $ref: '#/components/schemas/FluidBalanceChartCreate'
       responses:
         '200':
           description: The newly created FluidBalanceChart
@@ -1455,7 +1455,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/FluidBalanceChart'
+              $ref: '#/components/schemas/FluidBalanceChartPatch'
       responses:
         '200':
           description: The updated FluidBalanceChart
@@ -1502,7 +1502,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/FluidBalanceChart'
+              $ref: '#/components/schemas/FluidBalanceChartCreate'
       responses:
         '200':
           description: The updated FluidBalanceChart
@@ -1642,7 +1642,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -1726,7 +1726,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -1773,7 +1773,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -1912,6 +1912,123 @@ components:
       - registrationNumber
       description: Clinician identifying information for the charting professional who records the fluid
         balance chart.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Clinician full name as recorded in the rota.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - nurse
+          - doctor
+          - healthcare-assistant
+          - other
+          - ''
+          description: 'Primary clinical role: nurse, doctor, healthcare-assistant, or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Clinician full name as recorded in the rota.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - nurse
+          - doctor
+          - healthcare-assistant
+          - other
+          - ''
+          description: 'Primary clinical role: nurse, doctor, healthcare-assistant, or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
     FluidBalanceChart:
       type: object
       properties:
@@ -1988,6 +2105,68 @@ components:
       - clinicalNote
       description: 'Parent fluid balance chart header: charting context, patient identification, charting
         period, and patient weight enabling the mL/kg/h urine output rate.'
+    FluidBalanceChartCreate:
+      type: object
+      description: Writable fields to create or replace a FluidBalanceChart (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient this chart is for (restricted delete).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the charting clinician (restricted delete); optional.
+        clinicianName:
+          type: string
+          description: Name of the charting clinician as entered on the chart.
+        clinicianRole:
+          type: string
+          enum:
+          - nurse
+          - doctor
+          - healthcare-assistant
+          - other
+          - ''
+          description: 'Role of the charting clinician: nurse, doctor, healthcare-assistant, or other.'
+        patientIdentifier:
+          type: string
+          description: Local patient identifier as entered on the chart.
+        wardOrUnit:
+          type: string
+          description: Ward or unit name where the chart is being kept.
+        chartStartAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the charting period starts.
+        chartPeriodHours:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Charting period in hours (default 24); used to scale balance thresholds and compute
+            the mL/kg/h rate.
+        weightKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Patient weight in kilograms; enables the urine output rate in mL/kg/h.
+        clinicalNote:
+          type: string
+          description: Free-text summary note for the chart.
+      required:
+      - patientId
+      - clinicianName
+      - clinicianRole
+      - patientIdentifier
+      - wardOrUnit
+      - clinicalNote
     FluidBalanceChartEntry:
       type: object
       properties:
@@ -2054,6 +2233,105 @@ components:
       - description
       description: Timed intake and output line items for a fluid balance chart; cascades from the parent
         chart.
+    FluidBalanceChartEntryCreate:
+      type: object
+      description: Writable fields to create or replace a FluidBalanceChartEntry (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        fluidBalanceChartId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent fluid balance chart.
+        entryAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the volume was recorded.
+        direction:
+          type: string
+          enum:
+          - intake
+          - output
+          - ''
+          description: 'Direction of the volume: intake or output.'
+        category:
+          type: string
+          enum:
+          - oral
+          - iv
+          - enteral
+          - blood-products
+          - other-intake
+          - urine
+          - drains
+          - vomit-ng
+          - stool
+          - insensible-other
+          - ''
+          description: 'Fluid category: intake (oral, iv, enteral, blood-products, other-intake) or output
+            (urine, drains, vomit-ng, stool, insensible-other).'
+        description:
+          type: string
+          description: Optional route or free-text description of the recorded volume.
+        volumeMl:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Recorded volume in millilitres; null when not recorded.
+      required:
+      - fluidBalanceChartId
+      - direction
+      - category
+      - description
+    FluidBalanceChartEntryPatch:
+      type: object
+      description: Partial merge-patch fields for a FluidBalanceChartEntry (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        fluidBalanceChartId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent fluid balance chart.
+        entryAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the volume was recorded.
+        direction:
+          type: string
+          enum:
+          - intake
+          - output
+          - ''
+          description: 'Direction of the volume: intake or output.'
+        category:
+          type: string
+          enum:
+          - oral
+          - iv
+          - enteral
+          - blood-products
+          - other-intake
+          - urine
+          - drains
+          - vomit-ng
+          - stool
+          - insensible-other
+          - ''
+          description: 'Fluid category: intake (oral, iv, enteral, blood-products, other-intake) or output
+            (urine, drains, vomit-ng, stool, insensible-other).'
+        description:
+          type: string
+          description: Optional route or free-text description of the recorded volume.
+        volumeMl:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Recorded volume in millilitres; null when not recorded.
     FluidBalanceChartGrade:
       type: object
       properties:
@@ -2135,6 +2413,73 @@ components:
       - gradedAt
       description: 'Computed grading result for a fluid balance chart: intake/output totals, net balance,
         urine output rate, and the classified fluid status; 1:1 with the chart.'
+    FluidBalanceChartGradeCreate:
+      type: object
+      description: Writable fields to create or replace a FluidBalanceChartGrade (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        fluidBalanceChartId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent fluid balance chart (unique, 1:1).
+        totalIntakeMl:
+          type: number
+          format: double
+          description: Sum of all recorded intake volumes in millilitres.
+        totalOutputMl:
+          type: number
+          format: double
+          description: Sum of all recorded output volumes in millilitres.
+        netBalanceMl:
+          type: number
+          format: double
+          description: Net balance in millilitres (total intake minus total output); positive is a net
+            gain.
+        urineOutputMl:
+          type: number
+          format: double
+          description: Total urine output in millilitres (sum of output entries with category urine).
+        hoursObserved:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Hours over which the chart was observed (chart period, or the span of entries);
+            null when unknown.
+        weightKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Patient weight in kilograms used for the mL/kg/h calculation; null when unknown.
+        urineOutputMlKgH:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Urine output rate in millilitres per kilogram per hour; null when weight or hours
+            are unknown.
+        fluidStatus:
+          type: string
+          enum:
+          - balanced
+          - positive
+          - negative
+          - oliguria
+          - ''
+          description: 'Classified fluid status: balanced, positive, negative, or oliguria.'
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+      required:
+      - fluidBalanceChartId
+      - totalIntakeMl
+      - totalOutputMl
+      - netBalanceMl
+      - urineOutputMl
+      - fluidStatus
+      - gradedAt
     FluidBalanceChartGradeFlag:
       type: object
       properties:
@@ -2199,6 +2544,158 @@ components:
       - suggestedAction
       description: Flagged issues raised independently of the fluid-status classification, with priority
         and a suggested action for the clinical team.
+    FluidBalanceChartGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a FluidBalanceChartGradeFlag (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        fluidBalanceChartGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-FLUID-OVERLOAD-001).
+        category:
+          type: string
+          enum:
+          - fluid-overload
+          - dehydration
+          - oliguria
+          - anuria
+          - incomplete-recording
+          - fluid-overload-risk
+          - dehydration-hypovolaemia
+          - other
+          - ''
+          description: 'Flag category: fluid-overload, dehydration, oliguria, anuria, incomplete-recording,
+            fluid-overload-risk, dehydration-hypovolaemia, or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "review for pulmonary or peripheral oedema").
+      required:
+      - fluidBalanceChartGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    FluidBalanceChartGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a FluidBalanceChartGradeFlag (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        fluidBalanceChartGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-FLUID-OVERLOAD-001).
+        category:
+          type: string
+          enum:
+          - fluid-overload
+          - dehydration
+          - oliguria
+          - anuria
+          - incomplete-recording
+          - fluid-overload-risk
+          - dehydration-hypovolaemia
+          - other
+          - ''
+          description: 'Flag category: fluid-overload, dehydration, oliguria, anuria, incomplete-recording,
+            fluid-overload-risk, dehydration-hypovolaemia, or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "review for pulmonary or peripheral oedema").
+    FluidBalanceChartGradePatch:
+      type: object
+      description: Partial merge-patch fields for a FluidBalanceChartGrade (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        fluidBalanceChartId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent fluid balance chart (unique, 1:1).
+        totalIntakeMl:
+          type: number
+          format: double
+          description: Sum of all recorded intake volumes in millilitres.
+        totalOutputMl:
+          type: number
+          format: double
+          description: Sum of all recorded output volumes in millilitres.
+        netBalanceMl:
+          type: number
+          format: double
+          description: Net balance in millilitres (total intake minus total output); positive is a net
+            gain.
+        urineOutputMl:
+          type: number
+          format: double
+          description: Total urine output in millilitres (sum of output entries with category urine).
+        hoursObserved:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Hours over which the chart was observed (chart period, or the span of entries);
+            null when unknown.
+        weightKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Patient weight in kilograms used for the mL/kg/h calculation; null when unknown.
+        urineOutputMlKgH:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Urine output rate in millilitres per kilogram per hour; null when weight or hours
+            are unknown.
+        fluidStatus:
+          type: string
+          enum:
+          - balanced
+          - positive
+          - negative
+          - oliguria
+          - ''
+          description: 'Classified fluid status: balanced, positive, negative, or oliguria.'
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
     FluidBalanceChartGradeRule:
       type: object
       properties:
@@ -2238,6 +2735,108 @@ components:
       - category
       - description
       description: 'Audit trail of every classification rule that fired during grading: category and description.'
+    FluidBalanceChartGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a FluidBalanceChartGradeRule (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        fluidBalanceChartGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-STATUS-OLIGURIA-01).
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. fluid-status, threshold-scaling).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - fluidBalanceChartGradeId
+      - ruleId
+      - category
+      - description
+    FluidBalanceChartGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a FluidBalanceChartGradeRule (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        fluidBalanceChartGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-STATUS-OLIGURIA-01).
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. fluid-status, threshold-scaling).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    FluidBalanceChartPatch:
+      type: object
+      description: Partial merge-patch fields for a FluidBalanceChart (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient this chart is for (restricted delete).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the charting clinician (restricted delete); optional.
+        clinicianName:
+          type: string
+          description: Name of the charting clinician as entered on the chart.
+        clinicianRole:
+          type: string
+          enum:
+          - nurse
+          - doctor
+          - healthcare-assistant
+          - other
+          - ''
+          description: 'Role of the charting clinician: nurse, doctor, healthcare-assistant, or other.'
+        patientIdentifier:
+          type: string
+          description: Local patient identifier as entered on the chart.
+        wardOrUnit:
+          type: string
+          description: Ward or unit name where the chart is being kept.
+        chartStartAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the charting period starts.
+        chartPeriodHours:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Charting period in hours (default 24); used to scale balance thresholds and compute
+            the mL/kg/h rate.
+        weightKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Patient weight in kilograms; enables the urine output rate in mL/kg/h.
+        clinicalNote:
+          type: string
+          description: Free-text summary note for the chart.
     Patient:
       type: object
       properties:
@@ -2337,6 +2936,173 @@ components:
       - sex
       - allergiesSummary
       description: Patient demographic information used by the fluid balance chart record.
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name as recorded on the wristband.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
+      required:
+      - name
+      - birthDate
+      - sex
+      - allergiesSummary
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name as recorded on the wristband.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
     Problem:
       type: object
       description: RFC 9457 problem details

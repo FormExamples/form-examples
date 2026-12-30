@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CorrectedCalciumCalculatorGrade"
+              $ref: "#/components/schemas/CorrectedCalciumCalculatorGradeCreate"
       responses:
         "200":
           description: The newly created CorrectedCalciumCalculatorGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CorrectedCalciumCalculatorGrade"
+              $ref: "#/components/schemas/CorrectedCalciumCalculatorGradePatch"
       responses:
         "200":
           description: The updated CorrectedCalciumCalculatorGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CorrectedCalciumCalculatorGrade"
+              $ref: "#/components/schemas/CorrectedCalciumCalculatorGradeCreate"
       responses:
         "200":
           description: The updated CorrectedCalciumCalculatorGrade
@@ -338,3 +338,57 @@ components:
         - classification
         - graded_at
       description: "Computed corrected-calcium result: the albumin-adjusted corrected calcium value and its classification against the adult reference range (1:1 with the parent calculation record)."
+    CorrectedCalciumCalculatorGradeCreate:
+      type: object
+      description: Writable fields to create or replace a CorrectedCalciumCalculatorGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        corrected_calcium_calculator_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent calculation record (unique, 1:1).
+        corrected_calcium_mmol_l:
+          type: [number, 'null']
+          format: double
+          description: Albumin-adjusted corrected calcium in mmol/L (null when either input is missing).
+        classification:
+          type: string
+          enum:
+            - hypocalcaemia
+            - normal
+            - hypercalcaemia
+            - unknown
+            - ""
+          description: "Classification against the adult reference range 2.20-2.60 mmol/L: hypocalcaemia, normal, or hypercalcaemia. Empty while an answer it needs is missing. Rows stored before 2026-12-23 may hold unknown."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
+      required:
+        - corrected_calcium_calculator_id
+        - classification
+        - graded_at
+    CorrectedCalciumCalculatorGradePatch:
+      type: object
+      description: Partial merge-patch fields for a CorrectedCalciumCalculatorGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        corrected_calcium_calculator_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent calculation record (unique, 1:1).
+        corrected_calcium_mmol_l:
+          type: [number, 'null']
+          format: double
+          description: Albumin-adjusted corrected calcium in mmol/L (null when either input is missing).
+        classification:
+          type: string
+          enum:
+            - hypocalcaemia
+            - normal
+            - hypercalcaemia
+            - unknown
+            - ""
+          description: "Classification against the adult reference range 2.20-2.60 mmol/L: hypocalcaemia, normal, or hypercalcaemia. Empty while an answer it needs is missing. Rows stored before 2026-12-23 may hold unknown."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.

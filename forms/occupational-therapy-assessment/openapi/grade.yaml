@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradeCreate"
       responses:
         "200":
           description: The newly created Grade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradePatch"
       responses:
         "200":
           description: The updated Grade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradeCreate"
       responses:
         "200":
           description: The updated Grade
@@ -350,3 +350,80 @@ components:
         - satisfaction_category
         - graded_at
       description: Computed COPM grading result for the occupational therapy assessment. One-to-one child of assessment.
+    GradeCreate:
+      type: object
+      description: Writable fields to create or replace a Grade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        performance_mean_score:
+          type: [number, 'null']
+          format: double
+          description: Mean COPM performance score across all rated occupational issues (1-10).
+        satisfaction_mean_score:
+          type: [number, 'null']
+          format: double
+          description: Mean COPM satisfaction score across all rated occupational issues (1-10).
+        performance_category:
+          type: string
+          enum:
+            - significant-issues
+            - moderate-concerns
+            - good-performance
+            - ""
+          description: "Performance category: significant-issues (<5), moderate-concerns (5-7), good-performance (>7), or empty."
+        satisfaction_category:
+          type: string
+          enum:
+            - significant-issues
+            - moderate-concerns
+            - good-performance
+            - ""
+          description: "Satisfaction category: significant-issues (<5), moderate-concerns (5-7), good-performance (>7), or empty."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the COPM grading was computed.
+      required:
+        - assessment_id
+        - performance_category
+        - satisfaction_category
+        - graded_at
+    GradePatch:
+      type: object
+      description: Partial merge-patch fields for a Grade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        performance_mean_score:
+          type: [number, 'null']
+          format: double
+          description: Mean COPM performance score across all rated occupational issues (1-10).
+        satisfaction_mean_score:
+          type: [number, 'null']
+          format: double
+          description: Mean COPM satisfaction score across all rated occupational issues (1-10).
+        performance_category:
+          type: string
+          enum:
+            - significant-issues
+            - moderate-concerns
+            - good-performance
+            - ""
+          description: "Performance category: significant-issues (<5), moderate-concerns (5-7), good-performance (>7), or empty."
+        satisfaction_category:
+          type: string
+          enum:
+            - significant-issues
+            - moderate-concerns
+            - good-performance
+            - ""
+          description: "Satisfaction category: significant-issues (<5), moderate-concerns (5-7), good-performance (>7), or empty."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the COPM grading was computed.

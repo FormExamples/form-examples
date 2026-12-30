@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PatientAllergy"
+              $ref: "#/components/schemas/PatientAllergyCreate"
       responses:
         "200":
           description: The newly created PatientAllergy
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PatientAllergy"
+              $ref: "#/components/schemas/PatientAllergyPatch"
       responses:
         "200":
           description: The updated PatientAllergy
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PatientAllergy"
+              $ref: "#/components/schemas/PatientAllergyCreate"
       responses:
         "200":
           description: The updated PatientAllergy
@@ -324,3 +324,30 @@ components:
         - patient_id
         - allergy_id
       description: Patient allergy.
+    PatientAllergyCreate:
+      type: object
+      description: Writable fields to create or replace a PatientAllergy (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient table.
+        allergy_id:
+          type: string
+          format: uuid
+          description: Foreign key to the allergy table.
+      required:
+        - patient_id
+        - allergy_id
+    PatientAllergyPatch:
+      type: object
+      description: Partial merge-patch fields for a PatientAllergy (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient table.
+        allergy_id:
+          type: string
+          format: uuid
+          description: Foreign key to the allergy table.

@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MentalStateExaminationGradeRule"
+              $ref: "#/components/schemas/MentalStateExaminationGradeRuleCreate"
       responses:
         "200":
           description: The newly created MentalStateExaminationGradeRule
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MentalStateExaminationGradeRule"
+              $ref: "#/components/schemas/MentalStateExaminationGradeRulePatch"
       responses:
         "200":
           description: The updated MentalStateExaminationGradeRule
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MentalStateExaminationGradeRule"
+              $ref: "#/components/schemas/MentalStateExaminationGradeRuleCreate"
       responses:
         "200":
           description: The updated MentalStateExaminationGradeRule
@@ -349,3 +349,77 @@ components:
         - category
         - description
       description: "Audit trail of every completeness-and-risk rule that fired during grading: domain, category, and description."
+    MentalStateExaminationGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a MentalStateExaminationGradeRule (server-managed id, created_at, and updated_at omitted).
+      properties:
+        mental_state_examination_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-THOUGHT-DOCUMENTED-01).
+        domain:
+          type: string
+          enum:
+            - appearance-behaviour
+            - speech
+            - emotion
+            - perception
+            - thought
+            - insight
+            - cognition
+            - completeness
+            - risk
+            - ""
+          description: "ASEPTIC domain the rule concerns: appearance-behaviour, speech, emotion, perception, thought, insight, cognition, or the cross-cutting completeness or risk."
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. domain-documented, risk-flag, completeness).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+        - mental_state_examination_grade_id
+        - rule_id
+        - domain
+        - category
+        - description
+    MentalStateExaminationGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a MentalStateExaminationGradeRule (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        mental_state_examination_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-THOUGHT-DOCUMENTED-01).
+        domain:
+          type: string
+          enum:
+            - appearance-behaviour
+            - speech
+            - emotion
+            - perception
+            - thought
+            - insight
+            - cognition
+            - completeness
+            - risk
+            - ""
+          description: "ASEPTIC domain the rule concerns: appearance-behaviour, speech, emotion, perception, thought, insight, cognition, or the cross-cutting completeness or risk."
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. domain-documented, risk-flag, completeness).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.

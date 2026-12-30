@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalRenalTransplantRecipientRequestGradeFlag'
+              $ref: '#/components/schemas/MedicalRenalTransplantRecipientRequestGradeFlagCreate'
       responses:
         '200':
           description: The newly created MedicalRenalTransplantRecipientRequestGradeFlag
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalRenalTransplantRecipientRequestGradeFlag'
+              $ref: '#/components/schemas/MedicalRenalTransplantRecipientRequestGradeFlagPatch'
       responses:
         '200':
           description: The updated MedicalRenalTransplantRecipientRequestGradeFlag
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalRenalTransplantRecipientRequestGradeFlag'
+              $ref: '#/components/schemas/MedicalRenalTransplantRecipientRequestGradeFlagCreate'
       responses:
         '200':
           description: The updated MedicalRenalTransplantRecipientRequestGradeFlag
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalRenalTransplantRecipientRequestGradeRule'
+              $ref: '#/components/schemas/MedicalRenalTransplantRecipientRequestGradeRuleCreate'
       responses:
         '200':
           description: The newly created MedicalRenalTransplantRecipientRequestGradeRule
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalRenalTransplantRecipientRequestGradeRule'
+              $ref: '#/components/schemas/MedicalRenalTransplantRecipientRequestGradeRulePatch'
       responses:
         '200':
           description: The updated MedicalRenalTransplantRecipientRequestGradeRule
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalRenalTransplantRecipientRequestGradeRule'
+              $ref: '#/components/schemas/MedicalRenalTransplantRecipientRequestGradeRuleCreate'
       responses:
         '200':
           description: The updated MedicalRenalTransplantRecipientRequestGradeRule
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalRenalTransplantRecipientRequestGrade'
+              $ref: '#/components/schemas/MedicalRenalTransplantRecipientRequestGradeCreate'
       responses:
         '200':
           description: The newly created MedicalRenalTransplantRecipientRequestGrade
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalRenalTransplantRecipientRequestGrade'
+              $ref: '#/components/schemas/MedicalRenalTransplantRecipientRequestGradePatch'
       responses:
         '200':
           description: The updated MedicalRenalTransplantRecipientRequestGrade
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalRenalTransplantRecipientRequestGrade'
+              $ref: '#/components/schemas/MedicalRenalTransplantRecipientRequestGradeCreate'
       responses:
         '200':
           description: The updated MedicalRenalTransplantRecipientRequestGrade
@@ -1113,7 +1113,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalRenalTransplantRecipientRequestTest'
+              $ref: '#/components/schemas/MedicalRenalTransplantRecipientRequestTestCreate'
       responses:
         '200':
           description: The newly created MedicalRenalTransplantRecipientRequestTest
@@ -1197,7 +1197,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalRenalTransplantRecipientRequestTest'
+              $ref: '#/components/schemas/MedicalRenalTransplantRecipientRequestTestPatch'
       responses:
         '200':
           description: The updated MedicalRenalTransplantRecipientRequestTest
@@ -1244,7 +1244,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalRenalTransplantRecipientRequestTest'
+              $ref: '#/components/schemas/MedicalRenalTransplantRecipientRequestTestCreate'
       responses:
         '200':
           description: The updated MedicalRenalTransplantRecipientRequestTest
@@ -1371,7 +1371,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalRenalTransplantRecipientRequest'
+              $ref: '#/components/schemas/MedicalRenalTransplantRecipientRequestCreate'
       responses:
         '200':
           description: The newly created MedicalRenalTransplantRecipientRequest
@@ -1455,7 +1455,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalRenalTransplantRecipientRequest'
+              $ref: '#/components/schemas/MedicalRenalTransplantRecipientRequestPatch'
       responses:
         '200':
           description: The updated MedicalRenalTransplantRecipientRequest
@@ -1502,7 +1502,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalRenalTransplantRecipientRequest'
+              $ref: '#/components/schemas/MedicalRenalTransplantRecipientRequestCreate'
       responses:
         '200':
           description: The updated MedicalRenalTransplantRecipientRequest
@@ -1642,7 +1642,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -1726,7 +1726,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -1773,7 +1773,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -1907,6 +1907,115 @@ components:
       - registrationBody
       - registrationNumber
       description: Clinician who requests the tests (and, where different, collects the samples).
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - nephrologist
+          - transplant-surgeon
+          - transplant-coordinator
+          - dialysis-nurse
+          - phlebotomist
+          - other
+          - ''
+          description: 'Clinician role: nephrologist, transplant-surgeon, transplant-coordinator, dialysis-nurse,
+            phlebotomist, other.'
+        registrationBody:
+          type: string
+          description: Professional registration body, as free text (varies by jurisdiction).
+        registrationNumber:
+          type: string
+          description: Professional registration number.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - nephrologist
+          - transplant-surgeon
+          - transplant-coordinator
+          - dialysis-nurse
+          - phlebotomist
+          - other
+          - ''
+          description: 'Clinician role: nephrologist, transplant-surgeon, transplant-coordinator, dialysis-nurse,
+            phlebotomist, other.'
+        registrationBody:
+          type: string
+          description: Professional registration body, as free text (varies by jurisdiction).
+        registrationNumber:
+          type: string
+          description: Professional registration number.
     MedicalRenalTransplantRecipientRequest:
       type: object
       properties:
@@ -2167,6 +2276,251 @@ components:
       description: 'Renal transplant recipient request: organ required, sensitisation history, clinical
         information, dialysis, requester and sample-collection details, and laboratory-use fields. Requested
         tests are in the child table.'
+    MedicalRenalTransplantRecipientRequestCreate:
+      type: object
+      description: Writable fields to create or replace a MedicalRenalTransplantRecipientRequest (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the transplant recipient.
+        clinicianId:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician.
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - received
+          - vetted
+          - rejected
+          - ''
+          description: 'Request lifecycle status: draft, submitted, received, vetted, rejected.'
+        requestDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the request was made.
+        organRequired:
+          type: string
+          enum:
+          - kidney
+          - kidney-pancreas
+          - pancreas
+          - ''
+          description: 'Organ required: kidney, kidney-pancreas, pancreas.'
+        previousTransplantCount:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of previous transplants; NULL when unknown or not answered.
+        previousTransplantDates:
+          type: string
+          maxLength: 500
+          description: Dates of previous transplants.
+        transfusionCount:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of previous blood transfusions; NULL when unknown or not answered.
+        transfusionDates:
+          type: string
+          maxLength: 500
+          description: Dates of previous transfusions.
+        pregnancyCount:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of previous pregnancies; NULL when unknown, not applicable or not answered.
+        pregnancyDates:
+          type: string
+          maxLength: 500
+          description: Dates of previous pregnancies.
+        autoimmuneDisease:
+          type: boolean
+          description: Whether the recipient has an autoimmune disease.
+        virologyRisk:
+          type: boolean
+          description: Whether the recipient has a virology risk (for example a blood-borne virus) the
+            laboratory should know about.
+        immunosuppression:
+          type: string
+          maxLength: 500
+          description: Current immunosuppression, if any.
+        clinicalInformation:
+          type: string
+          maxLength: 1000
+          description: Additional clinical information supporting the request.
+        recipientAboGroup:
+          type: string
+          enum:
+          - a
+          - b
+          - ab
+          - o
+          - unknown
+          - ''
+          description: 'Recipient ABO blood group, if known: a, b, ab, o, unknown. Not on the source paper
+            form; recommended for ABO-incompatibility checks.'
+        dialysisMode:
+          type: string
+          enum:
+          - unit-haemodialysis
+          - capd
+          - home-peritoneal-dialysis
+          - pre-dialysis
+          - failing-transplant
+          - ''
+          description: 'Mode of dialysis: unit-haemodialysis, capd, home-peritoneal-dialysis, pre-dialysis,
+            failing-transplant.'
+        dialysisUnitName:
+          type: string
+          maxLength: 255
+          description: Name of the recipient's dialysis unit (free text so any region can use it).
+        urgentTesting:
+          type: boolean
+          description: Whether the samples require urgent testing.
+        urgentTestingReason:
+          type: string
+          maxLength: 500
+          description: Reason urgent testing is needed.
+        dfppStatus:
+          type: string
+          enum:
+          - pre-dfpp
+          - post-dfpp
+          - no-dfpp
+          - ''
+          description: 'Double-filtration plasmapheresis (DFPP) status for ABO-incompatible transplant
+            monitoring: pre-dfpp, post-dfpp, no-dfpp.'
+        postTransfusionDatesAndNumber:
+          type: string
+          maxLength: 500
+          description: Date(s) and number of transfusions, for post-transfusion HLA antibody monitoring.
+        donorReference:
+          type: string
+          maxLength: 100
+          description: Donor identifier or reference supplied by the requester for donor-specific tests,
+            if any.
+        requestedBySignedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: When the requester signed the request.
+        transplantCentreName:
+          type: string
+          maxLength: 255
+          description: Name of the transplant centre.
+        consentAndIdentityConfirmed:
+          type: boolean
+          description: Requester confirms informed consent was obtained and patient identity verified
+            for the requested tests.
+        sampleCollectorName:
+          type: string
+          maxLength: 255
+          description: Name of the person who collected the samples.
+        sampleCollectedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the samples were collected.
+        identifiersOnSampleCount:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of patient identifiers on the sample labels (minimum 3 required).
+        identifiersOnFormCount:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of patient identifiers on the request form (minimum 3 required).
+        sampleAndFormDetailsMatch:
+          type: boolean
+          description: Whether the details on the samples and the form match.
+        samplesEdtaPurpleCount:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of purple-top EDTA tubes (addressograph-labelled) sent.
+        samplesEdtaPinkHandLabelledCount:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of pink-top EDTA tubes (hand-labelled) sent.
+        samplesSerumCount:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of serum tubes (red or gold) sent.
+        samplesOtherDescription:
+          type: string
+          maxLength: 255
+          description: Other sample types sent, if any.
+        laboratoryDonorIdentifier:
+          type: string
+          maxLength: 100
+          description: 'Laboratory use: donor identifier assigned by the laboratory.'
+        laboratoryRecipientIdentifier:
+          type: string
+          maxLength: 100
+          description: 'Laboratory use: recipient identifier assigned by the laboratory.'
+        laboratorySampleNumber:
+          type: string
+          maxLength: 100
+          description: 'Laboratory use: sample number.'
+        laboratorySampleReceivedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: 'Laboratory use: date and time the sample was received.'
+        laboratoryIdentifiersCheckedBy:
+          type: string
+          maxLength: 255
+          description: 'Laboratory use: name of the person who checked the sample identifiers.'
+      required:
+      - patientId
+      - clinicianId
+      - status
+      - organRequired
+      - previousTransplantDates
+      - transfusionDates
+      - pregnancyDates
+      - autoimmuneDisease
+      - virologyRisk
+      - immunosuppression
+      - clinicalInformation
+      - recipientAboGroup
+      - dialysisMode
+      - dialysisUnitName
+      - urgentTesting
+      - urgentTestingReason
+      - dfppStatus
+      - postTransfusionDatesAndNumber
+      - donorReference
+      - transplantCentreName
+      - consentAndIdentityConfirmed
+      - sampleCollectorName
+      - sampleAndFormDetailsMatch
+      - samplesOtherDescription
+      - laboratoryDonorIdentifier
+      - laboratoryRecipientIdentifier
+      - laboratorySampleNumber
+      - laboratoryIdentifiersCheckedBy
     MedicalRenalTransplantRecipientRequestGrade:
       type: object
       properties:
@@ -2270,6 +2624,94 @@ components:
       description: 'Computed result of the four-axis engine for one request: test-selection appropriateness,
         identity / sample safety, completeness and triage priority, plus the derived sample requirements
         and vetting recommendation.'
+    MedicalRenalTransplantRecipientRequestGradeCreate:
+      type: object
+      description: Writable fields to create or replace a MedicalRenalTransplantRecipientRequestGrade
+        (server-managed id, created_at, and updated_at omitted).
+      properties:
+        requestId:
+          type: string
+          format: uuid
+          description: Foreign key to the graded request (one grade per request).
+        appropriatenessScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Axis A test-selection appropriateness, 1-9 ordinal. No published score exists for
+            histocompatibility test selection; anchored on BSHI / EFI guidance and labelled as such.
+        appropriatenessBand:
+          type: string
+          enum:
+          - usually-appropriate
+          - may-be-appropriate
+          - usually-not-appropriate
+          - ''
+          description: 'Axis A band: usually-appropriate (7-9), may-be-appropriate (4-6), usually-not-appropriate
+            (1-3).'
+        identitySafetyBand:
+          type: string
+          enum:
+          - ok
+          - caution
+          - reject-risk
+          - ''
+          description: 'Axis B identity / sample safety band: ok, caution, reject-risk.'
+        completenessPercent:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Axis C request completeness, 0-100 percent.
+        triageTier:
+          type: string
+          enum:
+          - routine
+          - urgent
+          - emergency
+          - stat
+          - ''
+          description: 'Axis D triage tier: routine, urgent, emergency, stat.'
+        targetTimeframe:
+          type: string
+          maxLength: 50
+          description: Target turnaround implied by the triage tier (local policy; see spec).
+        requiredSamplesSummary:
+          type: string
+          maxLength: 500
+          description: Sample tubes and volumes the requested tests need, derived from the tests chosen.
+        recommendation:
+          type: string
+          enum:
+          - accept
+          - query-referrer
+          - reject
+          - ''
+          description: 'Vetting recommendation: accept, query-referrer, reject.'
+        clinicianNotes:
+          type: string
+          maxLength: 1000
+          description: Free-text vetting notes.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of the vetting person's electronic signature.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
+      required:
+      - requestId
+      - appropriatenessBand
+      - identitySafetyBand
+      - triageTier
+      - targetTimeframe
+      - requiredSamplesSummary
+      - recommendation
+      - clinicianNotes
+      - gradedAt
     MedicalRenalTransplantRecipientRequestGradeFlag:
       type: object
       properties:
@@ -2336,6 +2778,181 @@ components:
       - suggestedAction
       description: Safety-critical flags that fire independently of the four axes, with priority and a
         suggested action for the laboratory and requester.
+    MedicalRenalTransplantRecipientRequestGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a MedicalRenalTransplantRecipientRequestGradeFlag
+        (server-managed id, created_at, and updated_at omitted).
+      properties:
+        gradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (for example F-DAY-OF-TRANSPLANT-001).
+        category:
+          type: string
+          enum:
+          - day-of-transplant-stat
+          - virtual-crossmatch-without-antibody-profile
+          - sensitised-recipient
+          - missing-abo-group
+          - abo-incompatible-without-dfpp-status
+          - hand-labelled-sample-required
+          - identity-mismatch-risk
+          - urgent-without-reason
+          - missing-sensitisation-history
+          - post-transfusion-without-dates
+          - other
+          - ''
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested action for the requester or laboratory.
+      required:
+      - gradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    MedicalRenalTransplantRecipientRequestGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a MedicalRenalTransplantRecipientRequestGradeFlag (omitted
+        fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        gradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (for example F-DAY-OF-TRANSPLANT-001).
+        category:
+          type: string
+          enum:
+          - day-of-transplant-stat
+          - virtual-crossmatch-without-antibody-profile
+          - sensitised-recipient
+          - missing-abo-group
+          - abo-incompatible-without-dfpp-status
+          - hand-labelled-sample-required
+          - identity-mismatch-risk
+          - urgent-without-reason
+          - missing-sensitisation-history
+          - post-transfusion-without-dates
+          - other
+          - ''
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested action for the requester or laboratory.
+    MedicalRenalTransplantRecipientRequestGradePatch:
+      type: object
+      description: Partial merge-patch fields for a MedicalRenalTransplantRecipientRequestGrade (omitted
+        fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        requestId:
+          type: string
+          format: uuid
+          description: Foreign key to the graded request (one grade per request).
+        appropriatenessScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Axis A test-selection appropriateness, 1-9 ordinal. No published score exists for
+            histocompatibility test selection; anchored on BSHI / EFI guidance and labelled as such.
+        appropriatenessBand:
+          type: string
+          enum:
+          - usually-appropriate
+          - may-be-appropriate
+          - usually-not-appropriate
+          - ''
+          description: 'Axis A band: usually-appropriate (7-9), may-be-appropriate (4-6), usually-not-appropriate
+            (1-3).'
+        identitySafetyBand:
+          type: string
+          enum:
+          - ok
+          - caution
+          - reject-risk
+          - ''
+          description: 'Axis B identity / sample safety band: ok, caution, reject-risk.'
+        completenessPercent:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Axis C request completeness, 0-100 percent.
+        triageTier:
+          type: string
+          enum:
+          - routine
+          - urgent
+          - emergency
+          - stat
+          - ''
+          description: 'Axis D triage tier: routine, urgent, emergency, stat.'
+        targetTimeframe:
+          type: string
+          maxLength: 50
+          description: Target turnaround implied by the triage tier (local policy; see spec).
+        requiredSamplesSummary:
+          type: string
+          maxLength: 500
+          description: Sample tubes and volumes the requested tests need, derived from the tests chosen.
+        recommendation:
+          type: string
+          enum:
+          - accept
+          - query-referrer
+          - reject
+          - ''
+          description: 'Vetting recommendation: accept, query-referrer, reject.'
+        clinicianNotes:
+          type: string
+          maxLength: 1000
+          description: Free-text vetting notes.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of the vetting person's electronic signature.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
     MedicalRenalTransplantRecipientRequestGradeRule:
       type: object
       properties:
@@ -2386,6 +3003,288 @@ components:
       - description
       description: Audit trail of every appropriateness / identity / completeness / triage rule that fired
         for this request.
+    MedicalRenalTransplantRecipientRequestGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a MedicalRenalTransplantRecipientRequestGradeRule
+        (server-managed id, created_at, and updated_at omitted).
+      properties:
+        gradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (for example R-ID-3PT-01).
+        axis:
+          type: string
+          enum:
+          - appropriateness
+          - identity
+          - completeness
+          - triage
+          - ''
+          description: 'Scoring axis the rule belongs to: appropriateness, identity, completeness, triage.'
+        category:
+          type: string
+          maxLength: 50
+          description: Category the rule relates to.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - gradeId
+      - ruleId
+      - axis
+      - category
+      - description
+    MedicalRenalTransplantRecipientRequestGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a MedicalRenalTransplantRecipientRequestGradeRule (omitted
+        fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        gradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (for example R-ID-3PT-01).
+        axis:
+          type: string
+          enum:
+          - appropriateness
+          - identity
+          - completeness
+          - triage
+          - ''
+          description: 'Scoring axis the rule belongs to: appropriateness, identity, completeness, triage.'
+        category:
+          type: string
+          maxLength: 50
+          description: Category the rule relates to.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    MedicalRenalTransplantRecipientRequestPatch:
+      type: object
+      description: Partial merge-patch fields for a MedicalRenalTransplantRecipientRequest (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the transplant recipient.
+        clinicianId:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician.
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - received
+          - vetted
+          - rejected
+          - ''
+          description: 'Request lifecycle status: draft, submitted, received, vetted, rejected.'
+        requestDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the request was made.
+        organRequired:
+          type: string
+          enum:
+          - kidney
+          - kidney-pancreas
+          - pancreas
+          - ''
+          description: 'Organ required: kidney, kidney-pancreas, pancreas.'
+        previousTransplantCount:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of previous transplants; NULL when unknown or not answered.
+        previousTransplantDates:
+          type: string
+          maxLength: 500
+          description: Dates of previous transplants.
+        transfusionCount:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of previous blood transfusions; NULL when unknown or not answered.
+        transfusionDates:
+          type: string
+          maxLength: 500
+          description: Dates of previous transfusions.
+        pregnancyCount:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of previous pregnancies; NULL when unknown, not applicable or not answered.
+        pregnancyDates:
+          type: string
+          maxLength: 500
+          description: Dates of previous pregnancies.
+        autoimmuneDisease:
+          type: boolean
+          description: Whether the recipient has an autoimmune disease.
+        virologyRisk:
+          type: boolean
+          description: Whether the recipient has a virology risk (for example a blood-borne virus) the
+            laboratory should know about.
+        immunosuppression:
+          type: string
+          maxLength: 500
+          description: Current immunosuppression, if any.
+        clinicalInformation:
+          type: string
+          maxLength: 1000
+          description: Additional clinical information supporting the request.
+        recipientAboGroup:
+          type: string
+          enum:
+          - a
+          - b
+          - ab
+          - o
+          - unknown
+          - ''
+          description: 'Recipient ABO blood group, if known: a, b, ab, o, unknown. Not on the source paper
+            form; recommended for ABO-incompatibility checks.'
+        dialysisMode:
+          type: string
+          enum:
+          - unit-haemodialysis
+          - capd
+          - home-peritoneal-dialysis
+          - pre-dialysis
+          - failing-transplant
+          - ''
+          description: 'Mode of dialysis: unit-haemodialysis, capd, home-peritoneal-dialysis, pre-dialysis,
+            failing-transplant.'
+        dialysisUnitName:
+          type: string
+          maxLength: 255
+          description: Name of the recipient's dialysis unit (free text so any region can use it).
+        urgentTesting:
+          type: boolean
+          description: Whether the samples require urgent testing.
+        urgentTestingReason:
+          type: string
+          maxLength: 500
+          description: Reason urgent testing is needed.
+        dfppStatus:
+          type: string
+          enum:
+          - pre-dfpp
+          - post-dfpp
+          - no-dfpp
+          - ''
+          description: 'Double-filtration plasmapheresis (DFPP) status for ABO-incompatible transplant
+            monitoring: pre-dfpp, post-dfpp, no-dfpp.'
+        postTransfusionDatesAndNumber:
+          type: string
+          maxLength: 500
+          description: Date(s) and number of transfusions, for post-transfusion HLA antibody monitoring.
+        donorReference:
+          type: string
+          maxLength: 100
+          description: Donor identifier or reference supplied by the requester for donor-specific tests,
+            if any.
+        requestedBySignedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: When the requester signed the request.
+        transplantCentreName:
+          type: string
+          maxLength: 255
+          description: Name of the transplant centre.
+        consentAndIdentityConfirmed:
+          type: boolean
+          description: Requester confirms informed consent was obtained and patient identity verified
+            for the requested tests.
+        sampleCollectorName:
+          type: string
+          maxLength: 255
+          description: Name of the person who collected the samples.
+        sampleCollectedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the samples were collected.
+        identifiersOnSampleCount:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of patient identifiers on the sample labels (minimum 3 required).
+        identifiersOnFormCount:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of patient identifiers on the request form (minimum 3 required).
+        sampleAndFormDetailsMatch:
+          type: boolean
+          description: Whether the details on the samples and the form match.
+        samplesEdtaPurpleCount:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of purple-top EDTA tubes (addressograph-labelled) sent.
+        samplesEdtaPinkHandLabelledCount:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of pink-top EDTA tubes (hand-labelled) sent.
+        samplesSerumCount:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of serum tubes (red or gold) sent.
+        samplesOtherDescription:
+          type: string
+          maxLength: 255
+          description: Other sample types sent, if any.
+        laboratoryDonorIdentifier:
+          type: string
+          maxLength: 100
+          description: 'Laboratory use: donor identifier assigned by the laboratory.'
+        laboratoryRecipientIdentifier:
+          type: string
+          maxLength: 100
+          description: 'Laboratory use: recipient identifier assigned by the laboratory.'
+        laboratorySampleNumber:
+          type: string
+          maxLength: 100
+          description: 'Laboratory use: sample number.'
+        laboratorySampleReceivedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: 'Laboratory use: date and time the sample was received.'
+        laboratoryIdentifiersCheckedBy:
+          type: string
+          maxLength: 255
+          description: 'Laboratory use: name of the person who checked the sample identifiers.'
     MedicalRenalTransplantRecipientRequestTest:
       type: object
       properties:
@@ -2439,6 +3338,80 @@ components:
       - testDetail
       description: One requested test of a transplant recipient request, such as typing, crossmatch, HLA
         antibody monitoring or rejection investigation.
+    MedicalRenalTransplantRecipientRequestTestCreate:
+      type: object
+      description: Writable fields to create or replace a MedicalRenalTransplantRecipientRequestTest (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        requestId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent request.
+        testCode:
+          type: string
+          enum:
+          - list-registration-first-typing-and-retyping
+          - list-registration-returning-to-list
+          - list-registration-other
+          - deceased-donor-full-crossmatch
+          - deceased-donor-day-of-transplant
+          - living-donor-full-crossmatch
+          - living-donor-day-of-transplant
+          - living-donor-virtual-crossmatch
+          - living-donor-match-grade
+          - living-donor-abo-titres-only
+          - autologous-crossmatch
+          - hla-antibody-monitoring-routine-transplant-list
+          - hla-antibody-monitoring-routine-post-transplant
+          - hla-antibody-monitoring-post-transfusion
+          - hla-rejection-investigation
+          - abo-incompatible-transplant-monitoring
+          - red-cell-antibody-follow-up
+          description: Requested test code, one of the 17 tests offered in section 7 of the request.
+        testDetail:
+          type: string
+          maxLength: 255
+          description: Free-text detail, for example the specific test when "other" is chosen (e.g. ABO
+            only).
+      required:
+      - requestId
+      - testCode
+      - testDetail
+    MedicalRenalTransplantRecipientRequestTestPatch:
+      type: object
+      description: Partial merge-patch fields for a MedicalRenalTransplantRecipientRequestTest (omitted
+        fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        requestId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent request.
+        testCode:
+          type: string
+          enum:
+          - list-registration-first-typing-and-retyping
+          - list-registration-returning-to-list
+          - list-registration-other
+          - deceased-donor-full-crossmatch
+          - deceased-donor-day-of-transplant
+          - living-donor-full-crossmatch
+          - living-donor-day-of-transplant
+          - living-donor-virtual-crossmatch
+          - living-donor-match-grade
+          - living-donor-abo-titres-only
+          - autologous-crossmatch
+          - hla-antibody-monitoring-routine-transplant-list
+          - hla-antibody-monitoring-routine-post-transplant
+          - hla-antibody-monitoring-post-transfusion
+          - hla-rejection-investigation
+          - abo-incompatible-transplant-monitoring
+          - red-cell-antibody-follow-up
+          description: Requested test code, one of the 17 tests offered in section 7 of the request.
+        testDetail:
+          type: string
+          maxLength: 255
+          description: Free-text detail, for example the specific test when "other" is chosen (e.g. ABO
+            only).
     Patient:
       type: object
       properties:
@@ -2530,6 +3503,153 @@ components:
       - nationalHealthIdentifier
       - medicalRecordNumber
       description: Transplant recipient (patient).
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        familyName:
+          type: string
+          maxLength: 255
+          description: Family name (surname).
+        givenName:
+          type: string
+          maxLength: 255
+          description: Given names (forenames).
+        previousName:
+          type: string
+          maxLength: 255
+          description: Previous name, if any; aids identity matching against historical samples and records.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - other
+          - unknown
+          - ''
+          description: 'Sex recorded for the patient: female, male, other, unknown.'
+        ethnicity:
+          type: string
+          maxLength: 100
+          description: Self-described ethnicity; relevant to HLA allele-frequency interpretation.
+        nationalHealthIdentifier:
+          type: string
+          maxLength: 40
+          description: National health identifier issued by the patient's health system (for example a
+            national insurance or health-card number), as free text.
+        medicalRecordNumber:
+          type: string
+          maxLength: 40
+          description: Hospital or institution medical record number (hospital number).
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+      required:
+      - familyName
+      - givenName
+      - previousName
+      - birthDate
+      - sex
+      - ethnicity
+      - nationalHealthIdentifier
+      - medicalRecordNumber
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        familyName:
+          type: string
+          maxLength: 255
+          description: Family name (surname).
+        givenName:
+          type: string
+          maxLength: 255
+          description: Given names (forenames).
+        previousName:
+          type: string
+          maxLength: 255
+          description: Previous name, if any; aids identity matching against historical samples and records.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - other
+          - unknown
+          - ''
+          description: 'Sex recorded for the patient: female, male, other, unknown.'
+        ethnicity:
+          type: string
+          maxLength: 100
+          description: Self-described ethnicity; relevant to HLA allele-frequency interpretation.
+        nationalHealthIdentifier:
+          type: string
+          maxLength: 40
+          description: National health identifier issued by the patient's health system (for example a
+            national insurance or health-card number), as free text.
+        medicalRecordNumber:
+          type: string
+          maxLength: 40
+          description: Hospital or institution medical record number (hospital number).
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
     Problem:
       type: object
       description: RFC 9457 problem details

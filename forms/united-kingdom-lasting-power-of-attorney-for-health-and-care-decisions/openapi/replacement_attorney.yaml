@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ReplacementAttorney"
+              $ref: "#/components/schemas/ReplacementAttorneyCreate"
       responses:
         "200":
           description: The newly created ReplacementAttorney
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ReplacementAttorney"
+              $ref: "#/components/schemas/ReplacementAttorneyPatch"
       responses:
         "200":
           description: The updated ReplacementAttorney
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ReplacementAttorney"
+              $ref: "#/components/schemas/ReplacementAttorneyCreate"
       responses:
         "200":
           description: The updated ReplacementAttorney
@@ -384,3 +384,141 @@ components:
         - is_bankrupt
         - capacity_declared
       description: "Replacement attorney: steps in if a primary attorney cannot act. Same MCA 2005 s.10 eligibility rules apply."
+    ReplacementAttorneyCreate:
+      type: object
+      description: Writable fields to create or replace a ReplacementAttorney (server-managed id, created_at, and updated_at omitted).
+      properties:
+        title:
+          type: string
+          maxLength: 20
+          description: Honorific title.
+        given_name:
+          type: string
+          maxLength: 255
+          description: Given names.
+        family_name:
+          type: string
+          maxLength: 255
+          description: Family name.
+        birth_date:
+          type: [string, 'null']
+          format: date
+          description: Date of birth. Used to verify age ≥ 18.
+        email:
+          type: string
+          description: Email address.
+        phone:
+          type: string
+          description: Phone number.
+        postal_address_as_full_text:
+          type: string
+          description: Postal address as full text.
+        country_as_iso_3166_1_alpha_2:
+          type: string
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type: string
+          description: Postal code.
+        relationship_to_donor:
+          type: string
+          enum:
+            - spouse
+            - civil-partner
+            - child
+            - parent
+            - sibling
+            - friend
+            - professional
+            - other
+            - ""
+          description: Stated relationship to the donor.
+        is_bankrupt:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the replacement attorney is currently bankrupt.
+        capacity_declared:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the replacement attorney has declared capacity to act.
+      required:
+        - title
+        - given_name
+        - family_name
+        - email
+        - phone
+        - postal_address_as_full_text
+        - country_as_iso_3166_1_alpha_2
+        - postcode
+        - relationship_to_donor
+        - is_bankrupt
+        - capacity_declared
+    ReplacementAttorneyPatch:
+      type: object
+      description: Partial merge-patch fields for a ReplacementAttorney (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        title:
+          type: string
+          maxLength: 20
+          description: Honorific title.
+        given_name:
+          type: string
+          maxLength: 255
+          description: Given names.
+        family_name:
+          type: string
+          maxLength: 255
+          description: Family name.
+        birth_date:
+          type: [string, 'null']
+          format: date
+          description: Date of birth. Used to verify age ≥ 18.
+        email:
+          type: string
+          description: Email address.
+        phone:
+          type: string
+          description: Phone number.
+        postal_address_as_full_text:
+          type: string
+          description: Postal address as full text.
+        country_as_iso_3166_1_alpha_2:
+          type: string
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type: string
+          description: Postal code.
+        relationship_to_donor:
+          type: string
+          enum:
+            - spouse
+            - civil-partner
+            - child
+            - parent
+            - sibling
+            - friend
+            - professional
+            - other
+            - ""
+          description: Stated relationship to the donor.
+        is_bankrupt:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the replacement attorney is currently bankrupt.
+        capacity_declared:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the replacement attorney has declared capacity to act.

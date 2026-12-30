@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CasualtyCardAllergy'
+              $ref: '#/components/schemas/CasualtyCardAllergyCreate'
       responses:
         '200':
           description: The newly created CasualtyCardAllergy
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CasualtyCardAllergy'
+              $ref: '#/components/schemas/CasualtyCardAllergyPatch'
       responses:
         '200':
           description: The updated CasualtyCardAllergy
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CasualtyCardAllergy'
+              $ref: '#/components/schemas/CasualtyCardAllergyCreate'
       responses:
         '200':
           description: The updated CasualtyCardAllergy
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CasualtyCardArrivalTriage'
+              $ref: '#/components/schemas/CasualtyCardArrivalTriageCreate'
       responses:
         '200':
           description: The newly created CasualtyCardArrivalTriage
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CasualtyCardArrivalTriage'
+              $ref: '#/components/schemas/CasualtyCardArrivalTriagePatch'
       responses:
         '200':
           description: The updated CasualtyCardArrivalTriage
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CasualtyCardArrivalTriage'
+              $ref: '#/components/schemas/CasualtyCardArrivalTriageCreate'
       responses:
         '200':
           description: The updated CasualtyCardArrivalTriage
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CasualtyCardAssessmentPlan'
+              $ref: '#/components/schemas/CasualtyCardAssessmentPlanCreate'
       responses:
         '200':
           description: The newly created CasualtyCardAssessmentPlan
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CasualtyCardAssessmentPlan'
+              $ref: '#/components/schemas/CasualtyCardAssessmentPlanPatch'
       responses:
         '200':
           description: The updated CasualtyCardAssessmentPlan
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CasualtyCardAssessmentPlan'
+              $ref: '#/components/schemas/CasualtyCardAssessmentPlanCreate'
       responses:
         '200':
           description: The updated CasualtyCardAssessmentPlan
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CasualtyCardClinicalExamination'
+              $ref: '#/components/schemas/CasualtyCardClinicalExaminationCreate'
       responses:
         '200':
           description: The newly created CasualtyCardClinicalExamination
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CasualtyCardClinicalExamination'
+              $ref: '#/components/schemas/CasualtyCardClinicalExaminationPatch'
       responses:
         '200':
           description: The updated CasualtyCardClinicalExamination
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CasualtyCardClinicalExamination'
+              $ref: '#/components/schemas/CasualtyCardClinicalExaminationCreate'
       responses:
         '200':
           description: The updated CasualtyCardClinicalExamination
@@ -1113,7 +1113,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CasualtyCardDemographics'
+              $ref: '#/components/schemas/CasualtyCardDemographicsCreate'
       responses:
         '200':
           description: The newly created CasualtyCardDemographics
@@ -1197,7 +1197,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CasualtyCardDemographics'
+              $ref: '#/components/schemas/CasualtyCardDemographicsPatch'
       responses:
         '200':
           description: The updated CasualtyCardDemographics
@@ -1244,7 +1244,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CasualtyCardDemographics'
+              $ref: '#/components/schemas/CasualtyCardDemographicsCreate'
       responses:
         '200':
           description: The updated CasualtyCardDemographics
@@ -1371,7 +1371,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CasualtyCardDisposition'
+              $ref: '#/components/schemas/CasualtyCardDispositionCreate'
       responses:
         '200':
           description: The newly created CasualtyCardDisposition
@@ -1455,7 +1455,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CasualtyCardDisposition'
+              $ref: '#/components/schemas/CasualtyCardDispositionPatch'
       responses:
         '200':
           description: The updated CasualtyCardDisposition
@@ -1502,7 +1502,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CasualtyCardDisposition'
+              $ref: '#/components/schemas/CasualtyCardDispositionCreate'
       responses:
         '200':
           description: The updated CasualtyCardDisposition
@@ -1629,7 +1629,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CasualtyCardGp'
+              $ref: '#/components/schemas/CasualtyCardGpCreate'
       responses:
         '200':
           description: The newly created CasualtyCardGp
@@ -1713,7 +1713,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CasualtyCardGp'
+              $ref: '#/components/schemas/CasualtyCardGpPatch'
       responses:
         '200':
           description: The updated CasualtyCardGp
@@ -1760,7 +1760,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CasualtyCardGp'
+              $ref: '#/components/schemas/CasualtyCardGpCreate'
       responses:
         '200':
           description: The updated CasualtyCardGp
@@ -1887,7 +1887,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CasualtyCardInvestigations'
+              $ref: '#/components/schemas/CasualtyCardInvestigationsCreate'
       responses:
         '200':
           description: The newly created CasualtyCardInvestigations
@@ -1971,7 +1971,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CasualtyCardInvestigations'
+              $ref: '#/components/schemas/CasualtyCardInvestigationsPatch'
       responses:
         '200':
           description: The updated CasualtyCardInvestigations
@@ -2018,7 +2018,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CasualtyCardInvestigations'
+              $ref: '#/components/schemas/CasualtyCardInvestigationsCreate'
       responses:
         '200':
           description: The updated CasualtyCardInvestigations
@@ -2145,7 +2145,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CasualtyCardMedicalHistory'
+              $ref: '#/components/schemas/CasualtyCardMedicalHistoryCreate'
       responses:
         '200':
           description: The newly created CasualtyCardMedicalHistory
@@ -2229,7 +2229,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CasualtyCardMedicalHistory'
+              $ref: '#/components/schemas/CasualtyCardMedicalHistoryPatch'
       responses:
         '200':
           description: The updated CasualtyCardMedicalHistory
@@ -2276,7 +2276,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CasualtyCardMedicalHistory'
+              $ref: '#/components/schemas/CasualtyCardMedicalHistoryCreate'
       responses:
         '200':
           description: The updated CasualtyCardMedicalHistory
@@ -2403,7 +2403,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CasualtyCardMedication'
+              $ref: '#/components/schemas/CasualtyCardMedicationCreate'
       responses:
         '200':
           description: The newly created CasualtyCardMedication
@@ -2487,7 +2487,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CasualtyCardMedication'
+              $ref: '#/components/schemas/CasualtyCardMedicationPatch'
       responses:
         '200':
           description: The updated CasualtyCardMedication
@@ -2534,7 +2534,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CasualtyCardMedication'
+              $ref: '#/components/schemas/CasualtyCardMedicationCreate'
       responses:
         '200':
           description: The updated CasualtyCardMedication
@@ -2661,7 +2661,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CasualtyCardNextOfKin'
+              $ref: '#/components/schemas/CasualtyCardNextOfKinCreate'
       responses:
         '200':
           description: The newly created CasualtyCardNextOfKin
@@ -2745,7 +2745,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CasualtyCardNextOfKin'
+              $ref: '#/components/schemas/CasualtyCardNextOfKinPatch'
       responses:
         '200':
           description: The updated CasualtyCardNextOfKin
@@ -2792,7 +2792,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CasualtyCardNextOfKin'
+              $ref: '#/components/schemas/CasualtyCardNextOfKinCreate'
       responses:
         '200':
           description: The updated CasualtyCardNextOfKin
@@ -2919,7 +2919,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CasualtyCardPainAssessment'
+              $ref: '#/components/schemas/CasualtyCardPainAssessmentCreate'
       responses:
         '200':
           description: The newly created CasualtyCardPainAssessment
@@ -3003,7 +3003,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CasualtyCardPainAssessment'
+              $ref: '#/components/schemas/CasualtyCardPainAssessmentPatch'
       responses:
         '200':
           description: The updated CasualtyCardPainAssessment
@@ -3050,7 +3050,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CasualtyCardPainAssessment'
+              $ref: '#/components/schemas/CasualtyCardPainAssessmentCreate'
       responses:
         '200':
           description: The updated CasualtyCardPainAssessment
@@ -3177,7 +3177,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CasualtyCardPresentingComplaint'
+              $ref: '#/components/schemas/CasualtyCardPresentingComplaintCreate'
       responses:
         '200':
           description: The newly created CasualtyCardPresentingComplaint
@@ -3261,7 +3261,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CasualtyCardPresentingComplaint'
+              $ref: '#/components/schemas/CasualtyCardPresentingComplaintPatch'
       responses:
         '200':
           description: The updated CasualtyCardPresentingComplaint
@@ -3308,7 +3308,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CasualtyCardPresentingComplaint'
+              $ref: '#/components/schemas/CasualtyCardPresentingComplaintCreate'
       responses:
         '200':
           description: The updated CasualtyCardPresentingComplaint
@@ -3435,7 +3435,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CasualtyCardPrimarySurvey'
+              $ref: '#/components/schemas/CasualtyCardPrimarySurveyCreate'
       responses:
         '200':
           description: The newly created CasualtyCardPrimarySurvey
@@ -3519,7 +3519,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CasualtyCardPrimarySurvey'
+              $ref: '#/components/schemas/CasualtyCardPrimarySurveyPatch'
       responses:
         '200':
           description: The updated CasualtyCardPrimarySurvey
@@ -3566,7 +3566,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CasualtyCardPrimarySurvey'
+              $ref: '#/components/schemas/CasualtyCardPrimarySurveyCreate'
       responses:
         '200':
           description: The updated CasualtyCardPrimarySurvey
@@ -3693,7 +3693,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CasualtyCardSafeguardingConsent'
+              $ref: '#/components/schemas/CasualtyCardSafeguardingConsentCreate'
       responses:
         '200':
           description: The newly created CasualtyCardSafeguardingConsent
@@ -3777,7 +3777,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CasualtyCardSafeguardingConsent'
+              $ref: '#/components/schemas/CasualtyCardSafeguardingConsentPatch'
       responses:
         '200':
           description: The updated CasualtyCardSafeguardingConsent
@@ -3824,7 +3824,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CasualtyCardSafeguardingConsent'
+              $ref: '#/components/schemas/CasualtyCardSafeguardingConsentCreate'
       responses:
         '200':
           description: The updated CasualtyCardSafeguardingConsent
@@ -3951,7 +3951,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CasualtyCardTreatment'
+              $ref: '#/components/schemas/CasualtyCardTreatmentCreate'
       responses:
         '200':
           description: The newly created CasualtyCardTreatment
@@ -4035,7 +4035,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CasualtyCardTreatment'
+              $ref: '#/components/schemas/CasualtyCardTreatmentPatch'
       responses:
         '200':
           description: The updated CasualtyCardTreatment
@@ -4082,7 +4082,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CasualtyCardTreatment'
+              $ref: '#/components/schemas/CasualtyCardTreatmentCreate'
       responses:
         '200':
           description: The updated CasualtyCardTreatment
@@ -4209,7 +4209,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CasualtyCardVitalSigns'
+              $ref: '#/components/schemas/CasualtyCardVitalSignsCreate'
       responses:
         '200':
           description: The newly created CasualtyCardVitalSigns
@@ -4293,7 +4293,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CasualtyCardVitalSigns'
+              $ref: '#/components/schemas/CasualtyCardVitalSignsPatch'
       responses:
         '200':
           description: The updated CasualtyCardVitalSigns
@@ -4340,7 +4340,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CasualtyCardVitalSigns'
+              $ref: '#/components/schemas/CasualtyCardVitalSignsCreate'
       responses:
         '200':
           description: The updated CasualtyCardVitalSigns
@@ -4467,7 +4467,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CasualtyCard'
+              $ref: '#/components/schemas/CasualtyCardCreate'
       responses:
         '200':
           description: The newly created CasualtyCard
@@ -4551,7 +4551,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CasualtyCard'
+              $ref: '#/components/schemas/CasualtyCardPatch'
       responses:
         '200':
           description: The updated CasualtyCard
@@ -4598,7 +4598,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CasualtyCard'
+              $ref: '#/components/schemas/CasualtyCardCreate'
       responses:
         '200':
           description: The updated CasualtyCard
@@ -4725,7 +4725,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -4809,7 +4809,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -4856,7 +4856,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -4983,7 +4983,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/FlaggedIssue'
+              $ref: '#/components/schemas/FlaggedIssueCreate'
       responses:
         '200':
           description: The newly created FlaggedIssue
@@ -5067,7 +5067,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/FlaggedIssue'
+              $ref: '#/components/schemas/FlaggedIssuePatch'
       responses:
         '200':
           description: The updated FlaggedIssue
@@ -5114,7 +5114,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/FlaggedIssue'
+              $ref: '#/components/schemas/FlaggedIssueCreate'
       responses:
         '200':
           description: The updated FlaggedIssue
@@ -5241,7 +5241,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/News2Result'
+              $ref: '#/components/schemas/News2ResultCreate'
       responses:
         '200':
           description: The newly created News2Result
@@ -5325,7 +5325,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/News2Result'
+              $ref: '#/components/schemas/News2ResultPatch'
       responses:
         '200':
           description: The updated News2Result
@@ -5372,7 +5372,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/News2Result'
+              $ref: '#/components/schemas/News2ResultCreate'
       responses:
         '200':
           description: The updated News2Result
@@ -5512,7 +5512,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -5596,7 +5596,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -5643,7 +5643,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -5798,6 +5798,66 @@ components:
       - severity
       - sortOrder
       description: Many-to-one with casualty_card. Each row is one documented allergy.
+    CasualtyCardAllergyCreate:
+      type: object
+      description: Writable fields to create or replace a CasualtyCardAllergy (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        casualtyCardId:
+          type: string
+          format: uuid
+          description: FK to casualty_card. One casualty card may have many allergies.
+        allergen:
+          type: string
+          description: Name of the allergen (e.g. Penicillin, Latex).
+        reaction:
+          type: string
+          description: Description of the allergic reaction.
+        severity:
+          type: string
+          enum:
+          - mild
+          - moderate
+          - anaphylaxis
+          - ''
+          description: 'Allergy severity: mild, moderate, anaphylaxis, or empty string if unanswered.'
+        sortOrder:
+          type: integer
+          format: int32
+          description: Display ordering for consistent list rendering.
+      required:
+      - casualtyCardId
+      - allergen
+      - reaction
+      - severity
+      - sortOrder
+    CasualtyCardAllergyPatch:
+      type: object
+      description: Partial merge-patch fields for a CasualtyCardAllergy (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        casualtyCardId:
+          type: string
+          format: uuid
+          description: FK to casualty_card. One casualty card may have many allergies.
+        allergen:
+          type: string
+          description: Name of the allergen (e.g. Penicillin, Latex).
+        reaction:
+          type: string
+          description: Description of the allergic reaction.
+        severity:
+          type: string
+          enum:
+          - mild
+          - moderate
+          - anaphylaxis
+          - ''
+          description: 'Allergy severity: mild, moderate, anaphylaxis, or empty string if unanswered.'
+        sortOrder:
+          type: integer
+          format: int32
+          description: Display ordering for consistent list rendering.
     CasualtyCardArrivalTriage:
       type: object
       properties:
@@ -5894,6 +5954,160 @@ components:
       - mtsDiscriminator
       description: 1:1 with casualty_card. Arrival mode, referral source, and Manchester Triage System
         assessment.
+    CasualtyCardArrivalTriageCreate:
+      type: object
+      description: Writable fields to create or replace a CasualtyCardArrivalTriage (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        casualtyCardId:
+          type: string
+          format: uuid
+          description: FK to casualty_card (UNIQUE = 1:1 relationship).
+        attendanceCategory:
+          type: string
+          enum:
+          - first
+          - follow-up
+          - planned
+          - unplanned
+          - ''
+          description: 'Attendance classification: first, follow-up, planned, unplanned, or empty string
+            if unanswered.'
+        arrivalMode:
+          type: string
+          enum:
+          - ambulance
+          - walk-in
+          - helicopter
+          - police
+          - other
+          - ''
+          description: 'How the patient arrived: ambulance, walk-in, helicopter, police, other, or empty
+            string if unanswered.'
+        referralSource:
+          type: string
+          enum:
+          - self
+          - gp
+          - '999'
+          - nhs111
+          - other-hospital
+          - police
+          - other
+          - ''
+          description: 'Who referred the patient: self, gp, 999, nhs111, other-hospital, police, other,
+            or empty string if unanswered.'
+        ambulanceIncidentNumber:
+          type: string
+          description: Ambulance service incident reference number.
+        triageTime:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp when triage was performed. NULL if not recorded.
+        triageNurse:
+          type: string
+          description: Name of the triage nurse who assessed the patient.
+        mtsFlowchart:
+          type: string
+          description: Manchester Triage System flowchart used for triage assessment.
+        mtsCategory:
+          type: string
+          enum:
+          - 1-immediate
+          - 2-very-urgent
+          - 3-urgent
+          - 4-standard
+          - 5-non-urgent
+          - ''
+          description: 'MTS urgency category: 1-immediate, 2-very-urgent, 3-urgent, 4-standard, 5-non-urgent,
+            or empty string if unanswered.'
+        mtsDiscriminator:
+          type: string
+          description: MTS discriminator that determined the triage category.
+      required:
+      - casualtyCardId
+      - attendanceCategory
+      - arrivalMode
+      - referralSource
+      - ambulanceIncidentNumber
+      - triageNurse
+      - mtsFlowchart
+      - mtsCategory
+      - mtsDiscriminator
+    CasualtyCardArrivalTriagePatch:
+      type: object
+      description: Partial merge-patch fields for a CasualtyCardArrivalTriage (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        casualtyCardId:
+          type: string
+          format: uuid
+          description: FK to casualty_card (UNIQUE = 1:1 relationship).
+        attendanceCategory:
+          type: string
+          enum:
+          - first
+          - follow-up
+          - planned
+          - unplanned
+          - ''
+          description: 'Attendance classification: first, follow-up, planned, unplanned, or empty string
+            if unanswered.'
+        arrivalMode:
+          type: string
+          enum:
+          - ambulance
+          - walk-in
+          - helicopter
+          - police
+          - other
+          - ''
+          description: 'How the patient arrived: ambulance, walk-in, helicopter, police, other, or empty
+            string if unanswered.'
+        referralSource:
+          type: string
+          enum:
+          - self
+          - gp
+          - '999'
+          - nhs111
+          - other-hospital
+          - police
+          - other
+          - ''
+          description: 'Who referred the patient: self, gp, 999, nhs111, other-hospital, police, other,
+            or empty string if unanswered.'
+        ambulanceIncidentNumber:
+          type: string
+          description: Ambulance service incident reference number.
+        triageTime:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp when triage was performed. NULL if not recorded.
+        triageNurse:
+          type: string
+          description: Name of the triage nurse who assessed the patient.
+        mtsFlowchart:
+          type: string
+          description: Manchester Triage System flowchart used for triage assessment.
+        mtsCategory:
+          type: string
+          enum:
+          - 1-immediate
+          - 2-very-urgent
+          - 3-urgent
+          - 4-standard
+          - 5-non-urgent
+          - ''
+          description: 'MTS urgency category: 1-immediate, 2-very-urgent, 3-urgent, 4-standard, 5-non-urgent,
+            or empty string if unanswered.'
+        mtsDiscriminator:
+          type: string
+          description: MTS discriminator that determined the triage category.
     CasualtyCardAssessmentPlan:
       type: object
       properties:
@@ -5935,6 +6149,54 @@ components:
       - riskStratification
       description: 1:1 with casualty_card. Working diagnosis, differentials, clinical impression, and
         risk stratification.
+    CasualtyCardAssessmentPlanCreate:
+      type: object
+      description: Writable fields to create or replace a CasualtyCardAssessmentPlan (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        casualtyCardId:
+          type: string
+          format: uuid
+          description: FK to casualty_card (UNIQUE = 1:1 relationship).
+        workingDiagnosis:
+          type: string
+          description: Primary working diagnosis based on clinical assessment.
+        differentialDiagnoses:
+          type: string
+          description: List of differential diagnoses being considered.
+        clinicalImpression:
+          type: string
+          description: Overall clinical impression and summary of findings.
+        riskStratification:
+          type: string
+          description: Risk stratification assessment (e.g. HEART score, Wells score results).
+      required:
+      - casualtyCardId
+      - workingDiagnosis
+      - differentialDiagnoses
+      - clinicalImpression
+      - riskStratification
+    CasualtyCardAssessmentPlanPatch:
+      type: object
+      description: Partial merge-patch fields for a CasualtyCardAssessmentPlan (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        casualtyCardId:
+          type: string
+          format: uuid
+          description: FK to casualty_card (UNIQUE = 1:1 relationship).
+        workingDiagnosis:
+          type: string
+          description: Primary working diagnosis based on clinical assessment.
+        differentialDiagnoses:
+          type: string
+          description: List of differential diagnoses being considered.
+        clinicalImpression:
+          type: string
+          description: Overall clinical impression and summary of findings.
+        riskStratification:
+          type: string
+          description: Risk stratification assessment (e.g. HEART score, Wells score results).
     CasualtyCardClinicalExamination:
       type: object
       properties:
@@ -6007,6 +6269,142 @@ components:
       - mentalState
       - bodyDiagramNotes
       description: 1:1 with casualty_card. Systems-based clinical examination findings.
+    CasualtyCardClinicalExaminationCreate:
+      type: object
+      description: Writable fields to create or replace a CasualtyCardClinicalExamination (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        casualtyCardId:
+          type: string
+          format: uuid
+          description: FK to casualty_card (UNIQUE = 1:1 relationship).
+        generalAppearance:
+          type: string
+          description: General appearance (e.g. alert, distressed, comfortable, unwell).
+        headAndFace:
+          type: string
+          description: Head and face examination findings.
+        neck:
+          type: string
+          description: Neck examination findings (e.g. JVP, lymphadenopathy, c-spine tenderness).
+        chestCardiovascular:
+          type: string
+          description: Cardiovascular examination findings (e.g. heart sounds, murmurs, oedema).
+        chestRespiratory:
+          type: string
+          description: Respiratory examination findings (e.g. air entry, added sounds).
+        abdomen:
+          type: string
+          description: Abdominal examination findings (e.g. soft, tender, guarding, bowel sounds).
+        pelvis:
+          type: string
+          description: Pelvic examination findings (e.g. stable, spring test).
+        musculoskeletalLimbs:
+          type: string
+          description: Musculoskeletal and limb examination findings.
+        neurological:
+          type: string
+          description: Neurological examination findings (e.g. power, sensation, reflexes, cranial nerves).
+        skin:
+          type: string
+          description: Skin examination findings (e.g. rash, wounds, bruising, cellulitis).
+        mentalState:
+          type: string
+          description: Mental state assessment findings.
+        bodyDiagramNotes:
+          type: string
+          description: Free-text notes to accompany body diagram markings.
+      required:
+      - casualtyCardId
+      - generalAppearance
+      - headAndFace
+      - neck
+      - chestCardiovascular
+      - chestRespiratory
+      - abdomen
+      - pelvis
+      - musculoskeletalLimbs
+      - neurological
+      - skin
+      - mentalState
+      - bodyDiagramNotes
+    CasualtyCardClinicalExaminationPatch:
+      type: object
+      description: Partial merge-patch fields for a CasualtyCardClinicalExamination (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        casualtyCardId:
+          type: string
+          format: uuid
+          description: FK to casualty_card (UNIQUE = 1:1 relationship).
+        generalAppearance:
+          type: string
+          description: General appearance (e.g. alert, distressed, comfortable, unwell).
+        headAndFace:
+          type: string
+          description: Head and face examination findings.
+        neck:
+          type: string
+          description: Neck examination findings (e.g. JVP, lymphadenopathy, c-spine tenderness).
+        chestCardiovascular:
+          type: string
+          description: Cardiovascular examination findings (e.g. heart sounds, murmurs, oedema).
+        chestRespiratory:
+          type: string
+          description: Respiratory examination findings (e.g. air entry, added sounds).
+        abdomen:
+          type: string
+          description: Abdominal examination findings (e.g. soft, tender, guarding, bowel sounds).
+        pelvis:
+          type: string
+          description: Pelvic examination findings (e.g. stable, spring test).
+        musculoskeletalLimbs:
+          type: string
+          description: Musculoskeletal and limb examination findings.
+        neurological:
+          type: string
+          description: Neurological examination findings (e.g. power, sensation, reflexes, cranial nerves).
+        skin:
+          type: string
+          description: Skin examination findings (e.g. rash, wounds, bruising, cellulitis).
+        mentalState:
+          type: string
+          description: Mental state assessment findings.
+        bodyDiagramNotes:
+          type: string
+          description: Free-text notes to accompany body diagram markings.
+    CasualtyCardCreate:
+      type: object
+      description: Writable fields to create or replace a CasualtyCard (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: FK to patient. One patient may have many casualty cards.
+        status:
+          type: string
+          enum:
+          - in_progress
+          - completed
+          - reviewed
+          - ''
+          description: 'Workflow status: in_progress, completed, reviewed, or empty string if unanswered.'
+        attendanceDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of ED attendance. NULL if not recorded.
+        arrivalTime:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of patient arrival at the department. NULL if not recorded.
+      required:
+      - patientId
+      - status
     CasualtyCardDemographics:
       type: object
       properties:
@@ -6064,6 +6462,83 @@ components:
       - interpreterRequired
       description: 1:1 with casualty_card. Assessment-time demographic data that may differ from the patient
         record.
+    CasualtyCardDemographicsCreate:
+      type: object
+      description: Writable fields to create or replace a CasualtyCardDemographics (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        casualtyCardId:
+          type: string
+          format: uuid
+          description: FK to casualty_card (UNIQUE = 1:1 relationship).
+        address:
+          type: string
+          description: Patient address at time of attendance.
+        postcode:
+          type: string
+          description: Patient postcode at time of attendance.
+        phone:
+          type: string
+          description: Patient phone number at time of attendance.
+        email:
+          type: string
+          description: Patient email address at time of attendance.
+        ethnicity:
+          type: string
+          description: Patient ethnicity at time of attendance.
+        preferredLanguage:
+          type: string
+          description: Patient preferred language at time of attendance.
+        interpreterRequired:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether an interpreter is required: yes, no, or empty string if unanswered.'
+      required:
+      - casualtyCardId
+      - address
+      - postcode
+      - phone
+      - email
+      - ethnicity
+      - preferredLanguage
+      - interpreterRequired
+    CasualtyCardDemographicsPatch:
+      type: object
+      description: Partial merge-patch fields for a CasualtyCardDemographics (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        casualtyCardId:
+          type: string
+          format: uuid
+          description: FK to casualty_card (UNIQUE = 1:1 relationship).
+        address:
+          type: string
+          description: Patient address at time of attendance.
+        postcode:
+          type: string
+          description: Patient postcode at time of attendance.
+        phone:
+          type: string
+          description: Patient phone number at time of attendance.
+        email:
+          type: string
+          description: Patient email address at time of attendance.
+        ethnicity:
+          type: string
+          description: Patient ethnicity at time of attendance.
+        preferredLanguage:
+          type: string
+          description: Patient preferred language at time of attendance.
+        interpreterRequired:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether an interpreter is required: yes, no, or empty string if unanswered.'
     CasualtyCardDisposition:
       type: object
       properties:
@@ -6162,6 +6637,160 @@ components:
       - modeOfTransfer
       - totalTimeInDepartment
       description: 1:1 with casualty_card. Disposition, discharge, admission, or transfer details.
+    CasualtyCardDispositionCreate:
+      type: object
+      description: Writable fields to create or replace a CasualtyCardDisposition (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        casualtyCardId:
+          type: string
+          format: uuid
+          description: FK to casualty_card (UNIQUE = 1:1 relationship).
+        disposition:
+          type: string
+          enum:
+          - admitted
+          - discharged
+          - transferred
+          - left-before-seen
+          - self-discharged
+          - ''
+          description: 'Disposition type: admitted, discharged, transferred, left-before-seen, self-discharged,
+            or empty string if unanswered.'
+        admittingSpecialty:
+          type: string
+          description: Specialty the patient is admitted under (e.g. General Medicine, Orthopaedics).
+            Used when disposition is admitted.
+        admittingConsultant:
+          type: string
+          description: Name of the admitting consultant. Used when disposition is admitted.
+        ward:
+          type: string
+          description: Ward the patient is admitted to. Used when disposition is admitted.
+        levelOfCare:
+          type: string
+          description: Level of care required (e.g. Level 0, Level 1, Level 2, Level 3). Used when disposition
+            is admitted.
+        dischargeDiagnosis:
+          type: string
+          description: Final diagnosis at discharge. Used when disposition is discharged.
+        dischargeMedications:
+          type: string
+          description: Medications prescribed at discharge (TTO). Used when disposition is discharged.
+        dischargeInstructions:
+          type: string
+          description: Patient discharge instructions and advice. Used when disposition is discharged.
+        followUp:
+          type: string
+          description: Follow-up arrangements (e.g. GP in 48 hours, fracture clinic 1 week). Used when
+            disposition is discharged.
+        returnPrecautions:
+          type: string
+          description: 'Safety-net advice: symptoms or signs warranting return to ED. Used when disposition
+            is discharged.'
+        receivingHospital:
+          type: string
+          description: Name of the receiving hospital. Used when disposition is transferred.
+        reasonForTransfer:
+          type: string
+          description: Clinical reason for transfer. Used when disposition is transferred.
+        modeOfTransfer:
+          type: string
+          description: Mode of transfer (e.g. ambulance, helicopter). Used when disposition is transferred.
+        dischargeTime:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp when the patient left the department. NULL if not recorded.
+        totalTimeInDepartment:
+          type: string
+          description: Total time the patient spent in the department.
+      required:
+      - casualtyCardId
+      - disposition
+      - admittingSpecialty
+      - admittingConsultant
+      - ward
+      - levelOfCare
+      - dischargeDiagnosis
+      - dischargeMedications
+      - dischargeInstructions
+      - followUp
+      - returnPrecautions
+      - receivingHospital
+      - reasonForTransfer
+      - modeOfTransfer
+      - totalTimeInDepartment
+    CasualtyCardDispositionPatch:
+      type: object
+      description: Partial merge-patch fields for a CasualtyCardDisposition (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        casualtyCardId:
+          type: string
+          format: uuid
+          description: FK to casualty_card (UNIQUE = 1:1 relationship).
+        disposition:
+          type: string
+          enum:
+          - admitted
+          - discharged
+          - transferred
+          - left-before-seen
+          - self-discharged
+          - ''
+          description: 'Disposition type: admitted, discharged, transferred, left-before-seen, self-discharged,
+            or empty string if unanswered.'
+        admittingSpecialty:
+          type: string
+          description: Specialty the patient is admitted under (e.g. General Medicine, Orthopaedics).
+            Used when disposition is admitted.
+        admittingConsultant:
+          type: string
+          description: Name of the admitting consultant. Used when disposition is admitted.
+        ward:
+          type: string
+          description: Ward the patient is admitted to. Used when disposition is admitted.
+        levelOfCare:
+          type: string
+          description: Level of care required (e.g. Level 0, Level 1, Level 2, Level 3). Used when disposition
+            is admitted.
+        dischargeDiagnosis:
+          type: string
+          description: Final diagnosis at discharge. Used when disposition is discharged.
+        dischargeMedications:
+          type: string
+          description: Medications prescribed at discharge (TTO). Used when disposition is discharged.
+        dischargeInstructions:
+          type: string
+          description: Patient discharge instructions and advice. Used when disposition is discharged.
+        followUp:
+          type: string
+          description: Follow-up arrangements (e.g. GP in 48 hours, fracture clinic 1 week). Used when
+            disposition is discharged.
+        returnPrecautions:
+          type: string
+          description: 'Safety-net advice: symptoms or signs warranting return to ED. Used when disposition
+            is discharged.'
+        receivingHospital:
+          type: string
+          description: Name of the receiving hospital. Used when disposition is transferred.
+        reasonForTransfer:
+          type: string
+          description: Clinical reason for transfer. Used when disposition is transferred.
+        modeOfTransfer:
+          type: string
+          description: Mode of transfer (e.g. ambulance, helicopter). Used when disposition is transferred.
+        dischargeTime:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp when the patient left the department. NULL if not recorded.
+        totalTimeInDepartment:
+          type: string
+          description: Total time the patient spent in the department.
     CasualtyCardGp:
       type: object
       properties:
@@ -6202,6 +6831,54 @@ components:
       - practiceAddress
       - practicePhone
       description: 1:1 with casualty_card. Registered GP and practice details for communication and follow-up.
+    CasualtyCardGpCreate:
+      type: object
+      description: Writable fields to create or replace a CasualtyCardGp (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        casualtyCardId:
+          type: string
+          format: uuid
+          description: FK to casualty_card (UNIQUE = 1:1 relationship).
+        name:
+          type: string
+          description: Full name of the patient registered GP.
+        practiceName:
+          type: string
+          description: Name of the GP practice.
+        practiceAddress:
+          type: string
+          description: Address of the GP practice.
+        practicePhone:
+          type: string
+          description: Phone number of the GP practice.
+      required:
+      - casualtyCardId
+      - name
+      - practiceName
+      - practiceAddress
+      - practicePhone
+    CasualtyCardGpPatch:
+      type: object
+      description: Partial merge-patch fields for a CasualtyCardGp (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        casualtyCardId:
+          type: string
+          format: uuid
+          description: FK to casualty_card (UNIQUE = 1:1 relationship).
+        name:
+          type: string
+          description: Full name of the patient registered GP.
+        practiceName:
+          type: string
+          description: Name of the GP practice.
+        practiceAddress:
+          type: string
+          description: Address of the GP practice.
+        practicePhone:
+          type: string
+          description: Phone number of the GP practice.
     CasualtyCardInvestigations:
       type: object
       properties:
@@ -6254,6 +6931,76 @@ components:
       - ecgFindings
       - otherInvestigations
       description: 1:1 with casualty_card. Investigations ordered and their results.
+    CasualtyCardInvestigationsCreate:
+      type: object
+      description: Writable fields to create or replace a CasualtyCardInvestigations (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        casualtyCardId:
+          type: string
+          format: uuid
+          description: FK to casualty_card (UNIQUE = 1:1 relationship).
+        bloodTests:
+          type: string
+          description: Array of blood test types ordered (e.g. FBC, U&E, LFTs, CRP, coagulation, troponin).
+        urinalysis:
+          type: string
+          description: Urinalysis dipstick results.
+        pregnancyTest:
+          type: string
+          description: Pregnancy test result.
+        ecgPerformed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether an ECG was performed: yes, no, or empty string if unanswered.'
+        ecgFindings:
+          type: string
+          description: ECG interpretation findings.
+        otherInvestigations:
+          type: string
+          description: Free-text description of other investigations performed.
+      required:
+      - casualtyCardId
+      - bloodTests
+      - urinalysis
+      - pregnancyTest
+      - ecgPerformed
+      - ecgFindings
+      - otherInvestigations
+    CasualtyCardInvestigationsPatch:
+      type: object
+      description: Partial merge-patch fields for a CasualtyCardInvestigations (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        casualtyCardId:
+          type: string
+          format: uuid
+          description: FK to casualty_card (UNIQUE = 1:1 relationship).
+        bloodTests:
+          type: string
+          description: Array of blood test types ordered (e.g. FBC, U&E, LFTs, CRP, coagulation, troponin).
+        urinalysis:
+          type: string
+          description: Urinalysis dipstick results.
+        pregnancyTest:
+          type: string
+          description: Pregnancy test result.
+        ecgPerformed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether an ECG was performed: yes, no, or empty string if unanswered.'
+        ecgFindings:
+          type: string
+          description: ECG interpretation findings.
+        otherInvestigations:
+          type: string
+          description: Free-text description of other investigations performed.
     CasualtyCardMedicalHistory:
       type: object
       properties:
@@ -6317,6 +7064,97 @@ components:
       - recreationalDrugUse
       - lastOralIntake
       description: 1:1 with casualty_card. Past medical/surgical history, tetanus status, and social history.
+    CasualtyCardMedicalHistoryCreate:
+      type: object
+      description: Writable fields to create or replace a CasualtyCardMedicalHistory (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        casualtyCardId:
+          type: string
+          format: uuid
+          description: FK to casualty_card (UNIQUE = 1:1 relationship).
+        pastMedicalHistory:
+          type: string
+          description: Free-text past medical history.
+        pastSurgicalHistory:
+          type: string
+          description: Free-text past surgical history.
+        tetanusStatus:
+          type: string
+          enum:
+          - up-to-date
+          - not-up-to-date
+          - unknown
+          - ''
+          description: 'Tetanus immunisation status: up-to-date, not-up-to-date, unknown, or empty string
+            if unanswered.'
+        smokingStatus:
+          type: string
+          enum:
+          - current
+          - ex-smoker
+          - never
+          - ''
+          description: 'Smoking status: current, ex-smoker, never, or empty string if unanswered.'
+        alcoholConsumption:
+          type: string
+          description: Description of alcohol consumption (e.g. units per week).
+        recreationalDrugUse:
+          type: string
+          description: Description of recreational drug use.
+        lastOralIntake:
+          type: string
+          description: Time and nature of last oral intake. Relevant for procedural sedation decisions.
+      required:
+      - casualtyCardId
+      - pastMedicalHistory
+      - pastSurgicalHistory
+      - tetanusStatus
+      - smokingStatus
+      - alcoholConsumption
+      - recreationalDrugUse
+      - lastOralIntake
+    CasualtyCardMedicalHistoryPatch:
+      type: object
+      description: Partial merge-patch fields for a CasualtyCardMedicalHistory (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        casualtyCardId:
+          type: string
+          format: uuid
+          description: FK to casualty_card (UNIQUE = 1:1 relationship).
+        pastMedicalHistory:
+          type: string
+          description: Free-text past medical history.
+        pastSurgicalHistory:
+          type: string
+          description: Free-text past surgical history.
+        tetanusStatus:
+          type: string
+          enum:
+          - up-to-date
+          - not-up-to-date
+          - unknown
+          - ''
+          description: 'Tetanus immunisation status: up-to-date, not-up-to-date, unknown, or empty string
+            if unanswered.'
+        smokingStatus:
+          type: string
+          enum:
+          - current
+          - ex-smoker
+          - never
+          - ''
+          description: 'Smoking status: current, ex-smoker, never, or empty string if unanswered.'
+        alcoholConsumption:
+          type: string
+          description: Description of alcohol consumption (e.g. units per week).
+        recreationalDrugUse:
+          type: string
+          description: Description of recreational drug use.
+        lastOralIntake:
+          type: string
+          description: Time and nature of last oral intake. Relevant for procedural sedation decisions.
     CasualtyCardMedication:
       type: object
       properties:
@@ -6358,6 +7196,56 @@ components:
       - frequency
       - sortOrder
       description: Many-to-one with casualty_card. Each row is one current medication the patient takes.
+    CasualtyCardMedicationCreate:
+      type: object
+      description: Writable fields to create or replace a CasualtyCardMedication (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        casualtyCardId:
+          type: string
+          format: uuid
+          description: FK to casualty_card. One casualty card may have many medications.
+        name:
+          type: string
+          description: Medication name (e.g. Metformin, Warfarin).
+        dose:
+          type: string
+          description: Dose (e.g. 500mg, 5mg).
+        frequency:
+          type: string
+          description: Frequency (e.g. once daily, twice daily, PRN).
+        sortOrder:
+          type: integer
+          format: int32
+          description: Display ordering for consistent list rendering.
+      required:
+      - casualtyCardId
+      - name
+      - dose
+      - frequency
+      - sortOrder
+    CasualtyCardMedicationPatch:
+      type: object
+      description: Partial merge-patch fields for a CasualtyCardMedication (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        casualtyCardId:
+          type: string
+          format: uuid
+          description: FK to casualty_card. One casualty card may have many medications.
+        name:
+          type: string
+          description: Medication name (e.g. Metformin, Warfarin).
+        dose:
+          type: string
+          description: Dose (e.g. 500mg, 5mg).
+        frequency:
+          type: string
+          description: Frequency (e.g. once daily, twice daily, PRN).
+        sortOrder:
+          type: integer
+          format: int32
+          description: Display ordering for consistent list rendering.
     CasualtyCardNextOfKin:
       type: object
       properties:
@@ -6402,6 +7290,62 @@ components:
       - phone
       - notified
       description: 1:1 with casualty_card. Next of kin contact details and notification status.
+    CasualtyCardNextOfKinCreate:
+      type: object
+      description: Writable fields to create or replace a CasualtyCardNextOfKin (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        casualtyCardId:
+          type: string
+          format: uuid
+          description: FK to casualty_card (UNIQUE = 1:1 relationship).
+        name:
+          type: string
+          description: Full name of the next of kin.
+        relationship:
+          type: string
+          description: Relationship to the patient (e.g. spouse, parent, sibling).
+        phone:
+          type: string
+          description: Contact phone number for the next of kin.
+        notified:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether the next of kin has been notified: yes, no, or empty string if unanswered.'
+      required:
+      - casualtyCardId
+      - name
+      - relationship
+      - phone
+      - notified
+    CasualtyCardNextOfKinPatch:
+      type: object
+      description: Partial merge-patch fields for a CasualtyCardNextOfKin (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        casualtyCardId:
+          type: string
+          format: uuid
+          description: FK to casualty_card (UNIQUE = 1:1 relationship).
+        name:
+          type: string
+          description: Full name of the next of kin.
+        relationship:
+          type: string
+          description: Relationship to the patient (e.g. spouse, parent, sibling).
+        phone:
+          type: string
+          description: Contact phone number for the next of kin.
+        notified:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether the next of kin has been notified: yes, no, or empty string if unanswered.'
     CasualtyCardPainAssessment:
       type: object
       properties:
@@ -6462,6 +7406,122 @@ components:
       - painOnset
       - painSeverityCategory
       description: 1:1 with casualty_card. Structured pain assessment using NRS and descriptive characterisation.
+    CasualtyCardPainAssessmentCreate:
+      type: object
+      description: Writable fields to create or replace a CasualtyCardPainAssessment (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        casualtyCardId:
+          type: string
+          format: uuid
+          description: FK to casualty_card (UNIQUE = 1:1 relationship).
+        painPresent:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether pain is present: yes, no, or empty string if unanswered.'
+        painScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Numeric Rating Scale 0-10 (0 = no pain, 10 = worst pain imaginable). NULL if not
+            assessed.
+        painLocation:
+          type: string
+          description: Anatomical location of the pain.
+        painCharacter:
+          type: string
+          description: Nature of the pain (e.g. sharp, dull, burning, throbbing).
+        painOnset:
+          type: string
+          description: When the pain started.
+        painSeverityCategory:
+          type: string
+          enum:
+          - mild
+          - moderate
+          - severe
+          - ''
+          description: 'Severity category: mild, moderate, severe, or empty string if unanswered.'
+      required:
+      - casualtyCardId
+      - painPresent
+      - painLocation
+      - painCharacter
+      - painOnset
+      - painSeverityCategory
+    CasualtyCardPainAssessmentPatch:
+      type: object
+      description: Partial merge-patch fields for a CasualtyCardPainAssessment (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        casualtyCardId:
+          type: string
+          format: uuid
+          description: FK to casualty_card (UNIQUE = 1:1 relationship).
+        painPresent:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether pain is present: yes, no, or empty string if unanswered.'
+        painScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Numeric Rating Scale 0-10 (0 = no pain, 10 = worst pain imaginable). NULL if not
+            assessed.
+        painLocation:
+          type: string
+          description: Anatomical location of the pain.
+        painCharacter:
+          type: string
+          description: Nature of the pain (e.g. sharp, dull, burning, throbbing).
+        painOnset:
+          type: string
+          description: When the pain started.
+        painSeverityCategory:
+          type: string
+          enum:
+          - mild
+          - moderate
+          - severe
+          - ''
+          description: 'Severity category: mild, moderate, severe, or empty string if unanswered.'
+    CasualtyCardPatch:
+      type: object
+      description: Partial merge-patch fields for a CasualtyCard (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: FK to patient. One patient may have many casualty cards.
+        status:
+          type: string
+          enum:
+          - in_progress
+          - completed
+          - reviewed
+          - ''
+          description: 'Workflow status: in_progress, completed, reviewed, or empty string if unanswered.'
+        attendanceDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of ED attendance. NULL if not recorded.
+        arrivalTime:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of patient arrival at the department. NULL if not recorded.
     CasualtyCardPresentingComplaint:
       type: object
       properties:
@@ -6538,6 +7598,117 @@ components:
       - previousEpisodes
       - treatmentPriorToArrival
       description: 1:1 with casualty_card. Chief complaint and structured history using SOCRATES framework.
+    CasualtyCardPresentingComplaintCreate:
+      type: object
+      description: Writable fields to create or replace a CasualtyCardPresentingComplaint (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        casualtyCardId:
+          type: string
+          format: uuid
+          description: FK to casualty_card (UNIQUE = 1:1 relationship).
+        chiefComplaint:
+          type: string
+          description: Brief description of the main reason for attendance.
+        historyOfPresentingComplaint:
+          type: string
+          description: Detailed narrative history of the presenting complaint.
+        onset:
+          type: string
+          description: When the symptoms started (e.g. sudden, gradual, 2 hours ago).
+        duration:
+          type: string
+          description: How long the symptoms have been present.
+        character:
+          type: string
+          description: Nature of the symptoms (e.g. sharp, dull, burning, colicky).
+        severity:
+          type: string
+          description: Patient-reported severity of symptoms.
+        location:
+          type: string
+          description: Anatomical location of the symptoms.
+        radiation:
+          type: string
+          description: Whether and where symptoms radiate to.
+        aggravatingFactors:
+          type: string
+          description: Factors that worsen the symptoms.
+        relievingFactors:
+          type: string
+          description: Factors that relieve or improve the symptoms.
+        associatedSymptoms:
+          type: string
+          description: Other symptoms occurring alongside the chief complaint.
+        previousEpisodes:
+          type: string
+          description: History of previous similar episodes.
+        treatmentPriorToArrival:
+          type: string
+          description: Any treatment received before arriving at the department.
+      required:
+      - casualtyCardId
+      - chiefComplaint
+      - historyOfPresentingComplaint
+      - onset
+      - duration
+      - character
+      - severity
+      - location
+      - radiation
+      - aggravatingFactors
+      - relievingFactors
+      - associatedSymptoms
+      - previousEpisodes
+      - treatmentPriorToArrival
+    CasualtyCardPresentingComplaintPatch:
+      type: object
+      description: Partial merge-patch fields for a CasualtyCardPresentingComplaint (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        casualtyCardId:
+          type: string
+          format: uuid
+          description: FK to casualty_card (UNIQUE = 1:1 relationship).
+        chiefComplaint:
+          type: string
+          description: Brief description of the main reason for attendance.
+        historyOfPresentingComplaint:
+          type: string
+          description: Detailed narrative history of the presenting complaint.
+        onset:
+          type: string
+          description: When the symptoms started (e.g. sudden, gradual, 2 hours ago).
+        duration:
+          type: string
+          description: How long the symptoms have been present.
+        character:
+          type: string
+          description: Nature of the symptoms (e.g. sharp, dull, burning, colicky).
+        severity:
+          type: string
+          description: Patient-reported severity of symptoms.
+        location:
+          type: string
+          description: Anatomical location of the symptoms.
+        radiation:
+          type: string
+          description: Whether and where symptoms radiate to.
+        aggravatingFactors:
+          type: string
+          description: Factors that worsen the symptoms.
+        relievingFactors:
+          type: string
+          description: Factors that relieve or improve the symptoms.
+        associatedSymptoms:
+          type: string
+          description: Other symptoms occurring alongside the chief complaint.
+        previousEpisodes:
+          type: string
+          description: History of previous similar episodes.
+        treatmentPriorToArrival:
+          type: string
+          description: Any treatment received before arriving at the department.
     CasualtyCardPrimarySurvey:
       type: object
       properties:
@@ -6679,6 +7850,241 @@ components:
       - injuriesIdentified
       - logRollFindings
       description: 1:1 with casualty_card. ABCDE primary survey assessment with GCS scoring.
+    CasualtyCardPrimarySurveyCreate:
+      type: object
+      description: Writable fields to create or replace a CasualtyCardPrimarySurvey (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        casualtyCardId:
+          type: string
+          format: uuid
+          description: FK to casualty_card (UNIQUE = 1:1 relationship).
+        airwayStatus:
+          type: string
+          enum:
+          - patent
+          - compromised
+          - obstructed
+          - ''
+          description: 'Airway status: patent, compromised, obstructed, or empty string if unanswered.'
+        airwayAdjuncts:
+          type: string
+          description: Airway adjuncts in use (e.g. oropharyngeal, nasopharyngeal, LMA, ETT).
+        cSpineImmobilised:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether cervical spine immobilisation is in place: yes, no, or empty string if
+            unanswered.'
+        breathingEffort:
+          type: string
+          enum:
+          - normal
+          - laboured
+          - shallow
+          - absent
+          - ''
+          description: 'Breathing effort: normal, laboured, shallow, absent, or empty string if unanswered.'
+        chestMovement:
+          type: string
+          description: Description of chest wall movement (e.g. equal bilateral, asymmetric).
+        breathSounds:
+          type: string
+          description: Auscultation findings (e.g. clear bilateral, wheeze, crackles, absent).
+        tracheaPosition:
+          type: string
+          description: Trachea position (e.g. central, deviated left, deviated right).
+        pulseCharacter:
+          type: string
+          description: Pulse character (e.g. regular, irregular, bounding, thready, absent).
+        skinColour:
+          type: string
+          description: Skin colour (e.g. normal, pale, cyanosed, flushed, mottled).
+        skinTemperature:
+          type: string
+          description: Skin temperature on palpation (e.g. warm, cool, cold, clammy).
+        capillaryRefill:
+          type: string
+          description: Capillary refill time assessment.
+        haemorrhage:
+          type: string
+          description: Description of any active haemorrhage and control measures.
+        ivAccess:
+          type: string
+          description: IV access details (e.g. 18G left ACF, none).
+        gcsEye:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Glasgow Coma Scale eye opening component (1-4). NULL if not assessed.
+        gcsVerbal:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Glasgow Coma Scale verbal response component (1-5). NULL if not assessed.
+        gcsMotor:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Glasgow Coma Scale motor response component (1-6). NULL if not assessed.
+        gcsTotal:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Glasgow Coma Scale total (3-15), auto-calculated from eye + verbal + motor. NULL
+            if components not complete.
+        pupils:
+          type: string
+          description: Pupil assessment findings.
+        bloodGlucoseDisability:
+          type: string
+          description: Blood glucose level recorded during disability assessment.
+        limbMovements:
+          type: string
+          description: Limb movement assessment (e.g. all limbs moving spontaneously).
+        skinExamination:
+          type: string
+          description: Skin examination findings on exposure (e.g. rashes, wounds, bruising).
+        injuriesIdentified:
+          type: string
+          description: Injuries identified on full exposure examination.
+        logRollFindings:
+          type: string
+          description: Findings from log roll examination (e.g. spinal tenderness, sacral oedema).
+      required:
+      - casualtyCardId
+      - airwayStatus
+      - airwayAdjuncts
+      - cSpineImmobilised
+      - breathingEffort
+      - chestMovement
+      - breathSounds
+      - tracheaPosition
+      - pulseCharacter
+      - skinColour
+      - skinTemperature
+      - capillaryRefill
+      - haemorrhage
+      - ivAccess
+      - pupils
+      - bloodGlucoseDisability
+      - limbMovements
+      - skinExamination
+      - injuriesIdentified
+      - logRollFindings
+    CasualtyCardPrimarySurveyPatch:
+      type: object
+      description: Partial merge-patch fields for a CasualtyCardPrimarySurvey (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        casualtyCardId:
+          type: string
+          format: uuid
+          description: FK to casualty_card (UNIQUE = 1:1 relationship).
+        airwayStatus:
+          type: string
+          enum:
+          - patent
+          - compromised
+          - obstructed
+          - ''
+          description: 'Airway status: patent, compromised, obstructed, or empty string if unanswered.'
+        airwayAdjuncts:
+          type: string
+          description: Airway adjuncts in use (e.g. oropharyngeal, nasopharyngeal, LMA, ETT).
+        cSpineImmobilised:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether cervical spine immobilisation is in place: yes, no, or empty string if
+            unanswered.'
+        breathingEffort:
+          type: string
+          enum:
+          - normal
+          - laboured
+          - shallow
+          - absent
+          - ''
+          description: 'Breathing effort: normal, laboured, shallow, absent, or empty string if unanswered.'
+        chestMovement:
+          type: string
+          description: Description of chest wall movement (e.g. equal bilateral, asymmetric).
+        breathSounds:
+          type: string
+          description: Auscultation findings (e.g. clear bilateral, wheeze, crackles, absent).
+        tracheaPosition:
+          type: string
+          description: Trachea position (e.g. central, deviated left, deviated right).
+        pulseCharacter:
+          type: string
+          description: Pulse character (e.g. regular, irregular, bounding, thready, absent).
+        skinColour:
+          type: string
+          description: Skin colour (e.g. normal, pale, cyanosed, flushed, mottled).
+        skinTemperature:
+          type: string
+          description: Skin temperature on palpation (e.g. warm, cool, cold, clammy).
+        capillaryRefill:
+          type: string
+          description: Capillary refill time assessment.
+        haemorrhage:
+          type: string
+          description: Description of any active haemorrhage and control measures.
+        ivAccess:
+          type: string
+          description: IV access details (e.g. 18G left ACF, none).
+        gcsEye:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Glasgow Coma Scale eye opening component (1-4). NULL if not assessed.
+        gcsVerbal:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Glasgow Coma Scale verbal response component (1-5). NULL if not assessed.
+        gcsMotor:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Glasgow Coma Scale motor response component (1-6). NULL if not assessed.
+        gcsTotal:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Glasgow Coma Scale total (3-15), auto-calculated from eye + verbal + motor. NULL
+            if components not complete.
+        pupils:
+          type: string
+          description: Pupil assessment findings.
+        bloodGlucoseDisability:
+          type: string
+          description: Blood glucose level recorded during disability assessment.
+        limbMovements:
+          type: string
+          description: Limb movement assessment (e.g. all limbs moving spontaneously).
+        skinExamination:
+          type: string
+          description: Skin examination findings on exposure (e.g. rashes, wounds, bruising).
+        injuriesIdentified:
+          type: string
+          description: Injuries identified on full exposure examination.
+        logRollFindings:
+          type: string
+          description: Findings from log roll examination (e.g. spinal tenderness, sacral oedema).
     CasualtyCardSafeguardingConsent:
       type: object
       properties:
@@ -6759,6 +8165,126 @@ components:
       - seniorReviewingClinician
       description: 1:1 with casualty_card. Safeguarding concerns, mental capacity, consent, and completing
         clinician details.
+    CasualtyCardSafeguardingConsentCreate:
+      type: object
+      description: Writable fields to create or replace a CasualtyCardSafeguardingConsent (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        casualtyCardId:
+          type: string
+          format: uuid
+          description: FK to casualty_card (UNIQUE = 1:1 relationship).
+        safeguardingConcern:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether a safeguarding concern has been identified: yes, no, or empty string if
+            unanswered.'
+        safeguardingType:
+          type: string
+          description: Type of safeguarding concern (e.g. adult at risk, child protection, domestic abuse).
+        referralMade:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether a safeguarding referral has been made: yes, no, or empty string if unanswered.'
+        mentalCapacityAssessment:
+          type: string
+          description: Outcome of mental capacity assessment.
+        mentalHealthActStatus:
+          type: string
+          description: Mental Health Act section status if applicable (e.g. Section 2, Section 136).
+        consentForTreatment:
+          type: string
+          enum:
+          - verbal
+          - written
+          - lacks-capacity
+          - ''
+          description: 'Type of consent obtained: verbal, written, lacks-capacity, or empty string if
+            unanswered.'
+        completedByName:
+          type: string
+          description: Name of the clinician who completed the casualty card.
+        completedByRole:
+          type: string
+          description: Role of the completing clinician (e.g. SHO, Registrar, Consultant).
+        completedByGmcNumber:
+          type: string
+          description: GMC registration number of the completing clinician.
+        seniorReviewingClinician:
+          type: string
+          description: Name of the senior clinician who reviewed the case.
+      required:
+      - casualtyCardId
+      - safeguardingConcern
+      - safeguardingType
+      - referralMade
+      - mentalCapacityAssessment
+      - mentalHealthActStatus
+      - consentForTreatment
+      - completedByName
+      - completedByRole
+      - completedByGmcNumber
+      - seniorReviewingClinician
+    CasualtyCardSafeguardingConsentPatch:
+      type: object
+      description: Partial merge-patch fields for a CasualtyCardSafeguardingConsent (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        casualtyCardId:
+          type: string
+          format: uuid
+          description: FK to casualty_card (UNIQUE = 1:1 relationship).
+        safeguardingConcern:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether a safeguarding concern has been identified: yes, no, or empty string if
+            unanswered.'
+        safeguardingType:
+          type: string
+          description: Type of safeguarding concern (e.g. adult at risk, child protection, domestic abuse).
+        referralMade:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether a safeguarding referral has been made: yes, no, or empty string if unanswered.'
+        mentalCapacityAssessment:
+          type: string
+          description: Outcome of mental capacity assessment.
+        mentalHealthActStatus:
+          type: string
+          description: Mental Health Act section status if applicable (e.g. Section 2, Section 136).
+        consentForTreatment:
+          type: string
+          enum:
+          - verbal
+          - written
+          - lacks-capacity
+          - ''
+          description: 'Type of consent obtained: verbal, written, lacks-capacity, or empty string if
+            unanswered.'
+        completedByName:
+          type: string
+          description: Name of the clinician who completed the casualty card.
+        completedByRole:
+          type: string
+          description: Role of the completing clinician (e.g. SHO, Registrar, Consultant).
+        completedByGmcNumber:
+          type: string
+          description: GMC registration number of the completing clinician.
+        seniorReviewingClinician:
+          type: string
+          description: Name of the senior clinician who reviewed the case.
     CasualtyCardTreatment:
       type: object
       properties:
@@ -6802,6 +8328,59 @@ components:
       - tetanusProphylaxis
       description: 1:1 with casualty_card. Oxygen therapy and tetanus prophylaxis. Medications, fluids,
         and procedures are separate tables.
+    CasualtyCardTreatmentCreate:
+      type: object
+      description: Writable fields to create or replace a CasualtyCardTreatment (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        casualtyCardId:
+          type: string
+          format: uuid
+          description: FK to casualty_card (UNIQUE = 1:1 relationship).
+        oxygenTherapyDevice:
+          type: string
+          description: Oxygen delivery device (e.g. nasal cannula, simple face mask, non-rebreather mask).
+        oxygenTherapyFlowRate:
+          type: string
+          description: Oxygen flow rate (e.g. 2L/min, 15L/min).
+        tetanusProphylaxis:
+          type: string
+          enum:
+          - given
+          - not-indicated
+          - status-checked
+          - ''
+          description: 'Tetanus prophylaxis status: given, not-indicated, status-checked, or empty string
+            if unanswered.'
+      required:
+      - casualtyCardId
+      - oxygenTherapyDevice
+      - oxygenTherapyFlowRate
+      - tetanusProphylaxis
+    CasualtyCardTreatmentPatch:
+      type: object
+      description: Partial merge-patch fields for a CasualtyCardTreatment (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        casualtyCardId:
+          type: string
+          format: uuid
+          description: FK to casualty_card (UNIQUE = 1:1 relationship).
+        oxygenTherapyDevice:
+          type: string
+          description: Oxygen delivery device (e.g. nasal cannula, simple face mask, non-rebreather mask).
+        oxygenTherapyFlowRate:
+          type: string
+          description: Oxygen flow rate (e.g. 2L/min, 15L/min).
+        tetanusProphylaxis:
+          type: string
+          enum:
+          - given
+          - not-indicated
+          - status-checked
+          - ''
+          description: 'Tetanus prophylaxis status: given, not-indicated, status-checked, or empty string
+            if unanswered.'
     CasualtyCardVitalSigns:
       type: object
       properties:
@@ -6930,6 +8509,228 @@ components:
       - pupilRightReactive
       - capillaryRefillTime
       description: 1:1 with casualty_card. Vital signs observations used for NEWS2 auto-calculation.
+    CasualtyCardVitalSignsCreate:
+      type: object
+      description: Writable fields to create or replace a CasualtyCardVitalSigns (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        casualtyCardId:
+          type: string
+          format: uuid
+          description: FK to casualty_card (UNIQUE = 1:1 relationship).
+        heartRate:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Heart rate in beats per minute. NULL if not recorded.
+        systolicBp:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Systolic blood pressure in mmHg. NULL if not recorded.
+        diastolicBp:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Diastolic blood pressure in mmHg. NULL if not recorded.
+        respiratoryRate:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Respiratory rate in breaths per minute. NULL if not recorded.
+        oxygenSaturation:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Peripheral oxygen saturation (SpO2) as a percentage. NULL if not recorded.
+        supplementalOxygen:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether patient is on supplemental oxygen: yes, no, or empty string if unanswered.'
+        oxygenFlowRate:
+          type: string
+          description: Oxygen flow rate (e.g. 2L/min, 15L NRB).
+        temperature:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Core temperature in degrees Celsius. NULL if not recorded.
+        bloodGlucose:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Blood glucose in mmol/L. NULL if not recorded.
+        consciousnessLevel:
+          type: string
+          enum:
+          - alert
+          - confusion
+          - verbal
+          - pain
+          - unresponsive
+          - ''
+          description: 'ACVPU consciousness level: alert, confusion (new), verbal, pain, unresponsive,
+            or empty string if unanswered.'
+        pupilLeftSize:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Left pupil size in mm (1-9). NULL if not recorded.
+        pupilLeftReactive:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether the left pupil is reactive to light: yes, no, or empty string if unanswered.'
+        pupilRightSize:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Right pupil size in mm (1-9). NULL if not recorded.
+        pupilRightReactive:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether the right pupil is reactive to light: yes, no, or empty string if unanswered.'
+        capillaryRefillTime:
+          type: string
+          description: Capillary refill time (e.g. less than 2 seconds, 3 seconds).
+        weight:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Patient weight in kilograms. NULL if not recorded.
+      required:
+      - casualtyCardId
+      - supplementalOxygen
+      - oxygenFlowRate
+      - consciousnessLevel
+      - pupilLeftReactive
+      - pupilRightReactive
+      - capillaryRefillTime
+    CasualtyCardVitalSignsPatch:
+      type: object
+      description: Partial merge-patch fields for a CasualtyCardVitalSigns (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        casualtyCardId:
+          type: string
+          format: uuid
+          description: FK to casualty_card (UNIQUE = 1:1 relationship).
+        heartRate:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Heart rate in beats per minute. NULL if not recorded.
+        systolicBp:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Systolic blood pressure in mmHg. NULL if not recorded.
+        diastolicBp:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Diastolic blood pressure in mmHg. NULL if not recorded.
+        respiratoryRate:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Respiratory rate in breaths per minute. NULL if not recorded.
+        oxygenSaturation:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Peripheral oxygen saturation (SpO2) as a percentage. NULL if not recorded.
+        supplementalOxygen:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether patient is on supplemental oxygen: yes, no, or empty string if unanswered.'
+        oxygenFlowRate:
+          type: string
+          description: Oxygen flow rate (e.g. 2L/min, 15L NRB).
+        temperature:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Core temperature in degrees Celsius. NULL if not recorded.
+        bloodGlucose:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Blood glucose in mmol/L. NULL if not recorded.
+        consciousnessLevel:
+          type: string
+          enum:
+          - alert
+          - confusion
+          - verbal
+          - pain
+          - unresponsive
+          - ''
+          description: 'ACVPU consciousness level: alert, confusion (new), verbal, pain, unresponsive,
+            or empty string if unanswered.'
+        pupilLeftSize:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Left pupil size in mm (1-9). NULL if not recorded.
+        pupilLeftReactive:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether the left pupil is reactive to light: yes, no, or empty string if unanswered.'
+        pupilRightSize:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Right pupil size in mm (1-9). NULL if not recorded.
+        pupilRightReactive:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether the right pupil is reactive to light: yes, no, or empty string if unanswered.'
+        capillaryRefillTime:
+          type: string
+          description: Capillary refill time (e.g. less than 2 seconds, 3 seconds).
+        weight:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Patient weight in kilograms. NULL if not recorded.
     Clinician:
       type: object
       properties:
@@ -7013,6 +8814,141 @@ components:
       - registrationBody
       - registrationNumber
       description: Clinician
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - anaesthetist
+          - surgeon
+          - preop-nurse
+          - perioperative-physician
+          - geriatrician
+          - pharmacist
+          - other
+          - ''
+          description: Clinician role.
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: Clinician registration body.
+        registrationNumber:
+          type: string
+          description: Clinician registration number.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - anaesthetist
+          - surgeon
+          - preop-nurse
+          - perioperative-physician
+          - geriatrician
+          - pharmacist
+          - other
+          - ''
+          description: Clinician role.
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: Clinician registration body.
+        registrationNumber:
+          type: string
+          description: Clinician registration number.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
     FlaggedIssue:
       type: object
       properties:
@@ -7058,6 +8994,62 @@ components:
       - priority
       description: Many-to-one with news2_result. Safety-critical alerts detected by the flagged issues
         engine.
+    FlaggedIssueCreate:
+      type: object
+      description: Writable fields to create or replace a FlaggedIssue (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        news2ResultId:
+          type: string
+          format: uuid
+          description: FK to news2_result. One result may have many flagged issues.
+        flagId:
+          type: string
+          description: Application-side flag identifier (e.g. FLAG-NEWS2-CRITICAL, FLAG-GCS-LOW).
+        category:
+          type: string
+          description: Flag category (e.g. NEWS2, Airway, Allergy, Safeguarding, Neurology).
+        message:
+          type: string
+          description: Human-readable alert message for the clinician.
+        priority:
+          type: string
+          enum:
+          - high
+          - medium
+          - low
+          description: 'Alert priority: high, medium, or low.'
+      required:
+      - news2ResultId
+      - flagId
+      - category
+      - message
+      - priority
+    FlaggedIssuePatch:
+      type: object
+      description: Partial merge-patch fields for a FlaggedIssue (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        news2ResultId:
+          type: string
+          format: uuid
+          description: FK to news2_result. One result may have many flagged issues.
+        flagId:
+          type: string
+          description: Application-side flag identifier (e.g. FLAG-NEWS2-CRITICAL, FLAG-GCS-LOW).
+        category:
+          type: string
+          description: Flag category (e.g. NEWS2, Airway, Allergy, Safeguarding, Neurology).
+        message:
+          type: string
+          description: Human-readable alert message for the clinician.
+        priority:
+          type: string
+          enum:
+          - high
+          - medium
+          - low
+          description: 'Alert priority: high, medium, or low.'
     News2Result:
       type: object
       properties:
@@ -7116,6 +9108,88 @@ components:
       - scoredAt
       description: 1:1 with casualty_card. Computed NEWS2 score with clinical response threshold and parameter
         breakdown.
+    News2ResultCreate:
+      type: object
+      description: Writable fields to create or replace a News2Result (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        casualtyCardId:
+          type: string
+          format: uuid
+          description: FK to casualty_card (UNIQUE = 1:1 relationship).
+        totalScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: NEWS2 aggregate score (0-20). Sum of 7 parameter scores. Null while an answer it
+            needs is missing.
+        clinicalResponse:
+          type: string
+          enum:
+          - low
+          - low-medium
+          - medium
+          - high
+          - ''
+          description: 'Clinical response threshold: low (0-4), low-medium (single param 3), medium (5-6),
+            high (>=7), or empty string if unanswered.'
+        hasAnySingleScore3:
+          type: boolean
+          description: TRUE if any single NEWS2 parameter scored 3. Triggers urgent ward review regardless
+            of total.
+        parameterScores:
+          type: object
+          description: 'JSONB object with individual parameter scores. Keys: respiratory_rate, oxygen_saturation,
+            systolic_bp, pulse, consciousness, temperature, supplemental_oxygen.'
+        scoredAt:
+          type: string
+          format: date-time
+          description: Timestamp when the NEWS2 scoring engine produced this result.
+      required:
+      - casualtyCardId
+      - clinicalResponse
+      - hasAnySingleScore3
+      - parameterScores
+      - scoredAt
+    News2ResultPatch:
+      type: object
+      description: Partial merge-patch fields for a News2Result (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        casualtyCardId:
+          type: string
+          format: uuid
+          description: FK to casualty_card (UNIQUE = 1:1 relationship).
+        totalScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: NEWS2 aggregate score (0-20). Sum of 7 parameter scores. Null while an answer it
+            needs is missing.
+        clinicalResponse:
+          type: string
+          enum:
+          - low
+          - low-medium
+          - medium
+          - high
+          - ''
+          description: 'Clinical response threshold: low (0-4), low-medium (single param 3), medium (5-6),
+            high (>=7), or empty string if unanswered.'
+        hasAnySingleScore3:
+          type: boolean
+          description: TRUE if any single NEWS2 parameter scored 3. Triggers urgent ward review regardless
+            of total.
+        parameterScores:
+          type: object
+          description: 'JSONB object with individual parameter scores. Keys: respiratory_rate, oxygen_saturation,
+            systolic_bp, pulse, consciousness, temperature, supplemental_oxygen.'
+        scoredAt:
+          type: string
+          format: date-time
+          description: Timestamp when the NEWS2 scoring engine produced this result.
     Patient:
       type: object
       properties:
@@ -7219,6 +9293,182 @@ components:
       - familyName
       - birthDate
       description: Patient
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        givenName:
+          type: string
+          maxLength: 255
+          description: Given name or names. Blank if not recorded, or if the person has only one name.
+        familyName:
+          type: string
+          maxLength: 255
+          description: Family name, or the whole name if the person has only one name.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        waistAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio
+            (WHR).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating waist-height ratio (WHR).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight as kg.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement.
+        waistHeightRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist-height ratio (WHR) measurement.
+        vo2Max:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: VO2 max measurement.
+      required:
+      - givenName
+      - familyName
+      - birthDate
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        givenName:
+          type: string
+          maxLength: 255
+          description: Given name or names. Blank if not recorded, or if the person has only one name.
+        familyName:
+          type: string
+          maxLength: 255
+          description: Family name, or the whole name if the person has only one name.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        waistAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio
+            (WHR).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating waist-height ratio (WHR).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight as kg.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement.
+        waistHeightRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist-height ratio (WHR) measurement.
+        vo2Max:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: VO2 max measurement.
     Problem:
       type: object
       description: RFC 9457 problem details

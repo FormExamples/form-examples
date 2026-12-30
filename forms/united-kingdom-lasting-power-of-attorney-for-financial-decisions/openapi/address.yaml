@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Address"
+              $ref: "#/components/schemas/AddressCreate"
       responses:
         "200":
           description: The newly created Address
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Address"
+              $ref: "#/components/schemas/AddressPatch"
       responses:
         "200":
           description: The updated Address
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Address"
+              $ref: "#/components/schemas/AddressCreate"
       responses:
         "200":
           description: The updated Address
@@ -334,3 +334,47 @@ components:
         - postcode
         - country_as_iso_3166_1_alpha_2
       description: Address — postal address used by an LPA, normalised across persons and roles.
+    AddressCreate:
+      type: object
+      description: Writable fields to create or replace a Address (server-managed id, created_at, and updated_at omitted).
+      properties:
+        address_line_1:
+          type: string
+          description: First line of the postal address, typically house number or name and street.
+        address_line_2:
+          type: string
+          description: Second line of the postal address, typically locality or village.
+        address_line_3:
+          type: string
+          description: Third line of the postal address, typically town or city.
+        postcode:
+          type: string
+          description: Postal code (UK postcode for GB addresses).
+        country_as_iso_3166_1_alpha_2:
+          type: string
+          description: Country as ISO 3166-1 alpha-2 code; defaults to GB because LP1F is a UK instrument.
+      required:
+        - address_line_1
+        - address_line_2
+        - address_line_3
+        - postcode
+        - country_as_iso_3166_1_alpha_2
+    AddressPatch:
+      type: object
+      description: Partial merge-patch fields for a Address (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        address_line_1:
+          type: string
+          description: First line of the postal address, typically house number or name and street.
+        address_line_2:
+          type: string
+          description: Second line of the postal address, typically locality or village.
+        address_line_3:
+          type: string
+          description: Third line of the postal address, typically town or city.
+        postcode:
+          type: string
+          description: Postal code (UK postcode for GB addresses).
+        country_as_iso_3166_1_alpha_2:
+          type: string
+          description: Country as ISO 3166-1 alpha-2 code; defaults to GB because LP1F is a UK instrument.

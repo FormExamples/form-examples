@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HospitalDailyMonitoringChecklistItem'
+              $ref: '#/components/schemas/HospitalDailyMonitoringChecklistItemCreate'
       responses:
         '200':
           description: The newly created HospitalDailyMonitoringChecklistItem
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HospitalDailyMonitoringChecklistItem'
+              $ref: '#/components/schemas/HospitalDailyMonitoringChecklistItemPatch'
       responses:
         '200':
           description: The updated HospitalDailyMonitoringChecklistItem
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HospitalDailyMonitoringChecklistItem'
+              $ref: '#/components/schemas/HospitalDailyMonitoringChecklistItemCreate'
       responses:
         '200':
           description: The updated HospitalDailyMonitoringChecklistItem
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HospitalDailyMonitoringChecklist'
+              $ref: '#/components/schemas/HospitalDailyMonitoringChecklistCreate'
       responses:
         '200':
           description: The newly created HospitalDailyMonitoringChecklist
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HospitalDailyMonitoringChecklist'
+              $ref: '#/components/schemas/HospitalDailyMonitoringChecklistPatch'
       responses:
         '200':
           description: The updated HospitalDailyMonitoringChecklist
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HospitalDailyMonitoringChecklist'
+              $ref: '#/components/schemas/HospitalDailyMonitoringChecklistCreate'
       responses:
         '200':
           description: The updated HospitalDailyMonitoringChecklist
@@ -615,6 +615,60 @@ components:
       - status
       description: 'One daily-monitoring inspection round at one hospital site: who inspected, when, and
         the sign-off notes.'
+    HospitalDailyMonitoringChecklistCreate:
+      type: object
+      description: Writable fields to create or replace a HospitalDailyMonitoringChecklist (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        hospitalName:
+          type: string
+          maxLength: 255
+          description: Name of the hospital or facility being inspected.
+        departmentOrSite:
+          type: string
+          maxLength: 255
+          description: Specific department, ward, or site visited during this round, if narrower than
+            the whole hospital.
+        inspectionDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the inspection round was carried out.
+        inspectingOfficerName:
+          type: string
+          maxLength: 255
+          description: Name of the inspecting officer (e.g. RMO, Medical Superintendent, hospital administrator).
+        inspectingOfficerDesignation:
+          type: string
+          maxLength: 255
+          description: Designation / job title of the inspecting officer.
+        overallNotes:
+          type: string
+          description: Free-text overall notes recorded at sign-off.
+        actionPlan:
+          type: string
+          description: Free-text action plan recorded at sign-off, addressing needs-attention checkpoints.
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          description: 'Submission status: draft or submitted.'
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp the inspecting officer signed off this round.
+      required:
+      - hospitalName
+      - departmentOrSite
+      - inspectingOfficerName
+      - inspectingOfficerDesignation
+      - overallNotes
+      - actionPlan
+      - status
     HospitalDailyMonitoringChecklistItem:
       type: object
       properties:
@@ -673,6 +727,134 @@ components:
       - status
       - remarks
       description: One answered checkpoint (of 97) within a daily-monitoring inspection round.
+    HospitalDailyMonitoringChecklistItemCreate:
+      type: object
+      description: Writable fields to create or replace a HospitalDailyMonitoringChecklistItem (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        hospitalDailyMonitoringChecklistId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent inspection round.
+        itemCode:
+          type: string
+          maxLength: 10
+          description: Stable dotted checkpoint identifier from spec/index.md, e.g. 1.1, 6.1.1, 20.10,
+            or a bare section number such as 15.
+        sectionNumber:
+          type: integer
+          format: int32
+          description: Top-level area number (1-22) this checkpoint belongs to.
+        sectionTitle:
+          type: string
+          maxLength: 255
+          description: Top-level area title (e.g. OPD, Causality, Diagnostic Facility) mirrored from the
+            catalogue for reporting convenience.
+        itemText:
+          type: string
+          description: Full checkpoint text mirrored from the catalogue for reporting convenience.
+        status:
+          type: string
+          enum:
+          - satisfactory
+          - needs-attention
+          - not-applicable
+          - ''
+          description: 'Checkpoint status: satisfactory, needs-attention, not-applicable, or unanswered.'
+        remarks:
+          type: string
+          description: Optional free-text remark, most useful when status is needs-attention.
+      required:
+      - hospitalDailyMonitoringChecklistId
+      - itemCode
+      - sectionNumber
+      - sectionTitle
+      - itemText
+      - status
+      - remarks
+    HospitalDailyMonitoringChecklistItemPatch:
+      type: object
+      description: Partial merge-patch fields for a HospitalDailyMonitoringChecklistItem (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        hospitalDailyMonitoringChecklistId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent inspection round.
+        itemCode:
+          type: string
+          maxLength: 10
+          description: Stable dotted checkpoint identifier from spec/index.md, e.g. 1.1, 6.1.1, 20.10,
+            or a bare section number such as 15.
+        sectionNumber:
+          type: integer
+          format: int32
+          description: Top-level area number (1-22) this checkpoint belongs to.
+        sectionTitle:
+          type: string
+          maxLength: 255
+          description: Top-level area title (e.g. OPD, Causality, Diagnostic Facility) mirrored from the
+            catalogue for reporting convenience.
+        itemText:
+          type: string
+          description: Full checkpoint text mirrored from the catalogue for reporting convenience.
+        status:
+          type: string
+          enum:
+          - satisfactory
+          - needs-attention
+          - not-applicable
+          - ''
+          description: 'Checkpoint status: satisfactory, needs-attention, not-applicable, or unanswered.'
+        remarks:
+          type: string
+          description: Optional free-text remark, most useful when status is needs-attention.
+    HospitalDailyMonitoringChecklistPatch:
+      type: object
+      description: Partial merge-patch fields for a HospitalDailyMonitoringChecklist (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        hospitalName:
+          type: string
+          maxLength: 255
+          description: Name of the hospital or facility being inspected.
+        departmentOrSite:
+          type: string
+          maxLength: 255
+          description: Specific department, ward, or site visited during this round, if narrower than
+            the whole hospital.
+        inspectionDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the inspection round was carried out.
+        inspectingOfficerName:
+          type: string
+          maxLength: 255
+          description: Name of the inspecting officer (e.g. RMO, Medical Superintendent, hospital administrator).
+        inspectingOfficerDesignation:
+          type: string
+          maxLength: 255
+          description: Designation / job title of the inspecting officer.
+        overallNotes:
+          type: string
+          description: Free-text overall notes recorded at sign-off.
+        actionPlan:
+          type: string
+          description: Free-text action plan recorded at sign-off, addressing needs-attention checkpoints.
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          description: 'Submission status: draft or submitted.'
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp the inspecting officer signed off this round.
     Problem:
       type: object
       description: RFC 9457 problem details

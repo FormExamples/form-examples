@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicalCertificateOfCauseOfDeathGradeRule"
+              $ref: "#/components/schemas/MedicalCertificateOfCauseOfDeathGradeRuleCreate"
       responses:
         "200":
           description: The newly created MedicalCertificateOfCauseOfDeathGradeRule
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicalCertificateOfCauseOfDeathGradeRule"
+              $ref: "#/components/schemas/MedicalCertificateOfCauseOfDeathGradeRulePatch"
       responses:
         "200":
           description: The updated MedicalCertificateOfCauseOfDeathGradeRule
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicalCertificateOfCauseOfDeathGradeRule"
+              $ref: "#/components/schemas/MedicalCertificateOfCauseOfDeathGradeRuleCreate"
       responses:
         "200":
           description: The updated MedicalCertificateOfCauseOfDeathGradeRule
@@ -346,3 +346,71 @@ components:
         - category
         - description
       description: "Audit trail of every validity rule that fired during classification: certificate dimension, category, and description."
+    MedicalCertificateOfCauseOfDeathGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a MedicalCertificateOfCauseOfDeathGradeRule (server-managed id, created_at, and updated_at omitted).
+      properties:
+        medical_certificate_of_cause_of_death_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-MISSING-PART-IA-01).
+        dimension:
+          type: string
+          enum:
+            - part-i
+            - part-ii
+            - referral
+            - scrutiny
+            - certifier
+            - classification
+            - ""
+          description: "Certificate dimension the rule concerns: part-i, part-ii, referral, scrutiny, certifier, or classification."
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. required-component, illogical-sequence, coroner-referral).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+        - medical_certificate_of_cause_of_death_grade_id
+        - rule_id
+        - dimension
+        - category
+        - description
+    MedicalCertificateOfCauseOfDeathGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a MedicalCertificateOfCauseOfDeathGradeRule (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        medical_certificate_of_cause_of_death_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-MISSING-PART-IA-01).
+        dimension:
+          type: string
+          enum:
+            - part-i
+            - part-ii
+            - referral
+            - scrutiny
+            - certifier
+            - classification
+            - ""
+          description: "Certificate dimension the rule concerns: part-i, part-ii, referral, scrutiny, certifier, or classification."
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. required-component, illogical-sequence, coroner-referral).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.

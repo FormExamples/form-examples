@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PerioperativeOptimizationGrade"
+              $ref: "#/components/schemas/PerioperativeOptimizationGradeCreate"
       responses:
         "200":
           description: The newly created PerioperativeOptimizationGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PerioperativeOptimizationGrade"
+              $ref: "#/components/schemas/PerioperativeOptimizationGradePatch"
       responses:
         "200":
           description: The updated PerioperativeOptimizationGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PerioperativeOptimizationGrade"
+              $ref: "#/components/schemas/PerioperativeOptimizationGradeCreate"
       responses:
         "200":
           description: The updated PerioperativeOptimizationGrade
@@ -444,3 +444,261 @@ components:
         - signed_by_name
         - graded_at
       description: Computed and signed-off grading result for one perioperative optimization assessment, holding the engine-computed and clinician-final surgical readiness bands.
+    PerioperativeOptimizationGradeCreate:
+      type: object
+      description: Writable fields to create or replace a PerioperativeOptimizationGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        perioperative_optimization_id:
+          type: string
+          format: uuid
+          description: Foreign key to the perioperative_optimization table, unique because grading is one-to-one with the assessment.
+        weeks_to_surgery:
+          type: [integer, 'null']
+          format: int32
+          description: Whole weeks between the assessment date and the planned surgery date, the value every domain lead time is gated against. Negative where the surgery date precedes the assessment date; NULL where either date is missing.
+        gating_applied:
+          type: boolean
+          description: Whether time-to-surgery gating could be applied, i.e. whether both dates were present. When false, every triggered domain reports action-required and the report says gating was not applied.
+        must_score:
+          type: [integer, 'null']
+          format: int32
+          description: Malnutrition Universal Screening Tool total, 0 to 6, driving the nutrition domain.
+        must_risk:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "MUST risk category: low for 0, medium for 1, high for 2 or more."
+        audit_c_score:
+          type: [integer, 'null']
+          format: int32
+          description: AUDIT-C alcohol consumption score, 0 to 12, driving the alcohol domain.
+        stop_bang_score:
+          type: [integer, 'null']
+          format: int32
+          description: STOP-BANG obstructive sleep apnoea screening score, 0 to 8, contributing to the cardiorespiratory domain.
+        duke_activity_status_index:
+          type: [number, 'null']
+          format: double
+          description: Duke Activity Status Index, contributing to the physical fitness domain.
+        clinical_frailty_scale:
+          type: [integer, 'null']
+          format: int32
+          description: Clinical Frailty Scale, 1 to 9. Reported and flagged but not gated, because frailty is rarely reversible in the available window.
+        fried_phenotype_score:
+          type: [integer, 'null']
+          format: int32
+          description: "Fried Frailty Phenotype score (0-5): count of weakness, slowness, low activity, exhaustion, and unintentional weight loss criteria met."
+        fried_frailty_category:
+          type: string
+          enum:
+            - robust
+            - pre-frail
+            - frail
+            - ""
+          description: "Fried Frailty Phenotype category derived from the score: robust (0), pre-frail (1-2), or frail (3-5)."
+        domains_optimized:
+          type: [integer, 'null']
+          format: int32
+          description: Count of the eight domains graded optimized or not-applicable.
+        domains_in_progress:
+          type: [integer, 'null']
+          format: int32
+          description: Count of the eight domains graded in-progress.
+        domains_action_required:
+          type: [integer, 'null']
+          format: int32
+          description: Count of the eight domains graded action-required.
+        domains_insufficient_time:
+          type: [integer, 'null']
+          format: int32
+          description: Count of the eight domains graded insufficient-time. Any value above zero forces a defer-surgery readiness band.
+        computed_readiness:
+          type: string
+          enum:
+            - ready
+            - optimization-in-progress
+            - optimization-required
+            - defer-surgery
+            - ""
+          description: Surgical readiness band computed by the engine using the max-grade algorithm across the eight domains.
+        final_readiness:
+          type: string
+          enum:
+            - ready
+            - optimization-in-progress
+            - optimization-required
+            - defer-surgery
+            - ""
+          description: Surgical readiness band signed off by the clinician, which may equal or differ from the computed band.
+        override_reason:
+          type: string
+          maxLength: 500
+          description: Reason the clinician set a final band differently from the computed band, mandatory when they differ. Safety flags are unaffected by the override.
+        gate_decision:
+          type: string
+          enum:
+            - proceed
+            - proceed-with-prehabilitation
+            - defer-and-optimize
+            - accept-unoptimized-risk
+            - mdt-review
+            - cancel
+            - ""
+          description: "The explicit human decision recorded at sign-off: proceed, proceed-with-prehabilitation, defer-and-optimize, accept-unoptimized-risk, mdt-review, or cancel."
+        recommended_earliest_surgery_date:
+          type: [string, 'null']
+          format: date
+          description: Earliest date at which every triggered domain would have had its full lead time, derived from the largest domain shortfall.
+        clinician_notes:
+          type: string
+          description: Free-text clinician summary notes.
+        signed_by_name:
+          type: string
+          maxLength: 255
+          description: Name of the clinician who signed the assessment.
+        signed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp of the clinician electronic signature.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
+      required:
+        - perioperative_optimization_id
+        - gating_applied
+        - must_risk
+        - fried_frailty_category
+        - computed_readiness
+        - final_readiness
+        - override_reason
+        - gate_decision
+        - clinician_notes
+        - signed_by_name
+        - graded_at
+    PerioperativeOptimizationGradePatch:
+      type: object
+      description: Partial merge-patch fields for a PerioperativeOptimizationGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        perioperative_optimization_id:
+          type: string
+          format: uuid
+          description: Foreign key to the perioperative_optimization table, unique because grading is one-to-one with the assessment.
+        weeks_to_surgery:
+          type: [integer, 'null']
+          format: int32
+          description: Whole weeks between the assessment date and the planned surgery date, the value every domain lead time is gated against. Negative where the surgery date precedes the assessment date; NULL where either date is missing.
+        gating_applied:
+          type: boolean
+          description: Whether time-to-surgery gating could be applied, i.e. whether both dates were present. When false, every triggered domain reports action-required and the report says gating was not applied.
+        must_score:
+          type: [integer, 'null']
+          format: int32
+          description: Malnutrition Universal Screening Tool total, 0 to 6, driving the nutrition domain.
+        must_risk:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "MUST risk category: low for 0, medium for 1, high for 2 or more."
+        audit_c_score:
+          type: [integer, 'null']
+          format: int32
+          description: AUDIT-C alcohol consumption score, 0 to 12, driving the alcohol domain.
+        stop_bang_score:
+          type: [integer, 'null']
+          format: int32
+          description: STOP-BANG obstructive sleep apnoea screening score, 0 to 8, contributing to the cardiorespiratory domain.
+        duke_activity_status_index:
+          type: [number, 'null']
+          format: double
+          description: Duke Activity Status Index, contributing to the physical fitness domain.
+        clinical_frailty_scale:
+          type: [integer, 'null']
+          format: int32
+          description: Clinical Frailty Scale, 1 to 9. Reported and flagged but not gated, because frailty is rarely reversible in the available window.
+        fried_phenotype_score:
+          type: [integer, 'null']
+          format: int32
+          description: "Fried Frailty Phenotype score (0-5): count of weakness, slowness, low activity, exhaustion, and unintentional weight loss criteria met."
+        fried_frailty_category:
+          type: string
+          enum:
+            - robust
+            - pre-frail
+            - frail
+            - ""
+          description: "Fried Frailty Phenotype category derived from the score: robust (0), pre-frail (1-2), or frail (3-5)."
+        domains_optimized:
+          type: [integer, 'null']
+          format: int32
+          description: Count of the eight domains graded optimized or not-applicable.
+        domains_in_progress:
+          type: [integer, 'null']
+          format: int32
+          description: Count of the eight domains graded in-progress.
+        domains_action_required:
+          type: [integer, 'null']
+          format: int32
+          description: Count of the eight domains graded action-required.
+        domains_insufficient_time:
+          type: [integer, 'null']
+          format: int32
+          description: Count of the eight domains graded insufficient-time. Any value above zero forces a defer-surgery readiness band.
+        computed_readiness:
+          type: string
+          enum:
+            - ready
+            - optimization-in-progress
+            - optimization-required
+            - defer-surgery
+            - ""
+          description: Surgical readiness band computed by the engine using the max-grade algorithm across the eight domains.
+        final_readiness:
+          type: string
+          enum:
+            - ready
+            - optimization-in-progress
+            - optimization-required
+            - defer-surgery
+            - ""
+          description: Surgical readiness band signed off by the clinician, which may equal or differ from the computed band.
+        override_reason:
+          type: string
+          maxLength: 500
+          description: Reason the clinician set a final band differently from the computed band, mandatory when they differ. Safety flags are unaffected by the override.
+        gate_decision:
+          type: string
+          enum:
+            - proceed
+            - proceed-with-prehabilitation
+            - defer-and-optimize
+            - accept-unoptimized-risk
+            - mdt-review
+            - cancel
+            - ""
+          description: "The explicit human decision recorded at sign-off: proceed, proceed-with-prehabilitation, defer-and-optimize, accept-unoptimized-risk, mdt-review, or cancel."
+        recommended_earliest_surgery_date:
+          type: [string, 'null']
+          format: date
+          description: Earliest date at which every triggered domain would have had its full lead time, derived from the largest domain shortfall.
+        clinician_notes:
+          type: string
+          description: Free-text clinician summary notes.
+        signed_by_name:
+          type: string
+          maxLength: 255
+          description: Name of the clinician who signed the assessment.
+        signed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp of the clinician electronic signature.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.

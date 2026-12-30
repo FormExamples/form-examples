@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/OutpatientOutcomeGradeFlag"
+              $ref: "#/components/schemas/OutpatientOutcomeGradeFlagCreate"
       responses:
         "200":
           description: The newly created OutpatientOutcomeGradeFlag
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/OutpatientOutcomeGradeFlag"
+              $ref: "#/components/schemas/OutpatientOutcomeGradeFlagPatch"
       responses:
         "200":
           description: The updated OutpatientOutcomeGradeFlag
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/OutpatientOutcomeGradeFlag"
+              $ref: "#/components/schemas/OutpatientOutcomeGradeFlagCreate"
       responses:
         "200":
           description: The updated OutpatientOutcomeGradeFlag
@@ -342,3 +342,63 @@ components:
         - description
         - priority
       description: Safety / data-quality flags raised alongside the OOCG grading result (DNA, PROM worsening, FFT Poor/Very Poor, wait-over-target, Worsened/Died, missing data).
+    OutpatientOutcomeGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a OutpatientOutcomeGradeFlag (server-managed id, created_at, and updated_at omitted).
+      properties:
+        grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grading result.
+        flag_id:
+          type: string
+          maxLength: 50
+          description: Stable identifier of the flag.
+        category:
+          type: string
+          maxLength: 100
+          description: Category / domain of the flag.
+        description:
+          type: string
+          description: Human-readable description of the flag.
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - critical
+          description: "Priority: low, medium, high, critical."
+      required:
+        - grade_id
+        - flag_id
+        - category
+        - description
+        - priority
+    OutpatientOutcomeGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a OutpatientOutcomeGradeFlag (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grading result.
+        flag_id:
+          type: string
+          maxLength: 50
+          description: Stable identifier of the flag.
+        category:
+          type: string
+          maxLength: 100
+          description: Category / domain of the flag.
+        description:
+          type: string
+          description: Human-readable description of the flag.
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - critical
+          description: "Priority: low, medium, high, critical."

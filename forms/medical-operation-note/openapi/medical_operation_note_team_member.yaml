@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicalOperationNoteTeamMember"
+              $ref: "#/components/schemas/MedicalOperationNoteTeamMemberCreate"
       responses:
         "200":
           description: The newly created MedicalOperationNoteTeamMember
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicalOperationNoteTeamMember"
+              $ref: "#/components/schemas/MedicalOperationNoteTeamMemberPatch"
       responses:
         "200":
           description: The updated MedicalOperationNoteTeamMember
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicalOperationNoteTeamMember"
+              $ref: "#/components/schemas/MedicalOperationNoteTeamMemberCreate"
       responses:
         "200":
           description: The updated MedicalOperationNoteTeamMember
@@ -353,3 +353,86 @@ components:
         - team_role
         - notes
       description: "Members of the operating team for an operation note: clinician plus team role and time present."
+    MedicalOperationNoteTeamMemberCreate:
+      type: object
+      description: Writable fields to create or replace a MedicalOperationNoteTeamMember (server-managed id, created_at, and updated_at omitted).
+      properties:
+        medical_operation_note_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent operation note.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the clinician filling this team role.
+        team_role:
+          type: string
+          enum:
+            - lead-surgeon
+            - first-assistant
+            - second-assistant
+            - lead-anaesthetist
+            - anaesthetic-assistant
+            - odp
+            - scrub-nurse
+            - circulating-nurse
+            - theatre-coordinator
+            - medical-student
+            - observer
+            - ""
+          description: "Role of this clinician on this case: lead-surgeon, first-assistant, second-assistant, lead-anaesthetist, anaesthetic-assistant, odp, scrub-nurse, circulating-nurse, theatre-coordinator, medical-student, or observer."
+        arrived_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp the team member arrived in theatre for this case.
+        left_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp the team member left theatre for this case (e.g. shift change).
+        notes:
+          type: string
+          description: Free-text notes (e.g. handover details, supervision arrangement).
+      required:
+        - medical_operation_note_id
+        - clinician_id
+        - team_role
+        - notes
+    MedicalOperationNoteTeamMemberPatch:
+      type: object
+      description: Partial merge-patch fields for a MedicalOperationNoteTeamMember (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        medical_operation_note_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent operation note.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the clinician filling this team role.
+        team_role:
+          type: string
+          enum:
+            - lead-surgeon
+            - first-assistant
+            - second-assistant
+            - lead-anaesthetist
+            - anaesthetic-assistant
+            - odp
+            - scrub-nurse
+            - circulating-nurse
+            - theatre-coordinator
+            - medical-student
+            - observer
+            - ""
+          description: "Role of this clinician on this case: lead-surgeon, first-assistant, second-assistant, lead-anaesthetist, anaesthetic-assistant, odp, scrub-nurse, circulating-nurse, theatre-coordinator, medical-student, or observer."
+        arrived_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp the team member arrived in theatre for this case.
+        left_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp the team member left theatre for this case (e.g. shift change).
+        notes:
+          type: string
+          description: Free-text notes (e.g. handover details, supervision arrangement).

@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradeCreate"
       responses:
         "200":
           description: The newly created Grade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradePatch"
       responses:
         "200":
           description: The updated Grade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradeCreate"
       responses:
         "200":
           description: The updated Grade
@@ -346,3 +346,73 @@ components:
         - das28_method
         - graded_at
       description: Computed DAS28 disease activity grading result. One-to-one child of assessment.
+    GradeCreate:
+      type: object
+      description: Writable fields to create or replace a Grade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        das28_score:
+          type: [number, 'null']
+          format: double
+          description: DAS28 continuous score; <2.6 remission, 2.6-3.2 low, 3.2-5.1 moderate, >5.1 high.
+        das28_method:
+          type: string
+          enum:
+            - das28_esr
+            - das28_crp
+            - ""
+          description: "DAS28 calculation method used: das28_esr or das28_crp."
+        disease_activity_level:
+          type: [string, 'null']
+          enum:
+            - remission
+            - low
+            - moderate
+            - high
+            - ""
+            - null
+          description: "Disease activity category: remission, low, moderate, or high. Null while an answer it needs is missing."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the grading was computed.
+      required:
+        - assessment_id
+        - das28_method
+        - graded_at
+    GradePatch:
+      type: object
+      description: Partial merge-patch fields for a Grade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        das28_score:
+          type: [number, 'null']
+          format: double
+          description: DAS28 continuous score; <2.6 remission, 2.6-3.2 low, 3.2-5.1 moderate, >5.1 high.
+        das28_method:
+          type: string
+          enum:
+            - das28_esr
+            - das28_crp
+            - ""
+          description: "DAS28 calculation method used: das28_esr or das28_crp."
+        disease_activity_level:
+          type: [string, 'null']
+          enum:
+            - remission
+            - low
+            - moderate
+            - high
+            - ""
+            - null
+          description: "Disease activity category: remission, low, moderate, or high. Null while an answer it needs is missing."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the grading was computed.

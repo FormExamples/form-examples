@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UkNhsDigitalTechnologyAssessmentCriteriaGradeFlag"
+              $ref: "#/components/schemas/UkNhsDigitalTechnologyAssessmentCriteriaGradeFlagCreate"
       responses:
         "200":
           description: The newly created UkNhsDigitalTechnologyAssessmentCriteriaGradeFlag
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UkNhsDigitalTechnologyAssessmentCriteriaGradeFlag"
+              $ref: "#/components/schemas/UkNhsDigitalTechnologyAssessmentCriteriaGradeFlagPatch"
       responses:
         "200":
           description: The updated UkNhsDigitalTechnologyAssessmentCriteriaGradeFlag
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UkNhsDigitalTechnologyAssessmentCriteriaGradeFlag"
+              $ref: "#/components/schemas/UkNhsDigitalTechnologyAssessmentCriteriaGradeFlagCreate"
       responses:
         "200":
           description: The updated UkNhsDigitalTechnologyAssessmentCriteriaGradeFlag
@@ -352,3 +352,83 @@ components:
         - severity
         - message
       description: Flagged issues raised for this assessment.
+    UkNhsDigitalTechnologyAssessmentCriteriaGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a UkNhsDigitalTechnologyAssessmentCriteriaGradeFlag (server-managed id, created_at, and updated_at omitted).
+      properties:
+        uk_nhs_digital_technology_assessment_criteria_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the grade table.
+        flag_id:
+          type: string
+          maxLength: 50
+          description: Identifier of the flag.
+        category:
+          type: string
+          enum:
+            - company
+            - value-proposition
+            - clinical-safety
+            - data-protection
+            - technical-security
+            - interoperability
+            - accessibility
+            - completeness
+            - ""
+          description: Flag category.
+        severity:
+          type: string
+          enum:
+            - info
+            - warning
+            - critical
+            - ""
+          description: Flag severity.
+        message:
+          type: string
+          maxLength: 500
+          description: Human-readable flag message.
+      required:
+        - uk_nhs_digital_technology_assessment_criteria_grade_id
+        - flag_id
+        - category
+        - severity
+        - message
+    UkNhsDigitalTechnologyAssessmentCriteriaGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a UkNhsDigitalTechnologyAssessmentCriteriaGradeFlag (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        uk_nhs_digital_technology_assessment_criteria_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the grade table.
+        flag_id:
+          type: string
+          maxLength: 50
+          description: Identifier of the flag.
+        category:
+          type: string
+          enum:
+            - company
+            - value-proposition
+            - clinical-safety
+            - data-protection
+            - technical-security
+            - interoperability
+            - accessibility
+            - completeness
+            - ""
+          description: Flag category.
+        severity:
+          type: string
+          enum:
+            - info
+            - warning
+            - critical
+            - ""
+          description: Flag severity.
+        message:
+          type: string
+          maxLength: 500
+          description: Human-readable flag message.

@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/RuntimeScenario"
+              $ref: "#/components/schemas/RuntimeScenarioCreate"
       responses:
         "200":
           description: The newly created RuntimeScenario
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/RuntimeScenario"
+              $ref: "#/components/schemas/RuntimeScenarioPatch"
       responses:
         "200":
           description: The updated RuntimeScenario
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/RuntimeScenario"
+              $ref: "#/components/schemas/RuntimeScenarioCreate"
       responses:
         "200":
           description: The updated RuntimeScenario
@@ -336,3 +336,51 @@ components:
         - trigger_description
         - steps_summary
       description: Runtime scenario captured in §6 Runtime View of the arc42 documentation.
+    RuntimeScenarioCreate:
+      type: object
+      description: Writable fields to create or replace a RuntimeScenario (server-managed id, created_at, and updated_at omitted).
+      properties:
+        arc42_documentation_id:
+          type: string
+          format: uuid
+          description: Parent documentation (cascade-deleted).
+        ordinal:
+          type: integer
+          format: int32
+          description: Display/order index within the parent documentation.
+        name:
+          type: string
+          description: Name of the runtime scenario (e.g. user login flow, batch job).
+        trigger_description:
+          type: string
+          description: What event or condition triggers this runtime scenario.
+        steps_summary:
+          type: string
+          description: Ordered prose summary of the steps or interactions in this scenario.
+      required:
+        - arc42_documentation_id
+        - ordinal
+        - name
+        - trigger_description
+        - steps_summary
+    RuntimeScenarioPatch:
+      type: object
+      description: Partial merge-patch fields for a RuntimeScenario (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        arc42_documentation_id:
+          type: string
+          format: uuid
+          description: Parent documentation (cascade-deleted).
+        ordinal:
+          type: integer
+          format: int32
+          description: Display/order index within the parent documentation.
+        name:
+          type: string
+          description: Name of the runtime scenario (e.g. user login flow, batch job).
+        trigger_description:
+          type: string
+          description: What event or condition triggers this runtime scenario.
+        steps_summary:
+          type: string
+          description: Ordered prose summary of the steps or interactions in this scenario.

@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/BowelCancerScreeningFit"
+              $ref: "#/components/schemas/BowelCancerScreeningFitCreate"
       responses:
         "200":
           description: The newly created BowelCancerScreeningFit
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/BowelCancerScreeningFit"
+              $ref: "#/components/schemas/BowelCancerScreeningFitPatch"
       responses:
         "200":
           description: The updated BowelCancerScreeningFit
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/BowelCancerScreeningFit"
+              $ref: "#/components/schemas/BowelCancerScreeningFitCreate"
       responses:
         "200":
           description: The updated BowelCancerScreeningFit
@@ -438,3 +438,247 @@ components:
         - clinical_note
         - context
       description: "Main bowel-cancer-screening FIT record for one home faecal immunochemical test kit outcome: review context, participant identification, eligibility and invitation, kit return and sample adequacy, the measured faecal haemoglobin concentration and programme threshold, and red-flag symptoms. Result classification, fired rules, and flags live in child tables."
+    BowelCancerScreeningFitCreate:
+      type: object
+      description: Writable fields to create or replace a BowelCancerScreeningFit (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the participant this screening documents (restrict delete).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the reviewing clinician or administrator (restrict delete); optional.
+        reviewed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time the FIT result was reviewed.
+        screening_hub:
+          type: string
+          maxLength: 200
+          description: Screening hub or centre name that processed the kit.
+        participant_identifier:
+          type: string
+          maxLength: 100
+          description: Local participant or episode identifier as recorded on the record.
+        age:
+          type: [integer, 'null']
+          format: int32
+          description: Participant age in years; drives eligibility for the programme age range.
+        within_age_range:
+          type: string
+          enum:
+            - eligible
+            - over-age-self-request
+            - not-eligible
+            - ""
+          description: "Eligibility against the programme age range: eligible, over-age-self-request, or not-eligible."
+        recall_interval:
+          type: string
+          enum:
+            - two-yearly
+            - other
+            - ""
+          description: "Routine recall interval: two-yearly (standard programme) or other."
+        invitation_date:
+          type: [string, 'null']
+          format: date
+          description: Date the FIT kit was issued to the participant.
+        previous_outcome:
+          type: string
+          enum:
+            - first-invitation
+            - prior-negative
+            - prior-positive
+            - unknown
+            - ""
+          description: "Outcome of the previous screening round: first-invitation, prior-negative, prior-positive, or unknown."
+        last_screen_date:
+          type: [string, 'null']
+          format: date
+          description: Date of the most recent previous screening, when known.
+        kit_returned:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the FIT kit was returned (yes/no); no yields a repeat-kit management action and a non-return flag.
+        return_date:
+          type: [string, 'null']
+          format: date
+          description: Date the completed sample was received.
+        sample_adequacy:
+          type: string
+          enum:
+            - adequate
+            - spoilt
+            - insufficient
+            - expired
+            - ""
+          description: "Sample adequacy: adequate, spoilt, insufficient, or expired; anything other than adequate classifies as spoilt and is repeated."
+        spoilt_reason:
+          type: string
+          enum:
+            - leaked
+            - undated
+            - unlabelled
+            - too-old
+            - damaged
+            - ""
+          description: "Reason a sample was spoilt or inadequate: leaked, undated, unlabelled, too-old, or damaged."
+        faecal_haemoglobin_ug_g:
+          type: [number, 'null']
+          format: double
+          description: Measured faecal haemoglobin concentration in micrograms of haemoglobin per gram of faeces (ug Hb/g).
+        assay:
+          type: string
+          maxLength: 200
+          description: Analyser or assay identifier used to measure the faecal haemoglobin concentration.
+        threshold_applied:
+          type: [number, 'null']
+          format: double
+          description: Programme threshold in ug Hb/g at or above which the result is positive; defaults to 120 (screening); 10 yields NICE DG56 symptomatic behaviour.
+        red_flag_symptoms:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the participant reports red-flag symptoms (yes/no); yes sets the symptomatic pathway independently of the FIT result.
+        clinical_note:
+          type: string
+          description: Free-text clinical note.
+        context:
+          type: string
+          description: Optional free-text clinical context shown in the summary.
+      required:
+        - patient_id
+        - screening_hub
+        - participant_identifier
+        - within_age_range
+        - recall_interval
+        - previous_outcome
+        - kit_returned
+        - sample_adequacy
+        - spoilt_reason
+        - assay
+        - red_flag_symptoms
+        - clinical_note
+        - context
+    BowelCancerScreeningFitPatch:
+      type: object
+      description: Partial merge-patch fields for a BowelCancerScreeningFit (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the participant this screening documents (restrict delete).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the reviewing clinician or administrator (restrict delete); optional.
+        reviewed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time the FIT result was reviewed.
+        screening_hub:
+          type: string
+          maxLength: 200
+          description: Screening hub or centre name that processed the kit.
+        participant_identifier:
+          type: string
+          maxLength: 100
+          description: Local participant or episode identifier as recorded on the record.
+        age:
+          type: [integer, 'null']
+          format: int32
+          description: Participant age in years; drives eligibility for the programme age range.
+        within_age_range:
+          type: string
+          enum:
+            - eligible
+            - over-age-self-request
+            - not-eligible
+            - ""
+          description: "Eligibility against the programme age range: eligible, over-age-self-request, or not-eligible."
+        recall_interval:
+          type: string
+          enum:
+            - two-yearly
+            - other
+            - ""
+          description: "Routine recall interval: two-yearly (standard programme) or other."
+        invitation_date:
+          type: [string, 'null']
+          format: date
+          description: Date the FIT kit was issued to the participant.
+        previous_outcome:
+          type: string
+          enum:
+            - first-invitation
+            - prior-negative
+            - prior-positive
+            - unknown
+            - ""
+          description: "Outcome of the previous screening round: first-invitation, prior-negative, prior-positive, or unknown."
+        last_screen_date:
+          type: [string, 'null']
+          format: date
+          description: Date of the most recent previous screening, when known.
+        kit_returned:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the FIT kit was returned (yes/no); no yields a repeat-kit management action and a non-return flag.
+        return_date:
+          type: [string, 'null']
+          format: date
+          description: Date the completed sample was received.
+        sample_adequacy:
+          type: string
+          enum:
+            - adequate
+            - spoilt
+            - insufficient
+            - expired
+            - ""
+          description: "Sample adequacy: adequate, spoilt, insufficient, or expired; anything other than adequate classifies as spoilt and is repeated."
+        spoilt_reason:
+          type: string
+          enum:
+            - leaked
+            - undated
+            - unlabelled
+            - too-old
+            - damaged
+            - ""
+          description: "Reason a sample was spoilt or inadequate: leaked, undated, unlabelled, too-old, or damaged."
+        faecal_haemoglobin_ug_g:
+          type: [number, 'null']
+          format: double
+          description: Measured faecal haemoglobin concentration in micrograms of haemoglobin per gram of faeces (ug Hb/g).
+        assay:
+          type: string
+          maxLength: 200
+          description: Analyser or assay identifier used to measure the faecal haemoglobin concentration.
+        threshold_applied:
+          type: [number, 'null']
+          format: double
+          description: Programme threshold in ug Hb/g at or above which the result is positive; defaults to 120 (screening); 10 yields NICE DG56 symptomatic behaviour.
+        red_flag_symptoms:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the participant reports red-flag symptoms (yes/no); yes sets the symptomatic pathway independently of the FIT result.
+        clinical_note:
+          type: string
+          description: Free-text clinical note.
+        context:
+          type: string
+          description: Optional free-text clinical context shown in the summary.

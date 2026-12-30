@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/OutpatientOutcomePromEq5d5l"
+              $ref: "#/components/schemas/OutpatientOutcomePromEq5d5lCreate"
       responses:
         "200":
           description: The newly created OutpatientOutcomePromEq5d5l
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/OutpatientOutcomePromEq5d5l"
+              $ref: "#/components/schemas/OutpatientOutcomePromEq5d5lPatch"
       responses:
         "200":
           description: The updated OutpatientOutcomePromEq5d5l
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/OutpatientOutcomePromEq5d5l"
+              $ref: "#/components/schemas/OutpatientOutcomePromEq5d5lCreate"
       responses:
         "200":
           description: The updated OutpatientOutcomePromEq5d5l
@@ -319,3 +319,21 @@ components:
         - updated_at
         - outpatient_outcome_id
       description: "EQ-5D-5L PROM responses (before and after treatment): five dimensions (1-5) and VAS (0-100). © EuroQol Research Foundation; item wording paraphrased in the UI; production use requires a licence."
+    OutpatientOutcomePromEq5d5lCreate:
+      type: object
+      description: Writable fields to create or replace a OutpatientOutcomePromEq5d5l (server-managed id, created_at, and updated_at omitted).
+      properties:
+        outpatient_outcome_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+      required:
+        - outpatient_outcome_id
+    OutpatientOutcomePromEq5d5lPatch:
+      type: object
+      description: Partial merge-patch fields for a OutpatientOutcomePromEq5d5l (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        outpatient_outcome_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).

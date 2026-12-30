@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AgileChecklistGradeFlag"
+              $ref: "#/components/schemas/AgileChecklistGradeFlagCreate"
       responses:
         "200":
           description: The newly created AgileChecklistGradeFlag
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AgileChecklistGradeFlag"
+              $ref: "#/components/schemas/AgileChecklistGradeFlagPatch"
       responses:
         "200":
           description: The updated AgileChecklistGradeFlag
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AgileChecklistGradeFlag"
+              $ref: "#/components/schemas/AgileChecklistGradeFlagCreate"
       responses:
         "200":
           description: The updated AgileChecklistGradeFlag
@@ -372,3 +372,120 @@ components:
         - description
         - suggested_action
       description: Operational flags raised by the maturity engine independently of the composite maturity level.
+    AgileChecklistGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a AgileChecklistGradeFlag (server-managed id, created_at, and updated_at omitted).
+      properties:
+        agile_checklist_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade row.
+        flag_id:
+          type: string
+          maxLength: 40
+          description: Stable flag identifier (e.g. F-PSYCH-SAFETY).
+        category:
+          type: string
+          enum:
+            - teams-autonomy-risk
+            - stakeholders-trust-risk
+            - practices-discipline-risk
+            - section-imbalance
+            - finished-work-risk
+            - experimentation-blocked
+            - learning-stalled
+            - psychological-safety-risk
+            - insufficient-data
+            - other
+            - ""
+          description: "Flag category: teams-autonomy-risk, stakeholders-trust-risk, practices-discipline-risk, section-imbalance, finished-work-risk, experimentation-blocked, learning-stalled, psychological-safety-risk, insufficient-data, or other."
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+          description: "Operational priority: low, medium, or high."
+        section:
+          type: string
+          enum:
+            - teams
+            - stakeholders
+            - practices
+            - ""
+          description: "Section the flag is anchored to: teams, stakeholders, or practices. Empty for cross-cutting flags."
+        triggering_items:
+          type: string
+          maxLength: 200
+          description: "Comma-separated list of stable item slugs (e.g. \"t08,p12\") that triggered this flag."
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of the operational concern.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: Suggested coaching action to address the flag.
+      required:
+        - agile_checklist_grade_id
+        - flag_id
+        - category
+        - priority
+        - section
+        - triggering_items
+        - description
+        - suggested_action
+    AgileChecklistGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a AgileChecklistGradeFlag (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        agile_checklist_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade row.
+        flag_id:
+          type: string
+          maxLength: 40
+          description: Stable flag identifier (e.g. F-PSYCH-SAFETY).
+        category:
+          type: string
+          enum:
+            - teams-autonomy-risk
+            - stakeholders-trust-risk
+            - practices-discipline-risk
+            - section-imbalance
+            - finished-work-risk
+            - experimentation-blocked
+            - learning-stalled
+            - psychological-safety-risk
+            - insufficient-data
+            - other
+            - ""
+          description: "Flag category: teams-autonomy-risk, stakeholders-trust-risk, practices-discipline-risk, section-imbalance, finished-work-risk, experimentation-blocked, learning-stalled, psychological-safety-risk, insufficient-data, or other."
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+          description: "Operational priority: low, medium, or high."
+        section:
+          type: string
+          enum:
+            - teams
+            - stakeholders
+            - practices
+            - ""
+          description: "Section the flag is anchored to: teams, stakeholders, or practices. Empty for cross-cutting flags."
+        triggering_items:
+          type: string
+          maxLength: 200
+          description: "Comma-separated list of stable item slugs (e.g. \"t08,p12\") that triggered this flag."
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of the operational concern.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: Suggested coaching action to address the flag.

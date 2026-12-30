@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/DisclosingSource"
+              $ref: "#/components/schemas/DisclosingSourceCreate"
       responses:
         "200":
           description: The newly created DisclosingSource
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/DisclosingSource"
+              $ref: "#/components/schemas/DisclosingSourcePatch"
       responses:
         "200":
           description: The updated DisclosingSource
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/DisclosingSource"
+              $ref: "#/components/schemas/DisclosingSourceCreate"
       responses:
         "200":
           description: The updated DisclosingSource
@@ -351,3 +351,80 @@ components:
         - is_va_facility
         - is_part_2_program
       description: Person(s) or class of persons authorized to make the disclosure. One-to-one child of hipaa_authorization. Required by 45 CFR § 164.508(c)(1)(ii).
+    DisclosingSourceCreate:
+      type: object
+      description: Writable fields to create or replace a DisclosingSource (server-managed id, created_at, and updated_at omitted).
+      properties:
+        hipaa_authorization_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent HIPAA authorization (unique, enforcing 1:1).
+        identification_mode:
+          type: string
+          enum:
+            - ""
+            - specific
+            - class
+          description: "Whether the disclosing source is identified specifically or as a class: specific, class, or empty."
+        specific_persons_or_organizations:
+          type: string
+          description: Free-text list of the specific persons or organizations holding the records. Used when identification_mode is specific.
+        class_description:
+          type: string
+          description: "Free-text description of the class of persons (e.g. \"doctors, hospitals, clinics, nursing homes, …\"). Used when identification_mode is class."
+        is_va_facility:
+          type: string
+          enum:
+            - ""
+            - "yes"
+            - "no"
+          description: "Whether the disclosing source is a US Department of Veterans Affairs facility: yes, no, or empty. Triggers the 38 U.S.C. § 7332 rule when yes."
+        is_part_2_program:
+          type: string
+          enum:
+            - ""
+            - "yes"
+            - "no"
+          description: "Whether the disclosing source is a federally assisted substance-use-disorder program subject to 42 CFR Part 2: yes, no, or empty."
+      required:
+        - hipaa_authorization_id
+        - identification_mode
+        - specific_persons_or_organizations
+        - class_description
+        - is_va_facility
+        - is_part_2_program
+    DisclosingSourcePatch:
+      type: object
+      description: Partial merge-patch fields for a DisclosingSource (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        hipaa_authorization_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent HIPAA authorization (unique, enforcing 1:1).
+        identification_mode:
+          type: string
+          enum:
+            - ""
+            - specific
+            - class
+          description: "Whether the disclosing source is identified specifically or as a class: specific, class, or empty."
+        specific_persons_or_organizations:
+          type: string
+          description: Free-text list of the specific persons or organizations holding the records. Used when identification_mode is specific.
+        class_description:
+          type: string
+          description: "Free-text description of the class of persons (e.g. \"doctors, hospitals, clinics, nursing homes, …\"). Used when identification_mode is class."
+        is_va_facility:
+          type: string
+          enum:
+            - ""
+            - "yes"
+            - "no"
+          description: "Whether the disclosing source is a US Department of Veterans Affairs facility: yes, no, or empty. Triggers the 38 U.S.C. § 7332 rule when yes."
+        is_part_2_program:
+          type: string
+          enum:
+            - ""
+            - "yes"
+            - "no"
+          description: "Whether the disclosing source is a federally assisted substance-use-disorder program subject to 42 CFR Part 2: yes, no, or empty."

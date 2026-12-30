@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedStatesBirthCertificateApplication"
+              $ref: "#/components/schemas/UnitedStatesBirthCertificateApplicationCreate"
       responses:
         "200":
           description: The newly created UnitedStatesBirthCertificateApplication
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedStatesBirthCertificateApplication"
+              $ref: "#/components/schemas/UnitedStatesBirthCertificateApplicationPatch"
       responses:
         "200":
           description: The updated UnitedStatesBirthCertificateApplication
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedStatesBirthCertificateApplication"
+              $ref: "#/components/schemas/UnitedStatesBirthCertificateApplicationCreate"
       responses:
         "200":
           description: The updated UnitedStatesBirthCertificateApplication
@@ -448,3 +448,266 @@ components:
         - declaration_signed
         - application_note
       description: A request for a certified copy of a US birth certificate from a state or territory vital records office, with eligibility, identification, fee, apostille, and declaration data.
+    UnitedStatesBirthCertificateApplicationCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedStatesBirthCertificateApplication (server-managed id, created_at, and updated_at omitted).
+      properties:
+        applicant_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the requester.
+        registrant_id:
+          type: string
+          format: uuid
+          description: Foreign key to the person named on the certificate.
+        requester_relationship:
+          type: string
+          enum:
+            - self
+            - parent
+            - legal-guardian
+            - legal-representative
+            - spouse
+            - child
+            - sibling
+            - grandparent
+            - grandchild
+            - government-agency
+            - other
+            - ""
+          description: Relationship of the requester to the registrant, which decides eligibility in restricted-access states.
+        purpose:
+          type: string
+          enum:
+            - passport
+            - real-id
+            - school
+            - employment
+            - benefits
+            - genealogy
+            - foreign-use
+            - other
+            - ""
+          description: Intended use of the certificate (passport, REAL ID, school, employment, benefits, genealogy, foreign use, other).
+        needs_apostille:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the certificate will be used abroad and needs an apostille (yes/no).
+        apostille_country:
+          type: string
+          description: Destination country for an apostille or legalization.
+        certificate_type:
+          type: string
+          enum:
+            - certified-long-form
+            - certified-short-form
+            - informational
+            - ""
+          description: "Kind of copy requested: certified long form (full image), certified short form (abstract), or informational (not valid for identity)."
+        copies:
+          type: [integer, 'null']
+          format: int32
+          description: Number of copies requested (1 to 20).
+        delivery_method:
+          type: string
+          enum:
+            - online
+            - mail
+            - in-person
+            - ""
+          description: "How the application is submitted: online, mail, or in person."
+        fee_enclosed_usd:
+          type: [number, 'null']
+          format: double
+          description: Total fee in US dollars included with the request.
+        id_type:
+          type: string
+          enum:
+            - state-driver-license
+            - state-id-card
+            - us-passport
+            - military-id
+            - other-photo-id
+            - none
+            - ""
+          description: Type of identification presented by the requester.
+        id_unexpired:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the identification is current and unexpired (yes/no).
+        proof_of_relationship:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether documents proving the relationship to the registrant are included (yes/no).
+        authority_document:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether a court order, guardianship letters, or legal-representation authority is included (yes/no).
+        notarized_sworn_statement:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether a notarized sworn statement of identity is included, required by some states for mail requests (yes/no).
+        declaration_signed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the applicant has signed the declaration under penalty of perjury (yes/no).
+        application_note:
+          type: string
+          description: Free-text note from the applicant.
+      required:
+        - registrant_id
+        - requester_relationship
+        - purpose
+        - needs_apostille
+        - apostille_country
+        - certificate_type
+        - delivery_method
+        - id_type
+        - id_unexpired
+        - proof_of_relationship
+        - authority_document
+        - notarized_sworn_statement
+        - declaration_signed
+        - application_note
+    UnitedStatesBirthCertificateApplicationPatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedStatesBirthCertificateApplication (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        applicant_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the requester.
+        registrant_id:
+          type: string
+          format: uuid
+          description: Foreign key to the person named on the certificate.
+        requester_relationship:
+          type: string
+          enum:
+            - self
+            - parent
+            - legal-guardian
+            - legal-representative
+            - spouse
+            - child
+            - sibling
+            - grandparent
+            - grandchild
+            - government-agency
+            - other
+            - ""
+          description: Relationship of the requester to the registrant, which decides eligibility in restricted-access states.
+        purpose:
+          type: string
+          enum:
+            - passport
+            - real-id
+            - school
+            - employment
+            - benefits
+            - genealogy
+            - foreign-use
+            - other
+            - ""
+          description: Intended use of the certificate (passport, REAL ID, school, employment, benefits, genealogy, foreign use, other).
+        needs_apostille:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the certificate will be used abroad and needs an apostille (yes/no).
+        apostille_country:
+          type: string
+          description: Destination country for an apostille or legalization.
+        certificate_type:
+          type: string
+          enum:
+            - certified-long-form
+            - certified-short-form
+            - informational
+            - ""
+          description: "Kind of copy requested: certified long form (full image), certified short form (abstract), or informational (not valid for identity)."
+        copies:
+          type: [integer, 'null']
+          format: int32
+          description: Number of copies requested (1 to 20).
+        delivery_method:
+          type: string
+          enum:
+            - online
+            - mail
+            - in-person
+            - ""
+          description: "How the application is submitted: online, mail, or in person."
+        fee_enclosed_usd:
+          type: [number, 'null']
+          format: double
+          description: Total fee in US dollars included with the request.
+        id_type:
+          type: string
+          enum:
+            - state-driver-license
+            - state-id-card
+            - us-passport
+            - military-id
+            - other-photo-id
+            - none
+            - ""
+          description: Type of identification presented by the requester.
+        id_unexpired:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the identification is current and unexpired (yes/no).
+        proof_of_relationship:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether documents proving the relationship to the registrant are included (yes/no).
+        authority_document:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether a court order, guardianship letters, or legal-representation authority is included (yes/no).
+        notarized_sworn_statement:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether a notarized sworn statement of identity is included, required by some states for mail requests (yes/no).
+        declaration_signed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the applicant has signed the declaration under penalty of perjury (yes/no).
+        application_note:
+          type: string
+          description: Free-text note from the applicant.

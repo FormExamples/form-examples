@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Seller"
+              $ref: "#/components/schemas/SellerCreate"
       responses:
         "200":
           description: The newly created Seller
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Seller"
+              $ref: "#/components/schemas/SellerPatch"
       responses:
         "200":
           description: The updated Seller
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Seller"
+              $ref: "#/components/schemas/SellerCreate"
       responses:
         "200":
           description: The updated Seller
@@ -335,3 +335,53 @@ components:
         - updated_at
         - name
       description: "The seller of the vehicle: contact details of the person or trader selling."
+    SellerCreate:
+      type: object
+      description: Writable fields to create or replace a Seller (server-managed id, created_at, and updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full name of the seller.
+        email:
+          type: [string, 'null']
+          description: Email address.
+        phone:
+          type: [string, 'null']
+          description: Phone number.
+        postal_address_as_full_text:
+          type: [string, 'null']
+          description: Postal address as a single text block.
+        postcode:
+          type: [string, 'null']
+          description: Postal code.
+        country_as_iso_3166_1_alpha_2:
+          type: [string, 'null']
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+      required:
+        - name
+    SellerPatch:
+      type: object
+      description: Partial merge-patch fields for a Seller (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full name of the seller.
+        email:
+          type: [string, 'null']
+          description: Email address.
+        phone:
+          type: [string, 'null']
+          description: Phone number.
+        postal_address_as_full_text:
+          type: [string, 'null']
+          description: Postal address as a single text block.
+        postcode:
+          type: [string, 'null']
+          description: Postal code.
+        country_as_iso_3166_1_alpha_2:
+          type: [string, 'null']
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.

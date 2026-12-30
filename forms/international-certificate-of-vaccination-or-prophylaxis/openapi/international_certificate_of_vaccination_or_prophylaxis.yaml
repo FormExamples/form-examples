@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/InternationalCertificateOfVaccinationOrProphylaxis"
+              $ref: "#/components/schemas/InternationalCertificateOfVaccinationOrProphylaxisCreate"
       responses:
         "200":
           description: The newly created InternationalCertificateOfVaccinationOrProphylaxis
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/InternationalCertificateOfVaccinationOrProphylaxis"
+              $ref: "#/components/schemas/InternationalCertificateOfVaccinationOrProphylaxisPatch"
       responses:
         "200":
           description: The updated InternationalCertificateOfVaccinationOrProphylaxis
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/InternationalCertificateOfVaccinationOrProphylaxis"
+              $ref: "#/components/schemas/InternationalCertificateOfVaccinationOrProphylaxisCreate"
       responses:
         "200":
           description: The updated InternationalCertificateOfVaccinationOrProphylaxis
@@ -466,3 +466,296 @@ components:
         - overall_valid
         - notes
       description: WHO International Certificate of Vaccination or Prophylaxis (IHR 2005 Annex 6). One row per vaccinee per issued certificate; vaccination entries are recorded in the companion *_entry table.
+    InternationalCertificateOfVaccinationOrProphylaxisCreate:
+      type: object
+      description: Writable fields to create or replace a InternationalCertificateOfVaccinationOrProphylaxis (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the vaccinee.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the supervising clinician for the certificate as a whole.
+        center_id:
+          type: string
+          format: uuid
+          description: Foreign key to the WHO-designated administering centre.
+        status:
+          type: string
+          enum:
+            - draft
+            - issued
+            - reissued
+            - revoked
+          description: "Lifecycle status: draft, issued, reissued, or revoked."
+        issued_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp when the certificate was issued to the vaccinee.
+        revoked_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp when the certificate was revoked, if applicable.
+        revocation_reason:
+          type: string
+          description: Reason the certificate was revoked.
+        certificate_serial_number:
+          type: string
+          maxLength: 50
+          description: Issuing centre's serial number for this certificate.
+        issuing_country_as_iso_3166_1_alpha_3:
+          type: string
+          maxLength: 3
+          description: Issuing country as ISO 3166-1 alpha-3.
+        primary_language_as_bcp_47:
+          type: string
+          maxLength: 10
+          description: Primary language of the printed certificate (BCP 47).
+        secondary_language_as_bcp_47:
+          type: string
+          maxLength: 10
+          description: Secondary language of the printed certificate; IHR Annex 6 requires English or French as one of the two.
+        tertiary_language_as_bcp_47:
+          type: string
+          maxLength: 10
+          description: Optional third language for the printed certificate (issuing country's official language).
+        destination_countries_as_iso_3166_1_alpha_3:
+          type: string
+          description: Space-separated list of destination countries for the trip.
+        planned_arrival_date:
+          type: [string, 'null']
+          format: date
+          description: Planned date of arrival at the primary destination.
+        purpose_of_travel:
+          type: string
+          enum:
+            - tourism
+            - business
+            - study
+            - employment
+            - humanitarian
+            - military
+            - family
+            - medical
+            - other
+            - ""
+          description: "Purpose of travel: tourism, business, study, employment, humanitarian, military, family, medical, other."
+        medical_waiver:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether a clinician-signed medical waiver has been issued in lieu of vaccination.
+        medical_waiver_reason:
+          type: string
+          description: Free-text clinical reason for the medical waiver.
+        medical_waiver_signed_by_clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the clinician who signed the medical waiver, if any.
+        medical_waiver_signed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp when the medical waiver was signed.
+        declared_pregnancy:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the vaccinee declared pregnancy at the encounter.
+        declared_breastfeeding:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the vaccinee declared breastfeeding at the encounter.
+        declared_immunosuppression:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the vaccinee declared immunosuppression at the encounter.
+        electronic_signature_data_url:
+          type: string
+          description: Final electronic signature of the issuing clinician captured as a data URL.
+        electronic_signature_signed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp when the electronic signature was applied.
+        overall_valid:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Computed overall validity flag: yes if all entries pass the validation rules."
+        validity_computed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp at which overall validity was last computed.
+        notes:
+          type: string
+          description: Free-text notes by the issuing clinician.
+      required:
+        - patient_id
+        - clinician_id
+        - center_id
+        - status
+        - revocation_reason
+        - certificate_serial_number
+        - issuing_country_as_iso_3166_1_alpha_3
+        - primary_language_as_bcp_47
+        - secondary_language_as_bcp_47
+        - tertiary_language_as_bcp_47
+        - destination_countries_as_iso_3166_1_alpha_3
+        - purpose_of_travel
+        - medical_waiver
+        - medical_waiver_reason
+        - declared_pregnancy
+        - declared_breastfeeding
+        - declared_immunosuppression
+        - electronic_signature_data_url
+        - overall_valid
+        - notes
+    InternationalCertificateOfVaccinationOrProphylaxisPatch:
+      type: object
+      description: Partial merge-patch fields for a InternationalCertificateOfVaccinationOrProphylaxis (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the vaccinee.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the supervising clinician for the certificate as a whole.
+        center_id:
+          type: string
+          format: uuid
+          description: Foreign key to the WHO-designated administering centre.
+        status:
+          type: string
+          enum:
+            - draft
+            - issued
+            - reissued
+            - revoked
+          description: "Lifecycle status: draft, issued, reissued, or revoked."
+        issued_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp when the certificate was issued to the vaccinee.
+        revoked_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp when the certificate was revoked, if applicable.
+        revocation_reason:
+          type: string
+          description: Reason the certificate was revoked.
+        certificate_serial_number:
+          type: string
+          maxLength: 50
+          description: Issuing centre's serial number for this certificate.
+        issuing_country_as_iso_3166_1_alpha_3:
+          type: string
+          maxLength: 3
+          description: Issuing country as ISO 3166-1 alpha-3.
+        primary_language_as_bcp_47:
+          type: string
+          maxLength: 10
+          description: Primary language of the printed certificate (BCP 47).
+        secondary_language_as_bcp_47:
+          type: string
+          maxLength: 10
+          description: Secondary language of the printed certificate; IHR Annex 6 requires English or French as one of the two.
+        tertiary_language_as_bcp_47:
+          type: string
+          maxLength: 10
+          description: Optional third language for the printed certificate (issuing country's official language).
+        destination_countries_as_iso_3166_1_alpha_3:
+          type: string
+          description: Space-separated list of destination countries for the trip.
+        planned_arrival_date:
+          type: [string, 'null']
+          format: date
+          description: Planned date of arrival at the primary destination.
+        purpose_of_travel:
+          type: string
+          enum:
+            - tourism
+            - business
+            - study
+            - employment
+            - humanitarian
+            - military
+            - family
+            - medical
+            - other
+            - ""
+          description: "Purpose of travel: tourism, business, study, employment, humanitarian, military, family, medical, other."
+        medical_waiver:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether a clinician-signed medical waiver has been issued in lieu of vaccination.
+        medical_waiver_reason:
+          type: string
+          description: Free-text clinical reason for the medical waiver.
+        medical_waiver_signed_by_clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the clinician who signed the medical waiver, if any.
+        medical_waiver_signed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp when the medical waiver was signed.
+        declared_pregnancy:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the vaccinee declared pregnancy at the encounter.
+        declared_breastfeeding:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the vaccinee declared breastfeeding at the encounter.
+        declared_immunosuppression:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the vaccinee declared immunosuppression at the encounter.
+        electronic_signature_data_url:
+          type: string
+          description: Final electronic signature of the issuing clinician captured as a data URL.
+        electronic_signature_signed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp when the electronic signature was applied.
+        overall_valid:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Computed overall validity flag: yes if all entries pass the validation rules."
+        validity_computed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp at which overall validity was last computed.
+        notes:
+          type: string
+          description: Free-text notes by the issuing clinician.

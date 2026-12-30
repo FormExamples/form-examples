@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Donor"
+              $ref: "#/components/schemas/DonorCreate"
       responses:
         "200":
           description: The newly created Donor
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Donor"
+              $ref: "#/components/schemas/DonorPatch"
       responses:
         "200":
           description: The updated Donor
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Donor"
+              $ref: "#/components/schemas/DonorCreate"
       responses:
         "200":
           description: The updated Donor
@@ -391,3 +391,154 @@ components:
         - preferred_language
         - capacity_declared
       description: The person creating the LPA. Must be ≥ 18 with mental capacity at signing per Mental Capacity Act 2005 s.9.
+    DonorCreate:
+      type: object
+      description: Writable fields to create or replace a Donor (server-managed id, created_at, and updated_at omitted).
+      properties:
+        title:
+          type: string
+          maxLength: 20
+          description: Honorific title (Mr, Mrs, Dr, …).
+        given_name:
+          type: string
+          maxLength: 255
+          description: Given names of the donor.
+        family_name:
+          type: string
+          maxLength: 255
+          description: Family name of the donor.
+        other_names_used:
+          type: string
+          maxLength: 500
+          description: Any other names the donor uses (LP1H s.1 requires this be listed).
+        birth_date:
+          type: [string, 'null']
+          format: date
+          description: Date of birth. Used to verify donor age ≥ 18 at signing (R-MCA-S9-AGE).
+        email:
+          type: string
+          description: Email address.
+        phone:
+          type: string
+          description: Phone number.
+        postal_address_as_full_text:
+          type: string
+          description: Postal address as full text.
+        country_as_iso_3166_1_alpha_2:
+          type: string
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 (expected GB for England and Wales).
+        postcode:
+          type: string
+          description: Postal code.
+        united_kingdom_nhs_number:
+          type: [string, 'null']
+          maxLength: 20
+          description: United Kingdom NHS number, optional but useful for cross-form ADRT check.
+        jurisdiction:
+          type: string
+          enum:
+            - england
+            - wales
+            - ""
+          description: "Jurisdiction within the UK: england or wales. Scotland and Northern Ireland use different schemes."
+        preferred_language:
+          type: string
+          enum:
+            - en
+            - cy
+            - ""
+          description: "Preferred language: en (English) or cy (Cymraeg / Welsh)."
+        capacity_declared:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the donor has declared capacity at the point of signing the LPA.
+        capacity_declared_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp at which capacity was declared.
+      required:
+        - title
+        - given_name
+        - family_name
+        - other_names_used
+        - email
+        - phone
+        - postal_address_as_full_text
+        - country_as_iso_3166_1_alpha_2
+        - postcode
+        - jurisdiction
+        - preferred_language
+        - capacity_declared
+    DonorPatch:
+      type: object
+      description: Partial merge-patch fields for a Donor (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        title:
+          type: string
+          maxLength: 20
+          description: Honorific title (Mr, Mrs, Dr, …).
+        given_name:
+          type: string
+          maxLength: 255
+          description: Given names of the donor.
+        family_name:
+          type: string
+          maxLength: 255
+          description: Family name of the donor.
+        other_names_used:
+          type: string
+          maxLength: 500
+          description: Any other names the donor uses (LP1H s.1 requires this be listed).
+        birth_date:
+          type: [string, 'null']
+          format: date
+          description: Date of birth. Used to verify donor age ≥ 18 at signing (R-MCA-S9-AGE).
+        email:
+          type: string
+          description: Email address.
+        phone:
+          type: string
+          description: Phone number.
+        postal_address_as_full_text:
+          type: string
+          description: Postal address as full text.
+        country_as_iso_3166_1_alpha_2:
+          type: string
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 (expected GB for England and Wales).
+        postcode:
+          type: string
+          description: Postal code.
+        united_kingdom_nhs_number:
+          type: [string, 'null']
+          maxLength: 20
+          description: United Kingdom NHS number, optional but useful for cross-form ADRT check.
+        jurisdiction:
+          type: string
+          enum:
+            - england
+            - wales
+            - ""
+          description: "Jurisdiction within the UK: england or wales. Scotland and Northern Ireland use different schemes."
+        preferred_language:
+          type: string
+          enum:
+            - en
+            - cy
+            - ""
+          description: "Preferred language: en (English) or cy (Cymraeg / Welsh)."
+        capacity_declared:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the donor has declared capacity at the point of signing the LPA.
+        capacity_declared_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp at which capacity was declared.

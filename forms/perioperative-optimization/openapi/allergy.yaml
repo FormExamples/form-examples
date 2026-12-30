@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Allergy"
+              $ref: "#/components/schemas/AllergyCreate"
       responses:
         "200":
           description: The newly created Allergy
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Allergy"
+              $ref: "#/components/schemas/AllergyPatch"
       responses:
         "200":
           description: The updated Allergy
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Allergy"
+              $ref: "#/components/schemas/AllergyCreate"
       responses:
         "200":
           description: The updated Allergy
@@ -345,3 +345,68 @@ components:
         - kind
         - is_regulated_food_allergen
       description: Allergen that a patient may react to.
+    AllergyCreate:
+      type: object
+      description: Writable fields to create or replace a Allergy (server-managed id, created_at, and updated_at omitted).
+      properties:
+        scientific_name:
+          type: string
+          description: Scientific name of the allergen, such as the binomial name of the source species.
+        european_union_name:
+          type: string
+          description: European Union name of the allergen, as used in European Union food-labelling law.
+        united_states_name:
+          type: string
+          description: United States name of the allergen, as used in United States food-labelling law.
+        cosmetic_name:
+          type: string
+          description: Cosmetic-ingredient name of the allergen, where the allergen also appears in cosmetics.
+        kind:
+          type: string
+          enum:
+            - food
+            - medication
+            - environmental
+            - contact
+            - other
+            - ""
+          description: Kind of allergen, such as food, medication, environmental, or contact.
+        is_regulated_food_allergen:
+          type: boolean
+          description: Whether the allergen is one that food law requires to be declared, such as the fourteen regulated allergens in the United Kingdom and the European Union.
+      required:
+        - scientific_name
+        - european_union_name
+        - united_states_name
+        - cosmetic_name
+        - kind
+        - is_regulated_food_allergen
+    AllergyPatch:
+      type: object
+      description: Partial merge-patch fields for a Allergy (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        scientific_name:
+          type: string
+          description: Scientific name of the allergen, such as the binomial name of the source species.
+        european_union_name:
+          type: string
+          description: European Union name of the allergen, as used in European Union food-labelling law.
+        united_states_name:
+          type: string
+          description: United States name of the allergen, as used in United States food-labelling law.
+        cosmetic_name:
+          type: string
+          description: Cosmetic-ingredient name of the allergen, where the allergen also appears in cosmetics.
+        kind:
+          type: string
+          enum:
+            - food
+            - medication
+            - environmental
+            - contact
+            - other
+            - ""
+          description: Kind of allergen, such as food, medication, environmental, or contact.
+        is_regulated_food_allergen:
+          type: boolean
+          description: Whether the allergen is one that food law requires to be declared, such as the fourteen regulated allergens in the United Kingdom and the European Union.

@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/NursingCarePlanGrade"
+              $ref: "#/components/schemas/NursingCarePlanGradeCreate"
       responses:
         "200":
           description: The newly created NursingCarePlanGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/NursingCarePlanGrade"
+              $ref: "#/components/schemas/NursingCarePlanGradePatch"
       responses:
         "200":
           description: The updated NursingCarePlanGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/NursingCarePlanGrade"
+              $ref: "#/components/schemas/NursingCarePlanGradeCreate"
       responses:
         "200":
           description: The updated NursingCarePlanGrade
@@ -338,3 +338,56 @@ components:
         - completeness_percent
         - graded_at
       description: "Computed completeness grading result for a nursing care plan: overall status and completeness percent."
+    NursingCarePlanGradeCreate:
+      type: object
+      description: Writable fields to create or replace a NursingCarePlanGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        nursing_care_plan_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent nursing care plan (unique, 1:1).
+        status:
+          type: string
+          enum:
+            - complete
+            - partial
+            - incomplete
+            - ""
+          description: "Overall completeness status: complete, partial, or incomplete."
+        completeness_percent:
+          type: integer
+          format: int32
+          description: Proportion (0-100) of the three required elements (goal, intervention, evaluation) present across all problems.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+      required:
+        - nursing_care_plan_id
+        - status
+        - completeness_percent
+        - graded_at
+    NursingCarePlanGradePatch:
+      type: object
+      description: Partial merge-patch fields for a NursingCarePlanGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        nursing_care_plan_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent nursing care plan (unique, 1:1).
+        status:
+          type: string
+          enum:
+            - complete
+            - partial
+            - incomplete
+            - ""
+          description: "Overall completeness status: complete, partial, or incomplete."
+        completeness_percent:
+          type: integer
+          format: int32
+          description: Proportion (0-100) of the three required elements (goal, intervention, evaluation) present across all problems.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.

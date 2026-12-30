@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AngiographyTestRequestGradeFlag'
+              $ref: '#/components/schemas/AngiographyTestRequestGradeFlagCreate'
       responses:
         '200':
           description: The newly created AngiographyTestRequestGradeFlag
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AngiographyTestRequestGradeFlag'
+              $ref: '#/components/schemas/AngiographyTestRequestGradeFlagPatch'
       responses:
         '200':
           description: The updated AngiographyTestRequestGradeFlag
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AngiographyTestRequestGradeFlag'
+              $ref: '#/components/schemas/AngiographyTestRequestGradeFlagCreate'
       responses:
         '200':
           description: The updated AngiographyTestRequestGradeFlag
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AngiographyTestRequestGradeRule'
+              $ref: '#/components/schemas/AngiographyTestRequestGradeRuleCreate'
       responses:
         '200':
           description: The newly created AngiographyTestRequestGradeRule
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AngiographyTestRequestGradeRule'
+              $ref: '#/components/schemas/AngiographyTestRequestGradeRulePatch'
       responses:
         '200':
           description: The updated AngiographyTestRequestGradeRule
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AngiographyTestRequestGradeRule'
+              $ref: '#/components/schemas/AngiographyTestRequestGradeRuleCreate'
       responses:
         '200':
           description: The updated AngiographyTestRequestGradeRule
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AngiographyTestRequestGrade'
+              $ref: '#/components/schemas/AngiographyTestRequestGradeCreate'
       responses:
         '200':
           description: The newly created AngiographyTestRequestGrade
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AngiographyTestRequestGrade'
+              $ref: '#/components/schemas/AngiographyTestRequestGradePatch'
       responses:
         '200':
           description: The updated AngiographyTestRequestGrade
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AngiographyTestRequestGrade'
+              $ref: '#/components/schemas/AngiographyTestRequestGradeCreate'
       responses:
         '200':
           description: The updated AngiographyTestRequestGrade
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AngiographyTestRequest'
+              $ref: '#/components/schemas/AngiographyTestRequestCreate'
       responses:
         '200':
           description: The newly created AngiographyTestRequest
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AngiographyTestRequest'
+              $ref: '#/components/schemas/AngiographyTestRequestPatch'
       responses:
         '200':
           description: The updated AngiographyTestRequest
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AngiographyTestRequest'
+              $ref: '#/components/schemas/AngiographyTestRequestCreate'
       responses:
         '200':
           description: The updated AngiographyTestRequest
@@ -1113,7 +1113,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -1197,7 +1197,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -1244,7 +1244,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -1797,6 +1797,209 @@ components:
       description: Vascular angiography request (referral). Captures the requested examination (modality
         + body region), the clinical indication and question, contrast and renal safety, bleeding / anticoagulation,
         pregnancy / radiation, IR(ME)R justification, and triage urgency.
+    AngiographyTestRequestCreate:
+      type: object
+      description: Writable fields to create or replace a AngiographyTestRequest (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinicianId:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - vetted
+          - scheduled
+          - rejected
+          - ''
+          description: 'Request lifecycle status: draft, submitted, vetted, scheduled, rejected.'
+        siteName:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+          - outpatient
+          - inpatient
+          - community
+          - emergency
+          - ''
+          description: 'Care setting: outpatient, inpatient, community, emergency.'
+        referralDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the referral was made.
+        requestedByDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date by which the examination is requested to be performed.
+        angiographyType:
+          type: string
+          enum:
+          - ct-angiography
+          - mr-angiography
+          - catheter-dsa
+          - coronary-angiography
+          - peripheral-angiography
+          - cerebral-angiography
+          - other
+          - ''
+          description: 'Requested angiography modality: ct-angiography, mr-angiography, catheter-dsa,
+            coronary-angiography, peripheral-angiography, cerebral-angiography, other.'
+        bodyRegion:
+          type: string
+          enum:
+          - coronary
+          - cerebral
+          - carotid
+          - aorta
+          - renal
+          - peripheral-lower-limb
+          - pulmonary
+          - mesenteric
+          - other
+          - ''
+          description: 'Vascular territory examined: coronary, cerebral, carotid, aorta, renal, peripheral-lower-limb,
+            pulmonary, mesenteric, other.'
+        primaryIndication:
+          type: string
+          enum:
+          - suspected-coronary-disease
+          - peripheral-arterial-disease
+          - aneurysm
+          - stenosis
+          - suspected-pulmonary-embolism
+          - gi-bleeding
+          - pre-intervention-planning
+          - suspected-stroke
+          - other
+          - ''
+          description: Primary clinical indication, used for appropriateness scoring.
+        clinicalQuestion:
+          type: string
+          maxLength: 1000
+          description: Specific clinical question the examination should answer (highest-value field).
+        relevantHistory:
+          type: string
+          maxLength: 1000
+          description: Relevant medical, surgical, and vascular history.
+        contrastRequired:
+          type: string
+          enum:
+          - iodinated
+          - gadolinium
+          - none
+          - unknown
+          - ''
+          description: 'Contrast agent required: iodinated, gadolinium, none, unknown.'
+        egfr:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Estimated glomerular filtration rate (mL/min/1.73 m2), used for contrast renal-safety
+            assessment.
+        contrastAllergy:
+          type: boolean
+          description: Whether the patient has a previous contrast-media allergy / reaction.
+        diabetes:
+          type: boolean
+          description: Whether the patient has diabetes mellitus.
+        metformin:
+          type: boolean
+          description: Whether the patient takes metformin (relevant to iodinated contrast / lactic-acidosis
+            risk).
+        takingAnticoagulant:
+          type: boolean
+          description: Whether the patient is taking an anticoagulant.
+        anticoagulantAgent:
+          type: string
+          maxLength: 255
+          description: Name of the anticoagulant agent (e.g. warfarin, apixaban, rivaroxaban).
+        takingAntiplatelet:
+          type: boolean
+          description: Whether the patient is taking an antiplatelet agent.
+        bleedingDisorder:
+          type: boolean
+          description: Whether the patient has a known bleeding disorder.
+        screenComplete:
+          type: boolean
+          description: Every question behind the contrast and radiation safety band was asked; unticked
+            ones do not apply.
+        pregnancyStatus:
+          type: string
+          enum:
+          - not-pregnant
+          - pregnant
+          - possible
+          - unknown
+          - not-applicable
+          - ''
+          description: 'Pregnancy status for radiation safety: not-pregnant, pregnant, possible, unknown,
+            not-applicable.'
+        urgency:
+          type: string
+          enum:
+          - routine
+          - urgent
+          - emergency
+          - ''
+          description: 'Requested triage urgency: routine, urgent, emergency.'
+        irMeRJustification:
+          type: string
+          maxLength: 1000
+          description: IR(ME)R justification for the radiation exposure (Ionising Radiation Medical Exposure
+            Regulations).
+        supervisingConsultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requesterContact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.
+      required:
+      - patientId
+      - clinicianId
+      - status
+      - siteName
+      - setting
+      - angiographyType
+      - bodyRegion
+      - primaryIndication
+      - clinicalQuestion
+      - relevantHistory
+      - contrastRequired
+      - contrastAllergy
+      - diabetes
+      - metformin
+      - takingAnticoagulant
+      - anticoagulantAgent
+      - takingAntiplatelet
+      - bleedingDisorder
+      - screenComplete
+      - pregnancyStatus
+      - urgency
+      - irMeRJustification
+      - supervisingConsultant
+      - requesterContact
+      - notes
     AngiographyTestRequestGrade:
       type: object
       properties:
@@ -1893,6 +2096,88 @@ components:
       - gradedAt
       description: 'Computed four-axis grading result: appropriateness (ACR 1-9), contrast / radiation
         safety, request completeness, and triage priority.'
+    AngiographyTestRequestGradeCreate:
+      type: object
+      description: Writable fields to create or replace a AngiographyTestRequestGrade (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        angiographyTestRequestId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent request (unique, 1:1).
+        appropriatenessScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: ACR Appropriateness Criteria score (1-9).
+        appropriatenessBand:
+          type: string
+          enum:
+          - usually-appropriate
+          - may-be-appropriate
+          - usually-not-appropriate
+          - ''
+          description: 'Appropriateness band: usually-appropriate (7-9), may-be-appropriate (4-6), usually-not-appropriate
+            (1-3).'
+        safetyBand:
+          type: string
+          enum:
+          - ok
+          - caution
+          - contraindicated
+          - ''
+          description: 'Contrast / radiation safety band: ok, caution, contraindicated (driven by eGFR,
+            contrast allergy, anticoagulation, pregnancy).'
+        completenessPercent:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Request completeness as a percentage of mandatory fields (0-100).
+        triageTier:
+          type: string
+          enum:
+          - routine
+          - urgent
+          - emergency
+          - ''
+          description: 'Assigned triage tier: routine, urgent, emergency.'
+        targetTimeframe:
+          type: string
+          maxLength: 50
+          description: Target timeframe for the examination implied by the triage tier.
+        recommendation:
+          type: string
+          enum:
+          - accept
+          - query-referrer
+          - redirect
+          - reject
+          - ''
+          description: 'Vetting recommendation: accept, query-referrer, redirect, reject.'
+        clinicianNotes:
+          type: string
+          description: Free-text vetting notes.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of vetting clinician electronic signature.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
+      required:
+      - angiographyTestRequestId
+      - appropriatenessBand
+      - safetyBand
+      - triageTier
+      - targetTimeframe
+      - recommendation
+      - clinicianNotes
+      - gradedAt
     AngiographyTestRequestGradeFlag:
       type: object
       properties:
@@ -1957,6 +2242,172 @@ components:
       - suggestedAction
       description: Safety-critical flags that fire independently of the four axes, with priority and a
         suggested action for the imaging team.
+    AngiographyTestRequestGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a AngiographyTestRequestGradeFlag (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        angiographyTestRequestGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-RENAL-IMPAIRMENT-001).
+        category:
+          type: string
+          enum:
+          - contrast-allergy
+          - renal-impairment
+          - high-bleeding-risk-anticoag
+          - pregnancy
+          - metformin-contrast
+          - missing-indication
+          - missing-clinical-question
+          - other
+          - ''
+          description: 'Flag category: contrast-allergy, renal-impairment, high-bleeding-risk-anticoag,
+            pregnancy, metformin-contrast, missing-indication, missing-clinical-question, other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "check eGFR and arrange renal-protective hydration").
+      required:
+      - angiographyTestRequestGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    AngiographyTestRequestGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a AngiographyTestRequestGradeFlag (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        angiographyTestRequestGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-RENAL-IMPAIRMENT-001).
+        category:
+          type: string
+          enum:
+          - contrast-allergy
+          - renal-impairment
+          - high-bleeding-risk-anticoag
+          - pregnancy
+          - metformin-contrast
+          - missing-indication
+          - missing-clinical-question
+          - other
+          - ''
+          description: 'Flag category: contrast-allergy, renal-impairment, high-bleeding-risk-anticoag,
+            pregnancy, metformin-contrast, missing-indication, missing-clinical-question, other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "check eGFR and arrange renal-protective hydration").
+    AngiographyTestRequestGradePatch:
+      type: object
+      description: Partial merge-patch fields for a AngiographyTestRequestGrade (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        angiographyTestRequestId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent request (unique, 1:1).
+        appropriatenessScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: ACR Appropriateness Criteria score (1-9).
+        appropriatenessBand:
+          type: string
+          enum:
+          - usually-appropriate
+          - may-be-appropriate
+          - usually-not-appropriate
+          - ''
+          description: 'Appropriateness band: usually-appropriate (7-9), may-be-appropriate (4-6), usually-not-appropriate
+            (1-3).'
+        safetyBand:
+          type: string
+          enum:
+          - ok
+          - caution
+          - contraindicated
+          - ''
+          description: 'Contrast / radiation safety band: ok, caution, contraindicated (driven by eGFR,
+            contrast allergy, anticoagulation, pregnancy).'
+        completenessPercent:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Request completeness as a percentage of mandatory fields (0-100).
+        triageTier:
+          type: string
+          enum:
+          - routine
+          - urgent
+          - emergency
+          - ''
+          description: 'Assigned triage tier: routine, urgent, emergency.'
+        targetTimeframe:
+          type: string
+          maxLength: 50
+          description: Target timeframe for the examination implied by the triage tier.
+        recommendation:
+          type: string
+          enum:
+          - accept
+          - query-referrer
+          - redirect
+          - reject
+          - ''
+          description: 'Vetting recommendation: accept, query-referrer, redirect, reject.'
+        clinicianNotes:
+          type: string
+          description: Free-text vetting notes.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of vetting clinician electronic signature.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
     AngiographyTestRequestGradeRule:
       type: object
       properties:
@@ -2007,6 +2458,249 @@ components:
       - description
       description: Audit trail of every appropriateness / safety / completeness / triage rule that fired
         for this request.
+    AngiographyTestRequestGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a AngiographyTestRequestGradeRule (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        angiographyTestRequestGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 80
+          description: Stable rule identifier (e.g. R-APPROP-CORONARY-01).
+        axis:
+          type: string
+          enum:
+          - appropriateness
+          - safety
+          - completeness
+          - triage
+          - ''
+          description: 'Scoring axis the rule belongs to: appropriateness, safety, completeness, triage.'
+        category:
+          type: string
+          maxLength: 50
+          description: Category or indication the rule relates to.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - angiographyTestRequestGradeId
+      - ruleId
+      - axis
+      - category
+      - description
+    AngiographyTestRequestGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a AngiographyTestRequestGradeRule (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        angiographyTestRequestGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 80
+          description: Stable rule identifier (e.g. R-APPROP-CORONARY-01).
+        axis:
+          type: string
+          enum:
+          - appropriateness
+          - safety
+          - completeness
+          - triage
+          - ''
+          description: 'Scoring axis the rule belongs to: appropriateness, safety, completeness, triage.'
+        category:
+          type: string
+          maxLength: 50
+          description: Category or indication the rule relates to.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    AngiographyTestRequestPatch:
+      type: object
+      description: Partial merge-patch fields for a AngiographyTestRequest (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinicianId:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - vetted
+          - scheduled
+          - rejected
+          - ''
+          description: 'Request lifecycle status: draft, submitted, vetted, scheduled, rejected.'
+        siteName:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+          - outpatient
+          - inpatient
+          - community
+          - emergency
+          - ''
+          description: 'Care setting: outpatient, inpatient, community, emergency.'
+        referralDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the referral was made.
+        requestedByDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date by which the examination is requested to be performed.
+        angiographyType:
+          type: string
+          enum:
+          - ct-angiography
+          - mr-angiography
+          - catheter-dsa
+          - coronary-angiography
+          - peripheral-angiography
+          - cerebral-angiography
+          - other
+          - ''
+          description: 'Requested angiography modality: ct-angiography, mr-angiography, catheter-dsa,
+            coronary-angiography, peripheral-angiography, cerebral-angiography, other.'
+        bodyRegion:
+          type: string
+          enum:
+          - coronary
+          - cerebral
+          - carotid
+          - aorta
+          - renal
+          - peripheral-lower-limb
+          - pulmonary
+          - mesenteric
+          - other
+          - ''
+          description: 'Vascular territory examined: coronary, cerebral, carotid, aorta, renal, peripheral-lower-limb,
+            pulmonary, mesenteric, other.'
+        primaryIndication:
+          type: string
+          enum:
+          - suspected-coronary-disease
+          - peripheral-arterial-disease
+          - aneurysm
+          - stenosis
+          - suspected-pulmonary-embolism
+          - gi-bleeding
+          - pre-intervention-planning
+          - suspected-stroke
+          - other
+          - ''
+          description: Primary clinical indication, used for appropriateness scoring.
+        clinicalQuestion:
+          type: string
+          maxLength: 1000
+          description: Specific clinical question the examination should answer (highest-value field).
+        relevantHistory:
+          type: string
+          maxLength: 1000
+          description: Relevant medical, surgical, and vascular history.
+        contrastRequired:
+          type: string
+          enum:
+          - iodinated
+          - gadolinium
+          - none
+          - unknown
+          - ''
+          description: 'Contrast agent required: iodinated, gadolinium, none, unknown.'
+        egfr:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Estimated glomerular filtration rate (mL/min/1.73 m2), used for contrast renal-safety
+            assessment.
+        contrastAllergy:
+          type: boolean
+          description: Whether the patient has a previous contrast-media allergy / reaction.
+        diabetes:
+          type: boolean
+          description: Whether the patient has diabetes mellitus.
+        metformin:
+          type: boolean
+          description: Whether the patient takes metformin (relevant to iodinated contrast / lactic-acidosis
+            risk).
+        takingAnticoagulant:
+          type: boolean
+          description: Whether the patient is taking an anticoagulant.
+        anticoagulantAgent:
+          type: string
+          maxLength: 255
+          description: Name of the anticoagulant agent (e.g. warfarin, apixaban, rivaroxaban).
+        takingAntiplatelet:
+          type: boolean
+          description: Whether the patient is taking an antiplatelet agent.
+        bleedingDisorder:
+          type: boolean
+          description: Whether the patient has a known bleeding disorder.
+        screenComplete:
+          type: boolean
+          description: Every question behind the contrast and radiation safety band was asked; unticked
+            ones do not apply.
+        pregnancyStatus:
+          type: string
+          enum:
+          - not-pregnant
+          - pregnant
+          - possible
+          - unknown
+          - not-applicable
+          - ''
+          description: 'Pregnancy status for radiation safety: not-pregnant, pregnant, possible, unknown,
+            not-applicable.'
+        urgency:
+          type: string
+          enum:
+          - routine
+          - urgent
+          - emergency
+          - ''
+          description: 'Requested triage urgency: routine, urgent, emergency.'
+        irMeRJustification:
+          type: string
+          maxLength: 1000
+          description: IR(ME)R justification for the radiation exposure (Ionising Radiation Medical Exposure
+            Regulations).
+        supervisingConsultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requesterContact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.
     Clinician:
       type: object
       properties:
@@ -2089,6 +2783,139 @@ components:
       - registrationBody
       - registrationNumber
       description: Requesting clinician (referrer) who completes the angiography request.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - radiologist
+          - interventional-radiologist
+          - cardiologist
+          - vascular-surgeon
+          - gp
+          - other
+          - ''
+          description: 'Clinician role: radiologist, interventional-radiologist, cardiologist, vascular-surgeon,
+            gp, other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - other
+          - ''
+          description: 'Clinician registration body: GMC, NMC, HCPC, other.'
+        registrationNumber:
+          type: string
+          description: Clinician registration number.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - radiologist
+          - interventional-radiologist
+          - cardiologist
+          - vascular-surgeon
+          - gp
+          - other
+          - ''
+          description: 'Clinician role: radiologist, interventional-radiologist, cardiologist, vascular-surgeon,
+            gp, other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - other
+          - ''
+          description: 'Clinician registration body: GMC, NMC, HCPC, other.'
+        registrationNumber:
+          type: string
+          description: Clinician registration number.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
     Patient:
       type: object
       properties:
@@ -2192,6 +3019,182 @@ components:
       - familyName
       - birthDate
       description: Patient
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        givenName:
+          type: string
+          maxLength: 255
+          description: Given name or names. Blank if not recorded, or if the person has only one name.
+        familyName:
+          type: string
+          maxLength: 255
+          description: Family name, or the whole name if the person has only one name.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        waistAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio
+            (WHR).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating waist-height ratio (WHR).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight as kg.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement.
+        waistHeightRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist-height ratio (WHR) measurement.
+        vo2Max:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: VO2 max measurement.
+      required:
+      - givenName
+      - familyName
+      - birthDate
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        givenName:
+          type: string
+          maxLength: 255
+          description: Given name or names. Blank if not recorded, or if the person has only one name.
+        familyName:
+          type: string
+          maxLength: 255
+          description: Family name, or the whole name if the person has only one name.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        waistAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio
+            (WHR).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating waist-height ratio (WHR).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight as kg.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement.
+        waistHeightRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist-height ratio (WHR) measurement.
+        vo2Max:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: VO2 max measurement.
     Problem:
       type: object
       description: RFC 9457 problem details

@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/LastingPowerOfAttorney"
+              $ref: "#/components/schemas/LastingPowerOfAttorneyCreate"
       responses:
         "200":
           description: The newly created LastingPowerOfAttorney
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/LastingPowerOfAttorney"
+              $ref: "#/components/schemas/LastingPowerOfAttorneyPatch"
       responses:
         "200":
           description: The updated LastingPowerOfAttorney
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/LastingPowerOfAttorney"
+              $ref: "#/components/schemas/LastingPowerOfAttorneyCreate"
       responses:
         "200":
           description: The updated LastingPowerOfAttorney
@@ -375,3 +375,125 @@ components:
         - opg_reference_number
         - status
       description: Lasting power of attorney — the top-level LP1F deed (one row per LPA), under the Mental Capacity Act 2005.
+    LastingPowerOfAttorneyCreate:
+      type: object
+      description: Writable fields to create or replace a LastingPowerOfAttorney (server-managed id, created_at, and updated_at omitted).
+      properties:
+        donor_person_id:
+          type: string
+          format: uuid
+          description: Foreign key to the person table — the donor making the LPA (LP1F section 1).
+        decision_mode:
+          type: string
+          enum:
+            - single_attorney
+            - jointly_and_severally
+            - jointly
+            - mixed
+            - ""
+          description: "How the attorneys make decisions (LP1F section 3). One of: single_attorney, jointly_and_severally, jointly, mixed."
+        decision_mode_mixed_text:
+          type: string
+          description: "When decision_mode is \"mixed\": free-text listing which decisions are joint and which are joint-and-several (continued on LPC sheet 2 if long)."
+        when_attorneys_can_act:
+          type: string
+          enum:
+            - as_soon_as_registered
+            - only_when_no_capacity
+            - ""
+          description: "When the attorneys may begin acting (LP1F section 5). One of: as_soon_as_registered, only_when_no_capacity."
+        preferences_text:
+          type: string
+          description: Donor preferences for the attorneys to consider (LP1F section 7); non-binding guidance.
+        instructions_text:
+          type: string
+          description: Donor instructions the attorneys must follow (LP1F section 7); legally binding on the attorneys.
+        legal_rights_acknowledged:
+          type: boolean
+          description: TRUE when the donor has read and acknowledged the legal-rights statement in LP1F section 8.
+        opg_reference_number:
+          type: string
+          description: Office of the Public Guardian reference number issued on registration.
+        opg_registration_date:
+          type: [string, 'null']
+          format: date
+          description: Date the OPG registered the LPA (the date the LPA becomes legally usable).
+        status:
+          type: string
+          enum:
+            - draft
+            - ready_for_signing
+            - partially_signed
+            - fully_signed
+            - ready_for_registration
+            - submitted
+            - registered
+            - rejected
+            - ""
+          description: "Lifecycle status. One of: draft, ready_for_signing, partially_signed, fully_signed, ready_for_registration, submitted, registered, rejected."
+      required:
+        - donor_person_id
+        - decision_mode
+        - decision_mode_mixed_text
+        - when_attorneys_can_act
+        - preferences_text
+        - instructions_text
+        - legal_rights_acknowledged
+        - opg_reference_number
+        - status
+    LastingPowerOfAttorneyPatch:
+      type: object
+      description: Partial merge-patch fields for a LastingPowerOfAttorney (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        donor_person_id:
+          type: string
+          format: uuid
+          description: Foreign key to the person table — the donor making the LPA (LP1F section 1).
+        decision_mode:
+          type: string
+          enum:
+            - single_attorney
+            - jointly_and_severally
+            - jointly
+            - mixed
+            - ""
+          description: "How the attorneys make decisions (LP1F section 3). One of: single_attorney, jointly_and_severally, jointly, mixed."
+        decision_mode_mixed_text:
+          type: string
+          description: "When decision_mode is \"mixed\": free-text listing which decisions are joint and which are joint-and-several (continued on LPC sheet 2 if long)."
+        when_attorneys_can_act:
+          type: string
+          enum:
+            - as_soon_as_registered
+            - only_when_no_capacity
+            - ""
+          description: "When the attorneys may begin acting (LP1F section 5). One of: as_soon_as_registered, only_when_no_capacity."
+        preferences_text:
+          type: string
+          description: Donor preferences for the attorneys to consider (LP1F section 7); non-binding guidance.
+        instructions_text:
+          type: string
+          description: Donor instructions the attorneys must follow (LP1F section 7); legally binding on the attorneys.
+        legal_rights_acknowledged:
+          type: boolean
+          description: TRUE when the donor has read and acknowledged the legal-rights statement in LP1F section 8.
+        opg_reference_number:
+          type: string
+          description: Office of the Public Guardian reference number issued on registration.
+        opg_registration_date:
+          type: [string, 'null']
+          format: date
+          description: Date the OPG registered the LPA (the date the LPA becomes legally usable).
+        status:
+          type: string
+          enum:
+            - draft
+            - ready_for_signing
+            - partially_signed
+            - fully_signed
+            - ready_for_registration
+            - submitted
+            - registered
+            - rejected
+            - ""
+          description: "Lifecycle status. One of: draft, ready_for_signing, partially_signed, fully_signed, ready_for_registration, submitted, registered, rejected."

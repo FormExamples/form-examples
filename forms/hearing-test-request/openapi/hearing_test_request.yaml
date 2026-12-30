@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/HearingTestRequest"
+              $ref: "#/components/schemas/HearingTestRequestCreate"
       responses:
         "200":
           description: The newly created HearingTestRequest
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/HearingTestRequest"
+              $ref: "#/components/schemas/HearingTestRequestPatch"
       responses:
         "200":
           description: The updated HearingTestRequest
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/HearingTestRequest"
+              $ref: "#/components/schemas/HearingTestRequestCreate"
       responses:
         "200":
           description: The updated HearingTestRequest
@@ -465,3 +465,292 @@ components:
         - requester_contact
         - notes
       description: Audiology / hearing-assessment request (referral). Captures the requested test, laterality, the clinical indication and question, relevant history, symptoms / red flags, and triage urgency.
+    HearingTestRequestCreate:
+      type: object
+      description: Writable fields to create or replace a HearingTestRequest (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - vetted
+            - scheduled
+            - rejected
+            - ""
+          description: "Request lifecycle status: draft, submitted, vetted, scheduled, rejected."
+        site_name:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+            - outpatient
+            - inpatient
+            - community
+            - emergency
+            - ""
+          description: "Care setting: outpatient, inpatient, community, emergency."
+        referral_date:
+          type: [string, 'null']
+          format: date
+          description: Date the referral was made.
+        requested_by_date:
+          type: [string, 'null']
+          format: date
+          description: Date by which the test is requested to be performed.
+        test_type:
+          type: string
+          enum:
+            - pure-tone-audiometry
+            - tympanometry
+            - speech-audiometry
+            - otoacoustic-emissions
+            - auditory-brainstem-response
+            - newborn-hearing-screen
+            - hearing-aid-assessment
+            - other
+            - ""
+          description: "Requested audiology test type: pure-tone-audiometry, tympanometry, speech-audiometry, otoacoustic-emissions, auditory-brainstem-response, newborn-hearing-screen, hearing-aid-assessment, other."
+        laterality:
+          type: string
+          enum:
+            - left
+            - right
+            - bilateral
+            - not-applicable
+            - ""
+          description: "Affected side: left, right, bilateral, not-applicable."
+        primary_indication:
+          type: string
+          enum:
+            - hearing-loss
+            - tinnitus
+            - vertigo
+            - ear-discharge
+            - suspected-otosclerosis
+            - occupational-noise
+            - ototoxic-monitoring
+            - developmental-delay-child
+            - hearing-aid-review
+            - sudden-hearing-loss
+            - other
+            - ""
+          description: Primary clinical indication, used for appropriateness scoring.
+        clinical_question:
+          type: string
+          maxLength: 1000
+          description: Specific clinical question the test should answer (highest-value field).
+        relevant_history:
+          type: string
+          maxLength: 1000
+          description: Relevant medical, otological, and noise-exposure history.
+        symptom_hearing_loss:
+          type: boolean
+          description: Whether the patient reports hearing loss.
+        symptom_tinnitus:
+          type: boolean
+          description: Whether the patient reports tinnitus.
+        symptom_vertigo:
+          type: boolean
+          description: Whether the patient reports vertigo or imbalance.
+        symptom_otalgia:
+          type: boolean
+          description: Whether the patient reports otalgia (ear pain).
+        sudden_onset:
+          type: boolean
+          description: Whether onset was sudden (red flag for sudden sensorineural hearing loss).
+        ear_discharge:
+          type: boolean
+          description: Whether the patient has ear discharge / otorrhoea (red flag).
+        ototoxic_medication:
+          type: boolean
+          description: Whether the patient is on ototoxic medication requiring monitoring.
+        screen_complete:
+          type: boolean
+          description: Every question behind the clinical-priority band was asked; unticked ones do not apply.
+        urgency:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - emergency
+            - ""
+          description: "Requested triage urgency: routine, urgent, emergency."
+        supervising_consultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requester_contact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.
+      required:
+        - patient_id
+        - clinician_id
+        - status
+        - site_name
+        - setting
+        - test_type
+        - laterality
+        - primary_indication
+        - clinical_question
+        - relevant_history
+        - symptom_hearing_loss
+        - symptom_tinnitus
+        - symptom_vertigo
+        - symptom_otalgia
+        - sudden_onset
+        - ear_discharge
+        - ototoxic_medication
+        - screen_complete
+        - urgency
+        - supervising_consultant
+        - requester_contact
+        - notes
+    HearingTestRequestPatch:
+      type: object
+      description: Partial merge-patch fields for a HearingTestRequest (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - vetted
+            - scheduled
+            - rejected
+            - ""
+          description: "Request lifecycle status: draft, submitted, vetted, scheduled, rejected."
+        site_name:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+            - outpatient
+            - inpatient
+            - community
+            - emergency
+            - ""
+          description: "Care setting: outpatient, inpatient, community, emergency."
+        referral_date:
+          type: [string, 'null']
+          format: date
+          description: Date the referral was made.
+        requested_by_date:
+          type: [string, 'null']
+          format: date
+          description: Date by which the test is requested to be performed.
+        test_type:
+          type: string
+          enum:
+            - pure-tone-audiometry
+            - tympanometry
+            - speech-audiometry
+            - otoacoustic-emissions
+            - auditory-brainstem-response
+            - newborn-hearing-screen
+            - hearing-aid-assessment
+            - other
+            - ""
+          description: "Requested audiology test type: pure-tone-audiometry, tympanometry, speech-audiometry, otoacoustic-emissions, auditory-brainstem-response, newborn-hearing-screen, hearing-aid-assessment, other."
+        laterality:
+          type: string
+          enum:
+            - left
+            - right
+            - bilateral
+            - not-applicable
+            - ""
+          description: "Affected side: left, right, bilateral, not-applicable."
+        primary_indication:
+          type: string
+          enum:
+            - hearing-loss
+            - tinnitus
+            - vertigo
+            - ear-discharge
+            - suspected-otosclerosis
+            - occupational-noise
+            - ototoxic-monitoring
+            - developmental-delay-child
+            - hearing-aid-review
+            - sudden-hearing-loss
+            - other
+            - ""
+          description: Primary clinical indication, used for appropriateness scoring.
+        clinical_question:
+          type: string
+          maxLength: 1000
+          description: Specific clinical question the test should answer (highest-value field).
+        relevant_history:
+          type: string
+          maxLength: 1000
+          description: Relevant medical, otological, and noise-exposure history.
+        symptom_hearing_loss:
+          type: boolean
+          description: Whether the patient reports hearing loss.
+        symptom_tinnitus:
+          type: boolean
+          description: Whether the patient reports tinnitus.
+        symptom_vertigo:
+          type: boolean
+          description: Whether the patient reports vertigo or imbalance.
+        symptom_otalgia:
+          type: boolean
+          description: Whether the patient reports otalgia (ear pain).
+        sudden_onset:
+          type: boolean
+          description: Whether onset was sudden (red flag for sudden sensorineural hearing loss).
+        ear_discharge:
+          type: boolean
+          description: Whether the patient has ear discharge / otorrhoea (red flag).
+        ototoxic_medication:
+          type: boolean
+          description: Whether the patient is on ototoxic medication requiring monitoring.
+        screen_complete:
+          type: boolean
+          description: Every question behind the clinical-priority band was asked; unticked ones do not apply.
+        urgency:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - emergency
+            - ""
+          description: "Requested triage urgency: routine, urgent, emergency."
+        supervising_consultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requester_contact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.

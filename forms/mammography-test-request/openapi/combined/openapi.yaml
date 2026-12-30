@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MammographyTestRequestGradeFlag'
+              $ref: '#/components/schemas/MammographyTestRequestGradeFlagCreate'
       responses:
         '200':
           description: The newly created MammographyTestRequestGradeFlag
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MammographyTestRequestGradeFlag'
+              $ref: '#/components/schemas/MammographyTestRequestGradeFlagPatch'
       responses:
         '200':
           description: The updated MammographyTestRequestGradeFlag
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MammographyTestRequestGradeFlag'
+              $ref: '#/components/schemas/MammographyTestRequestGradeFlagCreate'
       responses:
         '200':
           description: The updated MammographyTestRequestGradeFlag
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MammographyTestRequestGradeRule'
+              $ref: '#/components/schemas/MammographyTestRequestGradeRuleCreate'
       responses:
         '200':
           description: The newly created MammographyTestRequestGradeRule
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MammographyTestRequestGradeRule'
+              $ref: '#/components/schemas/MammographyTestRequestGradeRulePatch'
       responses:
         '200':
           description: The updated MammographyTestRequestGradeRule
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MammographyTestRequestGradeRule'
+              $ref: '#/components/schemas/MammographyTestRequestGradeRuleCreate'
       responses:
         '200':
           description: The updated MammographyTestRequestGradeRule
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MammographyTestRequestGrade'
+              $ref: '#/components/schemas/MammographyTestRequestGradeCreate'
       responses:
         '200':
           description: The newly created MammographyTestRequestGrade
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MammographyTestRequestGrade'
+              $ref: '#/components/schemas/MammographyTestRequestGradePatch'
       responses:
         '200':
           description: The updated MammographyTestRequestGrade
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MammographyTestRequestGrade'
+              $ref: '#/components/schemas/MammographyTestRequestGradeCreate'
       responses:
         '200':
           description: The updated MammographyTestRequestGrade
@@ -1113,7 +1113,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MammographyTestRequest'
+              $ref: '#/components/schemas/MammographyTestRequestCreate'
       responses:
         '200':
           description: The newly created MammographyTestRequest
@@ -1197,7 +1197,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MammographyTestRequest'
+              $ref: '#/components/schemas/MammographyTestRequestPatch'
       responses:
         '200':
           description: The updated MammographyTestRequest
@@ -1244,7 +1244,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MammographyTestRequest'
+              $ref: '#/components/schemas/MammographyTestRequestCreate'
       responses:
         '200':
           description: The updated MammographyTestRequest
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -1662,6 +1662,141 @@ components:
       - registrationBody
       - registrationNumber
       description: Requesting clinician (referrer) who completes the mammography request.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - radiologist
+          - gp
+          - breast-surgeon
+          - oncologist
+          - hospital-doctor
+          - radiographer
+          - other
+          - ''
+          description: 'Clinician role: radiologist, gp, breast-surgeon, oncologist, hospital-doctor,
+            radiographer, other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - other
+          - ''
+          description: 'Clinician registration body: GMC, NMC, HCPC, other.'
+        registrationNumber:
+          type: string
+          description: Clinician registration number.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - radiologist
+          - gp
+          - breast-surgeon
+          - oncologist
+          - hospital-doctor
+          - radiographer
+          - other
+          - ''
+          description: 'Clinician role: radiologist, gp, breast-surgeon, oncologist, hospital-doctor,
+            radiographer, other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - other
+          - ''
+          description: 'Clinician registration body: GMC, NMC, HCPC, other.'
+        registrationNumber:
+          type: string
+          description: Clinician registration number.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
     MammographyTestRequest:
       type: object
       properties:
@@ -1868,6 +2003,198 @@ components:
       - notes
       description: Breast mammography imaging request (referral). Captures the requested examination,
         the clinical indication and question, symptoms, breast history / risk factors, and triage urgency.
+    MammographyTestRequestCreate:
+      type: object
+      description: Writable fields to create or replace a MammographyTestRequest (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinicianId:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - vetted
+          - scheduled
+          - rejected
+          - ''
+          description: 'Request lifecycle status: draft, submitted, vetted, scheduled, rejected.'
+        siteName:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+          - outpatient
+          - inpatient
+          - community
+          - screening-unit
+          - emergency
+          - ''
+          description: 'Care setting: outpatient, inpatient, community, screening-unit, emergency.'
+        referralDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the referral was made.
+        requestedByDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date by which the examination is requested to be performed.
+        examType:
+          type: string
+          enum:
+          - screening
+          - diagnostic
+          - symptomatic
+          - surveillance
+          - other
+          - ''
+          description: 'Type of mammography requested: screening, diagnostic, symptomatic, surveillance,
+            other.'
+        primaryIndication:
+          type: string
+          enum:
+          - routine-screening
+          - breast-lump
+          - breast-pain
+          - nipple-discharge
+          - skin-change
+          - family-history
+          - follow-up-known-cancer
+          - post-treatment-surveillance
+          - recall-from-screening
+          - other
+          - ''
+          description: Primary clinical indication, used for appropriateness scoring.
+        clinicalQuestion:
+          type: string
+          maxLength: 1000
+          description: Specific clinical question the examination should answer (highest-value field).
+        relevantHistory:
+          type: string
+          maxLength: 1000
+          description: Relevant medical, surgical, and breast history.
+        laterality:
+          type: string
+          enum:
+          - left
+          - right
+          - bilateral
+          - not-applicable
+          - ''
+          description: 'Affected side: left, right, bilateral, not-applicable.'
+        symptomLump:
+          type: boolean
+          description: Whether the patient reports a breast lump.
+        symptomPain:
+          type: boolean
+          description: Whether the patient reports breast pain.
+        symptomNippleDischarge:
+          type: boolean
+          description: Whether the patient reports nipple discharge.
+        symptomSkinChange:
+          type: boolean
+          description: Whether the patient reports a skin change (dimpling, peau d'orange, erythema).
+        symptomNippleInversion:
+          type: boolean
+          description: Whether the patient reports new nipple inversion or retraction.
+        previousMammogram:
+          type: string
+          enum:
+          - none
+          - normal
+          - abnormal
+          - unknown
+          - ''
+          description: 'Previous mammogram outcome: none, normal, abnormal, unknown.'
+        previousMammogramDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of the most recent previous mammogram.
+        familyHistoryBreastCancer:
+          type: boolean
+          description: Whether there is a family history of breast cancer.
+        breastImplants:
+          type: boolean
+          description: Whether the patient has breast implants (affects technique and views).
+        pregnancyOrLactating:
+          type: string
+          enum:
+          - 'no'
+          - pregnant
+          - lactating
+          - unknown
+          - ''
+          description: 'Pregnancy / lactation status: no, pregnant, lactating, unknown (affects radiation
+            justification).'
+        hormoneReplacementTherapy:
+          type: boolean
+          description: Whether the patient is on hormone replacement therapy (affects breast density).
+        screenComplete:
+          type: boolean
+          description: Every question behind the clinical-priority band was asked; unticked ones do not
+            apply.
+        urgency:
+          type: string
+          enum:
+          - routine
+          - urgent
+          - two-week-wait
+          - emergency
+          - ''
+          description: 'Requested triage urgency: routine, urgent, two-week-wait, emergency.'
+        supervisingConsultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requesterContact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.
+      required:
+      - patientId
+      - clinicianId
+      - status
+      - siteName
+      - setting
+      - examType
+      - primaryIndication
+      - clinicalQuestion
+      - relevantHistory
+      - laterality
+      - symptomLump
+      - symptomPain
+      - symptomNippleDischarge
+      - symptomSkinChange
+      - symptomNippleInversion
+      - previousMammogram
+      - familyHistoryBreastCancer
+      - breastImplants
+      - pregnancyOrLactating
+      - hormoneReplacementTherapy
+      - screenComplete
+      - urgency
+      - supervisingConsultant
+      - requesterContact
+      - notes
     MammographyTestRequestGrade:
       type: object
       properties:
@@ -1973,6 +2300,97 @@ components:
       - gradedAt
       description: 'Computed four-axis grading result: appropriateness (ACR 1-9), cancer-pathway urgency,
         request completeness, and clinical priority.'
+    MammographyTestRequestGradeCreate:
+      type: object
+      description: Writable fields to create or replace a MammographyTestRequestGrade (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        mammographyTestRequestId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent request (unique, 1:1).
+        appropriatenessScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: ACR Appropriateness Criteria score (1-9).
+        appropriatenessBand:
+          type: string
+          enum:
+          - usually-appropriate
+          - may-be-appropriate
+          - usually-not-appropriate
+          - ''
+          description: 'Appropriateness band: usually-appropriate (7-9), may-be-appropriate (4-6), usually-not-appropriate
+            (1-3).'
+        triageTier:
+          type: string
+          enum:
+          - routine
+          - urgent
+          - two-week-wait
+          - emergency
+          - ''
+          description: 'Assigned cancer-pathway triage tier: routine, urgent, two-week-wait, emergency.'
+        targetTimeframe:
+          type: string
+          maxLength: 50
+          description: Target timeframe for the examination implied by the triage tier.
+        twoWeekWaitEligible:
+          type: boolean
+          description: Whether the request meets NICE NG12 two-week-wait suspected-cancer criteria.
+        twoWeekWaitRationale:
+          type: string
+          maxLength: 500
+          description: Rationale for the two-week-wait eligibility decision.
+        completenessPercent:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Request completeness as a percentage of mandatory fields (0-100).
+        priorityBand:
+          type: string
+          enum:
+          - low
+          - moderate
+          - high
+          - ''
+          description: 'Clinical priority band: low, moderate, high.'
+        recommendation:
+          type: string
+          enum:
+          - accept
+          - query-referrer
+          - redirect
+          - reject
+          - ''
+          description: 'Vetting recommendation: accept, query-referrer, redirect, reject.'
+        clinicianNotes:
+          type: string
+          description: Free-text vetting notes.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of vetting clinician electronic signature.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
+      required:
+      - mammographyTestRequestId
+      - appropriatenessBand
+      - triageTier
+      - targetTimeframe
+      - twoWeekWaitEligible
+      - twoWeekWaitRationale
+      - priorityBand
+      - recommendation
+      - clinicianNotes
+      - gradedAt
     MammographyTestRequestGradeFlag:
       type: object
       properties:
@@ -2036,6 +2454,177 @@ components:
       - suggestedAction
       description: Safety-critical flags that fire independently of the four axes, with priority and a
         suggested action for the imaging team.
+    MammographyTestRequestGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a MammographyTestRequestGradeFlag (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        mammographyTestRequestGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-SUSPECTED-CANCER-2WW-001).
+        category:
+          type: string
+          enum:
+          - suspected-cancer-2ww
+          - breast-lump
+          - bloody-nipple-discharge
+          - age-below-screening
+          - pregnancy-lactating
+          - missing-indication
+          - missing-clinical-question
+          - other
+          - ''
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "refer on two-week-wait suspected-cancer pathway").
+      required:
+      - mammographyTestRequestGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    MammographyTestRequestGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a MammographyTestRequestGradeFlag (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        mammographyTestRequestGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-SUSPECTED-CANCER-2WW-001).
+        category:
+          type: string
+          enum:
+          - suspected-cancer-2ww
+          - breast-lump
+          - bloody-nipple-discharge
+          - age-below-screening
+          - pregnancy-lactating
+          - missing-indication
+          - missing-clinical-question
+          - other
+          - ''
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "refer on two-week-wait suspected-cancer pathway").
+    MammographyTestRequestGradePatch:
+      type: object
+      description: Partial merge-patch fields for a MammographyTestRequestGrade (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        mammographyTestRequestId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent request (unique, 1:1).
+        appropriatenessScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: ACR Appropriateness Criteria score (1-9).
+        appropriatenessBand:
+          type: string
+          enum:
+          - usually-appropriate
+          - may-be-appropriate
+          - usually-not-appropriate
+          - ''
+          description: 'Appropriateness band: usually-appropriate (7-9), may-be-appropriate (4-6), usually-not-appropriate
+            (1-3).'
+        triageTier:
+          type: string
+          enum:
+          - routine
+          - urgent
+          - two-week-wait
+          - emergency
+          - ''
+          description: 'Assigned cancer-pathway triage tier: routine, urgent, two-week-wait, emergency.'
+        targetTimeframe:
+          type: string
+          maxLength: 50
+          description: Target timeframe for the examination implied by the triage tier.
+        twoWeekWaitEligible:
+          type: boolean
+          description: Whether the request meets NICE NG12 two-week-wait suspected-cancer criteria.
+        twoWeekWaitRationale:
+          type: string
+          maxLength: 500
+          description: Rationale for the two-week-wait eligibility decision.
+        completenessPercent:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Request completeness as a percentage of mandatory fields (0-100).
+        priorityBand:
+          type: string
+          enum:
+          - low
+          - moderate
+          - high
+          - ''
+          description: 'Clinical priority band: low, moderate, high.'
+        recommendation:
+          type: string
+          enum:
+          - accept
+          - query-referrer
+          - redirect
+          - reject
+          - ''
+          description: 'Vetting recommendation: accept, query-referrer, redirect, reject.'
+        clinicianNotes:
+          type: string
+          description: Free-text vetting notes.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of vetting clinician electronic signature.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
     MammographyTestRequestGradeRule:
       type: object
       properties:
@@ -2086,6 +2675,238 @@ components:
       - description
       description: Audit trail of every appropriateness / urgency / completeness / priority rule that
         fired for this request.
+    MammographyTestRequestGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a MammographyTestRequestGradeRule (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        mammographyTestRequestGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 80
+          description: Stable rule identifier (e.g. R-APPROP-LUMP-01).
+        axis:
+          type: string
+          enum:
+          - appropriateness
+          - urgency
+          - completeness
+          - priority
+          - ''
+          description: 'Scoring axis the rule belongs to: appropriateness, urgency, completeness, priority.'
+        category:
+          type: string
+          maxLength: 50
+          description: Category or indication the rule relates to.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - mammographyTestRequestGradeId
+      - ruleId
+      - axis
+      - category
+      - description
+    MammographyTestRequestGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a MammographyTestRequestGradeRule (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        mammographyTestRequestGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 80
+          description: Stable rule identifier (e.g. R-APPROP-LUMP-01).
+        axis:
+          type: string
+          enum:
+          - appropriateness
+          - urgency
+          - completeness
+          - priority
+          - ''
+          description: 'Scoring axis the rule belongs to: appropriateness, urgency, completeness, priority.'
+        category:
+          type: string
+          maxLength: 50
+          description: Category or indication the rule relates to.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    MammographyTestRequestPatch:
+      type: object
+      description: Partial merge-patch fields for a MammographyTestRequest (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinicianId:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - vetted
+          - scheduled
+          - rejected
+          - ''
+          description: 'Request lifecycle status: draft, submitted, vetted, scheduled, rejected.'
+        siteName:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+          - outpatient
+          - inpatient
+          - community
+          - screening-unit
+          - emergency
+          - ''
+          description: 'Care setting: outpatient, inpatient, community, screening-unit, emergency.'
+        referralDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the referral was made.
+        requestedByDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date by which the examination is requested to be performed.
+        examType:
+          type: string
+          enum:
+          - screening
+          - diagnostic
+          - symptomatic
+          - surveillance
+          - other
+          - ''
+          description: 'Type of mammography requested: screening, diagnostic, symptomatic, surveillance,
+            other.'
+        primaryIndication:
+          type: string
+          enum:
+          - routine-screening
+          - breast-lump
+          - breast-pain
+          - nipple-discharge
+          - skin-change
+          - family-history
+          - follow-up-known-cancer
+          - post-treatment-surveillance
+          - recall-from-screening
+          - other
+          - ''
+          description: Primary clinical indication, used for appropriateness scoring.
+        clinicalQuestion:
+          type: string
+          maxLength: 1000
+          description: Specific clinical question the examination should answer (highest-value field).
+        relevantHistory:
+          type: string
+          maxLength: 1000
+          description: Relevant medical, surgical, and breast history.
+        laterality:
+          type: string
+          enum:
+          - left
+          - right
+          - bilateral
+          - not-applicable
+          - ''
+          description: 'Affected side: left, right, bilateral, not-applicable.'
+        symptomLump:
+          type: boolean
+          description: Whether the patient reports a breast lump.
+        symptomPain:
+          type: boolean
+          description: Whether the patient reports breast pain.
+        symptomNippleDischarge:
+          type: boolean
+          description: Whether the patient reports nipple discharge.
+        symptomSkinChange:
+          type: boolean
+          description: Whether the patient reports a skin change (dimpling, peau d'orange, erythema).
+        symptomNippleInversion:
+          type: boolean
+          description: Whether the patient reports new nipple inversion or retraction.
+        previousMammogram:
+          type: string
+          enum:
+          - none
+          - normal
+          - abnormal
+          - unknown
+          - ''
+          description: 'Previous mammogram outcome: none, normal, abnormal, unknown.'
+        previousMammogramDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of the most recent previous mammogram.
+        familyHistoryBreastCancer:
+          type: boolean
+          description: Whether there is a family history of breast cancer.
+        breastImplants:
+          type: boolean
+          description: Whether the patient has breast implants (affects technique and views).
+        pregnancyOrLactating:
+          type: string
+          enum:
+          - 'no'
+          - pregnant
+          - lactating
+          - unknown
+          - ''
+          description: 'Pregnancy / lactation status: no, pregnant, lactating, unknown (affects radiation
+            justification).'
+        hormoneReplacementTherapy:
+          type: boolean
+          description: Whether the patient is on hormone replacement therapy (affects breast density).
+        screenComplete:
+          type: boolean
+          description: Every question behind the clinical-priority band was asked; unticked ones do not
+            apply.
+        urgency:
+          type: string
+          enum:
+          - routine
+          - urgent
+          - two-week-wait
+          - emergency
+          - ''
+          description: 'Requested triage urgency: routine, urgent, two-week-wait, emergency.'
+        supervisingConsultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requesterContact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.
     Patient:
       type: object
       properties:
@@ -2189,6 +3010,182 @@ components:
       - familyName
       - birthDate
       description: Patient
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        givenName:
+          type: string
+          maxLength: 255
+          description: Given name or names. Blank if not recorded, or if the person has only one name.
+        familyName:
+          type: string
+          maxLength: 255
+          description: Family name, or the whole name if the person has only one name.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        waistAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio
+            (WHR).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating waist-height ratio (WHR).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight as kg.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement.
+        waistHeightRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist-height ratio (WHR) measurement.
+        vo2Max:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: VO2 max measurement.
+      required:
+      - givenName
+      - familyName
+      - birthDate
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        givenName:
+          type: string
+          maxLength: 255
+          description: Given name or names. Blank if not recorded, or if the person has only one name.
+        familyName:
+          type: string
+          maxLength: 255
+          description: Family name, or the whole name if the person has only one name.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        waistAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio
+            (WHR).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating waist-height ratio (WHR).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight as kg.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement.
+        waistHeightRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist-height ratio (WHR) measurement.
+        vo2Max:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: VO2 max measurement.
     Problem:
       type: object
       description: RFC 9457 problem details

@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentCurrentMedications"
+              $ref: "#/components/schemas/AssessmentCurrentMedicationsCreate"
       responses:
         "200":
           description: The newly created AssessmentCurrentMedications
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentCurrentMedications"
+              $ref: "#/components/schemas/AssessmentCurrentMedicationsPatch"
       responses:
         "200":
           description: The updated AssessmentCurrentMedications
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentCurrentMedications"
+              $ref: "#/components/schemas/AssessmentCurrentMedicationsCreate"
       responses:
         "200":
           description: The updated AssessmentCurrentMedications
@@ -420,3 +420,210 @@ components:
         - medication_adherence
         - additional_notes
       description: "Current medications section: inhaler therapy, oxygen therapy, nebuliser use, and medication adherence. One-to-one child of assessment."
+    AssessmentCurrentMedicationsCreate:
+      type: object
+      description: Writable fields to create or replace a AssessmentCurrentMedications (server-managed id, created_at, and updated_at omitted).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        inhaler_use:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the patient uses inhaler devices.
+        inhaler_technique_assessed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether inhaler technique was assessed during the visit.
+        inhaler_technique_adequate:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether inhaler technique is adequate.
+        short_acting_bronchodilator:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the patient uses a short-acting bronchodilator (SABA, e.g. salbutamol).
+        saba_frequency:
+          type: string
+          description: Saba frequency.
+        long_acting_bronchodilator:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the patient uses a long-acting bronchodilator (LABA or LAMA).
+        inhaled_corticosteroid:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the patient uses an inhaled corticosteroid (ICS).
+        combination_inhaler:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the patient uses a combination inhaler (ICS/LABA or LABA/LAMA).
+        long_term_oxygen_therapy:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the patient is on long-term oxygen therapy (LTOT).
+        oxygen_flow_rate_lmin:
+          type: [number, 'null']
+          format: double
+          description: Oxygen flow rate in litres per minute.
+        oxygen_hours_per_day:
+          type: [integer, 'null']
+          format: int32
+          description: Oxygen hours per day.
+        nebuliser_use:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the patient uses a nebuliser at home.
+        oral_medications:
+          type: string
+          description: Oral medications.
+        medication_adherence:
+          type: string
+          enum:
+            - good
+            - fair
+            - poor
+            - ""
+          description: "Medication adherence: good, fair, poor, or empty."
+        additional_notes:
+          type: string
+          description: Additional notes.
+      required:
+        - assessment_id
+        - inhaler_use
+        - inhaler_technique_assessed
+        - inhaler_technique_adequate
+        - short_acting_bronchodilator
+        - saba_frequency
+        - long_acting_bronchodilator
+        - inhaled_corticosteroid
+        - combination_inhaler
+        - long_term_oxygen_therapy
+        - nebuliser_use
+        - oral_medications
+        - medication_adherence
+        - additional_notes
+    AssessmentCurrentMedicationsPatch:
+      type: object
+      description: Partial merge-patch fields for a AssessmentCurrentMedications (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        inhaler_use:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the patient uses inhaler devices.
+        inhaler_technique_assessed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether inhaler technique was assessed during the visit.
+        inhaler_technique_adequate:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether inhaler technique is adequate.
+        short_acting_bronchodilator:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the patient uses a short-acting bronchodilator (SABA, e.g. salbutamol).
+        saba_frequency:
+          type: string
+          description: Saba frequency.
+        long_acting_bronchodilator:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the patient uses a long-acting bronchodilator (LABA or LAMA).
+        inhaled_corticosteroid:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the patient uses an inhaled corticosteroid (ICS).
+        combination_inhaler:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the patient uses a combination inhaler (ICS/LABA or LABA/LAMA).
+        long_term_oxygen_therapy:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the patient is on long-term oxygen therapy (LTOT).
+        oxygen_flow_rate_lmin:
+          type: [number, 'null']
+          format: double
+          description: Oxygen flow rate in litres per minute.
+        oxygen_hours_per_day:
+          type: [integer, 'null']
+          format: int32
+          description: Oxygen hours per day.
+        nebuliser_use:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the patient uses a nebuliser at home.
+        oral_medications:
+          type: string
+          description: Oral medications.
+        medication_adherence:
+          type: string
+          enum:
+            - good
+            - fair
+            - poor
+            - ""
+          description: "Medication adherence: good, fair, poor, or empty."
+        additional_notes:
+          type: string
+          description: Additional notes.

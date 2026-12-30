@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/OttawaAnkleRules"
+              $ref: "#/components/schemas/OttawaAnkleRulesCreate"
       responses:
         "200":
           description: The newly created OttawaAnkleRules
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/OttawaAnkleRules"
+              $ref: "#/components/schemas/OttawaAnkleRulesPatch"
       responses:
         "200":
           description: The updated OttawaAnkleRules
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/OttawaAnkleRules"
+              $ref: "#/components/schemas/OttawaAnkleRulesCreate"
       responses:
         "200":
           description: The updated OttawaAnkleRules
@@ -454,3 +454,276 @@ components:
         - able_to_bear_weight_now
         - clinical_notes
       description: "Main Ottawa Ankle Rules assessment record: identification, context, the applicability flag, and the eight objective bedside criterion inputs."
+    OttawaAnkleRulesCreate:
+      type: object
+      description: Writable fields to create or replace a OttawaAnkleRules (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being assessed (restricts delete).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the assessing clinician (restricts delete).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - amended
+            - signed
+            - ""
+          description: "Workflow status: draft, submitted, amended, or signed."
+        patient_identifier:
+          type: string
+          maxLength: 64
+          description: Local patient identifier as recorded at the point of assessment.
+        assessed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time the assessment was carried out.
+        care_setting:
+          type: string
+          enum:
+            - emergency-department
+            - minor-injury-unit
+            - urgent-care
+            - other
+            - ""
+          description: "Care setting: emergency-department, minor-injury-unit, urgent-care, or other."
+        injured_side:
+          type: string
+          enum:
+            - left
+            - right
+            - ""
+          description: "Injured side: left or right."
+        hours_since_injury:
+          type: [number, 'null']
+          format: double
+          description: Time elapsed since the injury, in hours.
+        age_years:
+          type: [integer, 'null']
+          format: int32
+          description: Patient age in years; ages below 18 raise an applicability flag.
+        sex:
+          type: string
+          enum:
+            - female
+            - male
+            - intersex
+            - unknown
+            - ""
+          description: "Sex recorded for clinical purposes: female, male, intersex, or unknown."
+        assessment_reliable:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Applicability: no intoxication, distracting injury, or sensory deficit that could invalidate the rule (yes/no)."
+        malleolar_zone_pain:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Ankle precondition: pain in the malleolar zone (yes/no)."
+        lateral_malleolus_tenderness:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Ankle criterion A1: bone tenderness at the posterior edge or tip of the lateral malleolus (yes/no)."
+        medial_malleolus_tenderness:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Ankle criterion A2: bone tenderness at the posterior edge or tip of the medial malleolus (yes/no)."
+        midfoot_zone_pain:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Foot precondition: pain in the midfoot zone (yes/no)."
+        fifth_metatarsal_base_tenderness:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Foot criterion F1: bone tenderness at the base of the fifth metatarsal (yes/no)."
+        navicular_tenderness:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Foot criterion F2: bone tenderness at the navicular (yes/no)."
+        able_to_bear_weight_immediately:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Able to bear weight (take four steps) immediately after the injury (yes/no).
+        able_to_bear_weight_now:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Able to bear weight (take four steps) at the time of assessment (yes/no).
+        clinical_notes:
+          type: string
+          description: Free-text clinical notes captured alongside the assessment.
+      required:
+        - patient_id
+        - status
+        - patient_identifier
+        - care_setting
+        - injured_side
+        - sex
+        - assessment_reliable
+        - malleolar_zone_pain
+        - lateral_malleolus_tenderness
+        - medial_malleolus_tenderness
+        - midfoot_zone_pain
+        - fifth_metatarsal_base_tenderness
+        - navicular_tenderness
+        - able_to_bear_weight_immediately
+        - able_to_bear_weight_now
+        - clinical_notes
+    OttawaAnkleRulesPatch:
+      type: object
+      description: Partial merge-patch fields for a OttawaAnkleRules (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being assessed (restricts delete).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the assessing clinician (restricts delete).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - amended
+            - signed
+            - ""
+          description: "Workflow status: draft, submitted, amended, or signed."
+        patient_identifier:
+          type: string
+          maxLength: 64
+          description: Local patient identifier as recorded at the point of assessment.
+        assessed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time the assessment was carried out.
+        care_setting:
+          type: string
+          enum:
+            - emergency-department
+            - minor-injury-unit
+            - urgent-care
+            - other
+            - ""
+          description: "Care setting: emergency-department, minor-injury-unit, urgent-care, or other."
+        injured_side:
+          type: string
+          enum:
+            - left
+            - right
+            - ""
+          description: "Injured side: left or right."
+        hours_since_injury:
+          type: [number, 'null']
+          format: double
+          description: Time elapsed since the injury, in hours.
+        age_years:
+          type: [integer, 'null']
+          format: int32
+          description: Patient age in years; ages below 18 raise an applicability flag.
+        sex:
+          type: string
+          enum:
+            - female
+            - male
+            - intersex
+            - unknown
+            - ""
+          description: "Sex recorded for clinical purposes: female, male, intersex, or unknown."
+        assessment_reliable:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Applicability: no intoxication, distracting injury, or sensory deficit that could invalidate the rule (yes/no)."
+        malleolar_zone_pain:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Ankle precondition: pain in the malleolar zone (yes/no)."
+        lateral_malleolus_tenderness:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Ankle criterion A1: bone tenderness at the posterior edge or tip of the lateral malleolus (yes/no)."
+        medial_malleolus_tenderness:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Ankle criterion A2: bone tenderness at the posterior edge or tip of the medial malleolus (yes/no)."
+        midfoot_zone_pain:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Foot precondition: pain in the midfoot zone (yes/no)."
+        fifth_metatarsal_base_tenderness:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Foot criterion F1: bone tenderness at the base of the fifth metatarsal (yes/no)."
+        navicular_tenderness:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Foot criterion F2: bone tenderness at the navicular (yes/no)."
+        able_to_bear_weight_immediately:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Able to bear weight (take four steps) immediately after the injury (yes/no).
+        able_to_bear_weight_now:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Able to bear weight (take four steps) at the time of assessment (yes/no).
+        clinical_notes:
+          type: string
+          description: Free-text clinical notes captured alongside the assessment.

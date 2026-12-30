@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CystoscopyTestResultGrade"
+              $ref: "#/components/schemas/CystoscopyTestResultGradeCreate"
       responses:
         "200":
           description: The newly created CystoscopyTestResultGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CystoscopyTestResultGrade"
+              $ref: "#/components/schemas/CystoscopyTestResultGradePatch"
       responses:
         "200":
           description: The updated CystoscopyTestResultGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CystoscopyTestResultGrade"
+              $ref: "#/components/schemas/CystoscopyTestResultGradeCreate"
       responses:
         "200":
           description: The updated CystoscopyTestResultGrade
@@ -392,3 +392,158 @@ components:
         - clinician_notes
         - graded_at
       description: "Computed four-axis interpretation grade: result classification, abnormality severity / structured-reporting category, report completeness, and follow-up urgency. A bladder tumour or suspicious lesion auto-escalates the follow-up urgency to critical-alert regardless of the other axes."
+    CystoscopyTestResultGradeCreate:
+      type: object
+      description: Writable fields to create or replace a CystoscopyTestResultGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        cystoscopy_test_result_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent result (unique, 1:1).
+        result_classification:
+          type: string
+          enum:
+            - normal
+            - abnormal
+            - critical
+            - inconclusive
+            - ""
+          description: "Axis A overall classification: normal, abnormal, critical, inconclusive."
+        abnormality_severity:
+          type: string
+          enum:
+            - none
+            - minor
+            - moderate
+            - major
+            - ""
+          description: "Axis B abnormality severity: none, minor, moderate, major."
+        reporting_category:
+          type: string
+          maxLength: 50
+          description: Axis B structured-reporting score / category label (e.g. an EAU NMIBC risk group or a suspected-tumour category).
+        report_completeness_percent:
+          type: [integer, 'null']
+          format: int32
+          description: Axis C report completeness as a percentage of mandatory report sections (0-100).
+        follow_up_urgency:
+          type: string
+          enum:
+            - routine
+            - recommended
+            - urgent
+            - critical-alert
+            - ""
+          description: "Axis D follow-up urgency: routine, recommended, urgent, critical-alert."
+        target_timeframe:
+          type: string
+          maxLength: 50
+          description: Target timeframe for the recommended follow-up implied by the urgency.
+        recommended_action:
+          type: string
+          maxLength: 500
+          description: Axis D concise recommended action derived from the urgency.
+        recommendation:
+          type: string
+          enum:
+            - no-action
+            - routine-follow-up
+            - further-imaging
+            - specialist-referral
+            - urgent-review
+            - ""
+          description: "Overall recommendation: no-action, routine-follow-up, further-imaging, specialist-referral, urgent-review."
+        clinician_notes:
+          type: string
+          description: Free-text interpretation / sign-off notes.
+        signed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp of the reporting clinician electronic signature.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
+      required:
+        - cystoscopy_test_result_id
+        - result_classification
+        - abnormality_severity
+        - reporting_category
+        - follow_up_urgency
+        - target_timeframe
+        - recommended_action
+        - recommendation
+        - clinician_notes
+        - graded_at
+    CystoscopyTestResultGradePatch:
+      type: object
+      description: Partial merge-patch fields for a CystoscopyTestResultGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        cystoscopy_test_result_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent result (unique, 1:1).
+        result_classification:
+          type: string
+          enum:
+            - normal
+            - abnormal
+            - critical
+            - inconclusive
+            - ""
+          description: "Axis A overall classification: normal, abnormal, critical, inconclusive."
+        abnormality_severity:
+          type: string
+          enum:
+            - none
+            - minor
+            - moderate
+            - major
+            - ""
+          description: "Axis B abnormality severity: none, minor, moderate, major."
+        reporting_category:
+          type: string
+          maxLength: 50
+          description: Axis B structured-reporting score / category label (e.g. an EAU NMIBC risk group or a suspected-tumour category).
+        report_completeness_percent:
+          type: [integer, 'null']
+          format: int32
+          description: Axis C report completeness as a percentage of mandatory report sections (0-100).
+        follow_up_urgency:
+          type: string
+          enum:
+            - routine
+            - recommended
+            - urgent
+            - critical-alert
+            - ""
+          description: "Axis D follow-up urgency: routine, recommended, urgent, critical-alert."
+        target_timeframe:
+          type: string
+          maxLength: 50
+          description: Target timeframe for the recommended follow-up implied by the urgency.
+        recommended_action:
+          type: string
+          maxLength: 500
+          description: Axis D concise recommended action derived from the urgency.
+        recommendation:
+          type: string
+          enum:
+            - no-action
+            - routine-follow-up
+            - further-imaging
+            - specialist-referral
+            - urgent-review
+            - ""
+          description: "Overall recommendation: no-action, routine-follow-up, further-imaging, specialist-referral, urgent-review."
+        clinician_notes:
+          type: string
+          description: Free-text interpretation / sign-off notes.
+        signed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp of the reporting clinician electronic signature.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.

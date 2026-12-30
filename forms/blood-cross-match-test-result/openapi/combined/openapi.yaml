@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BloodCrossMatchTestResultGradeFlag'
+              $ref: '#/components/schemas/BloodCrossMatchTestResultGradeFlagCreate'
       responses:
         '200':
           description: The newly created BloodCrossMatchTestResultGradeFlag
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BloodCrossMatchTestResultGradeFlag'
+              $ref: '#/components/schemas/BloodCrossMatchTestResultGradeFlagPatch'
       responses:
         '200':
           description: The updated BloodCrossMatchTestResultGradeFlag
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BloodCrossMatchTestResultGradeFlag'
+              $ref: '#/components/schemas/BloodCrossMatchTestResultGradeFlagCreate'
       responses:
         '200':
           description: The updated BloodCrossMatchTestResultGradeFlag
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BloodCrossMatchTestResultGradeRule'
+              $ref: '#/components/schemas/BloodCrossMatchTestResultGradeRuleCreate'
       responses:
         '200':
           description: The newly created BloodCrossMatchTestResultGradeRule
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BloodCrossMatchTestResultGradeRule'
+              $ref: '#/components/schemas/BloodCrossMatchTestResultGradeRulePatch'
       responses:
         '200':
           description: The updated BloodCrossMatchTestResultGradeRule
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BloodCrossMatchTestResultGradeRule'
+              $ref: '#/components/schemas/BloodCrossMatchTestResultGradeRuleCreate'
       responses:
         '200':
           description: The updated BloodCrossMatchTestResultGradeRule
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BloodCrossMatchTestResultGrade'
+              $ref: '#/components/schemas/BloodCrossMatchTestResultGradeCreate'
       responses:
         '200':
           description: The newly created BloodCrossMatchTestResultGrade
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BloodCrossMatchTestResultGrade'
+              $ref: '#/components/schemas/BloodCrossMatchTestResultGradePatch'
       responses:
         '200':
           description: The updated BloodCrossMatchTestResultGrade
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BloodCrossMatchTestResultGrade'
+              $ref: '#/components/schemas/BloodCrossMatchTestResultGradeCreate'
       responses:
         '200':
           description: The updated BloodCrossMatchTestResultGrade
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BloodCrossMatchTestResult'
+              $ref: '#/components/schemas/BloodCrossMatchTestResultCreate'
       responses:
         '200':
           description: The newly created BloodCrossMatchTestResult
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BloodCrossMatchTestResult'
+              $ref: '#/components/schemas/BloodCrossMatchTestResultPatch'
       responses:
         '200':
           description: The updated BloodCrossMatchTestResult
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BloodCrossMatchTestResult'
+              $ref: '#/components/schemas/BloodCrossMatchTestResultCreate'
       responses:
         '200':
           description: The updated BloodCrossMatchTestResult
@@ -1113,7 +1113,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -1197,7 +1197,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -1244,7 +1244,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -1781,6 +1781,191 @@ components:
         availability, two-sample-rule and historical-group concordance for identity safety, special component
         requirements, the overall result status, narrative findings, impression, and critical-result communication.
         This is the source-of-truth record that the four-axis interpretation grade is computed from.
+    BloodCrossMatchTestResultCreate:
+      type: object
+      description: Writable fields to create or replace a BloodCrossMatchTestResult (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinicianId:
+          type: string
+          format: uuid
+          description: Foreign key to the reporting clinician (biomedical scientist / transfusion practitioner
+            / consultant haematologist).
+        originatingRequestReference:
+          type: string
+          maxLength: 255
+          description: Free-text reference linking this report back to the originating blood cross-match
+            request (referral).
+        reportStatus:
+          type: string
+          enum:
+          - preliminary
+          - final
+          - amended
+          - cancelled
+          - ''
+          description: 'Report lifecycle status: preliminary, final, amended, cancelled.'
+        performedDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the test was performed in the transfusion laboratory.
+        reportedDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the report was authored / signed.
+        requestType:
+          type: string
+          enum:
+          - group-and-save
+          - crossmatch
+          - antibody-screen
+          - emergency-issue
+          - ''
+          description: 'Test the result reports against: group-and-save, crossmatch, antibody-screen,
+            emergency-issue.'
+        clinicalHistory:
+          type: string
+          maxLength: 1000
+          description: Clinical history / transfusion indication relevant to interpreting the result.
+        aboGroup:
+          type: string
+          enum:
+          - a
+          - b
+          - o
+          - ab
+          - ''
+          description: 'Determined ABO group: a, b, o, ab.'
+        rhdGroup:
+          type: string
+          enum:
+          - positive
+          - negative
+          - ''
+          description: 'Determined RhD group: positive, negative.'
+        antibodyScreenResult:
+          type: string
+          enum:
+          - negative
+          - positive
+          - ''
+          description: 'Antibody screen result: negative, positive.'
+        antibodiesIdentified:
+          type: string
+          maxLength: 1000
+          description: Specificity of any red-cell alloantibodies identified (free text), and antigen-negative
+            requirements arising.
+        crossmatchResult:
+          type: string
+          enum:
+          - compatible
+          - incompatible
+          - electronic-issue
+          - not-performed
+          - ''
+          description: 'Crossmatch / compatibility outcome: compatible, incompatible, electronic-issue,
+            not-performed.'
+        component:
+          type: string
+          enum:
+          - red-cells
+          - platelets
+          - fresh-frozen-plasma
+          - cryoprecipitate
+          - none
+          - ''
+          description: 'Blood component the result relates to: red-cells, platelets, fresh-frozen-plasma,
+            cryoprecipitate, none.'
+        unitsCrossmatched:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of units crossmatched / tested (0-50).
+        unitsAvailable:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of compatible units available for issue (0-50).
+        twoSampleRuleMet:
+          type: boolean
+          description: Whether the BSH/SHOT two-sample (group-check) rule was satisfied for this patient
+            before issue.
+        specialRequirements:
+          type: string
+          maxLength: 1000
+          description: Special component requirements met or required (e.g. irradiated, CMV-negative,
+            antigen-negative, washed).
+        historicalGroupConcordant:
+          type: boolean
+          description: Whether the current ABO/Rh group is concordant with the patient historical group
+            on record.
+        overallResultStatus:
+          type: string
+          enum:
+          - normal
+          - abnormal
+          - critical
+          - ''
+          description: 'Overall result status: normal, abnormal, critical.'
+        findingsNarrative:
+          type: string
+          maxLength: 2000
+          description: Narrative description of the laboratory findings (the body of the report).
+        impression:
+          type: string
+          maxLength: 2000
+          description: Summary impression / conclusion answering the compatibility question.
+        reportingCategory:
+          type: string
+          maxLength: 50
+          description: Structured reporting category / label (e.g. an antibody-significance or compatibility-status
+            category).
+        recommendedFollowUp:
+          type: string
+          maxLength: 1000
+          description: 'Recommended follow-up: repeat sample, further investigation, referral, or issue
+            instructions.'
+        criticalResultCommunicated:
+          type: boolean
+          description: Whether a critical or unexpected significant result (e.g. ABO discrepancy, incompatibility)
+            was communicated directly to the requester.
+        reportedTo:
+          type: string
+          maxLength: 500
+          description: Who the critical / urgent result was communicated to, with date and time if applicable.
+      required:
+      - patientId
+      - clinicianId
+      - originatingRequestReference
+      - reportStatus
+      - requestType
+      - clinicalHistory
+      - aboGroup
+      - rhdGroup
+      - antibodyScreenResult
+      - antibodiesIdentified
+      - crossmatchResult
+      - component
+      - twoSampleRuleMet
+      - specialRequirements
+      - historicalGroupConcordant
+      - overallResultStatus
+      - findingsNarrative
+      - impression
+      - reportingCategory
+      - recommendedFollowUp
+      - criticalResultCommunicated
+      - reportedTo
     BloodCrossMatchTestResultGrade:
       type: object
       properties:
@@ -1887,6 +2072,96 @@ components:
         / structured-reporting category, report completeness, and follow-up urgency. An incompatible crossmatch,
         clinically-significant antibodies, an ABO discrepancy, or an unmet two-sample rule auto-escalates
         the follow-up urgency to critical-alert regardless of the other axes.'
+    BloodCrossMatchTestResultGradeCreate:
+      type: object
+      description: Writable fields to create or replace a BloodCrossMatchTestResultGrade (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        bloodCrossMatchTestResultId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent result (unique, 1:1).
+        resultClassification:
+          type: string
+          enum:
+          - normal
+          - abnormal
+          - critical
+          - inconclusive
+          - ''
+          description: 'Axis A overall classification: normal, abnormal, critical, inconclusive.'
+        abnormalitySeverity:
+          type: string
+          enum:
+          - none
+          - minor
+          - moderate
+          - major
+          - ''
+          description: 'Axis B abnormality severity: none, minor, moderate, major.'
+        reportingCategory:
+          type: string
+          maxLength: 50
+          description: Axis B structured-reporting score / category label (e.g. an antibody-significance
+            or compatibility-status category).
+        reportCompletenessPercent:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Axis C report completeness as a percentage of mandatory report sections (0-100).
+        followUpUrgency:
+          type: string
+          enum:
+          - routine
+          - recommended
+          - urgent
+          - critical-alert
+          - ''
+          description: 'Axis D follow-up urgency: routine, recommended, urgent, critical-alert.'
+        targetTimeframe:
+          type: string
+          maxLength: 50
+          description: Target timeframe for the recommended follow-up implied by the urgency.
+        recommendedAction:
+          type: string
+          maxLength: 500
+          description: Axis D concise recommended action derived from the urgency.
+        recommendation:
+          type: string
+          enum:
+          - no-action
+          - routine-follow-up
+          - further-testing
+          - specialist-referral
+          - urgent-review
+          - ''
+          description: 'Overall recommendation: no-action, routine-follow-up, further-testing, specialist-referral,
+            urgent-review.'
+        clinicianNotes:
+          type: string
+          description: Free-text interpretation / sign-off notes.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of the reporting clinician electronic signature.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
+      required:
+      - bloodCrossMatchTestResultId
+      - resultClassification
+      - abnormalitySeverity
+      - reportingCategory
+      - followUpUrgency
+      - targetTimeframe
+      - recommendedAction
+      - recommendation
+      - clinicianNotes
+      - gradedAt
     BloodCrossMatchTestResultGradeFlag:
       type: object
       properties:
@@ -1952,6 +2227,180 @@ components:
       - suggestedAction
       description: Safety-critical flags that fire independently of the four axes, with priority and a
         suggested action for the reporting / requesting team.
+    BloodCrossMatchTestResultGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a BloodCrossMatchTestResultGradeFlag (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        bloodCrossMatchTestResultGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-CRITICAL-RESULT-001).
+        category:
+          type: string
+          enum:
+          - critical-result-alert
+          - incidental-finding
+          - discrepancy-with-request
+          - abnormal-requiring-action
+          - urgent-referral
+          - inadequate-technique
+          - unexpected-finding
+          - missing-impression
+          - missing-measurement
+          - other
+          - ''
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "communicate critical result to requester and document").
+      required:
+      - bloodCrossMatchTestResultGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    BloodCrossMatchTestResultGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a BloodCrossMatchTestResultGradeFlag (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        bloodCrossMatchTestResultGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-CRITICAL-RESULT-001).
+        category:
+          type: string
+          enum:
+          - critical-result-alert
+          - incidental-finding
+          - discrepancy-with-request
+          - abnormal-requiring-action
+          - urgent-referral
+          - inadequate-technique
+          - unexpected-finding
+          - missing-impression
+          - missing-measurement
+          - other
+          - ''
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "communicate critical result to requester and document").
+    BloodCrossMatchTestResultGradePatch:
+      type: object
+      description: Partial merge-patch fields for a BloodCrossMatchTestResultGrade (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        bloodCrossMatchTestResultId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent result (unique, 1:1).
+        resultClassification:
+          type: string
+          enum:
+          - normal
+          - abnormal
+          - critical
+          - inconclusive
+          - ''
+          description: 'Axis A overall classification: normal, abnormal, critical, inconclusive.'
+        abnormalitySeverity:
+          type: string
+          enum:
+          - none
+          - minor
+          - moderate
+          - major
+          - ''
+          description: 'Axis B abnormality severity: none, minor, moderate, major.'
+        reportingCategory:
+          type: string
+          maxLength: 50
+          description: Axis B structured-reporting score / category label (e.g. an antibody-significance
+            or compatibility-status category).
+        reportCompletenessPercent:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Axis C report completeness as a percentage of mandatory report sections (0-100).
+        followUpUrgency:
+          type: string
+          enum:
+          - routine
+          - recommended
+          - urgent
+          - critical-alert
+          - ''
+          description: 'Axis D follow-up urgency: routine, recommended, urgent, critical-alert.'
+        targetTimeframe:
+          type: string
+          maxLength: 50
+          description: Target timeframe for the recommended follow-up implied by the urgency.
+        recommendedAction:
+          type: string
+          maxLength: 500
+          description: Axis D concise recommended action derived from the urgency.
+        recommendation:
+          type: string
+          enum:
+          - no-action
+          - routine-follow-up
+          - further-testing
+          - specialist-referral
+          - urgent-review
+          - ''
+          description: 'Overall recommendation: no-action, routine-follow-up, further-testing, specialist-referral,
+            urgent-review.'
+        clinicianNotes:
+          type: string
+          description: Free-text interpretation / sign-off notes.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of the reporting clinician electronic signature.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
     BloodCrossMatchTestResultGradeRule:
       type: object
       properties:
@@ -2002,6 +2451,234 @@ components:
       - description
       description: Audit trail of every classification / severity / completeness / follow-up rule that
         fired for this result.
+    BloodCrossMatchTestResultGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a BloodCrossMatchTestResultGradeRule (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        bloodCrossMatchTestResultGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-CLASS-CRITICAL-01).
+        axis:
+          type: string
+          enum:
+          - classification
+          - severity
+          - completeness
+          - follow-up
+          - ''
+          description: 'Scoring axis the rule belongs to: classification, severity, completeness, follow-up.'
+        category:
+          type: string
+          maxLength: 50
+          description: Category or finding the rule relates to.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - bloodCrossMatchTestResultGradeId
+      - ruleId
+      - axis
+      - category
+      - description
+    BloodCrossMatchTestResultGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a BloodCrossMatchTestResultGradeRule (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        bloodCrossMatchTestResultGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-CLASS-CRITICAL-01).
+        axis:
+          type: string
+          enum:
+          - classification
+          - severity
+          - completeness
+          - follow-up
+          - ''
+          description: 'Scoring axis the rule belongs to: classification, severity, completeness, follow-up.'
+        category:
+          type: string
+          maxLength: 50
+          description: Category or finding the rule relates to.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    BloodCrossMatchTestResultPatch:
+      type: object
+      description: Partial merge-patch fields for a BloodCrossMatchTestResult (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinicianId:
+          type: string
+          format: uuid
+          description: Foreign key to the reporting clinician (biomedical scientist / transfusion practitioner
+            / consultant haematologist).
+        originatingRequestReference:
+          type: string
+          maxLength: 255
+          description: Free-text reference linking this report back to the originating blood cross-match
+            request (referral).
+        reportStatus:
+          type: string
+          enum:
+          - preliminary
+          - final
+          - amended
+          - cancelled
+          - ''
+          description: 'Report lifecycle status: preliminary, final, amended, cancelled.'
+        performedDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the test was performed in the transfusion laboratory.
+        reportedDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the report was authored / signed.
+        requestType:
+          type: string
+          enum:
+          - group-and-save
+          - crossmatch
+          - antibody-screen
+          - emergency-issue
+          - ''
+          description: 'Test the result reports against: group-and-save, crossmatch, antibody-screen,
+            emergency-issue.'
+        clinicalHistory:
+          type: string
+          maxLength: 1000
+          description: Clinical history / transfusion indication relevant to interpreting the result.
+        aboGroup:
+          type: string
+          enum:
+          - a
+          - b
+          - o
+          - ab
+          - ''
+          description: 'Determined ABO group: a, b, o, ab.'
+        rhdGroup:
+          type: string
+          enum:
+          - positive
+          - negative
+          - ''
+          description: 'Determined RhD group: positive, negative.'
+        antibodyScreenResult:
+          type: string
+          enum:
+          - negative
+          - positive
+          - ''
+          description: 'Antibody screen result: negative, positive.'
+        antibodiesIdentified:
+          type: string
+          maxLength: 1000
+          description: Specificity of any red-cell alloantibodies identified (free text), and antigen-negative
+            requirements arising.
+        crossmatchResult:
+          type: string
+          enum:
+          - compatible
+          - incompatible
+          - electronic-issue
+          - not-performed
+          - ''
+          description: 'Crossmatch / compatibility outcome: compatible, incompatible, electronic-issue,
+            not-performed.'
+        component:
+          type: string
+          enum:
+          - red-cells
+          - platelets
+          - fresh-frozen-plasma
+          - cryoprecipitate
+          - none
+          - ''
+          description: 'Blood component the result relates to: red-cells, platelets, fresh-frozen-plasma,
+            cryoprecipitate, none.'
+        unitsCrossmatched:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of units crossmatched / tested (0-50).
+        unitsAvailable:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of compatible units available for issue (0-50).
+        twoSampleRuleMet:
+          type: boolean
+          description: Whether the BSH/SHOT two-sample (group-check) rule was satisfied for this patient
+            before issue.
+        specialRequirements:
+          type: string
+          maxLength: 1000
+          description: Special component requirements met or required (e.g. irradiated, CMV-negative,
+            antigen-negative, washed).
+        historicalGroupConcordant:
+          type: boolean
+          description: Whether the current ABO/Rh group is concordant with the patient historical group
+            on record.
+        overallResultStatus:
+          type: string
+          enum:
+          - normal
+          - abnormal
+          - critical
+          - ''
+          description: 'Overall result status: normal, abnormal, critical.'
+        findingsNarrative:
+          type: string
+          maxLength: 2000
+          description: Narrative description of the laboratory findings (the body of the report).
+        impression:
+          type: string
+          maxLength: 2000
+          description: Summary impression / conclusion answering the compatibility question.
+        reportingCategory:
+          type: string
+          maxLength: 50
+          description: Structured reporting category / label (e.g. an antibody-significance or compatibility-status
+            category).
+        recommendedFollowUp:
+          type: string
+          maxLength: 1000
+          description: 'Recommended follow-up: repeat sample, further investigation, referral, or issue
+            instructions.'
+        criticalResultCommunicated:
+          type: boolean
+          description: Whether a critical or unexpected significant result (e.g. ABO discrepancy, incompatibility)
+            was communicated directly to the requester.
+        reportedTo:
+          type: string
+          maxLength: 500
+          description: Who the critical / urgent result was communicated to, with date and time if applicable.
     Clinician:
       type: object
       properties:
@@ -2082,6 +2759,133 @@ components:
       - registrationNumber
       description: Reporting clinician (biomedical scientist, transfusion practitioner, or consultant
         haematologist) who authors and signs the blood cross-match test result report.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - biomedical-scientist
+          - transfusion-practitioner
+          - consultant-haematologist
+          - other
+          - ''
+          description: 'Reporting clinician role: biomedical-scientist, transfusion-practitioner, consultant-haematologist,
+            other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - HCPC
+          - other
+          - ''
+          description: 'Clinician registration body: GMC, HCPC, other.'
+        registrationNumber:
+          type: string
+          description: Clinician registration number.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - biomedical-scientist
+          - transfusion-practitioner
+          - consultant-haematologist
+          - other
+          - ''
+          description: 'Reporting clinician role: biomedical-scientist, transfusion-practitioner, consultant-haematologist,
+            other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - HCPC
+          - other
+          - ''
+          description: 'Clinician registration body: GMC, HCPC, other.'
+        registrationNumber:
+          type: string
+          description: Clinician registration number.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
     Patient:
       type: object
       properties:
@@ -2180,6 +2984,173 @@ components:
       - name
       - birthDate
       description: Patient
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Name.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        waistAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio
+            (WHR).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating waist-height ratio (WHR).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight as kg.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement.
+        waistHeightRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist-height ratio (WHR) measurement.
+        vo2Max:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: VO2 max measurement.
+      required:
+      - name
+      - birthDate
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Name.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        waistAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio
+            (WHR).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating waist-height ratio (WHR).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight as kg.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement.
+        waistHeightRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist-height ratio (WHR) measurement.
+        vo2Max:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: VO2 max measurement.
     Problem:
       type: object
       description: RFC 9457 problem details

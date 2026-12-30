@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/HistoryAndPhysicalExaminationGradeRule"
+              $ref: "#/components/schemas/HistoryAndPhysicalExaminationGradeRuleCreate"
       responses:
         "200":
           description: The newly created HistoryAndPhysicalExaminationGradeRule
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/HistoryAndPhysicalExaminationGradeRule"
+              $ref: "#/components/schemas/HistoryAndPhysicalExaminationGradeRulePatch"
       responses:
         "200":
           description: The updated HistoryAndPhysicalExaminationGradeRule
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/HistoryAndPhysicalExaminationGradeRule"
+              $ref: "#/components/schemas/HistoryAndPhysicalExaminationGradeRuleCreate"
       responses:
         "200":
           description: The updated HistoryAndPhysicalExaminationGradeRule
@@ -346,3 +346,71 @@ components:
         - category
         - description
       description: "Audit trail of every completeness rule that fired during grading: section, category, and description."
+    HistoryAndPhysicalExaminationGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a HistoryAndPhysicalExaminationGradeRule (server-managed id, created_at, and updated_at omitted).
+      properties:
+        history_and_physical_examination_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 80
+          description: Stable rule identifier (e.g. R-HISTORY-PRESENT-01).
+        section:
+          type: string
+          enum:
+            - history
+            - examination
+            - vitals
+            - impression
+            - plan
+            - completeness
+            - ""
+          description: "Clerking section the rule concerns: history, examination, vitals, impression, plan, or completeness."
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. required-component, blocking-flag).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+        - history_and_physical_examination_grade_id
+        - rule_id
+        - section
+        - category
+        - description
+    HistoryAndPhysicalExaminationGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a HistoryAndPhysicalExaminationGradeRule (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        history_and_physical_examination_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 80
+          description: Stable rule identifier (e.g. R-HISTORY-PRESENT-01).
+        section:
+          type: string
+          enum:
+            - history
+            - examination
+            - vitals
+            - impression
+            - plan
+            - completeness
+            - ""
+          description: "Clerking section the rule concerns: history, examination, vitals, impression, plan, or completeness."
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. required-component, blocking-flag).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.

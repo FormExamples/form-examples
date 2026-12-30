@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ElectrocardiogramTestRequest"
+              $ref: "#/components/schemas/ElectrocardiogramTestRequestCreate"
       responses:
         "200":
           description: The newly created ElectrocardiogramTestRequest
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ElectrocardiogramTestRequest"
+              $ref: "#/components/schemas/ElectrocardiogramTestRequestPatch"
       responses:
         "200":
           description: The updated ElectrocardiogramTestRequest
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ElectrocardiogramTestRequest"
+              $ref: "#/components/schemas/ElectrocardiogramTestRequestCreate"
       responses:
         "200":
           description: The updated ElectrocardiogramTestRequest
@@ -471,3 +471,303 @@ components:
         - requester_contact
         - notes
       description: Electrocardiogram (ECG) test request (referral). Captures the requested ECG type, the clinical indication and question, relevant history and medications, symptoms / red flags, and triage urgency.
+    ElectrocardiogramTestRequestCreate:
+      type: object
+      description: Writable fields to create or replace a ElectrocardiogramTestRequest (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - vetted
+            - scheduled
+            - rejected
+            - ""
+          description: "Request lifecycle status: draft, submitted, vetted, scheduled, rejected."
+        site_name:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+            - outpatient
+            - inpatient
+            - community
+            - emergency
+            - ""
+          description: "Care setting: outpatient, inpatient, community, emergency."
+        referral_date:
+          type: [string, 'null']
+          format: date
+          description: Date the referral was made.
+        requested_by_date:
+          type: [string, 'null']
+          format: date
+          description: Date by which the ECG is requested to be performed.
+        ecg_type:
+          type: string
+          enum:
+            - resting-12-lead
+            - exercise-stress
+            - ambulatory-holter-24h
+            - ambulatory-48h
+            - event-recorder
+            - other
+            - ""
+          description: "Requested ECG type: resting-12-lead, exercise-stress, ambulatory-holter-24h, ambulatory-48h, event-recorder, other."
+        primary_indication:
+          type: string
+          enum:
+            - chest-pain
+            - palpitations
+            - syncope
+            - suspected-arrhythmia
+            - suspected-mi-acs
+            - pre-operative
+            - medication-monitoring-qt
+            - hypertension
+            - heart-failure
+            - screening
+            - follow-up
+            - other
+            - ""
+          description: Primary clinical indication, used for appropriateness scoring.
+        clinical_question:
+          type: string
+          maxLength: 1000
+          description: Specific clinical question the ECG should answer (highest-value field).
+        relevant_history:
+          type: string
+          maxLength: 1000
+          description: Relevant cardiac and medical history.
+        symptom_chest_pain:
+          type: boolean
+          description: Whether the patient reports chest pain.
+        symptom_palpitations:
+          type: boolean
+          description: Whether the patient reports palpitations.
+        symptom_syncope:
+          type: boolean
+          description: Whether the patient reports syncope or collapse.
+        symptom_breathlessness:
+          type: boolean
+          description: Whether the patient reports breathlessness.
+        symptom_dizziness:
+          type: boolean
+          description: Whether the patient reports dizziness or light-headedness.
+        currently_symptomatic:
+          type: boolean
+          description: Whether the patient is symptomatic at the time of request (favours capturing the event).
+        suspected_acs:
+          type: boolean
+          description: Whether acute coronary syndrome is suspected (red flag).
+        screen_complete:
+          type: boolean
+          description: Every question behind the clinical-priority band was asked; unticked ones do not apply.
+        known_arrhythmia:
+          type: string
+          enum:
+            - none
+            - atrial-fibrillation
+            - svt
+            - vt
+            - heart-block
+            - other
+            - ""
+          description: "Known arrhythmia: none, atrial-fibrillation, svt, vt, heart-block, other."
+        relevant_medications:
+          type: string
+          maxLength: 1000
+          description: Relevant current medications, especially QT-prolonging or rate-controlling agents.
+        urgency:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - emergency
+            - ""
+          description: "Requested triage urgency: routine, urgent, emergency."
+        supervising_consultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requester_contact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.
+      required:
+        - patient_id
+        - clinician_id
+        - status
+        - site_name
+        - setting
+        - ecg_type
+        - primary_indication
+        - clinical_question
+        - relevant_history
+        - symptom_chest_pain
+        - symptom_palpitations
+        - symptom_syncope
+        - symptom_breathlessness
+        - symptom_dizziness
+        - currently_symptomatic
+        - suspected_acs
+        - screen_complete
+        - known_arrhythmia
+        - relevant_medications
+        - urgency
+        - supervising_consultant
+        - requester_contact
+        - notes
+    ElectrocardiogramTestRequestPatch:
+      type: object
+      description: Partial merge-patch fields for a ElectrocardiogramTestRequest (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - vetted
+            - scheduled
+            - rejected
+            - ""
+          description: "Request lifecycle status: draft, submitted, vetted, scheduled, rejected."
+        site_name:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+            - outpatient
+            - inpatient
+            - community
+            - emergency
+            - ""
+          description: "Care setting: outpatient, inpatient, community, emergency."
+        referral_date:
+          type: [string, 'null']
+          format: date
+          description: Date the referral was made.
+        requested_by_date:
+          type: [string, 'null']
+          format: date
+          description: Date by which the ECG is requested to be performed.
+        ecg_type:
+          type: string
+          enum:
+            - resting-12-lead
+            - exercise-stress
+            - ambulatory-holter-24h
+            - ambulatory-48h
+            - event-recorder
+            - other
+            - ""
+          description: "Requested ECG type: resting-12-lead, exercise-stress, ambulatory-holter-24h, ambulatory-48h, event-recorder, other."
+        primary_indication:
+          type: string
+          enum:
+            - chest-pain
+            - palpitations
+            - syncope
+            - suspected-arrhythmia
+            - suspected-mi-acs
+            - pre-operative
+            - medication-monitoring-qt
+            - hypertension
+            - heart-failure
+            - screening
+            - follow-up
+            - other
+            - ""
+          description: Primary clinical indication, used for appropriateness scoring.
+        clinical_question:
+          type: string
+          maxLength: 1000
+          description: Specific clinical question the ECG should answer (highest-value field).
+        relevant_history:
+          type: string
+          maxLength: 1000
+          description: Relevant cardiac and medical history.
+        symptom_chest_pain:
+          type: boolean
+          description: Whether the patient reports chest pain.
+        symptom_palpitations:
+          type: boolean
+          description: Whether the patient reports palpitations.
+        symptom_syncope:
+          type: boolean
+          description: Whether the patient reports syncope or collapse.
+        symptom_breathlessness:
+          type: boolean
+          description: Whether the patient reports breathlessness.
+        symptom_dizziness:
+          type: boolean
+          description: Whether the patient reports dizziness or light-headedness.
+        currently_symptomatic:
+          type: boolean
+          description: Whether the patient is symptomatic at the time of request (favours capturing the event).
+        suspected_acs:
+          type: boolean
+          description: Whether acute coronary syndrome is suspected (red flag).
+        screen_complete:
+          type: boolean
+          description: Every question behind the clinical-priority band was asked; unticked ones do not apply.
+        known_arrhythmia:
+          type: string
+          enum:
+            - none
+            - atrial-fibrillation
+            - svt
+            - vt
+            - heart-block
+            - other
+            - ""
+          description: "Known arrhythmia: none, atrial-fibrillation, svt, vt, heart-block, other."
+        relevant_medications:
+          type: string
+          maxLength: 1000
+          description: Relevant current medications, especially QT-prolonging or rate-controlling agents.
+        urgency:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - emergency
+            - ""
+          description: "Requested triage urgency: routine, urgent, emergency."
+        supervising_consultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requester_contact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.

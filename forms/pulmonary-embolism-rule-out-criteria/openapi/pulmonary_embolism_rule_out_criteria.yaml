@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PulmonaryEmbolismRuleOutCriteria"
+              $ref: "#/components/schemas/PulmonaryEmbolismRuleOutCriteriaCreate"
       responses:
         "200":
           description: The newly created PulmonaryEmbolismRuleOutCriteria
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PulmonaryEmbolismRuleOutCriteria"
+              $ref: "#/components/schemas/PulmonaryEmbolismRuleOutCriteriaPatch"
       responses:
         "200":
           description: The updated PulmonaryEmbolismRuleOutCriteria
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PulmonaryEmbolismRuleOutCriteria"
+              $ref: "#/components/schemas/PulmonaryEmbolismRuleOutCriteriaCreate"
       responses:
         "200":
           description: The updated PulmonaryEmbolismRuleOutCriteria
@@ -443,3 +443,255 @@ components:
         - no_oestrogen_use
         - clinical_notes
       description: "Main PERC assessment record: identification, context, the pre-test probability gate, and the eight objective criterion inputs."
+    PulmonaryEmbolismRuleOutCriteriaCreate:
+      type: object
+      description: Writable fields to create or replace a PulmonaryEmbolismRuleOutCriteria (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being assessed (restricts delete).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the assessing clinician (restricts delete).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - amended
+            - signed
+            - ""
+          description: "Workflow status: draft, submitted, amended, or signed."
+        patient_identifier:
+          type: string
+          maxLength: 64
+          description: Local patient identifier as recorded at the point of assessment.
+        assessed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time the assessment was carried out.
+        care_setting:
+          type: string
+          enum:
+            - emergency-department
+            - acute-ambulatory
+            - other
+            - ""
+          description: "Care setting: emergency-department, acute-ambulatory, or other."
+        presenting_complaint:
+          type: string
+          description: Symptom prompting consideration of pulmonary embolism.
+        age:
+          type: [number, 'null']
+          format: double
+          description: Patient age in years; the objective measurement behind criterion 1 (age < 50).
+        heart_rate:
+          type: [number, 'null']
+          format: double
+          description: Heart rate in beats per minute; the objective measurement behind criterion 2 (heart rate < 100).
+        oxygen_saturation:
+          type: [number, 'null']
+          format: double
+          description: Oxygen saturation (SpO2) as a percentage; the objective measurement behind criterion 3 (SpO2 >= 95).
+        pretest_probability:
+          type: string
+          enum:
+            - low
+            - not-low
+            - ""
+          description: "Clinician gestalt pre-test probability: low or not-low. PERC applies only when low."
+        age_under_50:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Criterion 1 (satisfied when yes): age under 50 years."
+        heart_rate_under_100:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Criterion 2 (satisfied when yes): heart rate under 100 beats per minute."
+        spo2_at_least_95:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Criterion 3 (satisfied when yes): oxygen saturation at least 95 per cent."
+        no_unilateral_leg_swelling:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Criterion 4 (satisfied when yes): no unilateral leg swelling."
+        no_haemoptysis:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Criterion 5 (satisfied when yes): no haemoptysis."
+        no_recent_surgery_trauma:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Criterion 6 (satisfied when yes): no surgery or trauma within 4 weeks requiring general anaesthesia."
+        no_prior_dvt_pe:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Criterion 7 (satisfied when yes): no prior deep vein thrombosis or pulmonary embolism."
+        no_oestrogen_use:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Criterion 8 (satisfied when yes): no exogenous oestrogen use."
+        clinical_notes:
+          type: string
+          description: Free-text clinical notes captured alongside the assessment.
+      required:
+        - patient_id
+        - status
+        - patient_identifier
+        - care_setting
+        - presenting_complaint
+        - pretest_probability
+        - age_under_50
+        - heart_rate_under_100
+        - spo2_at_least_95
+        - no_unilateral_leg_swelling
+        - no_haemoptysis
+        - no_recent_surgery_trauma
+        - no_prior_dvt_pe
+        - no_oestrogen_use
+        - clinical_notes
+    PulmonaryEmbolismRuleOutCriteriaPatch:
+      type: object
+      description: Partial merge-patch fields for a PulmonaryEmbolismRuleOutCriteria (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being assessed (restricts delete).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the assessing clinician (restricts delete).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - amended
+            - signed
+            - ""
+          description: "Workflow status: draft, submitted, amended, or signed."
+        patient_identifier:
+          type: string
+          maxLength: 64
+          description: Local patient identifier as recorded at the point of assessment.
+        assessed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time the assessment was carried out.
+        care_setting:
+          type: string
+          enum:
+            - emergency-department
+            - acute-ambulatory
+            - other
+            - ""
+          description: "Care setting: emergency-department, acute-ambulatory, or other."
+        presenting_complaint:
+          type: string
+          description: Symptom prompting consideration of pulmonary embolism.
+        age:
+          type: [number, 'null']
+          format: double
+          description: Patient age in years; the objective measurement behind criterion 1 (age < 50).
+        heart_rate:
+          type: [number, 'null']
+          format: double
+          description: Heart rate in beats per minute; the objective measurement behind criterion 2 (heart rate < 100).
+        oxygen_saturation:
+          type: [number, 'null']
+          format: double
+          description: Oxygen saturation (SpO2) as a percentage; the objective measurement behind criterion 3 (SpO2 >= 95).
+        pretest_probability:
+          type: string
+          enum:
+            - low
+            - not-low
+            - ""
+          description: "Clinician gestalt pre-test probability: low or not-low. PERC applies only when low."
+        age_under_50:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Criterion 1 (satisfied when yes): age under 50 years."
+        heart_rate_under_100:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Criterion 2 (satisfied when yes): heart rate under 100 beats per minute."
+        spo2_at_least_95:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Criterion 3 (satisfied when yes): oxygen saturation at least 95 per cent."
+        no_unilateral_leg_swelling:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Criterion 4 (satisfied when yes): no unilateral leg swelling."
+        no_haemoptysis:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Criterion 5 (satisfied when yes): no haemoptysis."
+        no_recent_surgery_trauma:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Criterion 6 (satisfied when yes): no surgery or trauma within 4 weeks requiring general anaesthesia."
+        no_prior_dvt_pe:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Criterion 7 (satisfied when yes): no prior deep vein thrombosis or pulmonary embolism."
+        no_oestrogen_use:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Criterion 8 (satisfied when yes): no exogenous oestrogen use."
+        clinical_notes:
+          type: string
+          description: Free-text clinical notes captured alongside the assessment.

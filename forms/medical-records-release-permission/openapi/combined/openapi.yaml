@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AuthorizationPeriod'
+              $ref: '#/components/schemas/AuthorizationPeriodCreate'
       responses:
         '200':
           description: The newly created AuthorizationPeriod
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AuthorizationPeriod'
+              $ref: '#/components/schemas/AuthorizationPeriodPatch'
       responses:
         '200':
           description: The updated AuthorizationPeriod
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AuthorizationPeriod'
+              $ref: '#/components/schemas/AuthorizationPeriodCreate'
       responses:
         '200':
           description: The updated AuthorizationPeriod
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AuthorizedRecipient'
+              $ref: '#/components/schemas/AuthorizedRecipientCreate'
       responses:
         '200':
           description: The newly created AuthorizedRecipient
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AuthorizedRecipient'
+              $ref: '#/components/schemas/AuthorizedRecipientPatch'
       responses:
         '200':
           description: The updated AuthorizedRecipient
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AuthorizedRecipient'
+              $ref: '#/components/schemas/AuthorizedRecipientCreate'
       responses:
         '200':
           description: The updated AuthorizedRecipient
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -868,7 +868,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PatientRights'
+              $ref: '#/components/schemas/PatientRightsCreate'
       responses:
         '200':
           description: The newly created PatientRights
@@ -952,7 +952,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PatientRights'
+              $ref: '#/components/schemas/PatientRightsPatch'
       responses:
         '200':
           description: The updated PatientRights
@@ -999,7 +999,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PatientRights'
+              $ref: '#/components/schemas/PatientRightsCreate'
       responses:
         '200':
           description: The updated PatientRights
@@ -1126,7 +1126,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -1210,7 +1210,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -1257,7 +1257,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PurposeOfRelease'
+              $ref: '#/components/schemas/PurposeOfReleaseCreate'
       responses:
         '200':
           description: The newly created PurposeOfRelease
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PurposeOfRelease'
+              $ref: '#/components/schemas/PurposeOfReleasePatch'
       responses:
         '200':
           description: The updated PurposeOfRelease
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PurposeOfRelease'
+              $ref: '#/components/schemas/PurposeOfReleaseCreate'
       responses:
         '200':
           description: The updated PurposeOfRelease
@@ -1642,7 +1642,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/RecordsToRelease'
+              $ref: '#/components/schemas/RecordsToReleaseCreate'
       responses:
         '200':
           description: The newly created RecordsToRelease
@@ -1726,7 +1726,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/RecordsToRelease'
+              $ref: '#/components/schemas/RecordsToReleasePatch'
       responses:
         '200':
           description: The updated RecordsToRelease
@@ -1773,7 +1773,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/RecordsToRelease'
+              $ref: '#/components/schemas/RecordsToReleaseCreate'
       responses:
         '200':
           description: The updated RecordsToRelease
@@ -1900,7 +1900,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ReleaseForm'
+              $ref: '#/components/schemas/ReleaseFormCreate'
       responses:
         '200':
           description: The newly created ReleaseForm
@@ -1984,7 +1984,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ReleaseForm'
+              $ref: '#/components/schemas/ReleaseFormPatch'
       responses:
         '200':
           description: The updated ReleaseForm
@@ -2031,7 +2031,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ReleaseForm'
+              $ref: '#/components/schemas/ReleaseFormCreate'
       responses:
         '200':
           description: The updated ReleaseForm
@@ -2158,7 +2158,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/RestrictionsLimitations'
+              $ref: '#/components/schemas/RestrictionsLimitationsCreate'
       responses:
         '200':
           description: The newly created RestrictionsLimitations
@@ -2242,7 +2242,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/RestrictionsLimitations'
+              $ref: '#/components/schemas/RestrictionsLimitationsPatch'
       responses:
         '200':
           description: The updated RestrictionsLimitations
@@ -2289,7 +2289,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/RestrictionsLimitations'
+              $ref: '#/components/schemas/RestrictionsLimitationsCreate'
       responses:
         '200':
           description: The updated RestrictionsLimitations
@@ -2416,7 +2416,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/SignatureConsent'
+              $ref: '#/components/schemas/SignatureConsentCreate'
       responses:
         '200':
           description: The newly created SignatureConsent
@@ -2500,7 +2500,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/SignatureConsent'
+              $ref: '#/components/schemas/SignatureConsentPatch'
       responses:
         '200':
           description: The updated SignatureConsent
@@ -2547,7 +2547,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/SignatureConsent'
+              $ref: '#/components/schemas/SignatureConsentCreate'
       responses:
         '200':
           description: The updated SignatureConsent
@@ -2674,7 +2674,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ValidationAdditionalFlag'
+              $ref: '#/components/schemas/ValidationAdditionalFlagCreate'
       responses:
         '200':
           description: The newly created ValidationAdditionalFlag
@@ -2758,7 +2758,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ValidationAdditionalFlag'
+              $ref: '#/components/schemas/ValidationAdditionalFlagPatch'
       responses:
         '200':
           description: The updated ValidationAdditionalFlag
@@ -2805,7 +2805,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ValidationAdditionalFlag'
+              $ref: '#/components/schemas/ValidationAdditionalFlagCreate'
       responses:
         '200':
           description: The updated ValidationAdditionalFlag
@@ -2932,7 +2932,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ValidationFiredRule'
+              $ref: '#/components/schemas/ValidationFiredRuleCreate'
       responses:
         '200':
           description: The newly created ValidationFiredRule
@@ -3016,7 +3016,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ValidationFiredRule'
+              $ref: '#/components/schemas/ValidationFiredRulePatch'
       responses:
         '200':
           description: The updated ValidationFiredRule
@@ -3063,7 +3063,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ValidationFiredRule'
+              $ref: '#/components/schemas/ValidationFiredRuleCreate'
       responses:
         '200':
           description: The updated ValidationFiredRule
@@ -3190,7 +3190,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ValidationResult'
+              $ref: '#/components/schemas/ValidationResultCreate'
       responses:
         '200':
           description: The newly created ValidationResult
@@ -3274,7 +3274,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ValidationResult'
+              $ref: '#/components/schemas/ValidationResultPatch'
       responses:
         '200':
           description: The updated ValidationResult
@@ -3321,7 +3321,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ValidationResult'
+              $ref: '#/components/schemas/ValidationResultCreate'
       responses:
         '200':
           description: The updated ValidationResult
@@ -3427,6 +3427,59 @@ components:
       - endDate
       - singleUse
       description: Authorization validity period for the records release. One-to-one child of release_form.
+    AuthorizationPeriodCreate:
+      type: object
+      description: Writable fields to create or replace a AuthorizationPeriod (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        releaseFormId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent release form (unique, enforcing 1:1).
+        startDate:
+          type: string
+          format: date
+          description: Date from which the authorization is valid.
+        endDate:
+          type: string
+          format: date
+          description: Date until which the authorization is valid. Must be >= start_date.
+        singleUse:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether the authorization is for a single use only: yes, no, or empty string.'
+      required:
+      - releaseFormId
+      - startDate
+      - endDate
+      - singleUse
+    AuthorizationPeriodPatch:
+      type: object
+      description: Partial merge-patch fields for a AuthorizationPeriod (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        releaseFormId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent release form (unique, enforcing 1:1).
+        startDate:
+          type: string
+          format: date
+          description: Date from which the authorization is valid.
+        endDate:
+          type: string
+          format: date
+          description: Date until which the authorization is valid. Must be >= start_date.
+        singleUse:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether the authorization is for a single use only: yes, no, or empty string.'
     AuthorizedRecipient:
       type: object
       properties:
@@ -3480,6 +3533,78 @@ components:
       - recipientEmail
       - recipientRole
       description: Authorized recipient of released medical records. One-to-one child of release_form.
+    AuthorizedRecipientCreate:
+      type: object
+      description: Writable fields to create or replace a AuthorizedRecipient (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        releaseFormId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent release form (unique, enforcing 1:1).
+        recipientName:
+          type: string
+          maxLength: 255
+          description: Full name of the authorized recipient.
+        recipientOrganization:
+          type: string
+          maxLength: 255
+          description: Organization the recipient belongs to.
+        recipientAddress:
+          type: string
+          description: Recipient address.
+        recipientPhone:
+          type: string
+          maxLength: 30
+          description: Recipient phone.
+        recipientEmail:
+          type: string
+          maxLength: 255
+          description: Recipient email.
+        recipientRole:
+          type: string
+          maxLength: 255
+          description: Professional role or title of the recipient.
+      required:
+      - releaseFormId
+      - recipientName
+      - recipientOrganization
+      - recipientAddress
+      - recipientPhone
+      - recipientEmail
+      - recipientRole
+    AuthorizedRecipientPatch:
+      type: object
+      description: Partial merge-patch fields for a AuthorizedRecipient (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        releaseFormId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent release form (unique, enforcing 1:1).
+        recipientName:
+          type: string
+          maxLength: 255
+          description: Full name of the authorized recipient.
+        recipientOrganization:
+          type: string
+          maxLength: 255
+          description: Organization the recipient belongs to.
+        recipientAddress:
+          type: string
+          description: Recipient address.
+        recipientPhone:
+          type: string
+          maxLength: 30
+          description: Recipient phone.
+        recipientEmail:
+          type: string
+          maxLength: 255
+          description: Recipient email.
+        recipientRole:
+          type: string
+          maxLength: 255
+          description: Professional role or title of the recipient.
     Clinician:
       type: object
       properties:
@@ -3563,6 +3688,141 @@ components:
       - registrationBody
       - registrationNumber
       description: Clinician
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - anaesthetist
+          - surgeon
+          - preop-nurse
+          - perioperative-physician
+          - geriatrician
+          - pharmacist
+          - other
+          - ''
+          description: Clinician role.
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: Clinician registration body.
+        registrationNumber:
+          type: string
+          description: Clinician registration number.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - anaesthetist
+          - surgeon
+          - preop-nurse
+          - perioperative-physician
+          - geriatrician
+          - pharmacist
+          - other
+          - ''
+          description: Clinician role.
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: Clinician registration body.
+        registrationNumber:
+          type: string
+          description: Clinician registration number.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
     Patient:
       type: object
       properties:
@@ -3666,6 +3926,182 @@ components:
       - familyName
       - birthDate
       description: Patient
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        givenName:
+          type: string
+          maxLength: 255
+          description: Given name or names. Blank if not recorded, or if the person has only one name.
+        familyName:
+          type: string
+          maxLength: 255
+          description: Family name, or the whole name if the person has only one name.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        waistAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio
+            (WHR).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating waist-height ratio (WHR).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight as kg.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement.
+        waistHeightRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist-height ratio (WHR) measurement.
+        vo2Max:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: VO2 max measurement.
+      required:
+      - givenName
+      - familyName
+      - birthDate
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        givenName:
+          type: string
+          maxLength: 255
+          description: Given name or names. Blank if not recorded, or if the person has only one name.
+        familyName:
+          type: string
+          maxLength: 255
+          description: Family name, or the whole name if the person has only one name.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        waistAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio
+            (WHR).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating waist-height ratio (WHR).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight as kg.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement.
+        waistHeightRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist-height ratio (WHR) measurement.
+        vo2Max:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: VO2 max measurement.
     PatientRights:
       type: object
       properties:
@@ -3714,6 +4150,71 @@ components:
       - acknowledgedNoChargeForAccess
       - acknowledgedDataProtection
       description: Patient acknowledgements of rights regarding records release. One-to-one child of release_form.
+    PatientRightsCreate:
+      type: object
+      description: Writable fields to create or replace a PatientRights (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        releaseFormId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent release form (unique, enforcing 1:1).
+        acknowledgedRightToRevoke:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Patient acknowledged their right to revoke consent: yes, no, or empty string.'
+        acknowledgedNoChargeForAccess:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Patient acknowledged no charge for access to records: yes, no, or empty string.'
+        acknowledgedDataProtection:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Patient acknowledged data protection rights: yes, no, or empty string.'
+      required:
+      - releaseFormId
+      - acknowledgedRightToRevoke
+      - acknowledgedNoChargeForAccess
+      - acknowledgedDataProtection
+    PatientRightsPatch:
+      type: object
+      description: Partial merge-patch fields for a PatientRights (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        releaseFormId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent release form (unique, enforcing 1:1).
+        acknowledgedRightToRevoke:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Patient acknowledged their right to revoke consent: yes, no, or empty string.'
+        acknowledgedNoChargeForAccess:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Patient acknowledged no charge for access to records: yes, no, or empty string.'
+        acknowledgedDataProtection:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Patient acknowledged data protection rights: yes, no, or empty string.'
     Problem:
       type: object
       description: RFC 9457 problem details
@@ -3787,6 +4288,64 @@ components:
       - purpose
       - otherDetails
       description: Stated purpose for the medical records release. One-to-one child of release_form.
+    PurposeOfReleaseCreate:
+      type: object
+      description: Writable fields to create or replace a PurposeOfRelease (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        releaseFormId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent release form (unique, enforcing 1:1).
+        purpose:
+          type: string
+          enum:
+          - continuing-care
+          - second-opinion
+          - insurance
+          - legal
+          - personal
+          - research
+          - employment
+          - other
+          - ''
+          description: 'Release purpose: continuing-care, second-opinion, insurance, legal, personal,
+            research, employment, other, or empty string.'
+        otherDetails:
+          type: string
+          description: Free-text details required when purpose is other. Must not be NULL when purpose
+            is other.
+      required:
+      - releaseFormId
+      - purpose
+      - otherDetails
+    PurposeOfReleasePatch:
+      type: object
+      description: Partial merge-patch fields for a PurposeOfRelease (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        releaseFormId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent release form (unique, enforcing 1:1).
+        purpose:
+          type: string
+          enum:
+          - continuing-care
+          - second-opinion
+          - insurance
+          - legal
+          - personal
+          - research
+          - employment
+          - other
+          - ''
+          description: 'Release purpose: continuing-care, second-opinion, insurance, legal, personal,
+            research, employment, other, or empty string.'
+        otherDetails:
+          type: string
+          description: Free-text details required when purpose is other. Must not be NULL when purpose
+            is other.
     RecordsToRelease:
       type: object
       properties:
@@ -3840,6 +4399,81 @@ components:
       - specificDateRange
       - specificRecordDetails
       description: Types and date range of medical records to be released. One-to-one child of release_form.
+    RecordsToReleaseCreate:
+      type: object
+      description: Writable fields to create or replace a RecordsToRelease (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        releaseFormId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent release form (unique, enforcing 1:1).
+        recordTypes:
+          type: string
+          description: Array of record type identifiers selected for release.
+        specificDateRange:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether a specific date range applies: yes, no, or empty string if unanswered.'
+        dateFrom:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Start date of the records date range (nullable).
+        dateTo:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: End date of the records date range (nullable). Must be >= date_from when both are
+            set.
+        specificRecordDetails:
+          type: string
+          description: Free-text description of specific records requested.
+      required:
+      - releaseFormId
+      - recordTypes
+      - specificDateRange
+      - specificRecordDetails
+    RecordsToReleasePatch:
+      type: object
+      description: Partial merge-patch fields for a RecordsToRelease (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        releaseFormId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent release form (unique, enforcing 1:1).
+        recordTypes:
+          type: string
+          description: Array of record type identifiers selected for release.
+        specificDateRange:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether a specific date range applies: yes, no, or empty string if unanswered.'
+        dateFrom:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Start date of the records date range (nullable).
+        dateTo:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: End date of the records date range (nullable). Must be >= date_from when both are
+            set.
+        specificRecordDetails:
+          type: string
+          description: Free-text description of specific records requested.
     ReleaseForm:
       type: object
       properties:
@@ -3874,6 +4508,45 @@ components:
       - patientId
       - status
       description: Medical records release permission form. Parent entity for all form sections.
+    ReleaseFormCreate:
+      type: object
+      description: Writable fields to create or replace a ReleaseForm (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient who owns this release form.
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - approved
+          - expired
+          - revoked
+          description: 'Lifecycle status: draft, submitted, approved, expired, or revoked.'
+      required:
+      - patientId
+      - status
+    ReleaseFormPatch:
+      type: object
+      description: Partial merge-patch fields for a ReleaseForm (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient who owns this release form.
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - approved
+          - expired
+          - revoked
+          description: 'Lifecycle status: draft, submitted, approved, expired, or revoked.'
     RestrictionsLimitations:
       type: object
       properties:
@@ -3943,6 +4616,108 @@ components:
       - additionalRestrictions
       description: Patient restrictions on which sensitive record categories to exclude from release.
         One-to-one child of release_form.
+    RestrictionsLimitationsCreate:
+      type: object
+      description: Writable fields to create or replace a RestrictionsLimitations (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        releaseFormId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent release form (unique, enforcing 1:1).
+        excludeHiv:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Exclude HIV/AIDS-related records: yes, no, or empty string.'
+        excludeSubstanceAbuse:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Exclude substance abuse records: yes, no, or empty string.'
+        excludeMentalHealth:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Exclude mental health records: yes, no, or empty string.'
+        excludeGeneticInfo:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Exclude genetic information records: yes, no, or empty string.'
+        excludeSti:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Exclude sexually transmitted infection records: yes, no, or empty string.'
+        additionalRestrictions:
+          type: string
+          description: Free-text additional restrictions specified by the patient.
+      required:
+      - releaseFormId
+      - excludeHiv
+      - excludeSubstanceAbuse
+      - excludeMentalHealth
+      - excludeGeneticInfo
+      - excludeSti
+      - additionalRestrictions
+    RestrictionsLimitationsPatch:
+      type: object
+      description: Partial merge-patch fields for a RestrictionsLimitations (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        releaseFormId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent release form (unique, enforcing 1:1).
+        excludeHiv:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Exclude HIV/AIDS-related records: yes, no, or empty string.'
+        excludeSubstanceAbuse:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Exclude substance abuse records: yes, no, or empty string.'
+        excludeMentalHealth:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Exclude mental health records: yes, no, or empty string.'
+        excludeGeneticInfo:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Exclude genetic information records: yes, no, or empty string.'
+        excludeSti:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Exclude sexually transmitted infection records: yes, no, or empty string.'
+        additionalRestrictions:
+          type: string
+          description: Free-text additional restrictions specified by the patient.
     SignatureConsent:
       type: object
       properties:
@@ -4005,6 +4780,98 @@ components:
       - witnessSignatureConfirmed
       - parentGuardianName
       description: Signature and consent confirmations for the release form. One-to-one child of release_form.
+    SignatureConsentCreate:
+      type: object
+      description: Writable fields to create or replace a SignatureConsent (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        releaseFormId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent release form (unique, enforcing 1:1).
+        patientSignatureConfirmed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether the patient has confirmed their signature: yes, no, or empty string.'
+        signatureDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the patient signed the consent form.
+        witnessName:
+          type: string
+          maxLength: 255
+          description: Full name of the witness.
+        witnessSignatureConfirmed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether the witness has confirmed their signature: yes, no, or empty string.'
+        witnessDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the witness signed.
+        parentGuardianName:
+          type: string
+          maxLength: 255
+          description: Name of parent or guardian if patient is a minor or lacks capacity.
+      required:
+      - releaseFormId
+      - patientSignatureConfirmed
+      - witnessName
+      - witnessSignatureConfirmed
+      - parentGuardianName
+    SignatureConsentPatch:
+      type: object
+      description: Partial merge-patch fields for a SignatureConsent (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        releaseFormId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent release form (unique, enforcing 1:1).
+        patientSignatureConfirmed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether the patient has confirmed their signature: yes, no, or empty string.'
+        signatureDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the patient signed the consent form.
+        witnessName:
+          type: string
+          maxLength: 255
+          description: Full name of the witness.
+        witnessSignatureConfirmed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether the witness has confirmed their signature: yes, no, or empty string.'
+        witnessDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the witness signed.
+        parentGuardianName:
+          type: string
+          maxLength: 255
+          description: Name of parent or guardian if patient is a minor or lacks capacity.
     ValidationAdditionalFlag:
       type: object
       properties:
@@ -4051,6 +4918,66 @@ components:
       - message
       - priority
       description: Additional flags raised during validation. Many-to-one child of validation_result.
+    ValidationAdditionalFlagCreate:
+      type: object
+      description: Writable fields to create or replace a ValidationAdditionalFlag (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        validationResultId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent validation result.
+        flagId:
+          type: string
+          maxLength: 30
+          description: Identifier of the additional flag.
+        category:
+          type: string
+          maxLength: 50
+          description: Category grouping for the flag.
+        message:
+          type: string
+          description: Human-readable message describing the flag.
+        priority:
+          type: string
+          enum:
+          - high
+          - medium
+          - low
+          description: 'Flag priority: high, medium, or low.'
+      required:
+      - validationResultId
+      - flagId
+      - category
+      - message
+      - priority
+    ValidationAdditionalFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a ValidationAdditionalFlag (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        validationResultId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent validation result.
+        flagId:
+          type: string
+          maxLength: 30
+          description: Identifier of the additional flag.
+        category:
+          type: string
+          maxLength: 50
+          description: Category grouping for the flag.
+        message:
+          type: string
+          description: Human-readable message describing the flag.
+        priority:
+          type: string
+          enum:
+          - high
+          - medium
+          - low
+          description: 'Flag priority: high, medium, or low.'
     ValidationFiredRule:
       type: object
       properties:
@@ -4094,6 +5021,60 @@ components:
       - description
       - score
       description: Validation rules that fired during assessment. Many-to-one child of validation_result.
+    ValidationFiredRuleCreate:
+      type: object
+      description: Writable fields to create or replace a ValidationFiredRule (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        validationResultId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent validation result.
+        ruleId:
+          type: string
+          maxLength: 30
+          description: Identifier of the validation rule that fired.
+        domain:
+          type: string
+          maxLength: 50
+          description: Domain or category the rule belongs to.
+        description:
+          type: string
+          description: Human-readable description of what the rule checks.
+        score:
+          type: integer
+          format: int32
+          description: Score contribution from this fired rule.
+      required:
+      - validationResultId
+      - ruleId
+      - domain
+      - description
+      - score
+    ValidationFiredRulePatch:
+      type: object
+      description: Partial merge-patch fields for a ValidationFiredRule (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        validationResultId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent validation result.
+        ruleId:
+          type: string
+          maxLength: 30
+          description: Identifier of the validation rule that fired.
+        domain:
+          type: string
+          maxLength: 50
+          description: Domain or category the rule belongs to.
+        description:
+          type: string
+          description: Human-readable description of what the rule checks.
+        score:
+          type: integer
+          format: int32
+          description: Score contribution from this fired rule.
     ValidationResult:
       type: object
       properties:
@@ -4140,3 +5121,62 @@ components:
       - validationStatus
       description: Validation result summarizing completeness and status of the release form. One-to-one
         child of release_form.
+    ValidationResultCreate:
+      type: object
+      description: Writable fields to create or replace a ValidationResult (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        releaseFormId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent release form (unique, enforcing 1:1).
+        completenessScore:
+          type: integer
+          format: int32
+          description: Percentage score (0-100) indicating form completeness.
+        completenessStatus:
+          type: string
+          maxLength: 30
+          description: Human-readable completeness status label.
+        validationStatus:
+          type: string
+          maxLength: 30
+          description: Overall validation status label.
+        validatedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp when the validation was last performed.
+      required:
+      - releaseFormId
+      - completenessScore
+      - completenessStatus
+      - validationStatus
+    ValidationResultPatch:
+      type: object
+      description: Partial merge-patch fields for a ValidationResult (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        releaseFormId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent release form (unique, enforcing 1:1).
+        completenessScore:
+          type: integer
+          format: int32
+          description: Percentage score (0-100) indicating form completeness.
+        completenessStatus:
+          type: string
+          maxLength: 30
+          description: Human-readable completeness status label.
+        validationStatus:
+          type: string
+          maxLength: 30
+          description: Overall validation status label.
+        validatedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp when the validation was last performed.

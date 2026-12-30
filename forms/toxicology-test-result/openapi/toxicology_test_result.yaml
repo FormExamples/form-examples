@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ToxicologyTestResult"
+              $ref: "#/components/schemas/ToxicologyTestResultCreate"
       responses:
         "200":
           description: The newly created ToxicologyTestResult
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ToxicologyTestResult"
+              $ref: "#/components/schemas/ToxicologyTestResultPatch"
       responses:
         "200":
           description: The updated ToxicologyTestResult
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ToxicologyTestResult"
+              $ref: "#/components/schemas/ToxicologyTestResultCreate"
       responses:
         "200":
           description: The updated ToxicologyTestResult
@@ -455,3 +455,276 @@ components:
         - critical_result_communicated
         - reported_to
       description: Toxicology / poisons / therapeutic-drug-level test result (report). Captures the specimen condition, clinical history and suspected agent, the assay result values (paracetamol, salicylate, ethanol, lithium, digoxin, carboxyhaemoglobin, drugs-of-abuse screen, named specific drug), the paracetamol-nomogram interpretation, the overall result status, the narrative findings and impression, recommended follow-up, and critical-result communication. This is the source-of-truth record that the four-axis interpretation grade is computed from.
+    ToxicologyTestResultCreate:
+      type: object
+      description: Writable fields to create or replace a ToxicologyTestResult (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the reporting clinician (clinical biochemist / toxicologist / emergency physician).
+        originating_request_reference:
+          type: string
+          maxLength: 255
+          description: Free-text reference linking this report back to the originating toxicology test request (referral).
+        report_status:
+          type: string
+          enum:
+            - preliminary
+            - final
+            - amended
+            - cancelled
+            - ""
+          description: "Report lifecycle status: preliminary, final, amended, cancelled."
+        performed_date:
+          type: [string, 'null']
+          format: date
+          description: Date the toxicology assay was performed.
+        reported_date:
+          type: [string, 'null']
+          format: date
+          description: Date the report was authored / signed.
+        specimen_condition:
+          type: string
+          enum:
+            - satisfactory
+            - insufficient
+            - delayed
+            - ""
+          description: "Condition of the specimen on receipt: satisfactory, insufficient, delayed."
+        clinical_history:
+          type: string
+          maxLength: 1000
+          description: Clinical history and the question the assay was performed to answer.
+        suspected_agent:
+          type: string
+          maxLength: 500
+          description: Suspected agent(s) ingested or implicated.
+        time_since_ingestion_hours:
+          type: [number, 'null']
+          format: double
+          description: Hours elapsed between ingestion and specimen collection, for nomogram and timing interpretation.
+        paracetamol_level_mg_l:
+          type: [number, 'null']
+          format: double
+          description: Paracetamol (acetaminophen) level in mg/L; interpretable on the UK treatment nomogram only at >= 4 h post-ingestion.
+        salicylate_level_mg_l:
+          type: [number, 'null']
+          format: double
+          description: Salicylate (aspirin) level in mg/L.
+        ethanol_level:
+          type: [number, 'null']
+          format: double
+          description: Blood ethanol (alcohol) level in the reporting laboratory units (e.g. mg/dL or mmol/L).
+        lithium_level_mmol_l:
+          type: [number, 'null']
+          format: double
+          description: Lithium level in mmol/L; therapeutic range is narrow, toxicity at modest elevation.
+        digoxin_level:
+          type: [number, 'null']
+          format: double
+          description: Digoxin level in the reporting laboratory units (e.g. ng/mL or nmol/L).
+        carboxyhaemoglobin_percent:
+          type: [number, 'null']
+          format: double
+          description: Carboxyhaemoglobin saturation as a percentage, for carbon-monoxide exposure.
+        drugs_of_abuse_screen:
+          type: string
+          maxLength: 1000
+          description: Drugs-of-abuse screen result narrative (opiates, benzodiazepines, cocaine, amphetamines, etc.).
+        specific_drug_level:
+          type: string
+          maxLength: 1000
+          description: Named specific drug level result narrative for an agent not captured by a dedicated column.
+        paracetamol_nomogram:
+          type: string
+          enum:
+            - above-treatment-line
+            - below-treatment-line
+            - not-applicable
+            - ""
+          description: "Paracetamol treatment-nomogram interpretation: above-treatment-line, below-treatment-line, not-applicable."
+        overall_result_status:
+          type: string
+          enum:
+            - normal
+            - abnormal
+            - critical
+            - ""
+          description: "Overall result status: normal, abnormal, critical."
+        toxic_level_present:
+          type: boolean
+          description: Whether any reported level is in a toxic range requiring action.
+        findings_narrative:
+          type: string
+          maxLength: 2000
+          description: Narrative description of the result values and their significance (the body of the report).
+        impression:
+          type: string
+          maxLength: 2000
+          description: Summary impression / conclusion answering the clinical question.
+        reporting_category:
+          type: string
+          maxLength: 50
+          description: Structured-reporting category label (e.g. a nomogram band or therapeutic / toxic descriptor).
+        recommended_follow_up:
+          type: string
+          maxLength: 1000
+          description: Recommended follow-up assay, antidote, or management.
+        critical_result_communicated:
+          type: boolean
+          description: Whether a critical or unexpected significant result was communicated directly to the requester.
+        reported_to:
+          type: string
+          maxLength: 500
+          description: Who the critical / urgent result was communicated to, with date and time if applicable.
+      required:
+        - patient_id
+        - clinician_id
+        - originating_request_reference
+        - report_status
+        - specimen_condition
+        - clinical_history
+        - suspected_agent
+        - drugs_of_abuse_screen
+        - specific_drug_level
+        - paracetamol_nomogram
+        - overall_result_status
+        - toxic_level_present
+        - findings_narrative
+        - impression
+        - reporting_category
+        - recommended_follow_up
+        - critical_result_communicated
+        - reported_to
+    ToxicologyTestResultPatch:
+      type: object
+      description: Partial merge-patch fields for a ToxicologyTestResult (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the reporting clinician (clinical biochemist / toxicologist / emergency physician).
+        originating_request_reference:
+          type: string
+          maxLength: 255
+          description: Free-text reference linking this report back to the originating toxicology test request (referral).
+        report_status:
+          type: string
+          enum:
+            - preliminary
+            - final
+            - amended
+            - cancelled
+            - ""
+          description: "Report lifecycle status: preliminary, final, amended, cancelled."
+        performed_date:
+          type: [string, 'null']
+          format: date
+          description: Date the toxicology assay was performed.
+        reported_date:
+          type: [string, 'null']
+          format: date
+          description: Date the report was authored / signed.
+        specimen_condition:
+          type: string
+          enum:
+            - satisfactory
+            - insufficient
+            - delayed
+            - ""
+          description: "Condition of the specimen on receipt: satisfactory, insufficient, delayed."
+        clinical_history:
+          type: string
+          maxLength: 1000
+          description: Clinical history and the question the assay was performed to answer.
+        suspected_agent:
+          type: string
+          maxLength: 500
+          description: Suspected agent(s) ingested or implicated.
+        time_since_ingestion_hours:
+          type: [number, 'null']
+          format: double
+          description: Hours elapsed between ingestion and specimen collection, for nomogram and timing interpretation.
+        paracetamol_level_mg_l:
+          type: [number, 'null']
+          format: double
+          description: Paracetamol (acetaminophen) level in mg/L; interpretable on the UK treatment nomogram only at >= 4 h post-ingestion.
+        salicylate_level_mg_l:
+          type: [number, 'null']
+          format: double
+          description: Salicylate (aspirin) level in mg/L.
+        ethanol_level:
+          type: [number, 'null']
+          format: double
+          description: Blood ethanol (alcohol) level in the reporting laboratory units (e.g. mg/dL or mmol/L).
+        lithium_level_mmol_l:
+          type: [number, 'null']
+          format: double
+          description: Lithium level in mmol/L; therapeutic range is narrow, toxicity at modest elevation.
+        digoxin_level:
+          type: [number, 'null']
+          format: double
+          description: Digoxin level in the reporting laboratory units (e.g. ng/mL or nmol/L).
+        carboxyhaemoglobin_percent:
+          type: [number, 'null']
+          format: double
+          description: Carboxyhaemoglobin saturation as a percentage, for carbon-monoxide exposure.
+        drugs_of_abuse_screen:
+          type: string
+          maxLength: 1000
+          description: Drugs-of-abuse screen result narrative (opiates, benzodiazepines, cocaine, amphetamines, etc.).
+        specific_drug_level:
+          type: string
+          maxLength: 1000
+          description: Named specific drug level result narrative for an agent not captured by a dedicated column.
+        paracetamol_nomogram:
+          type: string
+          enum:
+            - above-treatment-line
+            - below-treatment-line
+            - not-applicable
+            - ""
+          description: "Paracetamol treatment-nomogram interpretation: above-treatment-line, below-treatment-line, not-applicable."
+        overall_result_status:
+          type: string
+          enum:
+            - normal
+            - abnormal
+            - critical
+            - ""
+          description: "Overall result status: normal, abnormal, critical."
+        toxic_level_present:
+          type: boolean
+          description: Whether any reported level is in a toxic range requiring action.
+        findings_narrative:
+          type: string
+          maxLength: 2000
+          description: Narrative description of the result values and their significance (the body of the report).
+        impression:
+          type: string
+          maxLength: 2000
+          description: Summary impression / conclusion answering the clinical question.
+        reporting_category:
+          type: string
+          maxLength: 50
+          description: Structured-reporting category label (e.g. a nomogram band or therapeutic / toxic descriptor).
+        recommended_follow_up:
+          type: string
+          maxLength: 1000
+          description: Recommended follow-up assay, antidote, or management.
+        critical_result_communicated:
+          type: boolean
+          description: Whether a critical or unexpected significant result was communicated directly to the requester.
+        reported_to:
+          type: string
+          maxLength: 500
+          description: Who the critical / urgent result was communicated to, with date and time if applicable.

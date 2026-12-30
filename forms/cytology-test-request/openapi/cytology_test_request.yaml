@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CytologyTestRequest"
+              $ref: "#/components/schemas/CytologyTestRequestCreate"
       responses:
         "200":
           description: The newly created CytologyTestRequest
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CytologyTestRequest"
+              $ref: "#/components/schemas/CytologyTestRequestPatch"
       responses:
         "200":
           description: The updated CytologyTestRequest
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CytologyTestRequest"
+              $ref: "#/components/schemas/CytologyTestRequestCreate"
       responses:
         "200":
           description: The updated CytologyTestRequest
@@ -456,3 +456,279 @@ components:
         - requester_contact
         - notes
       description: Cytology specimen test request (referral). Captures the requested specimen type and site, the clinical indication and question, cervical-screening / cytology context, specimen collection (pre-analytical) details, and triage urgency.
+    CytologyTestRequestCreate:
+      type: object
+      description: Writable fields to create or replace a CytologyTestRequest (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - vetted
+            - scheduled
+            - rejected
+            - ""
+          description: "Request lifecycle status: draft, submitted, vetted, scheduled, rejected."
+        site_name:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+            - outpatient
+            - inpatient
+            - community
+            - emergency
+            - ""
+          description: "Care setting: outpatient, inpatient, community, emergency."
+        referral_date:
+          type: [string, 'null']
+          format: date
+          description: Date the referral was made.
+        requested_by_date:
+          type: [string, 'null']
+          format: date
+          description: Date by which the cytology examination is requested to be performed.
+        specimen_type:
+          type: string
+          enum:
+            - cervical-smear
+            - urine-cytology
+            - sputum-cytology
+            - fluid-pleural-ascitic
+            - fine-needle-aspiration-thyroid
+            - fine-needle-aspiration-breast
+            - csf-cytology
+            - other
+            - ""
+          description: "Requested cytology specimen type: cervical-smear, urine-cytology, sputum-cytology, fluid-pleural-ascitic, fine-needle-aspiration-thyroid, fine-needle-aspiration-breast, csf-cytology, other."
+        specimen_site:
+          type: string
+          maxLength: 255
+          description: Anatomical site or source of the specimen (free text).
+        primary_indication:
+          type: string
+          enum:
+            - cervical-screening
+            - suspected-malignancy
+            - haematuria
+            - effusion-investigation
+            - thyroid-nodule
+            - breast-lump
+            - follow-up
+            - other
+            - ""
+          description: "Primary clinical indication, used for appropriateness scoring: cervical-screening, suspected-malignancy, haematuria, effusion-investigation, thyroid-nodule, breast-lump, follow-up, other."
+        clinical_question:
+          type: string
+          maxLength: 1000
+          description: Specific clinical question the cytology examination should answer (highest-value field).
+        clinical_details:
+          type: string
+          maxLength: 1000
+          description: Relevant clinical details, history, and findings for the reporting cytologist.
+        hpv_test_requested:
+          type: boolean
+          description: Whether high-risk HPV testing is requested (cervical screening primary screen).
+        previous_abnormal_cytology:
+          type: string
+          enum:
+            - none
+            - borderline
+            - low-grade
+            - high-grade
+            - unknown
+            - ""
+          description: "Previous abnormal cytology grade: none, borderline, low-grade, high-grade, unknown."
+        last_menstrual_period_date:
+          type: [string, 'null']
+          format: date
+          description: First day of the last menstrual period (LMP), relevant to cervical-smear timing.
+        specimen_collected:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the specimen has already been collected: yes, no."
+        collection_datetime:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time the specimen was collected (pre-analytical timing).
+        urgency:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - two-week-wait
+            - ""
+          description: "Requested triage urgency: routine, urgent, two-week-wait."
+        supervising_consultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requester_contact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.
+      required:
+        - patient_id
+        - clinician_id
+        - status
+        - site_name
+        - setting
+        - specimen_type
+        - specimen_site
+        - primary_indication
+        - clinical_question
+        - clinical_details
+        - hpv_test_requested
+        - previous_abnormal_cytology
+        - specimen_collected
+        - urgency
+        - supervising_consultant
+        - requester_contact
+        - notes
+    CytologyTestRequestPatch:
+      type: object
+      description: Partial merge-patch fields for a CytologyTestRequest (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - vetted
+            - scheduled
+            - rejected
+            - ""
+          description: "Request lifecycle status: draft, submitted, vetted, scheduled, rejected."
+        site_name:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+            - outpatient
+            - inpatient
+            - community
+            - emergency
+            - ""
+          description: "Care setting: outpatient, inpatient, community, emergency."
+        referral_date:
+          type: [string, 'null']
+          format: date
+          description: Date the referral was made.
+        requested_by_date:
+          type: [string, 'null']
+          format: date
+          description: Date by which the cytology examination is requested to be performed.
+        specimen_type:
+          type: string
+          enum:
+            - cervical-smear
+            - urine-cytology
+            - sputum-cytology
+            - fluid-pleural-ascitic
+            - fine-needle-aspiration-thyroid
+            - fine-needle-aspiration-breast
+            - csf-cytology
+            - other
+            - ""
+          description: "Requested cytology specimen type: cervical-smear, urine-cytology, sputum-cytology, fluid-pleural-ascitic, fine-needle-aspiration-thyroid, fine-needle-aspiration-breast, csf-cytology, other."
+        specimen_site:
+          type: string
+          maxLength: 255
+          description: Anatomical site or source of the specimen (free text).
+        primary_indication:
+          type: string
+          enum:
+            - cervical-screening
+            - suspected-malignancy
+            - haematuria
+            - effusion-investigation
+            - thyroid-nodule
+            - breast-lump
+            - follow-up
+            - other
+            - ""
+          description: "Primary clinical indication, used for appropriateness scoring: cervical-screening, suspected-malignancy, haematuria, effusion-investigation, thyroid-nodule, breast-lump, follow-up, other."
+        clinical_question:
+          type: string
+          maxLength: 1000
+          description: Specific clinical question the cytology examination should answer (highest-value field).
+        clinical_details:
+          type: string
+          maxLength: 1000
+          description: Relevant clinical details, history, and findings for the reporting cytologist.
+        hpv_test_requested:
+          type: boolean
+          description: Whether high-risk HPV testing is requested (cervical screening primary screen).
+        previous_abnormal_cytology:
+          type: string
+          enum:
+            - none
+            - borderline
+            - low-grade
+            - high-grade
+            - unknown
+            - ""
+          description: "Previous abnormal cytology grade: none, borderline, low-grade, high-grade, unknown."
+        last_menstrual_period_date:
+          type: [string, 'null']
+          format: date
+          description: First day of the last menstrual period (LMP), relevant to cervical-smear timing.
+        specimen_collected:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the specimen has already been collected: yes, no."
+        collection_datetime:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time the specimen was collected (pre-analytical timing).
+        urgency:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - two-week-wait
+            - ""
+          description: "Requested triage urgency: routine, urgent, two-week-wait."
+        supervising_consultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requester_contact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.

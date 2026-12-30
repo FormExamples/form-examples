@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/HospitalPerformanceIndicatorValue"
+              $ref: "#/components/schemas/HospitalPerformanceIndicatorValueCreate"
       responses:
         "200":
           description: The newly created HospitalPerformanceIndicatorValue
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/HospitalPerformanceIndicatorValue"
+              $ref: "#/components/schemas/HospitalPerformanceIndicatorValuePatch"
       responses:
         "200":
           description: The updated HospitalPerformanceIndicatorValue
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/HospitalPerformanceIndicatorValue"
+              $ref: "#/components/schemas/HospitalPerformanceIndicatorValueCreate"
       responses:
         "200":
           description: The updated HospitalPerformanceIndicatorValue
@@ -346,3 +346,70 @@ components:
         - indicator_text
         - notes
       description: One recorded Balanced Scorecard indicator (of 50) within a hospital performance reporting period.
+    HospitalPerformanceIndicatorValueCreate:
+      type: object
+      description: Writable fields to create or replace a HospitalPerformanceIndicatorValue (server-managed id, created_at, and updated_at omitted).
+      properties:
+        hospital_performance_indicators_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent reporting period.
+        indicator_code:
+          type: string
+          maxLength: 10
+          description: Stable dotted indicator identifier from spec/index.md, e.g. 1.1, 2.15, 4.5.
+        category_number:
+          type: integer
+          format: int32
+          description: Balanced Scorecard perspective number (1=Finance, 2=Process, 3=Learning and Growth, 4=Customer).
+        category_title:
+          type: string
+          maxLength: 255
+          description: Balanced Scorecard perspective title, mirrored from the catalogue for reporting convenience.
+        indicator_text:
+          type: string
+          description: Full indicator name, mirrored from the catalogue for reporting convenience.
+        indicator_value:
+          type: [number, 'null']
+          format: double
+          description: Recorded numeric value for this indicator; unit is implied by the indicator name. NULL if not yet recorded.
+        notes:
+          type: string
+          description: Optional free-text note about this indicator value.
+      required:
+        - hospital_performance_indicators_id
+        - indicator_code
+        - category_number
+        - category_title
+        - indicator_text
+        - notes
+    HospitalPerformanceIndicatorValuePatch:
+      type: object
+      description: Partial merge-patch fields for a HospitalPerformanceIndicatorValue (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        hospital_performance_indicators_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent reporting period.
+        indicator_code:
+          type: string
+          maxLength: 10
+          description: Stable dotted indicator identifier from spec/index.md, e.g. 1.1, 2.15, 4.5.
+        category_number:
+          type: integer
+          format: int32
+          description: Balanced Scorecard perspective number (1=Finance, 2=Process, 3=Learning and Growth, 4=Customer).
+        category_title:
+          type: string
+          maxLength: 255
+          description: Balanced Scorecard perspective title, mirrored from the catalogue for reporting convenience.
+        indicator_text:
+          type: string
+          description: Full indicator name, mirrored from the catalogue for reporting convenience.
+        indicator_value:
+          type: [number, 'null']
+          format: double
+          description: Recorded numeric value for this indicator; unit is implied by the indicator name. NULL if not yet recorded.
+        notes:
+          type: string
+          description: Optional free-text note about this indicator value.

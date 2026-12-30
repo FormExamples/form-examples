@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Arc42DocumentationGrade"
+              $ref: "#/components/schemas/Arc42DocumentationGradeCreate"
       responses:
         "200":
           description: The newly created Arc42DocumentationGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Arc42DocumentationGrade"
+              $ref: "#/components/schemas/Arc42DocumentationGradePatch"
       responses:
         "200":
           description: The updated Arc42DocumentationGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Arc42DocumentationGrade"
+              $ref: "#/components/schemas/Arc42DocumentationGradeCreate"
       responses:
         "200":
           description: The updated Arc42DocumentationGrade
@@ -451,3 +451,270 @@ components:
         - completeness_section_11
         - completeness_section_12
       description: "Grading result for an arc42 documentation snapshot: computed and final maturity band plus per-section completeness."
+    Arc42DocumentationGradeCreate:
+      type: object
+      description: Writable fields to create or replace a Arc42DocumentationGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        arc42_documentation_id:
+          type: string
+          format: uuid
+          description: Parent documentation (1:1, cascade-deleted).
+        computed_maturity:
+          type: string
+          enum:
+            - draft
+            - reviewable
+            - ready
+            - mature
+            - ""
+          description: "Maturity band computed by the scoring engine: draft, reviewable, ready, or mature."
+        final_maturity:
+          type: string
+          enum:
+            - draft
+            - reviewable
+            - ready
+            - mature
+            - ""
+          description: Final maturity band after any author override; equals computed_maturity when no override is applied.
+        override_reason:
+          type: string
+          description: Author-provided reason when final_maturity differs from computed_maturity.
+        completeness_section_1:
+          type: string
+          enum:
+            - empty
+            - partial
+            - complete
+            - ""
+          description: "§1 Introduction & Goals completeness: empty, partial, or complete."
+        completeness_section_2:
+          type: string
+          enum:
+            - empty
+            - partial
+            - complete
+            - ""
+          description: "§2 Constraints completeness: empty, partial, or complete."
+        completeness_section_3:
+          type: string
+          enum:
+            - empty
+            - partial
+            - complete
+            - ""
+          description: "§3 Context & Scope completeness: empty, partial, or complete."
+        completeness_section_4:
+          type: string
+          enum:
+            - empty
+            - partial
+            - complete
+            - ""
+          description: "§4 Solution Strategy completeness: empty, partial, or complete."
+        completeness_section_5:
+          type: string
+          enum:
+            - empty
+            - partial
+            - complete
+            - ""
+          description: "§5 Building Block View completeness: empty, partial, or complete."
+        completeness_section_6:
+          type: string
+          enum:
+            - empty
+            - partial
+            - complete
+            - ""
+          description: "§6 Runtime View completeness: empty, partial, or complete."
+        completeness_section_7:
+          type: string
+          enum:
+            - empty
+            - partial
+            - complete
+            - ""
+          description: "§7 Deployment View completeness: empty, partial, or complete."
+        completeness_section_8:
+          type: string
+          enum:
+            - empty
+            - partial
+            - complete
+            - ""
+          description: "§8 Crosscutting Concepts completeness: empty, partial, or complete."
+        completeness_section_9:
+          type: string
+          enum:
+            - empty
+            - partial
+            - complete
+            - ""
+          description: "§9 Architectural Decisions completeness: empty, partial, or complete."
+        completeness_section_10:
+          type: string
+          enum:
+            - empty
+            - partial
+            - complete
+            - ""
+          description: "§10 Quality Requirements completeness: empty, partial, or complete."
+        completeness_section_11:
+          type: string
+          enum:
+            - empty
+            - partial
+            - complete
+            - ""
+          description: "§11 Risks & Technical Debt completeness: empty, partial, or complete."
+        completeness_section_12:
+          type: string
+          enum:
+            - empty
+            - partial
+            - complete
+            - ""
+          description: "§12 Glossary completeness: empty, partial, or complete."
+      required:
+        - arc42_documentation_id
+        - computed_maturity
+        - final_maturity
+        - override_reason
+        - completeness_section_1
+        - completeness_section_2
+        - completeness_section_3
+        - completeness_section_4
+        - completeness_section_5
+        - completeness_section_6
+        - completeness_section_7
+        - completeness_section_8
+        - completeness_section_9
+        - completeness_section_10
+        - completeness_section_11
+        - completeness_section_12
+    Arc42DocumentationGradePatch:
+      type: object
+      description: Partial merge-patch fields for a Arc42DocumentationGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        arc42_documentation_id:
+          type: string
+          format: uuid
+          description: Parent documentation (1:1, cascade-deleted).
+        computed_maturity:
+          type: string
+          enum:
+            - draft
+            - reviewable
+            - ready
+            - mature
+            - ""
+          description: "Maturity band computed by the scoring engine: draft, reviewable, ready, or mature."
+        final_maturity:
+          type: string
+          enum:
+            - draft
+            - reviewable
+            - ready
+            - mature
+            - ""
+          description: Final maturity band after any author override; equals computed_maturity when no override is applied.
+        override_reason:
+          type: string
+          description: Author-provided reason when final_maturity differs from computed_maturity.
+        completeness_section_1:
+          type: string
+          enum:
+            - empty
+            - partial
+            - complete
+            - ""
+          description: "§1 Introduction & Goals completeness: empty, partial, or complete."
+        completeness_section_2:
+          type: string
+          enum:
+            - empty
+            - partial
+            - complete
+            - ""
+          description: "§2 Constraints completeness: empty, partial, or complete."
+        completeness_section_3:
+          type: string
+          enum:
+            - empty
+            - partial
+            - complete
+            - ""
+          description: "§3 Context & Scope completeness: empty, partial, or complete."
+        completeness_section_4:
+          type: string
+          enum:
+            - empty
+            - partial
+            - complete
+            - ""
+          description: "§4 Solution Strategy completeness: empty, partial, or complete."
+        completeness_section_5:
+          type: string
+          enum:
+            - empty
+            - partial
+            - complete
+            - ""
+          description: "§5 Building Block View completeness: empty, partial, or complete."
+        completeness_section_6:
+          type: string
+          enum:
+            - empty
+            - partial
+            - complete
+            - ""
+          description: "§6 Runtime View completeness: empty, partial, or complete."
+        completeness_section_7:
+          type: string
+          enum:
+            - empty
+            - partial
+            - complete
+            - ""
+          description: "§7 Deployment View completeness: empty, partial, or complete."
+        completeness_section_8:
+          type: string
+          enum:
+            - empty
+            - partial
+            - complete
+            - ""
+          description: "§8 Crosscutting Concepts completeness: empty, partial, or complete."
+        completeness_section_9:
+          type: string
+          enum:
+            - empty
+            - partial
+            - complete
+            - ""
+          description: "§9 Architectural Decisions completeness: empty, partial, or complete."
+        completeness_section_10:
+          type: string
+          enum:
+            - empty
+            - partial
+            - complete
+            - ""
+          description: "§10 Quality Requirements completeness: empty, partial, or complete."
+        completeness_section_11:
+          type: string
+          enum:
+            - empty
+            - partial
+            - complete
+            - ""
+          description: "§11 Risks & Technical Debt completeness: empty, partial, or complete."
+        completeness_section_12:
+          type: string
+          enum:
+            - empty
+            - partial
+            - complete
+            - ""
+          description: "§12 Glossary completeness: empty, partial, or complete."

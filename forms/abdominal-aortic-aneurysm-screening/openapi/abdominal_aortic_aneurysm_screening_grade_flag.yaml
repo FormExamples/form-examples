@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AbdominalAorticAneurysmScreeningGradeFlag"
+              $ref: "#/components/schemas/AbdominalAorticAneurysmScreeningGradeFlagCreate"
       responses:
         "200":
           description: The newly created AbdominalAorticAneurysmScreeningGradeFlag
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AbdominalAorticAneurysmScreeningGradeFlag"
+              $ref: "#/components/schemas/AbdominalAorticAneurysmScreeningGradeFlagPatch"
       responses:
         "200":
           description: The updated AbdominalAorticAneurysmScreeningGradeFlag
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AbdominalAorticAneurysmScreeningGradeFlag"
+              $ref: "#/components/schemas/AbdominalAorticAneurysmScreeningGradeFlagCreate"
       responses:
         "200":
           description: The updated AbdominalAorticAneurysmScreeningGradeFlag
@@ -356,3 +356,90 @@ components:
         - description
         - suggested_action
       description: Safety flags that fire independently of the category, with priority and a suggested action for the screening technician or screening service.
+    AbdominalAorticAneurysmScreeningGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a AbdominalAorticAneurysmScreeningGradeFlag (server-managed id, created_at, and updated_at omitted).
+      properties:
+        abdominal_aortic_aneurysm_screening_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flag_id:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-VASCULAR-REFERRAL-001).
+        category:
+          type: string
+          enum:
+            - vascular-referral
+            - symptomatic-aneurysm
+            - rapid-growth
+            - non-visualised
+            - incomplete
+            - incomplete-assessment
+            - other
+            - ""
+          description: "Flag category: vascular-referral, symptomatic-aneurysm, rapid-growth, non-visualised, incomplete, incomplete-assessment, or other."
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Priority: low, medium, high."
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: "Suggested clinical or service action (e.g. \"refer to vascular surgery\", \"arrange a re-scan\")."
+      required:
+        - abdominal_aortic_aneurysm_screening_grade_id
+        - flag_id
+        - category
+        - priority
+        - description
+        - suggested_action
+    AbdominalAorticAneurysmScreeningGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a AbdominalAorticAneurysmScreeningGradeFlag (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        abdominal_aortic_aneurysm_screening_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flag_id:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-VASCULAR-REFERRAL-001).
+        category:
+          type: string
+          enum:
+            - vascular-referral
+            - symptomatic-aneurysm
+            - rapid-growth
+            - non-visualised
+            - incomplete
+            - incomplete-assessment
+            - other
+            - ""
+          description: "Flag category: vascular-referral, symptomatic-aneurysm, rapid-growth, non-visualised, incomplete, incomplete-assessment, or other."
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Priority: low, medium, high."
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: "Suggested clinical or service action (e.g. \"refer to vascular surgery\", \"arrange a re-scan\")."

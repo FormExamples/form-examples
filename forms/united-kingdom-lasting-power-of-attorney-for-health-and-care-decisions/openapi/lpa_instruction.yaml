@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/LpaInstruction"
+              $ref: "#/components/schemas/LpaInstructionCreate"
       responses:
         "200":
           description: The newly created LpaInstruction
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/LpaInstruction"
+              $ref: "#/components/schemas/LpaInstructionPatch"
       responses:
         "200":
           description: The updated LpaInstruction
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/LpaInstruction"
+              $ref: "#/components/schemas/LpaInstructionCreate"
       responses:
         "200":
           description: The updated LpaInstruction
@@ -357,3 +357,92 @@ components:
         - lawfulness_assessed
         - contradicts_adrt
       description: Binding instruction the attorneys must follow. LP1H s.7 (instructions), MCA 2005 s.9(4).
+    LpaInstructionCreate:
+      type: object
+      description: Writable fields to create or replace a LpaInstruction (server-managed id, created_at, and updated_at omitted).
+      properties:
+        lpa_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent LPA.
+        order_position:
+          type: integer
+          format: int32
+          description: Order in which the instruction appears in the LP1H s.7 block.
+        category:
+          type: string
+          enum:
+            - medical-treatment-limit
+            - residence-restriction
+            - contact-restriction
+            - religion-and-belief
+            - food-and-drink
+            - end-of-life-care
+            - other
+            - ""
+          description: Topical category for the instruction.
+        statement:
+          type: string
+          description: The binding instruction text.
+        lawfulness_assessed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether a solicitor or certificate provider has assessed the instruction as lawful (R-MCA-INSTR-LAW).
+        contradicts_adrt:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether this instruction is known to contradict a paired ADRT (R-MCA-INSTR-ADRT fires when yes).
+      required:
+        - lpa_id
+        - order_position
+        - category
+        - statement
+        - lawfulness_assessed
+        - contradicts_adrt
+    LpaInstructionPatch:
+      type: object
+      description: Partial merge-patch fields for a LpaInstruction (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        lpa_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent LPA.
+        order_position:
+          type: integer
+          format: int32
+          description: Order in which the instruction appears in the LP1H s.7 block.
+        category:
+          type: string
+          enum:
+            - medical-treatment-limit
+            - residence-restriction
+            - contact-restriction
+            - religion-and-belief
+            - food-and-drink
+            - end-of-life-care
+            - other
+            - ""
+          description: Topical category for the instruction.
+        statement:
+          type: string
+          description: The binding instruction text.
+        lawfulness_assessed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether a solicitor or certificate provider has assessed the instruction as lawful (R-MCA-INSTR-LAW).
+        contradicts_adrt:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether this instruction is known to contradict a paired ADRT (R-MCA-INSTR-ADRT fires when yes).

@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Assessment'
+              $ref: '#/components/schemas/AssessmentCreate'
       responses:
         '200':
           description: The newly created Assessment
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Assessment'
+              $ref: '#/components/schemas/AssessmentPatch'
       responses:
         '200':
           description: The updated Assessment
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Assessment'
+              $ref: '#/components/schemas/AssessmentCreate'
       responses:
         '200':
           description: The updated Assessment
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Grade'
+              $ref: '#/components/schemas/GradeCreate'
       responses:
         '200':
           description: The newly created Grade
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Grade'
+              $ref: '#/components/schemas/GradePatch'
       responses:
         '200':
           description: The updated Grade
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Grade'
+              $ref: '#/components/schemas/GradeCreate'
       responses:
         '200':
           description: The updated Grade
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GradingAdditionalFlag'
+              $ref: '#/components/schemas/GradingAdditionalFlagCreate'
       responses:
         '200':
           description: The newly created GradingAdditionalFlag
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GradingAdditionalFlag'
+              $ref: '#/components/schemas/GradingAdditionalFlagPatch'
       responses:
         '200':
           description: The updated GradingAdditionalFlag
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GradingAdditionalFlag'
+              $ref: '#/components/schemas/GradingAdditionalFlagCreate'
       responses:
         '200':
           description: The updated GradingAdditionalFlag
@@ -1113,7 +1113,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GradingFiredRule'
+              $ref: '#/components/schemas/GradingFiredRuleCreate'
       responses:
         '200':
           description: The newly created GradingFiredRule
@@ -1197,7 +1197,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GradingFiredRule'
+              $ref: '#/components/schemas/GradingFiredRulePatch'
       responses:
         '200':
           description: The updated GradingFiredRule
@@ -1244,7 +1244,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GradingFiredRule'
+              $ref: '#/components/schemas/GradingFiredRuleCreate'
       responses:
         '200':
           description: The updated GradingFiredRule
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -1955,6 +1955,658 @@ components:
       - reviewNotes
       description: 'Flat assessment table: parent assessment merged with every assessment_<section> child.
         Generated by bin/generate-sql-flat.py.'
+    AssessmentCreate:
+      type: object
+      description: Writable fields to create or replace a Assessment (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient table.
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - reviewed
+          - urgent
+          description: Lifecycle status of this row.
+        givenName:
+          type: string
+          maxLength: 255
+          description: Given name or names. Blank if not recorded, or if the person has only one name.
+        familyName:
+          type: string
+          maxLength: 255
+          description: Family name, or the whole name if the person has only one name.
+        address:
+          type: string
+          description: Address.
+        postcode:
+          type: string
+          maxLength: 20
+          description: Postcode.
+        dateOfBirth:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of birth.
+        nhsNumber:
+          type: string
+          maxLength: 20
+          description: NHS number.
+        phone:
+          type: string
+          maxLength: 30
+          description: Phone.
+        email:
+          type: string
+          maxLength: 255
+          description: Email.
+        gpName:
+          type: string
+          maxLength: 255
+          description: GP name.
+        gpPractice:
+          type: string
+          maxLength: 255
+          description: GP practice.
+        reasonForStatement:
+          type: string
+          description: Reason for statement.
+        currentHealthStatus:
+          type: string
+          description: Current health status.
+        currentDiagnoses:
+          type: string
+          description: Current diagnoses.
+        hasDiscussedWithFamily:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Has discussed with family. One of: yes, no.'
+        hasDiscussedWithClinician:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Has discussed with clinician. One of: yes, no.'
+        discussionDetails:
+          type: string
+          description: Discussion details.
+        personalValues:
+          type: string
+          description: Personal values.
+        qualityOfLifePriorities:
+          type: string
+          description: Quality of life priorities.
+        religiousBeliefs:
+          type: string
+          description: Religious beliefs.
+        spiritualNeeds:
+          type: string
+          description: Spiritual needs.
+        culturalConsiderations:
+          type: string
+          description: Cultural considerations.
+        fearsAndConcerns:
+          type: string
+          description: Fears and concerns.
+        thingsThatMatterMost:
+          type: string
+          description: Things that matter most.
+        preferredPlaceOfCare:
+          type: string
+          description: Preferred place of care.
+        preferredPlaceOfDeath:
+          type: string
+          description: Preferred place of death.
+        dailyRoutinePreferences:
+          type: string
+          description: Daily routine preferences.
+        personalCarePreferences:
+          type: string
+          description: Personal care preferences.
+        foodAndDrinkPreferences:
+          type: string
+          description: Food and drink preferences.
+        sleepPreferences:
+          type: string
+          description: Sleep preferences.
+        clothingPreferences:
+          type: string
+          description: Clothing preferences.
+        environmentPreferences:
+          type: string
+          description: Environment preferences.
+        petCareWishes:
+          type: string
+          description: Pet care wishes.
+        painManagementPreferences:
+          type: string
+          description: Pain management preferences.
+        attitudeToHospitalAdmission:
+          type: string
+          description: Attitude to hospital admission.
+        attitudeToIntensiveCare:
+          type: string
+          description: Attitude to intensive care.
+        attitudeToArtificialNutrition:
+          type: string
+          description: Attitude to artificial nutrition.
+        attitudeToArtificialHydration:
+          type: string
+          description: Attitude to artificial hydration.
+        medicationPreferences:
+          type: string
+          description: Medication preferences.
+        complementaryTherapyPreferences:
+          type: string
+          description: Complementary therapy preferences.
+        otherTreatmentWishes:
+          type: string
+          description: Other treatment wishes.
+        preferredLanguage:
+          type: string
+          maxLength: 100
+          description: Preferred language.
+        communicationAids:
+          type: string
+          description: Communication aids.
+        howToShareInformation:
+          type: string
+          description: How to share information.
+        whoToInvolveInDecisions:
+          type: string
+          description: WHO to involve in decisions.
+        informationSharingRestrictions:
+          type: string
+          description: Information sharing restrictions.
+        preferredCommunicationStyle:
+          type: string
+          description: Preferred communication style.
+        primaryContactName:
+          type: string
+          maxLength: 255
+          description: Primary contact name.
+        primaryContactRelationship:
+          type: string
+          maxLength: 100
+          description: Primary contact relationship.
+        primaryContactPhone:
+          type: string
+          maxLength: 30
+          description: Primary contact phone.
+        primaryContactEmail:
+          type: string
+          maxLength: 255
+          description: Primary contact email.
+        secondaryContactName:
+          type: string
+          maxLength: 255
+          description: Secondary contact name.
+        secondaryContactRelationship:
+          type: string
+          maxLength: 100
+          description: Secondary contact relationship.
+        secondaryContactPhone:
+          type: string
+          maxLength: 30
+          description: Secondary contact phone.
+        peopleWhoShouldVisit:
+          type: string
+          description: People WHO should visit.
+        peopleWhoShouldNotVisit:
+          type: string
+          description: People WHO should not visit.
+        supportNetworkDetails:
+          type: string
+          description: Support network details.
+        financialArrangements:
+          type: string
+          description: Financial arrangements.
+        propertyArrangements:
+          type: string
+          description: Property arrangements.
+        insuranceDetails:
+          type: string
+          description: Insurance details.
+        willLocation:
+          type: string
+          description: Will location.
+        hasLastingPowerOfAttorney:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Has lasting power of attorney. One of: yes, no.'
+        lpaDetails:
+          type: string
+          description: Lpa details.
+        funeralWishes:
+          type: string
+          description: Funeral wishes.
+        burialOrCremation:
+          type: string
+          enum:
+          - burial
+          - cremation
+          - other
+          - ''
+          description: 'Burial or cremation. One of: burial, cremation, other.'
+        otherPracticalMatters:
+          type: string
+          description: Other practical matters.
+        makerSignatureObtained:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Maker signature obtained. One of: yes, no.'
+        makerSignatureDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Maker signature date.
+        witnessName:
+          type: string
+          maxLength: 255
+          description: Witness name.
+        witnessAddress:
+          type: string
+          description: Witness address.
+        witnessSignatureObtained:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Witness signature obtained. One of: yes, no.'
+        witnessSignatureDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Witness signature date.
+        reviewDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Review date.
+        reviewNotes:
+          type: string
+          description: Review notes.
+      required:
+      - patientId
+      - status
+      - givenName
+      - familyName
+      - address
+      - postcode
+      - nhsNumber
+      - phone
+      - email
+      - gpName
+      - gpPractice
+      - reasonForStatement
+      - currentHealthStatus
+      - currentDiagnoses
+      - hasDiscussedWithFamily
+      - hasDiscussedWithClinician
+      - discussionDetails
+      - personalValues
+      - qualityOfLifePriorities
+      - religiousBeliefs
+      - spiritualNeeds
+      - culturalConsiderations
+      - fearsAndConcerns
+      - thingsThatMatterMost
+      - preferredPlaceOfCare
+      - preferredPlaceOfDeath
+      - dailyRoutinePreferences
+      - personalCarePreferences
+      - foodAndDrinkPreferences
+      - sleepPreferences
+      - clothingPreferences
+      - environmentPreferences
+      - petCareWishes
+      - painManagementPreferences
+      - attitudeToHospitalAdmission
+      - attitudeToIntensiveCare
+      - attitudeToArtificialNutrition
+      - attitudeToArtificialHydration
+      - medicationPreferences
+      - complementaryTherapyPreferences
+      - otherTreatmentWishes
+      - preferredLanguage
+      - communicationAids
+      - howToShareInformation
+      - whoToInvolveInDecisions
+      - informationSharingRestrictions
+      - preferredCommunicationStyle
+      - primaryContactName
+      - primaryContactRelationship
+      - primaryContactPhone
+      - primaryContactEmail
+      - secondaryContactName
+      - secondaryContactRelationship
+      - secondaryContactPhone
+      - peopleWhoShouldVisit
+      - peopleWhoShouldNotVisit
+      - supportNetworkDetails
+      - financialArrangements
+      - propertyArrangements
+      - insuranceDetails
+      - willLocation
+      - hasLastingPowerOfAttorney
+      - lpaDetails
+      - funeralWishes
+      - burialOrCremation
+      - otherPracticalMatters
+      - makerSignatureObtained
+      - witnessName
+      - witnessAddress
+      - witnessSignatureObtained
+      - reviewNotes
+    AssessmentPatch:
+      type: object
+      description: Partial merge-patch fields for a Assessment (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient table.
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - reviewed
+          - urgent
+          description: Lifecycle status of this row.
+        givenName:
+          type: string
+          maxLength: 255
+          description: Given name or names. Blank if not recorded, or if the person has only one name.
+        familyName:
+          type: string
+          maxLength: 255
+          description: Family name, or the whole name if the person has only one name.
+        address:
+          type: string
+          description: Address.
+        postcode:
+          type: string
+          maxLength: 20
+          description: Postcode.
+        dateOfBirth:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of birth.
+        nhsNumber:
+          type: string
+          maxLength: 20
+          description: NHS number.
+        phone:
+          type: string
+          maxLength: 30
+          description: Phone.
+        email:
+          type: string
+          maxLength: 255
+          description: Email.
+        gpName:
+          type: string
+          maxLength: 255
+          description: GP name.
+        gpPractice:
+          type: string
+          maxLength: 255
+          description: GP practice.
+        reasonForStatement:
+          type: string
+          description: Reason for statement.
+        currentHealthStatus:
+          type: string
+          description: Current health status.
+        currentDiagnoses:
+          type: string
+          description: Current diagnoses.
+        hasDiscussedWithFamily:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Has discussed with family. One of: yes, no.'
+        hasDiscussedWithClinician:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Has discussed with clinician. One of: yes, no.'
+        discussionDetails:
+          type: string
+          description: Discussion details.
+        personalValues:
+          type: string
+          description: Personal values.
+        qualityOfLifePriorities:
+          type: string
+          description: Quality of life priorities.
+        religiousBeliefs:
+          type: string
+          description: Religious beliefs.
+        spiritualNeeds:
+          type: string
+          description: Spiritual needs.
+        culturalConsiderations:
+          type: string
+          description: Cultural considerations.
+        fearsAndConcerns:
+          type: string
+          description: Fears and concerns.
+        thingsThatMatterMost:
+          type: string
+          description: Things that matter most.
+        preferredPlaceOfCare:
+          type: string
+          description: Preferred place of care.
+        preferredPlaceOfDeath:
+          type: string
+          description: Preferred place of death.
+        dailyRoutinePreferences:
+          type: string
+          description: Daily routine preferences.
+        personalCarePreferences:
+          type: string
+          description: Personal care preferences.
+        foodAndDrinkPreferences:
+          type: string
+          description: Food and drink preferences.
+        sleepPreferences:
+          type: string
+          description: Sleep preferences.
+        clothingPreferences:
+          type: string
+          description: Clothing preferences.
+        environmentPreferences:
+          type: string
+          description: Environment preferences.
+        petCareWishes:
+          type: string
+          description: Pet care wishes.
+        painManagementPreferences:
+          type: string
+          description: Pain management preferences.
+        attitudeToHospitalAdmission:
+          type: string
+          description: Attitude to hospital admission.
+        attitudeToIntensiveCare:
+          type: string
+          description: Attitude to intensive care.
+        attitudeToArtificialNutrition:
+          type: string
+          description: Attitude to artificial nutrition.
+        attitudeToArtificialHydration:
+          type: string
+          description: Attitude to artificial hydration.
+        medicationPreferences:
+          type: string
+          description: Medication preferences.
+        complementaryTherapyPreferences:
+          type: string
+          description: Complementary therapy preferences.
+        otherTreatmentWishes:
+          type: string
+          description: Other treatment wishes.
+        preferredLanguage:
+          type: string
+          maxLength: 100
+          description: Preferred language.
+        communicationAids:
+          type: string
+          description: Communication aids.
+        howToShareInformation:
+          type: string
+          description: How to share information.
+        whoToInvolveInDecisions:
+          type: string
+          description: WHO to involve in decisions.
+        informationSharingRestrictions:
+          type: string
+          description: Information sharing restrictions.
+        preferredCommunicationStyle:
+          type: string
+          description: Preferred communication style.
+        primaryContactName:
+          type: string
+          maxLength: 255
+          description: Primary contact name.
+        primaryContactRelationship:
+          type: string
+          maxLength: 100
+          description: Primary contact relationship.
+        primaryContactPhone:
+          type: string
+          maxLength: 30
+          description: Primary contact phone.
+        primaryContactEmail:
+          type: string
+          maxLength: 255
+          description: Primary contact email.
+        secondaryContactName:
+          type: string
+          maxLength: 255
+          description: Secondary contact name.
+        secondaryContactRelationship:
+          type: string
+          maxLength: 100
+          description: Secondary contact relationship.
+        secondaryContactPhone:
+          type: string
+          maxLength: 30
+          description: Secondary contact phone.
+        peopleWhoShouldVisit:
+          type: string
+          description: People WHO should visit.
+        peopleWhoShouldNotVisit:
+          type: string
+          description: People WHO should not visit.
+        supportNetworkDetails:
+          type: string
+          description: Support network details.
+        financialArrangements:
+          type: string
+          description: Financial arrangements.
+        propertyArrangements:
+          type: string
+          description: Property arrangements.
+        insuranceDetails:
+          type: string
+          description: Insurance details.
+        willLocation:
+          type: string
+          description: Will location.
+        hasLastingPowerOfAttorney:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Has lasting power of attorney. One of: yes, no.'
+        lpaDetails:
+          type: string
+          description: Lpa details.
+        funeralWishes:
+          type: string
+          description: Funeral wishes.
+        burialOrCremation:
+          type: string
+          enum:
+          - burial
+          - cremation
+          - other
+          - ''
+          description: 'Burial or cremation. One of: burial, cremation, other.'
+        otherPracticalMatters:
+          type: string
+          description: Other practical matters.
+        makerSignatureObtained:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Maker signature obtained. One of: yes, no.'
+        makerSignatureDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Maker signature date.
+        witnessName:
+          type: string
+          maxLength: 255
+          description: Witness name.
+        witnessAddress:
+          type: string
+          description: Witness address.
+        witnessSignatureObtained:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Witness signature obtained. One of: yes, no.'
+        witnessSignatureDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Witness signature date.
+        reviewDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Review date.
+        reviewNotes:
+          type: string
+          description: Review notes.
     Clinician:
       type: object
       properties:
@@ -2038,6 +2690,141 @@ components:
       - registrationBody
       - registrationNumber
       description: Clinician
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - anaesthetist
+          - surgeon
+          - preop-nurse
+          - perioperative-physician
+          - geriatrician
+          - pharmacist
+          - other
+          - ''
+          description: Clinician role.
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: Clinician registration body.
+        registrationNumber:
+          type: string
+          description: Clinician registration number.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - anaesthetist
+          - surgeon
+          - preop-nurse
+          - perioperative-physician
+          - geriatrician
+          - pharmacist
+          - other
+          - ''
+          description: Clinician role.
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: Clinician registration body.
+        registrationNumber:
+          type: string
+          description: Clinician registration number.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
     Grade:
       type: object
       properties:
@@ -2087,6 +2874,70 @@ components:
       - gradedAt
       description: Computed completeness grading result for the advance statement about care. One-to-one
         child of assessment.
+    GradeCreate:
+      type: object
+      description: Writable fields to create or replace a Grade (server-managed id, created_at, and updated_at
+        omitted).
+      properties:
+        assessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        completenessLevel:
+          type: string
+          enum:
+          - incomplete
+          - partial
+          - complete
+          - verified
+          description: 'Overall completeness classification: incomplete, partial, complete, or verified.'
+        sectionsCompleted:
+          type: integer
+          format: int32
+          description: Number of sections that have been adequately completed.
+        totalSections:
+          type: integer
+          format: int32
+          description: Total number of sections in the advance statement.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the completeness grading was computed.
+      required:
+      - assessmentId
+      - completenessLevel
+      - sectionsCompleted
+      - totalSections
+      - gradedAt
+    GradePatch:
+      type: object
+      description: Partial merge-patch fields for a Grade (omitted fields keep their stored values; explicit
+        null clears nullable fields).
+      properties:
+        assessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        completenessLevel:
+          type: string
+          enum:
+          - incomplete
+          - partial
+          - complete
+          - verified
+          description: 'Overall completeness classification: incomplete, partial, complete, or verified.'
+        sectionsCompleted:
+          type: integer
+          format: int32
+          description: Number of sections that have been adequately completed.
+        totalSections:
+          type: integer
+          format: int32
+          description: Total number of sections in the advance statement.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the completeness grading was computed.
     GradingAdditionalFlag:
       type: object
       properties:
@@ -2134,6 +2985,66 @@ components:
       - priority
       description: Additional flags detected during advance statement completeness grading (e.g. missing
         contacts, unsigned statement, outdated review date).
+    GradingAdditionalFlagCreate:
+      type: object
+      description: Writable fields to create or replace a GradingAdditionalFlag (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        gradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grading result.
+        flagId:
+          type: string
+          maxLength: 30
+          description: Identifier of the flag (e.g. FLAG-SIG-001, FLAG-REV-001).
+        category:
+          type: string
+          maxLength: 100
+          description: Category of the flag (e.g. Signature Missing, Review Overdue, Contact Incomplete).
+        message:
+          type: string
+          description: Human-readable description of the flagged issue.
+        priority:
+          type: string
+          enum:
+          - high
+          - medium
+          - low
+          description: 'Priority level: high, medium, or low.'
+      required:
+      - gradeId
+      - flagId
+      - category
+      - message
+      - priority
+    GradingAdditionalFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a GradingAdditionalFlag (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        gradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grading result.
+        flagId:
+          type: string
+          maxLength: 30
+          description: Identifier of the flag (e.g. FLAG-SIG-001, FLAG-REV-001).
+        category:
+          type: string
+          maxLength: 100
+          description: Category of the flag (e.g. Signature Missing, Review Overdue, Contact Incomplete).
+        message:
+          type: string
+          description: Human-readable description of the flagged issue.
+        priority:
+          type: string
+          enum:
+          - high
+          - medium
+          - low
+          description: 'Priority level: high, medium, or low.'
     GradingFiredRule:
       type: object
       properties:
@@ -2181,6 +3092,68 @@ components:
       - description
       - completenessLevel
       description: Individual completeness rules that evaluated to true during advance statement grading.
+    GradingFiredRuleCreate:
+      type: object
+      description: Writable fields to create or replace a GradingFiredRule (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        gradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grading result.
+        ruleId:
+          type: string
+          maxLength: 20
+          description: Identifier of the rule that fired (e.g. CMP-001, VAL-002).
+        category:
+          type: string
+          maxLength: 100
+          description: Category of the rule (e.g. Personal Information, Values, Care Preferences, Signatures).
+        description:
+          type: string
+          description: Human-readable description of the rule condition.
+        completenessLevel:
+          type: string
+          enum:
+          - complete
+          - partial
+          - incomplete
+          - ''
+          description: 'Completeness level contributed by this rule: complete, partial, or incomplete.'
+      required:
+      - gradeId
+      - ruleId
+      - category
+      - description
+      - completenessLevel
+    GradingFiredRulePatch:
+      type: object
+      description: Partial merge-patch fields for a GradingFiredRule (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        gradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grading result.
+        ruleId:
+          type: string
+          maxLength: 20
+          description: Identifier of the rule that fired (e.g. CMP-001, VAL-002).
+        category:
+          type: string
+          maxLength: 100
+          description: Category of the rule (e.g. Personal Information, Values, Care Preferences, Signatures).
+        description:
+          type: string
+          description: Human-readable description of the rule condition.
+        completenessLevel:
+          type: string
+          enum:
+          - complete
+          - partial
+          - incomplete
+          - ''
+          description: 'Completeness level contributed by this rule: complete, partial, or incomplete.'
     Patient:
       type: object
       properties:
@@ -2284,6 +3257,182 @@ components:
       - familyName
       - birthDate
       description: Patient
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        givenName:
+          type: string
+          maxLength: 255
+          description: Given name or names. Blank if not recorded, or if the person has only one name.
+        familyName:
+          type: string
+          maxLength: 255
+          description: Family name, or the whole name if the person has only one name.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        waistAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio
+            (WHR).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating waist-height ratio (WHR).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight as kg.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement.
+        waistHeightRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist-height ratio (WHR) measurement.
+        vo2Max:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: VO2 max measurement.
+      required:
+      - givenName
+      - familyName
+      - birthDate
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        givenName:
+          type: string
+          maxLength: 255
+          description: Given name or names. Blank if not recorded, or if the person has only one name.
+        familyName:
+          type: string
+          maxLength: 255
+          description: Family name, or the whole name if the person has only one name.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        waistAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio
+            (WHR).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating waist-height ratio (WHR).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight as kg.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement.
+        waistHeightRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist-height ratio (WHR) measurement.
+        vo2Max:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: VO2 max measurement.
     Problem:
       type: object
       description: RFC 9457 problem details

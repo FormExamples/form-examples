@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedStatesMarriageLicenseApplication"
+              $ref: "#/components/schemas/UnitedStatesMarriageLicenseApplicationCreate"
       responses:
         "200":
           description: The newly created UnitedStatesMarriageLicenseApplication
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedStatesMarriageLicenseApplication"
+              $ref: "#/components/schemas/UnitedStatesMarriageLicenseApplicationPatch"
       responses:
         "200":
           description: The updated UnitedStatesMarriageLicenseApplication
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedStatesMarriageLicenseApplication"
+              $ref: "#/components/schemas/UnitedStatesMarriageLicenseApplicationCreate"
       responses:
         "200":
           description: The updated UnitedStatesMarriageLicenseApplication
@@ -578,3 +578,510 @@ components:
         - officiant_authorized
         - clerk_note
       description: One United States marriage license application, covering the issuing jurisdiction, both applicants, eligibility, the ceremony, and the certified marriage certificate. Documentation support, not legal advice.
+    UnitedStatesMarriageLicenseApplicationCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedStatesMarriageLicenseApplication (server-managed id, created_at, and updated_at omitted).
+      properties:
+        first_applicant_id:
+          type: string
+          format: uuid
+          description: Foreign key to the first applicant.
+        second_applicant_id:
+          type: string
+          format: uuid
+          description: Foreign key to the second applicant.
+        county_clerk_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the issuing county clerk office, if known.
+        state:
+          type: string
+          maxLength: 2
+          description: Two-letter USPS code of the issuing state; selects the state rule table in the engine.
+        county:
+          type: string
+          description: County (or issuing clerk jurisdiction) where the application is made.
+        application_date:
+          type: [string, 'null']
+          format: date
+          description: Date the application is made to the clerk.
+        license_type:
+          type: string
+          enum:
+            - standard
+            - confidential
+            - ""
+          description: "License type: standard (public) or confidential (for example California)."
+        first_applicant_name:
+          type: string
+          description: Full legal name of the first applicant as it will appear on the license.
+        first_applicant_sex:
+          type: string
+          enum:
+            - female
+            - male
+            - nonbinary
+            - unknown
+            - ""
+          description: "Sex or gender recorded for the first applicant: female, male, nonbinary, or unknown. Informational only; it never affects eligibility (Obergefell v. Hodges)."
+        first_applicant_date_of_birth:
+          type: [string, 'null']
+          format: date
+          description: Date of birth of the first applicant.
+        first_applicant_place_of_birth:
+          type: string
+          description: City, state, and country of birth of the first applicant.
+        first_applicant_residence_state:
+          type: string
+          maxLength: 2
+          description: Two-letter state or territory of residence of the first applicant.
+        first_applicant_id_presented:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the first applicant presented acceptable government photo identification (yes/no).
+        first_applicant_ssn_status:
+          type: string
+          enum:
+            - provided
+            - none-issued
+            - declined
+            - ""
+          description: "Social Security number status of the first applicant: provided, none-issued, or declined. Never stores the number itself."
+        first_applicant_marital_status:
+          type: string
+          enum:
+            - never-married
+            - divorced
+            - widowed
+            - annulled
+            - currently-married
+            - ""
+          description: "Marital status of the first applicant before this marriage: never-married, divorced, widowed, annulled, or currently-married."
+        first_applicant_prior_marriage_ended_date:
+          type: [string, 'null']
+          format: date
+          description: Date the first applicant's most recent prior marriage ended by divorce, death, or annulment.
+        second_applicant_name:
+          type: string
+          description: Full legal name of the second applicant as it will appear on the license.
+        second_applicant_sex:
+          type: string
+          enum:
+            - female
+            - male
+            - nonbinary
+            - unknown
+            - ""
+          description: "Sex or gender recorded for the second applicant: female, male, nonbinary, or unknown. Informational only; it never affects eligibility (Obergefell v. Hodges)."
+        second_applicant_date_of_birth:
+          type: [string, 'null']
+          format: date
+          description: Date of birth of the second applicant.
+        second_applicant_place_of_birth:
+          type: string
+          description: City, state, and country of birth of the second applicant.
+        second_applicant_residence_state:
+          type: string
+          maxLength: 2
+          description: Two-letter state or territory of residence of the second applicant.
+        second_applicant_id_presented:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the second applicant presented acceptable government photo identification (yes/no).
+        second_applicant_ssn_status:
+          type: string
+          enum:
+            - provided
+            - none-issued
+            - declined
+            - ""
+          description: "Social Security number status of the second applicant: provided, none-issued, or declined. Never stores the number itself."
+        second_applicant_marital_status:
+          type: string
+          enum:
+            - never-married
+            - divorced
+            - widowed
+            - annulled
+            - currently-married
+            - ""
+          description: "Marital status of the second applicant before this marriage: never-married, divorced, widowed, annulled, or currently-married."
+        second_applicant_prior_marriage_ended_date:
+          type: [string, 'null']
+          format: date
+          description: Date the second applicant's most recent prior marriage ended by divorce, death, or annulment.
+        relationship_between_applicants:
+          type: string
+          enum:
+            - not-related
+            - related-prohibited
+            - ""
+          description: "Whether the applicants are related within a degree the state prohibits: not-related or related-prohibited."
+        minor_consent:
+          type: string
+          enum:
+            - not-applicable
+            - parental-consent
+            - court-order
+            - none
+            - ""
+          description: "Consent for an applicant under 18: not-applicable, parental-consent, court-order, or none."
+        active_duty_military:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether either applicant is on active military duty (a waiting-period waiver in some states and the basis for proxy marriage).
+        appear_in_person:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether both applicants will appear in person before the clerk (yes/no).
+        proxy_requested:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether a proxy marriage is requested because one applicant cannot attend (yes/no).
+        premarital_course_completed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the couple completed a state-approved premarital education course (yes/no); waives the waiting period and reduces the fee in some states.
+        blood_test_evidence:
+          type: string
+          enum:
+            - provided
+            - not-required
+            - not-provided
+            - ""
+          description: "Premarital blood-test evidence: provided, not-required, or not-provided. No US state currently requires a test."
+        fee_paid_usd:
+          type: [number, 'null']
+          format: double
+          description: License fee paid, in US dollars; null when not yet paid.
+        license_issued_date:
+          type: [string, 'null']
+          format: date
+          description: Date the clerk issued the license; the waiting period and validity period run from here.
+        ceremony_date:
+          type: [string, 'null']
+          format: date
+          description: Date of the marriage ceremony.
+        officiant_type:
+          type: string
+          enum:
+            - clergy
+            - judge
+            - clerk
+            - notary
+            - self-uniting
+            - other
+            - ""
+          description: "Who solemnizes the marriage: clergy, judge, clerk, notary, self-uniting, or other."
+        officiant_name:
+          type: string
+          description: Name of the person who solemnized the marriage.
+        officiant_authorized:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the officiant is authorized to solemnize marriages in the state (yes/no).
+        witness_count:
+          type: [integer, 'null']
+          format: int32
+          description: Number of witnesses present at the ceremony; null when unanswered.
+        license_returned_date:
+          type: [string, 'null']
+          format: date
+          description: Date the signed license was returned to the clerk for recording; starts the certified marriage certificate.
+        certified_copies_requested:
+          type: [integer, 'null']
+          format: int32
+          description: Number of certified copies of the marriage certificate requested; null when unanswered.
+        clerk_note:
+          type: string
+          description: Free-text note from the applicants or the clerk.
+      required:
+        - first_applicant_id
+        - second_applicant_id
+        - state
+        - county
+        - license_type
+        - first_applicant_name
+        - first_applicant_sex
+        - first_applicant_place_of_birth
+        - first_applicant_residence_state
+        - first_applicant_id_presented
+        - first_applicant_ssn_status
+        - first_applicant_marital_status
+        - second_applicant_name
+        - second_applicant_sex
+        - second_applicant_place_of_birth
+        - second_applicant_residence_state
+        - second_applicant_id_presented
+        - second_applicant_ssn_status
+        - second_applicant_marital_status
+        - relationship_between_applicants
+        - minor_consent
+        - active_duty_military
+        - appear_in_person
+        - proxy_requested
+        - premarital_course_completed
+        - blood_test_evidence
+        - officiant_type
+        - officiant_name
+        - officiant_authorized
+        - clerk_note
+    UnitedStatesMarriageLicenseApplicationPatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedStatesMarriageLicenseApplication (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        first_applicant_id:
+          type: string
+          format: uuid
+          description: Foreign key to the first applicant.
+        second_applicant_id:
+          type: string
+          format: uuid
+          description: Foreign key to the second applicant.
+        county_clerk_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the issuing county clerk office, if known.
+        state:
+          type: string
+          maxLength: 2
+          description: Two-letter USPS code of the issuing state; selects the state rule table in the engine.
+        county:
+          type: string
+          description: County (or issuing clerk jurisdiction) where the application is made.
+        application_date:
+          type: [string, 'null']
+          format: date
+          description: Date the application is made to the clerk.
+        license_type:
+          type: string
+          enum:
+            - standard
+            - confidential
+            - ""
+          description: "License type: standard (public) or confidential (for example California)."
+        first_applicant_name:
+          type: string
+          description: Full legal name of the first applicant as it will appear on the license.
+        first_applicant_sex:
+          type: string
+          enum:
+            - female
+            - male
+            - nonbinary
+            - unknown
+            - ""
+          description: "Sex or gender recorded for the first applicant: female, male, nonbinary, or unknown. Informational only; it never affects eligibility (Obergefell v. Hodges)."
+        first_applicant_date_of_birth:
+          type: [string, 'null']
+          format: date
+          description: Date of birth of the first applicant.
+        first_applicant_place_of_birth:
+          type: string
+          description: City, state, and country of birth of the first applicant.
+        first_applicant_residence_state:
+          type: string
+          maxLength: 2
+          description: Two-letter state or territory of residence of the first applicant.
+        first_applicant_id_presented:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the first applicant presented acceptable government photo identification (yes/no).
+        first_applicant_ssn_status:
+          type: string
+          enum:
+            - provided
+            - none-issued
+            - declined
+            - ""
+          description: "Social Security number status of the first applicant: provided, none-issued, or declined. Never stores the number itself."
+        first_applicant_marital_status:
+          type: string
+          enum:
+            - never-married
+            - divorced
+            - widowed
+            - annulled
+            - currently-married
+            - ""
+          description: "Marital status of the first applicant before this marriage: never-married, divorced, widowed, annulled, or currently-married."
+        first_applicant_prior_marriage_ended_date:
+          type: [string, 'null']
+          format: date
+          description: Date the first applicant's most recent prior marriage ended by divorce, death, or annulment.
+        second_applicant_name:
+          type: string
+          description: Full legal name of the second applicant as it will appear on the license.
+        second_applicant_sex:
+          type: string
+          enum:
+            - female
+            - male
+            - nonbinary
+            - unknown
+            - ""
+          description: "Sex or gender recorded for the second applicant: female, male, nonbinary, or unknown. Informational only; it never affects eligibility (Obergefell v. Hodges)."
+        second_applicant_date_of_birth:
+          type: [string, 'null']
+          format: date
+          description: Date of birth of the second applicant.
+        second_applicant_place_of_birth:
+          type: string
+          description: City, state, and country of birth of the second applicant.
+        second_applicant_residence_state:
+          type: string
+          maxLength: 2
+          description: Two-letter state or territory of residence of the second applicant.
+        second_applicant_id_presented:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the second applicant presented acceptable government photo identification (yes/no).
+        second_applicant_ssn_status:
+          type: string
+          enum:
+            - provided
+            - none-issued
+            - declined
+            - ""
+          description: "Social Security number status of the second applicant: provided, none-issued, or declined. Never stores the number itself."
+        second_applicant_marital_status:
+          type: string
+          enum:
+            - never-married
+            - divorced
+            - widowed
+            - annulled
+            - currently-married
+            - ""
+          description: "Marital status of the second applicant before this marriage: never-married, divorced, widowed, annulled, or currently-married."
+        second_applicant_prior_marriage_ended_date:
+          type: [string, 'null']
+          format: date
+          description: Date the second applicant's most recent prior marriage ended by divorce, death, or annulment.
+        relationship_between_applicants:
+          type: string
+          enum:
+            - not-related
+            - related-prohibited
+            - ""
+          description: "Whether the applicants are related within a degree the state prohibits: not-related or related-prohibited."
+        minor_consent:
+          type: string
+          enum:
+            - not-applicable
+            - parental-consent
+            - court-order
+            - none
+            - ""
+          description: "Consent for an applicant under 18: not-applicable, parental-consent, court-order, or none."
+        active_duty_military:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether either applicant is on active military duty (a waiting-period waiver in some states and the basis for proxy marriage).
+        appear_in_person:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether both applicants will appear in person before the clerk (yes/no).
+        proxy_requested:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether a proxy marriage is requested because one applicant cannot attend (yes/no).
+        premarital_course_completed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the couple completed a state-approved premarital education course (yes/no); waives the waiting period and reduces the fee in some states.
+        blood_test_evidence:
+          type: string
+          enum:
+            - provided
+            - not-required
+            - not-provided
+            - ""
+          description: "Premarital blood-test evidence: provided, not-required, or not-provided. No US state currently requires a test."
+        fee_paid_usd:
+          type: [number, 'null']
+          format: double
+          description: License fee paid, in US dollars; null when not yet paid.
+        license_issued_date:
+          type: [string, 'null']
+          format: date
+          description: Date the clerk issued the license; the waiting period and validity period run from here.
+        ceremony_date:
+          type: [string, 'null']
+          format: date
+          description: Date of the marriage ceremony.
+        officiant_type:
+          type: string
+          enum:
+            - clergy
+            - judge
+            - clerk
+            - notary
+            - self-uniting
+            - other
+            - ""
+          description: "Who solemnizes the marriage: clergy, judge, clerk, notary, self-uniting, or other."
+        officiant_name:
+          type: string
+          description: Name of the person who solemnized the marriage.
+        officiant_authorized:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the officiant is authorized to solemnize marriages in the state (yes/no).
+        witness_count:
+          type: [integer, 'null']
+          format: int32
+          description: Number of witnesses present at the ceremony; null when unanswered.
+        license_returned_date:
+          type: [string, 'null']
+          format: date
+          description: Date the signed license was returned to the clerk for recording; starts the certified marriage certificate.
+        certified_copies_requested:
+          type: [integer, 'null']
+          format: int32
+          description: Number of certified copies of the marriage certificate requested; null when unanswered.
+        clerk_note:
+          type: string
+          description: Free-text note from the applicants or the clerk.

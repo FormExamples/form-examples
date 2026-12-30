@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/TeamMember"
+              $ref: "#/components/schemas/TeamMemberCreate"
       responses:
         "200":
           description: The newly created TeamMember
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/TeamMember"
+              $ref: "#/components/schemas/TeamMemberPatch"
       responses:
         "200":
           description: The updated TeamMember
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/TeamMember"
+              $ref: "#/components/schemas/TeamMemberCreate"
       responses:
         "200":
           description: The updated TeamMember
@@ -357,3 +357,93 @@ components:
         - introduced_during_time_out
         - notes
       description: Operating-team roster row captured during the Time Out introductions step. Each row represents one team member present in the operating room for a given case.
+    TeamMemberCreate:
+      type: object
+      description: Writable fields to create or replace a TeamMember (server-managed id, created_at, and updated_at omitted).
+      properties:
+        checklist_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent who_surgical_safety_checklist row.
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Optional foreign key to the clinician table for known staff.
+        name:
+          type: string
+          maxLength: 255
+          description: Team member name as introduced during the Time Out.
+        role:
+          type: string
+          enum:
+            - surgeon
+            - assistant-surgeon
+            - anaesthetist
+            - circulating-nurse
+            - scrub-nurse
+            - anaesthetic-assistant
+            - perfusionist
+            - technician
+            - observer
+            - other
+            - ""
+          description: "Operating-room role. One of: surgeon, assistant-surgeon, anaesthetist, circulating-nurse, scrub-nurse, anaesthetic-assistant, perfusionist, technician, observer, other."
+        introduced_during_time_out:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether this team member was introduced during the Time Out (yes/no).
+        notes:
+          type: string
+          maxLength: 255
+          description: Free-text notes (e.g., trainee, visiting consultant, observer institution).
+      required:
+        - checklist_id
+        - name
+        - role
+        - introduced_during_time_out
+        - notes
+    TeamMemberPatch:
+      type: object
+      description: Partial merge-patch fields for a TeamMember (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        checklist_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent who_surgical_safety_checklist row.
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Optional foreign key to the clinician table for known staff.
+        name:
+          type: string
+          maxLength: 255
+          description: Team member name as introduced during the Time Out.
+        role:
+          type: string
+          enum:
+            - surgeon
+            - assistant-surgeon
+            - anaesthetist
+            - circulating-nurse
+            - scrub-nurse
+            - anaesthetic-assistant
+            - perfusionist
+            - technician
+            - observer
+            - other
+            - ""
+          description: "Operating-room role. One of: surgeon, assistant-surgeon, anaesthetist, circulating-nurse, scrub-nurse, anaesthetic-assistant, perfusionist, technician, observer, other."
+        introduced_during_time_out:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether this team member was introduced during the Time Out (yes/no).
+        notes:
+          type: string
+          maxLength: 255
+          description: Free-text notes (e.g., trainee, visiting consultant, observer institution).

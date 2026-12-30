@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CtScanTestRequestGradeFlag"
+              $ref: "#/components/schemas/CtScanTestRequestGradeFlagCreate"
       responses:
         "200":
           description: The newly created CtScanTestRequestGradeFlag
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CtScanTestRequestGradeFlag"
+              $ref: "#/components/schemas/CtScanTestRequestGradeFlagPatch"
       responses:
         "200":
           description: The updated CtScanTestRequestGradeFlag
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CtScanTestRequestGradeFlag"
+              $ref: "#/components/schemas/CtScanTestRequestGradeFlagCreate"
       responses:
         "200":
           description: The updated CtScanTestRequestGradeFlag
@@ -359,3 +359,96 @@ components:
         - description
         - suggested_action
       description: Safety-critical flags that fire independently of the four axes, with priority and a suggested action for the imaging team.
+    CtScanTestRequestGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a CtScanTestRequestGradeFlag (server-managed id, created_at, and updated_at omitted).
+      properties:
+        ct_scan_test_request_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flag_id:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-CONTRAST-ALLERGY-001).
+        category:
+          type: string
+          enum:
+            - pregnancy
+            - contrast-allergy
+            - renal-impairment
+            - metformin-contrast
+            - high-radiation-dose
+            - unjustified-exposure
+            - missing-indication
+            - missing-clinical-question
+            - missing-egfr
+            - other
+            - ""
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Priority: low, medium, high."
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: "Suggested clinical action (e.g. \"obtain eGFR before contrast administration\")."
+      required:
+        - ct_scan_test_request_grade_id
+        - flag_id
+        - category
+        - priority
+        - description
+        - suggested_action
+    CtScanTestRequestGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a CtScanTestRequestGradeFlag (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        ct_scan_test_request_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flag_id:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-CONTRAST-ALLERGY-001).
+        category:
+          type: string
+          enum:
+            - pregnancy
+            - contrast-allergy
+            - renal-impairment
+            - metformin-contrast
+            - high-radiation-dose
+            - unjustified-exposure
+            - missing-indication
+            - missing-clinical-question
+            - missing-egfr
+            - other
+            - ""
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Priority: low, medium, high."
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: "Suggested clinical action (e.g. \"obtain eGFR before contrast administration\")."

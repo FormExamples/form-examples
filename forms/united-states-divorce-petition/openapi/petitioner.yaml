@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Petitioner"
+              $ref: "#/components/schemas/PetitionerCreate"
       responses:
         "200":
           description: The newly created Petitioner
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Petitioner"
+              $ref: "#/components/schemas/PetitionerPatch"
       responses:
         "200":
           description: The updated Petitioner
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Petitioner"
+              $ref: "#/components/schemas/PetitionerCreate"
       responses:
         "200":
           description: The updated Petitioner
@@ -339,3 +339,61 @@ components:
         - updated_at
         - name
       description: "Petitioner: the spouse who files the petition for dissolution of marriage."
+    PetitionerCreate:
+      type: object
+      description: Writable fields to create or replace a Petitioner (server-managed id, created_at, and updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full legal name of the petitioner.
+        birth_date:
+          type: [string, 'null']
+          format: date
+          description: Date of birth of the petitioner.
+        email:
+          type: [string, 'null']
+          description: Email address.
+        phone:
+          type: [string, 'null']
+          description: Phone number.
+        postal_address_as_full_text:
+          type: [string, 'null']
+          description: Postal address as a single text block.
+        state_as_usps_code:
+          type: [string, 'null']
+          maxLength: 2
+          description: Two-letter USPS code of the petitioner's state of residence.
+        postcode:
+          type: [string, 'null']
+          description: ZIP code.
+      required:
+        - name
+    PetitionerPatch:
+      type: object
+      description: Partial merge-patch fields for a Petitioner (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full legal name of the petitioner.
+        birth_date:
+          type: [string, 'null']
+          format: date
+          description: Date of birth of the petitioner.
+        email:
+          type: [string, 'null']
+          description: Email address.
+        phone:
+          type: [string, 'null']
+          description: Phone number.
+        postal_address_as_full_text:
+          type: [string, 'null']
+          description: Postal address as a single text block.
+        state_as_usps_code:
+          type: [string, 'null']
+          maxLength: 2
+          description: Two-letter USPS code of the petitioner's state of residence.
+        postcode:
+          type: [string, 'null']
+          description: ZIP code.

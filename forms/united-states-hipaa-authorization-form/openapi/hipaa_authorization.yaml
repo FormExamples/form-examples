@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/HipaaAuthorization"
+              $ref: "#/components/schemas/HipaaAuthorizationCreate"
       responses:
         "200":
           description: The newly created HipaaAuthorization
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/HipaaAuthorization"
+              $ref: "#/components/schemas/HipaaAuthorizationPatch"
       responses:
         "200":
           description: The updated HipaaAuthorization
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/HipaaAuthorization"
+              $ref: "#/components/schemas/HipaaAuthorizationCreate"
       responses:
         "200":
           description: The updated HipaaAuthorization
@@ -353,3 +353,86 @@ components:
         - state_template
         - revocation_method
       description: Parent entity for a single HIPAA authorization document. Every other section table is a one-to-one or one-to-many child.
+    HipaaAuthorizationCreate:
+      type: object
+      description: Writable fields to create or replace a HipaaAuthorization (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient who is authorising the disclosure.
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - valid
+            - invalid
+            - expired
+            - revoked
+          description: "Lifecycle status: draft, submitted, valid, invalid, expired, or revoked."
+        state_template:
+          type: string
+          enum:
+            - ""
+            - tn-hs-2557
+            - pa-hs-1549
+            - hhs-ocr-sample
+            - custom
+          description: Source state template the authorization was generated from. Empty when not derived from a known template.
+        revoked_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp when the patient revoked the authorization (NULL if not revoked).
+        revocation_method:
+          type: string
+          enum:
+            - ""
+            - written
+            - electronic
+            - in-person
+          description: "Method of revocation: written, electronic, in-person, or empty if not revoked."
+      required:
+        - patient_id
+        - status
+        - state_template
+        - revocation_method
+    HipaaAuthorizationPatch:
+      type: object
+      description: Partial merge-patch fields for a HipaaAuthorization (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient who is authorising the disclosure.
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - valid
+            - invalid
+            - expired
+            - revoked
+          description: "Lifecycle status: draft, submitted, valid, invalid, expired, or revoked."
+        state_template:
+          type: string
+          enum:
+            - ""
+            - tn-hs-2557
+            - pa-hs-1549
+            - hhs-ocr-sample
+            - custom
+          description: Source state template the authorization was generated from. Empty when not derived from a known template.
+        revoked_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp when the patient revoked the authorization (NULL if not revoked).
+        revocation_method:
+          type: string
+          enum:
+            - ""
+            - written
+            - electronic
+            - in-person
+          description: "Method of revocation: written, electronic, in-person, or empty if not revoked."

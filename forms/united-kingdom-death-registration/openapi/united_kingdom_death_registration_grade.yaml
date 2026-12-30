@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedKingdomDeathRegistrationGrade"
+              $ref: "#/components/schemas/UnitedKingdomDeathRegistrationGradeCreate"
       responses:
         "200":
           description: The newly created UnitedKingdomDeathRegistrationGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedKingdomDeathRegistrationGrade"
+              $ref: "#/components/schemas/UnitedKingdomDeathRegistrationGradePatch"
       responses:
         "200":
           description: The updated UnitedKingdomDeathRegistrationGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedKingdomDeathRegistrationGrade"
+              $ref: "#/components/schemas/UnitedKingdomDeathRegistrationGradeCreate"
       responses:
         "200":
           description: The updated UnitedKingdomDeathRegistrationGrade
@@ -359,3 +359,97 @@ components:
         - informant_qualified
         - graded_at
       description: "Computed completeness classification for a death registration: registration class, 5-day deadline status, days since medical examiner confirmation, and whether the informant is qualified."
+    UnitedKingdomDeathRegistrationGradeCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedKingdomDeathRegistrationGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        united_kingdom_death_registration_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent registration (unique, 1:1).
+        registration_class:
+          type: string
+          enum:
+            - ready-to-register
+            - incomplete
+            - referred-to-coroner-pending
+            - registered
+            - ""
+          description: Registration class; referred-to-coroner-pending takes precedence, then incomplete, then registered, else ready-to-register.
+        deadline_status:
+          type: string
+          enum:
+            - not-started
+            - paused-coroner
+            - on-track
+            - due-soon
+            - overdue
+            - registered
+            - registered-late
+            - ""
+          description: Status of the 5-day registration deadline counted from medical examiner confirmation.
+        days_since_confirmation:
+          type: [integer, 'null']
+          format: int32
+          description: Whole days from medical examiner confirmation to the registration date, or to the assessment date while unregistered; null when unconfirmed.
+        informant_qualified:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the informant is a qualified informant under section 16 of the 1953 Act.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.
+      required:
+        - united_kingdom_death_registration_id
+        - registration_class
+        - deadline_status
+        - informant_qualified
+        - graded_at
+    UnitedKingdomDeathRegistrationGradePatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedKingdomDeathRegistrationGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        united_kingdom_death_registration_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent registration (unique, 1:1).
+        registration_class:
+          type: string
+          enum:
+            - ready-to-register
+            - incomplete
+            - referred-to-coroner-pending
+            - registered
+            - ""
+          description: Registration class; referred-to-coroner-pending takes precedence, then incomplete, then registered, else ready-to-register.
+        deadline_status:
+          type: string
+          enum:
+            - not-started
+            - paused-coroner
+            - on-track
+            - due-soon
+            - overdue
+            - registered
+            - registered-late
+            - ""
+          description: Status of the 5-day registration deadline counted from medical examiner confirmation.
+        days_since_confirmation:
+          type: [integer, 'null']
+          format: int32
+          description: Whole days from medical examiner confirmation to the registration date, or to the assessment date while unregistered; null when unconfirmed.
+        informant_qualified:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the informant is a qualified informant under section 16 of the 1953 Act.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.

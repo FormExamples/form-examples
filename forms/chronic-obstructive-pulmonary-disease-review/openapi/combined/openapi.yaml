@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ChronicObstructivePulmonaryDiseaseReviewGradeFlag'
+              $ref: '#/components/schemas/ChronicObstructivePulmonaryDiseaseReviewGradeFlagCreate'
       responses:
         '200':
           description: The newly created ChronicObstructivePulmonaryDiseaseReviewGradeFlag
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ChronicObstructivePulmonaryDiseaseReviewGradeFlag'
+              $ref: '#/components/schemas/ChronicObstructivePulmonaryDiseaseReviewGradeFlagPatch'
       responses:
         '200':
           description: The updated ChronicObstructivePulmonaryDiseaseReviewGradeFlag
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ChronicObstructivePulmonaryDiseaseReviewGradeFlag'
+              $ref: '#/components/schemas/ChronicObstructivePulmonaryDiseaseReviewGradeFlagCreate'
       responses:
         '200':
           description: The updated ChronicObstructivePulmonaryDiseaseReviewGradeFlag
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ChronicObstructivePulmonaryDiseaseReviewGradeRule'
+              $ref: '#/components/schemas/ChronicObstructivePulmonaryDiseaseReviewGradeRuleCreate'
       responses:
         '200':
           description: The newly created ChronicObstructivePulmonaryDiseaseReviewGradeRule
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ChronicObstructivePulmonaryDiseaseReviewGradeRule'
+              $ref: '#/components/schemas/ChronicObstructivePulmonaryDiseaseReviewGradeRulePatch'
       responses:
         '200':
           description: The updated ChronicObstructivePulmonaryDiseaseReviewGradeRule
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ChronicObstructivePulmonaryDiseaseReviewGradeRule'
+              $ref: '#/components/schemas/ChronicObstructivePulmonaryDiseaseReviewGradeRuleCreate'
       responses:
         '200':
           description: The updated ChronicObstructivePulmonaryDiseaseReviewGradeRule
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ChronicObstructivePulmonaryDiseaseReviewGrade'
+              $ref: '#/components/schemas/ChronicObstructivePulmonaryDiseaseReviewGradeCreate'
       responses:
         '200':
           description: The newly created ChronicObstructivePulmonaryDiseaseReviewGrade
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ChronicObstructivePulmonaryDiseaseReviewGrade'
+              $ref: '#/components/schemas/ChronicObstructivePulmonaryDiseaseReviewGradePatch'
       responses:
         '200':
           description: The updated ChronicObstructivePulmonaryDiseaseReviewGrade
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ChronicObstructivePulmonaryDiseaseReviewGrade'
+              $ref: '#/components/schemas/ChronicObstructivePulmonaryDiseaseReviewGradeCreate'
       responses:
         '200':
           description: The updated ChronicObstructivePulmonaryDiseaseReviewGrade
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ChronicObstructivePulmonaryDiseaseReview'
+              $ref: '#/components/schemas/ChronicObstructivePulmonaryDiseaseReviewCreate'
       responses:
         '200':
           description: The newly created ChronicObstructivePulmonaryDiseaseReview
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ChronicObstructivePulmonaryDiseaseReview'
+              $ref: '#/components/schemas/ChronicObstructivePulmonaryDiseaseReviewPatch'
       responses:
         '200':
           description: The updated ChronicObstructivePulmonaryDiseaseReview
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ChronicObstructivePulmonaryDiseaseReview'
+              $ref: '#/components/schemas/ChronicObstructivePulmonaryDiseaseReviewCreate'
       responses:
         '200':
           description: The updated ChronicObstructivePulmonaryDiseaseReview
@@ -1113,7 +1113,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -1197,7 +1197,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -1244,7 +1244,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -1900,6 +1900,309 @@ components:
         adherence, vaccinations, pulmonary rehabilitation, oxygen, comorbidities, and self-management
         plan. The computed GOLD airflow grade, ABE group, review-completeness grade, fired rules, and
         flags live in child tables.'
+    ChronicObstructivePulmonaryDiseaseReviewCreate:
+      type: object
+      description: Writable fields to create or replace a ChronicObstructivePulmonaryDiseaseReview (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient this review documents (restrict delete).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the reviewing clinician (restrict delete); optional.
+        clinicianName:
+          type: string
+          description: Name of the reviewing clinician as recorded on the review.
+        clinicianRole:
+          type: string
+          enum:
+          - gp
+          - practice-nurse
+          - respiratory-nurse
+          - pharmacist
+          - other
+          - ''
+          description: 'Reviewing clinician role: gp, practice-nurse, respiratory-nurse, pharmacist, or
+            other.'
+        reviewedAt:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the annual review was conducted.
+        reviewType:
+          type: string
+          enum:
+          - routine-annual
+          - post-exacerbation
+          - opportunistic
+          - ''
+          description: 'Type of review: routine-annual, post-exacerbation, or opportunistic.'
+        patientIdentifier:
+          type: string
+          maxLength: 100
+          description: NHS number or local patient identifier as recorded on the review.
+        ageBand:
+          type: string
+          enum:
+          - 18-39
+          - 40-59
+          - 60-79
+          - '>=80'
+          - ''
+          description: 'Adult age band: 18-39, 40-59, 60-79, or >=80.'
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Patient sex: female, male, intersex, or unknown.'
+        diagnosisYear:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Year the COPD diagnosis was made.
+        spirometryConfirmed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the COPD diagnosis was confirmed on spirometry (yes/no).
+        exposureNotes:
+          type: string
+          description: Free-text record of occupational or environmental exposures.
+        fev1Litres:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Post-bronchodilator FEV1 in litres.
+        fev1PercentPredicted:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Post-bronchodilator FEV1 as a percentage of predicted; drives the GOLD airflow-limitation
+            grade.
+        fvcLitres:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Forced vital capacity (FVC) in litres.
+        fev1FvcRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: FEV1/FVC ratio; airflow obstruction is confirmed when < 0.70.
+        spirometryDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the spirometry was performed.
+        mrcGrade:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: MRC dyspnoea grade (1-5); >= 3 is a pulmonary-rehabilitation trigger.
+        mmrcGrade:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: mMRC dyspnoea grade (0-4); >= 2 drives the high symptom axis.
+        catScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: COPD Assessment Test (CAT) total (0-40); >= 10 drives the high symptom axis.
+        exacerbationsLast12m:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Count of moderate exacerbations in the past 12 months; >= 2 drives high exacerbation
+            risk.
+        hospitalisationsLast12m:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Count of exacerbations needing hospital admission in the past 12 months; >= 1 drives
+            high exacerbation risk.
+        lastExacerbationDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of the most recent exacerbation.
+        rescuePackCourses:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Count of rescue-pack courses used in the past 12 months.
+        smokingStatus:
+          type: string
+          enum:
+          - current
+          - ex
+          - never
+          - ''
+          description: 'Smoking status: current, ex, or never.'
+        packYears:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Cumulative smoking exposure in pack-years.
+        cessationSupportOffered:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether brief advice or a stop-smoking referral was offered (yes/no).
+        inhaledTherapy:
+          type: string
+          description: Free-text record of the current SABA/LABA/LAMA/ICS inhaled regimen.
+        deviceType:
+          type: string
+          description: Free-text record of the inhaler device(s) in use.
+        inhalerTechniqueChecked:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether inhaler technique was checked this review (yes/no).
+        inhalerTechniqueAdequate:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether inhaler technique was assessed as adequate (yes/no).
+        adherence:
+          type: string
+          enum:
+          - good
+          - partial
+          - poor
+          - ''
+          description: 'Self-reported medication adherence: good, partial, or poor.'
+        influenzaVaccine:
+          type: string
+          enum:
+          - up-to-date
+          - due
+          - declined
+          - ''
+          description: 'Influenza vaccination status: up-to-date, due, or declined.'
+        pneumococcalVaccine:
+          type: string
+          enum:
+          - up-to-date
+          - due
+          - declined
+          - ''
+          description: 'Pneumococcal vaccination status: up-to-date, due, or declined.'
+        covidVaccine:
+          type: string
+          enum:
+          - up-to-date
+          - due
+          - declined
+          - ''
+          description: 'COVID-19 vaccination status: up-to-date, due, or declined.'
+        pulmonaryRehabStatus:
+          type: string
+          enum:
+          - completed
+          - referred
+          - eligible-not-referred
+          - not-indicated
+          - ''
+          description: 'Pulmonary-rehabilitation status: completed, referred, eligible-not-referred, or
+            not-indicated.'
+        oxygenUse:
+          type: string
+          enum:
+          - none
+          - long-term
+          - ambulatory
+          - ''
+          description: 'Home-oxygen use: none, long-term, or ambulatory.'
+        restingSpo2:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Resting oxygen saturation (SpO2) on room air, as a percentage.
+        comorbidities:
+          type: string
+          description: Free-text record of recorded comorbidities.
+        selfManagementPlan:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a personalised self-management plan is in place (yes/no).
+        rescuePackSupplied:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a rescue pack was supplied (yes/no).
+        nextReviewInterval:
+          type: string
+          description: Free-text interval (months) to the next scheduled review.
+        clinicianNote:
+          type: string
+          description: Free-text clinician summary shown in the report.
+      required:
+      - patientId
+      - clinicianName
+      - clinicianRole
+      - reviewType
+      - patientIdentifier
+      - ageBand
+      - sex
+      - spirometryConfirmed
+      - exposureNotes
+      - smokingStatus
+      - cessationSupportOffered
+      - inhaledTherapy
+      - deviceType
+      - inhalerTechniqueChecked
+      - inhalerTechniqueAdequate
+      - adherence
+      - influenzaVaccine
+      - pneumococcalVaccine
+      - covidVaccine
+      - pulmonaryRehabStatus
+      - oxygenUse
+      - comorbidities
+      - selfManagementPlan
+      - rescuePackSupplied
+      - nextReviewInterval
+      - clinicianNote
     ChronicObstructivePulmonaryDiseaseReviewGrade:
       type: object
       properties:
@@ -1980,6 +2283,71 @@ components:
       description: 'Computed GOLD airflow-grade, ABE-group and completeness grading result for a COPD
         annual review: GOLD airflow-limitation grade (1-4), symptom and exacerbation axes, combined ABE
         assessment group, and review-completeness status. 1:1 with the parent review.'
+    ChronicObstructivePulmonaryDiseaseReviewGradeCreate:
+      type: object
+      description: Writable fields to create or replace a ChronicObstructivePulmonaryDiseaseReviewGrade
+        (server-managed id, created_at, and updated_at omitted).
+      properties:
+        chronicObstructivePulmonaryDiseaseReviewId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent COPD review (unique, 1:1).
+        goldAirflowGrade:
+          type: string
+          enum:
+          - '1'
+          - '2'
+          - '3'
+          - '4'
+          - ''
+          description: 'GOLD airflow-limitation grade banded from FEV1 % predicted: 1 (>=80), 2 (>=50),
+            3 (>=30), 4 (<30); empty when FEV1 % predicted is unrecorded.'
+        symptomBurden:
+          type: string
+          enum:
+          - low
+          - high
+          - ''
+          description: 'Symptom axis: high when mMRC >= 2 or CAT >= 10, else low.'
+        exacerbationRisk:
+          type: string
+          enum:
+          - low
+          - high
+          - ''
+          description: 'Exacerbation axis: high when >= 2 moderate or >= 1 hospitalised exacerbation in
+            12 months, else low.'
+        abeGroup:
+          type:
+          - string
+          - 'null'
+          enum:
+          - A
+          - B
+          - E
+          - ''
+          - null
+          description: 'Combined ABE assessment group: E when exacerbation risk high; else B when symptom
+            burden high; else A (null when no symptom/exacerbation data).'
+        reviewStatus:
+          type: string
+          enum:
+          - complete
+          - partial
+          - incomplete
+          - ''
+          description: 'Review completeness: complete, partial, or incomplete.'
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+      required:
+      - chronicObstructivePulmonaryDiseaseReviewId
+      - goldAirflowGrade
+      - symptomBurden
+      - exacerbationRisk
+      - reviewStatus
+      - gradedAt
     ChronicObstructivePulmonaryDiseaseReviewGradeFlag:
       type: object
       properties:
@@ -2044,6 +2412,157 @@ components:
       - suggestedAction
       description: Flags that fire independently of the grades, with priority and a suggested action for
         the clinician or governance team.
+    ChronicObstructivePulmonaryDiseaseReviewGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a ChronicObstructivePulmonaryDiseaseReviewGradeFlag
+        (server-managed id, created_at, and updated_at omitted).
+      properties:
+        chronicObstructivePulmonaryDiseaseReviewGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-SMOKING-CESSATION-001).
+        category:
+          type: string
+          enum:
+          - escalate-therapy
+          - smoking-cessation
+          - poor-inhaler-technique
+          - missing-vaccinations
+          - pulmonary-rehab
+          - incomplete
+          - other
+          - ''
+          description: 'Flag category: escalate-therapy, smoking-cessation, poor-inhaler-technique, missing-vaccinations,
+            pulmonary-rehab, incomplete, or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical or governance action (e.g. "refer to stop-smoking support",
+            "recall for missing vaccinations").
+      required:
+      - chronicObstructivePulmonaryDiseaseReviewGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    ChronicObstructivePulmonaryDiseaseReviewGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a ChronicObstructivePulmonaryDiseaseReviewGradeFlag
+        (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        chronicObstructivePulmonaryDiseaseReviewGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-SMOKING-CESSATION-001).
+        category:
+          type: string
+          enum:
+          - escalate-therapy
+          - smoking-cessation
+          - poor-inhaler-technique
+          - missing-vaccinations
+          - pulmonary-rehab
+          - incomplete
+          - other
+          - ''
+          description: 'Flag category: escalate-therapy, smoking-cessation, poor-inhaler-technique, missing-vaccinations,
+            pulmonary-rehab, incomplete, or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical or governance action (e.g. "refer to stop-smoking support",
+            "recall for missing vaccinations").
+    ChronicObstructivePulmonaryDiseaseReviewGradePatch:
+      type: object
+      description: Partial merge-patch fields for a ChronicObstructivePulmonaryDiseaseReviewGrade (omitted
+        fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        chronicObstructivePulmonaryDiseaseReviewId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent COPD review (unique, 1:1).
+        goldAirflowGrade:
+          type: string
+          enum:
+          - '1'
+          - '2'
+          - '3'
+          - '4'
+          - ''
+          description: 'GOLD airflow-limitation grade banded from FEV1 % predicted: 1 (>=80), 2 (>=50),
+            3 (>=30), 4 (<30); empty when FEV1 % predicted is unrecorded.'
+        symptomBurden:
+          type: string
+          enum:
+          - low
+          - high
+          - ''
+          description: 'Symptom axis: high when mMRC >= 2 or CAT >= 10, else low.'
+        exacerbationRisk:
+          type: string
+          enum:
+          - low
+          - high
+          - ''
+          description: 'Exacerbation axis: high when >= 2 moderate or >= 1 hospitalised exacerbation in
+            12 months, else low.'
+        abeGroup:
+          type:
+          - string
+          - 'null'
+          enum:
+          - A
+          - B
+          - E
+          - ''
+          - null
+          description: 'Combined ABE assessment group: E when exacerbation risk high; else B when symptom
+            burden high; else A (null when no symptom/exacerbation data).'
+        reviewStatus:
+          type: string
+          enum:
+          - complete
+          - partial
+          - incomplete
+          - ''
+          description: 'Review completeness: complete, partial, or incomplete.'
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
     ChronicObstructivePulmonaryDiseaseReviewGradeRule:
       type: object
       properties:
@@ -2096,6 +2615,352 @@ components:
       - description
       description: 'Audit trail of every classification or completeness rule that fired during grading:
         section, category, and description.'
+    ChronicObstructivePulmonaryDiseaseReviewGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a ChronicObstructivePulmonaryDiseaseReviewGradeRule
+        (server-managed id, created_at, and updated_at omitted).
+      properties:
+        chronicObstructivePulmonaryDiseaseReviewGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 80
+          description: Stable rule identifier (e.g. R-GOLD-GRADE-2-01).
+        section:
+          type: string
+          enum:
+          - gold
+          - symptom
+          - exacerbation
+          - abe
+          - completeness
+          - ''
+          description: 'Section the rule concerns: gold, symptom, exacerbation, abe, or completeness.'
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. airflow-grading, symptom-axis, exacerbation-axis, abe-grouping,
+            required-component).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - chronicObstructivePulmonaryDiseaseReviewGradeId
+      - ruleId
+      - section
+      - category
+      - description
+    ChronicObstructivePulmonaryDiseaseReviewGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a ChronicObstructivePulmonaryDiseaseReviewGradeRule
+        (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        chronicObstructivePulmonaryDiseaseReviewGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 80
+          description: Stable rule identifier (e.g. R-GOLD-GRADE-2-01).
+        section:
+          type: string
+          enum:
+          - gold
+          - symptom
+          - exacerbation
+          - abe
+          - completeness
+          - ''
+          description: 'Section the rule concerns: gold, symptom, exacerbation, abe, or completeness.'
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. airflow-grading, symptom-axis, exacerbation-axis, abe-grouping,
+            required-component).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    ChronicObstructivePulmonaryDiseaseReviewPatch:
+      type: object
+      description: Partial merge-patch fields for a ChronicObstructivePulmonaryDiseaseReview (omitted
+        fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient this review documents (restrict delete).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the reviewing clinician (restrict delete); optional.
+        clinicianName:
+          type: string
+          description: Name of the reviewing clinician as recorded on the review.
+        clinicianRole:
+          type: string
+          enum:
+          - gp
+          - practice-nurse
+          - respiratory-nurse
+          - pharmacist
+          - other
+          - ''
+          description: 'Reviewing clinician role: gp, practice-nurse, respiratory-nurse, pharmacist, or
+            other.'
+        reviewedAt:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the annual review was conducted.
+        reviewType:
+          type: string
+          enum:
+          - routine-annual
+          - post-exacerbation
+          - opportunistic
+          - ''
+          description: 'Type of review: routine-annual, post-exacerbation, or opportunistic.'
+        patientIdentifier:
+          type: string
+          maxLength: 100
+          description: NHS number or local patient identifier as recorded on the review.
+        ageBand:
+          type: string
+          enum:
+          - 18-39
+          - 40-59
+          - 60-79
+          - '>=80'
+          - ''
+          description: 'Adult age band: 18-39, 40-59, 60-79, or >=80.'
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Patient sex: female, male, intersex, or unknown.'
+        diagnosisYear:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Year the COPD diagnosis was made.
+        spirometryConfirmed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the COPD diagnosis was confirmed on spirometry (yes/no).
+        exposureNotes:
+          type: string
+          description: Free-text record of occupational or environmental exposures.
+        fev1Litres:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Post-bronchodilator FEV1 in litres.
+        fev1PercentPredicted:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Post-bronchodilator FEV1 as a percentage of predicted; drives the GOLD airflow-limitation
+            grade.
+        fvcLitres:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Forced vital capacity (FVC) in litres.
+        fev1FvcRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: FEV1/FVC ratio; airflow obstruction is confirmed when < 0.70.
+        spirometryDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the spirometry was performed.
+        mrcGrade:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: MRC dyspnoea grade (1-5); >= 3 is a pulmonary-rehabilitation trigger.
+        mmrcGrade:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: mMRC dyspnoea grade (0-4); >= 2 drives the high symptom axis.
+        catScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: COPD Assessment Test (CAT) total (0-40); >= 10 drives the high symptom axis.
+        exacerbationsLast12m:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Count of moderate exacerbations in the past 12 months; >= 2 drives high exacerbation
+            risk.
+        hospitalisationsLast12m:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Count of exacerbations needing hospital admission in the past 12 months; >= 1 drives
+            high exacerbation risk.
+        lastExacerbationDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of the most recent exacerbation.
+        rescuePackCourses:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Count of rescue-pack courses used in the past 12 months.
+        smokingStatus:
+          type: string
+          enum:
+          - current
+          - ex
+          - never
+          - ''
+          description: 'Smoking status: current, ex, or never.'
+        packYears:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Cumulative smoking exposure in pack-years.
+        cessationSupportOffered:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether brief advice or a stop-smoking referral was offered (yes/no).
+        inhaledTherapy:
+          type: string
+          description: Free-text record of the current SABA/LABA/LAMA/ICS inhaled regimen.
+        deviceType:
+          type: string
+          description: Free-text record of the inhaler device(s) in use.
+        inhalerTechniqueChecked:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether inhaler technique was checked this review (yes/no).
+        inhalerTechniqueAdequate:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether inhaler technique was assessed as adequate (yes/no).
+        adherence:
+          type: string
+          enum:
+          - good
+          - partial
+          - poor
+          - ''
+          description: 'Self-reported medication adherence: good, partial, or poor.'
+        influenzaVaccine:
+          type: string
+          enum:
+          - up-to-date
+          - due
+          - declined
+          - ''
+          description: 'Influenza vaccination status: up-to-date, due, or declined.'
+        pneumococcalVaccine:
+          type: string
+          enum:
+          - up-to-date
+          - due
+          - declined
+          - ''
+          description: 'Pneumococcal vaccination status: up-to-date, due, or declined.'
+        covidVaccine:
+          type: string
+          enum:
+          - up-to-date
+          - due
+          - declined
+          - ''
+          description: 'COVID-19 vaccination status: up-to-date, due, or declined.'
+        pulmonaryRehabStatus:
+          type: string
+          enum:
+          - completed
+          - referred
+          - eligible-not-referred
+          - not-indicated
+          - ''
+          description: 'Pulmonary-rehabilitation status: completed, referred, eligible-not-referred, or
+            not-indicated.'
+        oxygenUse:
+          type: string
+          enum:
+          - none
+          - long-term
+          - ambulatory
+          - ''
+          description: 'Home-oxygen use: none, long-term, or ambulatory.'
+        restingSpo2:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Resting oxygen saturation (SpO2) on room air, as a percentage.
+        comorbidities:
+          type: string
+          description: Free-text record of recorded comorbidities.
+        selfManagementPlan:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a personalised self-management plan is in place (yes/no).
+        rescuePackSupplied:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a rescue pack was supplied (yes/no).
+        nextReviewInterval:
+          type: string
+          description: Free-text interval (months) to the next scheduled review.
+        clinicianNote:
+          type: string
+          description: Free-text clinician summary shown in the report.
     Clinician:
       type: object
       properties:
@@ -2171,6 +3036,125 @@ components:
       - registrationBody
       - registrationNumber
       description: Clinician identifying information for the clinician who conducted the COPD annual review.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Clinician full name as recorded in the rota.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - gp
+          - practice-nurse
+          - respiratory-nurse
+          - pharmacist
+          - other
+          - ''
+          description: 'Primary clinical role of the reviewer: gp, practice-nurse, respiratory-nurse,
+            pharmacist, or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Clinician full name as recorded in the rota.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - gp
+          - practice-nurse
+          - respiratory-nurse
+          - pharmacist
+          - other
+          - ''
+          description: 'Primary clinical role of the reviewer: gp, practice-nurse, respiratory-nurse,
+            pharmacist, or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
     Patient:
       type: object
       properties:
@@ -2270,6 +3254,173 @@ components:
       - sex
       - allergiesSummary
       description: Patient demographic information used by the COPD annual-review record.
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
+      required:
+      - name
+      - birthDate
+      - sex
+      - allergiesSummary
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
     Problem:
       type: object
       description: RFC 9457 problem details

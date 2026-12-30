@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/WellsScoreForPulmonaryEmbolismGrade"
+              $ref: "#/components/schemas/WellsScoreForPulmonaryEmbolismGradeCreate"
       responses:
         "200":
           description: The newly created WellsScoreForPulmonaryEmbolismGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/WellsScoreForPulmonaryEmbolismGrade"
+              $ref: "#/components/schemas/WellsScoreForPulmonaryEmbolismGradePatch"
       responses:
         "200":
           description: The updated WellsScoreForPulmonaryEmbolismGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/WellsScoreForPulmonaryEmbolismGrade"
+              $ref: "#/components/schemas/WellsScoreForPulmonaryEmbolismGradeCreate"
       responses:
         "200":
           description: The updated WellsScoreForPulmonaryEmbolismGrade
@@ -349,3 +349,77 @@ components:
         - recommended_pathway
         - graded_at
       description: "Computed Wells PE grading result: total score, two-level band, three-level band, and recommended diagnostic pathway. One-to-one with the parent assessment."
+    WellsScoreForPulmonaryEmbolismGradeCreate:
+      type: object
+      description: Writable fields to create or replace a WellsScoreForPulmonaryEmbolismGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        wells_score_for_pulmonary_embolism_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        wells_score:
+          type: [number, 'null']
+          format: double
+          description: Total Wells score computed by the engine, range 0..12.5 (weights include 1.5-point items).
+        two_level_band:
+          type: string
+          enum:
+            - likely
+            - unlikely
+            - ""
+          description: "Two-level band: likely (score > 4) or unlikely (score <= 4)."
+        three_level_band:
+          type: string
+          enum:
+            - low
+            - moderate
+            - high
+            - ""
+          description: "Informational three-level band: low (< 2), moderate (2-6), or high (> 6)."
+        recommended_pathway:
+          type: string
+          description: "Recommended diagnostic pathway: CTPA when PE likely, otherwise D-dimer."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+      required:
+        - wells_score_for_pulmonary_embolism_id
+        - two_level_band
+        - three_level_band
+        - recommended_pathway
+        - graded_at
+    WellsScoreForPulmonaryEmbolismGradePatch:
+      type: object
+      description: Partial merge-patch fields for a WellsScoreForPulmonaryEmbolismGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        wells_score_for_pulmonary_embolism_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        wells_score:
+          type: [number, 'null']
+          format: double
+          description: Total Wells score computed by the engine, range 0..12.5 (weights include 1.5-point items).
+        two_level_band:
+          type: string
+          enum:
+            - likely
+            - unlikely
+            - ""
+          description: "Two-level band: likely (score > 4) or unlikely (score <= 4)."
+        three_level_band:
+          type: string
+          enum:
+            - low
+            - moderate
+            - high
+            - ""
+          description: "Informational three-level band: low (< 2), moderate (2-6), or high (> 6)."
+        recommended_pathway:
+          type: string
+          description: "Recommended diagnostic pathway: CTPA when PE likely, otherwise D-dimer."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.

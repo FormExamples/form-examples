@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AnaestheticRecordGradeFlag"
+              $ref: "#/components/schemas/AnaestheticRecordGradeFlagCreate"
       responses:
         "200":
           description: The newly created AnaestheticRecordGradeFlag
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AnaestheticRecordGradeFlag"
+              $ref: "#/components/schemas/AnaestheticRecordGradeFlagPatch"
       responses:
         "200":
           description: The updated AnaestheticRecordGradeFlag
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AnaestheticRecordGradeFlag"
+              $ref: "#/components/schemas/AnaestheticRecordGradeFlagCreate"
       responses:
         "200":
           description: The updated AnaestheticRecordGradeFlag
@@ -357,3 +357,92 @@ components:
         - description
         - suggested_action
       description: Safety flags raised independently of the completeness status, with priority and a suggested action for the anaesthetic team.
+    AnaestheticRecordGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a AnaestheticRecordGradeFlag (server-managed id, created_at, and updated_at omitted).
+      properties:
+        anaesthetic_record_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flag_id:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-WHO-CHECKLIST-NOT-DONE-001).
+        category:
+          type: string
+          enum:
+            - who-checklist-not-done
+            - allergy-conflict
+            - difficult-airway
+            - drug-anaphylaxis
+            - unlogged-consent
+            - physiological-derangement
+            - incomplete
+            - other
+            - ""
+          description: "Flag category: who-checklist-not-done, allergy-conflict, difficult-airway, drug-anaphylaxis, unlogged-consent, physiological-derangement, incomplete, or other."
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Priority: low, medium, high."
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: "Suggested anaesthetic action (e.g. \"complete the WHO Time Out before proceeding\")."
+      required:
+        - anaesthetic_record_grade_id
+        - flag_id
+        - category
+        - priority
+        - description
+        - suggested_action
+    AnaestheticRecordGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a AnaestheticRecordGradeFlag (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        anaesthetic_record_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flag_id:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-WHO-CHECKLIST-NOT-DONE-001).
+        category:
+          type: string
+          enum:
+            - who-checklist-not-done
+            - allergy-conflict
+            - difficult-airway
+            - drug-anaphylaxis
+            - unlogged-consent
+            - physiological-derangement
+            - incomplete
+            - other
+            - ""
+          description: "Flag category: who-checklist-not-done, allergy-conflict, difficult-airway, drug-anaphylaxis, unlogged-consent, physiological-derangement, incomplete, or other."
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Priority: low, medium, high."
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: "Suggested anaesthetic action (e.g. \"complete the WHO Time Out before proceeding\")."

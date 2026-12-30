@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/EstimatedGlomerularFiltrationRateCalculatorGradeFlag"
+              $ref: "#/components/schemas/EstimatedGlomerularFiltrationRateCalculatorGradeFlagCreate"
       responses:
         "200":
           description: The newly created EstimatedGlomerularFiltrationRateCalculatorGradeFlag
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/EstimatedGlomerularFiltrationRateCalculatorGradeFlag"
+              $ref: "#/components/schemas/EstimatedGlomerularFiltrationRateCalculatorGradeFlagPatch"
       responses:
         "200":
           description: The updated EstimatedGlomerularFiltrationRateCalculatorGradeFlag
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/EstimatedGlomerularFiltrationRateCalculatorGradeFlag"
+              $ref: "#/components/schemas/EstimatedGlomerularFiltrationRateCalculatorGradeFlagCreate"
       responses:
         "200":
           description: The updated EstimatedGlomerularFiltrationRateCalculatorGradeFlag
@@ -357,3 +357,92 @@ components:
         - description
         - suggested_action
       description: Safety-critical flags that fire independently of the CKD G-stage, with priority and a suggested action for the assessing clinician.
+    EstimatedGlomerularFiltrationRateCalculatorGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a EstimatedGlomerularFiltrationRateCalculatorGradeFlag (server-managed id, created_at, and updated_at omitted).
+      properties:
+        estimated_glomerular_filtration_rate_calculator_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flag_id:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-G5-NEPHROLOGY-REFERRAL-001).
+        category:
+          type: string
+          enum:
+            - g5-nephrology-referral
+            - g4-nephrology-referral
+            - drug-dosing-review
+            - acute-drop-aki
+            - reduced-function
+            - confirm-ckd
+            - incomplete
+            - other
+            - ""
+          description: "Flag category: g5-nephrology-referral, g4-nephrology-referral, drug-dosing-review, acute-drop-aki, reduced-function, confirm-ckd, incomplete, or other."
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Priority: low, medium, high."
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: "Suggested clinical action (e.g. \"refer to nephrology per NICE NG203\")."
+      required:
+        - estimated_glomerular_filtration_rate_calculator_grade_id
+        - flag_id
+        - category
+        - priority
+        - description
+        - suggested_action
+    EstimatedGlomerularFiltrationRateCalculatorGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a EstimatedGlomerularFiltrationRateCalculatorGradeFlag (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        estimated_glomerular_filtration_rate_calculator_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flag_id:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-G5-NEPHROLOGY-REFERRAL-001).
+        category:
+          type: string
+          enum:
+            - g5-nephrology-referral
+            - g4-nephrology-referral
+            - drug-dosing-review
+            - acute-drop-aki
+            - reduced-function
+            - confirm-ckd
+            - incomplete
+            - other
+            - ""
+          description: "Flag category: g5-nephrology-referral, g4-nephrology-referral, drug-dosing-review, acute-drop-aki, reduced-function, confirm-ckd, incomplete, or other."
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Priority: low, medium, high."
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: "Suggested clinical action (e.g. \"refer to nephrology per NICE NG203\")."

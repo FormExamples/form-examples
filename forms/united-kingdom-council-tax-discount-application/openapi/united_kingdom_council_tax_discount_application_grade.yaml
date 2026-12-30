@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedKingdomCouncilTaxDiscountApplicationGrade"
+              $ref: "#/components/schemas/UnitedKingdomCouncilTaxDiscountApplicationGradeCreate"
       responses:
         "200":
           description: The newly created UnitedKingdomCouncilTaxDiscountApplicationGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedKingdomCouncilTaxDiscountApplicationGrade"
+              $ref: "#/components/schemas/UnitedKingdomCouncilTaxDiscountApplicationGradePatch"
       responses:
         "200":
           description: The updated UnitedKingdomCouncilTaxDiscountApplicationGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedKingdomCouncilTaxDiscountApplicationGrade"
+              $ref: "#/components/schemas/UnitedKingdomCouncilTaxDiscountApplicationGradeCreate"
       responses:
         "200":
           description: The updated UnitedKingdomCouncilTaxDiscountApplicationGrade
@@ -351,3 +351,82 @@ components:
         - indicative_outcome
         - graded_at
       description: "Computed completeness and eligibility result for a Council Tax discount application. The engine classifies the application as likely-eligible, incomplete or likely-ineligible, counts the adults and states the indicative outcome. It is not a decision: eligibility is decided by the billing authority."
+    UnitedKingdomCouncilTaxDiscountApplicationGradeCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedKingdomCouncilTaxDiscountApplicationGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        united_kingdom_council_tax_discount_application_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent application (unique, 1:1).
+        eligibility_class:
+          type: string
+          enum:
+            - likely-eligible
+            - incomplete
+            - likely-ineligible
+            - ""
+          description: "Eligibility classification: likely-eligible, incomplete or likely-ineligible (likely-ineligible takes precedence)."
+        counted_adults:
+          type: [integer, 'null']
+          format: int32
+          description: "Number of counted adults: the applicant and occupants who are not disregarded."
+        indicative_outcome:
+          type: string
+          enum:
+            - 25-percent-discount
+            - 50-percent-discount
+            - full-exemption
+            - smi-disregard
+            - band-reduction
+            - care-leaver-relief
+            - means-tested-reduction
+            - none
+            - ""
+          description: "Indicative outcome if the authority agrees: 25-percent-discount, 50-percent-discount, full-exemption, smi-disregard, band-reduction, care-leaver-relief, means-tested-reduction or none."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.
+      required:
+        - united_kingdom_council_tax_discount_application_id
+        - eligibility_class
+        - indicative_outcome
+        - graded_at
+    UnitedKingdomCouncilTaxDiscountApplicationGradePatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedKingdomCouncilTaxDiscountApplicationGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        united_kingdom_council_tax_discount_application_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent application (unique, 1:1).
+        eligibility_class:
+          type: string
+          enum:
+            - likely-eligible
+            - incomplete
+            - likely-ineligible
+            - ""
+          description: "Eligibility classification: likely-eligible, incomplete or likely-ineligible (likely-ineligible takes precedence)."
+        counted_adults:
+          type: [integer, 'null']
+          format: int32
+          description: "Number of counted adults: the applicant and occupants who are not disregarded."
+        indicative_outcome:
+          type: string
+          enum:
+            - 25-percent-discount
+            - 50-percent-discount
+            - full-exemption
+            - smi-disregard
+            - band-reduction
+            - care-leaver-relief
+            - means-tested-reduction
+            - none
+            - ""
+          description: "Indicative outcome if the authority agrees: 25-percent-discount, 50-percent-discount, full-exemption, smi-disregard, band-reduction, care-leaver-relief, means-tested-reduction or none."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.

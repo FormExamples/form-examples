@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/GradeAdditionalFlag"
+              $ref: "#/components/schemas/GradeAdditionalFlagCreate"
       responses:
         "200":
           description: The newly created GradeAdditionalFlag
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/GradeAdditionalFlag"
+              $ref: "#/components/schemas/GradeAdditionalFlagPatch"
       responses:
         "200":
           description: The updated GradeAdditionalFlag
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/GradeAdditionalFlag"
+              $ref: "#/components/schemas/GradeAdditionalFlagCreate"
       responses:
         "200":
           description: The updated GradeAdditionalFlag
@@ -350,3 +350,79 @@ components:
         - description
         - priority
       description: Per-grade advisory flags surfaced to the practitioner.
+    GradeAdditionalFlagCreate:
+      type: object
+      description: Writable fields to create or replace a GradeAdditionalFlag (server-managed id, created_at, and updated_at omitted).
+      properties:
+        grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flag_id:
+          type: string
+          maxLength: 64
+          description: Stable identifier of the flag.
+        category:
+          type: string
+          enum:
+            - completeness
+            - data-quality
+            - workflow
+            - education
+            - safeguarding
+            - pregnancy
+            - age-exemption
+            - ""
+          description: Flag category for grouping in the UI.
+        description:
+          type: string
+          description: Human-readable description shown to the practitioner.
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Display priority: low, medium, or high."
+      required:
+        - grade_id
+        - flag_id
+        - category
+        - description
+        - priority
+    GradeAdditionalFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a GradeAdditionalFlag (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flag_id:
+          type: string
+          maxLength: 64
+          description: Stable identifier of the flag.
+        category:
+          type: string
+          enum:
+            - completeness
+            - data-quality
+            - workflow
+            - education
+            - safeguarding
+            - pregnancy
+            - age-exemption
+            - ""
+          description: Flag category for grouping in the UI.
+        description:
+          type: string
+          description: Human-readable description shown to the practitioner.
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Display priority: low, medium, or high."

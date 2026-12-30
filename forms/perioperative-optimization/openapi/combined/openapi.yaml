@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Allergy'
+              $ref: '#/components/schemas/AllergyCreate'
       responses:
         '200':
           description: The newly created Allergy
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Allergy'
+              $ref: '#/components/schemas/AllergyPatch'
       responses:
         '200':
           description: The updated Allergy
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Allergy'
+              $ref: '#/components/schemas/AllergyCreate'
       responses:
         '200':
           description: The updated Allergy
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Medication'
+              $ref: '#/components/schemas/MedicationCreate'
       responses:
         '200':
           description: The newly created Medication
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Medication'
+              $ref: '#/components/schemas/MedicationPatch'
       responses:
         '200':
           description: The updated Medication
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Medication'
+              $ref: '#/components/schemas/MedicationCreate'
       responses:
         '200':
           description: The updated Medication
@@ -868,7 +868,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PatientAllergy'
+              $ref: '#/components/schemas/PatientAllergyCreate'
       responses:
         '200':
           description: The newly created PatientAllergy
@@ -952,7 +952,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PatientAllergy'
+              $ref: '#/components/schemas/PatientAllergyPatch'
       responses:
         '200':
           description: The updated PatientAllergy
@@ -999,7 +999,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PatientAllergy'
+              $ref: '#/components/schemas/PatientAllergyCreate'
       responses:
         '200':
           description: The updated PatientAllergy
@@ -1126,7 +1126,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PatientMedication'
+              $ref: '#/components/schemas/PatientMedicationCreate'
       responses:
         '200':
           description: The newly created PatientMedication
@@ -1210,7 +1210,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PatientMedication'
+              $ref: '#/components/schemas/PatientMedicationPatch'
       responses:
         '200':
           description: The updated PatientMedication
@@ -1257,7 +1257,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PatientMedication'
+              $ref: '#/components/schemas/PatientMedicationCreate'
       responses:
         '200':
           description: The updated PatientMedication
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -1642,7 +1642,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PerioperativeOptimizationGradeDomain'
+              $ref: '#/components/schemas/PerioperativeOptimizationGradeDomainCreate'
       responses:
         '200':
           description: The newly created PerioperativeOptimizationGradeDomain
@@ -1726,7 +1726,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PerioperativeOptimizationGradeDomain'
+              $ref: '#/components/schemas/PerioperativeOptimizationGradeDomainPatch'
       responses:
         '200':
           description: The updated PerioperativeOptimizationGradeDomain
@@ -1773,7 +1773,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PerioperativeOptimizationGradeDomain'
+              $ref: '#/components/schemas/PerioperativeOptimizationGradeDomainCreate'
       responses:
         '200':
           description: The updated PerioperativeOptimizationGradeDomain
@@ -1900,7 +1900,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PerioperativeOptimizationGradeFlag'
+              $ref: '#/components/schemas/PerioperativeOptimizationGradeFlagCreate'
       responses:
         '200':
           description: The newly created PerioperativeOptimizationGradeFlag
@@ -1984,7 +1984,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PerioperativeOptimizationGradeFlag'
+              $ref: '#/components/schemas/PerioperativeOptimizationGradeFlagPatch'
       responses:
         '200':
           description: The updated PerioperativeOptimizationGradeFlag
@@ -2031,7 +2031,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PerioperativeOptimizationGradeFlag'
+              $ref: '#/components/schemas/PerioperativeOptimizationGradeFlagCreate'
       responses:
         '200':
           description: The updated PerioperativeOptimizationGradeFlag
@@ -2158,7 +2158,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PerioperativeOptimizationGrade'
+              $ref: '#/components/schemas/PerioperativeOptimizationGradeCreate'
       responses:
         '200':
           description: The newly created PerioperativeOptimizationGrade
@@ -2242,7 +2242,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PerioperativeOptimizationGrade'
+              $ref: '#/components/schemas/PerioperativeOptimizationGradePatch'
       responses:
         '200':
           description: The updated PerioperativeOptimizationGrade
@@ -2289,7 +2289,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PerioperativeOptimizationGrade'
+              $ref: '#/components/schemas/PerioperativeOptimizationGradeCreate'
       responses:
         '200':
           description: The updated PerioperativeOptimizationGrade
@@ -2416,7 +2416,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PerioperativeOptimization'
+              $ref: '#/components/schemas/PerioperativeOptimizationCreate'
       responses:
         '200':
           description: The newly created PerioperativeOptimization
@@ -2500,7 +2500,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PerioperativeOptimization'
+              $ref: '#/components/schemas/PerioperativeOptimizationPatch'
       responses:
         '200':
           description: The updated PerioperativeOptimization
@@ -2547,7 +2547,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PerioperativeOptimization'
+              $ref: '#/components/schemas/PerioperativeOptimizationCreate'
       responses:
         '200':
           description: The updated PerioperativeOptimization
@@ -2662,6 +2662,75 @@ components:
       - kind
       - isRegulatedFoodAllergen
       description: Allergen that a patient may react to.
+    AllergyCreate:
+      type: object
+      description: Writable fields to create or replace a Allergy (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        scientificName:
+          type: string
+          description: Scientific name of the allergen, such as the binomial name of the source species.
+        europeanUnionName:
+          type: string
+          description: European Union name of the allergen, as used in European Union food-labelling law.
+        unitedStatesName:
+          type: string
+          description: United States name of the allergen, as used in United States food-labelling law.
+        cosmeticName:
+          type: string
+          description: Cosmetic-ingredient name of the allergen, where the allergen also appears in cosmetics.
+        kind:
+          type: string
+          enum:
+          - food
+          - medication
+          - environmental
+          - contact
+          - other
+          - ''
+          description: Kind of allergen, such as food, medication, environmental, or contact.
+        isRegulatedFoodAllergen:
+          type: boolean
+          description: Whether the allergen is one that food law requires to be declared, such as the
+            fourteen regulated allergens in the United Kingdom and the European Union.
+      required:
+      - scientificName
+      - europeanUnionName
+      - unitedStatesName
+      - cosmeticName
+      - kind
+      - isRegulatedFoodAllergen
+    AllergyPatch:
+      type: object
+      description: Partial merge-patch fields for a Allergy (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        scientificName:
+          type: string
+          description: Scientific name of the allergen, such as the binomial name of the source species.
+        europeanUnionName:
+          type: string
+          description: European Union name of the allergen, as used in European Union food-labelling law.
+        unitedStatesName:
+          type: string
+          description: United States name of the allergen, as used in United States food-labelling law.
+        cosmeticName:
+          type: string
+          description: Cosmetic-ingredient name of the allergen, where the allergen also appears in cosmetics.
+        kind:
+          type: string
+          enum:
+          - food
+          - medication
+          - environmental
+          - contact
+          - other
+          - ''
+          description: Kind of allergen, such as food, medication, environmental, or contact.
+        isRegulatedFoodAllergen:
+          type: boolean
+          description: Whether the allergen is one that food law requires to be declared, such as the
+            fourteen regulated allergens in the United Kingdom and the European Union.
     Clinician:
       type: object
       properties:
@@ -2752,6 +2821,154 @@ components:
       - registrationNumber
       - employer
       description: Clinician, i.e. the practitioner who conducts the perioperative optimization assessment.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - preoperative-assessment-nurse
+          - perioperative-physician
+          - anaesthetist
+          - surgeon
+          - prehabilitation-therapist
+          - physiotherapist
+          - pharmacist
+          - dietitian
+          - specialist-nurse
+          - other
+          - ''
+          description: Clinician role within the perioperative pathway.
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: Professional registration body, such as GMC, NMC, or HCPC in the United Kingdom.
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
+        employer:
+          type: string
+          description: Employer, such as the NHS trust or health board.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+      - employer
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - preoperative-assessment-nurse
+          - perioperative-physician
+          - anaesthetist
+          - surgeon
+          - prehabilitation-therapist
+          - physiotherapist
+          - pharmacist
+          - dietitian
+          - specialist-nurse
+          - other
+          - ''
+          description: Clinician role within the perioperative pathway.
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: Professional registration body, such as GMC, NMC, or HCPC in the United Kingdom.
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
+        employer:
+          type: string
+          description: Employer, such as the NHS trust or health board.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
     Medication:
       type: object
       properties:
@@ -2841,6 +3058,148 @@ components:
       - description
       description: Medication catalogue, carrying the perioperative hold guidance that drives the medication
         optimization domain.
+    MedicationCreate:
+      type: object
+      description: Writable fields to create or replace a Medication (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        internationalNonproprietaryName:
+          type: string
+          description: International Nonproprietary Name (INN) of the medication, as designated by the
+            WHO.
+        brandName:
+          type: string
+          description: Brand name as the patient knows the product, such as for reconciling a patient-reported
+            medicine to its ingredient.
+        kind:
+          type: string
+          enum:
+          - prescription
+          - over-the-counter
+          - herbal
+          - complementary
+          - vitamin
+          - mineral
+          - other
+          - ''
+          description: Kind of product, such as prescription, over-the-counter, or herbal.
+        holdClass:
+          type: string
+          enum:
+          - anticoagulant
+          - antiplatelet
+          - ace-inhibitor-or-arb
+          - sglt2-inhibitor
+          - glp1-agonist
+          - insulin
+          - other-diabetes
+          - corticosteroid
+          - immunosuppressant
+          - hormone-therapy
+          - herbal
+          - psychotropic
+          - none
+          - ''
+          description: Perioperative hold class, such as anticoagulant, sglt2-inhibitor, or glp1-agonist.
+            Drives which prompt the front-end shows and which safety flag can fire.
+        holdRequired:
+          type: boolean
+          description: Whether this product normally requires a perioperative hold-and-restart plan.
+        defaultHoldStartBeforeDays:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Default number of days before surgery to stop the product, for reference only.
+            The prescriber owns the decision.
+        defaultRestartAfterDays:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Default number of days after surgery to restart the product, for reference only.
+            The prescriber owns the decision.
+        perioperativeHoldGuidance:
+          type: string
+          description: Free-text local guidance for holding and restarting this product around surgery.
+        description:
+          type: string
+          description: Description of the medication, including its uses and properties.
+      required:
+      - internationalNonproprietaryName
+      - brandName
+      - kind
+      - holdClass
+      - holdRequired
+      - perioperativeHoldGuidance
+      - description
+    MedicationPatch:
+      type: object
+      description: Partial merge-patch fields for a Medication (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        internationalNonproprietaryName:
+          type: string
+          description: International Nonproprietary Name (INN) of the medication, as designated by the
+            WHO.
+        brandName:
+          type: string
+          description: Brand name as the patient knows the product, such as for reconciling a patient-reported
+            medicine to its ingredient.
+        kind:
+          type: string
+          enum:
+          - prescription
+          - over-the-counter
+          - herbal
+          - complementary
+          - vitamin
+          - mineral
+          - other
+          - ''
+          description: Kind of product, such as prescription, over-the-counter, or herbal.
+        holdClass:
+          type: string
+          enum:
+          - anticoagulant
+          - antiplatelet
+          - ace-inhibitor-or-arb
+          - sglt2-inhibitor
+          - glp1-agonist
+          - insulin
+          - other-diabetes
+          - corticosteroid
+          - immunosuppressant
+          - hormone-therapy
+          - herbal
+          - psychotropic
+          - none
+          - ''
+          description: Perioperative hold class, such as anticoagulant, sglt2-inhibitor, or glp1-agonist.
+            Drives which prompt the front-end shows and which safety flag can fire.
+        holdRequired:
+          type: boolean
+          description: Whether this product normally requires a perioperative hold-and-restart plan.
+        defaultHoldStartBeforeDays:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Default number of days before surgery to stop the product, for reference only.
+            The prescriber owns the decision.
+        defaultRestartAfterDays:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Default number of days after surgery to restart the product, for reference only.
+            The prescriber owns the decision.
+        perioperativeHoldGuidance:
+          type: string
+          description: Free-text local guidance for holding and restarting this product around surgery.
+        description:
+          type: string
+          description: Description of the medication, including its uses and properties.
     Patient:
       type: object
       properties:
@@ -3053,6 +3412,252 @@ components:
       - notes
       description: Patient allergy, i.e. one allergen that one patient reacts to, with the reaction and
         its severity.
+    PatientAllergyCreate:
+      type: object
+      description: Writable fields to create or replace a PatientAllergy (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient table.
+        allergyId:
+          type: string
+          format: uuid
+          description: Foreign key to the allergy table.
+        reaction:
+          type: string
+          description: Reaction the patient experiences, such as urticaria, angioedema, vomiting, or abdominal
+            pain.
+        severity:
+          type: string
+          enum:
+          - mild
+          - moderate
+          - severe
+          - anaphylaxis
+          - ''
+          description: Severity of the reaction, where anaphylaxis fires the allergy-anaphylaxis-risk
+            safety flag.
+        kind:
+          type: string
+          enum:
+          - allergy
+          - intolerance
+          - avoidance-by-choice
+          - unknown
+          - ''
+          description: Whether this is a true allergy, an intolerance, or an avoidance by choice, because
+            the three lead to different dietetic advice.
+        diagnosisMethod:
+          type: string
+          enum:
+          - clinically-diagnosed
+          - skin-prick-test
+          - specific-ige
+          - oral-food-challenge
+          - elimination-and-reintroduction
+          - self-reported
+          - ''
+          description: How the allergy or intolerance was established, such as for judging the confidence
+            of a self-reported avoidance.
+        onsetOn:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of first known reaction, where known.
+        adrenalineAutoInjector:
+          type: boolean
+          description: Whether the patient carries an adrenaline auto-injector.
+        notes:
+          type: string
+          description: Free-text notes about this allergen for this patient.
+      required:
+      - patientId
+      - allergyId
+      - reaction
+      - severity
+      - kind
+      - diagnosisMethod
+      - adrenalineAutoInjector
+      - notes
+    PatientAllergyPatch:
+      type: object
+      description: Partial merge-patch fields for a PatientAllergy (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient table.
+        allergyId:
+          type: string
+          format: uuid
+          description: Foreign key to the allergy table.
+        reaction:
+          type: string
+          description: Reaction the patient experiences, such as urticaria, angioedema, vomiting, or abdominal
+            pain.
+        severity:
+          type: string
+          enum:
+          - mild
+          - moderate
+          - severe
+          - anaphylaxis
+          - ''
+          description: Severity of the reaction, where anaphylaxis fires the allergy-anaphylaxis-risk
+            safety flag.
+        kind:
+          type: string
+          enum:
+          - allergy
+          - intolerance
+          - avoidance-by-choice
+          - unknown
+          - ''
+          description: Whether this is a true allergy, an intolerance, or an avoidance by choice, because
+            the three lead to different dietetic advice.
+        diagnosisMethod:
+          type: string
+          enum:
+          - clinically-diagnosed
+          - skin-prick-test
+          - specific-ige
+          - oral-food-challenge
+          - elimination-and-reintroduction
+          - self-reported
+          - ''
+          description: How the allergy or intolerance was established, such as for judging the confidence
+            of a self-reported avoidance.
+        onsetOn:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of first known reaction, where known.
+        adrenalineAutoInjector:
+          type: boolean
+          description: Whether the patient carries an adrenaline auto-injector.
+        notes:
+          type: string
+          description: Free-text notes about this allergen for this patient.
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        givenName:
+          type: string
+          maxLength: 255
+          description: Given name or names. Blank if not recorded, or if the person has only one name.
+        familyName:
+          type: string
+          maxLength: 255
+          description: Family name, or the whole name if the person has only one name.
+        birthDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Birth date, such as for calculating age and for the paediatric safety flag.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - prefer-not-to-say
+          - ''
+          description: Sex, such as for sex-adjusted hand-grip strength cut-offs.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating body mass index (BMI).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight measurement in kg, such as for calculating body mass index (BMI).
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement, i.e. weight in kg divided by the square of height
+            in metres.
+        waistAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio
+            (WHR).
+        midUpperArmCircumferenceAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Mid-upper-arm circumference (MUAC) measurement in cm, such as for estimating the
+            MUST body mass index component when weighing is declined or impractical.
+        calfCircumferenceAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Calf circumference measurement in cm, such as for supporting the GLIM reduced-muscle-mass
+            phenotypic criterion.
+        preferredLanguage:
+          type:
+          - string
+          - 'null'
+          description: Preferred language, such as for deciding whether an interpreter is required.
+        ethnicity:
+          type:
+          - string
+          - 'null'
+          description: Ethnicity, such as for interpreting body mass index thresholds and for cultural
+            dietary requirements.
+      required:
+      - givenName
+      - familyName
+      - sex
     PatientMedication:
       type: object
       properties:
@@ -3165,6 +3770,300 @@ components:
       - notes
       description: Patient medication, i.e. one medicine that one patient takes, with the agreed perioperative
         hold-and-restart plan.
+    PatientMedicationCreate:
+      type: object
+      description: Writable fields to create or replace a PatientMedication (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient table.
+        medicationId:
+          type: string
+          format: uuid
+          description: Foreign key to the medication table.
+        dose:
+          type: string
+          description: Dose as the patient takes it, such as "5 mg".
+        frequency:
+          type: string
+          description: Frequency as the patient takes it, such as "once daily".
+        route:
+          type: string
+          enum:
+          - oral
+          - subcutaneous
+          - intravenous
+          - intramuscular
+          - inhaled
+          - topical
+          - transdermal
+          - other
+          - ''
+          description: Route of administration.
+        indication:
+          type: string
+          description: Why the patient takes this medicine, because the indication drives the thrombotic
+            or other risk of stopping it.
+        startedOn:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the patient started taking this medicine, where known.
+        prescribedBy:
+          type: string
+          description: Who prescribes the medicine, because the prescriber owns the decision to hold it.
+        adherence:
+          type: string
+          enum:
+          - full
+          - partial
+          - none
+          - unknown
+          - ''
+          description: Reported adherence.
+        holdRequired:
+          type: boolean
+          description: Whether this medicine requires a perioperative hold for this patient.
+        holdStartBeforeDays:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Agreed number of days before surgery to stop this medicine.
+        restartAfterDays:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Agreed number of days after surgery to restart this medicine.
+        holdPlanAgreed:
+          type: boolean
+          description: Whether a hold-and-restart plan has been agreed with the prescriber. An unagreed
+            plan on a hold-requiring medicine triggers the medication optimization domain.
+        holdPlanAgreedBy:
+          type: string
+          description: Who agreed the hold-and-restart plan.
+        holdPlanAgreedOn:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the hold-and-restart plan was agreed.
+        notes:
+          type: string
+          description: Free-text notes about this medicine for this patient.
+      required:
+      - patientId
+      - medicationId
+      - dose
+      - frequency
+      - route
+      - indication
+      - prescribedBy
+      - adherence
+      - holdRequired
+      - holdPlanAgreed
+      - holdPlanAgreedBy
+      - notes
+    PatientMedicationPatch:
+      type: object
+      description: Partial merge-patch fields for a PatientMedication (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient table.
+        medicationId:
+          type: string
+          format: uuid
+          description: Foreign key to the medication table.
+        dose:
+          type: string
+          description: Dose as the patient takes it, such as "5 mg".
+        frequency:
+          type: string
+          description: Frequency as the patient takes it, such as "once daily".
+        route:
+          type: string
+          enum:
+          - oral
+          - subcutaneous
+          - intravenous
+          - intramuscular
+          - inhaled
+          - topical
+          - transdermal
+          - other
+          - ''
+          description: Route of administration.
+        indication:
+          type: string
+          description: Why the patient takes this medicine, because the indication drives the thrombotic
+            or other risk of stopping it.
+        startedOn:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the patient started taking this medicine, where known.
+        prescribedBy:
+          type: string
+          description: Who prescribes the medicine, because the prescriber owns the decision to hold it.
+        adherence:
+          type: string
+          enum:
+          - full
+          - partial
+          - none
+          - unknown
+          - ''
+          description: Reported adherence.
+        holdRequired:
+          type: boolean
+          description: Whether this medicine requires a perioperative hold for this patient.
+        holdStartBeforeDays:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Agreed number of days before surgery to stop this medicine.
+        restartAfterDays:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Agreed number of days after surgery to restart this medicine.
+        holdPlanAgreed:
+          type: boolean
+          description: Whether a hold-and-restart plan has been agreed with the prescriber. An unagreed
+            plan on a hold-requiring medicine triggers the medication optimization domain.
+        holdPlanAgreedBy:
+          type: string
+          description: Who agreed the hold-and-restart plan.
+        holdPlanAgreedOn:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the hold-and-restart plan was agreed.
+        notes:
+          type: string
+          description: Free-text notes about this medicine for this patient.
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        givenName:
+          type: string
+          maxLength: 255
+          description: Given name or names. Blank if not recorded, or if the person has only one name.
+        familyName:
+          type: string
+          maxLength: 255
+          description: Family name, or the whole name if the person has only one name.
+        birthDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Birth date, such as for calculating age and for the paediatric safety flag.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - prefer-not-to-say
+          - ''
+          description: Sex, such as for sex-adjusted hand-grip strength cut-offs.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating body mass index (BMI).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight measurement in kg, such as for calculating body mass index (BMI).
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement, i.e. weight in kg divided by the square of height
+            in metres.
+        waistAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio
+            (WHR).
+        midUpperArmCircumferenceAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Mid-upper-arm circumference (MUAC) measurement in cm, such as for estimating the
+            MUST body mass index component when weighing is declined or impractical.
+        calfCircumferenceAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Calf circumference measurement in cm, such as for supporting the GLIM reduced-muscle-mass
+            phenotypic criterion.
+        preferredLanguage:
+          type:
+          - string
+          - 'null'
+          description: Preferred language, such as for deciding whether an interpreter is required.
+        ethnicity:
+          type:
+          - string
+          - 'null'
+          description: Ethnicity, such as for interpreting body mass index thresholds and for cultural
+            dietary requirements.
     PerioperativeOptimization:
       type: object
       properties:
@@ -4851,6 +5750,1677 @@ components:
       description: 'Perioperative optimization: the payload of the 16-step single-page wizard, covering
         the eight optimization domains plus the history, medication, allergy, frailty, and social context
         that shapes the prehabilitation plan.'
+    PerioperativeOptimizationCreate:
+      type: object
+      description: Writable fields to create or replace a PerioperativeOptimization (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient table.
+        clinicianId:
+          type: string
+          format: uuid
+          description: Foreign key to the clinician table, i.e. the practitioner conducting the assessment.
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - reviewed
+          - urgent
+          description: 'Workflow status of the assessment: draft, submitted, reviewed, or urgent.'
+        assessmentDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the assessment was conducted. With planned_surgery_date this is the basis
+            of the time-to-surgery gating that drives every domain status.
+        assessmentTime:
+          type:
+          - string
+          - 'null'
+          format: time
+          description: Time the assessment was conducted.
+        siteName:
+          type: string
+          maxLength: 255
+          description: Site where the assessment was conducted.
+        serviceName:
+          type: string
+          maxLength: 255
+          description: Service conducting the assessment, such as the pre-operative assessment clinic
+            or the prehabilitation service.
+        pathwayStage:
+          type: string
+          enum:
+          - referral
+          - waiting-list
+          - pre-assessment
+          - prehabilitation
+          - pre-admission
+          - review
+          - ''
+          description: Where in the perioperative pathway this assessment sits, from referral through
+            to pre-admission.
+        assessmentMode:
+          type: string
+          enum:
+          - clinic
+          - telephone
+          - video
+          - online-portal
+          - home-visit
+          - ''
+          description: How the assessment was conducted, including online-portal for the patient-completed
+            pattern such as MyPreOp.
+        referralSource:
+          type: string
+          enum:
+          - surgical-team
+          - general-practitioner
+          - anaesthetist
+          - waiting-list-office
+          - self-referral
+          - other
+          - ''
+          description: Who referred the patient into the perioperative optimization service.
+        plannedProcedure:
+          type: string
+          maxLength: 500
+          description: The procedure the patient is listed for.
+        surgicalSpecialty:
+          type: string
+          maxLength: 100
+          description: Surgical specialty responsible for the procedure.
+        consultantSurgeon:
+          type: string
+          maxLength: 255
+          description: Consultant surgeon responsible for the procedure.
+        plannedSurgeryDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Planned date of surgery. With assessment_date this determines weeks_to_surgery,
+            which every optimization domain lead time is gated against. A missing date disables gating
+            and marks every triggered domain action-required.
+        urgency:
+          type: string
+          enum:
+          - elective
+          - scheduled
+          - expedited
+          - urgent
+          - emergency
+          - ''
+          description: 'Urgency of the procedure. Emergency surgery is out of scope for this form: there
+            is no lead time to optimize in.'
+        surgicalSeverity:
+          type: string
+          enum:
+          - minor
+          - intermediate
+          - major
+          - major-plus
+          - ''
+          description: Surgical severity band, where major and major-plus raise the priority of an unoptimized
+            smoking domain.
+        laterality:
+          type: string
+          enum:
+          - left
+          - right
+          - bilateral
+          - midline
+          - na
+          - ''
+          description: Side of the body the procedure is on, where applicable.
+        anticipatedBloodLossMl:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Anticipated blood loss in ml, which raises the importance of correcting anaemia
+            before surgery.
+        anticipatedLengthOfStayDays:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Anticipated length of stay in days.
+        interpreterRequired:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether an interpreter is required for the consultation.
+        interpreterLanguage:
+          type: string
+          maxLength: 100
+          description: Language the interpreter is required for.
+        conditionCardiac:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has a cardiac diagnosis.
+        conditionRespiratory:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has a respiratory diagnosis such as asthma or chronic obstructive
+            pulmonary disease.
+        conditionRenal:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has a renal diagnosis.
+        conditionHepatic:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has a liver diagnosis.
+        conditionStroke:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has had a stroke or transient ischaemic attack.
+        conditionCancer:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has a cancer diagnosis, which often constrains how long surgery
+            can be deferred to optimize.
+        conditionRheumatological:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has a rheumatological diagnosis, which often means immunosuppressant
+            therapy.
+        conditionThyroid:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has a thyroid diagnosis.
+        conditionOther:
+          type: string
+          maxLength: 500
+          description: Any other active diagnosis relevant to perioperative optimization.
+        previousSurgery:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has had previous surgery.
+        previousSurgeryDetail:
+          type: string
+          maxLength: 500
+          description: What previous surgery the patient has had.
+        previousAnaestheticComplication:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has had a previous anaesthetic complication.
+        previousAnaestheticComplicationDetail:
+          type: string
+          maxLength: 500
+          description: Description of the previous anaesthetic complication.
+        postoperativeNauseaHistory:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has a history of postoperative nausea and vomiting.
+        difficultAirwayHistory:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a difficult airway has been documented previously.
+        malignantHyperthermiaHistory:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient or their family has a history of malignant hyperthermia.
+        venousThromboembolismHistory:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has a history of deep vein thrombosis or pulmonary embolism.
+        familyHistory:
+          type: string
+          description: Relevant family history, such as malignant hyperthermia or suxamethonium apnoea.
+        pregnancyStatus:
+          type: string
+          enum:
+          - not-applicable
+          - not-pregnant
+          - pregnant
+          - breastfeeding
+          - prefer-not-to-say
+          - ''
+          description: Pregnancy and lactation status. Elective surgery is normally deferred in pregnancy.
+        takesPrescriptionMedicines:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient takes prescription medicines.
+        takesOverTheCounterMedicines:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient takes over-the-counter medicines.
+        takesHerbalProducts:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient takes herbal or complementary products, several of which affect
+            bleeding or interact with anaesthetic agents.
+        takesAnticoagulant:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient takes an anticoagulant. Without an agreed hold-and-restart
+            plan this triggers the medication domain and a high-priority flag.
+        takesAntiplatelet:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient takes an antiplatelet. Without an agreed hold-and-restart plan
+            this triggers the medication domain and a high-priority flag.
+        takesAceInhibitorOrArb:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient takes an ACE inhibitor or angiotensin receptor blocker, commonly
+            omitted on the morning of surgery because of refractory intraoperative hypotension.
+        takesSglt2Inhibitor:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient takes an SGLT2 inhibitor. These can precipitate ketoacidosis
+            with a normal blood glucose, so an unheld SGLT2 inhibitor fires a high-priority flag.
+        takesGlp1Agonist:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient takes a GLP-1 receptor agonist (semaglutide, tirzepatide, and
+            related drugs). These delay gastric emptying, so the patient may have a full stomach despite
+            standard fasting; the aspiration-risk flag fires when GI symptoms are active or the drug was
+            not held/confirmed per guideline, per glp1_held_per_guideline and glp1_extended_clear_fluids_confirmed.
+        glp1Formulation:
+          type: string
+          enum:
+          - daily
+          - weekly
+          - ''
+          description: 'GLP-1 receptor agonist dosing formulation: daily or weekly. Drives the hold window
+            -- hold daily formulations day-of, hold weekly formulations one week before surgery.'
+        glp1HeldPerGuideline:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the GLP-1 receptor agonist was held per the agreed perioperative schedule.
+        glp1ExtendedClearFluidsConfirmed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether the patient instead followed the extended-fasting alternative: 24-hour
+            solid fast plus 4-8 hour clear-liquid fast, when the medication could not be held.'
+        glp1GiSymptoms:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient reports active GLP-1-related gastrointestinal symptoms (nausea,
+            vomiting, early satiety, reflux, bloating) at the time of assessment.
+        glp1GiSymptomsDetails:
+          type: string
+          maxLength: 500
+          description: Free-text description of the reported GLP-1-related gastrointestinal symptoms and
+            their severity.
+        glp1GastricUltrasoundPerformed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether point-of-care gastric ultrasound was performed to assess residual gastric
+            content.
+        glp1GastricUltrasoundFindings:
+          type: string
+          enum:
+          - empty
+          - low-risk
+          - full-stomach
+          - ''
+          description: 'Gastric ultrasound finding: empty, low-risk, or full-stomach.'
+        takesCorticosteroid:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient takes a systemic corticosteroid, which may require perioperative
+            supplementation and must never be stopped abruptly.
+        takesImmunosuppressant:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient takes an immunosuppressant or biologic, which affects wound
+            healing and infection risk.
+        takesHormoneTherapy:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient takes hormone therapy or a combined oral contraceptive, which
+            carries a venous thromboembolism risk.
+        medicationHoldPlanAgreed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a perioperative hold-and-restart plan has been agreed with the prescriber.
+            This is the medication domain's optimization criterion.
+        medicationHoldPlanAgreedBy:
+          type: string
+          maxLength: 255
+          description: Who agreed the hold-and-restart plan, because the prescriber owns the decision.
+        medicationAdherence:
+          type: string
+          enum:
+          - full
+          - partial
+          - none
+          - unknown
+          - ''
+          description: Reported adherence to prescribed medicines.
+        medicationNotes:
+          type: string
+          description: Free-text notes from the medication review.
+        hasDrugAllergy:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has a drug allergy.
+        drugAllergyDetail:
+          type: string
+          maxLength: 500
+          description: Which drugs the patient reacts to, and how.
+        hasFoodAllergy:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has a food allergy, which constrains oral nutritional supplements
+            and enteral feeds.
+        foodAllergyDetail:
+          type: string
+          maxLength: 500
+          description: Which foods the patient reacts to, and how.
+        hasLatexAllergy:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has a latex allergy, which changes theatre preparation.
+        hasAdhesiveAllergy:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient reacts to adhesives or dressings.
+        hasContrastAllergy:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient reacts to radiological contrast media.
+        allergySeverity:
+          type: string
+          enum:
+          - mild
+          - moderate
+          - severe
+          - anaphylaxis
+          - ''
+          description: Worst recorded reaction severity, where anaphylaxis changes theatre and recovery
+            preparation.
+        adrenalineAutoInjector:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient carries an adrenaline auto-injector.
+        allergyNotes:
+          type: string
+          description: Free-text notes about allergies and intolerances.
+        bloodsSampleDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the blood sample was taken, so the report can say how current the results
+            are.
+        haemoglobinGPerL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Haemoglobin in g per litre. Below 130 in men or 120 in women triggers the anaemia
+            domain; below 80 forces a defer-surgery band and a high-priority flag.
+        meanCellVolumeFl:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Mean cell volume in femtolitres, which helps characterize the anaemia.
+        ferritinUgPerL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Ferritin in micrograms per litre. Below 30 indicates absolute iron deficiency and
+            triggers the anaemia domain.
+        transferrinSaturationPercent:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Transferrin saturation as a percentage. Below 20 with a ferritin of 30 to 100 indicates
+            functional iron deficiency.
+        vitaminB12NgPerL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Vitamin B12 in nanograms per litre, an alternative cause of anaemia.
+        folateUgPerL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Serum folate in micrograms per litre, an alternative cause of anaemia.
+        cReactiveProteinMgPerL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: C-reactive protein in mg per litre. Inflammation raises ferritin, so a high value
+            changes how the iron studies are read.
+        creatinineUmolPerL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Serum creatinine in micromol per litre.
+        egfrMlPerMin:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Estimated glomerular filtration rate in ml per minute per 1.73 square metres. Below
+            30 raises the renal-optimization flag.
+        anaemiaKnownCause:
+          type: string
+          maxLength: 255
+          description: Known or suspected cause of the anaemia. Iron deficiency in an adult may indicate
+            gastrointestinal blood loss and warrants its own pathway.
+        anaemiaTreatmentStarted:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether iron or other anaemia treatment has already started, which moves the anaemia
+            domain from action-required to in-progress.
+        anaemiaTreatmentRoute:
+          type: string
+          enum:
+          - oral
+          - intravenous
+          - none
+          - ''
+          description: Route of iron replacement. Intravenous iron needs a 4-week lead time; oral iron
+            needs 8.
+        anaemiaTreatmentStartDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date anaemia treatment started.
+        previousTransfusion:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has been transfused before.
+        groupAndSaveDone:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a group and save sample has been taken.
+        anaemiaNotes:
+          type: string
+          description: Free-text notes about anaemia and iron status.
+        diabetesType:
+          type: string
+          enum:
+          - none
+          - type-1
+          - type-2
+          - gestational
+          - other
+          - ''
+          description: Diabetes diagnosis and type. A raised HbA1c with no diagnosis recorded fires the
+            undiagnosed-diabetes flag.
+        diabetesDurationYears:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: How long the patient has had diabetes, in years.
+        hba1cMmolPerMol:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Glycated haemoglobin in mmol per mol. At or above 48 triggers the glycaemic-control
+            domain; at or above 69, the CPOC deferral threshold of 8.5 percent, it forces a defer-surgery
+            band and a high-priority flag.
+        hba1cSampleDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the HbA1c sample was taken. HbA1c reflects roughly three months of glycaemia,
+            which is why the domain lead time is 12 weeks.
+        capillaryGlucoseMmolPerL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Capillary blood glucose in mmol per litre at the time of assessment.
+        diabetesTreatment:
+          type: string
+          enum:
+          - diet-only
+          - oral-agents
+          - insulin
+          - oral-and-insulin
+          - glp1-agonist
+          - other
+          - ''
+          description: How the patient's diabetes is treated.
+        insulinRegimen:
+          type: string
+          maxLength: 255
+          description: The patient's insulin regimen, which needs a written day-of-surgery plan.
+        hypoglycaemiaAwareness:
+          type: string
+          enum:
+          - normal
+          - impaired
+          - absent
+          - ''
+          description: Whether the patient is aware of hypoglycaemia, because impaired or absent awareness
+            changes perioperative monitoring.
+        diabetesTeamReview:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the diabetes team has reviewed the patient, which moves the glycaemic-control
+            domain to in-progress.
+        diabetesTeamReviewDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of the diabetes-team review.
+        footCheckDone:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a diabetic foot check has been done, because pressure injury risk rises
+            during long procedures.
+        glycaemicNotes:
+          type: string
+          description: Free-text notes about glycaemic control.
+        smokingStatus:
+          type: string
+          enum:
+          - never
+          - former
+          - current
+          - ''
+          description: Smoking status. Any current smoker triggers the smoking domain, which needs a 4-week
+            lead time for the respiratory benefit.
+        cigarettesPerDay:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Cigarettes smoked per day.
+        packYears:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Pack-years of smoking history.
+        quitDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the patient stopped smoking, so weeks quit before surgery can be computed.
+        smokingCessationOffered:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether cessation support was offered.
+        smokingCessationAccepted:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient accepted cessation support, which moves the smoking domain
+            to in-progress.
+        nicotineReplacement:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether nicotine replacement therapy has been supplied.
+        vaping:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient vapes.
+        smokingNotes:
+          type: string
+          description: Free-text notes about smoking and tobacco.
+        alcoholUnitsPerWeek:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Alcohol consumption in United Kingdom units per week. Above 14 triggers the alcohol
+            domain.
+        auditCFrequency:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'AUDIT-C question 1: how often the patient has a drink containing alcohol, scored
+            0 to 4.'
+        auditCTypicalQuantity:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'AUDIT-C question 2: how many standard drinks on a typical drinking day, scored
+            0 to 4.'
+        auditCBingeFrequency:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'AUDIT-C question 3: how often the patient has six or more drinks on one occasion,
+            scored 0 to 4.'
+        alcoholDependenceFeatures:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether features of alcohol dependence are present, because withdrawal may occur
+            during the hospital stay.
+        alcoholReductionPlanAgreed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a reduction plan has been agreed, which moves the alcohol domain to in-progress.
+        alcoholServicesReferral:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has been referred to alcohol services.
+        recreationalDrugUse:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient uses recreational drugs, which can interact with anaesthetic
+            agents.
+        recreationalDrugDetail:
+          type: string
+          maxLength: 255
+          description: Which recreational drugs the patient uses.
+        alcoholNotes:
+          type: string
+          description: Free-text notes about alcohol and other substances.
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in cm, for the body mass index component of MUST.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kg, for the body mass index and weight-loss components of MUST.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index in kg per square metre, scored as MUST step 1.
+        usualWeightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: The patient's usual or pre-illness weight in kg, i.e. the baseline for percentage
+            weight loss.
+        weightLossPercent:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Percentage unintentional weight loss over the last three to six months, scored
+            as MUST step 2. Above 10 also triggers the nutrition domain on its own.
+        weightLossIsIntentional:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the weight loss was intentional. Only unplanned loss scores in MUST.
+        acutelyIll:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient is acutely ill, i.e. the first half of the MUST step 3 acute
+            disease effect criterion.
+        noNutritionalIntakeOver5Days:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether there has been, or is likely to be, no nutritional intake for more than
+            five days, i.e. the second half of the MUST step 3 criterion.
+        appetite:
+          type: string
+          enum:
+          - good
+          - fair
+          - poor
+          - absent
+          - ''
+          description: The patient's appetite.
+        oralNutritionalSupplements:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether oral nutritional supplements have been started, which moves the nutrition
+            domain to in-progress.
+        immunonutrition:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether immunonutrition has been started, typically for five to seven days before
+            major gastrointestinal surgery.
+        dietitianReferral:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has been referred to a dietitian.
+        nutritionNotes:
+          type: string
+          description: Free-text notes about nutritional screening.
+        usualActivityLevel:
+          type: string
+          enum:
+          - sedentary
+          - lightly-active
+          - moderately-active
+          - very-active
+          - ''
+          description: The patient's usual physical activity level.
+        climbsFlightOfStairs:
+          type: string
+          enum:
+          - yes-easily
+          - yes-with-difficulty
+          - 'no'
+          - ''
+          description: Whether the patient can climb a flight of stairs without stopping, the plain-language
+            proxy for four metabolic equivalents that most patients can answer.
+        metabolicEquivalents:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Estimated metabolic equivalents. Below 4 triggers the physical-fitness domain;
+            4 METs is the classic threshold below which perioperative risk rises.
+        dukeActivityStatusIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Duke Activity Status Index. Below 34 triggers the physical-fitness domain.
+        sixMinuteWalkMetres:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Six-minute walk distance in metres. Below 400 triggers the physical-fitness domain.
+        cpetAnaerobicThreshold:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Anaerobic threshold in ml per kg per minute on cardiopulmonary exercise testing.
+            Below 11 triggers the physical-fitness domain.
+        cpetPeakVo2:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Peak oxygen uptake in ml per kg per minute on cardiopulmonary exercise testing.
+        gripStrengthKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Hand-grip strength in kg by dynamometer.
+        prehabilitationOffered:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a prehabilitation programme was offered.
+        prehabilitationEnrolled:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient enrolled in prehabilitation, which moves the physical-fitness
+            domain to in-progress.
+        prehabilitationSessionsPerWeek:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of prehabilitation sessions per week.
+        prehabilitationStartDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the prehabilitation programme started.
+        proteinSupplementationRecommended:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether protein supplementation is recommended, particularly for a frail patient
+            on a GLP-1 receptor agonist at risk of accelerated sarcopenia.
+        fitnessNotes:
+          type: string
+          description: Free-text notes about functional capacity and physical fitness.
+        clinicalFrailtyScale:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Clinical Frailty Scale, 1 to 9. Reported and flagged at 7 or above, but not gated,
+            because frailty is rarely reversible in a weeks-long window. A score of 5 or above indicates
+            a Mini-Cog.
+        friedWeakness:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Fried Frailty Phenotype criterion: weakness, i.e. reduced grip strength for sex
+            and BMI.'
+        friedSlowness:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Fried Frailty Phenotype criterion: slowness, i.e. reduced walking speed for sex
+            and height.'
+        friedLowPhysicalActivity:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Fried Frailty Phenotype criterion: low physical activity level.'
+        friedExhaustion:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Fried Frailty Phenotype criterion: self-reported exhaustion.'
+        friedUnintentionalWeightLoss:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Fried Frailty Phenotype criterion: unintentional weight loss.'
+        riskAnalysisIndexScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Risk Analysis Index (RAI) score; higher scores indicate greater frailty.
+        miniCogPerformed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the Mini-Cog cognitive screen was performed, indicated when the Clinical
+            Frailty Scale is 5 or above.
+        miniCogScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Mini-Cog total score 0-5 (three-item recall plus clock-draw test). A score of 0-2
+            suggests cognitive impairment.
+        cognitiveScreenTool:
+          type: string
+          enum:
+          - 4at
+          - amt
+          - moca
+          - mmse
+          - none
+          - ''
+          description: Which cognitive screening tool was used.
+        cognitiveScreenScore:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Score from the cognitive screening tool used.
+        cognitiveImpairment:
+          type: string
+          enum:
+          - none
+          - mild
+          - moderate
+          - severe
+          - ''
+          description: Degree of cognitive impairment, which affects consent, recall, and postoperative
+            delirium risk.
+        capacityConcern:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether there is a concern about the patient's capacity to consent, which fires
+            the capacity-concern flag.
+        fallsInLast12Months:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of falls in the last 12 months.
+        mobilityAid:
+          type: string
+          enum:
+          - none
+          - stick
+          - frame
+          - crutches
+          - wheelchair
+          - bed-bound
+          - ''
+          description: What mobility aid the patient uses, which shapes what prehabilitation can realistically
+            involve.
+        livingSituation:
+          type: string
+          enum:
+          - alone
+          - with-partner
+          - with-family
+          - shared-house
+          - care-home
+          - supported-living
+          - homeless
+          - other
+          - ''
+          description: The patient's living situation, which bears on discharge planning.
+        carePackage:
+          type: string
+          enum:
+          - none
+          - informal
+          - daily
+          - twice-daily
+          - live-in
+          - ''
+          description: What care package the patient already receives.
+        frailtyNotes:
+          type: string
+          description: Free-text notes about frailty, cognition, and falls.
+        systolicBp:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Systolic blood pressure in mmHg. At or above 180 triggers the cardiorespiratory
+            domain and fires the uncontrolled-hypertension flag.
+        diastolicBp:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Diastolic blood pressure in mmHg. At or above 110 triggers the cardiorespiratory
+            domain and fires the uncontrolled-hypertension flag.
+        heartRate:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Heart rate in beats per minute.
+        heartRhythm:
+          type: string
+          enum:
+          - sinus
+          - atrial-fibrillation
+          - flutter
+          - heart-block
+          - paced
+          - other
+          - ''
+          description: Cardiac rhythm, such as sinus or atrial fibrillation.
+        murmurPresent:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a murmur is audible, which may warrant an echocardiogram before surgery.
+        exerciseTolerance:
+          type: string
+          enum:
+          - good
+          - moderate
+          - poor
+          - unable
+          - ''
+          description: Clinician-assessed exercise tolerance.
+        ejectionFractionPercent:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Left ventricular ejection fraction as a percentage. Below 40 triggers the cardiorespiratory
+            domain and fires a high-priority flag.
+        echoDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of the echocardiogram the ejection fraction came from.
+        asthmaControl:
+          type: string
+          enum:
+          - none
+          - controlled
+          - partly-controlled
+          - uncontrolled
+          - ''
+          description: Asthma control. Uncontrolled asthma triggers the cardiorespiratory domain.
+        copdControl:
+          type: string
+          enum:
+          - none
+          - controlled
+          - partly-controlled
+          - uncontrolled
+          - ''
+          description: Chronic obstructive pulmonary disease control. Uncontrolled COPD triggers the cardiorespiratory
+            domain.
+        inhalerTechniqueChecked:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether inhaler technique has been checked, one of the quickest respiratory optimizations
+            available.
+        rescueSteroids:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has rescue steroids at home.
+        spirometryFev1Percent:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Forced expiratory volume in one second as a percentage of predicted.
+        stopBangScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: STOP-BANG obstructive sleep apnoea screening score, 0 to 8. A score of 5 or more
+            without a sleep-apnoea diagnosis triggers the cardiorespiratory domain.
+        sleepApnoeaDiagnosis:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether obstructive sleep apnoea has been diagnosed.
+        cpapUse:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient uses continuous positive airway pressure, which should be brought
+            to hospital.
+        oxygenSaturationPercent:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Peripheral oxygen saturation as a percentage on room air. Below 92 fires the respiratory-optimization
+            flag.
+        cardiorespiratoryNotes:
+          type: string
+          description: Free-text notes about cardiorespiratory optimization.
+        anxietyLevel:
+          type: string
+          enum:
+          - none
+          - mild
+          - moderate
+          - severe
+          - ''
+          description: The patient's anxiety about the procedure, which affects recovery and adherence
+            to the plan.
+        depressionScreen:
+          type: string
+          enum:
+          - negative
+          - positive
+          - not-done
+          - ''
+          description: Outcome of the depression screen.
+        understandsProcedure:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient understands what the procedure involves.
+        expectationsRealistic:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient's expectations of the outcome are realistic.
+        sharedDecisionMakingDiscussed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a shared decision-making conversation has taken place, including the option
+            of not having surgery.
+        hasCarer:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has a carer.
+        transportHomeArranged:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether transport home after the procedure has been arranged.
+        supportAfterDischarge:
+          type: string
+          enum:
+          - good
+          - some
+          - limited
+          - none
+          - ''
+          description: What support the patient will have after discharge.
+        healthLiteracy:
+          type: string
+          enum:
+          - high
+          - moderate
+          - low
+          - ''
+          description: The patient's health literacy, which sets the reading level of the prehabilitation
+            materials.
+        psychologicalSupportOffered:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether psychological support has been offered as part of multimodal prehabilitation.
+        socialNotes:
+          type: string
+          description: Free-text notes about psychological readiness and social support.
+        planAnaemia:
+          type: string
+          maxLength: 500
+          description: Optimization plan for the anaemia domain.
+        referralAnaemia:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether an onward referral was made for the anaemia domain, such as to haematology
+            or an iron-infusion service.
+        planGlycaemicControl:
+          type: string
+          maxLength: 500
+          description: Optimization plan for the glycaemic-control domain.
+        referralGlycaemicControl:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether an onward referral was made for the glycaemic-control domain, such as to
+            the diabetes team.
+        planSmoking:
+          type: string
+          maxLength: 500
+          description: Optimization plan for the smoking domain.
+        referralSmoking:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether an onward referral was made for the smoking domain, such as to a stop-smoking
+            service.
+        planAlcohol:
+          type: string
+          maxLength: 500
+          description: Optimization plan for the alcohol domain.
+        referralAlcohol:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether an onward referral was made for the alcohol domain, such as to alcohol
+            services.
+        planNutrition:
+          type: string
+          maxLength: 500
+          description: Optimization plan for the nutrition domain.
+        referralNutrition:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether an onward referral was made for the nutrition domain, such as to a dietitian.
+        planPhysicalFitness:
+          type: string
+          maxLength: 500
+          description: Optimization plan for the physical-fitness domain.
+        referralPhysicalFitness:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether an onward referral was made for the physical-fitness domain, such as to
+            a prehabilitation programme.
+        planMedication:
+          type: string
+          maxLength: 500
+          description: Optimization plan for the medication domain, i.e. the agreed hold-and-restart arrangements.
+        referralMedication:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether an onward referral was made for the medication domain, such as to a pharmacist
+            or the prescribing specialty.
+        planCardiorespiratory:
+          type: string
+          maxLength: 500
+          description: Optimization plan for the cardiorespiratory domain.
+        referralCardiorespiratory:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether an onward referral was made for the cardiorespiratory domain, such as to
+            cardiology, respiratory medicine, or a sleep service.
+        responsibleClinician:
+          type: string
+          maxLength: 255
+          description: Clinician responsible for delivering and reviewing the optimization plan.
+        planAgreedWithPatient:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient agreed to the optimization plan.
+        planSharedWithPatient:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a copy of the plan was given to the patient.
+        nextReviewDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of the next planned optimization review.
+        planNotes:
+          type: string
+          description: Free-text notes about the optimization plan as a whole.
+        gateDecision:
+          type: string
+          enum:
+          - proceed
+          - proceed-with-prehabilitation
+          - defer-and-optimize
+          - accept-unoptimized-risk
+          - mdt-review
+          - cancel
+          - ''
+          description: 'The explicit human decision recorded at sign-off. A computed defer-surgery band
+            never decides on its own: a clinician must choose to proceed, proceed with prehabilitation,
+            defer and optimize, accept the unoptimized risk, refer to MDT, or cancel.'
+        additionalNotes:
+          type: string
+          description: Any additional notes the clinician records.
+      required:
+      - patientId
+      - clinicianId
+      - status
+      - siteName
+      - serviceName
+      - pathwayStage
+      - assessmentMode
+      - referralSource
+      - plannedProcedure
+      - surgicalSpecialty
+      - consultantSurgeon
+      - urgency
+      - surgicalSeverity
+      - laterality
+      - interpreterRequired
+      - interpreterLanguage
+      - conditionCardiac
+      - conditionRespiratory
+      - conditionRenal
+      - conditionHepatic
+      - conditionStroke
+      - conditionCancer
+      - conditionRheumatological
+      - conditionThyroid
+      - conditionOther
+      - previousSurgery
+      - previousSurgeryDetail
+      - previousAnaestheticComplication
+      - previousAnaestheticComplicationDetail
+      - postoperativeNauseaHistory
+      - difficultAirwayHistory
+      - malignantHyperthermiaHistory
+      - venousThromboembolismHistory
+      - familyHistory
+      - pregnancyStatus
+      - takesPrescriptionMedicines
+      - takesOverTheCounterMedicines
+      - takesHerbalProducts
+      - takesAnticoagulant
+      - takesAntiplatelet
+      - takesAceInhibitorOrArb
+      - takesSglt2Inhibitor
+      - takesGlp1Agonist
+      - glp1Formulation
+      - glp1HeldPerGuideline
+      - glp1ExtendedClearFluidsConfirmed
+      - glp1GiSymptoms
+      - glp1GiSymptomsDetails
+      - glp1GastricUltrasoundPerformed
+      - glp1GastricUltrasoundFindings
+      - takesCorticosteroid
+      - takesImmunosuppressant
+      - takesHormoneTherapy
+      - medicationHoldPlanAgreed
+      - medicationHoldPlanAgreedBy
+      - medicationAdherence
+      - medicationNotes
+      - hasDrugAllergy
+      - drugAllergyDetail
+      - hasFoodAllergy
+      - foodAllergyDetail
+      - hasLatexAllergy
+      - hasAdhesiveAllergy
+      - hasContrastAllergy
+      - allergySeverity
+      - adrenalineAutoInjector
+      - allergyNotes
+      - anaemiaKnownCause
+      - anaemiaTreatmentStarted
+      - anaemiaTreatmentRoute
+      - previousTransfusion
+      - groupAndSaveDone
+      - anaemiaNotes
+      - diabetesType
+      - diabetesTreatment
+      - insulinRegimen
+      - hypoglycaemiaAwareness
+      - diabetesTeamReview
+      - footCheckDone
+      - glycaemicNotes
+      - smokingStatus
+      - smokingCessationOffered
+      - smokingCessationAccepted
+      - nicotineReplacement
+      - vaping
+      - smokingNotes
+      - alcoholDependenceFeatures
+      - alcoholReductionPlanAgreed
+      - alcoholServicesReferral
+      - recreationalDrugUse
+      - recreationalDrugDetail
+      - alcoholNotes
+      - weightLossIsIntentional
+      - acutelyIll
+      - noNutritionalIntakeOver5Days
+      - appetite
+      - oralNutritionalSupplements
+      - immunonutrition
+      - dietitianReferral
+      - nutritionNotes
+      - usualActivityLevel
+      - climbsFlightOfStairs
+      - prehabilitationOffered
+      - prehabilitationEnrolled
+      - proteinSupplementationRecommended
+      - fitnessNotes
+      - friedWeakness
+      - friedSlowness
+      - friedLowPhysicalActivity
+      - friedExhaustion
+      - friedUnintentionalWeightLoss
+      - miniCogPerformed
+      - cognitiveScreenTool
+      - cognitiveImpairment
+      - capacityConcern
+      - mobilityAid
+      - livingSituation
+      - carePackage
+      - frailtyNotes
+      - heartRhythm
+      - murmurPresent
+      - exerciseTolerance
+      - asthmaControl
+      - copdControl
+      - inhalerTechniqueChecked
+      - rescueSteroids
+      - sleepApnoeaDiagnosis
+      - cpapUse
+      - cardiorespiratoryNotes
+      - anxietyLevel
+      - depressionScreen
+      - understandsProcedure
+      - expectationsRealistic
+      - sharedDecisionMakingDiscussed
+      - hasCarer
+      - transportHomeArranged
+      - supportAfterDischarge
+      - healthLiteracy
+      - psychologicalSupportOffered
+      - socialNotes
+      - planAnaemia
+      - referralAnaemia
+      - planGlycaemicControl
+      - referralGlycaemicControl
+      - planSmoking
+      - referralSmoking
+      - planAlcohol
+      - referralAlcohol
+      - planNutrition
+      - referralNutrition
+      - planPhysicalFitness
+      - referralPhysicalFitness
+      - planMedication
+      - referralMedication
+      - planCardiorespiratory
+      - referralCardiorespiratory
+      - responsibleClinician
+      - planAgreedWithPatient
+      - planSharedWithPatient
+      - planNotes
+      - gateDecision
+      - additionalNotes
     PerioperativeOptimizationGrade:
       type: object
       properties:
@@ -5042,6 +7612,183 @@ components:
       - gradedAt
       description: Computed and signed-off grading result for one perioperative optimization assessment,
         holding the engine-computed and clinician-final surgical readiness bands.
+    PerioperativeOptimizationGradeCreate:
+      type: object
+      description: Writable fields to create or replace a PerioperativeOptimizationGrade (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        perioperativeOptimizationId:
+          type: string
+          format: uuid
+          description: Foreign key to the perioperative_optimization table, unique because grading is
+            one-to-one with the assessment.
+        weeksToSurgery:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Whole weeks between the assessment date and the planned surgery date, the value
+            every domain lead time is gated against. Negative where the surgery date precedes the assessment
+            date; NULL where either date is missing.
+        gatingApplied:
+          type: boolean
+          description: Whether time-to-surgery gating could be applied, i.e. whether both dates were present.
+            When false, every triggered domain reports action-required and the report says gating was
+            not applied.
+        mustScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Malnutrition Universal Screening Tool total, 0 to 6, driving the nutrition domain.
+        mustRisk:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'MUST risk category: low for 0, medium for 1, high for 2 or more.'
+        auditCScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: AUDIT-C alcohol consumption score, 0 to 12, driving the alcohol domain.
+        stopBangScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: STOP-BANG obstructive sleep apnoea screening score, 0 to 8, contributing to the
+            cardiorespiratory domain.
+        dukeActivityStatusIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Duke Activity Status Index, contributing to the physical fitness domain.
+        clinicalFrailtyScale:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Clinical Frailty Scale, 1 to 9. Reported and flagged but not gated, because frailty
+            is rarely reversible in the available window.
+        friedPhenotypeScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Fried Frailty Phenotype score (0-5): count of weakness, slowness, low activity,
+            exhaustion, and unintentional weight loss criteria met.'
+        friedFrailtyCategory:
+          type: string
+          enum:
+          - robust
+          - pre-frail
+          - frail
+          - ''
+          description: 'Fried Frailty Phenotype category derived from the score: robust (0), pre-frail
+            (1-2), or frail (3-5).'
+        domainsOptimized:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Count of the eight domains graded optimized or not-applicable.
+        domainsInProgress:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Count of the eight domains graded in-progress.
+        domainsActionRequired:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Count of the eight domains graded action-required.
+        domainsInsufficientTime:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Count of the eight domains graded insufficient-time. Any value above zero forces
+            a defer-surgery readiness band.
+        computedReadiness:
+          type: string
+          enum:
+          - ready
+          - optimization-in-progress
+          - optimization-required
+          - defer-surgery
+          - ''
+          description: Surgical readiness band computed by the engine using the max-grade algorithm across
+            the eight domains.
+        finalReadiness:
+          type: string
+          enum:
+          - ready
+          - optimization-in-progress
+          - optimization-required
+          - defer-surgery
+          - ''
+          description: Surgical readiness band signed off by the clinician, which may equal or differ
+            from the computed band.
+        overrideReason:
+          type: string
+          maxLength: 500
+          description: Reason the clinician set a final band differently from the computed band, mandatory
+            when they differ. Safety flags are unaffected by the override.
+        gateDecision:
+          type: string
+          enum:
+          - proceed
+          - proceed-with-prehabilitation
+          - defer-and-optimize
+          - accept-unoptimized-risk
+          - mdt-review
+          - cancel
+          - ''
+          description: 'The explicit human decision recorded at sign-off: proceed, proceed-with-prehabilitation,
+            defer-and-optimize, accept-unoptimized-risk, mdt-review, or cancel.'
+        recommendedEarliestSurgeryDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Earliest date at which every triggered domain would have had its full lead time,
+            derived from the largest domain shortfall.
+        clinicianNotes:
+          type: string
+          description: Free-text clinician summary notes.
+        signedByName:
+          type: string
+          maxLength: 255
+          description: Name of the clinician who signed the assessment.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of the clinician electronic signature.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
+      required:
+      - perioperativeOptimizationId
+      - gatingApplied
+      - mustRisk
+      - friedFrailtyCategory
+      - computedReadiness
+      - finalReadiness
+      - overrideReason
+      - gateDecision
+      - clinicianNotes
+      - signedByName
+      - gradedAt
     PerioperativeOptimizationGradeDomain:
       type: object
       properties:
@@ -5145,6 +7892,172 @@ components:
       - targetValue
       description: Per-domain optimization result, one row per optimization domain per assessment. The
         domain statuses are this form primary output rather than an audit trail beneath a single score.
+    PerioperativeOptimizationGradeDomainCreate:
+      type: object
+      description: Writable fields to create or replace a PerioperativeOptimizationGradeDomain (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        perioperativeOptimizationGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent perioperative_optimization_grade table.
+        domain:
+          type: string
+          enum:
+          - anaemia
+          - glycaemic-control
+          - smoking
+          - alcohol
+          - nutrition
+          - physical-fitness
+          - medication
+          - cardiorespiratory
+          description: Which of the eight optimization domains this row grades.
+        status:
+          type: string
+          enum:
+          - optimized
+          - in-progress
+          - action-required
+          - insufficient-time
+          - not-applicable
+          - ''
+          description: 'Domain status after time-to-surgery gating: optimized, in-progress, action-required,
+            insufficient-time, or not-applicable.'
+        triggered:
+          type: boolean
+          description: Whether the domain screening threshold was crossed, i.e. whether there is anything
+            to optimize.
+        leadTimeWeeks:
+          type: integer
+          format: int32
+          description: Minimum weeks before surgery the intervention needs in order to work, per doc/optimization-domains.md.
+        weeksShortfall:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: How many weeks short of the lead time this assessment is, i.e. how much later the
+            surgery would have to be for the intervention to work. NULL when there is enough time.
+        ruleId:
+          type: string
+          maxLength: 30
+          description: Stable identifier of the rule that triggered the domain, such as R-ANAEMIA-3.
+        finding:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what triggered the domain.
+        intervention:
+          type: string
+          maxLength: 500
+          description: The intervention this domain calls for.
+        interventionStarted:
+          type: boolean
+          description: Whether the intervention has already been started, which moves the domain from
+            action-required to in-progress.
+        referralMade:
+          type: boolean
+          description: Whether an onward referral for this domain has been made.
+        targetValue:
+          type: string
+          maxLength: 255
+          description: Target value for the domain, such as a haemoglobin or HbA1c figure to reach before
+            surgery.
+        startDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the intervention for this domain started, or is planned to start.
+      required:
+      - perioperativeOptimizationGradeId
+      - domain
+      - status
+      - triggered
+      - leadTimeWeeks
+      - ruleId
+      - finding
+      - intervention
+      - interventionStarted
+      - referralMade
+      - targetValue
+    PerioperativeOptimizationGradeDomainPatch:
+      type: object
+      description: Partial merge-patch fields for a PerioperativeOptimizationGradeDomain (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        perioperativeOptimizationGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent perioperative_optimization_grade table.
+        domain:
+          type: string
+          enum:
+          - anaemia
+          - glycaemic-control
+          - smoking
+          - alcohol
+          - nutrition
+          - physical-fitness
+          - medication
+          - cardiorespiratory
+          description: Which of the eight optimization domains this row grades.
+        status:
+          type: string
+          enum:
+          - optimized
+          - in-progress
+          - action-required
+          - insufficient-time
+          - not-applicable
+          - ''
+          description: 'Domain status after time-to-surgery gating: optimized, in-progress, action-required,
+            insufficient-time, or not-applicable.'
+        triggered:
+          type: boolean
+          description: Whether the domain screening threshold was crossed, i.e. whether there is anything
+            to optimize.
+        leadTimeWeeks:
+          type: integer
+          format: int32
+          description: Minimum weeks before surgery the intervention needs in order to work, per doc/optimization-domains.md.
+        weeksShortfall:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: How many weeks short of the lead time this assessment is, i.e. how much later the
+            surgery would have to be for the intervention to work. NULL when there is enough time.
+        ruleId:
+          type: string
+          maxLength: 30
+          description: Stable identifier of the rule that triggered the domain, such as R-ANAEMIA-3.
+        finding:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what triggered the domain.
+        intervention:
+          type: string
+          maxLength: 500
+          description: The intervention this domain calls for.
+        interventionStarted:
+          type: boolean
+          description: Whether the intervention has already been started, which moves the domain from
+            action-required to in-progress.
+        referralMade:
+          type: boolean
+          description: Whether an onward referral for this domain has been made.
+        targetValue:
+          type: string
+          maxLength: 255
+          description: Target value for the domain, such as a haemoglobin or HbA1c figure to reach before
+            surgery.
+        startDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the intervention for this domain started, or is planned to start.
     PerioperativeOptimizationGradeFlag:
       type: object
       properties:
@@ -5237,6 +8150,1827 @@ components:
       - suggestedAction
       description: Safety-critical flags that fire independently of the surgical readiness band, with
         a priority and a suggested action for the perioperative team.
+    PerioperativeOptimizationGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a PerioperativeOptimizationGradeFlag (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        perioperativeOptimizationGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent perioperative_optimization_grade table.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier, such as F-SGLT2-INHIBITOR-NOT-HELD-001.
+        category:
+          type: string
+          enum:
+          - severe-anaemia
+          - iron-deficiency-untreated
+          - hba1c-above-threshold
+          - undiagnosed-diabetes
+          - sglt2-inhibitor-not-held
+          - glp1-agonist-aspiration-risk
+          - anticoagulation-plan-missing
+          - insufficient-time-to-optimize
+          - active-smoker-major-surgery
+          - alcohol-dependence-risk
+          - high-malnutrition-risk
+          - poor-functional-capacity
+          - severe-frailty
+          - uncontrolled-hypertension
+          - cardiac-optimization-required
+          - respiratory-optimization-required
+          - osa-unassessed
+          - renal-optimization-required
+          - prior-anaesthetic-complication
+          - cognitive-assessment-indicated
+          - sarcopenia-risk
+          - dehydration-aki-risk
+          - rebound-glycaemic-risk
+          - psychological-support-required
+          - social-support-gap
+          - capacity-concern
+          - pregnancy
+          - paediatric
+          - safeguarding
+          - other
+          - ''
+          description: Flag category, such as sglt2-inhibitor-not-held or insufficient-time-to-optimize.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, or high.'
+        domain:
+          type: string
+          maxLength: 30
+          description: Optimization domain the flag relates to, where it belongs to one, so a dashboard
+            can group flags by domain.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action, such as "agree a hold-and-restart plan with the prescriber
+            before admission".
+      required:
+      - perioperativeOptimizationGradeId
+      - flagId
+      - category
+      - priority
+      - domain
+      - description
+      - suggestedAction
+    PerioperativeOptimizationGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a PerioperativeOptimizationGradeFlag (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        perioperativeOptimizationGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent perioperative_optimization_grade table.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier, such as F-SGLT2-INHIBITOR-NOT-HELD-001.
+        category:
+          type: string
+          enum:
+          - severe-anaemia
+          - iron-deficiency-untreated
+          - hba1c-above-threshold
+          - undiagnosed-diabetes
+          - sglt2-inhibitor-not-held
+          - glp1-agonist-aspiration-risk
+          - anticoagulation-plan-missing
+          - insufficient-time-to-optimize
+          - active-smoker-major-surgery
+          - alcohol-dependence-risk
+          - high-malnutrition-risk
+          - poor-functional-capacity
+          - severe-frailty
+          - uncontrolled-hypertension
+          - cardiac-optimization-required
+          - respiratory-optimization-required
+          - osa-unassessed
+          - renal-optimization-required
+          - prior-anaesthetic-complication
+          - cognitive-assessment-indicated
+          - sarcopenia-risk
+          - dehydration-aki-risk
+          - rebound-glycaemic-risk
+          - psychological-support-required
+          - social-support-gap
+          - capacity-concern
+          - pregnancy
+          - paediatric
+          - safeguarding
+          - other
+          - ''
+          description: Flag category, such as sglt2-inhibitor-not-held or insufficient-time-to-optimize.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, or high.'
+        domain:
+          type: string
+          maxLength: 30
+          description: Optimization domain the flag relates to, where it belongs to one, so a dashboard
+            can group flags by domain.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action, such as "agree a hold-and-restart plan with the prescriber
+            before admission".
+    PerioperativeOptimizationGradePatch:
+      type: object
+      description: Partial merge-patch fields for a PerioperativeOptimizationGrade (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        perioperativeOptimizationId:
+          type: string
+          format: uuid
+          description: Foreign key to the perioperative_optimization table, unique because grading is
+            one-to-one with the assessment.
+        weeksToSurgery:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Whole weeks between the assessment date and the planned surgery date, the value
+            every domain lead time is gated against. Negative where the surgery date precedes the assessment
+            date; NULL where either date is missing.
+        gatingApplied:
+          type: boolean
+          description: Whether time-to-surgery gating could be applied, i.e. whether both dates were present.
+            When false, every triggered domain reports action-required and the report says gating was
+            not applied.
+        mustScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Malnutrition Universal Screening Tool total, 0 to 6, driving the nutrition domain.
+        mustRisk:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'MUST risk category: low for 0, medium for 1, high for 2 or more.'
+        auditCScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: AUDIT-C alcohol consumption score, 0 to 12, driving the alcohol domain.
+        stopBangScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: STOP-BANG obstructive sleep apnoea screening score, 0 to 8, contributing to the
+            cardiorespiratory domain.
+        dukeActivityStatusIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Duke Activity Status Index, contributing to the physical fitness domain.
+        clinicalFrailtyScale:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Clinical Frailty Scale, 1 to 9. Reported and flagged but not gated, because frailty
+            is rarely reversible in the available window.
+        friedPhenotypeScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Fried Frailty Phenotype score (0-5): count of weakness, slowness, low activity,
+            exhaustion, and unintentional weight loss criteria met.'
+        friedFrailtyCategory:
+          type: string
+          enum:
+          - robust
+          - pre-frail
+          - frail
+          - ''
+          description: 'Fried Frailty Phenotype category derived from the score: robust (0), pre-frail
+            (1-2), or frail (3-5).'
+        domainsOptimized:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Count of the eight domains graded optimized or not-applicable.
+        domainsInProgress:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Count of the eight domains graded in-progress.
+        domainsActionRequired:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Count of the eight domains graded action-required.
+        domainsInsufficientTime:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Count of the eight domains graded insufficient-time. Any value above zero forces
+            a defer-surgery readiness band.
+        computedReadiness:
+          type: string
+          enum:
+          - ready
+          - optimization-in-progress
+          - optimization-required
+          - defer-surgery
+          - ''
+          description: Surgical readiness band computed by the engine using the max-grade algorithm across
+            the eight domains.
+        finalReadiness:
+          type: string
+          enum:
+          - ready
+          - optimization-in-progress
+          - optimization-required
+          - defer-surgery
+          - ''
+          description: Surgical readiness band signed off by the clinician, which may equal or differ
+            from the computed band.
+        overrideReason:
+          type: string
+          maxLength: 500
+          description: Reason the clinician set a final band differently from the computed band, mandatory
+            when they differ. Safety flags are unaffected by the override.
+        gateDecision:
+          type: string
+          enum:
+          - proceed
+          - proceed-with-prehabilitation
+          - defer-and-optimize
+          - accept-unoptimized-risk
+          - mdt-review
+          - cancel
+          - ''
+          description: 'The explicit human decision recorded at sign-off: proceed, proceed-with-prehabilitation,
+            defer-and-optimize, accept-unoptimized-risk, mdt-review, or cancel.'
+        recommendedEarliestSurgeryDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Earliest date at which every triggered domain would have had its full lead time,
+            derived from the largest domain shortfall.
+        clinicianNotes:
+          type: string
+          description: Free-text clinician summary notes.
+        signedByName:
+          type: string
+          maxLength: 255
+          description: Name of the clinician who signed the assessment.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of the clinician electronic signature.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
+    PerioperativeOptimizationPatch:
+      type: object
+      description: Partial merge-patch fields for a PerioperativeOptimization (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient table.
+        clinicianId:
+          type: string
+          format: uuid
+          description: Foreign key to the clinician table, i.e. the practitioner conducting the assessment.
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - reviewed
+          - urgent
+          description: 'Workflow status of the assessment: draft, submitted, reviewed, or urgent.'
+        assessmentDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the assessment was conducted. With planned_surgery_date this is the basis
+            of the time-to-surgery gating that drives every domain status.
+        assessmentTime:
+          type:
+          - string
+          - 'null'
+          format: time
+          description: Time the assessment was conducted.
+        siteName:
+          type: string
+          maxLength: 255
+          description: Site where the assessment was conducted.
+        serviceName:
+          type: string
+          maxLength: 255
+          description: Service conducting the assessment, such as the pre-operative assessment clinic
+            or the prehabilitation service.
+        pathwayStage:
+          type: string
+          enum:
+          - referral
+          - waiting-list
+          - pre-assessment
+          - prehabilitation
+          - pre-admission
+          - review
+          - ''
+          description: Where in the perioperative pathway this assessment sits, from referral through
+            to pre-admission.
+        assessmentMode:
+          type: string
+          enum:
+          - clinic
+          - telephone
+          - video
+          - online-portal
+          - home-visit
+          - ''
+          description: How the assessment was conducted, including online-portal for the patient-completed
+            pattern such as MyPreOp.
+        referralSource:
+          type: string
+          enum:
+          - surgical-team
+          - general-practitioner
+          - anaesthetist
+          - waiting-list-office
+          - self-referral
+          - other
+          - ''
+          description: Who referred the patient into the perioperative optimization service.
+        plannedProcedure:
+          type: string
+          maxLength: 500
+          description: The procedure the patient is listed for.
+        surgicalSpecialty:
+          type: string
+          maxLength: 100
+          description: Surgical specialty responsible for the procedure.
+        consultantSurgeon:
+          type: string
+          maxLength: 255
+          description: Consultant surgeon responsible for the procedure.
+        plannedSurgeryDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Planned date of surgery. With assessment_date this determines weeks_to_surgery,
+            which every optimization domain lead time is gated against. A missing date disables gating
+            and marks every triggered domain action-required.
+        urgency:
+          type: string
+          enum:
+          - elective
+          - scheduled
+          - expedited
+          - urgent
+          - emergency
+          - ''
+          description: 'Urgency of the procedure. Emergency surgery is out of scope for this form: there
+            is no lead time to optimize in.'
+        surgicalSeverity:
+          type: string
+          enum:
+          - minor
+          - intermediate
+          - major
+          - major-plus
+          - ''
+          description: Surgical severity band, where major and major-plus raise the priority of an unoptimized
+            smoking domain.
+        laterality:
+          type: string
+          enum:
+          - left
+          - right
+          - bilateral
+          - midline
+          - na
+          - ''
+          description: Side of the body the procedure is on, where applicable.
+        anticipatedBloodLossMl:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Anticipated blood loss in ml, which raises the importance of correcting anaemia
+            before surgery.
+        anticipatedLengthOfStayDays:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Anticipated length of stay in days.
+        interpreterRequired:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether an interpreter is required for the consultation.
+        interpreterLanguage:
+          type: string
+          maxLength: 100
+          description: Language the interpreter is required for.
+        conditionCardiac:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has a cardiac diagnosis.
+        conditionRespiratory:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has a respiratory diagnosis such as asthma or chronic obstructive
+            pulmonary disease.
+        conditionRenal:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has a renal diagnosis.
+        conditionHepatic:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has a liver diagnosis.
+        conditionStroke:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has had a stroke or transient ischaemic attack.
+        conditionCancer:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has a cancer diagnosis, which often constrains how long surgery
+            can be deferred to optimize.
+        conditionRheumatological:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has a rheumatological diagnosis, which often means immunosuppressant
+            therapy.
+        conditionThyroid:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has a thyroid diagnosis.
+        conditionOther:
+          type: string
+          maxLength: 500
+          description: Any other active diagnosis relevant to perioperative optimization.
+        previousSurgery:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has had previous surgery.
+        previousSurgeryDetail:
+          type: string
+          maxLength: 500
+          description: What previous surgery the patient has had.
+        previousAnaestheticComplication:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has had a previous anaesthetic complication.
+        previousAnaestheticComplicationDetail:
+          type: string
+          maxLength: 500
+          description: Description of the previous anaesthetic complication.
+        postoperativeNauseaHistory:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has a history of postoperative nausea and vomiting.
+        difficultAirwayHistory:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a difficult airway has been documented previously.
+        malignantHyperthermiaHistory:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient or their family has a history of malignant hyperthermia.
+        venousThromboembolismHistory:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has a history of deep vein thrombosis or pulmonary embolism.
+        familyHistory:
+          type: string
+          description: Relevant family history, such as malignant hyperthermia or suxamethonium apnoea.
+        pregnancyStatus:
+          type: string
+          enum:
+          - not-applicable
+          - not-pregnant
+          - pregnant
+          - breastfeeding
+          - prefer-not-to-say
+          - ''
+          description: Pregnancy and lactation status. Elective surgery is normally deferred in pregnancy.
+        takesPrescriptionMedicines:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient takes prescription medicines.
+        takesOverTheCounterMedicines:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient takes over-the-counter medicines.
+        takesHerbalProducts:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient takes herbal or complementary products, several of which affect
+            bleeding or interact with anaesthetic agents.
+        takesAnticoagulant:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient takes an anticoagulant. Without an agreed hold-and-restart
+            plan this triggers the medication domain and a high-priority flag.
+        takesAntiplatelet:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient takes an antiplatelet. Without an agreed hold-and-restart plan
+            this triggers the medication domain and a high-priority flag.
+        takesAceInhibitorOrArb:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient takes an ACE inhibitor or angiotensin receptor blocker, commonly
+            omitted on the morning of surgery because of refractory intraoperative hypotension.
+        takesSglt2Inhibitor:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient takes an SGLT2 inhibitor. These can precipitate ketoacidosis
+            with a normal blood glucose, so an unheld SGLT2 inhibitor fires a high-priority flag.
+        takesGlp1Agonist:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient takes a GLP-1 receptor agonist (semaglutide, tirzepatide, and
+            related drugs). These delay gastric emptying, so the patient may have a full stomach despite
+            standard fasting; the aspiration-risk flag fires when GI symptoms are active or the drug was
+            not held/confirmed per guideline, per glp1_held_per_guideline and glp1_extended_clear_fluids_confirmed.
+        glp1Formulation:
+          type: string
+          enum:
+          - daily
+          - weekly
+          - ''
+          description: 'GLP-1 receptor agonist dosing formulation: daily or weekly. Drives the hold window
+            -- hold daily formulations day-of, hold weekly formulations one week before surgery.'
+        glp1HeldPerGuideline:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the GLP-1 receptor agonist was held per the agreed perioperative schedule.
+        glp1ExtendedClearFluidsConfirmed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether the patient instead followed the extended-fasting alternative: 24-hour
+            solid fast plus 4-8 hour clear-liquid fast, when the medication could not be held.'
+        glp1GiSymptoms:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient reports active GLP-1-related gastrointestinal symptoms (nausea,
+            vomiting, early satiety, reflux, bloating) at the time of assessment.
+        glp1GiSymptomsDetails:
+          type: string
+          maxLength: 500
+          description: Free-text description of the reported GLP-1-related gastrointestinal symptoms and
+            their severity.
+        glp1GastricUltrasoundPerformed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether point-of-care gastric ultrasound was performed to assess residual gastric
+            content.
+        glp1GastricUltrasoundFindings:
+          type: string
+          enum:
+          - empty
+          - low-risk
+          - full-stomach
+          - ''
+          description: 'Gastric ultrasound finding: empty, low-risk, or full-stomach.'
+        takesCorticosteroid:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient takes a systemic corticosteroid, which may require perioperative
+            supplementation and must never be stopped abruptly.
+        takesImmunosuppressant:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient takes an immunosuppressant or biologic, which affects wound
+            healing and infection risk.
+        takesHormoneTherapy:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient takes hormone therapy or a combined oral contraceptive, which
+            carries a venous thromboembolism risk.
+        medicationHoldPlanAgreed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a perioperative hold-and-restart plan has been agreed with the prescriber.
+            This is the medication domain's optimization criterion.
+        medicationHoldPlanAgreedBy:
+          type: string
+          maxLength: 255
+          description: Who agreed the hold-and-restart plan, because the prescriber owns the decision.
+        medicationAdherence:
+          type: string
+          enum:
+          - full
+          - partial
+          - none
+          - unknown
+          - ''
+          description: Reported adherence to prescribed medicines.
+        medicationNotes:
+          type: string
+          description: Free-text notes from the medication review.
+        hasDrugAllergy:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has a drug allergy.
+        drugAllergyDetail:
+          type: string
+          maxLength: 500
+          description: Which drugs the patient reacts to, and how.
+        hasFoodAllergy:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has a food allergy, which constrains oral nutritional supplements
+            and enteral feeds.
+        foodAllergyDetail:
+          type: string
+          maxLength: 500
+          description: Which foods the patient reacts to, and how.
+        hasLatexAllergy:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has a latex allergy, which changes theatre preparation.
+        hasAdhesiveAllergy:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient reacts to adhesives or dressings.
+        hasContrastAllergy:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient reacts to radiological contrast media.
+        allergySeverity:
+          type: string
+          enum:
+          - mild
+          - moderate
+          - severe
+          - anaphylaxis
+          - ''
+          description: Worst recorded reaction severity, where anaphylaxis changes theatre and recovery
+            preparation.
+        adrenalineAutoInjector:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient carries an adrenaline auto-injector.
+        allergyNotes:
+          type: string
+          description: Free-text notes about allergies and intolerances.
+        bloodsSampleDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the blood sample was taken, so the report can say how current the results
+            are.
+        haemoglobinGPerL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Haemoglobin in g per litre. Below 130 in men or 120 in women triggers the anaemia
+            domain; below 80 forces a defer-surgery band and a high-priority flag.
+        meanCellVolumeFl:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Mean cell volume in femtolitres, which helps characterize the anaemia.
+        ferritinUgPerL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Ferritin in micrograms per litre. Below 30 indicates absolute iron deficiency and
+            triggers the anaemia domain.
+        transferrinSaturationPercent:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Transferrin saturation as a percentage. Below 20 with a ferritin of 30 to 100 indicates
+            functional iron deficiency.
+        vitaminB12NgPerL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Vitamin B12 in nanograms per litre, an alternative cause of anaemia.
+        folateUgPerL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Serum folate in micrograms per litre, an alternative cause of anaemia.
+        cReactiveProteinMgPerL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: C-reactive protein in mg per litre. Inflammation raises ferritin, so a high value
+            changes how the iron studies are read.
+        creatinineUmolPerL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Serum creatinine in micromol per litre.
+        egfrMlPerMin:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Estimated glomerular filtration rate in ml per minute per 1.73 square metres. Below
+            30 raises the renal-optimization flag.
+        anaemiaKnownCause:
+          type: string
+          maxLength: 255
+          description: Known or suspected cause of the anaemia. Iron deficiency in an adult may indicate
+            gastrointestinal blood loss and warrants its own pathway.
+        anaemiaTreatmentStarted:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether iron or other anaemia treatment has already started, which moves the anaemia
+            domain from action-required to in-progress.
+        anaemiaTreatmentRoute:
+          type: string
+          enum:
+          - oral
+          - intravenous
+          - none
+          - ''
+          description: Route of iron replacement. Intravenous iron needs a 4-week lead time; oral iron
+            needs 8.
+        anaemiaTreatmentStartDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date anaemia treatment started.
+        previousTransfusion:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has been transfused before.
+        groupAndSaveDone:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a group and save sample has been taken.
+        anaemiaNotes:
+          type: string
+          description: Free-text notes about anaemia and iron status.
+        diabetesType:
+          type: string
+          enum:
+          - none
+          - type-1
+          - type-2
+          - gestational
+          - other
+          - ''
+          description: Diabetes diagnosis and type. A raised HbA1c with no diagnosis recorded fires the
+            undiagnosed-diabetes flag.
+        diabetesDurationYears:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: How long the patient has had diabetes, in years.
+        hba1cMmolPerMol:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Glycated haemoglobin in mmol per mol. At or above 48 triggers the glycaemic-control
+            domain; at or above 69, the CPOC deferral threshold of 8.5 percent, it forces a defer-surgery
+            band and a high-priority flag.
+        hba1cSampleDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the HbA1c sample was taken. HbA1c reflects roughly three months of glycaemia,
+            which is why the domain lead time is 12 weeks.
+        capillaryGlucoseMmolPerL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Capillary blood glucose in mmol per litre at the time of assessment.
+        diabetesTreatment:
+          type: string
+          enum:
+          - diet-only
+          - oral-agents
+          - insulin
+          - oral-and-insulin
+          - glp1-agonist
+          - other
+          - ''
+          description: How the patient's diabetes is treated.
+        insulinRegimen:
+          type: string
+          maxLength: 255
+          description: The patient's insulin regimen, which needs a written day-of-surgery plan.
+        hypoglycaemiaAwareness:
+          type: string
+          enum:
+          - normal
+          - impaired
+          - absent
+          - ''
+          description: Whether the patient is aware of hypoglycaemia, because impaired or absent awareness
+            changes perioperative monitoring.
+        diabetesTeamReview:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the diabetes team has reviewed the patient, which moves the glycaemic-control
+            domain to in-progress.
+        diabetesTeamReviewDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of the diabetes-team review.
+        footCheckDone:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a diabetic foot check has been done, because pressure injury risk rises
+            during long procedures.
+        glycaemicNotes:
+          type: string
+          description: Free-text notes about glycaemic control.
+        smokingStatus:
+          type: string
+          enum:
+          - never
+          - former
+          - current
+          - ''
+          description: Smoking status. Any current smoker triggers the smoking domain, which needs a 4-week
+            lead time for the respiratory benefit.
+        cigarettesPerDay:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Cigarettes smoked per day.
+        packYears:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Pack-years of smoking history.
+        quitDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the patient stopped smoking, so weeks quit before surgery can be computed.
+        smokingCessationOffered:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether cessation support was offered.
+        smokingCessationAccepted:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient accepted cessation support, which moves the smoking domain
+            to in-progress.
+        nicotineReplacement:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether nicotine replacement therapy has been supplied.
+        vaping:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient vapes.
+        smokingNotes:
+          type: string
+          description: Free-text notes about smoking and tobacco.
+        alcoholUnitsPerWeek:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Alcohol consumption in United Kingdom units per week. Above 14 triggers the alcohol
+            domain.
+        auditCFrequency:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'AUDIT-C question 1: how often the patient has a drink containing alcohol, scored
+            0 to 4.'
+        auditCTypicalQuantity:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'AUDIT-C question 2: how many standard drinks on a typical drinking day, scored
+            0 to 4.'
+        auditCBingeFrequency:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'AUDIT-C question 3: how often the patient has six or more drinks on one occasion,
+            scored 0 to 4.'
+        alcoholDependenceFeatures:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether features of alcohol dependence are present, because withdrawal may occur
+            during the hospital stay.
+        alcoholReductionPlanAgreed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a reduction plan has been agreed, which moves the alcohol domain to in-progress.
+        alcoholServicesReferral:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has been referred to alcohol services.
+        recreationalDrugUse:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient uses recreational drugs, which can interact with anaesthetic
+            agents.
+        recreationalDrugDetail:
+          type: string
+          maxLength: 255
+          description: Which recreational drugs the patient uses.
+        alcoholNotes:
+          type: string
+          description: Free-text notes about alcohol and other substances.
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in cm, for the body mass index component of MUST.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kg, for the body mass index and weight-loss components of MUST.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index in kg per square metre, scored as MUST step 1.
+        usualWeightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: The patient's usual or pre-illness weight in kg, i.e. the baseline for percentage
+            weight loss.
+        weightLossPercent:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Percentage unintentional weight loss over the last three to six months, scored
+            as MUST step 2. Above 10 also triggers the nutrition domain on its own.
+        weightLossIsIntentional:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the weight loss was intentional. Only unplanned loss scores in MUST.
+        acutelyIll:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient is acutely ill, i.e. the first half of the MUST step 3 acute
+            disease effect criterion.
+        noNutritionalIntakeOver5Days:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether there has been, or is likely to be, no nutritional intake for more than
+            five days, i.e. the second half of the MUST step 3 criterion.
+        appetite:
+          type: string
+          enum:
+          - good
+          - fair
+          - poor
+          - absent
+          - ''
+          description: The patient's appetite.
+        oralNutritionalSupplements:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether oral nutritional supplements have been started, which moves the nutrition
+            domain to in-progress.
+        immunonutrition:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether immunonutrition has been started, typically for five to seven days before
+            major gastrointestinal surgery.
+        dietitianReferral:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has been referred to a dietitian.
+        nutritionNotes:
+          type: string
+          description: Free-text notes about nutritional screening.
+        usualActivityLevel:
+          type: string
+          enum:
+          - sedentary
+          - lightly-active
+          - moderately-active
+          - very-active
+          - ''
+          description: The patient's usual physical activity level.
+        climbsFlightOfStairs:
+          type: string
+          enum:
+          - yes-easily
+          - yes-with-difficulty
+          - 'no'
+          - ''
+          description: Whether the patient can climb a flight of stairs without stopping, the plain-language
+            proxy for four metabolic equivalents that most patients can answer.
+        metabolicEquivalents:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Estimated metabolic equivalents. Below 4 triggers the physical-fitness domain;
+            4 METs is the classic threshold below which perioperative risk rises.
+        dukeActivityStatusIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Duke Activity Status Index. Below 34 triggers the physical-fitness domain.
+        sixMinuteWalkMetres:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Six-minute walk distance in metres. Below 400 triggers the physical-fitness domain.
+        cpetAnaerobicThreshold:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Anaerobic threshold in ml per kg per minute on cardiopulmonary exercise testing.
+            Below 11 triggers the physical-fitness domain.
+        cpetPeakVo2:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Peak oxygen uptake in ml per kg per minute on cardiopulmonary exercise testing.
+        gripStrengthKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Hand-grip strength in kg by dynamometer.
+        prehabilitationOffered:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a prehabilitation programme was offered.
+        prehabilitationEnrolled:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient enrolled in prehabilitation, which moves the physical-fitness
+            domain to in-progress.
+        prehabilitationSessionsPerWeek:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of prehabilitation sessions per week.
+        prehabilitationStartDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the prehabilitation programme started.
+        proteinSupplementationRecommended:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether protein supplementation is recommended, particularly for a frail patient
+            on a GLP-1 receptor agonist at risk of accelerated sarcopenia.
+        fitnessNotes:
+          type: string
+          description: Free-text notes about functional capacity and physical fitness.
+        clinicalFrailtyScale:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Clinical Frailty Scale, 1 to 9. Reported and flagged at 7 or above, but not gated,
+            because frailty is rarely reversible in a weeks-long window. A score of 5 or above indicates
+            a Mini-Cog.
+        friedWeakness:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Fried Frailty Phenotype criterion: weakness, i.e. reduced grip strength for sex
+            and BMI.'
+        friedSlowness:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Fried Frailty Phenotype criterion: slowness, i.e. reduced walking speed for sex
+            and height.'
+        friedLowPhysicalActivity:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Fried Frailty Phenotype criterion: low physical activity level.'
+        friedExhaustion:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Fried Frailty Phenotype criterion: self-reported exhaustion.'
+        friedUnintentionalWeightLoss:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Fried Frailty Phenotype criterion: unintentional weight loss.'
+        riskAnalysisIndexScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Risk Analysis Index (RAI) score; higher scores indicate greater frailty.
+        miniCogPerformed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the Mini-Cog cognitive screen was performed, indicated when the Clinical
+            Frailty Scale is 5 or above.
+        miniCogScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Mini-Cog total score 0-5 (three-item recall plus clock-draw test). A score of 0-2
+            suggests cognitive impairment.
+        cognitiveScreenTool:
+          type: string
+          enum:
+          - 4at
+          - amt
+          - moca
+          - mmse
+          - none
+          - ''
+          description: Which cognitive screening tool was used.
+        cognitiveScreenScore:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Score from the cognitive screening tool used.
+        cognitiveImpairment:
+          type: string
+          enum:
+          - none
+          - mild
+          - moderate
+          - severe
+          - ''
+          description: Degree of cognitive impairment, which affects consent, recall, and postoperative
+            delirium risk.
+        capacityConcern:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether there is a concern about the patient's capacity to consent, which fires
+            the capacity-concern flag.
+        fallsInLast12Months:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of falls in the last 12 months.
+        mobilityAid:
+          type: string
+          enum:
+          - none
+          - stick
+          - frame
+          - crutches
+          - wheelchair
+          - bed-bound
+          - ''
+          description: What mobility aid the patient uses, which shapes what prehabilitation can realistically
+            involve.
+        livingSituation:
+          type: string
+          enum:
+          - alone
+          - with-partner
+          - with-family
+          - shared-house
+          - care-home
+          - supported-living
+          - homeless
+          - other
+          - ''
+          description: The patient's living situation, which bears on discharge planning.
+        carePackage:
+          type: string
+          enum:
+          - none
+          - informal
+          - daily
+          - twice-daily
+          - live-in
+          - ''
+          description: What care package the patient already receives.
+        frailtyNotes:
+          type: string
+          description: Free-text notes about frailty, cognition, and falls.
+        systolicBp:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Systolic blood pressure in mmHg. At or above 180 triggers the cardiorespiratory
+            domain and fires the uncontrolled-hypertension flag.
+        diastolicBp:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Diastolic blood pressure in mmHg. At or above 110 triggers the cardiorespiratory
+            domain and fires the uncontrolled-hypertension flag.
+        heartRate:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Heart rate in beats per minute.
+        heartRhythm:
+          type: string
+          enum:
+          - sinus
+          - atrial-fibrillation
+          - flutter
+          - heart-block
+          - paced
+          - other
+          - ''
+          description: Cardiac rhythm, such as sinus or atrial fibrillation.
+        murmurPresent:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a murmur is audible, which may warrant an echocardiogram before surgery.
+        exerciseTolerance:
+          type: string
+          enum:
+          - good
+          - moderate
+          - poor
+          - unable
+          - ''
+          description: Clinician-assessed exercise tolerance.
+        ejectionFractionPercent:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Left ventricular ejection fraction as a percentage. Below 40 triggers the cardiorespiratory
+            domain and fires a high-priority flag.
+        echoDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of the echocardiogram the ejection fraction came from.
+        asthmaControl:
+          type: string
+          enum:
+          - none
+          - controlled
+          - partly-controlled
+          - uncontrolled
+          - ''
+          description: Asthma control. Uncontrolled asthma triggers the cardiorespiratory domain.
+        copdControl:
+          type: string
+          enum:
+          - none
+          - controlled
+          - partly-controlled
+          - uncontrolled
+          - ''
+          description: Chronic obstructive pulmonary disease control. Uncontrolled COPD triggers the cardiorespiratory
+            domain.
+        inhalerTechniqueChecked:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether inhaler technique has been checked, one of the quickest respiratory optimizations
+            available.
+        rescueSteroids:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has rescue steroids at home.
+        spirometryFev1Percent:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Forced expiratory volume in one second as a percentage of predicted.
+        stopBangScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: STOP-BANG obstructive sleep apnoea screening score, 0 to 8. A score of 5 or more
+            without a sleep-apnoea diagnosis triggers the cardiorespiratory domain.
+        sleepApnoeaDiagnosis:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether obstructive sleep apnoea has been diagnosed.
+        cpapUse:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient uses continuous positive airway pressure, which should be brought
+            to hospital.
+        oxygenSaturationPercent:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Peripheral oxygen saturation as a percentage on room air. Below 92 fires the respiratory-optimization
+            flag.
+        cardiorespiratoryNotes:
+          type: string
+          description: Free-text notes about cardiorespiratory optimization.
+        anxietyLevel:
+          type: string
+          enum:
+          - none
+          - mild
+          - moderate
+          - severe
+          - ''
+          description: The patient's anxiety about the procedure, which affects recovery and adherence
+            to the plan.
+        depressionScreen:
+          type: string
+          enum:
+          - negative
+          - positive
+          - not-done
+          - ''
+          description: Outcome of the depression screen.
+        understandsProcedure:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient understands what the procedure involves.
+        expectationsRealistic:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient's expectations of the outcome are realistic.
+        sharedDecisionMakingDiscussed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a shared decision-making conversation has taken place, including the option
+            of not having surgery.
+        hasCarer:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has a carer.
+        transportHomeArranged:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether transport home after the procedure has been arranged.
+        supportAfterDischarge:
+          type: string
+          enum:
+          - good
+          - some
+          - limited
+          - none
+          - ''
+          description: What support the patient will have after discharge.
+        healthLiteracy:
+          type: string
+          enum:
+          - high
+          - moderate
+          - low
+          - ''
+          description: The patient's health literacy, which sets the reading level of the prehabilitation
+            materials.
+        psychologicalSupportOffered:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether psychological support has been offered as part of multimodal prehabilitation.
+        socialNotes:
+          type: string
+          description: Free-text notes about psychological readiness and social support.
+        planAnaemia:
+          type: string
+          maxLength: 500
+          description: Optimization plan for the anaemia domain.
+        referralAnaemia:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether an onward referral was made for the anaemia domain, such as to haematology
+            or an iron-infusion service.
+        planGlycaemicControl:
+          type: string
+          maxLength: 500
+          description: Optimization plan for the glycaemic-control domain.
+        referralGlycaemicControl:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether an onward referral was made for the glycaemic-control domain, such as to
+            the diabetes team.
+        planSmoking:
+          type: string
+          maxLength: 500
+          description: Optimization plan for the smoking domain.
+        referralSmoking:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether an onward referral was made for the smoking domain, such as to a stop-smoking
+            service.
+        planAlcohol:
+          type: string
+          maxLength: 500
+          description: Optimization plan for the alcohol domain.
+        referralAlcohol:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether an onward referral was made for the alcohol domain, such as to alcohol
+            services.
+        planNutrition:
+          type: string
+          maxLength: 500
+          description: Optimization plan for the nutrition domain.
+        referralNutrition:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether an onward referral was made for the nutrition domain, such as to a dietitian.
+        planPhysicalFitness:
+          type: string
+          maxLength: 500
+          description: Optimization plan for the physical-fitness domain.
+        referralPhysicalFitness:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether an onward referral was made for the physical-fitness domain, such as to
+            a prehabilitation programme.
+        planMedication:
+          type: string
+          maxLength: 500
+          description: Optimization plan for the medication domain, i.e. the agreed hold-and-restart arrangements.
+        referralMedication:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether an onward referral was made for the medication domain, such as to a pharmacist
+            or the prescribing specialty.
+        planCardiorespiratory:
+          type: string
+          maxLength: 500
+          description: Optimization plan for the cardiorespiratory domain.
+        referralCardiorespiratory:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether an onward referral was made for the cardiorespiratory domain, such as to
+            cardiology, respiratory medicine, or a sleep service.
+        responsibleClinician:
+          type: string
+          maxLength: 255
+          description: Clinician responsible for delivering and reviewing the optimization plan.
+        planAgreedWithPatient:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient agreed to the optimization plan.
+        planSharedWithPatient:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a copy of the plan was given to the patient.
+        nextReviewDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of the next planned optimization review.
+        planNotes:
+          type: string
+          description: Free-text notes about the optimization plan as a whole.
+        gateDecision:
+          type: string
+          enum:
+          - proceed
+          - proceed-with-prehabilitation
+          - defer-and-optimize
+          - accept-unoptimized-risk
+          - mdt-review
+          - cancel
+          - ''
+          description: 'The explicit human decision recorded at sign-off. A computed defer-surgery band
+            never decides on its own: a clinician must choose to proceed, proceed with prehabilitation,
+            defer and optimize, accept the unoptimized risk, refer to MDT, or cancel.'
+        additionalNotes:
+          type: string
+          description: Any additional notes the clinician records.
     Problem:
       type: object
       description: RFC 9457 problem details

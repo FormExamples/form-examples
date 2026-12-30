@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CystoscopyTestRequest"
+              $ref: "#/components/schemas/CystoscopyTestRequestCreate"
       responses:
         "200":
           description: The newly created CystoscopyTestRequest
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CystoscopyTestRequest"
+              $ref: "#/components/schemas/CystoscopyTestRequestPatch"
       responses:
         "200":
           description: The updated CystoscopyTestRequest
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CystoscopyTestRequest"
+              $ref: "#/components/schemas/CystoscopyTestRequestCreate"
       responses:
         "200":
           description: The updated CystoscopyTestRequest
@@ -462,3 +462,284 @@ components:
         - requester_contact
         - notes
       description: Cystoscopy (bladder endoscopy) request (referral). Captures the requested procedure, the clinical indication and question, relevant history, symptoms, bleeding-risk factors, and triage urgency.
+    CystoscopyTestRequestCreate:
+      type: object
+      description: Writable fields to create or replace a CystoscopyTestRequest (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - vetted
+            - scheduled
+            - rejected
+            - ""
+          description: "Request lifecycle status: draft, submitted, vetted, scheduled, rejected."
+        site_name:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+            - outpatient
+            - inpatient
+            - community
+            - emergency
+            - ""
+          description: "Care setting: outpatient, inpatient, community, emergency."
+        referral_date:
+          type: [string, 'null']
+          format: date
+          description: Date the referral was made.
+        requested_by_date:
+          type: [string, 'null']
+          format: date
+          description: Date by which the cystoscopy is requested to be performed.
+        procedure:
+          type: string
+          enum:
+            - flexible-cystoscopy
+            - rigid-cystoscopy
+            - other
+            - ""
+          description: "Requested procedure: flexible-cystoscopy, rigid-cystoscopy, other."
+        primary_indication:
+          type: string
+          enum:
+            - visible-haematuria
+            - non-visible-haematuria
+            - recurrent-uti
+            - lower-urinary-tract-symptoms
+            - bladder-cancer-surveillance
+            - suspected-bladder-tumour
+            - urethral-stricture
+            - catheter-problems
+            - other
+            - ""
+          description: Primary clinical indication, used for appropriateness scoring.
+        clinical_question:
+          type: string
+          maxLength: 1000
+          description: Specific clinical question the cystoscopy should answer (highest-value field).
+        relevant_history:
+          type: string
+          maxLength: 1000
+          description: Relevant medical, surgical, and urological history.
+        symptom_haematuria:
+          type: boolean
+          description: Whether the patient reports blood in the urine (haematuria).
+        symptom_dysuria:
+          type: boolean
+          description: Whether the patient reports painful or difficult urination (dysuria).
+        symptom_frequency:
+          type: boolean
+          description: Whether the patient reports urinary frequency.
+        symptom_retention:
+          type: boolean
+          description: Whether the patient reports urinary retention.
+        visible_haematuria:
+          type: boolean
+          description: Whether the haematuria is visible (macroscopic / frank) rather than non-visible (red flag for 2WW).
+        current_uti:
+          type: boolean
+          description: Whether the patient currently has an active urinary tract infection (defer for active UTI).
+        taking_anticoagulant:
+          type: boolean
+          description: Whether the patient is taking an anticoagulant (bleeding-risk factor).
+        anticoagulant_agent:
+          type: string
+          maxLength: 255
+          description: Name of the anticoagulant agent the patient is taking, if any.
+        taking_antiplatelet:
+          type: boolean
+          description: Whether the patient is taking an antiplatelet agent (bleeding-risk factor).
+        previous_bladder_cancer:
+          type: boolean
+          description: Whether the patient has a history of bladder cancer (surveillance context).
+        screen_complete:
+          type: boolean
+          description: Every question behind the pre-procedure risk band was asked; unticked ones do not apply.
+        urgency:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - two-week-wait
+            - emergency
+            - ""
+          description: "Requested triage urgency: routine, urgent, two-week-wait, emergency."
+        supervising_consultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requester_contact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.
+      required:
+        - patient_id
+        - clinician_id
+        - status
+        - site_name
+        - setting
+        - procedure
+        - primary_indication
+        - clinical_question
+        - relevant_history
+        - symptom_haematuria
+        - symptom_dysuria
+        - symptom_frequency
+        - symptom_retention
+        - visible_haematuria
+        - current_uti
+        - taking_anticoagulant
+        - anticoagulant_agent
+        - taking_antiplatelet
+        - previous_bladder_cancer
+        - screen_complete
+        - urgency
+        - supervising_consultant
+        - requester_contact
+        - notes
+    CystoscopyTestRequestPatch:
+      type: object
+      description: Partial merge-patch fields for a CystoscopyTestRequest (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - vetted
+            - scheduled
+            - rejected
+            - ""
+          description: "Request lifecycle status: draft, submitted, vetted, scheduled, rejected."
+        site_name:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+            - outpatient
+            - inpatient
+            - community
+            - emergency
+            - ""
+          description: "Care setting: outpatient, inpatient, community, emergency."
+        referral_date:
+          type: [string, 'null']
+          format: date
+          description: Date the referral was made.
+        requested_by_date:
+          type: [string, 'null']
+          format: date
+          description: Date by which the cystoscopy is requested to be performed.
+        procedure:
+          type: string
+          enum:
+            - flexible-cystoscopy
+            - rigid-cystoscopy
+            - other
+            - ""
+          description: "Requested procedure: flexible-cystoscopy, rigid-cystoscopy, other."
+        primary_indication:
+          type: string
+          enum:
+            - visible-haematuria
+            - non-visible-haematuria
+            - recurrent-uti
+            - lower-urinary-tract-symptoms
+            - bladder-cancer-surveillance
+            - suspected-bladder-tumour
+            - urethral-stricture
+            - catheter-problems
+            - other
+            - ""
+          description: Primary clinical indication, used for appropriateness scoring.
+        clinical_question:
+          type: string
+          maxLength: 1000
+          description: Specific clinical question the cystoscopy should answer (highest-value field).
+        relevant_history:
+          type: string
+          maxLength: 1000
+          description: Relevant medical, surgical, and urological history.
+        symptom_haematuria:
+          type: boolean
+          description: Whether the patient reports blood in the urine (haematuria).
+        symptom_dysuria:
+          type: boolean
+          description: Whether the patient reports painful or difficult urination (dysuria).
+        symptom_frequency:
+          type: boolean
+          description: Whether the patient reports urinary frequency.
+        symptom_retention:
+          type: boolean
+          description: Whether the patient reports urinary retention.
+        visible_haematuria:
+          type: boolean
+          description: Whether the haematuria is visible (macroscopic / frank) rather than non-visible (red flag for 2WW).
+        current_uti:
+          type: boolean
+          description: Whether the patient currently has an active urinary tract infection (defer for active UTI).
+        taking_anticoagulant:
+          type: boolean
+          description: Whether the patient is taking an anticoagulant (bleeding-risk factor).
+        anticoagulant_agent:
+          type: string
+          maxLength: 255
+          description: Name of the anticoagulant agent the patient is taking, if any.
+        taking_antiplatelet:
+          type: boolean
+          description: Whether the patient is taking an antiplatelet agent (bleeding-risk factor).
+        previous_bladder_cancer:
+          type: boolean
+          description: Whether the patient has a history of bladder cancer (surveillance context).
+        screen_complete:
+          type: boolean
+          description: Every question behind the pre-procedure risk band was asked; unticked ones do not apply.
+        urgency:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - two-week-wait
+            - emergency
+            - ""
+          description: "Requested triage urgency: routine, urgent, two-week-wait, emergency."
+        supervising_consultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requester_contact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.

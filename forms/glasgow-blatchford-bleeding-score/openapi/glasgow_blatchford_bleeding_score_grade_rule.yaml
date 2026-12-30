@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/GlasgowBlatchfordBleedingScoreGradeRule"
+              $ref: "#/components/schemas/GlasgowBlatchfordBleedingScoreGradeRuleCreate"
       responses:
         "200":
           description: The newly created GlasgowBlatchfordBleedingScoreGradeRule
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/GlasgowBlatchfordBleedingScoreGradeRule"
+              $ref: "#/components/schemas/GlasgowBlatchfordBleedingScoreGradeRulePatch"
       responses:
         "200":
           description: The updated GlasgowBlatchfordBleedingScoreGradeRule
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/GlasgowBlatchfordBleedingScoreGradeRule"
+              $ref: "#/components/schemas/GlasgowBlatchfordBleedingScoreGradeRuleCreate"
       responses:
         "200":
           description: The updated GlasgowBlatchfordBleedingScoreGradeRule
@@ -352,3 +352,83 @@ components:
         - category
         - description
       description: "Audit trail of every grading rule that fired during Glasgow-Blatchford computation: parameter, points contributed, category, and description."
+    GlasgowBlatchfordBleedingScoreGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a GlasgowBlatchfordBleedingScoreGradeRule (server-managed id, created_at, and updated_at omitted).
+      properties:
+        glasgow_blatchford_bleeding_score_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-BLOOD-UREA-6POINT-01).
+        parameter:
+          type: string
+          enum:
+            - blood-urea
+            - haemoglobin
+            - systolic-blood-pressure
+            - pulse
+            - melaena
+            - syncope
+            - hepatic-disease
+            - cardiac-failure
+            - band
+          description: "Scored parameter the rule belongs to: blood-urea, haemoglobin, systolic-blood-pressure, pulse, melaena, syncope, hepatic-disease, cardiac-failure, or band."
+        points:
+          type: [integer, 'null']
+          format: int32
+          description: Points contributed by this rule for its parameter.
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. threshold-band, band-band).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+        - glasgow_blatchford_bleeding_score_grade_id
+        - rule_id
+        - parameter
+        - category
+        - description
+    GlasgowBlatchfordBleedingScoreGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a GlasgowBlatchfordBleedingScoreGradeRule (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        glasgow_blatchford_bleeding_score_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-BLOOD-UREA-6POINT-01).
+        parameter:
+          type: string
+          enum:
+            - blood-urea
+            - haemoglobin
+            - systolic-blood-pressure
+            - pulse
+            - melaena
+            - syncope
+            - hepatic-disease
+            - cardiac-failure
+            - band
+          description: "Scored parameter the rule belongs to: blood-urea, haemoglobin, systolic-blood-pressure, pulse, melaena, syncope, hepatic-disease, cardiac-failure, or band."
+        points:
+          type: [integer, 'null']
+          format: int32
+          description: Points contributed by this rule for its parameter.
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. threshold-band, band-band).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.

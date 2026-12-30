@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Supplier"
+              $ref: "#/components/schemas/SupplierCreate"
       responses:
         "200":
           description: The newly created Supplier
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Supplier"
+              $ref: "#/components/schemas/SupplierPatch"
       responses:
         "200":
           description: The updated Supplier
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Supplier"
+              $ref: "#/components/schemas/SupplierCreate"
       responses:
         "200":
           description: The updated Supplier
@@ -354,3 +354,86 @@ components:
         - website
         - contact_name
       description: Supplier of the digital health technology being assessed.
+    SupplierCreate:
+      type: object
+      description: Writable fields to create or replace a Supplier (server-managed id, created_at, and updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Registered name of the supplier company.
+        trading_name:
+          type: string
+          description: Trading name, if different from the registered name.
+        company_registration_number:
+          type: string
+          description: Companies House (or equivalent) registration number.
+        country_of_registration_as_iso_3166_1_alpha_2:
+          type: [string, 'null']
+          maxLength: 2
+          description: Country of registration as an ISO 3166-1 alpha-2 code.
+        ico_registration_number:
+          type: string
+          description: Information Commissioner's Office data protection fee registration number.
+        website:
+          type: string
+          description: Supplier website URL.
+        postal_address_as_full_text:
+          type: [string, 'null']
+          description: Registered postal address as free text.
+        postcode:
+          type: [string, 'null']
+          description: Postcode of the registered address.
+        contact_name:
+          type: string
+          description: Named contact for the assessment.
+        contact_email:
+          type: [string, 'null']
+          description: Contact email address.
+        contact_phone:
+          type: [string, 'null']
+          description: Contact telephone number.
+      required:
+        - name
+        - trading_name
+        - company_registration_number
+        - ico_registration_number
+        - website
+        - contact_name
+    SupplierPatch:
+      type: object
+      description: Partial merge-patch fields for a Supplier (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Registered name of the supplier company.
+        trading_name:
+          type: string
+          description: Trading name, if different from the registered name.
+        company_registration_number:
+          type: string
+          description: Companies House (or equivalent) registration number.
+        country_of_registration_as_iso_3166_1_alpha_2:
+          type: [string, 'null']
+          maxLength: 2
+          description: Country of registration as an ISO 3166-1 alpha-2 code.
+        ico_registration_number:
+          type: string
+          description: Information Commissioner's Office data protection fee registration number.
+        website:
+          type: string
+          description: Supplier website URL.
+        postal_address_as_full_text:
+          type: [string, 'null']
+          description: Registered postal address as free text.
+        postcode:
+          type: [string, 'null']
+          description: Postcode of the registered address.
+        contact_name:
+          type: string
+          description: Named contact for the assessment.
+        contact_email:
+          type: [string, 'null']
+          description: Contact email address.
+        contact_phone:
+          type: [string, 'null']
+          description: Contact telephone number.

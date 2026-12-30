@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ApgarScoreGradeFlag'
+              $ref: '#/components/schemas/ApgarScoreGradeFlagCreate'
       responses:
         '200':
           description: The newly created ApgarScoreGradeFlag
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ApgarScoreGradeFlag'
+              $ref: '#/components/schemas/ApgarScoreGradeFlagPatch'
       responses:
         '200':
           description: The updated ApgarScoreGradeFlag
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ApgarScoreGradeFlag'
+              $ref: '#/components/schemas/ApgarScoreGradeFlagCreate'
       responses:
         '200':
           description: The updated ApgarScoreGradeFlag
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ApgarScoreGradeRule'
+              $ref: '#/components/schemas/ApgarScoreGradeRuleCreate'
       responses:
         '200':
           description: The newly created ApgarScoreGradeRule
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ApgarScoreGradeRule'
+              $ref: '#/components/schemas/ApgarScoreGradeRulePatch'
       responses:
         '200':
           description: The updated ApgarScoreGradeRule
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ApgarScoreGradeRule'
+              $ref: '#/components/schemas/ApgarScoreGradeRuleCreate'
       responses:
         '200':
           description: The updated ApgarScoreGradeRule
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ApgarScoreGrade'
+              $ref: '#/components/schemas/ApgarScoreGradeCreate'
       responses:
         '200':
           description: The newly created ApgarScoreGrade
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ApgarScoreGrade'
+              $ref: '#/components/schemas/ApgarScoreGradePatch'
       responses:
         '200':
           description: The updated ApgarScoreGrade
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ApgarScoreGrade'
+              $ref: '#/components/schemas/ApgarScoreGradeCreate'
       responses:
         '200':
           description: The updated ApgarScoreGrade
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ApgarScoreTimepoint'
+              $ref: '#/components/schemas/ApgarScoreTimepointCreate'
       responses:
         '200':
           description: The newly created ApgarScoreTimepoint
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ApgarScoreTimepoint'
+              $ref: '#/components/schemas/ApgarScoreTimepointPatch'
       responses:
         '200':
           description: The updated ApgarScoreTimepoint
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ApgarScoreTimepoint'
+              $ref: '#/components/schemas/ApgarScoreTimepointCreate'
       responses:
         '200':
           description: The updated ApgarScoreTimepoint
@@ -1113,7 +1113,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ApgarScore'
+              $ref: '#/components/schemas/ApgarScoreCreate'
       responses:
         '200':
           description: The newly created ApgarScore
@@ -1197,7 +1197,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ApgarScore'
+              $ref: '#/components/schemas/ApgarScorePatch'
       responses:
         '200':
           description: The updated ApgarScore
@@ -1244,7 +1244,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ApgarScore'
+              $ref: '#/components/schemas/ApgarScoreCreate'
       responses:
         '200':
           description: The updated ApgarScore
@@ -1371,7 +1371,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -1455,7 +1455,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -1502,7 +1502,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -1642,7 +1642,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -1726,7 +1726,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -1773,7 +1773,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -1951,6 +1951,106 @@ components:
       - clinicianNote
       description: 'Parent Apgar-score assessment record: birth context, newborn identification, and resuscitation
         notes; the repeated five-sign scores are held in the apgar_score_timepoint child table.'
+    ApgarScoreCreate:
+      type: object
+      description: Writable fields to create or replace a ApgarScore (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the newborn patient being assessed (delete restricted).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the attending clinician (optional; delete restricted).
+        clinicianName:
+          type: string
+          maxLength: 255
+          description: Name of the attending clinician as recorded on the assessment.
+        clinicianRole:
+          type: string
+          enum:
+          - midwife
+          - obstetrician
+          - neonatologist
+          - neonatal-nurse
+          - paediatrician
+          - other
+          - ''
+          description: 'Role of the attending clinician: midwife, obstetrician, neonatologist, neonatal-nurse,
+            paediatrician, or other.'
+        bornAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time of birth.
+        careSetting:
+          type: string
+          enum:
+          - delivery-room
+          - theatre
+          - birth-centre
+          - home
+          - neonatal-unit
+          - other
+          - ''
+          description: 'Care setting where the birth took place: delivery-room, theatre, birth-centre,
+            home, neonatal-unit, or other.'
+        gestationalAgeWeeks:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Gestational age at birth, in completed weeks.
+        modeOfDelivery:
+          type: string
+          enum:
+          - vaginal
+          - assisted
+          - caesarean
+          - other
+          - ''
+          description: 'Mode of delivery: vaginal, assisted, caesarean, or other.'
+        newbornIdentifier:
+          type: string
+          maxLength: 100
+          description: Local identifier for the newborn as recorded on the assessment.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Newborn sex: female, male, intersex, or unknown.'
+        birthOrder:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Birth order for multiple births (1 for a singleton).
+        resuscitationMeasures:
+          type: string
+          description: Free-text description of resuscitation measures given (drying, stimulation, oxygen,
+            IPPV, chest compressions, etc.).
+        clinicianNote:
+          type: string
+          description: Free-text clinical note recorded with the assessment.
+      required:
+      - patientId
+      - clinicianName
+      - clinicianRole
+      - careSetting
+      - modeOfDelivery
+      - newbornIdentifier
+      - sex
+      - resuscitationMeasures
+      - clinicianNote
     ApgarScoreGrade:
       type: object
       properties:
@@ -2050,6 +2150,91 @@ components:
       - gradedAt
       description: 'Computed Apgar grading result (1:1): per-timepoint totals and bands for the canonical
         1/5/10-minute timepoints, an overall summary band, and the trend across scored timepoints.'
+    ApgarScoreGradeCreate:
+      type: object
+      description: Writable fields to create or replace a ApgarScoreGrade (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        apgarScoreId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        totalOneMinute:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Derived total (0-10) at the 1-minute timepoint, when scored.
+        totalFiveMinute:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Derived total (0-10) at the 5-minute timepoint, when scored.
+        totalTenMinute:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Derived total (0-10) at the 10-minute timepoint, when scored (expected whenever
+            the 5-minute total is below 7).
+        bandOneMinute:
+          type: string
+          enum:
+          - reassuring
+          - moderately-low
+          - low
+          - ''
+          description: 'Derived band at the 1-minute timepoint: reassuring (7-10), moderately-low (4-6),
+            or low (0-3).'
+        bandFiveMinute:
+          type: string
+          enum:
+          - reassuring
+          - moderately-low
+          - low
+          - ''
+          description: 'Derived band at the 5-minute timepoint: reassuring (7-10), moderately-low (4-6),
+            or low (0-3).'
+        bandTenMinute:
+          type: string
+          enum:
+          - reassuring
+          - moderately-low
+          - low
+          - ''
+          description: 'Derived band at the 10-minute timepoint: reassuring (7-10), moderately-low (4-6),
+            or low (0-3).'
+        summaryBand:
+          type: string
+          enum:
+          - reassuring
+          - moderately-low
+          - low
+          - ''
+          description: 'Overall summary band: the worst (lowest) band observed across scored timepoints.'
+        trend:
+          type: string
+          enum:
+          - improving
+          - static
+          - falling
+          - insufficient
+          - ''
+          description: 'Trend across consecutive scored timepoints: improving, static, falling, or insufficient
+            (fewer than two scored timepoints).'
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+      required:
+      - apgarScoreId
+      - bandOneMinute
+      - bandFiveMinute
+      - bandTenMinute
+      - summaryBand
+      - trend
+      - gradedAt
     ApgarScoreGradeFlag:
       type: object
       properties:
@@ -2115,6 +2300,178 @@ components:
       - suggestedAction
       description: Red-flag issues that fire independently of the totals, with priority and a suggested
         action for the clinical team.
+    ApgarScoreGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a ApgarScoreGradeFlag (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        apgarScoreGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-RESUSCITATION-NEEDED-001).
+        category:
+          type: string
+          enum:
+          - resuscitation-needed
+          - continue-scoring
+          - falling-trend
+          - support-and-stimulation
+          - missing-ten-minute-score
+          - incomplete-assessment
+          - other
+          - ''
+          description: 'Flag category (see CHECK constraint for enumeration): resuscitation-needed, continue-scoring,
+            falling-trend, support-and-stimulation, missing-ten-minute-score, incomplete-assessment, or
+            other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "commence active resuscitation and obtain neonatal
+            support").
+      required:
+      - apgarScoreGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    ApgarScoreGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a ApgarScoreGradeFlag (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        apgarScoreGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-RESUSCITATION-NEEDED-001).
+        category:
+          type: string
+          enum:
+          - resuscitation-needed
+          - continue-scoring
+          - falling-trend
+          - support-and-stimulation
+          - missing-ten-minute-score
+          - incomplete-assessment
+          - other
+          - ''
+          description: 'Flag category (see CHECK constraint for enumeration): resuscitation-needed, continue-scoring,
+            falling-trend, support-and-stimulation, missing-ten-minute-score, incomplete-assessment, or
+            other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "commence active resuscitation and obtain neonatal
+            support").
+    ApgarScoreGradePatch:
+      type: object
+      description: Partial merge-patch fields for a ApgarScoreGrade (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        apgarScoreId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        totalOneMinute:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Derived total (0-10) at the 1-minute timepoint, when scored.
+        totalFiveMinute:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Derived total (0-10) at the 5-minute timepoint, when scored.
+        totalTenMinute:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Derived total (0-10) at the 10-minute timepoint, when scored (expected whenever
+            the 5-minute total is below 7).
+        bandOneMinute:
+          type: string
+          enum:
+          - reassuring
+          - moderately-low
+          - low
+          - ''
+          description: 'Derived band at the 1-minute timepoint: reassuring (7-10), moderately-low (4-6),
+            or low (0-3).'
+        bandFiveMinute:
+          type: string
+          enum:
+          - reassuring
+          - moderately-low
+          - low
+          - ''
+          description: 'Derived band at the 5-minute timepoint: reassuring (7-10), moderately-low (4-6),
+            or low (0-3).'
+        bandTenMinute:
+          type: string
+          enum:
+          - reassuring
+          - moderately-low
+          - low
+          - ''
+          description: 'Derived band at the 10-minute timepoint: reassuring (7-10), moderately-low (4-6),
+            or low (0-3).'
+        summaryBand:
+          type: string
+          enum:
+          - reassuring
+          - moderately-low
+          - low
+          - ''
+          description: 'Overall summary band: the worst (lowest) band observed across scored timepoints.'
+        trend:
+          type: string
+          enum:
+          - improving
+          - static
+          - falling
+          - insufficient
+          - ''
+          description: 'Trend across consecutive scored timepoints: improving, static, falling, or insufficient
+            (fewer than two scored timepoints).'
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
     ApgarScoreGradeRule:
       type: object
       properties:
@@ -2182,6 +2539,196 @@ components:
       - description
       description: 'Audit trail of every grading rule that fired during Apgar computation: timepoint,
         sign, points contributed, category, and description.'
+    ApgarScoreGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a ApgarScoreGradeRule (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        apgarScoreGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-TOTAL-BAND-01, R-TREND-FALLING-01).
+        timepointMinutes:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Timepoint in minutes the rule applies to (1, 5, 10, ...); null for cross-timepoint
+            rules such as trend.
+        sign:
+          type: string
+          enum:
+          - appearance
+          - pulse
+          - grimace
+          - activity
+          - respiration
+          - total
+          - trend
+          - ''
+          description: 'Scored sign the rule belongs to: appearance, pulse, grimace, activity, respiration,
+            total (per-timepoint sum), or trend (across timepoints).'
+        points:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points (0-2 for a sign, 0-10 for a total) contributed by this rule.
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. sign-score, total-band, trend-band).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - apgarScoreGradeId
+      - ruleId
+      - sign
+      - category
+      - description
+    ApgarScoreGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a ApgarScoreGradeRule (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        apgarScoreGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-TOTAL-BAND-01, R-TREND-FALLING-01).
+        timepointMinutes:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Timepoint in minutes the rule applies to (1, 5, 10, ...); null for cross-timepoint
+            rules such as trend.
+        sign:
+          type: string
+          enum:
+          - appearance
+          - pulse
+          - grimace
+          - activity
+          - respiration
+          - total
+          - trend
+          - ''
+          description: 'Scored sign the rule belongs to: appearance, pulse, grimace, activity, respiration,
+            total (per-timepoint sum), or trend (across timepoints).'
+        points:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points (0-2 for a sign, 0-10 for a total) contributed by this rule.
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. sign-score, total-band, trend-band).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    ApgarScorePatch:
+      type: object
+      description: Partial merge-patch fields for a ApgarScore (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the newborn patient being assessed (delete restricted).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the attending clinician (optional; delete restricted).
+        clinicianName:
+          type: string
+          maxLength: 255
+          description: Name of the attending clinician as recorded on the assessment.
+        clinicianRole:
+          type: string
+          enum:
+          - midwife
+          - obstetrician
+          - neonatologist
+          - neonatal-nurse
+          - paediatrician
+          - other
+          - ''
+          description: 'Role of the attending clinician: midwife, obstetrician, neonatologist, neonatal-nurse,
+            paediatrician, or other.'
+        bornAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time of birth.
+        careSetting:
+          type: string
+          enum:
+          - delivery-room
+          - theatre
+          - birth-centre
+          - home
+          - neonatal-unit
+          - other
+          - ''
+          description: 'Care setting where the birth took place: delivery-room, theatre, birth-centre,
+            home, neonatal-unit, or other.'
+        gestationalAgeWeeks:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Gestational age at birth, in completed weeks.
+        modeOfDelivery:
+          type: string
+          enum:
+          - vaginal
+          - assisted
+          - caesarean
+          - other
+          - ''
+          description: 'Mode of delivery: vaginal, assisted, caesarean, or other.'
+        newbornIdentifier:
+          type: string
+          maxLength: 100
+          description: Local identifier for the newborn as recorded on the assessment.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Newborn sex: female, male, intersex, or unknown.'
+        birthOrder:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Birth order for multiple births (1 for a singleton).
+        resuscitationMeasures:
+          type: string
+          description: Free-text description of resuscitation measures given (drying, stimulation, oxygen,
+            IPPV, chest compressions, etc.).
+        clinicianNote:
+          type: string
+          description: Free-text clinical note recorded with the assessment.
     ApgarScoreTimepoint:
       type: object
       properties:
@@ -2274,6 +2821,154 @@ components:
       - band
       description: Repeated per-timepoint five-sign Apgar scores (1, 5, 10 minutes, and beyond); cascades
         from the parent apgar_score.
+    ApgarScoreTimepointCreate:
+      type: object
+      description: Writable fields to create or replace a ApgarScoreTimepoint (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        apgarScoreId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent Apgar assessment.
+        timepointMinutes:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Timepoint in minutes after birth at which this score was recorded (1, 5, 10, ...).
+        appearance:
+          type: string
+          enum:
+          - '0'
+          - '1'
+          - '2'
+          - ''
+          description: Sign A — appearance (skin colour), scored 0, 1, or 2.
+        pulse:
+          type: string
+          enum:
+          - '0'
+          - '1'
+          - '2'
+          - ''
+          description: Sign P — pulse (heart rate), scored 0, 1, or 2.
+        grimace:
+          type: string
+          enum:
+          - '0'
+          - '1'
+          - '2'
+          - ''
+          description: Sign G — grimace (reflex irritability), scored 0, 1, or 2.
+        activity:
+          type: string
+          enum:
+          - '0'
+          - '1'
+          - '2'
+          - ''
+          description: Sign A — activity (muscle tone), scored 0, 1, or 2.
+        respiration:
+          type: string
+          enum:
+          - '0'
+          - '1'
+          - '2'
+          - ''
+          description: Sign R — respiration, scored 0, 1, or 2.
+        total:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Derived total for this timepoint: sum of the five signs (0-10).'
+        band:
+          type: string
+          enum:
+          - reassuring
+          - moderately-low
+          - low
+          - ''
+          description: 'Derived band for this timepoint: reassuring (7-10), moderately-low (4-6), or low
+            (0-3).'
+      required:
+      - apgarScoreId
+      - appearance
+      - pulse
+      - grimace
+      - activity
+      - respiration
+      - band
+    ApgarScoreTimepointPatch:
+      type: object
+      description: Partial merge-patch fields for a ApgarScoreTimepoint (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        apgarScoreId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent Apgar assessment.
+        timepointMinutes:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Timepoint in minutes after birth at which this score was recorded (1, 5, 10, ...).
+        appearance:
+          type: string
+          enum:
+          - '0'
+          - '1'
+          - '2'
+          - ''
+          description: Sign A — appearance (skin colour), scored 0, 1, or 2.
+        pulse:
+          type: string
+          enum:
+          - '0'
+          - '1'
+          - '2'
+          - ''
+          description: Sign P — pulse (heart rate), scored 0, 1, or 2.
+        grimace:
+          type: string
+          enum:
+          - '0'
+          - '1'
+          - '2'
+          - ''
+          description: Sign G — grimace (reflex irritability), scored 0, 1, or 2.
+        activity:
+          type: string
+          enum:
+          - '0'
+          - '1'
+          - '2'
+          - ''
+          description: Sign A — activity (muscle tone), scored 0, 1, or 2.
+        respiration:
+          type: string
+          enum:
+          - '0'
+          - '1'
+          - '2'
+          - ''
+          description: Sign R — respiration, scored 0, 1, or 2.
+        total:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Derived total for this timepoint: sum of the five signs (0-10).'
+        band:
+          type: string
+          enum:
+          - reassuring
+          - moderately-low
+          - low
+          - ''
+          description: 'Derived band for this timepoint: reassuring (7-10), moderately-low (4-6), or low
+            (0-3).'
     Clinician:
       type: object
       properties:
@@ -2352,6 +3047,129 @@ components:
       - registrationNumber
       description: Clinician identifying information for the professional attending the birth and recording
         the Apgar assessment.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Clinician full name as recorded in the rota.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - midwife
+          - obstetrician
+          - neonatologist
+          - neonatal-nurse
+          - paediatrician
+          - other
+          - ''
+          description: 'Primary clinical role: midwife, obstetrician, neonatologist, neonatal-nurse, paediatrician,
+            or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Clinician full name as recorded in the rota.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - midwife
+          - obstetrician
+          - neonatologist
+          - neonatal-nurse
+          - paediatrician
+          - other
+          - ''
+          description: 'Primary clinical role: midwife, obstetrician, neonatologist, neonatal-nurse, paediatrician,
+            or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
     Patient:
       type: object
       properties:
@@ -2451,6 +3269,173 @@ components:
       - sex
       - allergiesSummary
       description: Patient demographic information for the newborn assessed by the Apgar-score record.
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full newborn name as recorded on the wristband.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Length in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Birth weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
+      required:
+      - name
+      - birthDate
+      - sex
+      - allergiesSummary
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full newborn name as recorded on the wristband.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Length in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Birth weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
     Problem:
       type: object
       description: RFC 9457 problem details

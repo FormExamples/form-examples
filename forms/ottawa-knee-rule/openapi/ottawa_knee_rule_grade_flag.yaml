@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/OttawaKneeRuleGradeFlag"
+              $ref: "#/components/schemas/OttawaKneeRuleGradeFlagCreate"
       responses:
         "200":
           description: The newly created OttawaKneeRuleGradeFlag
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/OttawaKneeRuleGradeFlag"
+              $ref: "#/components/schemas/OttawaKneeRuleGradeFlagPatch"
       responses:
         "200":
           description: The updated OttawaKneeRuleGradeFlag
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/OttawaKneeRuleGradeFlag"
+              $ref: "#/components/schemas/OttawaKneeRuleGradeFlagCreate"
       responses:
         "200":
           description: The updated OttawaKneeRuleGradeFlag
@@ -355,3 +355,88 @@ components:
         - description
         - suggested_action
       description: Clinically significant flags that fire independently of the imaging decision, with priority and a suggested action for the assessing team.
+    OttawaKneeRuleGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a OttawaKneeRuleGradeFlag (server-managed id, created_at, and updated_at omitted).
+      properties:
+        ottawa_knee_rule_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flag_id:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-XRAY-INDICATED-001).
+        category:
+          type: string
+          enum:
+            - xray-indicated
+            - unable-to-bear-weight
+            - other-bony-tenderness
+            - applicability
+            - incomplete
+            - other
+            - ""
+          description: "Flag category: xray-indicated, unable-to-bear-weight, other-bony-tenderness, applicability, incomplete, or other."
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Priority: low, medium, high."
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: "Suggested clinical action (e.g. \"obtain a knee radiograph per local protocol\", \"complete the outstanding criterion inputs\")."
+      required:
+        - ottawa_knee_rule_grade_id
+        - flag_id
+        - category
+        - priority
+        - description
+        - suggested_action
+    OttawaKneeRuleGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a OttawaKneeRuleGradeFlag (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        ottawa_knee_rule_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flag_id:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-XRAY-INDICATED-001).
+        category:
+          type: string
+          enum:
+            - xray-indicated
+            - unable-to-bear-weight
+            - other-bony-tenderness
+            - applicability
+            - incomplete
+            - other
+            - ""
+          description: "Flag category: xray-indicated, unable-to-bear-weight, other-bony-tenderness, applicability, incomplete, or other."
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Priority: low, medium, high."
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: "Suggested clinical action (e.g. \"obtain a knee radiograph per local protocol\", \"complete the outstanding criterion inputs\")."

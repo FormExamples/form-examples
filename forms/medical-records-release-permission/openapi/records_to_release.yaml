@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/RecordsToRelease"
+              $ref: "#/components/schemas/RecordsToReleaseCreate"
       responses:
         "200":
           description: The newly created RecordsToRelease
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/RecordsToRelease"
+              $ref: "#/components/schemas/RecordsToReleasePatch"
       responses:
         "200":
           description: The updated RecordsToRelease
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/RecordsToRelease"
+              $ref: "#/components/schemas/RecordsToReleaseCreate"
       responses:
         "200":
           description: The updated RecordsToRelease
@@ -343,3 +343,66 @@ components:
         - specific_date_range
         - specific_record_details
       description: Types and date range of medical records to be released. One-to-one child of release_form.
+    RecordsToReleaseCreate:
+      type: object
+      description: Writable fields to create or replace a RecordsToRelease (server-managed id, created_at, and updated_at omitted).
+      properties:
+        release_form_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent release form (unique, enforcing 1:1).
+        record_types:
+          type: string
+          description: Array of record type identifiers selected for release.
+        specific_date_range:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether a specific date range applies: yes, no, or empty string if unanswered."
+        date_from:
+          type: [string, 'null']
+          format: date
+          description: Start date of the records date range (nullable).
+        date_to:
+          type: [string, 'null']
+          format: date
+          description: End date of the records date range (nullable). Must be >= date_from when both are set.
+        specific_record_details:
+          type: string
+          description: Free-text description of specific records requested.
+      required:
+        - release_form_id
+        - record_types
+        - specific_date_range
+        - specific_record_details
+    RecordsToReleasePatch:
+      type: object
+      description: Partial merge-patch fields for a RecordsToRelease (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        release_form_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent release form (unique, enforcing 1:1).
+        record_types:
+          type: string
+          description: Array of record type identifiers selected for release.
+        specific_date_range:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether a specific date range applies: yes, no, or empty string if unanswered."
+        date_from:
+          type: [string, 'null']
+          format: date
+          description: Start date of the records date range (nullable).
+        date_to:
+          type: [string, 'null']
+          format: date
+          description: End date of the records date range (nullable). Must be >= date_from when both are set.
+        specific_record_details:
+          type: string
+          description: Free-text description of specific records requested.

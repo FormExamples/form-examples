@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PropertyTaxExemptionApplicationGrade"
+              $ref: "#/components/schemas/PropertyTaxExemptionApplicationGradeCreate"
       responses:
         "200":
           description: The newly created PropertyTaxExemptionApplicationGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PropertyTaxExemptionApplicationGrade"
+              $ref: "#/components/schemas/PropertyTaxExemptionApplicationGradePatch"
       responses:
         "200":
           description: The updated PropertyTaxExemptionApplicationGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PropertyTaxExemptionApplicationGrade"
+              $ref: "#/components/schemas/PropertyTaxExemptionApplicationGradeCreate"
       responses:
         "200":
           description: The updated PropertyTaxExemptionApplicationGrade
@@ -349,3 +349,77 @@ components:
         - qualifying_exemptions
         - graded_at
       description: "Computed eligibility result for a property tax exemption application: class (likely-eligible/incomplete/likely-ineligible), state filing deadline, late flag and qualifying exemptions."
+    PropertyTaxExemptionApplicationGradeCreate:
+      type: object
+      description: Writable fields to create or replace a PropertyTaxExemptionApplicationGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        property_tax_exemption_application_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent application (unique, 1:1).
+        eligibility_class:
+          type: string
+          enum:
+            - likely-eligible
+            - incomplete
+            - likely-ineligible
+            - ""
+          description: "Eligibility classification: likely-eligible, incomplete, or likely-ineligible (likely-ineligible takes precedence)."
+        filing_deadline:
+          type: [string, 'null']
+          format: date
+          description: Filing deadline derived from the state rule for the assessment year; null when the state has none or is unknown.
+        filed_late:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the filing date is after the state filing deadline (yes/no).
+        qualifying_exemptions:
+          type: string
+          description: Comma-separated exemptions claimed that pass the state age, income and rating tests.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.
+      required:
+        - property_tax_exemption_application_id
+        - eligibility_class
+        - filed_late
+        - qualifying_exemptions
+        - graded_at
+    PropertyTaxExemptionApplicationGradePatch:
+      type: object
+      description: Partial merge-patch fields for a PropertyTaxExemptionApplicationGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        property_tax_exemption_application_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent application (unique, 1:1).
+        eligibility_class:
+          type: string
+          enum:
+            - likely-eligible
+            - incomplete
+            - likely-ineligible
+            - ""
+          description: "Eligibility classification: likely-eligible, incomplete, or likely-ineligible (likely-ineligible takes precedence)."
+        filing_deadline:
+          type: [string, 'null']
+          format: date
+          description: Filing deadline derived from the state rule for the assessment year; null when the state has none or is unknown.
+        filed_late:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the filing date is after the state filing deadline (yes/no).
+        qualifying_exemptions:
+          type: string
+          description: Comma-separated exemptions claimed that pass the state age, income and rating tests.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.

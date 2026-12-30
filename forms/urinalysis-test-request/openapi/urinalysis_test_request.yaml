@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UrinalysisTestRequest"
+              $ref: "#/components/schemas/UrinalysisTestRequestCreate"
       responses:
         "200":
           description: The newly created UrinalysisTestRequest
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UrinalysisTestRequest"
+              $ref: "#/components/schemas/UrinalysisTestRequestPatch"
       responses:
         "200":
           description: The updated UrinalysisTestRequest
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UrinalysisTestRequest"
+              $ref: "#/components/schemas/UrinalysisTestRequestCreate"
       responses:
         "200":
           description: The updated UrinalysisTestRequest
@@ -491,3 +491,336 @@ components:
         - requester_contact
         - notes
       description: Urinalysis (urine pathology) test request (order). Captures the requested urine test panel, the clinical indication and details, symptoms / red flags, specimen preanalytical data, modifiers, and triage urgency.
+    UrinalysisTestRequestCreate:
+      type: object
+      description: Writable fields to create or replace a UrinalysisTestRequest (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - vetted
+            - scheduled
+            - rejected
+            - ""
+          description: "Request lifecycle status: draft, submitted, vetted, scheduled, rejected."
+        site_name:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+            - outpatient
+            - inpatient
+            - community
+            - emergency
+            - ""
+          description: "Care setting: outpatient, inpatient, community, emergency."
+        referral_date:
+          type: [string, 'null']
+          format: date
+          description: Date the request was made.
+        dipstick:
+          type: boolean
+          description: "Requested test: urine dipstick (reagent strip) for leucocytes, nitrites, blood, protein, glucose."
+        microscopy_culture_sensitivity:
+          type: boolean
+          description: "Requested test: microscopy, culture and sensitivity (MC&S) for confirmed / complicated UTI."
+        albumin_creatinine_ratio:
+          type: boolean
+          description: "Requested test: urine albumin-to-creatinine ratio (ACR) for albuminuria / CKD / diabetes monitoring."
+        protein_creatinine_ratio:
+          type: boolean
+          description: "Requested test: urine protein-to-creatinine ratio (PCR) for proteinuria quantification."
+        pregnancy_test:
+          type: boolean
+          description: "Requested test: urine pregnancy test (hCG)."
+        drug_screen:
+          type: boolean
+          description: "Requested test: urine drug screen / toxicology."
+        cytology:
+          type: boolean
+          description: "Requested test: urine cytology for suspected urothelial malignancy."
+        twenty_four_hour_collection:
+          type: boolean
+          description: "Requested test: 24-hour urine collection (e.g. protein, creatinine clearance, metanephrines)."
+        primary_indication:
+          type: string
+          enum:
+            - suspected-uti
+            - haematuria
+            - proteinuria
+            - diabetes-monitoring
+            - renal-monitoring
+            - pregnancy-screen
+            - pre-operative
+            - catheter-related
+            - suspected-malignancy
+            - drug-monitoring
+            - other
+            - ""
+          description: "Primary clinical indication, used for appropriateness scoring: suspected-uti, haematuria, proteinuria, diabetes-monitoring, renal-monitoring, pregnancy-screen, pre-operative, catheter-related, suspected-malignancy, drug-monitoring, other."
+        clinical_details:
+          type: string
+          maxLength: 1000
+          description: Relevant clinical details and history supporting the request (highest-value field).
+        symptom_dysuria:
+          type: boolean
+          description: Whether the patient reports dysuria (painful urination).
+        symptom_frequency:
+          type: boolean
+          description: Whether the patient reports urinary frequency / urgency.
+        symptom_visible_haematuria:
+          type: boolean
+          description: Whether the patient reports visible (macroscopic) haematuria (red flag).
+        symptom_loin_pain:
+          type: boolean
+          description: Whether the patient reports loin / flank pain (possible upper-tract involvement).
+        symptom_fever:
+          type: boolean
+          description: Whether the patient reports fever / systemic symptoms (possible pyelonephritis / urosepsis).
+        specimen_type:
+          type: string
+          enum:
+            - midstream
+            - catheter
+            - clean-catch
+            - 24h
+            - random
+            - ""
+          description: "Specimen type: midstream (MSU), catheter (CSU), clean-catch, 24h, random."
+        specimen_collected:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the specimen has already been collected: yes, no."
+        collection_datetime:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time the specimen was collected (preanalytical timing).
+        pregnant:
+          type: boolean
+          description: Whether the patient is pregnant (alters UTI MSU / culture pathway).
+        catheterised:
+          type: boolean
+          description: Whether the patient is catheterised (CSU; asymptomatic bacteriuria caveats).
+        current_antibiotics:
+          type: boolean
+          description: Whether the patient is currently taking antibiotics (may suppress culture growth).
+        screen_complete:
+          type: boolean
+          description: Every question behind the pre-analytical band was asked; unticked ones do not apply.
+        urgency:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - stat
+            - ""
+          description: "Requested triage urgency: routine, urgent, stat."
+        supervising_consultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requester_contact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.
+      required:
+        - patient_id
+        - clinician_id
+        - status
+        - site_name
+        - setting
+        - dipstick
+        - microscopy_culture_sensitivity
+        - albumin_creatinine_ratio
+        - protein_creatinine_ratio
+        - pregnancy_test
+        - drug_screen
+        - cytology
+        - twenty_four_hour_collection
+        - primary_indication
+        - clinical_details
+        - symptom_dysuria
+        - symptom_frequency
+        - symptom_visible_haematuria
+        - symptom_loin_pain
+        - symptom_fever
+        - specimen_type
+        - specimen_collected
+        - pregnant
+        - catheterised
+        - current_antibiotics
+        - screen_complete
+        - urgency
+        - supervising_consultant
+        - requester_contact
+        - notes
+    UrinalysisTestRequestPatch:
+      type: object
+      description: Partial merge-patch fields for a UrinalysisTestRequest (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - vetted
+            - scheduled
+            - rejected
+            - ""
+          description: "Request lifecycle status: draft, submitted, vetted, scheduled, rejected."
+        site_name:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+            - outpatient
+            - inpatient
+            - community
+            - emergency
+            - ""
+          description: "Care setting: outpatient, inpatient, community, emergency."
+        referral_date:
+          type: [string, 'null']
+          format: date
+          description: Date the request was made.
+        dipstick:
+          type: boolean
+          description: "Requested test: urine dipstick (reagent strip) for leucocytes, nitrites, blood, protein, glucose."
+        microscopy_culture_sensitivity:
+          type: boolean
+          description: "Requested test: microscopy, culture and sensitivity (MC&S) for confirmed / complicated UTI."
+        albumin_creatinine_ratio:
+          type: boolean
+          description: "Requested test: urine albumin-to-creatinine ratio (ACR) for albuminuria / CKD / diabetes monitoring."
+        protein_creatinine_ratio:
+          type: boolean
+          description: "Requested test: urine protein-to-creatinine ratio (PCR) for proteinuria quantification."
+        pregnancy_test:
+          type: boolean
+          description: "Requested test: urine pregnancy test (hCG)."
+        drug_screen:
+          type: boolean
+          description: "Requested test: urine drug screen / toxicology."
+        cytology:
+          type: boolean
+          description: "Requested test: urine cytology for suspected urothelial malignancy."
+        twenty_four_hour_collection:
+          type: boolean
+          description: "Requested test: 24-hour urine collection (e.g. protein, creatinine clearance, metanephrines)."
+        primary_indication:
+          type: string
+          enum:
+            - suspected-uti
+            - haematuria
+            - proteinuria
+            - diabetes-monitoring
+            - renal-monitoring
+            - pregnancy-screen
+            - pre-operative
+            - catheter-related
+            - suspected-malignancy
+            - drug-monitoring
+            - other
+            - ""
+          description: "Primary clinical indication, used for appropriateness scoring: suspected-uti, haematuria, proteinuria, diabetes-monitoring, renal-monitoring, pregnancy-screen, pre-operative, catheter-related, suspected-malignancy, drug-monitoring, other."
+        clinical_details:
+          type: string
+          maxLength: 1000
+          description: Relevant clinical details and history supporting the request (highest-value field).
+        symptom_dysuria:
+          type: boolean
+          description: Whether the patient reports dysuria (painful urination).
+        symptom_frequency:
+          type: boolean
+          description: Whether the patient reports urinary frequency / urgency.
+        symptom_visible_haematuria:
+          type: boolean
+          description: Whether the patient reports visible (macroscopic) haematuria (red flag).
+        symptom_loin_pain:
+          type: boolean
+          description: Whether the patient reports loin / flank pain (possible upper-tract involvement).
+        symptom_fever:
+          type: boolean
+          description: Whether the patient reports fever / systemic symptoms (possible pyelonephritis / urosepsis).
+        specimen_type:
+          type: string
+          enum:
+            - midstream
+            - catheter
+            - clean-catch
+            - 24h
+            - random
+            - ""
+          description: "Specimen type: midstream (MSU), catheter (CSU), clean-catch, 24h, random."
+        specimen_collected:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the specimen has already been collected: yes, no."
+        collection_datetime:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time the specimen was collected (preanalytical timing).
+        pregnant:
+          type: boolean
+          description: Whether the patient is pregnant (alters UTI MSU / culture pathway).
+        catheterised:
+          type: boolean
+          description: Whether the patient is catheterised (CSU; asymptomatic bacteriuria caveats).
+        current_antibiotics:
+          type: boolean
+          description: Whether the patient is currently taking antibiotics (may suppress culture growth).
+        screen_complete:
+          type: boolean
+          description: Every question behind the pre-analytical band was asked; unticked ones do not apply.
+        urgency:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - stat
+            - ""
+          description: "Requested triage urgency: routine, urgent, stat."
+        supervising_consultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requester_contact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.

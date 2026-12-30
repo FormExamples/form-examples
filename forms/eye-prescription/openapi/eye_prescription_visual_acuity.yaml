@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/EyePrescriptionVisualAcuity"
+              $ref: "#/components/schemas/EyePrescriptionVisualAcuityCreate"
       responses:
         "200":
           description: The newly created EyePrescriptionVisualAcuity
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/EyePrescriptionVisualAcuity"
+              $ref: "#/components/schemas/EyePrescriptionVisualAcuityPatch"
       responses:
         "200":
           description: The updated EyePrescriptionVisualAcuity
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/EyePrescriptionVisualAcuity"
+              $ref: "#/components/schemas/EyePrescriptionVisualAcuityCreate"
       responses:
         "200":
           description: The updated EyePrescriptionVisualAcuity
@@ -398,3 +398,164 @@ components:
         - pinhole_left
         - dominant_eye
       description: "Visual acuity measurements: Snellen distance and near, unaided and corrected, per eye and binocular, plus pinhole VA and dominant eye."
+    EyePrescriptionVisualAcuityCreate:
+      type: object
+      description: Writable fields to create or replace a EyePrescriptionVisualAcuity (server-managed id, created_at, and updated_at omitted).
+      properties:
+        eye_prescription_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent eye_prescription (unique, 1:1).
+        distance_right_unaided:
+          type: string
+          maxLength: 20
+          description: "Snellen distance acuity, right eye, unaided (e.g. \"6/12\")."
+        distance_left_unaided:
+          type: string
+          maxLength: 20
+          description: Snellen distance acuity, left eye, unaided.
+        distance_binocular_unaided:
+          type: string
+          maxLength: 20
+          description: Snellen distance acuity, binocular, unaided.
+        distance_right_corrected:
+          type: string
+          maxLength: 20
+          description: Snellen distance acuity, right eye, with this prescription.
+        distance_left_corrected:
+          type: string
+          maxLength: 20
+          description: Snellen distance acuity, left eye, with this prescription.
+        distance_binocular_corrected:
+          type: string
+          maxLength: 20
+          description: Snellen distance acuity, binocular, with this prescription.
+        near_right_unaided:
+          type: string
+          maxLength: 20
+          description: "Near acuity, right eye, unaided (e.g. \"N6\")."
+        near_left_unaided:
+          type: string
+          maxLength: 20
+          description: Near acuity, left eye, unaided.
+        near_binocular_unaided:
+          type: string
+          maxLength: 20
+          description: Near acuity, binocular, unaided.
+        near_right_corrected:
+          type: string
+          maxLength: 20
+          description: Near acuity, right eye, with this prescription.
+        near_left_corrected:
+          type: string
+          maxLength: 20
+          description: Near acuity, left eye, with this prescription.
+        near_binocular_corrected:
+          type: string
+          maxLength: 20
+          description: Near acuity, binocular, with this prescription.
+        pinhole_right:
+          type: string
+          maxLength: 20
+          description: Pinhole visual acuity, right eye.
+        pinhole_left:
+          type: string
+          maxLength: 20
+          description: Pinhole visual acuity, left eye.
+        dominant_eye:
+          type: string
+          enum:
+            - right
+            - left
+            - none
+            - ""
+          description: "Dominant eye: right, left, none."
+      required:
+        - eye_prescription_id
+        - distance_right_unaided
+        - distance_left_unaided
+        - distance_binocular_unaided
+        - distance_right_corrected
+        - distance_left_corrected
+        - distance_binocular_corrected
+        - near_right_unaided
+        - near_left_unaided
+        - near_binocular_unaided
+        - near_right_corrected
+        - near_left_corrected
+        - near_binocular_corrected
+        - pinhole_right
+        - pinhole_left
+        - dominant_eye
+    EyePrescriptionVisualAcuityPatch:
+      type: object
+      description: Partial merge-patch fields for a EyePrescriptionVisualAcuity (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        eye_prescription_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent eye_prescription (unique, 1:1).
+        distance_right_unaided:
+          type: string
+          maxLength: 20
+          description: "Snellen distance acuity, right eye, unaided (e.g. \"6/12\")."
+        distance_left_unaided:
+          type: string
+          maxLength: 20
+          description: Snellen distance acuity, left eye, unaided.
+        distance_binocular_unaided:
+          type: string
+          maxLength: 20
+          description: Snellen distance acuity, binocular, unaided.
+        distance_right_corrected:
+          type: string
+          maxLength: 20
+          description: Snellen distance acuity, right eye, with this prescription.
+        distance_left_corrected:
+          type: string
+          maxLength: 20
+          description: Snellen distance acuity, left eye, with this prescription.
+        distance_binocular_corrected:
+          type: string
+          maxLength: 20
+          description: Snellen distance acuity, binocular, with this prescription.
+        near_right_unaided:
+          type: string
+          maxLength: 20
+          description: "Near acuity, right eye, unaided (e.g. \"N6\")."
+        near_left_unaided:
+          type: string
+          maxLength: 20
+          description: Near acuity, left eye, unaided.
+        near_binocular_unaided:
+          type: string
+          maxLength: 20
+          description: Near acuity, binocular, unaided.
+        near_right_corrected:
+          type: string
+          maxLength: 20
+          description: Near acuity, right eye, with this prescription.
+        near_left_corrected:
+          type: string
+          maxLength: 20
+          description: Near acuity, left eye, with this prescription.
+        near_binocular_corrected:
+          type: string
+          maxLength: 20
+          description: Near acuity, binocular, with this prescription.
+        pinhole_right:
+          type: string
+          maxLength: 20
+          description: Pinhole visual acuity, right eye.
+        pinhole_left:
+          type: string
+          maxLength: 20
+          description: Pinhole visual acuity, left eye.
+        dominant_eye:
+          type: string
+          enum:
+            - right
+            - left
+            - none
+            - ""
+          description: "Dominant eye: right, left, none."

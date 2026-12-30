@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AnaestheticRecordIntraOperativeEvent"
+              $ref: "#/components/schemas/AnaestheticRecordIntraOperativeEventCreate"
       responses:
         "200":
           description: The newly created AnaestheticRecordIntraOperativeEvent
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AnaestheticRecordIntraOperativeEvent"
+              $ref: "#/components/schemas/AnaestheticRecordIntraOperativeEventPatch"
       responses:
         "200":
           description: The updated AnaestheticRecordIntraOperativeEvent
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AnaestheticRecordIntraOperativeEvent"
+              $ref: "#/components/schemas/AnaestheticRecordIntraOperativeEventCreate"
       responses:
         "200":
           description: The updated AnaestheticRecordIntraOperativeEvent
@@ -342,3 +342,65 @@ components:
         - event_type
         - management
       description: "Intra-operative events recorded during the anaesthetic: event type, time, and management."
+    AnaestheticRecordIntraOperativeEventCreate:
+      type: object
+      description: Writable fields to create or replace a AnaestheticRecordIntraOperativeEvent (server-managed id, created_at, and updated_at omitted).
+      properties:
+        anaesthetic_record_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent anaesthetic record.
+        event_type:
+          type: string
+          enum:
+            - desaturation
+            - hypotension
+            - arrhythmia
+            - laryngospasm
+            - bronchospasm
+            - anaphylaxis
+            - difficult-airway
+            - awareness
+            - other
+            - ""
+          description: "Event type: desaturation, hypotension, arrhythmia, laryngospasm, bronchospasm, anaphylaxis, difficult-airway, awareness, or other."
+        occurred_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp when the event occurred.
+        management:
+          type: string
+          description: How the event was managed.
+      required:
+        - anaesthetic_record_id
+        - event_type
+        - management
+    AnaestheticRecordIntraOperativeEventPatch:
+      type: object
+      description: Partial merge-patch fields for a AnaestheticRecordIntraOperativeEvent (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        anaesthetic_record_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent anaesthetic record.
+        event_type:
+          type: string
+          enum:
+            - desaturation
+            - hypotension
+            - arrhythmia
+            - laryngospasm
+            - bronchospasm
+            - anaphylaxis
+            - difficult-airway
+            - awareness
+            - other
+            - ""
+          description: "Event type: desaturation, hypotension, arrhythmia, laryngospasm, bronchospasm, anaphylaxis, difficult-airway, awareness, or other."
+        occurred_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp when the event occurred.
+        management:
+          type: string
+          description: How the event was managed.

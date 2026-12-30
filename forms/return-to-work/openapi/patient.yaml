@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Patient"
+              $ref: "#/components/schemas/PatientCreate"
       responses:
         "200":
           description: The newly created Patient
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Patient"
+              $ref: "#/components/schemas/PatientPatch"
       responses:
         "200":
           description: The updated Patient
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Patient"
+              $ref: "#/components/schemas/PatientCreate"
       responses:
         "200":
           description: The updated Patient
@@ -409,3 +409,192 @@ components:
         - dvla_group_1_licence_held
         - dvla_group_2_licence_held
       description: Patient (the employee) whose return to work is being assessed.
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and updated_at omitted).
+      properties:
+        given_name:
+          type: string
+          maxLength: 255
+          description: Given name or names. Blank if not recorded, or if the person has only one name.
+        family_name:
+          type: string
+          maxLength: 255
+          description: Family name, or the whole name if the person has only one name.
+        birth_date:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+            - female
+            - male
+            - intersex
+            - unknown
+            - prefer-not-to-say
+            - ""
+          description: Sex recorded at birth for clinical purposes.
+        email:
+          type: [string, 'null']
+          description: Email address.
+        phone:
+          type: [string, 'null']
+          description: Phone number.
+        postal_address_as_full_text:
+          type: [string, 'null']
+          description: Postal address as full text.
+        country_as_iso_3166_1_alpha_2:
+          type: [string, 'null']
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format.
+        postcode:
+          type: [string, 'null']
+          description: Postal code.
+        united_kingdom_nhs_number:
+          type: [string, 'null']
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        job_title:
+          type: string
+          maxLength: 255
+          description: Patient job title (e.g. Software Engineer, Healthcare Assistant).
+        role_description:
+          type: string
+          description: Free-text description of the patient day-to-day duties.
+        contracted_hours_per_week:
+          type: [number, 'null']
+          format: double
+          description: Contracted hours per week (full-time UK baseline 37.5).
+        shift_pattern:
+          type: string
+          enum:
+            - day
+            - night
+            - rotating
+            - on-call
+            - irregular
+            - fixed
+            - ""
+          description: "Shift pattern: day, night, rotating, on-call, irregular, or fixed."
+        safety_critical_role:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the role is safety-critical (aviation, rail, healthcare, emergency response, etc.).
+        dvla_group_1_licence_held:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the patient holds a DVLA Group 1 (car / motorcycle) licence.
+        dvla_group_2_licence_held:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the patient holds a DVLA Group 2 (HGV / PCV) licence.
+      required:
+        - given_name
+        - family_name
+        - birth_date
+        - sex
+        - job_title
+        - role_description
+        - shift_pattern
+        - safety_critical_role
+        - dvla_group_1_licence_held
+        - dvla_group_2_licence_held
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        given_name:
+          type: string
+          maxLength: 255
+          description: Given name or names. Blank if not recorded, or if the person has only one name.
+        family_name:
+          type: string
+          maxLength: 255
+          description: Family name, or the whole name if the person has only one name.
+        birth_date:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+            - female
+            - male
+            - intersex
+            - unknown
+            - prefer-not-to-say
+            - ""
+          description: Sex recorded at birth for clinical purposes.
+        email:
+          type: [string, 'null']
+          description: Email address.
+        phone:
+          type: [string, 'null']
+          description: Phone number.
+        postal_address_as_full_text:
+          type: [string, 'null']
+          description: Postal address as full text.
+        country_as_iso_3166_1_alpha_2:
+          type: [string, 'null']
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format.
+        postcode:
+          type: [string, 'null']
+          description: Postal code.
+        united_kingdom_nhs_number:
+          type: [string, 'null']
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        job_title:
+          type: string
+          maxLength: 255
+          description: Patient job title (e.g. Software Engineer, Healthcare Assistant).
+        role_description:
+          type: string
+          description: Free-text description of the patient day-to-day duties.
+        contracted_hours_per_week:
+          type: [number, 'null']
+          format: double
+          description: Contracted hours per week (full-time UK baseline 37.5).
+        shift_pattern:
+          type: string
+          enum:
+            - day
+            - night
+            - rotating
+            - on-call
+            - irregular
+            - fixed
+            - ""
+          description: "Shift pattern: day, night, rotating, on-call, irregular, or fixed."
+        safety_critical_role:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the role is safety-critical (aviation, rail, healthcare, emergency response, etc.).
+        dvla_group_1_licence_held:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the patient holds a DVLA Group 1 (car / motorcycle) licence.
+        dvla_group_2_licence_held:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the patient holds a DVLA Group 2 (HGV / PCV) licence.

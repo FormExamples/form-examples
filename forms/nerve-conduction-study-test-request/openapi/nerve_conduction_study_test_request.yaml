@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/NerveConductionStudyTestRequest"
+              $ref: "#/components/schemas/NerveConductionStudyTestRequestCreate"
       responses:
         "200":
           description: The newly created NerveConductionStudyTestRequest
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/NerveConductionStudyTestRequest"
+              $ref: "#/components/schemas/NerveConductionStudyTestRequestPatch"
       responses:
         "200":
           description: The updated NerveConductionStudyTestRequest
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/NerveConductionStudyTestRequest"
+              $ref: "#/components/schemas/NerveConductionStudyTestRequestCreate"
       responses:
         "200":
           description: The updated NerveConductionStudyTestRequest
@@ -481,3 +481,322 @@ components:
         - requester_contact
         - notes
       description: Nerve conduction study / EMG (electrodiagnostic / neurophysiology) request (referral). Captures the requested study, region and laterality, the clinical indication and question, symptoms, safety factors (anticoagulation, cardiac device), and triage urgency.
+    NerveConductionStudyTestRequestCreate:
+      type: object
+      description: Writable fields to create or replace a NerveConductionStudyTestRequest (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - vetted
+            - scheduled
+            - rejected
+            - ""
+          description: "Request lifecycle status: draft, submitted, vetted, scheduled, rejected."
+        site_name:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+            - outpatient
+            - inpatient
+            - community
+            - emergency
+            - ""
+          description: "Care setting: outpatient, inpatient, community, emergency."
+        referral_date:
+          type: [string, 'null']
+          format: date
+          description: Date the referral was made.
+        requested_by_date:
+          type: [string, 'null']
+          format: date
+          description: Date by which the study is requested to be performed.
+        study_type:
+          type: string
+          enum:
+            - nerve-conduction
+            - emg
+            - nerve-conduction-and-emg
+            - repetitive-stimulation
+            - other
+            - ""
+          description: "Requested study type: nerve-conduction, emg, nerve-conduction-and-emg, repetitive-stimulation, other."
+        region:
+          type: string
+          enum:
+            - upper-limb
+            - lower-limb
+            - all-limbs
+            - cranial
+            - generalised
+            - other
+            - ""
+          description: "Anatomical region to study: upper-limb, lower-limb, all-limbs, cranial, generalised, other."
+        laterality:
+          type: string
+          enum:
+            - left
+            - right
+            - bilateral
+            - not-applicable
+            - ""
+          description: "Laterality of the study: left, right, bilateral, not-applicable."
+        primary_indication:
+          type: string
+          enum:
+            - carpal-tunnel
+            - peripheral-neuropathy
+            - radiculopathy
+            - suspected-motor-neurone-disease
+            - myopathy
+            - plexopathy
+            - suspected-myasthenia
+            - nerve-injury
+            - other
+            - ""
+          description: "Primary clinical indication, used for appropriateness scoring: carpal-tunnel, peripheral-neuropathy, radiculopathy, suspected-motor-neurone-disease, myopathy, plexopathy, suspected-myasthenia, nerve-injury, other."
+        clinical_question:
+          type: string
+          maxLength: 1000
+          description: Specific clinical question the study should answer (highest-value field).
+        relevant_history:
+          type: string
+          maxLength: 1000
+          description: Relevant medical, surgical, and neurological history.
+        symptom_numbness:
+          type: boolean
+          description: Whether the patient reports numbness.
+        symptom_weakness:
+          type: boolean
+          description: Whether the patient reports weakness.
+        symptom_pain:
+          type: boolean
+          description: Whether the patient reports pain.
+        symptom_tingling:
+          type: boolean
+          description: Whether the patient reports tingling / paraesthesia.
+        symptom_duration:
+          type: string
+          enum:
+            - less-than-6-weeks
+            - 6-weeks-to-3-months
+            - 3-to-12-months
+            - over-12-months
+            - ""
+          description: "Duration of symptoms: less-than-6-weeks, 6-weeks-to-3-months, 3-to-12-months, over-12-months."
+        diabetes:
+          type: boolean
+          description: Whether the patient has diabetes (relevant to polyneuropathy and baseline conduction).
+        taking_anticoagulant:
+          type: boolean
+          description: Whether the patient is taking an anticoagulant (needle-EMG bleeding-risk factor).
+        pacemaker_or_icd:
+          type: boolean
+          description: Whether the patient has a pacemaker or implantable cardioverter-defibrillator (stimulation-caution factor).
+        screen_complete:
+          type: boolean
+          description: Every question behind the procedural-risk band was asked; unticked ones do not apply.
+        urgency:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - ""
+          description: "Requested triage urgency: routine, urgent."
+        supervising_consultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requester_contact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.
+      required:
+        - patient_id
+        - clinician_id
+        - status
+        - site_name
+        - setting
+        - study_type
+        - region
+        - laterality
+        - primary_indication
+        - clinical_question
+        - relevant_history
+        - symptom_numbness
+        - symptom_weakness
+        - symptom_pain
+        - symptom_tingling
+        - symptom_duration
+        - diabetes
+        - taking_anticoagulant
+        - pacemaker_or_icd
+        - screen_complete
+        - urgency
+        - supervising_consultant
+        - requester_contact
+        - notes
+    NerveConductionStudyTestRequestPatch:
+      type: object
+      description: Partial merge-patch fields for a NerveConductionStudyTestRequest (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - vetted
+            - scheduled
+            - rejected
+            - ""
+          description: "Request lifecycle status: draft, submitted, vetted, scheduled, rejected."
+        site_name:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+            - outpatient
+            - inpatient
+            - community
+            - emergency
+            - ""
+          description: "Care setting: outpatient, inpatient, community, emergency."
+        referral_date:
+          type: [string, 'null']
+          format: date
+          description: Date the referral was made.
+        requested_by_date:
+          type: [string, 'null']
+          format: date
+          description: Date by which the study is requested to be performed.
+        study_type:
+          type: string
+          enum:
+            - nerve-conduction
+            - emg
+            - nerve-conduction-and-emg
+            - repetitive-stimulation
+            - other
+            - ""
+          description: "Requested study type: nerve-conduction, emg, nerve-conduction-and-emg, repetitive-stimulation, other."
+        region:
+          type: string
+          enum:
+            - upper-limb
+            - lower-limb
+            - all-limbs
+            - cranial
+            - generalised
+            - other
+            - ""
+          description: "Anatomical region to study: upper-limb, lower-limb, all-limbs, cranial, generalised, other."
+        laterality:
+          type: string
+          enum:
+            - left
+            - right
+            - bilateral
+            - not-applicable
+            - ""
+          description: "Laterality of the study: left, right, bilateral, not-applicable."
+        primary_indication:
+          type: string
+          enum:
+            - carpal-tunnel
+            - peripheral-neuropathy
+            - radiculopathy
+            - suspected-motor-neurone-disease
+            - myopathy
+            - plexopathy
+            - suspected-myasthenia
+            - nerve-injury
+            - other
+            - ""
+          description: "Primary clinical indication, used for appropriateness scoring: carpal-tunnel, peripheral-neuropathy, radiculopathy, suspected-motor-neurone-disease, myopathy, plexopathy, suspected-myasthenia, nerve-injury, other."
+        clinical_question:
+          type: string
+          maxLength: 1000
+          description: Specific clinical question the study should answer (highest-value field).
+        relevant_history:
+          type: string
+          maxLength: 1000
+          description: Relevant medical, surgical, and neurological history.
+        symptom_numbness:
+          type: boolean
+          description: Whether the patient reports numbness.
+        symptom_weakness:
+          type: boolean
+          description: Whether the patient reports weakness.
+        symptom_pain:
+          type: boolean
+          description: Whether the patient reports pain.
+        symptom_tingling:
+          type: boolean
+          description: Whether the patient reports tingling / paraesthesia.
+        symptom_duration:
+          type: string
+          enum:
+            - less-than-6-weeks
+            - 6-weeks-to-3-months
+            - 3-to-12-months
+            - over-12-months
+            - ""
+          description: "Duration of symptoms: less-than-6-weeks, 6-weeks-to-3-months, 3-to-12-months, over-12-months."
+        diabetes:
+          type: boolean
+          description: Whether the patient has diabetes (relevant to polyneuropathy and baseline conduction).
+        taking_anticoagulant:
+          type: boolean
+          description: Whether the patient is taking an anticoagulant (needle-EMG bleeding-risk factor).
+        pacemaker_or_icd:
+          type: boolean
+          description: Whether the patient has a pacemaker or implantable cardioverter-defibrillator (stimulation-caution factor).
+        screen_complete:
+          type: boolean
+          description: Every question behind the procedural-risk band was asked; unticked ones do not apply.
+        urgency:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - ""
+          description: "Requested triage urgency: routine, urgent."
+        supervising_consultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requester_contact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.

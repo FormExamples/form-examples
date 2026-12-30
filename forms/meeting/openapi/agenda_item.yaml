@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AgendaItem"
+              $ref: "#/components/schemas/AgendaItemCreate"
       responses:
         "200":
           description: The newly created AgendaItem
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AgendaItem"
+              $ref: "#/components/schemas/AgendaItemPatch"
       responses:
         "200":
           description: The updated AgendaItem
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AgendaItem"
+              $ref: "#/components/schemas/AgendaItemCreate"
       responses:
         "200":
           description: The updated AgendaItem
@@ -352,3 +352,82 @@ components:
         - notes
         - status
       description: One topic on the meeting agenda. Ordered by position. Captures presenter, planned duration, and free-text notes.
+    AgendaItemCreate:
+      type: object
+      description: Writable fields to create or replace a AgendaItem (server-managed id, created_at, and updated_at omitted).
+      properties:
+        meeting_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent meeting.
+        position:
+          type: integer
+          format: int32
+          description: Zero-based ordinal of the item in the agenda list.
+        title:
+          type: string
+          maxLength: 255
+          description: Title of the agenda topic.
+        duration_minutes:
+          type: [integer, 'null']
+          format: int32
+          description: Planned duration in minutes (0 to 1440).
+        presenter:
+          type: string
+          maxLength: 255
+          description: Name of the person presenting or leading the discussion.
+        notes:
+          type: string
+          description: Free-text notes attached to the agenda item.
+        status:
+          type: string
+          enum:
+            - planned
+            - discussed
+            - skipped
+            - deferred
+            - ""
+          description: "Outcome of the agenda item: planned, discussed, skipped, deferred."
+      required:
+        - meeting_id
+        - position
+        - title
+        - presenter
+        - notes
+        - status
+    AgendaItemPatch:
+      type: object
+      description: Partial merge-patch fields for a AgendaItem (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        meeting_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent meeting.
+        position:
+          type: integer
+          format: int32
+          description: Zero-based ordinal of the item in the agenda list.
+        title:
+          type: string
+          maxLength: 255
+          description: Title of the agenda topic.
+        duration_minutes:
+          type: [integer, 'null']
+          format: int32
+          description: Planned duration in minutes (0 to 1440).
+        presenter:
+          type: string
+          maxLength: 255
+          description: Name of the person presenting or leading the discussion.
+        notes:
+          type: string
+          description: Free-text notes attached to the agenda item.
+        status:
+          type: string
+          enum:
+            - planned
+            - discussed
+            - skipped
+            - deferred
+            - ""
+          description: "Outcome of the agenda item: planned, discussed, skipped, deferred."

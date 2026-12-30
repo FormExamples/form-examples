@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PatientMedication"
+              $ref: "#/components/schemas/PatientMedicationCreate"
       responses:
         "200":
           description: The newly created PatientMedication
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PatientMedication"
+              $ref: "#/components/schemas/PatientMedicationPatch"
       responses:
         "200":
           description: The updated PatientMedication
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PatientMedication"
+              $ref: "#/components/schemas/PatientMedicationCreate"
       responses:
         "200":
           description: The updated PatientMedication
@@ -367,3 +367,110 @@ components:
         - adherence
         - notes
       description: Patient medication, i.e. one medication or supplement that one patient is taking.
+    PatientMedicationCreate:
+      type: object
+      description: Writable fields to create or replace a PatientMedication (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient table.
+        medication_id:
+          type: string
+          format: uuid
+          description: Foreign key to the medication table.
+        dose:
+          type: string
+          description: "Dose as the patient takes it, such as \"20 mg\" or \"one 125 ml bottle\"."
+        frequency:
+          type: string
+          description: "Frequency as the patient takes it, such as \"twice daily\" or \"as needed\"."
+        route:
+          type: string
+          enum:
+            - oral
+            - enteral-tube
+            - intravenous
+            - subcutaneous
+            - intramuscular
+            - topical
+            - other
+            - ""
+          description: Route of administration, such as oral or enteral tube.
+        started_on:
+          type: [string, 'null']
+          format: date
+          description: Date the patient started taking this product, where known.
+        prescribed_by:
+          type: string
+          description: "Who prescribed or recommended the product, or \"self\" for a self-selected supplement."
+        adherence:
+          type: string
+          enum:
+            - full
+            - partial
+            - none
+            - unknown
+            - ""
+          description: Reported adherence, such as for reviewing whether a prescribed oral nutritional supplement is actually being taken.
+        notes:
+          type: string
+          description: Free-text notes about this product for this patient.
+      required:
+        - patient_id
+        - medication_id
+        - dose
+        - frequency
+        - route
+        - prescribed_by
+        - adherence
+        - notes
+    PatientMedicationPatch:
+      type: object
+      description: Partial merge-patch fields for a PatientMedication (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient table.
+        medication_id:
+          type: string
+          format: uuid
+          description: Foreign key to the medication table.
+        dose:
+          type: string
+          description: "Dose as the patient takes it, such as \"20 mg\" or \"one 125 ml bottle\"."
+        frequency:
+          type: string
+          description: "Frequency as the patient takes it, such as \"twice daily\" or \"as needed\"."
+        route:
+          type: string
+          enum:
+            - oral
+            - enteral-tube
+            - intravenous
+            - subcutaneous
+            - intramuscular
+            - topical
+            - other
+            - ""
+          description: Route of administration, such as oral or enteral tube.
+        started_on:
+          type: [string, 'null']
+          format: date
+          description: Date the patient started taking this product, where known.
+        prescribed_by:
+          type: string
+          description: "Who prescribed or recommended the product, or \"self\" for a self-selected supplement."
+        adherence:
+          type: string
+          enum:
+            - full
+            - partial
+            - none
+            - unknown
+            - ""
+          description: Reported adherence, such as for reviewing whether a prescribed oral nutritional supplement is actually being taken.
+        notes:
+          type: string
+          description: Free-text notes about this product for this patient.

@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentMedications"
+              $ref: "#/components/schemas/AssessmentMedicationsCreate"
       responses:
         "200":
           description: The newly created AssessmentMedications
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentMedications"
+              $ref: "#/components/schemas/AssessmentMedicationsPatch"
       responses:
         "200":
           description: The updated AssessmentMedications
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentMedications"
+              $ref: "#/components/schemas/AssessmentMedicationsCreate"
       responses:
         "200":
           description: The updated AssessmentMedications
@@ -370,3 +370,115 @@ components:
         - pharmacy_phone
         - medications_notes
       description: "Current medications section header: prescription, OTC, supplements, and adherence. One-to-one child of assessment."
+    AssessmentMedicationsCreate:
+      type: object
+      description: Writable fields to create or replace a AssessmentMedications (server-managed id, created_at, and updated_at omitted).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        takes_medications:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the patient takes prescription medications: yes, no, or empty."
+        takes_over_the_counter:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the patient takes over-the-counter medications: yes, no, or empty."
+        takes_supplements:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the patient takes vitamins or supplements: yes, no, or empty."
+        supplement_details:
+          type: string
+          description: Details of supplements and vitamins.
+        medication_adherence:
+          type: string
+          enum:
+            - good
+            - partial
+            - poor
+            - ""
+          description: "Overall medication adherence: good, partial, poor, or empty."
+        pharmacy_name:
+          type: string
+          maxLength: 255
+          description: Name of the patient regular pharmacy.
+        pharmacy_phone:
+          type: string
+          maxLength: 50
+          description: Telephone number of the pharmacy.
+        medications_notes:
+          type: string
+          description: Additional notes on medications.
+      required:
+        - assessment_id
+        - takes_medications
+        - takes_over_the_counter
+        - takes_supplements
+        - supplement_details
+        - medication_adherence
+        - pharmacy_name
+        - pharmacy_phone
+        - medications_notes
+    AssessmentMedicationsPatch:
+      type: object
+      description: Partial merge-patch fields for a AssessmentMedications (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        takes_medications:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the patient takes prescription medications: yes, no, or empty."
+        takes_over_the_counter:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the patient takes over-the-counter medications: yes, no, or empty."
+        takes_supplements:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the patient takes vitamins or supplements: yes, no, or empty."
+        supplement_details:
+          type: string
+          description: Details of supplements and vitamins.
+        medication_adherence:
+          type: string
+          enum:
+            - good
+            - partial
+            - poor
+            - ""
+          description: "Overall medication adherence: good, partial, poor, or empty."
+        pharmacy_name:
+          type: string
+          maxLength: 255
+          description: Name of the patient regular pharmacy.
+        pharmacy_phone:
+          type: string
+          maxLength: 50
+          description: Telephone number of the pharmacy.
+        medications_notes:
+          type: string
+          description: Additional notes on medications.

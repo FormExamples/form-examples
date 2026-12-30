@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CardiologyResponseGrade"
+              $ref: "#/components/schemas/CardiologyResponseGradeCreate"
       responses:
         "200":
           description: The newly created CardiologyResponseGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CardiologyResponseGrade"
+              $ref: "#/components/schemas/CardiologyResponseGradePatch"
       responses:
         "200":
           description: The updated CardiologyResponseGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CardiologyResponseGrade"
+              $ref: "#/components/schemas/CardiologyResponseGradeCreate"
       responses:
         "200":
           description: The updated CardiologyResponseGrade
@@ -392,3 +392,158 @@ components:
         - clinician_notes
         - graded_at
       description: "Computed four-axis interpretation grade: response classification, condition severity / category, response completeness, and follow-up urgency. A critical result auto-escalates the follow-up urgency to critical-alert regardless of the other axes."
+    CardiologyResponseGradeCreate:
+      type: object
+      description: Writable fields to create or replace a CardiologyResponseGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        cardiology_response_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent response (unique, 1:1).
+        response_classification:
+          type: string
+          enum:
+            - no-abnormality
+            - cardiac-condition
+            - critical
+            - inconclusive
+            - ""
+          description: "Axis A overall classification: no-abnormality, cardiac-condition, critical, inconclusive."
+        severity:
+          type: string
+          enum:
+            - none
+            - minor
+            - moderate
+            - major
+            - ""
+          description: "Axis B condition severity: none, minor, moderate, major."
+        severity_category:
+          type: string
+          maxLength: 50
+          description: Axis B structured-finding category label (e.g. the dominant finding driving severity).
+        completeness_percent:
+          type: [integer, 'null']
+          format: int32
+          description: Axis C response completeness as a percentage of mandatory sections (0-100).
+        follow_up_urgency:
+          type: string
+          enum:
+            - routine
+            - recommended
+            - urgent
+            - critical-alert
+            - ""
+          description: "Axis D follow-up urgency: routine, recommended, urgent, critical-alert."
+        target_timeframe:
+          type: string
+          maxLength: 50
+          description: Target timeframe for the recommended follow-up implied by the urgency.
+        recommended_action:
+          type: string
+          maxLength: 500
+          description: Axis D concise recommended action derived from the urgency.
+        recommendation:
+          type: string
+          enum:
+            - no-action
+            - routine-follow-up
+            - further-investigation
+            - specialist-management
+            - urgent-review
+            - ""
+          description: "Overall recommendation: no-action, routine-follow-up, further-investigation, specialist-management, urgent-review."
+        clinician_notes:
+          type: string
+          description: Free-text interpretation / sign-off notes.
+        signed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp of the responding clinician electronic signature.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+      required:
+        - cardiology_response_id
+        - response_classification
+        - severity
+        - severity_category
+        - follow_up_urgency
+        - target_timeframe
+        - recommended_action
+        - recommendation
+        - clinician_notes
+        - graded_at
+    CardiologyResponseGradePatch:
+      type: object
+      description: Partial merge-patch fields for a CardiologyResponseGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        cardiology_response_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent response (unique, 1:1).
+        response_classification:
+          type: string
+          enum:
+            - no-abnormality
+            - cardiac-condition
+            - critical
+            - inconclusive
+            - ""
+          description: "Axis A overall classification: no-abnormality, cardiac-condition, critical, inconclusive."
+        severity:
+          type: string
+          enum:
+            - none
+            - minor
+            - moderate
+            - major
+            - ""
+          description: "Axis B condition severity: none, minor, moderate, major."
+        severity_category:
+          type: string
+          maxLength: 50
+          description: Axis B structured-finding category label (e.g. the dominant finding driving severity).
+        completeness_percent:
+          type: [integer, 'null']
+          format: int32
+          description: Axis C response completeness as a percentage of mandatory sections (0-100).
+        follow_up_urgency:
+          type: string
+          enum:
+            - routine
+            - recommended
+            - urgent
+            - critical-alert
+            - ""
+          description: "Axis D follow-up urgency: routine, recommended, urgent, critical-alert."
+        target_timeframe:
+          type: string
+          maxLength: 50
+          description: Target timeframe for the recommended follow-up implied by the urgency.
+        recommended_action:
+          type: string
+          maxLength: 500
+          description: Axis D concise recommended action derived from the urgency.
+        recommendation:
+          type: string
+          enum:
+            - no-action
+            - routine-follow-up
+            - further-investigation
+            - specialist-management
+            - urgent-review
+            - ""
+          description: "Overall recommendation: no-action, routine-follow-up, further-investigation, specialist-management, urgent-review."
+        clinician_notes:
+          type: string
+          description: Free-text interpretation / sign-off notes.
+        signed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp of the responding clinician electronic signature.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.

@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -352,7 +352,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -436,7 +436,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -483,7 +483,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -610,7 +610,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PetScanTestResultGradeFlag'
+              $ref: '#/components/schemas/PetScanTestResultGradeFlagCreate'
       responses:
         '200':
           description: The newly created PetScanTestResultGradeFlag
@@ -694,7 +694,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PetScanTestResultGradeFlag'
+              $ref: '#/components/schemas/PetScanTestResultGradeFlagPatch'
       responses:
         '200':
           description: The updated PetScanTestResultGradeFlag
@@ -741,7 +741,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PetScanTestResultGradeFlag'
+              $ref: '#/components/schemas/PetScanTestResultGradeFlagCreate'
       responses:
         '200':
           description: The updated PetScanTestResultGradeFlag
@@ -868,7 +868,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PetScanTestResultGradeRule'
+              $ref: '#/components/schemas/PetScanTestResultGradeRuleCreate'
       responses:
         '200':
           description: The newly created PetScanTestResultGradeRule
@@ -952,7 +952,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PetScanTestResultGradeRule'
+              $ref: '#/components/schemas/PetScanTestResultGradeRulePatch'
       responses:
         '200':
           description: The updated PetScanTestResultGradeRule
@@ -999,7 +999,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PetScanTestResultGradeRule'
+              $ref: '#/components/schemas/PetScanTestResultGradeRuleCreate'
       responses:
         '200':
           description: The updated PetScanTestResultGradeRule
@@ -1126,7 +1126,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PetScanTestResultGrade'
+              $ref: '#/components/schemas/PetScanTestResultGradeCreate'
       responses:
         '200':
           description: The newly created PetScanTestResultGrade
@@ -1210,7 +1210,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PetScanTestResultGrade'
+              $ref: '#/components/schemas/PetScanTestResultGradePatch'
       responses:
         '200':
           description: The updated PetScanTestResultGrade
@@ -1257,7 +1257,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PetScanTestResultGrade'
+              $ref: '#/components/schemas/PetScanTestResultGradeCreate'
       responses:
         '200':
           description: The updated PetScanTestResultGrade
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PetScanTestResult'
+              $ref: '#/components/schemas/PetScanTestResultCreate'
       responses:
         '200':
           description: The newly created PetScanTestResult
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PetScanTestResult'
+              $ref: '#/components/schemas/PetScanTestResultPatch'
       responses:
         '200':
           description: The updated PetScanTestResult
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PetScanTestResult'
+              $ref: '#/components/schemas/PetScanTestResultCreate'
       responses:
         '200':
           description: The updated PetScanTestResult
@@ -1659,6 +1659,133 @@ components:
       - registrationNumber
       description: Reporting clinician (nuclear-medicine physician or radiologist) who authors and signs
         the PET-CT scan result report.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - nuclear-medicine-physician
+          - radiologist
+          - consultant
+          - other
+          - ''
+          description: 'Reporting clinician role: nuclear-medicine-physician, radiologist, consultant,
+            other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - HCPC
+          - other
+          - ''
+          description: 'Clinician registration body: GMC, HCPC, other.'
+        registrationNumber:
+          type: string
+          description: Clinician registration number.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - nuclear-medicine-physician
+          - radiologist
+          - consultant
+          - other
+          - ''
+          description: 'Reporting clinician role: nuclear-medicine-physician, radiologist, consultant,
+            other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - HCPC
+          - other
+          - ''
+          description: 'Clinician registration body: GMC, HCPC, other.'
+        registrationNumber:
+          type: string
+          description: Clinician registration number.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
     Patient:
       type: object
       properties:
@@ -1757,6 +1884,173 @@ components:
       - name
       - birthDate
       description: Patient
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Name.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        waistAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio
+            (WHR).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating waist-height ratio (WHR).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight as kg.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement.
+        waistHeightRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist-height ratio (WHR) measurement.
+        vo2Max:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: VO2 max measurement.
+      required:
+      - name
+      - birthDate
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Name.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        waistAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio
+            (WHR).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating waist-height ratio (WHR).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight as kg.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement.
+        waistHeightRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist-height ratio (WHR) measurement.
+        vo2Max:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: VO2 max measurement.
     PetScanTestResult:
       type: object
       properties:
@@ -1945,6 +2239,176 @@ components:
         and treatment response, the impression, the structured reporting category (e.g. Deauville score
         or PERCIST category), recommended follow-up, and critical-result communication. This is the source-of-truth
         record that the four-axis interpretation grade is computed from.
+    PetScanTestResultCreate:
+      type: object
+      description: Writable fields to create or replace a PetScanTestResult (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinicianId:
+          type: string
+          format: uuid
+          description: Foreign key to the reporting clinician (nuclear-medicine physician / radiologist).
+        originatingRequestReference:
+          type: string
+          maxLength: 255
+          description: Free-text reference linking this report back to the originating PET-CT scan request
+            (referral).
+        scanType:
+          type: string
+          enum:
+          - fdg-pet-ct
+          - psma-pet
+          - dotatate-pet
+          - amyloid-pet
+          - cardiac-pet
+          - other
+          - ''
+          description: 'PET tracer / scan type reported: fdg-pet-ct, psma-pet, dotatate-pet, amyloid-pet,
+            cardiac-pet, other.'
+        reportStatus:
+          type: string
+          enum:
+          - preliminary
+          - final
+          - amended
+          - cancelled
+          - ''
+          description: 'Report lifecycle status: preliminary, final, amended, cancelled.'
+        performedDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the PET-CT examination was performed.
+        reportedDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the report was authored / signed.
+        clinicalHistory:
+          type: string
+          maxLength: 1000
+          description: Clinical history and the question the examination was performed to answer.
+        bloodGlucoseMmolL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Pre-injection blood glucose in mmol/L; FDG uptake quality depends on glucose control,
+            typically below 11 mmol/L.
+        injectedActivityMbq:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Administered radiopharmaceutical activity in megabecquerels (MBq), for dose audit.
+        examinationAdequacy:
+          type: string
+          enum:
+          - adequate
+          - limited
+          - non-diagnostic
+          - ''
+          description: 'Diagnostic adequacy of the examination: adequate, limited, non-diagnostic.'
+        findingsNarrative:
+          type: string
+          maxLength: 2000
+          description: Narrative description of the metabolic and CT findings (the body of the report).
+        hypermetabolicLesion:
+          type: boolean
+          description: Whether one or more abnormally hypermetabolic (FDG / tracer-avid) lesions are present.
+        nodalUptake:
+          type: boolean
+          description: Whether abnormal nodal (lymph-node) tracer uptake is present.
+        distantMetastasis:
+          type: boolean
+          description: Whether distant metastatic tracer-avid disease is present.
+        noAbnormalUptake:
+          type: boolean
+          description: Whether the study shows no abnormal tracer uptake (negative / complete metabolic
+            response).
+        physiologicalUptakeOnly:
+          type: boolean
+          description: Whether only normal physiological tracer uptake is present (e.g. brain, myocardium,
+            bowel, urinary tract).
+        incidentalFinding:
+          type: boolean
+          description: Whether one or more incidental findings warranting documentation are present.
+        suvMax:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Maximum standardised uptake value (SUVmax) of the most-avid reference lesion.
+        largestLesionSizeMm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Largest lesion long-axis size in millimetres, for surveillance and categorisation.
+        comparisonWithPrevious:
+          type: string
+          maxLength: 1000
+          description: Comparison with relevant previous PET-CT or other imaging studies.
+        treatmentResponse:
+          type: string
+          enum:
+          - complete
+          - partial
+          - stable
+          - progressive
+          - not-applicable
+          - ''
+          description: 'Metabolic treatment-response category: complete, partial, stable, progressive,
+            not-applicable.'
+        impression:
+          type: string
+          maxLength: 2000
+          description: Summary impression / conclusion answering the clinical question.
+        reportingCategory:
+          type: string
+          maxLength: 50
+          description: Free-text structured-reporting label, e.g. a Deauville score (1-5) for lymphoma
+            or a PERCIST response category.
+        recommendedFollowUp:
+          type: string
+          maxLength: 1000
+          description: Recommended follow-up imaging, referral, or management.
+        criticalResultCommunicated:
+          type: boolean
+          description: Whether a critical or unexpected significant result was communicated directly to
+            the referrer.
+        reportedTo:
+          type: string
+          maxLength: 500
+          description: Who the critical / urgent result was communicated to, with date and time if applicable.
+      required:
+      - patientId
+      - clinicianId
+      - originatingRequestReference
+      - scanType
+      - reportStatus
+      - clinicalHistory
+      - examinationAdequacy
+      - findingsNarrative
+      - hypermetabolicLesion
+      - nodalUptake
+      - distantMetastasis
+      - noAbnormalUptake
+      - physiologicalUptakeOnly
+      - incidentalFinding
+      - comparisonWithPrevious
+      - treatmentResponse
+      - impression
+      - reportingCategory
+      - recommendedFollowUp
+      - criticalResultCommunicated
+      - reportedTo
     PetScanTestResultGrade:
       type: object
       properties:
@@ -2051,6 +2515,96 @@ components:
         / structured-reporting category, report completeness, and follow-up urgency. A critical result
         (e.g. distant metastasis or progressive disease) auto-escalates the follow-up urgency to critical-alert
         regardless of the other axes.'
+    PetScanTestResultGradeCreate:
+      type: object
+      description: Writable fields to create or replace a PetScanTestResultGrade (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        petScanTestResultId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent result (unique, 1:1).
+        resultClassification:
+          type: string
+          enum:
+          - normal
+          - abnormal
+          - critical
+          - inconclusive
+          - ''
+          description: 'Axis A overall classification: normal, abnormal, critical, inconclusive.'
+        abnormalitySeverity:
+          type: string
+          enum:
+          - none
+          - minor
+          - moderate
+          - major
+          - ''
+          description: 'Axis B abnormality severity: none, minor, moderate, major.'
+        reportingCategory:
+          type: string
+          maxLength: 50
+          description: Axis B structured-reporting score / category label (e.g. a Deauville score 1-5
+            for lymphoma or a PERCIST response category).
+        reportCompletenessPercent:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Axis C report completeness as a percentage of mandatory report sections (0-100).
+        followUpUrgency:
+          type: string
+          enum:
+          - routine
+          - recommended
+          - urgent
+          - critical-alert
+          - ''
+          description: 'Axis D follow-up urgency: routine, recommended, urgent, critical-alert.'
+        targetTimeframe:
+          type: string
+          maxLength: 50
+          description: Target timeframe for the recommended follow-up implied by the urgency.
+        recommendedAction:
+          type: string
+          maxLength: 500
+          description: Axis D concise recommended action derived from the urgency.
+        recommendation:
+          type: string
+          enum:
+          - no-action
+          - routine-follow-up
+          - further-imaging
+          - specialist-referral
+          - urgent-review
+          - ''
+          description: 'Overall recommendation: no-action, routine-follow-up, further-imaging, specialist-referral,
+            urgent-review.'
+        clinicianNotes:
+          type: string
+          description: Free-text interpretation / sign-off notes.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of the reporting clinician electronic signature.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
+      required:
+      - petScanTestResultId
+      - resultClassification
+      - abnormalitySeverity
+      - reportingCategory
+      - followUpUrgency
+      - targetTimeframe
+      - recommendedAction
+      - recommendation
+      - clinicianNotes
+      - gradedAt
     PetScanTestResultGradeFlag:
       type: object
       properties:
@@ -2116,6 +2670,180 @@ components:
       - suggestedAction
       description: Safety-critical flags that fire independently of the four axes, with priority and a
         suggested action for the reporting / referring team.
+    PetScanTestResultGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a PetScanTestResultGradeFlag (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        petScanTestResultGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-CRITICAL-RESULT-001).
+        category:
+          type: string
+          enum:
+          - critical-result-alert
+          - incidental-finding
+          - discrepancy-with-request
+          - abnormal-requiring-action
+          - urgent-referral
+          - inadequate-technique
+          - unexpected-finding
+          - missing-impression
+          - missing-measurement
+          - other
+          - ''
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "communicate critical result to referrer and document").
+      required:
+      - petScanTestResultGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    PetScanTestResultGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a PetScanTestResultGradeFlag (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        petScanTestResultGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-CRITICAL-RESULT-001).
+        category:
+          type: string
+          enum:
+          - critical-result-alert
+          - incidental-finding
+          - discrepancy-with-request
+          - abnormal-requiring-action
+          - urgent-referral
+          - inadequate-technique
+          - unexpected-finding
+          - missing-impression
+          - missing-measurement
+          - other
+          - ''
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "communicate critical result to referrer and document").
+    PetScanTestResultGradePatch:
+      type: object
+      description: Partial merge-patch fields for a PetScanTestResultGrade (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        petScanTestResultId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent result (unique, 1:1).
+        resultClassification:
+          type: string
+          enum:
+          - normal
+          - abnormal
+          - critical
+          - inconclusive
+          - ''
+          description: 'Axis A overall classification: normal, abnormal, critical, inconclusive.'
+        abnormalitySeverity:
+          type: string
+          enum:
+          - none
+          - minor
+          - moderate
+          - major
+          - ''
+          description: 'Axis B abnormality severity: none, minor, moderate, major.'
+        reportingCategory:
+          type: string
+          maxLength: 50
+          description: Axis B structured-reporting score / category label (e.g. a Deauville score 1-5
+            for lymphoma or a PERCIST response category).
+        reportCompletenessPercent:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Axis C report completeness as a percentage of mandatory report sections (0-100).
+        followUpUrgency:
+          type: string
+          enum:
+          - routine
+          - recommended
+          - urgent
+          - critical-alert
+          - ''
+          description: 'Axis D follow-up urgency: routine, recommended, urgent, critical-alert.'
+        targetTimeframe:
+          type: string
+          maxLength: 50
+          description: Target timeframe for the recommended follow-up implied by the urgency.
+        recommendedAction:
+          type: string
+          maxLength: 500
+          description: Axis D concise recommended action derived from the urgency.
+        recommendation:
+          type: string
+          enum:
+          - no-action
+          - routine-follow-up
+          - further-imaging
+          - specialist-referral
+          - urgent-review
+          - ''
+          description: 'Overall recommendation: no-action, routine-follow-up, further-imaging, specialist-referral,
+            urgent-review.'
+        clinicianNotes:
+          type: string
+          description: Free-text interpretation / sign-off notes.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of the reporting clinician electronic signature.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
     PetScanTestResultGradeRule:
       type: object
       properties:
@@ -2166,6 +2894,220 @@ components:
       - description
       description: Audit trail of every classification / severity / completeness / follow-up rule that
         fired for this result.
+    PetScanTestResultGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a PetScanTestResultGradeRule (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        petScanTestResultGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-CLASS-CRITICAL-01).
+        axis:
+          type: string
+          enum:
+          - classification
+          - severity
+          - completeness
+          - follow-up
+          - ''
+          description: 'Scoring axis the rule belongs to: classification, severity, completeness, follow-up.'
+        category:
+          type: string
+          maxLength: 50
+          description: Category or finding the rule relates to.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - petScanTestResultGradeId
+      - ruleId
+      - axis
+      - category
+      - description
+    PetScanTestResultGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a PetScanTestResultGradeRule (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        petScanTestResultGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-CLASS-CRITICAL-01).
+        axis:
+          type: string
+          enum:
+          - classification
+          - severity
+          - completeness
+          - follow-up
+          - ''
+          description: 'Scoring axis the rule belongs to: classification, severity, completeness, follow-up.'
+        category:
+          type: string
+          maxLength: 50
+          description: Category or finding the rule relates to.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    PetScanTestResultPatch:
+      type: object
+      description: Partial merge-patch fields for a PetScanTestResult (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinicianId:
+          type: string
+          format: uuid
+          description: Foreign key to the reporting clinician (nuclear-medicine physician / radiologist).
+        originatingRequestReference:
+          type: string
+          maxLength: 255
+          description: Free-text reference linking this report back to the originating PET-CT scan request
+            (referral).
+        scanType:
+          type: string
+          enum:
+          - fdg-pet-ct
+          - psma-pet
+          - dotatate-pet
+          - amyloid-pet
+          - cardiac-pet
+          - other
+          - ''
+          description: 'PET tracer / scan type reported: fdg-pet-ct, psma-pet, dotatate-pet, amyloid-pet,
+            cardiac-pet, other.'
+        reportStatus:
+          type: string
+          enum:
+          - preliminary
+          - final
+          - amended
+          - cancelled
+          - ''
+          description: 'Report lifecycle status: preliminary, final, amended, cancelled.'
+        performedDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the PET-CT examination was performed.
+        reportedDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the report was authored / signed.
+        clinicalHistory:
+          type: string
+          maxLength: 1000
+          description: Clinical history and the question the examination was performed to answer.
+        bloodGlucoseMmolL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Pre-injection blood glucose in mmol/L; FDG uptake quality depends on glucose control,
+            typically below 11 mmol/L.
+        injectedActivityMbq:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Administered radiopharmaceutical activity in megabecquerels (MBq), for dose audit.
+        examinationAdequacy:
+          type: string
+          enum:
+          - adequate
+          - limited
+          - non-diagnostic
+          - ''
+          description: 'Diagnostic adequacy of the examination: adequate, limited, non-diagnostic.'
+        findingsNarrative:
+          type: string
+          maxLength: 2000
+          description: Narrative description of the metabolic and CT findings (the body of the report).
+        hypermetabolicLesion:
+          type: boolean
+          description: Whether one or more abnormally hypermetabolic (FDG / tracer-avid) lesions are present.
+        nodalUptake:
+          type: boolean
+          description: Whether abnormal nodal (lymph-node) tracer uptake is present.
+        distantMetastasis:
+          type: boolean
+          description: Whether distant metastatic tracer-avid disease is present.
+        noAbnormalUptake:
+          type: boolean
+          description: Whether the study shows no abnormal tracer uptake (negative / complete metabolic
+            response).
+        physiologicalUptakeOnly:
+          type: boolean
+          description: Whether only normal physiological tracer uptake is present (e.g. brain, myocardium,
+            bowel, urinary tract).
+        incidentalFinding:
+          type: boolean
+          description: Whether one or more incidental findings warranting documentation are present.
+        suvMax:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Maximum standardised uptake value (SUVmax) of the most-avid reference lesion.
+        largestLesionSizeMm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Largest lesion long-axis size in millimetres, for surveillance and categorisation.
+        comparisonWithPrevious:
+          type: string
+          maxLength: 1000
+          description: Comparison with relevant previous PET-CT or other imaging studies.
+        treatmentResponse:
+          type: string
+          enum:
+          - complete
+          - partial
+          - stable
+          - progressive
+          - not-applicable
+          - ''
+          description: 'Metabolic treatment-response category: complete, partial, stable, progressive,
+            not-applicable.'
+        impression:
+          type: string
+          maxLength: 2000
+          description: Summary impression / conclusion answering the clinical question.
+        reportingCategory:
+          type: string
+          maxLength: 50
+          description: Free-text structured-reporting label, e.g. a Deauville score (1-5) for lymphoma
+            or a PERCIST response category.
+        recommendedFollowUp:
+          type: string
+          maxLength: 1000
+          description: Recommended follow-up imaging, referral, or management.
+        criticalResultCommunicated:
+          type: boolean
+          description: Whether a critical or unexpected significant result was communicated directly to
+            the referrer.
+        reportedTo:
+          type: string
+          maxLength: 500
+          description: Who the critical / urgent result was communicated to, with date and time if applicable.
     Problem:
       type: object
       description: RFC 9457 problem details

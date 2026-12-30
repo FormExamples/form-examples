@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AnaestheticRecordGrade"
+              $ref: "#/components/schemas/AnaestheticRecordGradeCreate"
       responses:
         "200":
           description: The newly created AnaestheticRecordGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AnaestheticRecordGrade"
+              $ref: "#/components/schemas/AnaestheticRecordGradePatch"
       responses:
         "200":
           description: The updated AnaestheticRecordGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AnaestheticRecordGrade"
+              $ref: "#/components/schemas/AnaestheticRecordGradeCreate"
       responses:
         "200":
           description: The updated AnaestheticRecordGrade
@@ -338,3 +338,56 @@ components:
         - completeness_percent
         - graded_at
       description: "Computed completeness grading result for an anaesthetic record: overall status and completeness percent."
+    AnaestheticRecordGradeCreate:
+      type: object
+      description: Writable fields to create or replace a AnaestheticRecordGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        anaesthetic_record_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent anaesthetic record (unique, 1:1).
+        status:
+          type: string
+          enum:
+            - complete
+            - partial
+            - incomplete
+            - ""
+          description: "Overall completeness status: complete, partial, or incomplete."
+        completeness_percent:
+          type: integer
+          format: int32
+          description: Proportion (0-100) of mandatory-item rules satisfied.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+      required:
+        - anaesthetic_record_id
+        - status
+        - completeness_percent
+        - graded_at
+    AnaestheticRecordGradePatch:
+      type: object
+      description: Partial merge-patch fields for a AnaestheticRecordGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        anaesthetic_record_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent anaesthetic record (unique, 1:1).
+        status:
+          type: string
+          enum:
+            - complete
+            - partial
+            - incomplete
+            - ""
+          description: "Overall completeness status: complete, partial, or incomplete."
+        completeness_percent:
+          type: integer
+          format: int32
+          description: Proportion (0-100) of mandatory-item rules satisfied.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.

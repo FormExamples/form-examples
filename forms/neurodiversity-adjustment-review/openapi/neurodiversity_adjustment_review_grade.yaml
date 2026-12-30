@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/NeurodiversityAdjustmentReviewGrade"
+              $ref: "#/components/schemas/NeurodiversityAdjustmentReviewGradeCreate"
       responses:
         "200":
           description: The newly created NeurodiversityAdjustmentReviewGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/NeurodiversityAdjustmentReviewGrade"
+              $ref: "#/components/schemas/NeurodiversityAdjustmentReviewGradePatch"
       responses:
         "200":
           description: The updated NeurodiversityAdjustmentReviewGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/NeurodiversityAdjustmentReviewGrade"
+              $ref: "#/components/schemas/NeurodiversityAdjustmentReviewGradeCreate"
       responses:
         "200":
           description: The updated NeurodiversityAdjustmentReviewGrade
@@ -381,3 +381,138 @@ components:
         - manager_notes
         - graded_at
       description: "Computed four-axis grade for a neurodiversity reasonable-adjustments review: overall effectiveness, wellbeing risk, review completeness, and next-step urgency. Any adjustment reported as not-working, a dissatisfied worker, declining wellbeing, or an escalation drives the wellbeing-risk axis and the next-step urgency regardless of the other axes."
+    NeurodiversityAdjustmentReviewGradeCreate:
+      type: object
+      description: Writable fields to create or replace a NeurodiversityAdjustmentReviewGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        neurodiversity_adjustment_review_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent review (unique, 1:1).
+        effectiveness_band:
+          type: string
+          enum:
+            - effective
+            - partially-effective
+            - ineffective
+            - not-yet-assessed
+            - ""
+          description: "Axis A overall effectiveness: effective, partially-effective, ineffective, not-yet-assessed."
+        wellbeing_risk_band:
+          type: string
+          enum:
+            - ok
+            - caution
+            - high-risk
+            - ""
+          description: "Axis B wellbeing risk band: ok, caution, high-risk."
+        completeness_percent:
+          type: [integer, 'null']
+          format: int32
+          description: Axis C review completeness as a percentage of mandatory fields (0-100).
+        next_step_urgency:
+          type: string
+          enum:
+            - none
+            - review-scheduled
+            - adjust-now
+            - escalate
+            - ""
+          description: "Axis D next-step urgency: none, review-scheduled, adjust-now, escalate."
+        target_timeframe:
+          type: string
+          maxLength: 50
+          description: Target timeframe for the next step, implied by the next-step urgency.
+        recommendation:
+          type: string
+          enum:
+            - maintain
+            - adjust-adjustments
+            - seek-occupational-health
+            - schedule-next-review
+            - escalate-to-hr
+            - ""
+          description: "Overall recommendation: maintain, adjust-adjustments, seek-occupational-health, schedule-next-review, escalate-to-hr."
+        manager_notes:
+          type: string
+          description: Free-text sign-off notes from the manager or HR contact.
+        signed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp of the manager / HR electronic signature.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+      required:
+        - neurodiversity_adjustment_review_id
+        - effectiveness_band
+        - wellbeing_risk_band
+        - next_step_urgency
+        - target_timeframe
+        - recommendation
+        - manager_notes
+        - graded_at
+    NeurodiversityAdjustmentReviewGradePatch:
+      type: object
+      description: Partial merge-patch fields for a NeurodiversityAdjustmentReviewGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        neurodiversity_adjustment_review_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent review (unique, 1:1).
+        effectiveness_band:
+          type: string
+          enum:
+            - effective
+            - partially-effective
+            - ineffective
+            - not-yet-assessed
+            - ""
+          description: "Axis A overall effectiveness: effective, partially-effective, ineffective, not-yet-assessed."
+        wellbeing_risk_band:
+          type: string
+          enum:
+            - ok
+            - caution
+            - high-risk
+            - ""
+          description: "Axis B wellbeing risk band: ok, caution, high-risk."
+        completeness_percent:
+          type: [integer, 'null']
+          format: int32
+          description: Axis C review completeness as a percentage of mandatory fields (0-100).
+        next_step_urgency:
+          type: string
+          enum:
+            - none
+            - review-scheduled
+            - adjust-now
+            - escalate
+            - ""
+          description: "Axis D next-step urgency: none, review-scheduled, adjust-now, escalate."
+        target_timeframe:
+          type: string
+          maxLength: 50
+          description: Target timeframe for the next step, implied by the next-step urgency.
+        recommendation:
+          type: string
+          enum:
+            - maintain
+            - adjust-adjustments
+            - seek-occupational-health
+            - schedule-next-review
+            - escalate-to-hr
+            - ""
+          description: "Overall recommendation: maintain, adjust-adjustments, seek-occupational-health, schedule-next-review, escalate-to-hr."
+        manager_notes:
+          type: string
+          description: Free-text sign-off notes from the manager or HR contact.
+        signed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp of the manager / HR electronic signature.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.

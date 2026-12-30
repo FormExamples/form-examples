@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedKingdomDivorceApplicationGrade"
+              $ref: "#/components/schemas/UnitedKingdomDivorceApplicationGradeCreate"
       responses:
         "200":
           description: The newly created UnitedKingdomDivorceApplicationGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedKingdomDivorceApplicationGrade"
+              $ref: "#/components/schemas/UnitedKingdomDivorceApplicationGradePatch"
       responses:
         "200":
           description: The updated UnitedKingdomDivorceApplicationGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedKingdomDivorceApplicationGrade"
+              $ref: "#/components/schemas/UnitedKingdomDivorceApplicationGradeCreate"
       responses:
         "200":
           description: The updated UnitedKingdomDivorceApplicationGrade
@@ -345,3 +345,70 @@ components:
         - jurisdiction_met
         - graded_at
       description: "Computed readiness classification for a divorce or dissolution application: application class (ready-to-apply/incomplete/not-eligible-yet), earliest eligible date for the stage, and whether a jurisdiction ground is met."
+    UnitedKingdomDivorceApplicationGradeCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedKingdomDivorceApplicationGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        united_kingdom_divorce_application_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent application (unique, 1:1).
+        application_class:
+          type: string
+          enum:
+            - ready-to-apply
+            - incomplete
+            - not-eligible-yet
+            - ""
+          description: "Readiness classification: ready-to-apply, incomplete, or not-eligible-yet (not-eligible-yet takes precedence)."
+        earliest_eligible_date:
+          type: [string, 'null']
+          format: date
+          description: Earliest date the checked stage can be applied for; empty when no time gate applies or the dates are missing.
+        jurisdiction_met:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether at least one England and Wales jurisdiction ground is met (yes/no).
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.
+      required:
+        - united_kingdom_divorce_application_id
+        - application_class
+        - jurisdiction_met
+        - graded_at
+    UnitedKingdomDivorceApplicationGradePatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedKingdomDivorceApplicationGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        united_kingdom_divorce_application_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent application (unique, 1:1).
+        application_class:
+          type: string
+          enum:
+            - ready-to-apply
+            - incomplete
+            - not-eligible-yet
+            - ""
+          description: "Readiness classification: ready-to-apply, incomplete, or not-eligible-yet (not-eligible-yet takes precedence)."
+        earliest_eligible_date:
+          type: [string, 'null']
+          format: date
+          description: Earliest date the checked stage can be applied for; empty when no time gate applies or the dates are missing.
+        jurisdiction_met:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether at least one England and Wales jurisdiction ground is met (yes/no).
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.

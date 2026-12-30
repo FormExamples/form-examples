@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Applicant'
+              $ref: '#/components/schemas/ApplicantCreate'
       responses:
         '200':
           description: The newly created Applicant
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Applicant'
+              $ref: '#/components/schemas/ApplicantPatch'
       responses:
         '200':
           description: The updated Applicant
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Applicant'
+              $ref: '#/components/schemas/ApplicantCreate'
       responses:
         '200':
           description: The updated Applicant
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Lienholder'
+              $ref: '#/components/schemas/LienholderCreate'
       responses:
         '200':
           description: The newly created Lienholder
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Lienholder'
+              $ref: '#/components/schemas/LienholderPatch'
       responses:
         '200':
           description: The updated Lienholder
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Lienholder'
+              $ref: '#/components/schemas/LienholderCreate'
       responses:
         '200':
           description: The updated Lienholder
@@ -610,7 +610,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/VehicleTitleApplicationGradeFlag'
+              $ref: '#/components/schemas/VehicleTitleApplicationGradeFlagCreate'
       responses:
         '200':
           description: The newly created VehicleTitleApplicationGradeFlag
@@ -694,7 +694,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/VehicleTitleApplicationGradeFlag'
+              $ref: '#/components/schemas/VehicleTitleApplicationGradeFlagPatch'
       responses:
         '200':
           description: The updated VehicleTitleApplicationGradeFlag
@@ -741,7 +741,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/VehicleTitleApplicationGradeFlag'
+              $ref: '#/components/schemas/VehicleTitleApplicationGradeFlagCreate'
       responses:
         '200':
           description: The updated VehicleTitleApplicationGradeFlag
@@ -868,7 +868,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/VehicleTitleApplicationGradeRule'
+              $ref: '#/components/schemas/VehicleTitleApplicationGradeRuleCreate'
       responses:
         '200':
           description: The newly created VehicleTitleApplicationGradeRule
@@ -952,7 +952,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/VehicleTitleApplicationGradeRule'
+              $ref: '#/components/schemas/VehicleTitleApplicationGradeRulePatch'
       responses:
         '200':
           description: The updated VehicleTitleApplicationGradeRule
@@ -999,7 +999,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/VehicleTitleApplicationGradeRule'
+              $ref: '#/components/schemas/VehicleTitleApplicationGradeRuleCreate'
       responses:
         '200':
           description: The updated VehicleTitleApplicationGradeRule
@@ -1126,7 +1126,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/VehicleTitleApplicationGrade'
+              $ref: '#/components/schemas/VehicleTitleApplicationGradeCreate'
       responses:
         '200':
           description: The newly created VehicleTitleApplicationGrade
@@ -1210,7 +1210,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/VehicleTitleApplicationGrade'
+              $ref: '#/components/schemas/VehicleTitleApplicationGradePatch'
       responses:
         '200':
           description: The updated VehicleTitleApplicationGrade
@@ -1257,7 +1257,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/VehicleTitleApplicationGrade'
+              $ref: '#/components/schemas/VehicleTitleApplicationGradeCreate'
       responses:
         '200':
           description: The updated VehicleTitleApplicationGrade
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/VehicleTitleApplication'
+              $ref: '#/components/schemas/VehicleTitleApplicationCreate'
       responses:
         '200':
           description: The newly created VehicleTitleApplication
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/VehicleTitleApplication'
+              $ref: '#/components/schemas/VehicleTitleApplicationPatch'
       responses:
         '200':
           description: The updated VehicleTitleApplication
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/VehicleTitleApplication'
+              $ref: '#/components/schemas/VehicleTitleApplicationCreate'
       responses:
         '200':
           description: The updated VehicleTitleApplication
@@ -1658,6 +1658,130 @@ components:
       - identificationNumber
       description: 'The owner of the vehicle named on a vehicle title and registration application: an
         individual or a business.'
+    ApplicantCreate:
+      type: object
+      description: Writable fields to create or replace a Applicant (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Full legal name of the owner (an individual or a business).
+        ownerType:
+          type: string
+          enum:
+          - individual
+          - business
+          - ''
+          description: 'Owner type: individual or business.'
+        birthDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of birth of an individual owner; empty for a business.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Mailing address as a single text block.
+        stateCode:
+          type: string
+          maxLength: 2
+          description: Two-letter code of the state of residence.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: ZIP code.
+        identificationType:
+          type: string
+          enum:
+          - drivers-license
+          - state-id
+          - passport
+          - fein
+          - other
+          - ''
+          description: 'Identification presented: driver license, state ID, passport, federal employer
+            identification number, or other.'
+        identificationNumber:
+          type: string
+          description: Identification number as shown on the document presented.
+      required:
+      - name
+      - ownerType
+      - stateCode
+      - identificationType
+      - identificationNumber
+    ApplicantPatch:
+      type: object
+      description: Partial merge-patch fields for a Applicant (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Full legal name of the owner (an individual or a business).
+        ownerType:
+          type: string
+          enum:
+          - individual
+          - business
+          - ''
+          description: 'Owner type: individual or business.'
+        birthDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of birth of an individual owner; empty for a business.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Mailing address as a single text block.
+        stateCode:
+          type: string
+          maxLength: 2
+          description: Two-letter code of the state of residence.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: ZIP code.
+        identificationType:
+          type: string
+          enum:
+          - drivers-license
+          - state-id
+          - passport
+          - fein
+          - other
+          - ''
+          description: 'Identification presented: driver license, state ID, passport, federal employer
+            identification number, or other.'
+        identificationNumber:
+          type: string
+          description: Identification number as shown on the document presented.
     Lienholder:
       type: object
       properties:
@@ -1712,6 +1836,82 @@ components:
       - electronicLienIdentifier
       description: 'The lienholder: the bank, credit union, or finance company holding a security interest
         in the vehicle.'
+    LienholderCreate:
+      type: object
+      description: Writable fields to create or replace a Lienholder (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Exact name of the lienholder as it should print on the title.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Lienholder mailing address as a single text block.
+        stateCode:
+          type: string
+          maxLength: 2
+          description: Two-letter code of the lienholder's state.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: ZIP code.
+        electronicLienIdentifier:
+          type: string
+          description: Identifier the state assigns for electronic lien and title participation; empty
+            when none.
+      required:
+      - name
+      - stateCode
+      - electronicLienIdentifier
+    LienholderPatch:
+      type: object
+      description: Partial merge-patch fields for a Lienholder (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Exact name of the lienholder as it should print on the title.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Lienholder mailing address as a single text block.
+        stateCode:
+          type: string
+          maxLength: 2
+          description: Two-letter code of the lienholder's state.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: ZIP code.
+        electronicLienIdentifier:
+          type: string
+          description: Identifier the state assigns for electronic lien and title participation; empty
+            when none.
     Problem:
       type: object
       description: RFC 9457 problem details
@@ -2163,6 +2363,413 @@ components:
       description: 'A United States vehicle title and registration application: the application, owner,
         vehicle, odometer disclosure, title history and brands, lien, insurance and inspections, and fees
         and tax.'
+    VehicleTitleApplicationCreate:
+      type: object
+      description: Writable fields to create or replace a VehicleTitleApplication (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        applicantId:
+          type: string
+          format: uuid
+          description: Foreign key to the owner (applicant).
+        lienholderId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the lienholder; null when there is no lien.
+        state:
+          type: string
+          maxLength: 2
+          description: Two-letter code of the state that will issue the title.
+        transactionType:
+          type: string
+          enum:
+          - title-and-registration
+          - title-only
+          - registration-only
+          - ''
+          description: 'Transaction type: title and registration, title only, or registration only.'
+        vehicleCondition:
+          type: string
+          enum:
+          - new
+          - used
+          - ''
+          description: Whether the vehicle is new (never titled) or used.
+        acquisitionMethod:
+          type: string
+          enum:
+          - dealer-purchase
+          - private-purchase
+          - gift
+          - inheritance
+          - other
+          - ''
+          description: How the vehicle was acquired.
+        outOfStateTransfer:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the vehicle was last titled in another state (yes/no).
+        previousState:
+          type: string
+          maxLength: 2
+          description: Two-letter code of the state that last titled the vehicle.
+        acquisitionDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of sale, gift, or inheritance; most states set a deadline from this date.
+        applicationDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of the application.
+        ownerName:
+          type: string
+          description: Owner full legal name as entered on the application.
+        coOwnerName:
+          type: string
+          description: Co-owner full legal name, if any.
+        coOwnerConjunction:
+          type: string
+          enum:
+          - and
+          - or
+          - ''
+          description: AND (both owners must sign to sell) or OR (either may sign) between the owners.
+        ownerType:
+          type: string
+          enum:
+          - individual
+          - business
+          - ''
+          description: 'Owner type: individual or business.'
+        identificationType:
+          type: string
+          enum:
+          - drivers-license
+          - state-id
+          - passport
+          - fein
+          - other
+          - ''
+          description: Identification type presented by the owner.
+        identificationNumber:
+          type: string
+          description: Identification number presented by the owner.
+        mailingAddress:
+          type: string
+          description: Owner mailing address as a single text block.
+        ownerSigned:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the owner has signed the application (yes/no).
+        coOwnerSigned:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the co-owner has signed the application (yes/no).
+        vin:
+          type: string
+          maxLength: 40
+          description: Vehicle identification number as entered; validated against 49 CFR 565.15.
+        modelYear:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Model year of the vehicle.
+        make:
+          type: string
+          description: Vehicle make.
+        model:
+          type: string
+          description: Vehicle model.
+        bodyType:
+          type: string
+          description: Vehicle body type, e.g. 4-door sedan.
+        vehicleClass:
+          type: string
+          enum:
+          - passenger
+          - light-truck
+          - heavy-truck
+          - motorcycle
+          - trailer
+          - motorhome
+          - ''
+          description: 'Vehicle class: passenger car, light truck or SUV, heavy truck, motorcycle, trailer,
+            or motorhome.'
+        fuelType:
+          type: string
+          enum:
+          - gasoline
+          - diesel
+          - electric
+          - hybrid
+          - other
+          - ''
+          description: Fuel type; electric and hybrid vehicles are treated differently for emissions and
+            some fees.
+        gvwrLbs:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Gross vehicle weight rating in pounds; over 16,000 exempts the odometer disclosure.
+        color:
+          type: string
+          description: Vehicle color.
+        odometerReading:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Odometer reading in whole miles.
+        odometerStatus:
+          type: string
+          enum:
+          - actual
+          - exceeds-mechanical-limits
+          - not-actual
+          - ''
+          description: 'Odometer status: actual mileage, exceeds mechanical limits, or not the actual
+            mileage.'
+        sellerOdometerStatement:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the seller signed the odometer disclosure statement (yes/no).
+        buyerOdometerAcknowledged:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the buyer acknowledged the odometer disclosure (yes/no).
+        titleDocument:
+          type: string
+          enum:
+          - state-title
+          - manufacturer-statement-of-origin
+          - out-of-state-title
+          - none
+          - ''
+          description: 'Title document held: state title, manufacturer''s statement of origin, out-of-state
+            title, or none.'
+        priorTitleSurrendered:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the prior title is surrendered with the application (yes/no).
+        titleBrand:
+          type: string
+          enum:
+          - none
+          - salvage
+          - junk
+          - rebuilt
+          - flood
+          - odometer-not-actual
+          - lemon-law-buyback
+          - hail
+          - other
+          - ''
+          description: 'Title brand: none, salvage, junk, rebuilt, flood, odometer not actual, lemon-law
+            buyback, hail, or other.'
+        brandDisclosed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the brand is disclosed on the application and to the buyer (yes/no).
+        nmvtisCheck:
+          type: string
+          enum:
+          - clear
+          - brand-or-theft-found
+          - not-checked
+          - ''
+          description: Result of the National Motor Vehicle Title Information System check.
+        brandInspection:
+          type: string
+          enum:
+          - passed
+          - not-done
+          - not-applicable
+          - ''
+          description: Rebuilt-vehicle inspection status.
+        lienStatus:
+          type: string
+          enum:
+          - none
+          - new-lien
+          - existing-lien-released
+          - existing-lien-unreleased
+          - ''
+          description: 'Lien status: none, new lien, existing lien released, or existing lien not released.'
+        lienholderName:
+          type: string
+          description: Lienholder name as entered on the application.
+        lienElectronic:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the lien is held electronically (yes/no).
+        insuranceProof:
+          type: string
+          enum:
+          - provided
+          - not-provided
+          - ''
+          description: Whether proof of insurance is provided.
+        insuranceExpiryDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Insurance policy expiry date.
+        emissionsInspection:
+          type: string
+          enum:
+          - passed
+          - not-done
+          - exempt
+          - not-required
+          - ''
+          description: Emissions (smog) inspection status.
+        safetyInspection:
+          type: string
+          enum:
+          - passed
+          - not-done
+          - exempt
+          - not-required
+          - ''
+          description: Safety inspection status.
+        vinVerification:
+          type: string
+          enum:
+          - done
+          - not-done
+          - not-required
+          - ''
+          description: Out-of-state VIN verification status.
+        purchasePriceUsd:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Purchase price in US dollars.
+        salesTaxStatus:
+          type: string
+          enum:
+          - paid-to-dealer
+          - due-at-title
+          - exempt
+          - not-calculated
+          - ''
+          description: 'Sales or use tax status: paid to the dealer, due at titling, exempt, or not yet
+            calculated.'
+        salesTaxRatePercent:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Sales or use tax rate entered, in percent.
+        salesTaxAmountUsd:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Sales or use tax amount in US dollars.
+        taxExemptionReason:
+          type: string
+          description: Statutory basis for a tax exemption.
+        titleFeeUsd:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Title fee in US dollars.
+        registrationFeeUsd:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Registration fee in US dollars.
+        feesTendered:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the title and registration fees are tendered with the application (yes/no).
+        applicantNote:
+          type: string
+          description: Free-text note from the applicant to the clerk.
+      required:
+      - applicantId
+      - state
+      - transactionType
+      - vehicleCondition
+      - acquisitionMethod
+      - outOfStateTransfer
+      - previousState
+      - ownerName
+      - coOwnerName
+      - coOwnerConjunction
+      - ownerType
+      - identificationType
+      - identificationNumber
+      - mailingAddress
+      - ownerSigned
+      - coOwnerSigned
+      - vin
+      - make
+      - model
+      - bodyType
+      - vehicleClass
+      - fuelType
+      - color
+      - odometerStatus
+      - sellerOdometerStatement
+      - buyerOdometerAcknowledged
+      - titleDocument
+      - priorTitleSurrendered
+      - titleBrand
+      - brandDisclosed
+      - nmvtisCheck
+      - brandInspection
+      - lienStatus
+      - lienholderName
+      - lienElectronic
+      - insuranceProof
+      - emissionsInspection
+      - safetyInspection
+      - vinVerification
+      - salesTaxStatus
+      - taxExemptionReason
+      - feesTendered
+      - applicantNote
     VehicleTitleApplicationGrade:
       type: object
       properties:
@@ -2247,6 +2854,75 @@ components:
       description: 'Computed completeness and eligibility result for a vehicle title and registration
         application: application class, VIN status, odometer-disclosure requirement, brand-or-lien issue,
         and outstanding-item count.'
+    VehicleTitleApplicationGradeCreate:
+      type: object
+      description: Writable fields to create or replace a VehicleTitleApplicationGrade (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        vehicleTitleApplicationId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent application (unique, 1:1).
+        applicationClass:
+          type: string
+          enum:
+          - ready-to-submit
+          - incomplete
+          - title-brand-or-lien-issue
+          - ''
+          description: 'Application class: ready-to-submit, incomplete, or title-brand-or-lien-issue (the
+            issue class takes precedence).'
+        vinStatus:
+          type: string
+          enum:
+          - valid
+          - not-standardized
+          - invalid-length
+          - invalid-characters
+          - check-digit-mismatch
+          - ''
+          description: 'VIN validity per 49 CFR 565.15: valid, not-standardized (pre-1981), invalid-length,
+            invalid-characters, or check-digit-mismatch; empty when no VIN.'
+        odometerDisclosureRequired:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a federal odometer disclosure is required (no when exempt under 49 CFR
+            580.17).
+        brandOrLienIssue:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a title brand, NMVTIS alert, unreleased lien, or not-actual odometer disclosure
+            is present.
+        outstandingItemCount:
+          type: integer
+          format: int32
+          description: Number of items still missing before the application can be submitted.
+        stateRuleKnown:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the state is in the encoded rule table (no means the uniform default applied).
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.
+      required:
+      - vehicleTitleApplicationId
+      - applicationClass
+      - vinStatus
+      - odometerDisclosureRequired
+      - brandOrLienIssue
+      - outstandingItemCount
+      - stateRuleKnown
+      - gradedAt
     VehicleTitleApplicationGradeFlag:
       type: object
       properties:
@@ -2320,6 +2996,177 @@ components:
       - suggestedAction
       description: Flagged issues that fire independently of the application class, with priority and
         a suggested action for the applicant or clerk.
+    VehicleTitleApplicationGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a VehicleTitleApplicationGradeFlag (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        vehicleTitleApplicationGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-VIN-002).
+        category:
+          type: string
+          enum:
+          - state
+          - vin
+          - odometer
+          - brand
+          - lien
+          - title
+          - owner
+          - insurance
+          - inspection
+          - tax
+          - fees
+          - deadline
+          - date
+          - weight
+          - vehicle
+          - other
+          - ''
+          description: 'Flag category: state, vin, odometer, brand, lien, title, owner, insurance, inspection,
+            tax, fees, deadline, date, weight, vehicle, other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested action for the applicant or clerk (e.g. "obtain a signed lien release
+            before submitting").
+      required:
+      - vehicleTitleApplicationGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    VehicleTitleApplicationGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a VehicleTitleApplicationGradeFlag (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        vehicleTitleApplicationGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-VIN-002).
+        category:
+          type: string
+          enum:
+          - state
+          - vin
+          - odometer
+          - brand
+          - lien
+          - title
+          - owner
+          - insurance
+          - inspection
+          - tax
+          - fees
+          - deadline
+          - date
+          - weight
+          - vehicle
+          - other
+          - ''
+          description: 'Flag category: state, vin, odometer, brand, lien, title, owner, insurance, inspection,
+            tax, fees, deadline, date, weight, vehicle, other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested action for the applicant or clerk (e.g. "obtain a signed lien release
+            before submitting").
+    VehicleTitleApplicationGradePatch:
+      type: object
+      description: Partial merge-patch fields for a VehicleTitleApplicationGrade (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        vehicleTitleApplicationId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent application (unique, 1:1).
+        applicationClass:
+          type: string
+          enum:
+          - ready-to-submit
+          - incomplete
+          - title-brand-or-lien-issue
+          - ''
+          description: 'Application class: ready-to-submit, incomplete, or title-brand-or-lien-issue (the
+            issue class takes precedence).'
+        vinStatus:
+          type: string
+          enum:
+          - valid
+          - not-standardized
+          - invalid-length
+          - invalid-characters
+          - check-digit-mismatch
+          - ''
+          description: 'VIN validity per 49 CFR 565.15: valid, not-standardized (pre-1981), invalid-length,
+            invalid-characters, or check-digit-mismatch; empty when no VIN.'
+        odometerDisclosureRequired:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a federal odometer disclosure is required (no when exempt under 49 CFR
+            580.17).
+        brandOrLienIssue:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a title brand, NMVTIS alert, unreleased lien, or not-actual odometer disclosure
+            is present.
+        outstandingItemCount:
+          type: integer
+          format: int32
+          description: Number of items still missing before the application can be submitted.
+        stateRuleKnown:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the state is in the encoded rule table (no means the uniform default applied).
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.
     VehicleTitleApplicationGradeRule:
       type: object
       properties:
@@ -2376,3 +3223,444 @@ components:
       - description
       description: 'Audit trail of every classification rule that fired: application dimension, category,
         and description.'
+    VehicleTitleApplicationGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a VehicleTitleApplicationGradeRule (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        vehicleTitleApplicationGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-BRAND-PRESENT-01).
+        dimension:
+          type: string
+          enum:
+          - vin
+          - odometer
+          - brand
+          - lien
+          - owner
+          - state
+          - compliance
+          - tax
+          - classification
+          - ''
+          description: 'Application dimension the rule concerns: vin, odometer, brand, lien, owner, state,
+            compliance, tax, or classification.'
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. required-component, brand, outstanding-item).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - vehicleTitleApplicationGradeId
+      - ruleId
+      - dimension
+      - category
+      - description
+    VehicleTitleApplicationGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a VehicleTitleApplicationGradeRule (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        vehicleTitleApplicationGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-BRAND-PRESENT-01).
+        dimension:
+          type: string
+          enum:
+          - vin
+          - odometer
+          - brand
+          - lien
+          - owner
+          - state
+          - compliance
+          - tax
+          - classification
+          - ''
+          description: 'Application dimension the rule concerns: vin, odometer, brand, lien, owner, state,
+            compliance, tax, or classification.'
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. required-component, brand, outstanding-item).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    VehicleTitleApplicationPatch:
+      type: object
+      description: Partial merge-patch fields for a VehicleTitleApplication (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        applicantId:
+          type: string
+          format: uuid
+          description: Foreign key to the owner (applicant).
+        lienholderId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the lienholder; null when there is no lien.
+        state:
+          type: string
+          maxLength: 2
+          description: Two-letter code of the state that will issue the title.
+        transactionType:
+          type: string
+          enum:
+          - title-and-registration
+          - title-only
+          - registration-only
+          - ''
+          description: 'Transaction type: title and registration, title only, or registration only.'
+        vehicleCondition:
+          type: string
+          enum:
+          - new
+          - used
+          - ''
+          description: Whether the vehicle is new (never titled) or used.
+        acquisitionMethod:
+          type: string
+          enum:
+          - dealer-purchase
+          - private-purchase
+          - gift
+          - inheritance
+          - other
+          - ''
+          description: How the vehicle was acquired.
+        outOfStateTransfer:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the vehicle was last titled in another state (yes/no).
+        previousState:
+          type: string
+          maxLength: 2
+          description: Two-letter code of the state that last titled the vehicle.
+        acquisitionDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of sale, gift, or inheritance; most states set a deadline from this date.
+        applicationDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of the application.
+        ownerName:
+          type: string
+          description: Owner full legal name as entered on the application.
+        coOwnerName:
+          type: string
+          description: Co-owner full legal name, if any.
+        coOwnerConjunction:
+          type: string
+          enum:
+          - and
+          - or
+          - ''
+          description: AND (both owners must sign to sell) or OR (either may sign) between the owners.
+        ownerType:
+          type: string
+          enum:
+          - individual
+          - business
+          - ''
+          description: 'Owner type: individual or business.'
+        identificationType:
+          type: string
+          enum:
+          - drivers-license
+          - state-id
+          - passport
+          - fein
+          - other
+          - ''
+          description: Identification type presented by the owner.
+        identificationNumber:
+          type: string
+          description: Identification number presented by the owner.
+        mailingAddress:
+          type: string
+          description: Owner mailing address as a single text block.
+        ownerSigned:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the owner has signed the application (yes/no).
+        coOwnerSigned:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the co-owner has signed the application (yes/no).
+        vin:
+          type: string
+          maxLength: 40
+          description: Vehicle identification number as entered; validated against 49 CFR 565.15.
+        modelYear:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Model year of the vehicle.
+        make:
+          type: string
+          description: Vehicle make.
+        model:
+          type: string
+          description: Vehicle model.
+        bodyType:
+          type: string
+          description: Vehicle body type, e.g. 4-door sedan.
+        vehicleClass:
+          type: string
+          enum:
+          - passenger
+          - light-truck
+          - heavy-truck
+          - motorcycle
+          - trailer
+          - motorhome
+          - ''
+          description: 'Vehicle class: passenger car, light truck or SUV, heavy truck, motorcycle, trailer,
+            or motorhome.'
+        fuelType:
+          type: string
+          enum:
+          - gasoline
+          - diesel
+          - electric
+          - hybrid
+          - other
+          - ''
+          description: Fuel type; electric and hybrid vehicles are treated differently for emissions and
+            some fees.
+        gvwrLbs:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Gross vehicle weight rating in pounds; over 16,000 exempts the odometer disclosure.
+        color:
+          type: string
+          description: Vehicle color.
+        odometerReading:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Odometer reading in whole miles.
+        odometerStatus:
+          type: string
+          enum:
+          - actual
+          - exceeds-mechanical-limits
+          - not-actual
+          - ''
+          description: 'Odometer status: actual mileage, exceeds mechanical limits, or not the actual
+            mileage.'
+        sellerOdometerStatement:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the seller signed the odometer disclosure statement (yes/no).
+        buyerOdometerAcknowledged:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the buyer acknowledged the odometer disclosure (yes/no).
+        titleDocument:
+          type: string
+          enum:
+          - state-title
+          - manufacturer-statement-of-origin
+          - out-of-state-title
+          - none
+          - ''
+          description: 'Title document held: state title, manufacturer''s statement of origin, out-of-state
+            title, or none.'
+        priorTitleSurrendered:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the prior title is surrendered with the application (yes/no).
+        titleBrand:
+          type: string
+          enum:
+          - none
+          - salvage
+          - junk
+          - rebuilt
+          - flood
+          - odometer-not-actual
+          - lemon-law-buyback
+          - hail
+          - other
+          - ''
+          description: 'Title brand: none, salvage, junk, rebuilt, flood, odometer not actual, lemon-law
+            buyback, hail, or other.'
+        brandDisclosed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the brand is disclosed on the application and to the buyer (yes/no).
+        nmvtisCheck:
+          type: string
+          enum:
+          - clear
+          - brand-or-theft-found
+          - not-checked
+          - ''
+          description: Result of the National Motor Vehicle Title Information System check.
+        brandInspection:
+          type: string
+          enum:
+          - passed
+          - not-done
+          - not-applicable
+          - ''
+          description: Rebuilt-vehicle inspection status.
+        lienStatus:
+          type: string
+          enum:
+          - none
+          - new-lien
+          - existing-lien-released
+          - existing-lien-unreleased
+          - ''
+          description: 'Lien status: none, new lien, existing lien released, or existing lien not released.'
+        lienholderName:
+          type: string
+          description: Lienholder name as entered on the application.
+        lienElectronic:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the lien is held electronically (yes/no).
+        insuranceProof:
+          type: string
+          enum:
+          - provided
+          - not-provided
+          - ''
+          description: Whether proof of insurance is provided.
+        insuranceExpiryDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Insurance policy expiry date.
+        emissionsInspection:
+          type: string
+          enum:
+          - passed
+          - not-done
+          - exempt
+          - not-required
+          - ''
+          description: Emissions (smog) inspection status.
+        safetyInspection:
+          type: string
+          enum:
+          - passed
+          - not-done
+          - exempt
+          - not-required
+          - ''
+          description: Safety inspection status.
+        vinVerification:
+          type: string
+          enum:
+          - done
+          - not-done
+          - not-required
+          - ''
+          description: Out-of-state VIN verification status.
+        purchasePriceUsd:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Purchase price in US dollars.
+        salesTaxStatus:
+          type: string
+          enum:
+          - paid-to-dealer
+          - due-at-title
+          - exempt
+          - not-calculated
+          - ''
+          description: 'Sales or use tax status: paid to the dealer, due at titling, exempt, or not yet
+            calculated.'
+        salesTaxRatePercent:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Sales or use tax rate entered, in percent.
+        salesTaxAmountUsd:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Sales or use tax amount in US dollars.
+        taxExemptionReason:
+          type: string
+          description: Statutory basis for a tax exemption.
+        titleFeeUsd:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Title fee in US dollars.
+        registrationFeeUsd:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Registration fee in US dollars.
+        feesTendered:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the title and registration fees are tendered with the application (yes/no).
+        applicantNote:
+          type: string
+          description: Free-text note from the applicant to the clerk.

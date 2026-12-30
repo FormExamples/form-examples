@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/GradeFiredRule"
+              $ref: "#/components/schemas/GradeFiredRuleCreate"
       responses:
         "200":
           description: The newly created GradeFiredRule
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/GradeFiredRule"
+              $ref: "#/components/schemas/GradeFiredRulePatch"
       responses:
         "200":
           description: The updated GradeFiredRule
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/GradeFiredRule"
+              $ref: "#/components/schemas/GradeFiredRuleCreate"
       responses:
         "200":
           description: The updated GradeFiredRule
@@ -353,3 +353,84 @@ components:
         - severity_level
         - contributing_condition_code
       description: Audit trail of rules that fired when computing an eligibility grade.
+    GradeFiredRuleCreate:
+      type: object
+      description: Writable fields to create or replace a GradeFiredRule (server-managed id, created_at, and updated_at omitted).
+      properties:
+        grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 64
+          description: Stable identifier of the rule that fired.
+        category:
+          type: string
+          enum:
+            - eligible-condition
+            - disqualifying
+            - redirect
+            - completeness
+            - renewal
+            - ""
+          description: "Rule category: eligible-condition, disqualifying, redirect, completeness, renewal."
+        description:
+          type: string
+          description: Human-readable description of why the rule fired.
+        severity_level:
+          type: string
+          enum:
+            - info
+            - low
+            - medium
+            - high
+            - ""
+          description: Severity level for sorting / display.
+        contributing_condition_code:
+          type: string
+          description: Optional eligible-condition code the rule was evaluated against.
+      required:
+        - grade_id
+        - rule_id
+        - category
+        - description
+        - severity_level
+        - contributing_condition_code
+    GradeFiredRulePatch:
+      type: object
+      description: Partial merge-patch fields for a GradeFiredRule (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 64
+          description: Stable identifier of the rule that fired.
+        category:
+          type: string
+          enum:
+            - eligible-condition
+            - disqualifying
+            - redirect
+            - completeness
+            - renewal
+            - ""
+          description: "Rule category: eligible-condition, disqualifying, redirect, completeness, renewal."
+        description:
+          type: string
+          description: Human-readable description of why the rule fired.
+        severity_level:
+          type: string
+          enum:
+            - info
+            - low
+            - medium
+            - high
+            - ""
+          description: Severity level for sorting / display.
+        contributing_condition_code:
+          type: string
+          description: Optional eligible-condition code the rule was evaluated against.

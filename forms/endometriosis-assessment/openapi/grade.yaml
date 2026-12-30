@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradeCreate"
       responses:
         "200":
           description: The newly created Grade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradePatch"
       responses:
         "200":
           description: The updated Grade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradeCreate"
       responses:
         "200":
           description: The updated Grade
@@ -352,3 +352,84 @@ components:
         - overall_severity
         - graded_at
       description: Computed endometriosis staging and grading result. Revised ASRM Stage I-IV and EHP-30 quality of life score. One-to-one child of assessment.
+    GradeCreate:
+      type: object
+      description: Writable fields to create or replace a Grade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        asrm_stage:
+          type: string
+          enum:
+            - I
+            - II
+            - III
+            - IV
+            - ""
+          description: "Revised ASRM endometriosis stage: I, II, III, IV, or empty."
+        asrm_points:
+          type: [integer, 'null']
+          format: int32
+          description: Revised ASRM total points score.
+        ehp30_total_score:
+          type: [integer, 'null']
+          format: int32
+          description: EHP-30 total quality of life score (0-100, higher = worse).
+        overall_severity:
+          type: string
+          enum:
+            - mild
+            - moderate
+            - severe
+            - critical
+            - ""
+          description: "Overall endometriosis severity: mild, moderate, severe, critical, or empty."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the grading was computed.
+      required:
+        - assessment_id
+        - asrm_stage
+        - overall_severity
+        - graded_at
+    GradePatch:
+      type: object
+      description: Partial merge-patch fields for a Grade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        asrm_stage:
+          type: string
+          enum:
+            - I
+            - II
+            - III
+            - IV
+            - ""
+          description: "Revised ASRM endometriosis stage: I, II, III, IV, or empty."
+        asrm_points:
+          type: [integer, 'null']
+          format: int32
+          description: Revised ASRM total points score.
+        ehp30_total_score:
+          type: [integer, 'null']
+          format: int32
+          description: EHP-30 total quality of life score (0-100, higher = worse).
+        overall_severity:
+          type: string
+          enum:
+            - mild
+            - moderate
+            - severe
+            - critical
+            - ""
+          description: "Overall endometriosis severity: mild, moderate, severe, critical, or empty."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the grading was computed.

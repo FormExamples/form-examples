@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentCurrentMedications"
+              $ref: "#/components/schemas/AssessmentCurrentMedicationsCreate"
       responses:
         "200":
           description: The newly created AssessmentCurrentMedications
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentCurrentMedications"
+              $ref: "#/components/schemas/AssessmentCurrentMedicationsPatch"
       responses:
         "200":
           description: The updated AssessmentCurrentMedications
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentCurrentMedications"
+              $ref: "#/components/schemas/AssessmentCurrentMedicationsCreate"
       responses:
         "200":
           description: The updated AssessmentCurrentMedications
@@ -360,3 +360,96 @@ components:
         - supplements
         - medication_notes
       description: "Current medications section header: psychotropic medication status and adherence. One-to-one child of assessment."
+    AssessmentCurrentMedicationsCreate:
+      type: object
+      description: Writable fields to create or replace a AssessmentCurrentMedications (server-managed id, created_at, and updated_at omitted).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        taking_psychotropic_medication:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the patient is taking psychotropic medication: yes, no, or empty string."
+        medication_adherence:
+          type: string
+          enum:
+            - good
+            - partial
+            - poor
+            - ""
+          description: "Self-reported medication adherence: good, partial, poor, or empty string."
+        side_effects:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the patient reports medication side effects: yes, no, or empty string."
+        side_effects_details:
+          type: string
+          description: Free-text description of medication side effects.
+        over_the_counter_medications:
+          type: string
+          description: Free-text list of over-the-counter medications.
+        supplements:
+          type: string
+          description: Free-text list of dietary supplements.
+        medication_notes:
+          type: string
+          description: Free-text clinician notes on medications.
+      required:
+        - assessment_id
+        - taking_psychotropic_medication
+        - medication_adherence
+        - side_effects
+        - side_effects_details
+        - over_the_counter_medications
+        - supplements
+        - medication_notes
+    AssessmentCurrentMedicationsPatch:
+      type: object
+      description: Partial merge-patch fields for a AssessmentCurrentMedications (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        taking_psychotropic_medication:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the patient is taking psychotropic medication: yes, no, or empty string."
+        medication_adherence:
+          type: string
+          enum:
+            - good
+            - partial
+            - poor
+            - ""
+          description: "Self-reported medication adherence: good, partial, poor, or empty string."
+        side_effects:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the patient reports medication side effects: yes, no, or empty string."
+        side_effects_details:
+          type: string
+          description: Free-text description of medication side effects.
+        over_the_counter_medications:
+          type: string
+          description: Free-text list of over-the-counter medications.
+        supplements:
+          type: string
+          description: Free-text list of dietary supplements.
+        medication_notes:
+          type: string
+          description: Free-text clinician notes on medications.

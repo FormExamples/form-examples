@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedKingdomDivorceApplicationGradeFlag"
+              $ref: "#/components/schemas/UnitedKingdomDivorceApplicationGradeFlagCreate"
       responses:
         "200":
           description: The newly created UnitedKingdomDivorceApplicationGradeFlag
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedKingdomDivorceApplicationGradeFlag"
+              $ref: "#/components/schemas/UnitedKingdomDivorceApplicationGradeFlagPatch"
       responses:
         "200":
           description: The updated UnitedKingdomDivorceApplicationGradeFlag
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedKingdomDivorceApplicationGradeFlag"
+              $ref: "#/components/schemas/UnitedKingdomDivorceApplicationGradeFlagCreate"
       responses:
         "200":
           description: The updated UnitedKingdomDivorceApplicationGradeFlag
@@ -363,3 +363,104 @@ components:
         - description
         - suggested_action
       description: Flagged issues that fire independently of the application class, with priority and a suggested action for the applicant or caseworker.
+    UnitedKingdomDivorceApplicationGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedKingdomDivorceApplicationGradeFlag (server-managed id, created_at, and updated_at omitted).
+      properties:
+        united_kingdom_divorce_application_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flag_id:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-JURISDICTION-NOT-MET-001).
+        category:
+          type: string
+          enum:
+            - jurisdiction
+            - marriage-certificate
+            - translation
+            - service-address
+            - children-arrangements
+            - financial-order
+            - domestic-abuse
+            - timing
+            - final-order-delay
+            - name-change-proof
+            - fee
+            - relationship-status
+            - acknowledgement
+            - other
+            - ""
+          description: "Flag category: jurisdiction, marriage-certificate, translation, service-address, children-arrangements, financial-order, domestic-abuse, timing, final-order-delay, name-change-proof, fee, relationship-status, acknowledgement, other."
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Priority of the flag: low, medium, or high."
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of the issue.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: Suggested action for the applicant or caseworker.
+      required:
+        - united_kingdom_divorce_application_grade_id
+        - flag_id
+        - category
+        - priority
+        - description
+        - suggested_action
+    UnitedKingdomDivorceApplicationGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedKingdomDivorceApplicationGradeFlag (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        united_kingdom_divorce_application_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flag_id:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-JURISDICTION-NOT-MET-001).
+        category:
+          type: string
+          enum:
+            - jurisdiction
+            - marriage-certificate
+            - translation
+            - service-address
+            - children-arrangements
+            - financial-order
+            - domestic-abuse
+            - timing
+            - final-order-delay
+            - name-change-proof
+            - fee
+            - relationship-status
+            - acknowledgement
+            - other
+            - ""
+          description: "Flag category: jurisdiction, marriage-certificate, translation, service-address, children-arrangements, financial-order, domestic-abuse, timing, final-order-delay, name-change-proof, fee, relationship-status, acknowledgement, other."
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Priority of the flag: low, medium, or high."
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of the issue.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: Suggested action for the applicant or caseworker.

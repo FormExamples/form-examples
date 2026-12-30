@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/BodyMassIndexAndBodySurfaceAreaCalculator"
+              $ref: "#/components/schemas/BodyMassIndexAndBodySurfaceAreaCalculatorCreate"
       responses:
         "200":
           description: The newly created BodyMassIndexAndBodySurfaceAreaCalculator
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/BodyMassIndexAndBodySurfaceAreaCalculator"
+              $ref: "#/components/schemas/BodyMassIndexAndBodySurfaceAreaCalculatorPatch"
       responses:
         "200":
           description: The updated BodyMassIndexAndBodySurfaceAreaCalculator
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/BodyMassIndexAndBodySurfaceAreaCalculator"
+              $ref: "#/components/schemas/BodyMassIndexAndBodySurfaceAreaCalculatorCreate"
       responses:
         "200":
           description: The updated BodyMassIndexAndBodySurfaceAreaCalculator
@@ -416,3 +416,206 @@ components:
         - ancestry
         - bsa_formula
       description: "Main body-mass-index and body-surface-area calculation record: context and identification, plus the measured height and weight inputs and the preferred BSA formula."
+    BodyMassIndexAndBodySurfaceAreaCalculatorCreate:
+      type: object
+      description: Writable fields to create or replace a BodyMassIndexAndBodySurfaceAreaCalculator (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient this calculation is for (restricted delete).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the clinician who recorded the calculation (optional, restricted delete).
+        clinician_name:
+          type: string
+          maxLength: 255
+          description: Recording clinician name as entered on the form.
+        clinician_role:
+          type: string
+          enum:
+            - doctor
+            - nurse
+            - pharmacist
+            - dietitian
+            - other
+            - ""
+          description: "Recording clinician role: doctor, nurse, pharmacist, dietitian, or other."
+        assessed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time the measurement was taken.
+        care_setting:
+          type: string
+          enum:
+            - primary-care
+            - outpatient
+            - inpatient
+            - oncology
+            - pre-operative
+            - other
+            - ""
+          description: "Care setting: primary-care, outpatient, inpatient, oncology, pre-operative, or other."
+        purpose:
+          type: string
+          enum:
+            - screening
+            - drug-dosing
+            - monitoring
+            - other
+            - ""
+          description: "Purpose of the calculation: screening, drug-dosing, monitoring, or other."
+        patient_identifier:
+          type: string
+          maxLength: 100
+          description: Local patient identifier as recorded on the form.
+        age_band:
+          type: string
+          enum:
+            - 18-39
+            - 40-64
+            - 65-74
+            - 75-84
+            - 85-plus
+            - ""
+          description: "Adult age band: 18-39, 40-64, 65-74, 75-84, or 85-plus."
+        sex:
+          type: string
+          enum:
+            - female
+            - male
+            - intersex
+            - unknown
+            - ""
+          description: "Patient sex recorded for clinical purposes: female, male, intersex, or unknown."
+        ancestry:
+          type: string
+          enum:
+            - asian
+            - other
+            - unspecified
+            - ""
+          description: "Patient ancestry for the Asian lower-threshold action points: asian, other, or unspecified."
+        height_cm:
+          type: [number, 'null']
+          format: double
+          description: Measured height in centimetres (null when unanswered).
+        weight_kg:
+          type: [number, 'null']
+          format: double
+          description: Measured weight in kilograms (null when unanswered).
+        bsa_formula:
+          type: string
+          enum:
+            - mosteller
+            - du-bois
+            - ""
+          description: "Preferred body-surface-area formula shown as primary: mosteller (default) or du-bois; both values are always computed."
+      required:
+        - patient_id
+        - clinician_name
+        - clinician_role
+        - care_setting
+        - purpose
+        - patient_identifier
+        - age_band
+        - sex
+        - ancestry
+        - bsa_formula
+    BodyMassIndexAndBodySurfaceAreaCalculatorPatch:
+      type: object
+      description: Partial merge-patch fields for a BodyMassIndexAndBodySurfaceAreaCalculator (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient this calculation is for (restricted delete).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the clinician who recorded the calculation (optional, restricted delete).
+        clinician_name:
+          type: string
+          maxLength: 255
+          description: Recording clinician name as entered on the form.
+        clinician_role:
+          type: string
+          enum:
+            - doctor
+            - nurse
+            - pharmacist
+            - dietitian
+            - other
+            - ""
+          description: "Recording clinician role: doctor, nurse, pharmacist, dietitian, or other."
+        assessed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time the measurement was taken.
+        care_setting:
+          type: string
+          enum:
+            - primary-care
+            - outpatient
+            - inpatient
+            - oncology
+            - pre-operative
+            - other
+            - ""
+          description: "Care setting: primary-care, outpatient, inpatient, oncology, pre-operative, or other."
+        purpose:
+          type: string
+          enum:
+            - screening
+            - drug-dosing
+            - monitoring
+            - other
+            - ""
+          description: "Purpose of the calculation: screening, drug-dosing, monitoring, or other."
+        patient_identifier:
+          type: string
+          maxLength: 100
+          description: Local patient identifier as recorded on the form.
+        age_band:
+          type: string
+          enum:
+            - 18-39
+            - 40-64
+            - 65-74
+            - 75-84
+            - 85-plus
+            - ""
+          description: "Adult age band: 18-39, 40-64, 65-74, 75-84, or 85-plus."
+        sex:
+          type: string
+          enum:
+            - female
+            - male
+            - intersex
+            - unknown
+            - ""
+          description: "Patient sex recorded for clinical purposes: female, male, intersex, or unknown."
+        ancestry:
+          type: string
+          enum:
+            - asian
+            - other
+            - unspecified
+            - ""
+          description: "Patient ancestry for the Asian lower-threshold action points: asian, other, or unspecified."
+        height_cm:
+          type: [number, 'null']
+          format: double
+          description: Measured height in centimetres (null when unanswered).
+        weight_kg:
+          type: [number, 'null']
+          format: double
+          description: Measured weight in kilograms (null when unanswered).
+        bsa_formula:
+          type: string
+          enum:
+            - mosteller
+            - du-bois
+            - ""
+          description: "Preferred body-surface-area formula shown as primary: mosteller (default) or du-bois; both values are always computed."

@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AsaRule'
+              $ref: '#/components/schemas/AsaRuleCreate'
       responses:
         '200':
           description: The newly created AsaRule
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AsaRule'
+              $ref: '#/components/schemas/AsaRulePatch'
       responses:
         '200':
           description: The updated AsaRule
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AsaRule'
+              $ref: '#/components/schemas/AsaRuleCreate'
       responses:
         '200':
           description: The updated AsaRule
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Grade'
+              $ref: '#/components/schemas/GradeCreate'
       responses:
         '200':
           description: The newly created Grade
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Grade'
+              $ref: '#/components/schemas/GradePatch'
       responses:
         '200':
           description: The updated Grade
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Grade'
+              $ref: '#/components/schemas/GradeCreate'
       responses:
         '200':
           description: The updated Grade
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GradingAdditionalFlag'
+              $ref: '#/components/schemas/GradingAdditionalFlagCreate'
       responses:
         '200':
           description: The newly created GradingAdditionalFlag
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GradingAdditionalFlag'
+              $ref: '#/components/schemas/GradingAdditionalFlagPatch'
       responses:
         '200':
           description: The updated GradingAdditionalFlag
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GradingAdditionalFlag'
+              $ref: '#/components/schemas/GradingAdditionalFlagCreate'
       responses:
         '200':
           description: The updated GradingAdditionalFlag
@@ -1113,7 +1113,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GradingFiredRule'
+              $ref: '#/components/schemas/GradingFiredRuleCreate'
       responses:
         '200':
           description: The newly created GradingFiredRule
@@ -1197,7 +1197,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GradingFiredRule'
+              $ref: '#/components/schemas/GradingFiredRulePatch'
       responses:
         '200':
           description: The updated GradingFiredRule
@@ -1244,7 +1244,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GradingFiredRule'
+              $ref: '#/components/schemas/GradingFiredRuleCreate'
       responses:
         '200':
           description: The updated GradingFiredRule
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -1642,7 +1642,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PreOperativeAssessmentByPatient'
+              $ref: '#/components/schemas/PreOperativeAssessmentByPatientCreate'
       responses:
         '200':
           description: The newly created PreOperativeAssessmentByPatient
@@ -1726,7 +1726,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PreOperativeAssessmentByPatient'
+              $ref: '#/components/schemas/PreOperativeAssessmentByPatientPatch'
       responses:
         '200':
           description: The updated PreOperativeAssessmentByPatient
@@ -1773,7 +1773,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PreOperativeAssessmentByPatient'
+              $ref: '#/components/schemas/PreOperativeAssessmentByPatientCreate'
       responses:
         '200':
           description: The updated PreOperativeAssessmentByPatient
@@ -1875,6 +1875,49 @@ components:
       - grade
       description: Reference table of ASA grading rules. Seed data mirrors asa-rules.ts. Used for audit
         trail.
+    AsaRuleCreate:
+      type: object
+      description: Writable fields to create or replace a AsaRule (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        code:
+          type: string
+          description: Human-readable rule code (e.g. DM-001). UNIQUE stable identifier used by application
+            code and audit records.
+        system:
+          type: string
+          description: Body system or category (e.g. Cardiovascular, Respiratory).
+        description:
+          type: string
+          description: Human-readable condition description (e.g. Controlled hypertension).
+        grade:
+          type: integer
+          format: int32
+          description: 'ASA grade assigned when this rule fires: 1 (healthy) to 5 (moribund).'
+      required:
+      - code
+      - system
+      - description
+      - grade
+    AsaRulePatch:
+      type: object
+      description: Partial merge-patch fields for a AsaRule (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        code:
+          type: string
+          description: Human-readable rule code (e.g. DM-001). UNIQUE stable identifier used by application
+            code and audit records.
+        system:
+          type: string
+          description: Body system or category (e.g. Cardiovascular, Respiratory).
+        description:
+          type: string
+          description: Human-readable condition description (e.g. Controlled hypertension).
+        grade:
+          type: integer
+          format: int32
+          description: 'ASA grade assigned when this rule fires: 1 (healthy) to 5 (moribund).'
     Clinician:
       type: object
       properties:
@@ -1958,6 +2001,141 @@ components:
       - registrationBody
       - registrationNumber
       description: Clinician
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - anaesthetist
+          - surgeon
+          - preop-nurse
+          - perioperative-physician
+          - geriatrician
+          - pharmacist
+          - other
+          - ''
+          description: Clinician role.
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: Clinician registration body.
+        registrationNumber:
+          type: string
+          description: Clinician registration number.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - anaesthetist
+          - surgeon
+          - preop-nurse
+          - perioperative-physician
+          - geriatrician
+          - pharmacist
+          - other
+          - ''
+          description: Clinician role.
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: Clinician registration body.
+        registrationNumber:
+          type: string
+          description: Clinician registration number.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
     Grade:
       type: object
       properties:
@@ -2082,6 +2260,215 @@ components:
       - gradedAt
       description: 'Step 16: computed and signed-off grading result. Stores both the engine-computed ASA
         grade and the clinician-final grade with an override reason.'
+    GradeCreate:
+      type: object
+      description: Writable fields to create or replace a Grade (server-managed id, created_at, and updated_at
+        omitted).
+      properties:
+        preOperativeAssessmentByPatientId:
+          type: string
+          format: uuid
+          description: Foreign key to the pre_operative_assessment_by_patient table.
+        computedAsaGrade:
+          type: string
+          enum:
+          - I
+          - II
+          - III
+          - IV
+          - V
+          - VI
+          - ''
+          description: ASA grade computed by the engine from clinician-observed data.
+        finalAsaGrade:
+          type: string
+          enum:
+          - I
+          - II
+          - III
+          - IV
+          - V
+          - VI
+          - ''
+          description: ASA grade signed off by the clinician (may equal or differ from computed).
+        asaEmergencySuffix:
+          type: string
+          enum:
+          - E
+          - ''
+          description: 'Emergency suffix: E if the procedure is emergency, empty otherwise.'
+        overrideReason:
+          type: string
+          maxLength: 500
+          description: Reason the clinician set final differently from computed (mandatory when they differ).
+        mallampatiClass:
+          type: string
+          enum:
+          - I
+          - II
+          - III
+          - IV
+          - ''
+          description: Mallampati airway class as per step 4.
+        rcriScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Revised Cardiac Risk Index score (0-6).
+        stopbangScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: STOP-BANG score (0-8).
+        frailtyScale:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Clinical Frailty Scale score (1-9).
+        compositeRisk:
+          type: string
+          enum:
+          - low
+          - moderate
+          - high
+          - critical
+          - ''
+          description: 'Composite perioperative risk: low, moderate, high, critical.'
+        recommendation:
+          type: string
+          enum:
+          - proceed
+          - optimise-first
+          - mdt-review
+          - cancel
+          - ''
+          description: 'Overall recommendation: proceed, optimise-first, mdt-review, cancel.'
+        clinicianNotes:
+          type: string
+          description: Free-text clinician summary notes.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of clinician electronic signature.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
+      required:
+      - preOperativeAssessmentByPatientId
+      - computedAsaGrade
+      - finalAsaGrade
+      - asaEmergencySuffix
+      - overrideReason
+      - mallampatiClass
+      - compositeRisk
+      - recommendation
+      - clinicianNotes
+      - gradedAt
+    GradePatch:
+      type: object
+      description: Partial merge-patch fields for a Grade (omitted fields keep their stored values; explicit
+        null clears nullable fields).
+      properties:
+        preOperativeAssessmentByPatientId:
+          type: string
+          format: uuid
+          description: Foreign key to the pre_operative_assessment_by_patient table.
+        computedAsaGrade:
+          type: string
+          enum:
+          - I
+          - II
+          - III
+          - IV
+          - V
+          - VI
+          - ''
+          description: ASA grade computed by the engine from clinician-observed data.
+        finalAsaGrade:
+          type: string
+          enum:
+          - I
+          - II
+          - III
+          - IV
+          - V
+          - VI
+          - ''
+          description: ASA grade signed off by the clinician (may equal or differ from computed).
+        asaEmergencySuffix:
+          type: string
+          enum:
+          - E
+          - ''
+          description: 'Emergency suffix: E if the procedure is emergency, empty otherwise.'
+        overrideReason:
+          type: string
+          maxLength: 500
+          description: Reason the clinician set final differently from computed (mandatory when they differ).
+        mallampatiClass:
+          type: string
+          enum:
+          - I
+          - II
+          - III
+          - IV
+          - ''
+          description: Mallampati airway class as per step 4.
+        rcriScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Revised Cardiac Risk Index score (0-6).
+        stopbangScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: STOP-BANG score (0-8).
+        frailtyScale:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Clinical Frailty Scale score (1-9).
+        compositeRisk:
+          type: string
+          enum:
+          - low
+          - moderate
+          - high
+          - critical
+          - ''
+          description: 'Composite perioperative risk: low, moderate, high, critical.'
+        recommendation:
+          type: string
+          enum:
+          - proceed
+          - optimise-first
+          - mdt-review
+          - cancel
+          - ''
+          description: 'Overall recommendation: proceed, optimise-first, mdt-review, cancel.'
+        clinicianNotes:
+          type: string
+          description: Free-text clinician summary notes.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of clinician electronic signature.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
     GradingAdditionalFlag:
       type: object
       properties:
@@ -2173,6 +2560,153 @@ components:
       - suggestedAction
       description: Safety-critical flags that fire independently of the ASA grade, with priority and a
         suggested action for the perioperative team.
+    GradingAdditionalFlagCreate:
+      type: object
+      description: Writable fields to create or replace a GradingAdditionalFlag (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        gradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-DIFFICULT-AIRWAY-001).
+        category:
+          type: string
+          enum:
+          - difficult-airway
+          - severe-cardiac
+          - severe-respiratory
+          - severe-renal
+          - severe-hepatic
+          - severe-anaemia
+          - coagulopathy
+          - uncontrolled-diabetes
+          - severe-frailty
+          - recent-covid-19
+          - fasting-violation
+          - missing-crossmatch
+          - high-risk-medication
+          - capacity-concern
+          - paediatric
+          - safeguarding
+          - latex-allergy
+          - sux-apnoea
+          - pseudocholinesterase-deficiency
+          - malnutrition-risk
+          - Airway
+          - Allergy
+          - Anticoagulation
+          - Aspiration Risk
+          - Cardiac
+          - Cognitive
+          - Endocrine
+          - Haematological
+          - Incomplete
+          - Infection Control
+          - Malignant Hyperthermia
+          - Pregnancy
+          - Previous Anaesthesia
+          - Procedure
+          - Respiratory
+          - other
+          - ''
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "prepare difficult-airway trolley").
+      required:
+      - gradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    GradingAdditionalFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a GradingAdditionalFlag (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        gradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-DIFFICULT-AIRWAY-001).
+        category:
+          type: string
+          enum:
+          - difficult-airway
+          - severe-cardiac
+          - severe-respiratory
+          - severe-renal
+          - severe-hepatic
+          - severe-anaemia
+          - coagulopathy
+          - uncontrolled-diabetes
+          - severe-frailty
+          - recent-covid-19
+          - fasting-violation
+          - missing-crossmatch
+          - high-risk-medication
+          - capacity-concern
+          - paediatric
+          - safeguarding
+          - latex-allergy
+          - sux-apnoea
+          - pseudocholinesterase-deficiency
+          - malnutrition-risk
+          - Airway
+          - Allergy
+          - Anticoagulation
+          - Aspiration Risk
+          - Cardiac
+          - Cognitive
+          - Endocrine
+          - Haematological
+          - Incomplete
+          - Infection Control
+          - Malignant Hyperthermia
+          - Pregnancy
+          - Previous Anaesthesia
+          - Procedure
+          - Respiratory
+          - other
+          - ''
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "prepare difficult-airway trolley").
     GradingFiredRule:
       type: object
       properties:
@@ -2228,6 +2762,81 @@ components:
       - description
       description: Audit trail of every ASA / Mallampati / RCRI / STOP-BANG / frailty rule that fired
         for this assessment.
+    GradingFiredRuleCreate:
+      type: object
+      description: Writable fields to create or replace a GradingFiredRule (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        gradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 30
+          description: Stable rule identifier (e.g. R-ASA-III-02).
+        instrument:
+          type: string
+          enum:
+          - asa
+          - mallampati
+          - rcri
+          - stopbang
+          - frailty
+          description: 'Scoring instrument the rule belongs to: asa, mallampati, rcri, stopbang, frailty.'
+        grade:
+          type: string
+          maxLength: 5
+          description: Grade contributed by this rule (e.g. III for ASA).
+        category:
+          type: string
+          maxLength: 50
+          description: Body-system or risk category (e.g. cardiovascular, respiratory).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - gradeId
+      - ruleId
+      - instrument
+      - grade
+      - category
+      - description
+    GradingFiredRulePatch:
+      type: object
+      description: Partial merge-patch fields for a GradingFiredRule (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        gradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 30
+          description: Stable rule identifier (e.g. R-ASA-III-02).
+        instrument:
+          type: string
+          enum:
+          - asa
+          - mallampati
+          - rcri
+          - stopbang
+          - frailty
+          description: 'Scoring instrument the rule belongs to: asa, mallampati, rcri, stopbang, frailty.'
+        grade:
+          type: string
+          maxLength: 5
+          description: Grade contributed by this rule (e.g. III for ASA).
+        category:
+          type: string
+          maxLength: 50
+          description: Body-system or risk category (e.g. cardiovascular, respiratory).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
     Patient:
       type: object
       properties:
@@ -2331,6 +2940,182 @@ components:
       - familyName
       - birthDate
       description: Patient
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        givenName:
+          type: string
+          maxLength: 255
+          description: Given name or names. Blank if not recorded, or if the person has only one name.
+        familyName:
+          type: string
+          maxLength: 255
+          description: Family name, or the whole name if the person has only one name.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        waistAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio
+            (WHR).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating waist-height ratio (WHR).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight as kg.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement.
+        waistHeightRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist-height ratio (WHR) measurement.
+        vo2Max:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: VO2 max measurement.
+      required:
+      - givenName
+      - familyName
+      - birthDate
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        givenName:
+          type: string
+          maxLength: 255
+          description: Given name or names. Blank if not recorded, or if the person has only one name.
+        familyName:
+          type: string
+          maxLength: 255
+          description: Family name, or the whole name if the person has only one name.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        waistAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio
+            (WHR).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating waist-height ratio (WHR).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight as kg.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement.
+        waistHeightRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist-height ratio (WHR) measurement.
+        vo2Max:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: VO2 max measurement.
     PreOperativeAssessmentByPatient:
       type: object
       properties:
@@ -3326,6 +4111,1845 @@ components:
       - depressionAnxietySeenDoctor
       - learningDifficulties
       description: Pre operative assessment by patient.
+    PreOperativeAssessmentByPatientCreate:
+      type: object
+      description: Writable fields to create or replace a PreOperativeAssessmentByPatient (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient table.
+        weight:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight.
+        height:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height.
+        bmi:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: BMI.
+        plannedProcedure:
+          type: string
+          description: Planned procedure.
+        procedureUrgency:
+          type: string
+          enum:
+          - elective
+          - urgent
+          - emergency
+          - ''
+          description: 'Procedure urgency. One of: elective, urgent, emergency.'
+        status:
+          type: string
+          enum:
+          - in_progress
+          - completed
+          - reviewed
+          description: Lifecycle status of this row.
+        hypertension:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Hypertension. One of: yes, no.'
+        hypertensionControlled:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Hypertension controlled. One of: yes, no.'
+        ischemicHeartDisease:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Ischemic heart disease. One of: yes, no.'
+        ihdDetails:
+          type: string
+          description: IHD details.
+        heartFailure:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Heart failure. One of: yes, no.'
+        heartFailureNyha:
+          type: string
+          enum:
+          - '1'
+          - '2'
+          - '3'
+          - '4'
+          - ''
+          description: 'Heart failure nyha. One of: 1, 2, 3, 4.'
+        valvularDisease:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Valvular disease. One of: yes, no.'
+        valvularDetails:
+          type: string
+          description: Valvular details.
+        arrhythmia:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Arrhythmia. One of: yes, no.'
+        arrhythmiaType:
+          type: string
+          description: Arrhythmia type.
+        pacemaker:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Pacemaker. One of: yes, no.'
+        recentMi:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Recent MI. One of: yes, no.'
+        recentMiWeeks:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Recent MI weeks.
+        asthma:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Asthma. One of: yes, no.'
+        asthmaFrequency:
+          type: string
+          enum:
+          - intermittent
+          - mild-persistent
+          - moderate-persistent
+          - severe-persistent
+          - ''
+          description: 'Asthma frequency. One of: intermittent, mild-persistent, moderate-persistent,
+            severe-persistent.'
+        copd:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'COPD. One of: yes, no.'
+        copdSeverity:
+          type: string
+          enum:
+          - mild
+          - moderate
+          - severe
+          - ''
+          description: 'COPD severity. One of: mild, moderate, severe.'
+        osa:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Osa. One of: yes, no.'
+        osaCpap:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Osa cpap. One of: yes, no.'
+        smoking:
+          type: string
+          enum:
+          - current
+          - ex
+          - never
+          - ''
+          description: 'Smoking. One of: current, ex, never.'
+        smokingPackYears:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Smoking pack years.
+        recentUrti:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Recent urti. One of: yes, no.'
+        ckd:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'CKD. One of: yes, no.'
+        ckdStage:
+          type: string
+          enum:
+          - '1'
+          - '2'
+          - '3'
+          - '4'
+          - '5'
+          - ''
+          description: 'CKD stage. One of: 1, 2, 3, 4, 5.'
+        dialysis:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Dialysis. One of: yes, no.'
+        dialysisType:
+          type: string
+          enum:
+          - haemodialysis
+          - peritoneal
+          - ''
+          description: 'Dialysis type. One of: haemodialysis, peritoneal.'
+        liverDisease:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Liver disease. One of: yes, no.'
+        cirrhosis:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Cirrhosis. One of: yes, no.'
+        childPughScore:
+          type: string
+          enum:
+          - A
+          - B
+          - C
+          - ''
+          description: 'Child pugh score. One of: A, B, C.'
+        hepatitis:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Hepatitis. One of: yes, no.'
+        hepatitisType:
+          type: string
+          description: Hepatitis type.
+        diabetes:
+          type: string
+          enum:
+          - type1
+          - type2
+          - gestational
+          - none
+          - ''
+          description: 'Diabetes. One of: type1, type2, gestational, none.'
+        diabetesControl:
+          type: string
+          enum:
+          - well-controlled
+          - poorly-controlled
+          - ''
+          description: 'Diabetes control. One of: well-controlled, poorly-controlled.'
+        diabetesOnInsulin:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Diabetes on insulin. One of: yes, no.'
+        thyroidDisease:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Thyroid disease. One of: yes, no.'
+        thyroidType:
+          type: string
+          enum:
+          - hypothyroid
+          - hyperthyroid
+          - ''
+          description: 'Thyroid type. One of: hypothyroid, hyperthyroid.'
+        adrenalInsufficiency:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Adrenal insufficiency. One of: yes, no.'
+        strokeOrTia:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Stroke or TIA. One of: yes, no.'
+        strokeDetails:
+          type: string
+          description: Stroke details.
+        epilepsy:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Epilepsy. One of: yes, no.'
+        epilepsyControlled:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Epilepsy controlled. One of: yes, no.'
+        neuromuscularDisease:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Neuromuscular disease. One of: yes, no.'
+        neuromuscularDetails:
+          type: string
+          description: Neuromuscular details.
+        raisedIcp:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Raised icp. One of: yes, no.'
+        bleedingDisorder:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Bleeding disorder. One of: yes, no.'
+        bleedingDetails:
+          type: string
+          description: Bleeding details.
+        onAnticoagulants:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'On anticoagulants. One of: yes, no.'
+        anticoagulantType:
+          type: string
+          description: Anticoagulant type.
+        sickleCellDisease:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Sickle cell disease. One of: yes, no.'
+        sickleCellTrait:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Sickle cell trait. One of: yes, no.'
+        anaemia:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Anaemia. One of: yes, no.'
+        rheumatoidArthritis:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Rheumatoid arthritis. One of: yes, no.'
+        cervicalSpineIssues:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Cervical spine issues. One of: yes, no.'
+        limitedNeckMovement:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Limited neck movement. One of: yes, no.'
+        limitedMouthOpening:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Limited mouth opening. One of: yes, no.'
+        dentalIssues:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Dental issues. One of: yes, no.'
+        dentalDetails:
+          type: string
+          description: Dental details.
+        previousDifficultAirway:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Previous difficult airway. One of: yes, no.'
+        mallampatiScore:
+          type: string
+          enum:
+          - '1'
+          - '2'
+          - '3'
+          - '4'
+          - ''
+          description: 'Mallampati score. One of: 1, 2, 3, 4.'
+        gord:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Gord. One of: yes, no.'
+        hiatusHernia:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Hiatus hernia. One of: yes, no.'
+        nausea:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Nausea. One of: yes, no.'
+        name:
+          type: string
+          description: Name.
+        dose:
+          type: string
+          description: Dose.
+        frequency:
+          type: string
+          description: Frequency.
+        sortOrder:
+          type: integer
+          format: int32
+          description: Sort order.
+        allergen:
+          type: string
+          description: Allergen.
+        reaction:
+          type: string
+          description: Reaction.
+        severity:
+          type: string
+          enum:
+          - mild
+          - moderate
+          - anaphylaxis
+          - ''
+          description: 'Severity. One of: mild, moderate, anaphylaxis.'
+        allergySortOrder:
+          type: integer
+          format: int32
+          description: Allergy sort order.
+        previousAnaesthesia:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Previous anaesthesia. One of: yes, no.'
+        anaesthesiaProblems:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Anaesthesia problems. One of: yes, no.'
+        anaesthesiaProblemDetails:
+          type: string
+          description: Anaesthesia problem details.
+        familyMhHistory:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Family mh history. One of: yes, no.'
+        familyMhDetails:
+          type: string
+          description: Family mh details.
+        ponv:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Ponv. One of: yes, no.'
+        alcohol:
+          type: string
+          enum:
+          - none
+          - occasional
+          - moderate
+          - heavy
+          - ''
+          description: 'Alcohol. One of: none, occasional, moderate, heavy.'
+        alcoholUnitsPerWeek:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Alcohol units per week.
+        recreationalDrugs:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Recreational drugs. One of: yes, no.'
+        drugDetails:
+          type: string
+          description: Drug details.
+        exerciseTolerance:
+          type: string
+          enum:
+          - unable
+          - light-housework
+          - climb-stairs
+          - moderate-exercise
+          - vigorous-exercise
+          - ''
+          description: 'Exercise tolerance. One of: unable, light-housework, climb-stairs, moderate-exercise,
+            vigorous-exercise.'
+        estimatedMets:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Estimated METS.
+        mobilityAids:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Mobility aids. One of: yes, no.'
+        recentDecline:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Recent decline. One of: yes, no.'
+        possiblyPregnant:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Possibly pregnant. One of: yes, no.'
+        pregnancyConfirmed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Pregnancy confirmed. One of: yes, no.'
+        gestationWeeks:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Gestation weeks.
+        cancerHistory:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Cancer history. One of: yes, no.'
+        cancerHistoryDetails:
+          type: string
+          description: Cancer history details.
+        mrsaHistory:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'MRSA history. One of: yes, no.'
+        recentHospitalOrCareHomeAdmission:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Recent hospital or care home admission. One of: yes, no.'
+        palpitationsOrBlackouts:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Palpitations or blackouts. One of: yes, no.'
+        heartOrArterySurgery:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Heart or artery surgery. One of: yes, no.'
+        swollenAnkles:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Swollen ankles. One of: yes, no.'
+        snoring:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Snoring. One of: yes, no.'
+        snoringLoud:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Loud snoring. One of: yes, no.'
+        collarSizeInches:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Collar size in inches.
+        daytimeSleepiness:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Daytime sleepiness. One of: yes, no.'
+        observedApnoeaEpisodes:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Observed apnoea episodes. One of: yes, no.'
+        urinarySymptoms:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Urinary symptoms. One of: yes, no.'
+        urinaryCatheterHistory:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Urinary catheter history. One of: yes, no.'
+        prostateProblems:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Prostate problems. One of: yes, no.'
+        personalVteHistory:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Personal VTE (venous thromboembolism) history. One of: yes, no.'
+        familyVteHistory:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Family VTE (venous thromboembolism) history. One of: yes, no.'
+        bloodTransfusionHistory:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Blood transfusion history. One of: yes, no.'
+        jointOrArthritisProblems:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Joint or arthritis problems. One of: yes, no.'
+        backOrNeckProblems:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Back or neck problems. One of: yes, no.'
+        skinConditions:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Skin conditions. One of: yes, no.'
+        pressureSoreRisk:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Pressure sore risk. One of: yes, no.'
+        bowelProblems:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Bowel problems. One of: yes, no.'
+        foodIntolerances:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Food intolerances. One of: yes, no.'
+        foodIntolerancesDetails:
+          type: string
+          description: Food intolerances details.
+        bloodDonor:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Blood donor. One of: yes, no.'
+        bodyPiercings:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Body piercings. One of: yes, no.'
+        hearingProblems:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Hearing problems. One of: yes, no.'
+        visionProblems:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Vision problems. One of: yes, no.'
+        balanceIssues:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Balance issues. One of: yes, no.'
+        contraceptiveOrHrtUse:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Contraceptive or HRT use. One of: yes, no.'
+        lastMenstrualPeriod:
+          type: string
+          description: Last menstrual period.
+        headInjuryRequiringHospitalisation:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Head injury requiring hospitalisation. One of: yes, no.'
+        memoryConcerns:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Memory concerns. One of: yes, no.'
+        dementiaDiagnosis:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Dementia diagnosis. One of: yes, no.'
+        depressionOrAnxietyHistory:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Depression or anxiety history. One of: yes, no.'
+        depressionAnxietyImpactsDailyLife:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Depression/anxiety impacts daily life. One of: yes, no.'
+        depressionAnxietySeenDoctor:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Depression/anxiety seen by a doctor. One of: yes, no.'
+        learningDifficulties:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Learning difficulties. One of: yes, no.'
+      required:
+      - patientId
+      - plannedProcedure
+      - procedureUrgency
+      - status
+      - hypertension
+      - hypertensionControlled
+      - ischemicHeartDisease
+      - ihdDetails
+      - heartFailure
+      - heartFailureNyha
+      - valvularDisease
+      - valvularDetails
+      - arrhythmia
+      - arrhythmiaType
+      - pacemaker
+      - recentMi
+      - asthma
+      - asthmaFrequency
+      - copd
+      - copdSeverity
+      - osa
+      - osaCpap
+      - smoking
+      - recentUrti
+      - ckd
+      - ckdStage
+      - dialysis
+      - dialysisType
+      - liverDisease
+      - cirrhosis
+      - childPughScore
+      - hepatitis
+      - hepatitisType
+      - diabetes
+      - diabetesControl
+      - diabetesOnInsulin
+      - thyroidDisease
+      - thyroidType
+      - adrenalInsufficiency
+      - strokeOrTia
+      - strokeDetails
+      - epilepsy
+      - epilepsyControlled
+      - neuromuscularDisease
+      - neuromuscularDetails
+      - raisedIcp
+      - bleedingDisorder
+      - bleedingDetails
+      - onAnticoagulants
+      - anticoagulantType
+      - sickleCellDisease
+      - sickleCellTrait
+      - anaemia
+      - rheumatoidArthritis
+      - cervicalSpineIssues
+      - limitedNeckMovement
+      - limitedMouthOpening
+      - dentalIssues
+      - dentalDetails
+      - previousDifficultAirway
+      - mallampatiScore
+      - gord
+      - hiatusHernia
+      - nausea
+      - name
+      - dose
+      - frequency
+      - sortOrder
+      - allergen
+      - reaction
+      - severity
+      - allergySortOrder
+      - previousAnaesthesia
+      - anaesthesiaProblems
+      - anaesthesiaProblemDetails
+      - familyMhHistory
+      - familyMhDetails
+      - ponv
+      - alcohol
+      - recreationalDrugs
+      - drugDetails
+      - exerciseTolerance
+      - mobilityAids
+      - recentDecline
+      - possiblyPregnant
+      - pregnancyConfirmed
+      - cancerHistory
+      - cancerHistoryDetails
+      - mrsaHistory
+      - recentHospitalOrCareHomeAdmission
+      - palpitationsOrBlackouts
+      - heartOrArterySurgery
+      - swollenAnkles
+      - snoring
+      - snoringLoud
+      - daytimeSleepiness
+      - observedApnoeaEpisodes
+      - urinarySymptoms
+      - urinaryCatheterHistory
+      - prostateProblems
+      - personalVteHistory
+      - familyVteHistory
+      - bloodTransfusionHistory
+      - jointOrArthritisProblems
+      - backOrNeckProblems
+      - skinConditions
+      - pressureSoreRisk
+      - bowelProblems
+      - foodIntolerances
+      - foodIntolerancesDetails
+      - bloodDonor
+      - bodyPiercings
+      - hearingProblems
+      - visionProblems
+      - balanceIssues
+      - contraceptiveOrHrtUse
+      - lastMenstrualPeriod
+      - headInjuryRequiringHospitalisation
+      - memoryConcerns
+      - dementiaDiagnosis
+      - depressionOrAnxietyHistory
+      - depressionAnxietyImpactsDailyLife
+      - depressionAnxietySeenDoctor
+      - learningDifficulties
+    PreOperativeAssessmentByPatientPatch:
+      type: object
+      description: Partial merge-patch fields for a PreOperativeAssessmentByPatient (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient table.
+        weight:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight.
+        height:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height.
+        bmi:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: BMI.
+        plannedProcedure:
+          type: string
+          description: Planned procedure.
+        procedureUrgency:
+          type: string
+          enum:
+          - elective
+          - urgent
+          - emergency
+          - ''
+          description: 'Procedure urgency. One of: elective, urgent, emergency.'
+        status:
+          type: string
+          enum:
+          - in_progress
+          - completed
+          - reviewed
+          description: Lifecycle status of this row.
+        hypertension:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Hypertension. One of: yes, no.'
+        hypertensionControlled:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Hypertension controlled. One of: yes, no.'
+        ischemicHeartDisease:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Ischemic heart disease. One of: yes, no.'
+        ihdDetails:
+          type: string
+          description: IHD details.
+        heartFailure:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Heart failure. One of: yes, no.'
+        heartFailureNyha:
+          type: string
+          enum:
+          - '1'
+          - '2'
+          - '3'
+          - '4'
+          - ''
+          description: 'Heart failure nyha. One of: 1, 2, 3, 4.'
+        valvularDisease:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Valvular disease. One of: yes, no.'
+        valvularDetails:
+          type: string
+          description: Valvular details.
+        arrhythmia:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Arrhythmia. One of: yes, no.'
+        arrhythmiaType:
+          type: string
+          description: Arrhythmia type.
+        pacemaker:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Pacemaker. One of: yes, no.'
+        recentMi:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Recent MI. One of: yes, no.'
+        recentMiWeeks:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Recent MI weeks.
+        asthma:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Asthma. One of: yes, no.'
+        asthmaFrequency:
+          type: string
+          enum:
+          - intermittent
+          - mild-persistent
+          - moderate-persistent
+          - severe-persistent
+          - ''
+          description: 'Asthma frequency. One of: intermittent, mild-persistent, moderate-persistent,
+            severe-persistent.'
+        copd:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'COPD. One of: yes, no.'
+        copdSeverity:
+          type: string
+          enum:
+          - mild
+          - moderate
+          - severe
+          - ''
+          description: 'COPD severity. One of: mild, moderate, severe.'
+        osa:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Osa. One of: yes, no.'
+        osaCpap:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Osa cpap. One of: yes, no.'
+        smoking:
+          type: string
+          enum:
+          - current
+          - ex
+          - never
+          - ''
+          description: 'Smoking. One of: current, ex, never.'
+        smokingPackYears:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Smoking pack years.
+        recentUrti:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Recent urti. One of: yes, no.'
+        ckd:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'CKD. One of: yes, no.'
+        ckdStage:
+          type: string
+          enum:
+          - '1'
+          - '2'
+          - '3'
+          - '4'
+          - '5'
+          - ''
+          description: 'CKD stage. One of: 1, 2, 3, 4, 5.'
+        dialysis:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Dialysis. One of: yes, no.'
+        dialysisType:
+          type: string
+          enum:
+          - haemodialysis
+          - peritoneal
+          - ''
+          description: 'Dialysis type. One of: haemodialysis, peritoneal.'
+        liverDisease:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Liver disease. One of: yes, no.'
+        cirrhosis:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Cirrhosis. One of: yes, no.'
+        childPughScore:
+          type: string
+          enum:
+          - A
+          - B
+          - C
+          - ''
+          description: 'Child pugh score. One of: A, B, C.'
+        hepatitis:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Hepatitis. One of: yes, no.'
+        hepatitisType:
+          type: string
+          description: Hepatitis type.
+        diabetes:
+          type: string
+          enum:
+          - type1
+          - type2
+          - gestational
+          - none
+          - ''
+          description: 'Diabetes. One of: type1, type2, gestational, none.'
+        diabetesControl:
+          type: string
+          enum:
+          - well-controlled
+          - poorly-controlled
+          - ''
+          description: 'Diabetes control. One of: well-controlled, poorly-controlled.'
+        diabetesOnInsulin:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Diabetes on insulin. One of: yes, no.'
+        thyroidDisease:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Thyroid disease. One of: yes, no.'
+        thyroidType:
+          type: string
+          enum:
+          - hypothyroid
+          - hyperthyroid
+          - ''
+          description: 'Thyroid type. One of: hypothyroid, hyperthyroid.'
+        adrenalInsufficiency:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Adrenal insufficiency. One of: yes, no.'
+        strokeOrTia:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Stroke or TIA. One of: yes, no.'
+        strokeDetails:
+          type: string
+          description: Stroke details.
+        epilepsy:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Epilepsy. One of: yes, no.'
+        epilepsyControlled:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Epilepsy controlled. One of: yes, no.'
+        neuromuscularDisease:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Neuromuscular disease. One of: yes, no.'
+        neuromuscularDetails:
+          type: string
+          description: Neuromuscular details.
+        raisedIcp:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Raised icp. One of: yes, no.'
+        bleedingDisorder:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Bleeding disorder. One of: yes, no.'
+        bleedingDetails:
+          type: string
+          description: Bleeding details.
+        onAnticoagulants:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'On anticoagulants. One of: yes, no.'
+        anticoagulantType:
+          type: string
+          description: Anticoagulant type.
+        sickleCellDisease:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Sickle cell disease. One of: yes, no.'
+        sickleCellTrait:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Sickle cell trait. One of: yes, no.'
+        anaemia:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Anaemia. One of: yes, no.'
+        rheumatoidArthritis:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Rheumatoid arthritis. One of: yes, no.'
+        cervicalSpineIssues:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Cervical spine issues. One of: yes, no.'
+        limitedNeckMovement:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Limited neck movement. One of: yes, no.'
+        limitedMouthOpening:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Limited mouth opening. One of: yes, no.'
+        dentalIssues:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Dental issues. One of: yes, no.'
+        dentalDetails:
+          type: string
+          description: Dental details.
+        previousDifficultAirway:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Previous difficult airway. One of: yes, no.'
+        mallampatiScore:
+          type: string
+          enum:
+          - '1'
+          - '2'
+          - '3'
+          - '4'
+          - ''
+          description: 'Mallampati score. One of: 1, 2, 3, 4.'
+        gord:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Gord. One of: yes, no.'
+        hiatusHernia:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Hiatus hernia. One of: yes, no.'
+        nausea:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Nausea. One of: yes, no.'
+        name:
+          type: string
+          description: Name.
+        dose:
+          type: string
+          description: Dose.
+        frequency:
+          type: string
+          description: Frequency.
+        sortOrder:
+          type: integer
+          format: int32
+          description: Sort order.
+        allergen:
+          type: string
+          description: Allergen.
+        reaction:
+          type: string
+          description: Reaction.
+        severity:
+          type: string
+          enum:
+          - mild
+          - moderate
+          - anaphylaxis
+          - ''
+          description: 'Severity. One of: mild, moderate, anaphylaxis.'
+        allergySortOrder:
+          type: integer
+          format: int32
+          description: Allergy sort order.
+        previousAnaesthesia:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Previous anaesthesia. One of: yes, no.'
+        anaesthesiaProblems:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Anaesthesia problems. One of: yes, no.'
+        anaesthesiaProblemDetails:
+          type: string
+          description: Anaesthesia problem details.
+        familyMhHistory:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Family mh history. One of: yes, no.'
+        familyMhDetails:
+          type: string
+          description: Family mh details.
+        ponv:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Ponv. One of: yes, no.'
+        alcohol:
+          type: string
+          enum:
+          - none
+          - occasional
+          - moderate
+          - heavy
+          - ''
+          description: 'Alcohol. One of: none, occasional, moderate, heavy.'
+        alcoholUnitsPerWeek:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Alcohol units per week.
+        recreationalDrugs:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Recreational drugs. One of: yes, no.'
+        drugDetails:
+          type: string
+          description: Drug details.
+        exerciseTolerance:
+          type: string
+          enum:
+          - unable
+          - light-housework
+          - climb-stairs
+          - moderate-exercise
+          - vigorous-exercise
+          - ''
+          description: 'Exercise tolerance. One of: unable, light-housework, climb-stairs, moderate-exercise,
+            vigorous-exercise.'
+        estimatedMets:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Estimated METS.
+        mobilityAids:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Mobility aids. One of: yes, no.'
+        recentDecline:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Recent decline. One of: yes, no.'
+        possiblyPregnant:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Possibly pregnant. One of: yes, no.'
+        pregnancyConfirmed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Pregnancy confirmed. One of: yes, no.'
+        gestationWeeks:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Gestation weeks.
+        cancerHistory:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Cancer history. One of: yes, no.'
+        cancerHistoryDetails:
+          type: string
+          description: Cancer history details.
+        mrsaHistory:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'MRSA history. One of: yes, no.'
+        recentHospitalOrCareHomeAdmission:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Recent hospital or care home admission. One of: yes, no.'
+        palpitationsOrBlackouts:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Palpitations or blackouts. One of: yes, no.'
+        heartOrArterySurgery:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Heart or artery surgery. One of: yes, no.'
+        swollenAnkles:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Swollen ankles. One of: yes, no.'
+        snoring:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Snoring. One of: yes, no.'
+        snoringLoud:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Loud snoring. One of: yes, no.'
+        collarSizeInches:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Collar size in inches.
+        daytimeSleepiness:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Daytime sleepiness. One of: yes, no.'
+        observedApnoeaEpisodes:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Observed apnoea episodes. One of: yes, no.'
+        urinarySymptoms:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Urinary symptoms. One of: yes, no.'
+        urinaryCatheterHistory:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Urinary catheter history. One of: yes, no.'
+        prostateProblems:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Prostate problems. One of: yes, no.'
+        personalVteHistory:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Personal VTE (venous thromboembolism) history. One of: yes, no.'
+        familyVteHistory:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Family VTE (venous thromboembolism) history. One of: yes, no.'
+        bloodTransfusionHistory:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Blood transfusion history. One of: yes, no.'
+        jointOrArthritisProblems:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Joint or arthritis problems. One of: yes, no.'
+        backOrNeckProblems:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Back or neck problems. One of: yes, no.'
+        skinConditions:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Skin conditions. One of: yes, no.'
+        pressureSoreRisk:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Pressure sore risk. One of: yes, no.'
+        bowelProblems:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Bowel problems. One of: yes, no.'
+        foodIntolerances:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Food intolerances. One of: yes, no.'
+        foodIntolerancesDetails:
+          type: string
+          description: Food intolerances details.
+        bloodDonor:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Blood donor. One of: yes, no.'
+        bodyPiercings:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Body piercings. One of: yes, no.'
+        hearingProblems:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Hearing problems. One of: yes, no.'
+        visionProblems:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Vision problems. One of: yes, no.'
+        balanceIssues:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Balance issues. One of: yes, no.'
+        contraceptiveOrHrtUse:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Contraceptive or HRT use. One of: yes, no.'
+        lastMenstrualPeriod:
+          type: string
+          description: Last menstrual period.
+        headInjuryRequiringHospitalisation:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Head injury requiring hospitalisation. One of: yes, no.'
+        memoryConcerns:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Memory concerns. One of: yes, no.'
+        dementiaDiagnosis:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Dementia diagnosis. One of: yes, no.'
+        depressionOrAnxietyHistory:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Depression or anxiety history. One of: yes, no.'
+        depressionAnxietyImpactsDailyLife:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Depression/anxiety impacts daily life. One of: yes, no.'
+        depressionAnxietySeenDoctor:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Depression/anxiety seen by a doctor. One of: yes, no.'
+        learningDifficulties:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Learning difficulties. One of: yes, no.'
     Problem:
       type: object
       description: RFC 9457 problem details

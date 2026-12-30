@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradeCreate"
       responses:
         "200":
           description: The newly created Grade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradePatch"
       responses:
         "200":
           description: The updated Grade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradeCreate"
       responses:
         "200":
           description: The updated Grade
@@ -410,3 +410,194 @@ components:
         - clinician_notes
         - graded_at
       description: "Step 16: computed and signed-off grading result. Stores both the engine-computed ASA grade and the clinician-final grade with an override reason."
+    GradeCreate:
+      type: object
+      description: Writable fields to create or replace a Grade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        pre_operative_assessment_by_patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the pre_operative_assessment_by_patient table.
+        computed_asa_grade:
+          type: string
+          enum:
+            - I
+            - II
+            - III
+            - IV
+            - V
+            - VI
+            - ""
+          description: ASA grade computed by the engine from clinician-observed data.
+        final_asa_grade:
+          type: string
+          enum:
+            - I
+            - II
+            - III
+            - IV
+            - V
+            - VI
+            - ""
+          description: ASA grade signed off by the clinician (may equal or differ from computed).
+        asa_emergency_suffix:
+          type: string
+          enum:
+            - E
+            - ""
+          description: "Emergency suffix: E if the procedure is emergency, empty otherwise."
+        override_reason:
+          type: string
+          maxLength: 500
+          description: Reason the clinician set final differently from computed (mandatory when they differ).
+        mallampati_class:
+          type: string
+          enum:
+            - I
+            - II
+            - III
+            - IV
+            - ""
+          description: Mallampati airway class as per step 4.
+        rcri_score:
+          type: [integer, 'null']
+          format: int32
+          description: Revised Cardiac Risk Index score (0-6).
+        stopbang_score:
+          type: [integer, 'null']
+          format: int32
+          description: STOP-BANG score (0-8).
+        frailty_scale:
+          type: [integer, 'null']
+          format: int32
+          description: Clinical Frailty Scale score (1-9).
+        composite_risk:
+          type: string
+          enum:
+            - low
+            - moderate
+            - high
+            - critical
+            - ""
+          description: "Composite perioperative risk: low, moderate, high, critical."
+        recommendation:
+          type: string
+          enum:
+            - proceed
+            - optimise-first
+            - mdt-review
+            - cancel
+            - ""
+          description: "Overall recommendation: proceed, optimise-first, mdt-review, cancel."
+        clinician_notes:
+          type: string
+          description: Free-text clinician summary notes.
+        signed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp of clinician electronic signature.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
+      required:
+        - pre_operative_assessment_by_patient_id
+        - computed_asa_grade
+        - final_asa_grade
+        - asa_emergency_suffix
+        - override_reason
+        - mallampati_class
+        - composite_risk
+        - recommendation
+        - clinician_notes
+        - graded_at
+    GradePatch:
+      type: object
+      description: Partial merge-patch fields for a Grade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        pre_operative_assessment_by_patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the pre_operative_assessment_by_patient table.
+        computed_asa_grade:
+          type: string
+          enum:
+            - I
+            - II
+            - III
+            - IV
+            - V
+            - VI
+            - ""
+          description: ASA grade computed by the engine from clinician-observed data.
+        final_asa_grade:
+          type: string
+          enum:
+            - I
+            - II
+            - III
+            - IV
+            - V
+            - VI
+            - ""
+          description: ASA grade signed off by the clinician (may equal or differ from computed).
+        asa_emergency_suffix:
+          type: string
+          enum:
+            - E
+            - ""
+          description: "Emergency suffix: E if the procedure is emergency, empty otherwise."
+        override_reason:
+          type: string
+          maxLength: 500
+          description: Reason the clinician set final differently from computed (mandatory when they differ).
+        mallampati_class:
+          type: string
+          enum:
+            - I
+            - II
+            - III
+            - IV
+            - ""
+          description: Mallampati airway class as per step 4.
+        rcri_score:
+          type: [integer, 'null']
+          format: int32
+          description: Revised Cardiac Risk Index score (0-6).
+        stopbang_score:
+          type: [integer, 'null']
+          format: int32
+          description: STOP-BANG score (0-8).
+        frailty_scale:
+          type: [integer, 'null']
+          format: int32
+          description: Clinical Frailty Scale score (1-9).
+        composite_risk:
+          type: string
+          enum:
+            - low
+            - moderate
+            - high
+            - critical
+            - ""
+          description: "Composite perioperative risk: low, moderate, high, critical."
+        recommendation:
+          type: string
+          enum:
+            - proceed
+            - optimise-first
+            - mdt-review
+            - cancel
+            - ""
+          description: "Overall recommendation: proceed, optimise-first, mdt-review, cancel."
+        clinician_notes:
+          type: string
+          description: Free-text clinician summary notes.
+        signed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp of clinician electronic signature.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.

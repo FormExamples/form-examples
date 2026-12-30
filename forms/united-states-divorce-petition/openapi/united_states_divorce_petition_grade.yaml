@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedStatesDivorcePetitionGrade"
+              $ref: "#/components/schemas/UnitedStatesDivorcePetitionGradeCreate"
       responses:
         "200":
           description: The newly created UnitedStatesDivorcePetitionGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedStatesDivorcePetitionGrade"
+              $ref: "#/components/schemas/UnitedStatesDivorcePetitionGradePatch"
       responses:
         "200":
           description: The updated UnitedStatesDivorcePetitionGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedStatesDivorcePetitionGrade"
+              $ref: "#/components/schemas/UnitedStatesDivorcePetitionGradeCreate"
       responses:
         "200":
           description: The updated UnitedStatesDivorcePetitionGrade
@@ -354,3 +354,87 @@ components:
         - state_rule_known
         - graded_at
       description: "Computed readiness classification for a divorce petition: ready-to-file, incomplete, or not-yet-eligible, the property regime, and the earliest permitted decree date."
+    UnitedStatesDivorcePetitionGradeCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedStatesDivorcePetitionGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        united_states_divorce_petition_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent petition (unique, 1:1).
+        readiness_class:
+          type: string
+          enum:
+            - ready-to-file
+            - incomplete
+            - not-yet-eligible
+            - ""
+          description: "Readiness class: ready-to-file, incomplete, or not-yet-eligible (not-yet-eligible takes precedence)."
+        property_regime:
+          type: string
+          enum:
+            - community
+            - equitable
+            - unknown
+            - ""
+          description: "Property-division regime of the filing state: community, equitable, or unknown."
+        earliest_decree_date:
+          type: [string, 'null']
+          format: date
+          description: Earliest date a decree may be entered under the filing state waiting period; null when it cannot be computed.
+        state_rule_known:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the filing state is in the engine rule table (yes/no); unknown states use the default rule.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.
+      required:
+        - united_states_divorce_petition_id
+        - readiness_class
+        - property_regime
+        - state_rule_known
+        - graded_at
+    UnitedStatesDivorcePetitionGradePatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedStatesDivorcePetitionGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        united_states_divorce_petition_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent petition (unique, 1:1).
+        readiness_class:
+          type: string
+          enum:
+            - ready-to-file
+            - incomplete
+            - not-yet-eligible
+            - ""
+          description: "Readiness class: ready-to-file, incomplete, or not-yet-eligible (not-yet-eligible takes precedence)."
+        property_regime:
+          type: string
+          enum:
+            - community
+            - equitable
+            - unknown
+            - ""
+          description: "Property-division regime of the filing state: community, equitable, or unknown."
+        earliest_decree_date:
+          type: [string, 'null']
+          format: date
+          description: Earliest date a decree may be entered under the filing state waiting period; null when it cannot be computed.
+        state_rule_known:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the filing state is in the engine rule table (yes/no); unknown states use the default rule.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.

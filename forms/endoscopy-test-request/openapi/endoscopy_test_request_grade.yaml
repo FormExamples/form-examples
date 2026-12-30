@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/EndoscopyTestRequestGrade"
+              $ref: "#/components/schemas/EndoscopyTestRequestGradeCreate"
       responses:
         "200":
           description: The newly created EndoscopyTestRequestGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/EndoscopyTestRequestGrade"
+              $ref: "#/components/schemas/EndoscopyTestRequestGradePatch"
       responses:
         "200":
           description: The updated EndoscopyTestRequestGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/EndoscopyTestRequestGrade"
+              $ref: "#/components/schemas/EndoscopyTestRequestGradeCreate"
       responses:
         "200":
           description: The updated EndoscopyTestRequestGrade
@@ -405,3 +405,183 @@ components:
         - clinician_notes
         - graded_at
       description: "Computed four-axis grading result: appropriateness (ACR / ASGE-AUC / EPAGE 1-9), cancer-pathway urgency / triage tier, request completeness, and pre-procedure bleeding / mortality risk."
+    EndoscopyTestRequestGradeCreate:
+      type: object
+      description: Writable fields to create or replace a EndoscopyTestRequestGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        endoscopy_test_request_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent request (unique, 1:1).
+        appropriateness_score:
+          type: [integer, 'null']
+          format: int32
+          description: Appropriateness score (1-9), ACR / ASGE-AUC / EPAGE style.
+        appropriateness_band:
+          type: string
+          enum:
+            - usually-appropriate
+            - may-be-appropriate
+            - usually-not-appropriate
+            - ""
+          description: "Appropriateness band: usually-appropriate (7-9), may-be-appropriate (4-6), usually-not-appropriate (1-3)."
+        triage_tier:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - two-week-wait
+            - emergency
+            - ""
+          description: "Assigned triage tier: routine, urgent, two-week-wait, emergency."
+        target_timeframe:
+          type: string
+          maxLength: 50
+          description: "Target timeframe for the procedure implied by the triage tier (e.g. \"<= 14 days (2WW)\")."
+        two_week_wait_eligible:
+          type: boolean
+          description: Whether the request meets NICE NG12 / DG56 suspected-cancer two-week-wait criteria.
+        two_week_wait_rationale:
+          type: string
+          maxLength: 500
+          description: Rationale explaining the two-week-wait eligibility decision.
+        completeness_percent:
+          type: [integer, 'null']
+          format: int32
+          description: Request completeness as a percentage of mandatory fields (0-100).
+        bleeding_points:
+          type: [integer, 'null']
+          format: int32
+          description: Local bleeding points from haemoglobin, GI bleeding, anaemia, and cardiac or renal disease (0-13). Not the Glasgow-Blatchford score.
+        comorbidity_points:
+          type: [integer, 'null']
+          format: int32
+          description: Local comorbidity points from the age flag, GI bleeding, cardiac or renal disease, and ASA grade (0-9). Not the Rockall score.
+        risk_band:
+          type: string
+          enum:
+            - low
+            - moderate
+            - high
+            - ""
+          description: "Pre-procedure risk band: low, moderate, high."
+        anticoagulant_action:
+          type: string
+          maxLength: 500
+          description: Recommended anticoagulant / antiplatelet management action per BSG / ESGE bleeding-risk stratification.
+        recommendation:
+          type: string
+          enum:
+            - accept
+            - query-referrer
+            - redirect
+            - reject
+            - ""
+          description: "Vetting recommendation: accept, query-referrer, redirect, reject."
+        clinician_notes:
+          type: string
+          description: Free-text vetting notes.
+        signed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp of vetting clinician electronic signature.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
+      required:
+        - endoscopy_test_request_id
+        - appropriateness_band
+        - triage_tier
+        - target_timeframe
+        - two_week_wait_eligible
+        - two_week_wait_rationale
+        - risk_band
+        - anticoagulant_action
+        - recommendation
+        - clinician_notes
+        - graded_at
+    EndoscopyTestRequestGradePatch:
+      type: object
+      description: Partial merge-patch fields for a EndoscopyTestRequestGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        endoscopy_test_request_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent request (unique, 1:1).
+        appropriateness_score:
+          type: [integer, 'null']
+          format: int32
+          description: Appropriateness score (1-9), ACR / ASGE-AUC / EPAGE style.
+        appropriateness_band:
+          type: string
+          enum:
+            - usually-appropriate
+            - may-be-appropriate
+            - usually-not-appropriate
+            - ""
+          description: "Appropriateness band: usually-appropriate (7-9), may-be-appropriate (4-6), usually-not-appropriate (1-3)."
+        triage_tier:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - two-week-wait
+            - emergency
+            - ""
+          description: "Assigned triage tier: routine, urgent, two-week-wait, emergency."
+        target_timeframe:
+          type: string
+          maxLength: 50
+          description: "Target timeframe for the procedure implied by the triage tier (e.g. \"<= 14 days (2WW)\")."
+        two_week_wait_eligible:
+          type: boolean
+          description: Whether the request meets NICE NG12 / DG56 suspected-cancer two-week-wait criteria.
+        two_week_wait_rationale:
+          type: string
+          maxLength: 500
+          description: Rationale explaining the two-week-wait eligibility decision.
+        completeness_percent:
+          type: [integer, 'null']
+          format: int32
+          description: Request completeness as a percentage of mandatory fields (0-100).
+        bleeding_points:
+          type: [integer, 'null']
+          format: int32
+          description: Local bleeding points from haemoglobin, GI bleeding, anaemia, and cardiac or renal disease (0-13). Not the Glasgow-Blatchford score.
+        comorbidity_points:
+          type: [integer, 'null']
+          format: int32
+          description: Local comorbidity points from the age flag, GI bleeding, cardiac or renal disease, and ASA grade (0-9). Not the Rockall score.
+        risk_band:
+          type: string
+          enum:
+            - low
+            - moderate
+            - high
+            - ""
+          description: "Pre-procedure risk band: low, moderate, high."
+        anticoagulant_action:
+          type: string
+          maxLength: 500
+          description: Recommended anticoagulant / antiplatelet management action per BSG / ESGE bleeding-risk stratification.
+        recommendation:
+          type: string
+          enum:
+            - accept
+            - query-referrer
+            - redirect
+            - reject
+            - ""
+          description: "Vetting recommendation: accept, query-referrer, redirect, reject."
+        clinician_notes:
+          type: string
+          description: Free-text vetting notes.
+        signed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp of vetting clinician electronic signature.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.

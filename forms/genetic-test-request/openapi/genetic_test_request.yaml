@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/GeneticTestRequest"
+              $ref: "#/components/schemas/GeneticTestRequestCreate"
       responses:
         "200":
           description: The newly created GeneticTestRequest
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/GeneticTestRequest"
+              $ref: "#/components/schemas/GeneticTestRequestPatch"
       responses:
         "200":
           description: The updated GeneticTestRequest
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/GeneticTestRequest"
+              $ref: "#/components/schemas/GeneticTestRequestCreate"
       responses:
         "200":
           description: The updated GeneticTestRequest
@@ -457,3 +457,279 @@ components:
         - requester_contact
         - notes
       description: Clinical genetics / genomic test request (referral). Captures the requested test type, the clinical indication and question, clinical details, family history, consent and pre-test counselling status, specimen type, and triage urgency. Aligned with the NHS National Genomic Test Directory eligibility criteria.
+    GeneticTestRequestCreate:
+      type: object
+      description: Writable fields to create or replace a GeneticTestRequest (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - vetted
+            - accepted
+            - rejected
+            - ""
+          description: "Request lifecycle status: draft, submitted, vetted, accepted, rejected."
+        site_name:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+            - outpatient
+            - inpatient
+            - community
+            - emergency
+            - ""
+          description: "Care setting: outpatient, inpatient, community, emergency."
+        referral_date:
+          type: [string, 'null']
+          format: date
+          description: Date the referral was made.
+        requested_by_date:
+          type: [string, 'null']
+          format: date
+          description: Date by which the test result is requested.
+        test_type:
+          type: string
+          enum:
+            - diagnostic-single-gene
+            - gene-panel
+            - whole-exome
+            - whole-genome
+            - chromosomal-microarray
+            - karyotype
+            - predictive-presymptomatic
+            - carrier-testing
+            - pharmacogenomic
+            - prenatal
+            - other
+            - ""
+          description: "Requested genomic test type: diagnostic-single-gene, gene-panel, whole-exome, whole-genome, chromosomal-microarray, karyotype, predictive-presymptomatic, carrier-testing, pharmacogenomic, prenatal, other."
+        primary_indication:
+          type: string
+          enum:
+            - suspected-genetic-disorder
+            - familial-cancer
+            - developmental-delay
+            - congenital-anomaly
+            - cardiomyopathy-arrhythmia
+            - neuromuscular
+            - predictive-family-history
+            - carrier-screening
+            - prenatal-diagnosis
+            - pharmacogenomics
+            - other
+            - ""
+          description: Primary clinical indication, mapped to a National Genomic Test Directory clinical indication for appropriateness scoring.
+        clinical_question:
+          type: string
+          maxLength: 1000
+          description: Specific clinical question the test should answer (highest-value field).
+        clinical_details:
+          type: string
+          maxLength: 2000
+          description: Relevant clinical details, phenotype (HPO terms), and examination findings.
+        family_history:
+          type: string
+          maxLength: 2000
+          description: Relevant family history, pedigree summary, and inheritance pattern.
+        suspected_condition:
+          type: string
+          maxLength: 255
+          description: Suspected condition or gene of interest, if known.
+        consent_obtained:
+          type: boolean
+          description: Whether informed consent for genomic testing (Record of Discussion) has been obtained.
+        genetic_counselling_offered:
+          type: boolean
+          description: Whether pre-test genetic counselling has been offered or provided (mandatory for predictive / presymptomatic testing).
+        affected_relative_tested:
+          type: boolean
+          description: Whether an affected relative has already been tested and a familial variant is known.
+        specimen_type:
+          type: string
+          enum:
+            - blood
+            - saliva
+            - tissue
+            - prenatal
+            - ""
+          description: "Specimen type: blood, saliva, tissue, prenatal."
+        urgency:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - ""
+          description: "Requested triage urgency: routine, urgent."
+        supervising_consultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requester_contact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.
+      required:
+        - patient_id
+        - clinician_id
+        - status
+        - site_name
+        - setting
+        - test_type
+        - primary_indication
+        - clinical_question
+        - clinical_details
+        - family_history
+        - suspected_condition
+        - consent_obtained
+        - genetic_counselling_offered
+        - affected_relative_tested
+        - specimen_type
+        - urgency
+        - supervising_consultant
+        - requester_contact
+        - notes
+    GeneticTestRequestPatch:
+      type: object
+      description: Partial merge-patch fields for a GeneticTestRequest (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - vetted
+            - accepted
+            - rejected
+            - ""
+          description: "Request lifecycle status: draft, submitted, vetted, accepted, rejected."
+        site_name:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+            - outpatient
+            - inpatient
+            - community
+            - emergency
+            - ""
+          description: "Care setting: outpatient, inpatient, community, emergency."
+        referral_date:
+          type: [string, 'null']
+          format: date
+          description: Date the referral was made.
+        requested_by_date:
+          type: [string, 'null']
+          format: date
+          description: Date by which the test result is requested.
+        test_type:
+          type: string
+          enum:
+            - diagnostic-single-gene
+            - gene-panel
+            - whole-exome
+            - whole-genome
+            - chromosomal-microarray
+            - karyotype
+            - predictive-presymptomatic
+            - carrier-testing
+            - pharmacogenomic
+            - prenatal
+            - other
+            - ""
+          description: "Requested genomic test type: diagnostic-single-gene, gene-panel, whole-exome, whole-genome, chromosomal-microarray, karyotype, predictive-presymptomatic, carrier-testing, pharmacogenomic, prenatal, other."
+        primary_indication:
+          type: string
+          enum:
+            - suspected-genetic-disorder
+            - familial-cancer
+            - developmental-delay
+            - congenital-anomaly
+            - cardiomyopathy-arrhythmia
+            - neuromuscular
+            - predictive-family-history
+            - carrier-screening
+            - prenatal-diagnosis
+            - pharmacogenomics
+            - other
+            - ""
+          description: Primary clinical indication, mapped to a National Genomic Test Directory clinical indication for appropriateness scoring.
+        clinical_question:
+          type: string
+          maxLength: 1000
+          description: Specific clinical question the test should answer (highest-value field).
+        clinical_details:
+          type: string
+          maxLength: 2000
+          description: Relevant clinical details, phenotype (HPO terms), and examination findings.
+        family_history:
+          type: string
+          maxLength: 2000
+          description: Relevant family history, pedigree summary, and inheritance pattern.
+        suspected_condition:
+          type: string
+          maxLength: 255
+          description: Suspected condition or gene of interest, if known.
+        consent_obtained:
+          type: boolean
+          description: Whether informed consent for genomic testing (Record of Discussion) has been obtained.
+        genetic_counselling_offered:
+          type: boolean
+          description: Whether pre-test genetic counselling has been offered or provided (mandatory for predictive / presymptomatic testing).
+        affected_relative_tested:
+          type: boolean
+          description: Whether an affected relative has already been tested and a familial variant is known.
+        specimen_type:
+          type: string
+          enum:
+            - blood
+            - saliva
+            - tissue
+            - prenatal
+            - ""
+          description: "Specimen type: blood, saliva, tissue, prenatal."
+        urgency:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - ""
+          description: "Requested triage urgency: routine, urgent."
+        supervising_consultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requester_contact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.

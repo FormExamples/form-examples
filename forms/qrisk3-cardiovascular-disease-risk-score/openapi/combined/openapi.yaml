@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -352,7 +352,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -436,7 +436,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -483,7 +483,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -610,7 +610,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Qrisk3CardiovascularDiseaseRiskScoreGradeFlag'
+              $ref: '#/components/schemas/Qrisk3CardiovascularDiseaseRiskScoreGradeFlagCreate'
       responses:
         '200':
           description: The newly created Qrisk3CardiovascularDiseaseRiskScoreGradeFlag
@@ -694,7 +694,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Qrisk3CardiovascularDiseaseRiskScoreGradeFlag'
+              $ref: '#/components/schemas/Qrisk3CardiovascularDiseaseRiskScoreGradeFlagPatch'
       responses:
         '200':
           description: The updated Qrisk3CardiovascularDiseaseRiskScoreGradeFlag
@@ -741,7 +741,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Qrisk3CardiovascularDiseaseRiskScoreGradeFlag'
+              $ref: '#/components/schemas/Qrisk3CardiovascularDiseaseRiskScoreGradeFlagCreate'
       responses:
         '200':
           description: The updated Qrisk3CardiovascularDiseaseRiskScoreGradeFlag
@@ -868,7 +868,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Qrisk3CardiovascularDiseaseRiskScoreGradeRule'
+              $ref: '#/components/schemas/Qrisk3CardiovascularDiseaseRiskScoreGradeRuleCreate'
       responses:
         '200':
           description: The newly created Qrisk3CardiovascularDiseaseRiskScoreGradeRule
@@ -952,7 +952,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Qrisk3CardiovascularDiseaseRiskScoreGradeRule'
+              $ref: '#/components/schemas/Qrisk3CardiovascularDiseaseRiskScoreGradeRulePatch'
       responses:
         '200':
           description: The updated Qrisk3CardiovascularDiseaseRiskScoreGradeRule
@@ -999,7 +999,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Qrisk3CardiovascularDiseaseRiskScoreGradeRule'
+              $ref: '#/components/schemas/Qrisk3CardiovascularDiseaseRiskScoreGradeRuleCreate'
       responses:
         '200':
           description: The updated Qrisk3CardiovascularDiseaseRiskScoreGradeRule
@@ -1126,7 +1126,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Qrisk3CardiovascularDiseaseRiskScoreGrade'
+              $ref: '#/components/schemas/Qrisk3CardiovascularDiseaseRiskScoreGradeCreate'
       responses:
         '200':
           description: The newly created Qrisk3CardiovascularDiseaseRiskScoreGrade
@@ -1210,7 +1210,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Qrisk3CardiovascularDiseaseRiskScoreGrade'
+              $ref: '#/components/schemas/Qrisk3CardiovascularDiseaseRiskScoreGradePatch'
       responses:
         '200':
           description: The updated Qrisk3CardiovascularDiseaseRiskScoreGrade
@@ -1257,7 +1257,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Qrisk3CardiovascularDiseaseRiskScoreGrade'
+              $ref: '#/components/schemas/Qrisk3CardiovascularDiseaseRiskScoreGradeCreate'
       responses:
         '200':
           description: The updated Qrisk3CardiovascularDiseaseRiskScoreGrade
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Qrisk3CardiovascularDiseaseRiskScore'
+              $ref: '#/components/schemas/Qrisk3CardiovascularDiseaseRiskScoreCreate'
       responses:
         '200':
           description: The newly created Qrisk3CardiovascularDiseaseRiskScore
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Qrisk3CardiovascularDiseaseRiskScore'
+              $ref: '#/components/schemas/Qrisk3CardiovascularDiseaseRiskScorePatch'
       responses:
         '200':
           description: The updated Qrisk3CardiovascularDiseaseRiskScore
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Qrisk3CardiovascularDiseaseRiskScore'
+              $ref: '#/components/schemas/Qrisk3CardiovascularDiseaseRiskScoreCreate'
       responses:
         '200':
           description: The updated Qrisk3CardiovascularDiseaseRiskScore
@@ -1653,6 +1653,123 @@ components:
       - registrationBody
       - registrationNumber
       description: Clinician identifying information for the assessing clinician.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Clinician full name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - gp
+          - nurse
+          - pharmacist
+          - other
+          - ''
+          description: 'Primary clinical role: gp, nurse, pharmacist, or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Clinician full name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - gp
+          - nurse
+          - pharmacist
+          - other
+          - ''
+          description: 'Primary clinical role: gp, nurse, pharmacist, or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
     Patient:
       type: object
       properties:
@@ -1752,6 +1869,173 @@ components:
       - sex
       - allergiesSummary
       description: Patient demographic information used by the QRISK3 assessment record.
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
+      required:
+      - name
+      - birthDate
+      - sex
+      - allergiesSummary
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
     Problem:
       type: object
       description: RFC 9457 problem details
@@ -2049,6 +2333,259 @@ components:
       description: 'Main QRISK3 assessment record: assessment context, patient identification, eligibility
         flags, and every QRISK3 model input (demographics, lifestyle, cardiometabolic measurements, comorbidity
         history, and medication).'
+    Qrisk3CardiovascularDiseaseRiskScoreCreate:
+      type: object
+      description: Writable fields to create or replace a Qrisk3CardiovascularDiseaseRiskScore (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being assessed (delete restricted).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the assessing clinician (optional; delete restricted).
+        clinicianName:
+          type: string
+          maxLength: 255
+          description: Name of the assessing clinician as recorded on the assessment.
+        clinicianRole:
+          type: string
+          enum:
+          - gp
+          - nurse
+          - pharmacist
+          - other
+          - ''
+          description: 'Role of the assessing clinician: gp, nurse, pharmacist, or other.'
+        assessedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the assessment was performed.
+        careSetting:
+          type: string
+          enum:
+          - general-practice
+          - pharmacy
+          - nhs-health-check
+          - other
+          - ''
+          description: 'Care setting: general-practice, pharmacy, nhs-health-check, or other.'
+        patientIdentifier:
+          type: string
+          maxLength: 100
+          description: Local patient identifier as recorded on the assessment.
+        age:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Age in years; QRISK3 is valid for ages 25-84.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - ''
+          description: 'Sex selecting the sex-specific QRISK3 model: female or male.'
+        ethnicity:
+          type: string
+          enum:
+          - white-or-not-stated
+          - indian
+          - pakistani
+          - bangladeshi
+          - other-asian
+          - black-caribbean
+          - black-african
+          - chinese
+          - other
+          - ''
+          description: 'Nine-category QRISK3 ethnicity: white-or-not-stated, indian, pakistani, bangladeshi,
+            other-asian, black-caribbean, black-african, chinese, or other.'
+        townsendScore:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Townsend deprivation score derived from postcode; optional (defaults to the cohort
+            mean when null).
+        postcode:
+          type: string
+          maxLength: 10
+          description: Postcode used to look up the Townsend deprivation score.
+        smokingStatus:
+          type: string
+          enum:
+          - non
+          - ex
+          - light
+          - moderate
+          - heavy
+          - ''
+          description: 'Smoking status: non, ex, light, moderate, or heavy.'
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2; may be derived from height and weight.
+        diabetesStatus:
+          type: string
+          enum:
+          - none
+          - type1
+          - type2
+          - ''
+          description: 'Diabetes status: none, type1, or type2.'
+        cholesterolHdlRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Total-cholesterol to HDL-cholesterol ratio.
+        systolicBloodPressure:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Mean systolic blood pressure in mmHg.
+        systolicBloodPressureSd:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Standard deviation of at least two systolic blood pressure readings (visit-to-visit
+            variability), mmHg.
+        onBloodPressureTreatment:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient is on antihypertensive treatment.
+        familyHistoryChd:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: First-degree relative with coronary heart disease before age 60.
+        atrialFibrillation:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has atrial fibrillation.
+        chronicKidneyDiseaseStage:
+          type: string
+          enum:
+          - none
+          - stage3
+          - stage4
+          - stage5
+          - ''
+          description: 'Chronic kidney disease stage: none, stage3, stage4, or stage5.'
+        migraine:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has migraine.
+        rheumatoidArthritis:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has rheumatoid arthritis.
+        systemicLupusErythematosus:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has systemic lupus erythematosus (SLE).
+        severeMentalIllness:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has a severe mental illness.
+        erectileDysfunction:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has erectile dysfunction (men only; ignored for the female
+            model).
+        onAtypicalAntipsychotics:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient is on atypical antipsychotic medication.
+        onCorticosteroids:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient is on regular oral corticosteroids.
+        hasEstablishedCvd:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Eligibility flag (not a model input): established cardiovascular disease makes
+            QRISK3 inappropriate.'
+        hasFamilialHypercholesterolaemia:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Eligibility flag (not a model input): familial hypercholesterolaemia makes QRISK3
+            inappropriate.'
+        clinicalNote:
+          type: string
+          description: Free-text clinical note recorded with the assessment.
+      required:
+      - patientId
+      - clinicianName
+      - clinicianRole
+      - careSetting
+      - patientIdentifier
+      - sex
+      - ethnicity
+      - postcode
+      - smokingStatus
+      - diabetesStatus
+      - onBloodPressureTreatment
+      - familyHistoryChd
+      - atrialFibrillation
+      - chronicKidneyDiseaseStage
+      - migraine
+      - rheumatoidArthritis
+      - systemicLupusErythematosus
+      - severeMentalIllness
+      - erectileDysfunction
+      - onAtypicalAntipsychotics
+      - onCorticosteroids
+      - hasEstablishedCvd
+      - hasFamilialHypercholesterolaemia
+      - clinicalNote
     Qrisk3CardiovascularDiseaseRiskScoreGrade:
       type: object
       properties:
@@ -2107,6 +2644,50 @@ components:
       - gradedAt
       description: 'Computed QRISK3 grading result: the linear predictor, the 10-year CVD risk percentage,
         the derived risk band, and the estimated heart age.'
+    Qrisk3CardiovascularDiseaseRiskScoreGradeCreate:
+      type: object
+      description: Writable fields to create or replace a Qrisk3CardiovascularDiseaseRiskScoreGrade (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        qrisk3CardiovascularDiseaseRiskScoreId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        tenYearRiskPercent:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Ten-year cardiovascular disease risk percentage (0.0-99.9, one decimal place).
+        riskBand:
+          type: string
+          enum:
+          - low
+          - raised
+          - high
+          - ''
+          description: 'Derived risk band: low (< 10%), raised (>= 10%), or high (>= 20%).'
+        heartAge:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Estimated heart age in years for the same risk with modifiable factors optimal
+            (null when not computable).
+        linearPredictor:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Linear predictor from the sex-specific Cox proportional-hazards model.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+      required:
+      - qrisk3CardiovascularDiseaseRiskScoreId
+      - riskBand
+      - gradedAt
     Qrisk3CardiovascularDiseaseRiskScoreGradeFlag:
       type: object
       properties:
@@ -2172,6 +2753,141 @@ components:
       - suggestedAction
       description: Red-flag issues that fire independently of the numeric risk result, with priority and
         a suggested action for the clinical team.
+    Qrisk3CardiovascularDiseaseRiskScoreGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a Qrisk3CardiovascularDiseaseRiskScoreGradeFlag
+        (server-managed id, created_at, and updated_at omitted).
+      properties:
+        qrisk3CardiovascularDiseaseRiskScoreGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-STATIN-RECOMMENDED-001).
+        category:
+          type: string
+          enum:
+          - statin-recommended
+          - severe-risk
+          - not-eligible
+          - missing-cholesterol
+          - incomplete
+          - severe-hypertension
+          - incomplete-assessment
+          - other
+          - ''
+          description: 'Flag category: statin-recommended, severe-risk, not-eligible, missing-cholesterol,
+            incomplete, severe-hypertension, incomplete-assessment, or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "offer atorvastatin 20 mg plus lifestyle advice
+            after informed discussion").
+      required:
+      - qrisk3CardiovascularDiseaseRiskScoreGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    Qrisk3CardiovascularDiseaseRiskScoreGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a Qrisk3CardiovascularDiseaseRiskScoreGradeFlag (omitted
+        fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        qrisk3CardiovascularDiseaseRiskScoreGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-STATIN-RECOMMENDED-001).
+        category:
+          type: string
+          enum:
+          - statin-recommended
+          - severe-risk
+          - not-eligible
+          - missing-cholesterol
+          - incomplete
+          - severe-hypertension
+          - incomplete-assessment
+          - other
+          - ''
+          description: 'Flag category: statin-recommended, severe-risk, not-eligible, missing-cholesterol,
+            incomplete, severe-hypertension, incomplete-assessment, or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "offer atorvastatin 20 mg plus lifestyle advice
+            after informed discussion").
+    Qrisk3CardiovascularDiseaseRiskScoreGradePatch:
+      type: object
+      description: Partial merge-patch fields for a Qrisk3CardiovascularDiseaseRiskScoreGrade (omitted
+        fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        qrisk3CardiovascularDiseaseRiskScoreId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        tenYearRiskPercent:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Ten-year cardiovascular disease risk percentage (0.0-99.9, one decimal place).
+        riskBand:
+          type: string
+          enum:
+          - low
+          - raised
+          - high
+          - ''
+          description: 'Derived risk band: low (< 10%), raised (>= 10%), or high (>= 20%).'
+        heartAge:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Estimated heart age in years for the same risk with modifiable factors optimal
+            (null when not computable).
+        linearPredictor:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Linear predictor from the sex-specific Cox proportional-hazards model.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
     Qrisk3CardiovascularDiseaseRiskScoreGradeRule:
       type: object
       properties:
@@ -2246,3 +2962,345 @@ components:
       - description
       description: 'Audit trail of every model term that contributed during QRISK3 computation: component,
         transformed contribution to the linear predictor, category, and description.'
+    Qrisk3CardiovascularDiseaseRiskScoreGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a Qrisk3CardiovascularDiseaseRiskScoreGradeRule
+        (server-managed id, created_at, and updated_at omitted).
+      properties:
+        qrisk3CardiovascularDiseaseRiskScoreGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-SMOKING-HEAVY-01).
+        component:
+          type: string
+          enum:
+          - age
+          - ethnicity
+          - deprivation
+          - smoking
+          - body-mass-index
+          - diabetes
+          - cholesterol-ratio
+          - systolic-bp
+          - bp-variability
+          - bp-treatment
+          - family-history
+          - atrial-fibrillation
+          - chronic-kidney-disease
+          - migraine
+          - rheumatoid-arthritis
+          - systemic-lupus-erythematosus
+          - severe-mental-illness
+          - erectile-dysfunction
+          - atypical-antipsychotics
+          - corticosteroids
+          - age-interaction
+          - baseline
+          description: Model component the term belongs to (see CHECK constraint for enumeration).
+        contribution:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Transformed value multiplied by its fitted coefficient, contributed to the linear
+            predictor.
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. continuous-term, categorical-term, interaction-term).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of how the component contributed.
+      required:
+      - qrisk3CardiovascularDiseaseRiskScoreGradeId
+      - ruleId
+      - component
+      - category
+      - description
+    Qrisk3CardiovascularDiseaseRiskScoreGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a Qrisk3CardiovascularDiseaseRiskScoreGradeRule (omitted
+        fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        qrisk3CardiovascularDiseaseRiskScoreGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-SMOKING-HEAVY-01).
+        component:
+          type: string
+          enum:
+          - age
+          - ethnicity
+          - deprivation
+          - smoking
+          - body-mass-index
+          - diabetes
+          - cholesterol-ratio
+          - systolic-bp
+          - bp-variability
+          - bp-treatment
+          - family-history
+          - atrial-fibrillation
+          - chronic-kidney-disease
+          - migraine
+          - rheumatoid-arthritis
+          - systemic-lupus-erythematosus
+          - severe-mental-illness
+          - erectile-dysfunction
+          - atypical-antipsychotics
+          - corticosteroids
+          - age-interaction
+          - baseline
+          description: Model component the term belongs to (see CHECK constraint for enumeration).
+        contribution:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Transformed value multiplied by its fitted coefficient, contributed to the linear
+            predictor.
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. continuous-term, categorical-term, interaction-term).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of how the component contributed.
+    Qrisk3CardiovascularDiseaseRiskScorePatch:
+      type: object
+      description: Partial merge-patch fields for a Qrisk3CardiovascularDiseaseRiskScore (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being assessed (delete restricted).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the assessing clinician (optional; delete restricted).
+        clinicianName:
+          type: string
+          maxLength: 255
+          description: Name of the assessing clinician as recorded on the assessment.
+        clinicianRole:
+          type: string
+          enum:
+          - gp
+          - nurse
+          - pharmacist
+          - other
+          - ''
+          description: 'Role of the assessing clinician: gp, nurse, pharmacist, or other.'
+        assessedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the assessment was performed.
+        careSetting:
+          type: string
+          enum:
+          - general-practice
+          - pharmacy
+          - nhs-health-check
+          - other
+          - ''
+          description: 'Care setting: general-practice, pharmacy, nhs-health-check, or other.'
+        patientIdentifier:
+          type: string
+          maxLength: 100
+          description: Local patient identifier as recorded on the assessment.
+        age:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Age in years; QRISK3 is valid for ages 25-84.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - ''
+          description: 'Sex selecting the sex-specific QRISK3 model: female or male.'
+        ethnicity:
+          type: string
+          enum:
+          - white-or-not-stated
+          - indian
+          - pakistani
+          - bangladeshi
+          - other-asian
+          - black-caribbean
+          - black-african
+          - chinese
+          - other
+          - ''
+          description: 'Nine-category QRISK3 ethnicity: white-or-not-stated, indian, pakistani, bangladeshi,
+            other-asian, black-caribbean, black-african, chinese, or other.'
+        townsendScore:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Townsend deprivation score derived from postcode; optional (defaults to the cohort
+            mean when null).
+        postcode:
+          type: string
+          maxLength: 10
+          description: Postcode used to look up the Townsend deprivation score.
+        smokingStatus:
+          type: string
+          enum:
+          - non
+          - ex
+          - light
+          - moderate
+          - heavy
+          - ''
+          description: 'Smoking status: non, ex, light, moderate, or heavy.'
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2; may be derived from height and weight.
+        diabetesStatus:
+          type: string
+          enum:
+          - none
+          - type1
+          - type2
+          - ''
+          description: 'Diabetes status: none, type1, or type2.'
+        cholesterolHdlRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Total-cholesterol to HDL-cholesterol ratio.
+        systolicBloodPressure:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Mean systolic blood pressure in mmHg.
+        systolicBloodPressureSd:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Standard deviation of at least two systolic blood pressure readings (visit-to-visit
+            variability), mmHg.
+        onBloodPressureTreatment:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient is on antihypertensive treatment.
+        familyHistoryChd:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: First-degree relative with coronary heart disease before age 60.
+        atrialFibrillation:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has atrial fibrillation.
+        chronicKidneyDiseaseStage:
+          type: string
+          enum:
+          - none
+          - stage3
+          - stage4
+          - stage5
+          - ''
+          description: 'Chronic kidney disease stage: none, stage3, stage4, or stage5.'
+        migraine:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has migraine.
+        rheumatoidArthritis:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has rheumatoid arthritis.
+        systemicLupusErythematosus:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has systemic lupus erythematosus (SLE).
+        severeMentalIllness:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has a severe mental illness.
+        erectileDysfunction:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has erectile dysfunction (men only; ignored for the female
+            model).
+        onAtypicalAntipsychotics:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient is on atypical antipsychotic medication.
+        onCorticosteroids:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient is on regular oral corticosteroids.
+        hasEstablishedCvd:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Eligibility flag (not a model input): established cardiovascular disease makes
+            QRISK3 inappropriate.'
+        hasFamilialHypercholesterolaemia:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Eligibility flag (not a model input): familial hypercholesterolaemia makes QRISK3
+            inappropriate.'
+        clinicalNote:
+          type: string
+          description: Free-text clinical note recorded with the assessment.

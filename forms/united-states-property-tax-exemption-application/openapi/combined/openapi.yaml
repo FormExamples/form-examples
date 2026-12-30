@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Applicant'
+              $ref: '#/components/schemas/ApplicantCreate'
       responses:
         '200':
           description: The newly created Applicant
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Applicant'
+              $ref: '#/components/schemas/ApplicantPatch'
       responses:
         '200':
           description: The updated Applicant
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Applicant'
+              $ref: '#/components/schemas/ApplicantCreate'
       responses:
         '200':
           description: The updated Applicant
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Assessor'
+              $ref: '#/components/schemas/AssessorCreate'
       responses:
         '200':
           description: The newly created Assessor
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Assessor'
+              $ref: '#/components/schemas/AssessorPatch'
       responses:
         '200':
           description: The updated Assessor
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Assessor'
+              $ref: '#/components/schemas/AssessorCreate'
       responses:
         '200':
           description: The updated Assessor
@@ -610,7 +610,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PropertyTaxExemptionApplicationGradeFlag'
+              $ref: '#/components/schemas/PropertyTaxExemptionApplicationGradeFlagCreate'
       responses:
         '200':
           description: The newly created PropertyTaxExemptionApplicationGradeFlag
@@ -694,7 +694,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PropertyTaxExemptionApplicationGradeFlag'
+              $ref: '#/components/schemas/PropertyTaxExemptionApplicationGradeFlagPatch'
       responses:
         '200':
           description: The updated PropertyTaxExemptionApplicationGradeFlag
@@ -741,7 +741,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PropertyTaxExemptionApplicationGradeFlag'
+              $ref: '#/components/schemas/PropertyTaxExemptionApplicationGradeFlagCreate'
       responses:
         '200':
           description: The updated PropertyTaxExemptionApplicationGradeFlag
@@ -868,7 +868,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PropertyTaxExemptionApplicationGradeRule'
+              $ref: '#/components/schemas/PropertyTaxExemptionApplicationGradeRuleCreate'
       responses:
         '200':
           description: The newly created PropertyTaxExemptionApplicationGradeRule
@@ -952,7 +952,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PropertyTaxExemptionApplicationGradeRule'
+              $ref: '#/components/schemas/PropertyTaxExemptionApplicationGradeRulePatch'
       responses:
         '200':
           description: The updated PropertyTaxExemptionApplicationGradeRule
@@ -999,7 +999,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PropertyTaxExemptionApplicationGradeRule'
+              $ref: '#/components/schemas/PropertyTaxExemptionApplicationGradeRuleCreate'
       responses:
         '200':
           description: The updated PropertyTaxExemptionApplicationGradeRule
@@ -1126,7 +1126,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PropertyTaxExemptionApplicationGrade'
+              $ref: '#/components/schemas/PropertyTaxExemptionApplicationGradeCreate'
       responses:
         '200':
           description: The newly created PropertyTaxExemptionApplicationGrade
@@ -1210,7 +1210,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PropertyTaxExemptionApplicationGrade'
+              $ref: '#/components/schemas/PropertyTaxExemptionApplicationGradePatch'
       responses:
         '200':
           description: The updated PropertyTaxExemptionApplicationGrade
@@ -1257,7 +1257,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PropertyTaxExemptionApplicationGrade'
+              $ref: '#/components/schemas/PropertyTaxExemptionApplicationGradeCreate'
       responses:
         '200':
           description: The updated PropertyTaxExemptionApplicationGrade
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PropertyTaxExemptionApplication'
+              $ref: '#/components/schemas/PropertyTaxExemptionApplicationCreate'
       responses:
         '200':
           description: The newly created PropertyTaxExemptionApplication
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PropertyTaxExemptionApplication'
+              $ref: '#/components/schemas/PropertyTaxExemptionApplicationPatch'
       responses:
         '200':
           description: The updated PropertyTaxExemptionApplication
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PropertyTaxExemptionApplication'
+              $ref: '#/components/schemas/PropertyTaxExemptionApplicationCreate'
       responses:
         '200':
           description: The updated PropertyTaxExemptionApplication
@@ -1628,6 +1628,73 @@ components:
       - state
       description: Applicant (property owner) who files a United States residential property tax exemption
         application.
+    ApplicantCreate:
+      type: object
+      description: Writable fields to create or replace a Applicant (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Applicant full legal name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Applicant email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Applicant telephone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Applicant mailing address as free text.
+        state:
+          type: string
+          maxLength: 2
+          description: Two-letter US state or territory code of the mailing address.
+        zipCode:
+          type:
+          - string
+          - 'null'
+          description: ZIP or ZIP+4 code of the mailing address.
+      required:
+      - name
+      - state
+    ApplicantPatch:
+      type: object
+      description: Partial merge-patch fields for a Applicant (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Applicant full legal name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Applicant email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Applicant telephone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Applicant mailing address as free text.
+        state:
+          type: string
+          maxLength: 2
+          description: Two-letter US state or territory code of the mailing address.
+        zipCode:
+          type:
+          - string
+          - 'null'
+          description: ZIP or ZIP+4 code of the mailing address.
     Assessor:
       type: object
       properties:
@@ -1685,6 +1752,88 @@ components:
       - state
       - role
       description: County assessing official who receives and decides the property tax exemption application.
+    AssessorCreate:
+      type: object
+      description: Writable fields to create or replace a Assessor (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Assessing official full name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Assessor office email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Assessor office telephone number.
+        officeName:
+          type: string
+          description: Name of the assessing office, e.g. a county assessor or appraisal district.
+        county:
+          type: string
+          description: County the office serves.
+        state:
+          type: string
+          maxLength: 2
+          description: Two-letter US state code the office is in.
+        role:
+          type: string
+          enum:
+          - assessor
+          - deputy-assessor
+          - appraiser
+          - clerk
+          - other
+          - ''
+          description: 'Role of the official: assessor, deputy-assessor, appraiser, clerk, or other.'
+      required:
+      - name
+      - officeName
+      - county
+      - state
+      - role
+    AssessorPatch:
+      type: object
+      description: Partial merge-patch fields for a Assessor (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Assessing official full name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Assessor office email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Assessor office telephone number.
+        officeName:
+          type: string
+          description: Name of the assessing office, e.g. a county assessor or appraisal district.
+        county:
+          type: string
+          description: County the office serves.
+        state:
+          type: string
+          maxLength: 2
+          description: Two-letter US state code the office is in.
+        role:
+          type: string
+          enum:
+          - assessor
+          - deputy-assessor
+          - appraiser
+          - clerk
+          - other
+          - ''
+          description: 'Role of the official: assessor, deputy-assessor, appraiser, clerk, or other.'
     Problem:
       type: object
       description: RFC 9457 problem details
@@ -2005,6 +2154,282 @@ components:
       description: 'Main United States property tax exemption application: parcel, ownership and occupancy
         on the assessment date, exemptions claimed, income, proof documents, filing date, appeal basics
         and the signed declaration.'
+    PropertyTaxExemptionApplicationCreate:
+      type: object
+      description: Writable fields to create or replace a PropertyTaxExemptionApplication (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        applicantId:
+          type: string
+          format: uuid
+          description: Foreign key to the applicant.
+        assessorId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the assessing official; null until assigned.
+        applicantName:
+          type: string
+          description: Applicant name as written on the application.
+        dateOfBirth:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Applicant date of birth; used for the senior age test.
+        ageOnAssessmentDate:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Applicant age in whole years on the assessment date.
+        mailingAddress:
+          type: string
+          description: Mailing address for notices about the application.
+        state:
+          type: string
+          maxLength: 2
+          description: Two-letter code of the state where the property is located; selects the state rule
+            set.
+        county:
+          type: string
+          description: County where the property is located.
+        parcelNumber:
+          type: string
+          maxLength: 50
+          description: Assessor parcel number (APN) or account number identifying the property.
+        propertyAddress:
+          type: string
+          description: Street address of the property claiming the exemption.
+        propertyType:
+          type: string
+          enum:
+          - single-family
+          - condominium
+          - manufactured-home
+          - multi-unit
+          - other
+          - ''
+          description: 'Property type: single-family, condominium, manufactured-home, multi-unit, or other.'
+        ownershipType:
+          type: string
+          enum:
+          - sole
+          - joint
+          - trust
+          - life-estate
+          - contract-buyer
+          - other
+          - ''
+          description: 'How the applicant holds title: sole, joint, trust, life-estate, contract-buyer,
+            or other.'
+        ownerOnAssessmentDate:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the applicant held title on the assessment (lien) date (yes/no).
+        occupiedAsPrimaryResidence:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the applicant occupied the property as the primary residence on the assessment
+            date (yes/no).
+        occupancyStartDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the applicant began occupying the property as a primary residence.
+        otherHomesteadClaimed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a homestead exemption is already claimed on another property (yes/no);
+            only one is allowed.
+        claimHomestead:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the general homestead exemption is claimed (yes/no).
+        claimSenior:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a senior (age-based) exemption or relief is claimed (yes/no).
+        claimDisability:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a disability exemption is claimed (yes/no).
+        claimVeteran:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a disabled-veteran exemption is claimed (yes/no).
+        claimCircuitBreaker:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether circuit-breaker (income-based property tax relief) is claimed (yes/no).
+        veteranDisabilityPercent:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: VA service-connected disability rating percent (0 to 100); null when not applicable.
+        householdIncomeDollars:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Total household income in whole US dollars for the income year.
+        incomeTaxYear:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Calendar year the reported household income covers.
+        assessmentYear:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Assessment or tax year the exemption is sought for.
+        filingDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the application is filed with the assessor.
+        applicationType:
+          type: string
+          enum:
+          - initial
+          - renewal
+          - late
+          - ''
+          description: 'Application type: initial, renewal, or late (late-filing relief requested).'
+        proofOfOwnership:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether proof of ownership (deed) is attached (yes/no).
+        proofOfResidency:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether proof of residency (driver licence, voter or vehicle registration) is attached
+            (yes/no).
+        proofOfAge:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether proof of age is attached (yes/no).
+        proofOfIncome:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether proof of income (tax return, benefit letter) is attached (yes/no).
+        proofOfDisability:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether proof of disability or VA rating is attached (yes/no).
+        appealRequested:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the applicant wants guidance on appealing the assessed value (yes/no).
+        noticeOfValueDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of the assessment or value notice, which starts the appeal window.
+        appealFiled:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether an assessment appeal has already been filed (yes/no).
+        penaltyAcknowledged:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the applicant acknowledged the penalty for a false statement (yes/no).
+        signedByApplicant:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the applicant signed the declaration (yes/no).
+        signatureDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the applicant signed the declaration.
+      required:
+      - applicantId
+      - applicantName
+      - mailingAddress
+      - state
+      - county
+      - parcelNumber
+      - propertyAddress
+      - propertyType
+      - ownershipType
+      - ownerOnAssessmentDate
+      - occupiedAsPrimaryResidence
+      - otherHomesteadClaimed
+      - claimHomestead
+      - claimSenior
+      - claimDisability
+      - claimVeteran
+      - claimCircuitBreaker
+      - applicationType
+      - proofOfOwnership
+      - proofOfResidency
+      - proofOfAge
+      - proofOfIncome
+      - proofOfDisability
+      - appealRequested
+      - appealFiled
+      - penaltyAcknowledged
+      - signedByApplicant
     PropertyTaxExemptionApplicationGrade:
       type: object
       properties:
@@ -2064,6 +2489,51 @@ components:
       - gradedAt
       description: 'Computed eligibility result for a property tax exemption application: class (likely-eligible/incomplete/likely-ineligible),
         state filing deadline, late flag and qualifying exemptions.'
+    PropertyTaxExemptionApplicationGradeCreate:
+      type: object
+      description: Writable fields to create or replace a PropertyTaxExemptionApplicationGrade (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        propertyTaxExemptionApplicationId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent application (unique, 1:1).
+        eligibilityClass:
+          type: string
+          enum:
+          - likely-eligible
+          - incomplete
+          - likely-ineligible
+          - ''
+          description: 'Eligibility classification: likely-eligible, incomplete, or likely-ineligible
+            (likely-ineligible takes precedence).'
+        filingDeadline:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Filing deadline derived from the state rule for the assessment year; null when
+            the state has none or is unknown.
+        filedLate:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the filing date is after the state filing deadline (yes/no).
+        qualifyingExemptions:
+          type: string
+          description: Comma-separated exemptions claimed that pass the state age, income and rating tests.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.
+      required:
+      - propertyTaxExemptionApplicationId
+      - eligibilityClass
+      - filedLate
+      - qualifyingExemptions
+      - gradedAt
     PropertyTaxExemptionApplicationGradeFlag:
       type: object
       properties:
@@ -2133,6 +2603,148 @@ components:
       - suggestedAction
       description: Flagged issues raised independently of the eligibility class, with priority and a suggested
         action for the applicant or assessor.
+    PropertyTaxExemptionApplicationGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a PropertyTaxExemptionApplicationGradeFlag (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        propertyTaxExemptionApplicationGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-OWNERSHIP-001).
+        category:
+          type: string
+          enum:
+          - ownership
+          - occupancy
+          - duplicate-homestead
+          - late-filing
+          - age-requirement
+          - income-limit
+          - veteran-rating
+          - no-exemption-claimed
+          - missing-information
+          - missing-documents
+          - missing-signature
+          - state-rule-verify
+          - appeal-guidance
+          - other
+          - ''
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested action (e.g. "file before the state deadline", "attach proof of age").
+      required:
+      - propertyTaxExemptionApplicationGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    PropertyTaxExemptionApplicationGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a PropertyTaxExemptionApplicationGradeFlag (omitted
+        fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        propertyTaxExemptionApplicationGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-OWNERSHIP-001).
+        category:
+          type: string
+          enum:
+          - ownership
+          - occupancy
+          - duplicate-homestead
+          - late-filing
+          - age-requirement
+          - income-limit
+          - veteran-rating
+          - no-exemption-claimed
+          - missing-information
+          - missing-documents
+          - missing-signature
+          - state-rule-verify
+          - appeal-guidance
+          - other
+          - ''
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested action (e.g. "file before the state deadline", "attach proof of age").
+    PropertyTaxExemptionApplicationGradePatch:
+      type: object
+      description: Partial merge-patch fields for a PropertyTaxExemptionApplicationGrade (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        propertyTaxExemptionApplicationId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent application (unique, 1:1).
+        eligibilityClass:
+          type: string
+          enum:
+          - likely-eligible
+          - incomplete
+          - likely-ineligible
+          - ''
+          description: 'Eligibility classification: likely-eligible, incomplete, or likely-ineligible
+            (likely-ineligible takes precedence).'
+        filingDeadline:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Filing deadline derived from the state rule for the assessment year; null when
+            the state has none or is unknown.
+        filedLate:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the filing date is after the state filing deadline (yes/no).
+        qualifyingExemptions:
+          type: string
+          description: Comma-separated exemptions claimed that pass the state age, income and rating tests.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.
     PropertyTaxExemptionApplicationGradeRule:
       type: object
       properties:
@@ -2187,3 +2799,325 @@ components:
       - description
       description: 'Audit trail of every eligibility rule that fired during classification: application
         dimension, category and description.'
+    PropertyTaxExemptionApplicationGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a PropertyTaxExemptionApplicationGradeRule (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        propertyTaxExemptionApplicationGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-OWNERSHIP-01).
+        dimension:
+          type: string
+          enum:
+          - ownership
+          - occupancy
+          - exemption
+          - income
+          - documents
+          - filing
+          - declaration
+          - classification
+          - ''
+          description: Application dimension the rule concerns.
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. base-eligibility, state-rule).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - propertyTaxExemptionApplicationGradeId
+      - ruleId
+      - dimension
+      - category
+      - description
+    PropertyTaxExemptionApplicationGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a PropertyTaxExemptionApplicationGradeRule (omitted
+        fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        propertyTaxExemptionApplicationGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-OWNERSHIP-01).
+        dimension:
+          type: string
+          enum:
+          - ownership
+          - occupancy
+          - exemption
+          - income
+          - documents
+          - filing
+          - declaration
+          - classification
+          - ''
+          description: Application dimension the rule concerns.
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. base-eligibility, state-rule).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    PropertyTaxExemptionApplicationPatch:
+      type: object
+      description: Partial merge-patch fields for a PropertyTaxExemptionApplication (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        applicantId:
+          type: string
+          format: uuid
+          description: Foreign key to the applicant.
+        assessorId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the assessing official; null until assigned.
+        applicantName:
+          type: string
+          description: Applicant name as written on the application.
+        dateOfBirth:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Applicant date of birth; used for the senior age test.
+        ageOnAssessmentDate:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Applicant age in whole years on the assessment date.
+        mailingAddress:
+          type: string
+          description: Mailing address for notices about the application.
+        state:
+          type: string
+          maxLength: 2
+          description: Two-letter code of the state where the property is located; selects the state rule
+            set.
+        county:
+          type: string
+          description: County where the property is located.
+        parcelNumber:
+          type: string
+          maxLength: 50
+          description: Assessor parcel number (APN) or account number identifying the property.
+        propertyAddress:
+          type: string
+          description: Street address of the property claiming the exemption.
+        propertyType:
+          type: string
+          enum:
+          - single-family
+          - condominium
+          - manufactured-home
+          - multi-unit
+          - other
+          - ''
+          description: 'Property type: single-family, condominium, manufactured-home, multi-unit, or other.'
+        ownershipType:
+          type: string
+          enum:
+          - sole
+          - joint
+          - trust
+          - life-estate
+          - contract-buyer
+          - other
+          - ''
+          description: 'How the applicant holds title: sole, joint, trust, life-estate, contract-buyer,
+            or other.'
+        ownerOnAssessmentDate:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the applicant held title on the assessment (lien) date (yes/no).
+        occupiedAsPrimaryResidence:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the applicant occupied the property as the primary residence on the assessment
+            date (yes/no).
+        occupancyStartDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the applicant began occupying the property as a primary residence.
+        otherHomesteadClaimed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a homestead exemption is already claimed on another property (yes/no);
+            only one is allowed.
+        claimHomestead:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the general homestead exemption is claimed (yes/no).
+        claimSenior:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a senior (age-based) exemption or relief is claimed (yes/no).
+        claimDisability:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a disability exemption is claimed (yes/no).
+        claimVeteran:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a disabled-veteran exemption is claimed (yes/no).
+        claimCircuitBreaker:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether circuit-breaker (income-based property tax relief) is claimed (yes/no).
+        veteranDisabilityPercent:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: VA service-connected disability rating percent (0 to 100); null when not applicable.
+        householdIncomeDollars:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Total household income in whole US dollars for the income year.
+        incomeTaxYear:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Calendar year the reported household income covers.
+        assessmentYear:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Assessment or tax year the exemption is sought for.
+        filingDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the application is filed with the assessor.
+        applicationType:
+          type: string
+          enum:
+          - initial
+          - renewal
+          - late
+          - ''
+          description: 'Application type: initial, renewal, or late (late-filing relief requested).'
+        proofOfOwnership:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether proof of ownership (deed) is attached (yes/no).
+        proofOfResidency:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether proof of residency (driver licence, voter or vehicle registration) is attached
+            (yes/no).
+        proofOfAge:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether proof of age is attached (yes/no).
+        proofOfIncome:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether proof of income (tax return, benefit letter) is attached (yes/no).
+        proofOfDisability:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether proof of disability or VA rating is attached (yes/no).
+        appealRequested:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the applicant wants guidance on appealing the assessed value (yes/no).
+        noticeOfValueDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of the assessment or value notice, which starts the appeal window.
+        appealFiled:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether an assessment appeal has already been filed (yes/no).
+        penaltyAcknowledged:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the applicant acknowledged the penalty for a false statement (yes/no).
+        signedByApplicant:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the applicant signed the declaration (yes/no).
+        signatureDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the applicant signed the declaration.

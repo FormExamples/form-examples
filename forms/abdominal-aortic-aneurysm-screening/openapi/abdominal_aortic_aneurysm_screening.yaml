@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AbdominalAorticAneurysmScreening"
+              $ref: "#/components/schemas/AbdominalAorticAneurysmScreeningCreate"
       responses:
         "200":
           description: The newly created AbdominalAorticAneurysmScreening
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AbdominalAorticAneurysmScreening"
+              $ref: "#/components/schemas/AbdominalAorticAneurysmScreeningPatch"
       responses:
         "200":
           description: The updated AbdominalAorticAneurysmScreening
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AbdominalAorticAneurysmScreening"
+              $ref: "#/components/schemas/AbdominalAorticAneurysmScreeningCreate"
       responses:
         "200":
           description: The updated AbdominalAorticAneurysmScreening
@@ -440,3 +440,248 @@ components:
         - incidental_findings
         - result_note
       description: "Main abdominal-aortic-aneurysm-screening record for one aortic ultrasound scan: scan context, patient identification and eligibility, consent, the ultrasound measurement (maximum antero-posterior aortic diameter), and clinical observations. Classification, fired rules, and flags live in child tables."
+    AbdominalAorticAneurysmScreeningCreate:
+      type: object
+      description: Writable fields to create or replace a AbdominalAorticAneurysmScreening (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient this screening documents (restrict delete).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the screening technician clinician (restrict delete); optional.
+        technician_name:
+          type: string
+          description: Name of the screening technician performing the scan.
+        technician_role:
+          type: string
+          enum:
+            - screening-technician
+            - clinical-skills-trainer
+            - other
+            - ""
+          description: "Role of the person performing the scan: screening-technician, clinical-skills-trainer, or other."
+        clinic_site:
+          type: string
+          description: Clinic or site name where the scan was performed.
+        scanned_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time the ultrasound scan was performed.
+        device_identifier:
+          type: string
+          description: Ultrasound device identifier.
+        patient_identifier:
+          type: string
+          maxLength: 100
+          description: NHS number or local patient identifier as recorded on the record.
+        age:
+          type: [integer, 'null']
+          format: int32
+          description: Patient age in years.
+        sex:
+          type: string
+          enum:
+            - female
+            - male
+            - intersex
+            - unknown
+            - ""
+          description: "Patient sex: female, male, intersex, or unknown."
+        eligibility_route:
+          type: string
+          enum:
+            - routine-year-of-65
+            - self-referral-over-65
+            - other
+            - ""
+          description: "Route into screening: routine-year-of-65, self-referral-over-65, or other."
+        scan_type:
+          type: string
+          enum:
+            - first-scan
+            - surveillance-rescan
+            - ""
+          description: "Scan type: first-scan or surveillance-rescan."
+        consent_given:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether informed consent to the scan was given (yes/no); anything other than yes raises the incomplete flag.
+        leaflet_provided:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the information leaflet was given to the patient (yes/no).
+        consent_note:
+          type: string
+          description: Free-text detail of any refusal or consent query.
+        aorta_visualised:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the aorta was adequately visualised (yes/no); no forces the non-visualised classification and re-scan.
+        max_aortic_diameter_cm:
+          type: [number, 'null']
+          format: double
+          description: Maximum antero-posterior aortic diameter in centimetres; the value that drives classification.
+        prior_max_diameter_cm:
+          type: [number, 'null']
+          format: double
+          description: Prior maximum aortic diameter in centimetres (surveillance patients); with the current diameter yields growth.
+        prior_scan_date:
+          type: [string, 'null']
+          format: date
+          description: Date of the prior scan (surveillance patients).
+        symptomatic:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the patient reports abdominal or back pain or tenderness (yes/no); yes with an aneurysm present raises the symptomatic-aneurysm flag.
+        incidental_findings:
+          type: string
+          description: Free-text incidental findings noted during the scan.
+        result_note:
+          type: string
+          description: Optional free-text result note shown in the summary.
+      required:
+        - patient_id
+        - technician_name
+        - technician_role
+        - clinic_site
+        - device_identifier
+        - patient_identifier
+        - sex
+        - eligibility_route
+        - scan_type
+        - consent_given
+        - leaflet_provided
+        - consent_note
+        - aorta_visualised
+        - symptomatic
+        - incidental_findings
+        - result_note
+    AbdominalAorticAneurysmScreeningPatch:
+      type: object
+      description: Partial merge-patch fields for a AbdominalAorticAneurysmScreening (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient this screening documents (restrict delete).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the screening technician clinician (restrict delete); optional.
+        technician_name:
+          type: string
+          description: Name of the screening technician performing the scan.
+        technician_role:
+          type: string
+          enum:
+            - screening-technician
+            - clinical-skills-trainer
+            - other
+            - ""
+          description: "Role of the person performing the scan: screening-technician, clinical-skills-trainer, or other."
+        clinic_site:
+          type: string
+          description: Clinic or site name where the scan was performed.
+        scanned_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time the ultrasound scan was performed.
+        device_identifier:
+          type: string
+          description: Ultrasound device identifier.
+        patient_identifier:
+          type: string
+          maxLength: 100
+          description: NHS number or local patient identifier as recorded on the record.
+        age:
+          type: [integer, 'null']
+          format: int32
+          description: Patient age in years.
+        sex:
+          type: string
+          enum:
+            - female
+            - male
+            - intersex
+            - unknown
+            - ""
+          description: "Patient sex: female, male, intersex, or unknown."
+        eligibility_route:
+          type: string
+          enum:
+            - routine-year-of-65
+            - self-referral-over-65
+            - other
+            - ""
+          description: "Route into screening: routine-year-of-65, self-referral-over-65, or other."
+        scan_type:
+          type: string
+          enum:
+            - first-scan
+            - surveillance-rescan
+            - ""
+          description: "Scan type: first-scan or surveillance-rescan."
+        consent_given:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether informed consent to the scan was given (yes/no); anything other than yes raises the incomplete flag.
+        leaflet_provided:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the information leaflet was given to the patient (yes/no).
+        consent_note:
+          type: string
+          description: Free-text detail of any refusal or consent query.
+        aorta_visualised:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the aorta was adequately visualised (yes/no); no forces the non-visualised classification and re-scan.
+        max_aortic_diameter_cm:
+          type: [number, 'null']
+          format: double
+          description: Maximum antero-posterior aortic diameter in centimetres; the value that drives classification.
+        prior_max_diameter_cm:
+          type: [number, 'null']
+          format: double
+          description: Prior maximum aortic diameter in centimetres (surveillance patients); with the current diameter yields growth.
+        prior_scan_date:
+          type: [string, 'null']
+          format: date
+          description: Date of the prior scan (surveillance patients).
+        symptomatic:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the patient reports abdominal or back pain or tenderness (yes/no); yes with an aneurysm present raises the symptomatic-aneurysm flag.
+        incidental_findings:
+          type: string
+          description: Free-text incidental findings noted during the scan.
+        result_note:
+          type: string
+          description: Optional free-text result note shown in the summary.

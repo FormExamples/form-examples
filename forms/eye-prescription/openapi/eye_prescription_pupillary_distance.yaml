@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/EyePrescriptionPupillaryDistance"
+              $ref: "#/components/schemas/EyePrescriptionPupillaryDistanceCreate"
       responses:
         "200":
           description: The newly created EyePrescriptionPupillaryDistance
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/EyePrescriptionPupillaryDistance"
+              $ref: "#/components/schemas/EyePrescriptionPupillaryDistancePatch"
       responses:
         "200":
           description: The updated EyePrescriptionPupillaryDistance
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/EyePrescriptionPupillaryDistance"
+              $ref: "#/components/schemas/EyePrescriptionPupillaryDistanceCreate"
       responses:
         "200":
           description: The updated EyePrescriptionPupillaryDistance
@@ -351,3 +351,85 @@ components:
         - updated_at
         - eye_prescription_id
       description: "Pupillary distance measurements: distance total and monocular, near total and monocular, segment height for bifocal / varifocal."
+    EyePrescriptionPupillaryDistanceCreate:
+      type: object
+      description: Writable fields to create or replace a EyePrescriptionPupillaryDistance (server-managed id, created_at, and updated_at omitted).
+      properties:
+        eye_prescription_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent eye_prescription (unique, 1:1).
+        distance_total_mm:
+          type: [number, 'null']
+          format: double
+          description: Total interpupillary distance for distance vision, in mm.
+        distance_right_mm:
+          type: [number, 'null']
+          format: double
+          description: Monocular pupillary distance, right eye to nose bridge, for distance vision, in mm.
+        distance_left_mm:
+          type: [number, 'null']
+          format: double
+          description: Monocular pupillary distance, left eye to nose bridge, for distance vision, in mm.
+        near_total_mm:
+          type: [number, 'null']
+          format: double
+          description: Total interpupillary distance for near vision, in mm (typically distance PD - 3 mm).
+        near_right_mm:
+          type: [number, 'null']
+          format: double
+          description: Monocular pupillary distance, right eye to nose bridge, for near vision, in mm.
+        near_left_mm:
+          type: [number, 'null']
+          format: double
+          description: Monocular pupillary distance, left eye to nose bridge, for near vision, in mm.
+        segment_height_right_mm:
+          type: [number, 'null']
+          format: double
+          description: Segment height for bifocal / varifocal lens, right eye, in mm (typically 16-22 mm).
+        segment_height_left_mm:
+          type: [number, 'null']
+          format: double
+          description: Segment height for bifocal / varifocal lens, left eye, in mm.
+      required:
+        - eye_prescription_id
+    EyePrescriptionPupillaryDistancePatch:
+      type: object
+      description: Partial merge-patch fields for a EyePrescriptionPupillaryDistance (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        eye_prescription_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent eye_prescription (unique, 1:1).
+        distance_total_mm:
+          type: [number, 'null']
+          format: double
+          description: Total interpupillary distance for distance vision, in mm.
+        distance_right_mm:
+          type: [number, 'null']
+          format: double
+          description: Monocular pupillary distance, right eye to nose bridge, for distance vision, in mm.
+        distance_left_mm:
+          type: [number, 'null']
+          format: double
+          description: Monocular pupillary distance, left eye to nose bridge, for distance vision, in mm.
+        near_total_mm:
+          type: [number, 'null']
+          format: double
+          description: Total interpupillary distance for near vision, in mm (typically distance PD - 3 mm).
+        near_right_mm:
+          type: [number, 'null']
+          format: double
+          description: Monocular pupillary distance, right eye to nose bridge, for near vision, in mm.
+        near_left_mm:
+          type: [number, 'null']
+          format: double
+          description: Monocular pupillary distance, left eye to nose bridge, for near vision, in mm.
+        segment_height_right_mm:
+          type: [number, 'null']
+          format: double
+          description: Segment height for bifocal / varifocal lens, right eye, in mm (typically 16-22 mm).
+        segment_height_left_mm:
+          type: [number, 'null']
+          format: double
+          description: Segment height for bifocal / varifocal lens, left eye, in mm.

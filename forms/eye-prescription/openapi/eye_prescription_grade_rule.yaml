@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/EyePrescriptionGradeRule"
+              $ref: "#/components/schemas/EyePrescriptionGradeRuleCreate"
       responses:
         "200":
           description: The newly created EyePrescriptionGradeRule
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/EyePrescriptionGradeRule"
+              $ref: "#/components/schemas/EyePrescriptionGradeRulePatch"
       responses:
         "200":
           description: The updated EyePrescriptionGradeRule
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/EyePrescriptionGradeRule"
+              $ref: "#/components/schemas/EyePrescriptionGradeRuleCreate"
       responses:
         "200":
           description: The updated EyePrescriptionGradeRule
@@ -360,3 +360,97 @@ components:
         - category
         - description
       description: Audit trail of every sphere / cylinder / addition / anisometropia / prism / change rule that fired during classification.
+    EyePrescriptionGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a EyePrescriptionGradeRule (server-managed id, created_at, and updated_at omitted).
+      properties:
+        eye_prescription_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent eye_prescription_grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-SPH-MYO-HIGH-01).
+        instrument:
+          type: string
+          enum:
+            - sphere
+            - cylinder
+            - addition
+            - anisometropia
+            - prism
+            - change
+            - ""
+          description: "Classification instrument: sphere, cylinder, addition, anisometropia, prism, change."
+        eye:
+          type: string
+          enum:
+            - right
+            - left
+            - both
+            - ""
+          description: "Which eye the rule applied to: right, left, both."
+        class:
+          type: string
+          maxLength: 40
+          description: Class contributed by this rule (e.g. high-myopia, mild-astigmatism).
+        category:
+          type: string
+          maxLength: 50
+          description: Risk / classification category (e.g. refraction, alignment).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+        - eye_prescription_grade_id
+        - rule_id
+        - instrument
+        - eye
+        - class
+        - category
+        - description
+    EyePrescriptionGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a EyePrescriptionGradeRule (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        eye_prescription_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent eye_prescription_grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-SPH-MYO-HIGH-01).
+        instrument:
+          type: string
+          enum:
+            - sphere
+            - cylinder
+            - addition
+            - anisometropia
+            - prism
+            - change
+            - ""
+          description: "Classification instrument: sphere, cylinder, addition, anisometropia, prism, change."
+        eye:
+          type: string
+          enum:
+            - right
+            - left
+            - both
+            - ""
+          description: "Which eye the rule applied to: right, left, both."
+        class:
+          type: string
+          maxLength: 40
+          description: Class contributed by this rule (e.g. high-myopia, mild-astigmatism).
+        category:
+          type: string
+          maxLength: 50
+          description: Risk / classification category (e.g. refraction, alignment).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.

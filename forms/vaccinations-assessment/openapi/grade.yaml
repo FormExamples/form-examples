@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradeCreate"
       responses:
         "200":
           description: The newly created Grade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradePatch"
       responses:
         "200":
           description: The updated Grade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradeCreate"
       responses:
         "200":
           description: The updated Grade
@@ -339,3 +339,59 @@ components:
         - vaccination_level
         - vaccination_score
       description: Grading result summarizing vaccination level and composite score. One-to-one child of assessment.
+    GradeCreate:
+      type: object
+      description: Writable fields to create or replace a Grade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        vaccination_level:
+          type: string
+          enum:
+            - upToDate
+            - partiallyComplete
+            - overdue
+            - contraindicated
+            - draft
+            - ""
+          description: "Vaccination compliance level: upToDate, partiallyComplete, overdue, contraindicated, or draft."
+        vaccination_score:
+          type: integer
+          format: int32
+          description: Composite vaccination score (0-100).
+        graded_at:
+          type: [string, 'null']
+          format: date-time
+          description: Graded at.
+      required:
+        - assessment_id
+        - vaccination_level
+        - vaccination_score
+    GradePatch:
+      type: object
+      description: Partial merge-patch fields for a Grade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        vaccination_level:
+          type: string
+          enum:
+            - upToDate
+            - partiallyComplete
+            - overdue
+            - contraindicated
+            - draft
+            - ""
+          description: "Vaccination compliance level: upToDate, partiallyComplete, overdue, contraindicated, or draft."
+        vaccination_score:
+          type: integer
+          format: int32
+          description: Composite vaccination score (0-100).
+        graded_at:
+          type: [string, 'null']
+          format: date-time
+          description: Graded at.

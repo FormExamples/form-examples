@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Attorney'
+              $ref: '#/components/schemas/AttorneyCreate'
       responses:
         '200':
           description: The newly created Attorney
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Attorney'
+              $ref: '#/components/schemas/AttorneyPatch'
       responses:
         '200':
           description: The updated Attorney
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Attorney'
+              $ref: '#/components/schemas/AttorneyCreate'
       responses:
         '200':
           description: The updated Attorney
@@ -352,7 +352,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Petitioner'
+              $ref: '#/components/schemas/PetitionerCreate'
       responses:
         '200':
           description: The newly created Petitioner
@@ -436,7 +436,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Petitioner'
+              $ref: '#/components/schemas/PetitionerPatch'
       responses:
         '200':
           description: The updated Petitioner
@@ -483,7 +483,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Petitioner'
+              $ref: '#/components/schemas/PetitionerCreate'
       responses:
         '200':
           description: The updated Petitioner
@@ -610,7 +610,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedStatesDivorcePetitionGradeFlag'
+              $ref: '#/components/schemas/UnitedStatesDivorcePetitionGradeFlagCreate'
       responses:
         '200':
           description: The newly created UnitedStatesDivorcePetitionGradeFlag
@@ -694,7 +694,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedStatesDivorcePetitionGradeFlag'
+              $ref: '#/components/schemas/UnitedStatesDivorcePetitionGradeFlagPatch'
       responses:
         '200':
           description: The updated UnitedStatesDivorcePetitionGradeFlag
@@ -741,7 +741,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedStatesDivorcePetitionGradeFlag'
+              $ref: '#/components/schemas/UnitedStatesDivorcePetitionGradeFlagCreate'
       responses:
         '200':
           description: The updated UnitedStatesDivorcePetitionGradeFlag
@@ -868,7 +868,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedStatesDivorcePetitionGradeRule'
+              $ref: '#/components/schemas/UnitedStatesDivorcePetitionGradeRuleCreate'
       responses:
         '200':
           description: The newly created UnitedStatesDivorcePetitionGradeRule
@@ -952,7 +952,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedStatesDivorcePetitionGradeRule'
+              $ref: '#/components/schemas/UnitedStatesDivorcePetitionGradeRulePatch'
       responses:
         '200':
           description: The updated UnitedStatesDivorcePetitionGradeRule
@@ -999,7 +999,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedStatesDivorcePetitionGradeRule'
+              $ref: '#/components/schemas/UnitedStatesDivorcePetitionGradeRuleCreate'
       responses:
         '200':
           description: The updated UnitedStatesDivorcePetitionGradeRule
@@ -1126,7 +1126,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedStatesDivorcePetitionGrade'
+              $ref: '#/components/schemas/UnitedStatesDivorcePetitionGradeCreate'
       responses:
         '200':
           description: The newly created UnitedStatesDivorcePetitionGrade
@@ -1210,7 +1210,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedStatesDivorcePetitionGrade'
+              $ref: '#/components/schemas/UnitedStatesDivorcePetitionGradePatch'
       responses:
         '200':
           description: The updated UnitedStatesDivorcePetitionGrade
@@ -1257,7 +1257,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedStatesDivorcePetitionGrade'
+              $ref: '#/components/schemas/UnitedStatesDivorcePetitionGradeCreate'
       responses:
         '200':
           description: The updated UnitedStatesDivorcePetitionGrade
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedStatesDivorcePetition'
+              $ref: '#/components/schemas/UnitedStatesDivorcePetitionCreate'
       responses:
         '200':
           description: The newly created UnitedStatesDivorcePetition
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedStatesDivorcePetition'
+              $ref: '#/components/schemas/UnitedStatesDivorcePetitionPatch'
       responses:
         '200':
           description: The updated UnitedStatesDivorcePetition
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedStatesDivorcePetition'
+              $ref: '#/components/schemas/UnitedStatesDivorcePetitionCreate'
       responses:
         '200':
           description: The updated UnitedStatesDivorcePetition
@@ -1628,6 +1628,73 @@ components:
       - barNumber
       description: Attorney or court self-help facilitator who prepares the petition; optional because
         many petitioners file pro se.
+    AttorneyCreate:
+      type: object
+      description: Writable fields to create or replace a Attorney (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Full name of the attorney or self-help facilitator preparing the petition.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        barStateAsUspsCode:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Two-letter USPS code of the state bar that admitted the attorney.
+        barNumber:
+          type: string
+          description: State bar number; empty for a self-represented filer.
+      required:
+      - name
+      - barNumber
+    AttorneyPatch:
+      type: object
+      description: Partial merge-patch fields for a Attorney (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Full name of the attorney or self-help facilitator preparing the petition.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        barStateAsUspsCode:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Two-letter USPS code of the state bar that admitted the attorney.
+        barNumber:
+          type: string
+          description: State bar number; empty for a self-represented filer.
     Petitioner:
       type: object
       properties:
@@ -1684,6 +1751,90 @@ components:
       - updatedAt
       - name
       description: 'Petitioner: the spouse who files the petition for dissolution of marriage.'
+    PetitionerCreate:
+      type: object
+      description: Writable fields to create or replace a Petitioner (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full legal name of the petitioner.
+        birthDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of birth of the petitioner.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        stateAsUspsCode:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Two-letter USPS code of the petitioner's state of residence.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: ZIP code.
+      required:
+      - name
+    PetitionerPatch:
+      type: object
+      description: Partial merge-patch fields for a Petitioner (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full legal name of the petitioner.
+        birthDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of birth of the petitioner.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        stateAsUspsCode:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Two-letter USPS code of the petitioner's state of residence.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: ZIP code.
     Problem:
       type: object
       description: RFC 9457 problem details
@@ -1985,6 +2136,263 @@ components:
       description: 'Main United States petition for dissolution of marriage record: filing, spouses and
         residency, children and support, property, service of process, and the decree. Documentation support,
         not legal advice.'
+    UnitedStatesDivorcePetitionCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedStatesDivorcePetition (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        petitionerId:
+          type: string
+          format: uuid
+          description: Foreign key to the petitioner (restrict delete).
+        attorneyId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the preparing attorney (restrict delete); optional.
+        state:
+          type: string
+          maxLength: 2
+          description: Two-letter USPS code of the state whose court the petition is filed in.
+        county:
+          type: string
+          description: County (or parish) of the filing court.
+        filingDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the petition is, or will be, filed with the clerk.
+        caseType:
+          type: string
+          enum:
+          - uncontested
+          - contested
+          - ''
+          description: Whether the divorce is expected to be uncontested (agreed) or contested.
+        groundType:
+          type: string
+          enum:
+          - no-fault
+          - fault
+          - ''
+          description: 'Kind of ground pleaded: no-fault or fault.'
+        faultGround:
+          type: string
+          enum:
+          - adultery
+          - cruelty
+          - abandonment
+          - felony-conviction
+          - impotence
+          - other
+          - ''
+          description: Fault ground pleaded, when ground_type is fault.
+        petitionerName:
+          type: string
+          description: Full legal name of the petitioner (spouse who files).
+        respondentName:
+          type: string
+          description: Full legal name of the respondent (other spouse).
+        marriageDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of the marriage.
+        marriagePlace:
+          type: string
+          description: City and state or country where the marriage took place.
+        separationDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the spouses began living separate and apart; null if still together.
+        petitionerResidencyMonths:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Whole months the petitioner has lived in the filing state immediately before filing.
+        countyResidencyDays:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Days the petitioner has lived in the filing county immediately before filing.
+        marriedOrLivedInState:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the spouses married in, or lived together as spouses in, the filing state
+            (shortens the New York residency period).
+        respondentMilitary:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the respondent is on active military duty (Servicemembers Civil Relief
+            Act affidavit).
+        hasMinorChildren:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the spouses have minor children of the marriage.
+        childrenCount:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of minor children of the marriage.
+        childrenHomeStateMonths:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Months the children have lived in the filing state with a parent (UCCJEA home-state
+            test: six months).'
+        pregnant:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether either spouse is pregnant with a child of the marriage.
+        custodyPlanDocumented:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a custody and parenting-time plan is documented.
+        childSupportWorksheetCompleted:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the state child-support guideline worksheet is completed.
+        childSupportMonthlyAmount:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Monthly child support from the worksheet, in US dollars; null when unset.
+        propertyDivisionApproach:
+          type: string
+          enum:
+          - community
+          - equitable
+          - ''
+          description: 'Property-division approach pleaded: community property or equitable distribution.'
+        settlementAgreementSigned:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether both spouses signed a marital settlement agreement.
+        financialDisclosureFiled:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the financial disclosure or affidavit is filed or ready.
+        spousalSupportRequested:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether spousal support (alimony, maintenance) is requested.
+        serviceMethod:
+          type: string
+          enum:
+          - personal
+          - acceptance
+          - mail
+          - publication
+          - none
+          - ''
+          description: 'How the respondent is, or will be, served: personal, acceptance (waiver), certified
+            mail, publication, or none yet.'
+        serviceDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the respondent was served or signed an acceptance of service.
+        respondentResponded:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the respondent has filed a response or appearance.
+        decreeEntered:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the court has entered the judgment or decree of dissolution.
+        decreeDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the decree was entered.
+        nameRestorationRequested:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether restoration of a former name is requested in the decree.
+        nameToRestore:
+          type: string
+          description: Former name to be restored.
+        certificateRequested:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a vital-records divorce certificate or certified decree is requested.
+      required:
+      - petitionerId
+      - state
+      - county
+      - caseType
+      - groundType
+      - faultGround
+      - petitionerName
+      - respondentName
+      - marriagePlace
+      - marriedOrLivedInState
+      - respondentMilitary
+      - hasMinorChildren
+      - pregnant
+      - custodyPlanDocumented
+      - childSupportWorksheetCompleted
+      - propertyDivisionApproach
+      - settlementAgreementSigned
+      - financialDisclosureFiled
+      - spousalSupportRequested
+      - serviceMethod
+      - respondentResponded
+      - decreeEntered
+      - nameRestorationRequested
+      - nameToRestore
+      - certificateRequested
     UnitedStatesDivorcePetitionGrade:
       type: object
       properties:
@@ -2050,6 +2458,57 @@ components:
       - gradedAt
       description: 'Computed readiness classification for a divorce petition: ready-to-file, incomplete,
         or not-yet-eligible, the property regime, and the earliest permitted decree date.'
+    UnitedStatesDivorcePetitionGradeCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedStatesDivorcePetitionGrade (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        unitedStatesDivorcePetitionId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent petition (unique, 1:1).
+        readinessClass:
+          type: string
+          enum:
+          - ready-to-file
+          - incomplete
+          - not-yet-eligible
+          - ''
+          description: 'Readiness class: ready-to-file, incomplete, or not-yet-eligible (not-yet-eligible
+            takes precedence).'
+        propertyRegime:
+          type: string
+          enum:
+          - community
+          - equitable
+          - unknown
+          - ''
+          description: 'Property-division regime of the filing state: community, equitable, or unknown.'
+        earliestDecreeDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Earliest date a decree may be entered under the filing state waiting period; null
+            when it cannot be computed.
+        stateRuleKnown:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the filing state is in the engine rule table (yes/no); unknown states use
+            the default rule.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.
+      required:
+      - unitedStatesDivorcePetitionId
+      - readinessClass
+      - propertyRegime
+      - stateRuleKnown
+      - gradedAt
     UnitedStatesDivorcePetitionGradeFlag:
       type: object
       properties:
@@ -2129,6 +2588,174 @@ components:
       - suggestedAction
       description: Flagged issues that fire independently of the readiness class, with priority and suggested
         action.
+    UnitedStatesDivorcePetitionGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedStatesDivorcePetitionGradeFlag (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        unitedStatesDivorcePetitionGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (for example F-DIV-RESIDENCY-001).
+        category:
+          type: string
+          enum:
+          - state-residency
+          - county-residency
+          - unknown-state-rule
+          - missing-core-details
+          - ground-not-available
+          - separation-period
+          - custody-plan-missing
+          - child-support-missing
+          - home-state-jurisdiction
+          - property-approach-mismatch
+          - financial-disclosure-missing
+          - service-incomplete
+          - service-by-publication
+          - uncontested-without-agreement
+          - military-respondent
+          - decree-before-waiting-period
+          - waiting-period-pending
+          - name-restoration-incomplete
+          - certificate-not-requested
+          - other
+          - ''
+          description: 'Flag category: state-residency, county-residency, unknown-state-rule, missing-core-details,
+            ground-not-available, separation-period, custody-plan-missing, child-support-missing, home-state-jurisdiction,
+            property-approach-mismatch, financial-disclosure-missing, service-incomplete, service-by-publication,
+            uncontested-without-agreement, military-respondent, decree-before-waiting-period, waiting-period-pending,
+            name-restoration-incomplete, certificate-not-requested, other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested action for the petitioner or preparer.
+      required:
+      - unitedStatesDivorcePetitionGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    UnitedStatesDivorcePetitionGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedStatesDivorcePetitionGradeFlag (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        unitedStatesDivorcePetitionGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (for example F-DIV-RESIDENCY-001).
+        category:
+          type: string
+          enum:
+          - state-residency
+          - county-residency
+          - unknown-state-rule
+          - missing-core-details
+          - ground-not-available
+          - separation-period
+          - custody-plan-missing
+          - child-support-missing
+          - home-state-jurisdiction
+          - property-approach-mismatch
+          - financial-disclosure-missing
+          - service-incomplete
+          - service-by-publication
+          - uncontested-without-agreement
+          - military-respondent
+          - decree-before-waiting-period
+          - waiting-period-pending
+          - name-restoration-incomplete
+          - certificate-not-requested
+          - other
+          - ''
+          description: 'Flag category: state-residency, county-residency, unknown-state-rule, missing-core-details,
+            ground-not-available, separation-period, custody-plan-missing, child-support-missing, home-state-jurisdiction,
+            property-approach-mismatch, financial-disclosure-missing, service-incomplete, service-by-publication,
+            uncontested-without-agreement, military-respondent, decree-before-waiting-period, waiting-period-pending,
+            name-restoration-incomplete, certificate-not-requested, other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested action for the petitioner or preparer.
+    UnitedStatesDivorcePetitionGradePatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedStatesDivorcePetitionGrade (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        unitedStatesDivorcePetitionId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent petition (unique, 1:1).
+        readinessClass:
+          type: string
+          enum:
+          - ready-to-file
+          - incomplete
+          - not-yet-eligible
+          - ''
+          description: 'Readiness class: ready-to-file, incomplete, or not-yet-eligible (not-yet-eligible
+            takes precedence).'
+        propertyRegime:
+          type: string
+          enum:
+          - community
+          - equitable
+          - unknown
+          - ''
+          description: 'Property-division regime of the filing state: community, equitable, or unknown.'
+        earliestDecreeDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Earliest date a decree may be entered under the filing state waiting period; null
+            when it cannot be computed.
+        stateRuleKnown:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the filing state is in the engine rule table (yes/no); unknown states use
+            the default rule.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.
     UnitedStatesDivorcePetitionGradeRule:
       type: object
       properties:
@@ -2183,3 +2810,310 @@ components:
       - category
       - description
       description: Audit trail of every readiness rule that fired during classification.
+    UnitedStatesDivorcePetitionGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedStatesDivorcePetitionGradeRule (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        unitedStatesDivorcePetitionGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (for example R-RESIDENCY-001).
+        dimension:
+          type: string
+          enum:
+          - eligibility
+          - residency
+          - children
+          - property
+          - service
+          - decree
+          - state
+          - classification
+          - ''
+          description: 'Petition dimension the rule concerns: eligibility, residency, children, property,
+            service, decree, state, classification.'
+        category:
+          type: string
+          maxLength: 50
+          description: Rule category.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of the rule that fired.
+      required:
+      - unitedStatesDivorcePetitionGradeId
+      - ruleId
+      - dimension
+      - category
+      - description
+    UnitedStatesDivorcePetitionGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedStatesDivorcePetitionGradeRule (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        unitedStatesDivorcePetitionGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (for example R-RESIDENCY-001).
+        dimension:
+          type: string
+          enum:
+          - eligibility
+          - residency
+          - children
+          - property
+          - service
+          - decree
+          - state
+          - classification
+          - ''
+          description: 'Petition dimension the rule concerns: eligibility, residency, children, property,
+            service, decree, state, classification.'
+        category:
+          type: string
+          maxLength: 50
+          description: Rule category.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of the rule that fired.
+    UnitedStatesDivorcePetitionPatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedStatesDivorcePetition (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        petitionerId:
+          type: string
+          format: uuid
+          description: Foreign key to the petitioner (restrict delete).
+        attorneyId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the preparing attorney (restrict delete); optional.
+        state:
+          type: string
+          maxLength: 2
+          description: Two-letter USPS code of the state whose court the petition is filed in.
+        county:
+          type: string
+          description: County (or parish) of the filing court.
+        filingDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the petition is, or will be, filed with the clerk.
+        caseType:
+          type: string
+          enum:
+          - uncontested
+          - contested
+          - ''
+          description: Whether the divorce is expected to be uncontested (agreed) or contested.
+        groundType:
+          type: string
+          enum:
+          - no-fault
+          - fault
+          - ''
+          description: 'Kind of ground pleaded: no-fault or fault.'
+        faultGround:
+          type: string
+          enum:
+          - adultery
+          - cruelty
+          - abandonment
+          - felony-conviction
+          - impotence
+          - other
+          - ''
+          description: Fault ground pleaded, when ground_type is fault.
+        petitionerName:
+          type: string
+          description: Full legal name of the petitioner (spouse who files).
+        respondentName:
+          type: string
+          description: Full legal name of the respondent (other spouse).
+        marriageDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of the marriage.
+        marriagePlace:
+          type: string
+          description: City and state or country where the marriage took place.
+        separationDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the spouses began living separate and apart; null if still together.
+        petitionerResidencyMonths:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Whole months the petitioner has lived in the filing state immediately before filing.
+        countyResidencyDays:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Days the petitioner has lived in the filing county immediately before filing.
+        marriedOrLivedInState:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the spouses married in, or lived together as spouses in, the filing state
+            (shortens the New York residency period).
+        respondentMilitary:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the respondent is on active military duty (Servicemembers Civil Relief
+            Act affidavit).
+        hasMinorChildren:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the spouses have minor children of the marriage.
+        childrenCount:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of minor children of the marriage.
+        childrenHomeStateMonths:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Months the children have lived in the filing state with a parent (UCCJEA home-state
+            test: six months).'
+        pregnant:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether either spouse is pregnant with a child of the marriage.
+        custodyPlanDocumented:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a custody and parenting-time plan is documented.
+        childSupportWorksheetCompleted:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the state child-support guideline worksheet is completed.
+        childSupportMonthlyAmount:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Monthly child support from the worksheet, in US dollars; null when unset.
+        propertyDivisionApproach:
+          type: string
+          enum:
+          - community
+          - equitable
+          - ''
+          description: 'Property-division approach pleaded: community property or equitable distribution.'
+        settlementAgreementSigned:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether both spouses signed a marital settlement agreement.
+        financialDisclosureFiled:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the financial disclosure or affidavit is filed or ready.
+        spousalSupportRequested:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether spousal support (alimony, maintenance) is requested.
+        serviceMethod:
+          type: string
+          enum:
+          - personal
+          - acceptance
+          - mail
+          - publication
+          - none
+          - ''
+          description: 'How the respondent is, or will be, served: personal, acceptance (waiver), certified
+            mail, publication, or none yet.'
+        serviceDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the respondent was served or signed an acceptance of service.
+        respondentResponded:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the respondent has filed a response or appearance.
+        decreeEntered:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the court has entered the judgment or decree of dissolution.
+        decreeDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the decree was entered.
+        nameRestorationRequested:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether restoration of a former name is requested in the decree.
+        nameToRestore:
+          type: string
+          description: Former name to be restored.
+        certificateRequested:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a vital-records divorce certificate or certified decree is requested.

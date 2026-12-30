@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Partogram"
+              $ref: "#/components/schemas/PartogramCreate"
       responses:
         "200":
           description: The newly created Partogram
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Partogram"
+              $ref: "#/components/schemas/PartogramPatch"
       responses:
         "200":
           description: The updated Partogram
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Partogram"
+              $ref: "#/components/schemas/PartogramCreate"
       responses:
         "200":
           description: The updated Partogram
@@ -394,3 +394,162 @@ components:
         - risk_factors
         - planned_care
       description: "Parent partogram labour record header: recording context, patient identification, admission findings, and the active-phase start time that anchors the alert and action lines."
+    PartogramCreate:
+      type: object
+      description: Writable fields to create or replace a Partogram (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient this labour record is for (restricted delete).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the recording clinician (restricted delete); optional.
+        clinician_name:
+          type: string
+          description: Name of the clinician recording the partogram, as entered on the record.
+        clinician_role:
+          type: string
+          enum:
+            - midwife
+            - obstetrician
+            - nurse
+            - other
+            - ""
+          description: "Role of the recording clinician: midwife, obstetrician, nurse, or other."
+        care_setting:
+          type: string
+          enum:
+            - labour-ward
+            - birth-centre
+            - triage
+            - other
+            - ""
+          description: "Care setting: labour-ward, birth-centre, triage, or other."
+        active_phase_start_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time the active phase began (cervical dilatation 4 cm); the reference time from which elapsed hours and the alert / action lines are computed.
+        patient_identifier:
+          type: string
+          description: Local patient identifier as entered on the record.
+        age_band:
+          type: string
+          enum:
+            - under-18
+            - 18-24
+            - 25-34
+            - 35-39
+            - 40-plus
+            - ""
+          description: "Adult age band: under-18, 18-24, 25-34, 35-39, or 40-plus."
+        parity:
+          type: string
+          enum:
+            - nulliparous
+            - multiparous
+            - ""
+          description: "Parity: nulliparous (no previous birth) or multiparous."
+        gestation_weeks:
+          type: [number, 'null']
+          format: double
+          description: Completed weeks of gestation.
+        membranes_on_admission:
+          type: string
+          enum:
+            - intact
+            - ruptured
+            - ""
+          description: "Membrane status on admission: intact or ruptured."
+        risk_factors:
+          type: string
+          description: Free-text noted risk factors for the labour.
+        planned_care:
+          type: string
+          description: Free-text planned care or management for the labour.
+      required:
+        - patient_id
+        - clinician_name
+        - clinician_role
+        - care_setting
+        - patient_identifier
+        - age_band
+        - parity
+        - membranes_on_admission
+        - risk_factors
+        - planned_care
+    PartogramPatch:
+      type: object
+      description: Partial merge-patch fields for a Partogram (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient this labour record is for (restricted delete).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the recording clinician (restricted delete); optional.
+        clinician_name:
+          type: string
+          description: Name of the clinician recording the partogram, as entered on the record.
+        clinician_role:
+          type: string
+          enum:
+            - midwife
+            - obstetrician
+            - nurse
+            - other
+            - ""
+          description: "Role of the recording clinician: midwife, obstetrician, nurse, or other."
+        care_setting:
+          type: string
+          enum:
+            - labour-ward
+            - birth-centre
+            - triage
+            - other
+            - ""
+          description: "Care setting: labour-ward, birth-centre, triage, or other."
+        active_phase_start_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time the active phase began (cervical dilatation 4 cm); the reference time from which elapsed hours and the alert / action lines are computed.
+        patient_identifier:
+          type: string
+          description: Local patient identifier as entered on the record.
+        age_band:
+          type: string
+          enum:
+            - under-18
+            - 18-24
+            - 25-34
+            - 35-39
+            - 40-plus
+            - ""
+          description: "Adult age band: under-18, 18-24, 25-34, 35-39, or 40-plus."
+        parity:
+          type: string
+          enum:
+            - nulliparous
+            - multiparous
+            - ""
+          description: "Parity: nulliparous (no previous birth) or multiparous."
+        gestation_weeks:
+          type: [number, 'null']
+          format: double
+          description: Completed weeks of gestation.
+        membranes_on_admission:
+          type: string
+          enum:
+            - intact
+            - ruptured
+            - ""
+          description: "Membrane status on admission: intact or ruptured."
+        risk_factors:
+          type: string
+          description: Free-text noted risk factors for the labour.
+        planned_care:
+          type: string
+          description: Free-text planned care or management for the labour.

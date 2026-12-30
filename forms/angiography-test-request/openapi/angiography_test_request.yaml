@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AngiographyTestRequest"
+              $ref: "#/components/schemas/AngiographyTestRequestCreate"
       responses:
         "200":
           description: The newly created AngiographyTestRequest
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AngiographyTestRequest"
+              $ref: "#/components/schemas/AngiographyTestRequestPatch"
       responses:
         "200":
           description: The updated AngiographyTestRequest
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AngiographyTestRequest"
+              $ref: "#/components/schemas/AngiographyTestRequestCreate"
       responses:
         "200":
           description: The updated AngiographyTestRequest
@@ -498,3 +498,355 @@ components:
         - requester_contact
         - notes
       description: Vascular angiography request (referral). Captures the requested examination (modality + body region), the clinical indication and question, contrast and renal safety, bleeding / anticoagulation, pregnancy / radiation, IR(ME)R justification, and triage urgency.
+    AngiographyTestRequestCreate:
+      type: object
+      description: Writable fields to create or replace a AngiographyTestRequest (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - vetted
+            - scheduled
+            - rejected
+            - ""
+          description: "Request lifecycle status: draft, submitted, vetted, scheduled, rejected."
+        site_name:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+            - outpatient
+            - inpatient
+            - community
+            - emergency
+            - ""
+          description: "Care setting: outpatient, inpatient, community, emergency."
+        referral_date:
+          type: [string, 'null']
+          format: date
+          description: Date the referral was made.
+        requested_by_date:
+          type: [string, 'null']
+          format: date
+          description: Date by which the examination is requested to be performed.
+        angiography_type:
+          type: string
+          enum:
+            - ct-angiography
+            - mr-angiography
+            - catheter-dsa
+            - coronary-angiography
+            - peripheral-angiography
+            - cerebral-angiography
+            - other
+            - ""
+          description: "Requested angiography modality: ct-angiography, mr-angiography, catheter-dsa, coronary-angiography, peripheral-angiography, cerebral-angiography, other."
+        body_region:
+          type: string
+          enum:
+            - coronary
+            - cerebral
+            - carotid
+            - aorta
+            - renal
+            - peripheral-lower-limb
+            - pulmonary
+            - mesenteric
+            - other
+            - ""
+          description: "Vascular territory examined: coronary, cerebral, carotid, aorta, renal, peripheral-lower-limb, pulmonary, mesenteric, other."
+        primary_indication:
+          type: string
+          enum:
+            - suspected-coronary-disease
+            - peripheral-arterial-disease
+            - aneurysm
+            - stenosis
+            - suspected-pulmonary-embolism
+            - gi-bleeding
+            - pre-intervention-planning
+            - suspected-stroke
+            - other
+            - ""
+          description: Primary clinical indication, used for appropriateness scoring.
+        clinical_question:
+          type: string
+          maxLength: 1000
+          description: Specific clinical question the examination should answer (highest-value field).
+        relevant_history:
+          type: string
+          maxLength: 1000
+          description: Relevant medical, surgical, and vascular history.
+        contrast_required:
+          type: string
+          enum:
+            - iodinated
+            - gadolinium
+            - none
+            - unknown
+            - ""
+          description: "Contrast agent required: iodinated, gadolinium, none, unknown."
+        egfr:
+          type: [number, 'null']
+          format: double
+          description: Estimated glomerular filtration rate (mL/min/1.73 m2), used for contrast renal-safety assessment.
+        contrast_allergy:
+          type: boolean
+          description: Whether the patient has a previous contrast-media allergy / reaction.
+        diabetes:
+          type: boolean
+          description: Whether the patient has diabetes mellitus.
+        metformin:
+          type: boolean
+          description: Whether the patient takes metformin (relevant to iodinated contrast / lactic-acidosis risk).
+        taking_anticoagulant:
+          type: boolean
+          description: Whether the patient is taking an anticoagulant.
+        anticoagulant_agent:
+          type: string
+          maxLength: 255
+          description: Name of the anticoagulant agent (e.g. warfarin, apixaban, rivaroxaban).
+        taking_antiplatelet:
+          type: boolean
+          description: Whether the patient is taking an antiplatelet agent.
+        bleeding_disorder:
+          type: boolean
+          description: Whether the patient has a known bleeding disorder.
+        screen_complete:
+          type: boolean
+          description: Every question behind the contrast and radiation safety band was asked; unticked ones do not apply.
+        pregnancy_status:
+          type: string
+          enum:
+            - not-pregnant
+            - pregnant
+            - possible
+            - unknown
+            - not-applicable
+            - ""
+          description: "Pregnancy status for radiation safety: not-pregnant, pregnant, possible, unknown, not-applicable."
+        urgency:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - emergency
+            - ""
+          description: "Requested triage urgency: routine, urgent, emergency."
+        ir_me_r_justification:
+          type: string
+          maxLength: 1000
+          description: IR(ME)R justification for the radiation exposure (Ionising Radiation Medical Exposure Regulations).
+        supervising_consultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requester_contact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.
+      required:
+        - patient_id
+        - clinician_id
+        - status
+        - site_name
+        - setting
+        - angiography_type
+        - body_region
+        - primary_indication
+        - clinical_question
+        - relevant_history
+        - contrast_required
+        - contrast_allergy
+        - diabetes
+        - metformin
+        - taking_anticoagulant
+        - anticoagulant_agent
+        - taking_antiplatelet
+        - bleeding_disorder
+        - screen_complete
+        - pregnancy_status
+        - urgency
+        - ir_me_r_justification
+        - supervising_consultant
+        - requester_contact
+        - notes
+    AngiographyTestRequestPatch:
+      type: object
+      description: Partial merge-patch fields for a AngiographyTestRequest (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - vetted
+            - scheduled
+            - rejected
+            - ""
+          description: "Request lifecycle status: draft, submitted, vetted, scheduled, rejected."
+        site_name:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+            - outpatient
+            - inpatient
+            - community
+            - emergency
+            - ""
+          description: "Care setting: outpatient, inpatient, community, emergency."
+        referral_date:
+          type: [string, 'null']
+          format: date
+          description: Date the referral was made.
+        requested_by_date:
+          type: [string, 'null']
+          format: date
+          description: Date by which the examination is requested to be performed.
+        angiography_type:
+          type: string
+          enum:
+            - ct-angiography
+            - mr-angiography
+            - catheter-dsa
+            - coronary-angiography
+            - peripheral-angiography
+            - cerebral-angiography
+            - other
+            - ""
+          description: "Requested angiography modality: ct-angiography, mr-angiography, catheter-dsa, coronary-angiography, peripheral-angiography, cerebral-angiography, other."
+        body_region:
+          type: string
+          enum:
+            - coronary
+            - cerebral
+            - carotid
+            - aorta
+            - renal
+            - peripheral-lower-limb
+            - pulmonary
+            - mesenteric
+            - other
+            - ""
+          description: "Vascular territory examined: coronary, cerebral, carotid, aorta, renal, peripheral-lower-limb, pulmonary, mesenteric, other."
+        primary_indication:
+          type: string
+          enum:
+            - suspected-coronary-disease
+            - peripheral-arterial-disease
+            - aneurysm
+            - stenosis
+            - suspected-pulmonary-embolism
+            - gi-bleeding
+            - pre-intervention-planning
+            - suspected-stroke
+            - other
+            - ""
+          description: Primary clinical indication, used for appropriateness scoring.
+        clinical_question:
+          type: string
+          maxLength: 1000
+          description: Specific clinical question the examination should answer (highest-value field).
+        relevant_history:
+          type: string
+          maxLength: 1000
+          description: Relevant medical, surgical, and vascular history.
+        contrast_required:
+          type: string
+          enum:
+            - iodinated
+            - gadolinium
+            - none
+            - unknown
+            - ""
+          description: "Contrast agent required: iodinated, gadolinium, none, unknown."
+        egfr:
+          type: [number, 'null']
+          format: double
+          description: Estimated glomerular filtration rate (mL/min/1.73 m2), used for contrast renal-safety assessment.
+        contrast_allergy:
+          type: boolean
+          description: Whether the patient has a previous contrast-media allergy / reaction.
+        diabetes:
+          type: boolean
+          description: Whether the patient has diabetes mellitus.
+        metformin:
+          type: boolean
+          description: Whether the patient takes metformin (relevant to iodinated contrast / lactic-acidosis risk).
+        taking_anticoagulant:
+          type: boolean
+          description: Whether the patient is taking an anticoagulant.
+        anticoagulant_agent:
+          type: string
+          maxLength: 255
+          description: Name of the anticoagulant agent (e.g. warfarin, apixaban, rivaroxaban).
+        taking_antiplatelet:
+          type: boolean
+          description: Whether the patient is taking an antiplatelet agent.
+        bleeding_disorder:
+          type: boolean
+          description: Whether the patient has a known bleeding disorder.
+        screen_complete:
+          type: boolean
+          description: Every question behind the contrast and radiation safety band was asked; unticked ones do not apply.
+        pregnancy_status:
+          type: string
+          enum:
+            - not-pregnant
+            - pregnant
+            - possible
+            - unknown
+            - not-applicable
+            - ""
+          description: "Pregnancy status for radiation safety: not-pregnant, pregnant, possible, unknown, not-applicable."
+        urgency:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - emergency
+            - ""
+          description: "Requested triage urgency: routine, urgent, emergency."
+        ir_me_r_justification:
+          type: string
+          maxLength: 1000
+          description: IR(ME)R justification for the radiation exposure (Ionising Radiation Medical Exposure Regulations).
+        supervising_consultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requester_contact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.

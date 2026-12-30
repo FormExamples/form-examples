@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/EyePrescriptionLensRecommendation"
+              $ref: "#/components/schemas/EyePrescriptionLensRecommendationCreate"
       responses:
         "200":
           description: The newly created EyePrescriptionLensRecommendation
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/EyePrescriptionLensRecommendation"
+              $ref: "#/components/schemas/EyePrescriptionLensRecommendationPatch"
       responses:
         "200":
           description: The updated EyePrescriptionLensRecommendation
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/EyePrescriptionLensRecommendation"
+              $ref: "#/components/schemas/EyePrescriptionLensRecommendationCreate"
       responses:
         "200":
           description: The updated EyePrescriptionLensRecommendation
@@ -394,3 +394,159 @@ components:
         - tint_description
         - dispenser_notes
       description: "Lens recommendation: design, material, coatings, tint. One row per prescription."
+    EyePrescriptionLensRecommendationCreate:
+      type: object
+      description: Writable fields to create or replace a EyePrescriptionLensRecommendation (server-managed id, created_at, and updated_at omitted).
+      properties:
+        eye_prescription_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent eye_prescription (unique, 1:1).
+        lens_type:
+          type: string
+          enum:
+            - single-vision-distance
+            - single-vision-near
+            - single-vision-intermediate
+            - bifocal
+            - trifocal
+            - varifocal
+            - occupational-varifocal
+            - ""
+          description: "Lens design: single-vision-distance, single-vision-near, single-vision-intermediate, bifocal, trifocal, varifocal, occupational-varifocal."
+        material:
+          type: string
+          enum:
+            - cr-39
+            - trivex
+            - polycarbonate
+            - mid-index-1.60
+            - high-index-1.67
+            - high-index-1.74
+            - glass
+            - ""
+          description: "Lens material: cr-39, trivex, polycarbonate, mid-index-1.60, high-index-1.67, high-index-1.74, glass."
+        refractive_index:
+          type: [number, 'null']
+          format: double
+          description: Refractive index of the lens material (1.498 for CR-39, 1.586 for polycarbonate, etc.).
+        aspheric:
+          type: boolean
+          description: Whether an aspheric lens design is recommended.
+        coating_anti_reflective:
+          type: boolean
+          description: Whether anti-reflective coating is recommended.
+        coating_scratch_resistant:
+          type: boolean
+          description: Whether scratch-resistant coating is recommended.
+        coating_hydrophobic:
+          type: boolean
+          description: Whether hydrophobic coating is recommended.
+        coating_blue_light:
+          type: boolean
+          description: Whether blue-light filter coating is recommended.
+        coating_photochromic:
+          type: boolean
+          description: Whether photochromic (light-reactive) coating is recommended.
+        coating_polarised:
+          type: boolean
+          description: Whether polarised coating is recommended.
+        coating_uv_400:
+          type: boolean
+          description: Whether UV-400 protection is recommended.
+        tint_description:
+          type: string
+          maxLength: 50
+          description: "Tint description (e.g. \"brown\", \"grey\", \"G15\")."
+        tint_percent:
+          type: [integer, 'null']
+          format: int32
+          description: Tint density as a percentage (0 = clear, 85 = sunglass).
+        dispenser_notes:
+          type: string
+          description: Free-text notes for the dispensing optician.
+      required:
+        - eye_prescription_id
+        - lens_type
+        - material
+        - aspheric
+        - coating_anti_reflective
+        - coating_scratch_resistant
+        - coating_hydrophobic
+        - coating_blue_light
+        - coating_photochromic
+        - coating_polarised
+        - coating_uv_400
+        - tint_description
+        - dispenser_notes
+    EyePrescriptionLensRecommendationPatch:
+      type: object
+      description: Partial merge-patch fields for a EyePrescriptionLensRecommendation (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        eye_prescription_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent eye_prescription (unique, 1:1).
+        lens_type:
+          type: string
+          enum:
+            - single-vision-distance
+            - single-vision-near
+            - single-vision-intermediate
+            - bifocal
+            - trifocal
+            - varifocal
+            - occupational-varifocal
+            - ""
+          description: "Lens design: single-vision-distance, single-vision-near, single-vision-intermediate, bifocal, trifocal, varifocal, occupational-varifocal."
+        material:
+          type: string
+          enum:
+            - cr-39
+            - trivex
+            - polycarbonate
+            - mid-index-1.60
+            - high-index-1.67
+            - high-index-1.74
+            - glass
+            - ""
+          description: "Lens material: cr-39, trivex, polycarbonate, mid-index-1.60, high-index-1.67, high-index-1.74, glass."
+        refractive_index:
+          type: [number, 'null']
+          format: double
+          description: Refractive index of the lens material (1.498 for CR-39, 1.586 for polycarbonate, etc.).
+        aspheric:
+          type: boolean
+          description: Whether an aspheric lens design is recommended.
+        coating_anti_reflective:
+          type: boolean
+          description: Whether anti-reflective coating is recommended.
+        coating_scratch_resistant:
+          type: boolean
+          description: Whether scratch-resistant coating is recommended.
+        coating_hydrophobic:
+          type: boolean
+          description: Whether hydrophobic coating is recommended.
+        coating_blue_light:
+          type: boolean
+          description: Whether blue-light filter coating is recommended.
+        coating_photochromic:
+          type: boolean
+          description: Whether photochromic (light-reactive) coating is recommended.
+        coating_polarised:
+          type: boolean
+          description: Whether polarised coating is recommended.
+        coating_uv_400:
+          type: boolean
+          description: Whether UV-400 protection is recommended.
+        tint_description:
+          type: string
+          maxLength: 50
+          description: "Tint description (e.g. \"brown\", \"grey\", \"G15\")."
+        tint_percent:
+          type: [integer, 'null']
+          format: int32
+          description: Tint density as a percentage (0 = clear, 85 = sunglass).
+        dispenser_notes:
+          type: string
+          description: Free-text notes for the dispensing optician.

@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CasualtyCardNextOfKin"
+              $ref: "#/components/schemas/CasualtyCardNextOfKinCreate"
       responses:
         "200":
           description: The newly created CasualtyCardNextOfKin
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CasualtyCardNextOfKin"
+              $ref: "#/components/schemas/CasualtyCardNextOfKinPatch"
       responses:
         "200":
           description: The updated CasualtyCardNextOfKin
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CasualtyCardNextOfKin"
+              $ref: "#/components/schemas/CasualtyCardNextOfKinCreate"
       responses:
         "200":
           description: The updated CasualtyCardNextOfKin
@@ -339,3 +339,57 @@ components:
         - phone
         - notified
       description: 1:1 with casualty_card. Next of kin contact details and notification status.
+    CasualtyCardNextOfKinCreate:
+      type: object
+      description: Writable fields to create or replace a CasualtyCardNextOfKin (server-managed id, created_at, and updated_at omitted).
+      properties:
+        casualty_card_id:
+          type: string
+          format: uuid
+          description: FK to casualty_card (UNIQUE = 1:1 relationship).
+        name:
+          type: string
+          description: Full name of the next of kin.
+        relationship:
+          type: string
+          description: Relationship to the patient (e.g. spouse, parent, sibling).
+        phone:
+          type: string
+          description: Contact phone number for the next of kin.
+        notified:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the next of kin has been notified: yes, no, or empty string if unanswered."
+      required:
+        - casualty_card_id
+        - name
+        - relationship
+        - phone
+        - notified
+    CasualtyCardNextOfKinPatch:
+      type: object
+      description: Partial merge-patch fields for a CasualtyCardNextOfKin (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        casualty_card_id:
+          type: string
+          format: uuid
+          description: FK to casualty_card (UNIQUE = 1:1 relationship).
+        name:
+          type: string
+          description: Full name of the next of kin.
+        relationship:
+          type: string
+          description: Relationship to the patient (e.g. spouse, parent, sibling).
+        phone:
+          type: string
+          description: Contact phone number for the next of kin.
+        notified:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the next of kin has been notified: yes, no, or empty string if unanswered."

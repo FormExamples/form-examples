@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Employee"
+              $ref: "#/components/schemas/EmployeeCreate"
       responses:
         "200":
           description: The newly created Employee
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Employee"
+              $ref: "#/components/schemas/EmployeePatch"
       responses:
         "200":
           description: The updated Employee
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Employee"
+              $ref: "#/components/schemas/EmployeeCreate"
       responses:
         "200":
           description: The updated Employee
@@ -352,3 +352,84 @@ components:
         - employer_name
         - job_title
       description: Employee.
+    EmployeeCreate:
+      type: object
+      description: Writable fields to create or replace a Employee (server-managed id, created_at, and updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Name.
+        birth_date:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type: [string, 'null']
+          description: Email.
+        phone:
+          type: [string, 'null']
+          description: Phone.
+        postal_address_as_full_text:
+          type: [string, 'null']
+          description: Postal address as full text.
+        country_as_iso_3166_1_alpha_2:
+          type: [string, 'null']
+          maxLength: 2
+          description: Country as iso 3166 1 alpha 2.
+        postcode:
+          type: [string, 'null']
+          description: Postcode.
+        united_kingdom_nhs_number:
+          type: [string, 'null']
+          maxLength: 20
+          description: United kingdom NHS number.
+        employer_name:
+          type: string
+          description: Employer name.
+        job_title:
+          type: string
+          description: Job title.
+      required:
+        - name
+        - birth_date
+        - employer_name
+        - job_title
+    EmployeePatch:
+      type: object
+      description: Partial merge-patch fields for a Employee (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Name.
+        birth_date:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type: [string, 'null']
+          description: Email.
+        phone:
+          type: [string, 'null']
+          description: Phone.
+        postal_address_as_full_text:
+          type: [string, 'null']
+          description: Postal address as full text.
+        country_as_iso_3166_1_alpha_2:
+          type: [string, 'null']
+          maxLength: 2
+          description: Country as iso 3166 1 alpha 2.
+        postcode:
+          type: [string, 'null']
+          description: Postcode.
+        united_kingdom_nhs_number:
+          type: [string, 'null']
+          maxLength: 20
+          description: United kingdom NHS number.
+        employer_name:
+          type: string
+          description: Employer name.
+        job_title:
+          type: string
+          description: Job title.

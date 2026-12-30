@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/GradingFiredRule"
+              $ref: "#/components/schemas/GradingFiredRuleCreate"
       responses:
         "200":
           description: The newly created GradingFiredRule
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/GradingFiredRule"
+              $ref: "#/components/schemas/GradingFiredRulePatch"
       responses:
         "200":
           description: The updated GradingFiredRule
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/GradingFiredRule"
+              $ref: "#/components/schemas/GradingFiredRuleCreate"
       responses:
         "200":
           description: The updated GradingFiredRule
@@ -336,3 +336,51 @@ components:
         - description
         - score
       description: Denormalized record of each REBA rule that fired during grading. Preserves exact context for clinical audit.
+    GradingFiredRuleCreate:
+      type: object
+      description: Writable fields to create or replace a GradingFiredRule (server-managed id, created_at, and updated_at omitted).
+      properties:
+        grade_id:
+          type: string
+          format: uuid
+          description: FK to the grading result this fired rule belongs to.
+        rule_id:
+          type: string
+          description: FK to the REBA rule that fired.
+        system:
+          type: string
+          description: Body system or category (denormalized from reba_rule at grading time).
+        description:
+          type: string
+          description: Rule description (denormalized from reba_rule at grading time).
+        score:
+          type: integer
+          format: int32
+          description: Score contribution (denormalized from reba_rule at grading time).
+      required:
+        - grade_id
+        - rule_id
+        - system
+        - description
+        - score
+    GradingFiredRulePatch:
+      type: object
+      description: Partial merge-patch fields for a GradingFiredRule (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        grade_id:
+          type: string
+          format: uuid
+          description: FK to the grading result this fired rule belongs to.
+        rule_id:
+          type: string
+          description: FK to the REBA rule that fired.
+        system:
+          type: string
+          description: Body system or category (denormalized from reba_rule at grading time).
+        description:
+          type: string
+          description: Rule description (denormalized from reba_rule at grading time).
+        score:
+          type: integer
+          format: int32
+          description: Score contribution (denormalized from reba_rule at grading time).

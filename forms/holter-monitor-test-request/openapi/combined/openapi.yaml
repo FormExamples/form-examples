@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HolterMonitorTestRequestGradeFlag'
+              $ref: '#/components/schemas/HolterMonitorTestRequestGradeFlagCreate'
       responses:
         '200':
           description: The newly created HolterMonitorTestRequestGradeFlag
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HolterMonitorTestRequestGradeFlag'
+              $ref: '#/components/schemas/HolterMonitorTestRequestGradeFlagPatch'
       responses:
         '200':
           description: The updated HolterMonitorTestRequestGradeFlag
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HolterMonitorTestRequestGradeFlag'
+              $ref: '#/components/schemas/HolterMonitorTestRequestGradeFlagCreate'
       responses:
         '200':
           description: The updated HolterMonitorTestRequestGradeFlag
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HolterMonitorTestRequestGradeRule'
+              $ref: '#/components/schemas/HolterMonitorTestRequestGradeRuleCreate'
       responses:
         '200':
           description: The newly created HolterMonitorTestRequestGradeRule
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HolterMonitorTestRequestGradeRule'
+              $ref: '#/components/schemas/HolterMonitorTestRequestGradeRulePatch'
       responses:
         '200':
           description: The updated HolterMonitorTestRequestGradeRule
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HolterMonitorTestRequestGradeRule'
+              $ref: '#/components/schemas/HolterMonitorTestRequestGradeRuleCreate'
       responses:
         '200':
           description: The updated HolterMonitorTestRequestGradeRule
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HolterMonitorTestRequestGrade'
+              $ref: '#/components/schemas/HolterMonitorTestRequestGradeCreate'
       responses:
         '200':
           description: The newly created HolterMonitorTestRequestGrade
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HolterMonitorTestRequestGrade'
+              $ref: '#/components/schemas/HolterMonitorTestRequestGradePatch'
       responses:
         '200':
           description: The updated HolterMonitorTestRequestGrade
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HolterMonitorTestRequestGrade'
+              $ref: '#/components/schemas/HolterMonitorTestRequestGradeCreate'
       responses:
         '200':
           description: The updated HolterMonitorTestRequestGrade
@@ -1113,7 +1113,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HolterMonitorTestRequest'
+              $ref: '#/components/schemas/HolterMonitorTestRequestCreate'
       responses:
         '200':
           description: The newly created HolterMonitorTestRequest
@@ -1197,7 +1197,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HolterMonitorTestRequest'
+              $ref: '#/components/schemas/HolterMonitorTestRequestPatch'
       responses:
         '200':
           description: The updated HolterMonitorTestRequest
@@ -1244,7 +1244,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HolterMonitorTestRequest'
+              $ref: '#/components/schemas/HolterMonitorTestRequestCreate'
       responses:
         '200':
           description: The updated HolterMonitorTestRequest
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -1660,6 +1660,137 @@ components:
       - registrationBody
       - registrationNumber
       description: Requesting clinician (referrer) who completes the Holter monitor request.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - cardiologist
+          - gp
+          - hospital-doctor
+          - physiologist
+          - nurse
+          - other
+          - ''
+          description: 'Clinician role: cardiologist, gp, hospital-doctor, physiologist, nurse, other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - other
+          - ''
+          description: 'Clinician registration body: GMC, NMC, HCPC, other.'
+        registrationNumber:
+          type: string
+          description: Clinician registration number.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - cardiologist
+          - gp
+          - hospital-doctor
+          - physiologist
+          - nurse
+          - other
+          - ''
+          description: 'Clinician role: cardiologist, gp, hospital-doctor, physiologist, nurse, other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - other
+          - ''
+          description: 'Clinician registration body: GMC, NMC, HCPC, other.'
+        registrationNumber:
+          type: string
+          description: Clinician registration number.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
     HolterMonitorTestRequest:
       type: object
       properties:
@@ -1844,6 +1975,175 @@ components:
       description: Ambulatory ECG (Holter) monitoring request (referral). Captures the requested monitor
         type, primary indication and clinical question, symptoms and symptom frequency, cardiac context
         and red flags, relevant history and medications, and triage urgency.
+    HolterMonitorTestRequestCreate:
+      type: object
+      description: Writable fields to create or replace a HolterMonitorTestRequest (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinicianId:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - vetted
+          - scheduled
+          - rejected
+          - ''
+          description: 'Request lifecycle status: draft, submitted, vetted, scheduled, rejected.'
+        siteName:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+          - outpatient
+          - inpatient
+          - community
+          - emergency
+          - ''
+          description: 'Care setting: outpatient, inpatient, community, emergency.'
+        referralDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the referral was made.
+        requestedByDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date by which the monitoring is requested to be performed.
+        monitorType:
+          type: string
+          enum:
+          - 24-hour
+          - 48-hour
+          - 7-day
+          - 14-day
+          - event-recorder
+          - implantable-loop-recorder
+          - other
+          - ''
+          description: 'Requested monitor type: 24-hour, 48-hour, 7-day, 14-day, event-recorder, implantable-loop-recorder,
+            other. Used for symptom-frequency / monitor-duration appropriateness.'
+        primaryIndication:
+          type: string
+          enum:
+          - palpitations
+          - suspected-arrhythmia
+          - syncope
+          - atrial-fibrillation-detection
+          - post-stroke-af-screen
+          - rate-control-assessment
+          - qt-monitoring
+          - pacemaker-check
+          - other
+          - ''
+          description: Primary clinical indication, used for appropriateness scoring.
+        clinicalQuestion:
+          type: string
+          maxLength: 1000
+          description: Specific clinical question the monitoring should answer (highest-value field).
+        relevantHistory:
+          type: string
+          maxLength: 1000
+          description: Relevant cardiac, medical, and surgical history.
+        symptomPalpitations:
+          type: boolean
+          description: Whether the patient reports palpitations.
+        symptomSyncope:
+          type: boolean
+          description: Whether the patient reports syncope (red flag).
+        symptomPresyncope:
+          type: boolean
+          description: Whether the patient reports presyncope / near-syncope.
+        symptomBreathlessness:
+          type: boolean
+          description: Whether the patient reports breathlessness.
+        symptomFrequency:
+          type: string
+          enum:
+          - daily
+          - weekly
+          - monthly
+          - rare
+          - ''
+          description: 'Frequency of symptoms: daily, weekly, monthly, rare. Drives monitor-duration matching.'
+        knownArrhythmia:
+          type: string
+          enum:
+          - none
+          - atrial-fibrillation
+          - svt
+          - vt
+          - heart-block
+          - other
+          - ''
+          description: 'Known arrhythmia: none, atrial-fibrillation, svt, vt, heart-block, other.'
+        recentStrokeTia:
+          type: boolean
+          description: Whether the patient has had a recent stroke or TIA (AF-detection driver).
+        screenComplete:
+          type: boolean
+          description: Every question behind the clinical-priority band was asked; unticked ones do not
+            apply.
+        relevantMedications:
+          type: string
+          maxLength: 1000
+          description: Relevant current medications (e.g. rate-control, antiarrhythmics, QT-prolonging
+            drugs).
+        urgency:
+          type: string
+          enum:
+          - routine
+          - urgent
+          - ''
+          description: 'Requested triage urgency: routine, urgent.'
+        supervisingConsultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requesterContact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.
+      required:
+      - patientId
+      - clinicianId
+      - status
+      - siteName
+      - setting
+      - monitorType
+      - primaryIndication
+      - clinicalQuestion
+      - relevantHistory
+      - symptomPalpitations
+      - symptomSyncope
+      - symptomPresyncope
+      - symptomBreathlessness
+      - symptomFrequency
+      - knownArrhythmia
+      - recentStrokeTia
+      - screenComplete
+      - relevantMedications
+      - urgency
+      - supervisingConsultant
+      - requesterContact
+      - notes
     HolterMonitorTestRequestGrade:
       type: object
       properties:
@@ -1940,6 +2240,88 @@ components:
       - gradedAt
       description: 'Computed four-axis grading result: appropriateness (AHA/ACC ambulatory ECG 1-9), urgency
         / triage, request completeness, and clinical priority.'
+    HolterMonitorTestRequestGradeCreate:
+      type: object
+      description: Writable fields to create or replace a HolterMonitorTestRequestGrade (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        holterMonitorTestRequestId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent request (unique, 1:1).
+        appropriatenessScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: AHA/ACC ambulatory ECG appropriateness score (1-9), matching indication and symptom
+            frequency to monitor type.
+        appropriatenessBand:
+          type: string
+          enum:
+          - usually-appropriate
+          - may-be-appropriate
+          - usually-not-appropriate
+          - ''
+          description: 'Appropriateness band: usually-appropriate (7-9), may-be-appropriate (4-6), usually-not-appropriate
+            (1-3).'
+        triageTier:
+          type: string
+          enum:
+          - routine
+          - urgent
+          - emergency
+          - ''
+          description: 'Assigned triage tier: routine, urgent, emergency.'
+        targetTimeframe:
+          type: string
+          maxLength: 50
+          description: Target timeframe for the monitoring implied by the triage tier.
+        completenessPercent:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Request completeness as a percentage of mandatory fields (0-100).
+        priorityBand:
+          type: string
+          enum:
+          - low
+          - moderate
+          - high
+          - ''
+          description: 'Clinical priority band: low, moderate, high.'
+        recommendation:
+          type: string
+          enum:
+          - accept
+          - query-referrer
+          - redirect
+          - reject
+          - ''
+          description: 'Vetting recommendation: accept, query-referrer, redirect, reject.'
+        clinicianNotes:
+          type: string
+          description: Free-text vetting notes.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of vetting clinician electronic signature.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
+      required:
+      - holterMonitorTestRequestId
+      - appropriatenessBand
+      - triageTier
+      - targetTimeframe
+      - priorityBand
+      - recommendation
+      - clinicianNotes
+      - gradedAt
     HolterMonitorTestRequestGradeFlag:
       type: object
       properties:
@@ -2002,6 +2384,168 @@ components:
       - suggestedAction
       description: Safety-critical flags that fire independently of the four axes, with priority and a
         suggested action for the cardiac physiology / vetting team.
+    HolterMonitorTestRequestGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a HolterMonitorTestRequestGradeFlag (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        holterMonitorTestRequestGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-SYNCOPE-RED-FLAG-001).
+        category:
+          type: string
+          enum:
+          - syncope-red-flag
+          - suspected-vt
+          - post-stroke-af-detection
+          - symptom-frequency-monitor-mismatch
+          - missing-indication
+          - missing-clinical-question
+          - other
+          - ''
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "escalate to same-day cardiology review").
+      required:
+      - holterMonitorTestRequestGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    HolterMonitorTestRequestGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a HolterMonitorTestRequestGradeFlag (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        holterMonitorTestRequestGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-SYNCOPE-RED-FLAG-001).
+        category:
+          type: string
+          enum:
+          - syncope-red-flag
+          - suspected-vt
+          - post-stroke-af-detection
+          - symptom-frequency-monitor-mismatch
+          - missing-indication
+          - missing-clinical-question
+          - other
+          - ''
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "escalate to same-day cardiology review").
+    HolterMonitorTestRequestGradePatch:
+      type: object
+      description: Partial merge-patch fields for a HolterMonitorTestRequestGrade (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        holterMonitorTestRequestId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent request (unique, 1:1).
+        appropriatenessScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: AHA/ACC ambulatory ECG appropriateness score (1-9), matching indication and symptom
+            frequency to monitor type.
+        appropriatenessBand:
+          type: string
+          enum:
+          - usually-appropriate
+          - may-be-appropriate
+          - usually-not-appropriate
+          - ''
+          description: 'Appropriateness band: usually-appropriate (7-9), may-be-appropriate (4-6), usually-not-appropriate
+            (1-3).'
+        triageTier:
+          type: string
+          enum:
+          - routine
+          - urgent
+          - emergency
+          - ''
+          description: 'Assigned triage tier: routine, urgent, emergency.'
+        targetTimeframe:
+          type: string
+          maxLength: 50
+          description: Target timeframe for the monitoring implied by the triage tier.
+        completenessPercent:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Request completeness as a percentage of mandatory fields (0-100).
+        priorityBand:
+          type: string
+          enum:
+          - low
+          - moderate
+          - high
+          - ''
+          description: 'Clinical priority band: low, moderate, high.'
+        recommendation:
+          type: string
+          enum:
+          - accept
+          - query-referrer
+          - redirect
+          - reject
+          - ''
+          description: 'Vetting recommendation: accept, query-referrer, redirect, reject.'
+        clinicianNotes:
+          type: string
+          description: Free-text vetting notes.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of vetting clinician electronic signature.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
     HolterMonitorTestRequestGradeRule:
       type: object
       properties:
@@ -2052,6 +2596,218 @@ components:
       - description
       description: Audit trail of every appropriateness / urgency / completeness / priority rule that
         fired for this request.
+    HolterMonitorTestRequestGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a HolterMonitorTestRequestGradeRule (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        holterMonitorTestRequestGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 80
+          description: Stable rule identifier (e.g. R-APPROP-PALPITATIONS-01).
+        axis:
+          type: string
+          enum:
+          - appropriateness
+          - urgency
+          - completeness
+          - priority
+          - ''
+          description: 'Scoring axis the rule belongs to: appropriateness, urgency, completeness, priority.'
+        category:
+          type: string
+          maxLength: 50
+          description: Category or indication the rule relates to.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - holterMonitorTestRequestGradeId
+      - ruleId
+      - axis
+      - category
+      - description
+    HolterMonitorTestRequestGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a HolterMonitorTestRequestGradeRule (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        holterMonitorTestRequestGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 80
+          description: Stable rule identifier (e.g. R-APPROP-PALPITATIONS-01).
+        axis:
+          type: string
+          enum:
+          - appropriateness
+          - urgency
+          - completeness
+          - priority
+          - ''
+          description: 'Scoring axis the rule belongs to: appropriateness, urgency, completeness, priority.'
+        category:
+          type: string
+          maxLength: 50
+          description: Category or indication the rule relates to.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    HolterMonitorTestRequestPatch:
+      type: object
+      description: Partial merge-patch fields for a HolterMonitorTestRequest (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinicianId:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - vetted
+          - scheduled
+          - rejected
+          - ''
+          description: 'Request lifecycle status: draft, submitted, vetted, scheduled, rejected.'
+        siteName:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+          - outpatient
+          - inpatient
+          - community
+          - emergency
+          - ''
+          description: 'Care setting: outpatient, inpatient, community, emergency.'
+        referralDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the referral was made.
+        requestedByDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date by which the monitoring is requested to be performed.
+        monitorType:
+          type: string
+          enum:
+          - 24-hour
+          - 48-hour
+          - 7-day
+          - 14-day
+          - event-recorder
+          - implantable-loop-recorder
+          - other
+          - ''
+          description: 'Requested monitor type: 24-hour, 48-hour, 7-day, 14-day, event-recorder, implantable-loop-recorder,
+            other. Used for symptom-frequency / monitor-duration appropriateness.'
+        primaryIndication:
+          type: string
+          enum:
+          - palpitations
+          - suspected-arrhythmia
+          - syncope
+          - atrial-fibrillation-detection
+          - post-stroke-af-screen
+          - rate-control-assessment
+          - qt-monitoring
+          - pacemaker-check
+          - other
+          - ''
+          description: Primary clinical indication, used for appropriateness scoring.
+        clinicalQuestion:
+          type: string
+          maxLength: 1000
+          description: Specific clinical question the monitoring should answer (highest-value field).
+        relevantHistory:
+          type: string
+          maxLength: 1000
+          description: Relevant cardiac, medical, and surgical history.
+        symptomPalpitations:
+          type: boolean
+          description: Whether the patient reports palpitations.
+        symptomSyncope:
+          type: boolean
+          description: Whether the patient reports syncope (red flag).
+        symptomPresyncope:
+          type: boolean
+          description: Whether the patient reports presyncope / near-syncope.
+        symptomBreathlessness:
+          type: boolean
+          description: Whether the patient reports breathlessness.
+        symptomFrequency:
+          type: string
+          enum:
+          - daily
+          - weekly
+          - monthly
+          - rare
+          - ''
+          description: 'Frequency of symptoms: daily, weekly, monthly, rare. Drives monitor-duration matching.'
+        knownArrhythmia:
+          type: string
+          enum:
+          - none
+          - atrial-fibrillation
+          - svt
+          - vt
+          - heart-block
+          - other
+          - ''
+          description: 'Known arrhythmia: none, atrial-fibrillation, svt, vt, heart-block, other.'
+        recentStrokeTia:
+          type: boolean
+          description: Whether the patient has had a recent stroke or TIA (AF-detection driver).
+        screenComplete:
+          type: boolean
+          description: Every question behind the clinical-priority band was asked; unticked ones do not
+            apply.
+        relevantMedications:
+          type: string
+          maxLength: 1000
+          description: Relevant current medications (e.g. rate-control, antiarrhythmics, QT-prolonging
+            drugs).
+        urgency:
+          type: string
+          enum:
+          - routine
+          - urgent
+          - ''
+          description: 'Requested triage urgency: routine, urgent.'
+        supervisingConsultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requesterContact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.
     Patient:
       type: object
       properties:
@@ -2155,6 +2911,182 @@ components:
       - familyName
       - birthDate
       description: Patient
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        givenName:
+          type: string
+          maxLength: 255
+          description: Given name or names. Blank if not recorded, or if the person has only one name.
+        familyName:
+          type: string
+          maxLength: 255
+          description: Family name, or the whole name if the person has only one name.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        waistAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio
+            (WHR).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating waist-height ratio (WHR).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight as kg.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement.
+        waistHeightRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist-height ratio (WHR) measurement.
+        vo2Max:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: VO2 max measurement.
+      required:
+      - givenName
+      - familyName
+      - birthDate
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        givenName:
+          type: string
+          maxLength: 255
+          description: Given name or names. Blank if not recorded, or if the person has only one name.
+        familyName:
+          type: string
+          maxLength: 255
+          description: Family name, or the whole name if the person has only one name.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        waistAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio
+            (WHR).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating waist-height ratio (WHR).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight as kg.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement.
+        waistHeightRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist-height ratio (WHR) measurement.
+        vo2Max:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: VO2 max measurement.
     Problem:
       type: object
       description: RFC 9457 problem details

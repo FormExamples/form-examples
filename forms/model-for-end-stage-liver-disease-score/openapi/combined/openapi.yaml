@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ModelForEndStageLiverDiseaseScoreGradeFlag'
+              $ref: '#/components/schemas/ModelForEndStageLiverDiseaseScoreGradeFlagCreate'
       responses:
         '200':
           description: The newly created ModelForEndStageLiverDiseaseScoreGradeFlag
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ModelForEndStageLiverDiseaseScoreGradeFlag'
+              $ref: '#/components/schemas/ModelForEndStageLiverDiseaseScoreGradeFlagPatch'
       responses:
         '200':
           description: The updated ModelForEndStageLiverDiseaseScoreGradeFlag
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ModelForEndStageLiverDiseaseScoreGradeFlag'
+              $ref: '#/components/schemas/ModelForEndStageLiverDiseaseScoreGradeFlagCreate'
       responses:
         '200':
           description: The updated ModelForEndStageLiverDiseaseScoreGradeFlag
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ModelForEndStageLiverDiseaseScoreGradeRule'
+              $ref: '#/components/schemas/ModelForEndStageLiverDiseaseScoreGradeRuleCreate'
       responses:
         '200':
           description: The newly created ModelForEndStageLiverDiseaseScoreGradeRule
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ModelForEndStageLiverDiseaseScoreGradeRule'
+              $ref: '#/components/schemas/ModelForEndStageLiverDiseaseScoreGradeRulePatch'
       responses:
         '200':
           description: The updated ModelForEndStageLiverDiseaseScoreGradeRule
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ModelForEndStageLiverDiseaseScoreGradeRule'
+              $ref: '#/components/schemas/ModelForEndStageLiverDiseaseScoreGradeRuleCreate'
       responses:
         '200':
           description: The updated ModelForEndStageLiverDiseaseScoreGradeRule
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ModelForEndStageLiverDiseaseScoreGrade'
+              $ref: '#/components/schemas/ModelForEndStageLiverDiseaseScoreGradeCreate'
       responses:
         '200':
           description: The newly created ModelForEndStageLiverDiseaseScoreGrade
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ModelForEndStageLiverDiseaseScoreGrade'
+              $ref: '#/components/schemas/ModelForEndStageLiverDiseaseScoreGradePatch'
       responses:
         '200':
           description: The updated ModelForEndStageLiverDiseaseScoreGrade
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ModelForEndStageLiverDiseaseScoreGrade'
+              $ref: '#/components/schemas/ModelForEndStageLiverDiseaseScoreGradeCreate'
       responses:
         '200':
           description: The updated ModelForEndStageLiverDiseaseScoreGrade
@@ -1113,7 +1113,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ModelForEndStageLiverDiseaseScore'
+              $ref: '#/components/schemas/ModelForEndStageLiverDiseaseScoreCreate'
       responses:
         '200':
           description: The newly created ModelForEndStageLiverDiseaseScore
@@ -1197,7 +1197,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ModelForEndStageLiverDiseaseScore'
+              $ref: '#/components/schemas/ModelForEndStageLiverDiseaseScorePatch'
       responses:
         '200':
           description: The updated ModelForEndStageLiverDiseaseScore
@@ -1244,7 +1244,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ModelForEndStageLiverDiseaseScore'
+              $ref: '#/components/schemas/ModelForEndStageLiverDiseaseScoreCreate'
       responses:
         '200':
           description: The updated ModelForEndStageLiverDiseaseScore
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -1655,6 +1655,127 @@ components:
       - registrationBody
       - registrationNumber
       description: Clinician identifying information for the assessing clinician.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Clinician full name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - hepatologist
+          - gastroenterologist
+          - transplant-coordinator
+          - intensivist
+          - other
+          - ''
+          description: 'Primary clinical role: hepatologist, gastroenterologist, transplant-coordinator,
+            intensivist, or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Clinician full name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - hepatologist
+          - gastroenterologist
+          - transplant-coordinator
+          - intensivist
+          - other
+          - ''
+          description: 'Primary clinical role: hepatologist, gastroenterologist, transplant-coordinator,
+            intensivist, or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
     ModelForEndStageLiverDiseaseScore:
       type: object
       properties:
@@ -1823,6 +1944,159 @@ components:
       description: 'Main MELD assessment record: assessment context, patient identification, chosen MELD
         variant, and the laboratory inputs (total bilirubin, INR, serum creatinine, dialysis history,
         serum sodium, and serum albumin).'
+    ModelForEndStageLiverDiseaseScoreCreate:
+      type: object
+      description: Writable fields to create or replace a ModelForEndStageLiverDiseaseScore (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being assessed (delete restricted).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the assessing clinician (optional; delete restricted).
+        clinicianName:
+          type: string
+          maxLength: 255
+          description: Name of the assessing clinician as recorded on the assessment.
+        clinicianRole:
+          type: string
+          enum:
+          - hepatologist
+          - gastroenterologist
+          - transplant-coordinator
+          - intensivist
+          - other
+          - ''
+          description: 'Role of the assessing clinician: hepatologist, gastroenterologist, transplant-coordinator,
+            intensivist, or other.'
+        assessedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the assessment was performed.
+        careSetting:
+          type: string
+          enum:
+          - hepatology-clinic
+          - transplant-unit
+          - intensive-care
+          - ward
+          - other
+          - ''
+          description: 'Care setting: hepatology-clinic, transplant-unit, intensive-care, ward, or other.'
+        meldVariant:
+          type: string
+          enum:
+          - meld
+          - meld-na
+          - meld-3
+          - ''
+          description: 'Chosen MELD variant: meld (original), meld-na (sodium-corrected), or meld-3 (MELD
+            3.0).'
+        patientIdentifier:
+          type: string
+          maxLength: 100
+          description: Local patient identifier as recorded on the assessment.
+        ageBand:
+          type: string
+          enum:
+          - 16-39
+          - 40-59
+          - 60-74
+          - 75-plus
+          - ''
+          description: 'Adult age band: 16-39, 40-59, 60-74, or 75-plus.'
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Patient sex recorded for the assessment: female, male, intersex, or unknown (the
+            female indicator is used by MELD 3.0).'
+        bilirubin:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Measured total bilirubin, in the unit given by bilirubin_unit.
+        bilirubinUnit:
+          type: string
+          enum:
+          - mg/dL
+          - umol/L
+          - ''
+          description: 'Unit for the bilirubin value: mg/dL or umol/L (converted to mg/dL by the engine).'
+        inr:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: International Normalised Ratio (INR) of prothrombin time.
+        creatinine:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Measured serum creatinine, in the unit given by creatinine_unit.
+        creatinineUnit:
+          type: string
+          enum:
+          - mg/dL
+          - umol/L
+          - ''
+          description: 'Unit for the creatinine value: mg/dL or umol/L (converted to mg/dL by the engine).'
+        dialysisSessionsPastWeek:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Count of haemodialysis sessions in the past 7 days; >= 2 triggers the dialysis
+            creatinine rule (creatinine set to 4.0 mg/dL).
+        cvvhd24h:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient received >= 24 h of continuous veno-venous haemodialysis (CVVHD)
+            in the past 7 days; yes triggers the dialysis creatinine rule.
+        sodium:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Serum sodium in mEq/L; used by the MELD-Na and MELD 3.0 variants (clamped to 125-137).
+        albumin:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Serum albumin in g/dL; used by the MELD 3.0 variant (clamped to 1.5-3.5).
+        clinicalNote:
+          type: string
+          description: Free-text clinical note recorded with the assessment.
+      required:
+      - patientId
+      - clinicianName
+      - clinicianRole
+      - careSetting
+      - meldVariant
+      - patientIdentifier
+      - ageBand
+      - sex
+      - bilirubinUnit
+      - creatinineUnit
+      - cvvhd24h
+      - clinicalNote
     ModelForEndStageLiverDiseaseScoreGrade:
       type: object
       properties:
@@ -1902,6 +2176,71 @@ components:
       - gradedAt
       description: 'Computed MELD grading result: derived intermediate values, the integer MELD score
         (6-40 when computable), the mapped 3-month mortality band, and the estimated mortality percentage.'
+    ModelForEndStageLiverDiseaseScoreGradeCreate:
+      type: object
+      description: Writable fields to create or replace a ModelForEndStageLiverDiseaseScoreGrade (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        modelForEndStageLiverDiseaseScoreId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        bilirubinMgDl:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Total bilirubin converted to mg/dL (from umol/L when required).
+        creatinineMgDl:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Serum creatinine converted to mg/dL (from umol/L when required), before the dialysis
+            rule and bounds.
+        creatinineAdjusted:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Creatinine after the dialysis rule (set to 4.0 mg/dL when the rule applied), before
+            the 1.0-4.0 bounds.
+        dialysisRuleApplied:
+          type: boolean
+          description: True when the dialysis creatinine rule applied (>= 2 haemodialysis sessions in
+            the past 7 days or >= 24 h CVVHD).
+        meldScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Integer MELD score clamped to 6-40; NULL when a required lab input for the chosen
+            variant is missing.
+        mortalityBand:
+          type: string
+          enum:
+          - low
+          - moderate
+          - high
+          - very-high
+          - extreme
+          - ''
+          description: 'Mapped estimated 3-month mortality band: low, moderate, high, very-high, or extreme.'
+        estimatedMortalityPercent:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Estimated 3-month mortality as a percentage for the mapped band.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+      required:
+      - modelForEndStageLiverDiseaseScoreId
+      - dialysisRuleApplied
+      - mortalityBand
+      - gradedAt
     ModelForEndStageLiverDiseaseScoreGradeFlag:
       type: object
       properties:
@@ -1966,6 +2305,159 @@ components:
       - suggestedAction
       description: Red-flag issues that fire alongside the MELD score, with priority and a suggested action
         for the clinical team.
+    ModelForEndStageLiverDiseaseScoreGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a ModelForEndStageLiverDiseaseScoreGradeFlag (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        modelForEndStageLiverDiseaseScoreGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-TRANSPLANT-REFERRAL-001).
+        category:
+          type: string
+          enum:
+          - transplant-referral
+          - urgent-review
+          - on-dialysis
+          - hyponatraemia
+          - coagulopathy
+          - incomplete
+          - incomplete-assessment
+          - other
+          - ''
+          description: 'Flag category: transplant-referral, urgent-review, on-dialysis, hyponatraemia,
+            coagulopathy, incomplete, incomplete-assessment, or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "discuss with a transplant centre").
+      required:
+      - modelForEndStageLiverDiseaseScoreGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    ModelForEndStageLiverDiseaseScoreGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a ModelForEndStageLiverDiseaseScoreGradeFlag (omitted
+        fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        modelForEndStageLiverDiseaseScoreGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-TRANSPLANT-REFERRAL-001).
+        category:
+          type: string
+          enum:
+          - transplant-referral
+          - urgent-review
+          - on-dialysis
+          - hyponatraemia
+          - coagulopathy
+          - incomplete
+          - incomplete-assessment
+          - other
+          - ''
+          description: 'Flag category: transplant-referral, urgent-review, on-dialysis, hyponatraemia,
+            coagulopathy, incomplete, incomplete-assessment, or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "discuss with a transplant centre").
+    ModelForEndStageLiverDiseaseScoreGradePatch:
+      type: object
+      description: Partial merge-patch fields for a ModelForEndStageLiverDiseaseScoreGrade (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        modelForEndStageLiverDiseaseScoreId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        bilirubinMgDl:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Total bilirubin converted to mg/dL (from umol/L when required).
+        creatinineMgDl:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Serum creatinine converted to mg/dL (from umol/L when required), before the dialysis
+            rule and bounds.
+        creatinineAdjusted:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Creatinine after the dialysis rule (set to 4.0 mg/dL when the rule applied), before
+            the 1.0-4.0 bounds.
+        dialysisRuleApplied:
+          type: boolean
+          description: True when the dialysis creatinine rule applied (>= 2 haemodialysis sessions in
+            the past 7 days or >= 24 h CVVHD).
+        meldScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Integer MELD score clamped to 6-40; NULL when a required lab input for the chosen
+            variant is missing.
+        mortalityBand:
+          type: string
+          enum:
+          - low
+          - moderate
+          - high
+          - very-high
+          - extreme
+          - ''
+          description: 'Mapped estimated 3-month mortality band: low, moderate, high, very-high, or extreme.'
+        estimatedMortalityPercent:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Estimated 3-month mortality as a percentage for the mapped band.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
     ModelForEndStageLiverDiseaseScoreGradeRule:
       type: object
       properties:
@@ -2029,6 +2521,238 @@ components:
       - description
       description: 'Audit trail of every calculation rule that fired during MELD computation: formula
         component, numeric contribution, category, and description.'
+    ModelForEndStageLiverDiseaseScoreGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a ModelForEndStageLiverDiseaseScoreGradeRule (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        modelForEndStageLiverDiseaseScoreGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-CREATININE-DIALYSIS-01).
+        component:
+          type: string
+          enum:
+          - bilirubin
+          - inr
+          - creatinine
+          - sodium
+          - albumin
+          - dialysis
+          - variant
+          - band
+          - other
+          description: 'Formula component the rule belongs to: bilirubin, inr, creatinine, sodium, albumin,
+            dialysis, variant, band, or other.'
+        contribution:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Numeric contribution this rule made to the score (e.g. a weighted-log term or an
+            applied bound/clamp value).
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. unit-conversion, dialysis-rule, bound, sodium-correction,
+            band-map).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - modelForEndStageLiverDiseaseScoreGradeId
+      - ruleId
+      - component
+      - category
+      - description
+    ModelForEndStageLiverDiseaseScoreGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a ModelForEndStageLiverDiseaseScoreGradeRule (omitted
+        fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        modelForEndStageLiverDiseaseScoreGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-CREATININE-DIALYSIS-01).
+        component:
+          type: string
+          enum:
+          - bilirubin
+          - inr
+          - creatinine
+          - sodium
+          - albumin
+          - dialysis
+          - variant
+          - band
+          - other
+          description: 'Formula component the rule belongs to: bilirubin, inr, creatinine, sodium, albumin,
+            dialysis, variant, band, or other.'
+        contribution:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Numeric contribution this rule made to the score (e.g. a weighted-log term or an
+            applied bound/clamp value).
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. unit-conversion, dialysis-rule, bound, sodium-correction,
+            band-map).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    ModelForEndStageLiverDiseaseScorePatch:
+      type: object
+      description: Partial merge-patch fields for a ModelForEndStageLiverDiseaseScore (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being assessed (delete restricted).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the assessing clinician (optional; delete restricted).
+        clinicianName:
+          type: string
+          maxLength: 255
+          description: Name of the assessing clinician as recorded on the assessment.
+        clinicianRole:
+          type: string
+          enum:
+          - hepatologist
+          - gastroenterologist
+          - transplant-coordinator
+          - intensivist
+          - other
+          - ''
+          description: 'Role of the assessing clinician: hepatologist, gastroenterologist, transplant-coordinator,
+            intensivist, or other.'
+        assessedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the assessment was performed.
+        careSetting:
+          type: string
+          enum:
+          - hepatology-clinic
+          - transplant-unit
+          - intensive-care
+          - ward
+          - other
+          - ''
+          description: 'Care setting: hepatology-clinic, transplant-unit, intensive-care, ward, or other.'
+        meldVariant:
+          type: string
+          enum:
+          - meld
+          - meld-na
+          - meld-3
+          - ''
+          description: 'Chosen MELD variant: meld (original), meld-na (sodium-corrected), or meld-3 (MELD
+            3.0).'
+        patientIdentifier:
+          type: string
+          maxLength: 100
+          description: Local patient identifier as recorded on the assessment.
+        ageBand:
+          type: string
+          enum:
+          - 16-39
+          - 40-59
+          - 60-74
+          - 75-plus
+          - ''
+          description: 'Adult age band: 16-39, 40-59, 60-74, or 75-plus.'
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Patient sex recorded for the assessment: female, male, intersex, or unknown (the
+            female indicator is used by MELD 3.0).'
+        bilirubin:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Measured total bilirubin, in the unit given by bilirubin_unit.
+        bilirubinUnit:
+          type: string
+          enum:
+          - mg/dL
+          - umol/L
+          - ''
+          description: 'Unit for the bilirubin value: mg/dL or umol/L (converted to mg/dL by the engine).'
+        inr:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: International Normalised Ratio (INR) of prothrombin time.
+        creatinine:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Measured serum creatinine, in the unit given by creatinine_unit.
+        creatinineUnit:
+          type: string
+          enum:
+          - mg/dL
+          - umol/L
+          - ''
+          description: 'Unit for the creatinine value: mg/dL or umol/L (converted to mg/dL by the engine).'
+        dialysisSessionsPastWeek:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Count of haemodialysis sessions in the past 7 days; >= 2 triggers the dialysis
+            creatinine rule (creatinine set to 4.0 mg/dL).
+        cvvhd24h:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient received >= 24 h of continuous veno-venous haemodialysis (CVVHD)
+            in the past 7 days; yes triggers the dialysis creatinine rule.
+        sodium:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Serum sodium in mEq/L; used by the MELD-Na and MELD 3.0 variants (clamped to 125-137).
+        albumin:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Serum albumin in g/dL; used by the MELD 3.0 variant (clamped to 1.5-3.5).
+        clinicalNote:
+          type: string
+          description: Free-text clinical note recorded with the assessment.
     Patient:
       type: object
       properties:
@@ -2128,6 +2852,173 @@ components:
       - sex
       - allergiesSummary
       description: Patient demographic information used by the MELD assessment record.
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
+      required:
+      - name
+      - birthDate
+      - sex
+      - allergiesSummary
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
     Problem:
       type: object
       description: RFC 9457 problem details

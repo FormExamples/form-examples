@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Patient"
+              $ref: "#/components/schemas/PatientCreate"
       responses:
         "200":
           description: The newly created Patient
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Patient"
+              $ref: "#/components/schemas/PatientPatch"
       responses:
         "200":
           description: The updated Patient
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Patient"
+              $ref: "#/components/schemas/PatientCreate"
       responses:
         "200":
           description: The updated Patient
@@ -388,3 +388,149 @@ components:
         - emergency_contact_relationship
         - emergency_contact_phone
       description: Passenger (MEDIF subject) demographic and identity information.
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Passenger full legal name as on travel document.
+        birth_date:
+          type: [string, 'null']
+          format: date
+          description: Date of birth.
+        sex_at_birth:
+          type: string
+          enum:
+            - female
+            - male
+            - intersex
+            - unknown
+            - ""
+          description: "Sex at birth: female, male, intersex, or unknown."
+        nationality_as_iso_3166_1_alpha_2:
+          type: [string, 'null']
+          maxLength: 2
+          description: Nationality as ISO 3166-1 alpha-2 country code.
+        passport_number:
+          type: string
+          description: Passport number used for the booking.
+        united_kingdom_nhs_number:
+          type: [string, 'null']
+          maxLength: 12
+          description: United Kingdom NHS number, if applicable.
+        national_health_id:
+          type: string
+          description: National health identifier other than UK NHS, if applicable.
+        email:
+          type: string
+          description: Email address.
+        phone:
+          type: string
+          description: Phone number including international dialling code.
+        postal_address_as_full_text:
+          type: string
+          description: Postal address as full text.
+        country_as_iso_3166_1_alpha_2:
+          type: [string, 'null']
+          maxLength: 2
+          description: Country of residence as ISO 3166-1 alpha-2.
+        postcode:
+          type: string
+          description: Postal code of residence.
+        emergency_contact_name:
+          type: string
+          description: Emergency contact name.
+        emergency_contact_relationship:
+          type: string
+          description: Emergency contact relationship to the passenger.
+        emergency_contact_phone:
+          type: string
+          description: Emergency contact phone number.
+        weight_as_kg:
+          type: [number, 'null']
+          format: double
+          description: Body weight in kilograms (for stretcher / seat planning).
+        height_as_cm:
+          type: [number, 'null']
+          format: double
+          description: Body height in centimetres.
+      required:
+        - name
+        - sex_at_birth
+        - passport_number
+        - national_health_id
+        - email
+        - phone
+        - postal_address_as_full_text
+        - postcode
+        - emergency_contact_name
+        - emergency_contact_relationship
+        - emergency_contact_phone
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Passenger full legal name as on travel document.
+        birth_date:
+          type: [string, 'null']
+          format: date
+          description: Date of birth.
+        sex_at_birth:
+          type: string
+          enum:
+            - female
+            - male
+            - intersex
+            - unknown
+            - ""
+          description: "Sex at birth: female, male, intersex, or unknown."
+        nationality_as_iso_3166_1_alpha_2:
+          type: [string, 'null']
+          maxLength: 2
+          description: Nationality as ISO 3166-1 alpha-2 country code.
+        passport_number:
+          type: string
+          description: Passport number used for the booking.
+        united_kingdom_nhs_number:
+          type: [string, 'null']
+          maxLength: 12
+          description: United Kingdom NHS number, if applicable.
+        national_health_id:
+          type: string
+          description: National health identifier other than UK NHS, if applicable.
+        email:
+          type: string
+          description: Email address.
+        phone:
+          type: string
+          description: Phone number including international dialling code.
+        postal_address_as_full_text:
+          type: string
+          description: Postal address as full text.
+        country_as_iso_3166_1_alpha_2:
+          type: [string, 'null']
+          maxLength: 2
+          description: Country of residence as ISO 3166-1 alpha-2.
+        postcode:
+          type: string
+          description: Postal code of residence.
+        emergency_contact_name:
+          type: string
+          description: Emergency contact name.
+        emergency_contact_relationship:
+          type: string
+          description: Emergency contact relationship to the passenger.
+        emergency_contact_phone:
+          type: string
+          description: Emergency contact phone number.
+        weight_as_kg:
+          type: [number, 'null']
+          format: double
+          description: Body weight in kilograms (for stretcher / seat planning).
+        height_as_cm:
+          type: [number, 'null']
+          format: double
+          description: Body height in centimetres.

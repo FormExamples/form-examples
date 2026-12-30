@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/HolterMonitorTestResult"
+              $ref: "#/components/schemas/HolterMonitorTestResultCreate"
       responses:
         "200":
           description: The newly created HolterMonitorTestResult
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/HolterMonitorTestResult"
+              $ref: "#/components/schemas/HolterMonitorTestResultPatch"
       responses:
         "200":
           description: The updated HolterMonitorTestResult
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/HolterMonitorTestResult"
+              $ref: "#/components/schemas/HolterMonitorTestResultCreate"
       responses:
         "200":
           description: The updated HolterMonitorTestResult
@@ -469,3 +469,301 @@ components:
         - critical_result_communicated
         - reported_to
       description: Ambulatory ECG (Holter) monitor result (report). Captures the monitor type and recording quality, clinical history, the rhythm and rate summary (mean / minimum / maximum heart rate, longest pause, ectopy burden), structured findings (AF, significant pauses, VT, SVT, high-grade AV block, symptom-rhythm correlation, normal study), the narrative and impression, recommended follow-up, and critical-result communication. This is the source-of-truth record that the four-axis interpretation grade is computed from.
+    HolterMonitorTestResultCreate:
+      type: object
+      description: Writable fields to create or replace a HolterMonitorTestResult (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the reporting clinician (cardiologist / cardiac physiologist).
+        originating_request_reference:
+          type: string
+          maxLength: 255
+          description: Free-text reference linking this report back to the originating Holter monitor request (referral).
+        report_status:
+          type: string
+          enum:
+            - preliminary
+            - final
+            - amended
+            - cancelled
+            - ""
+          description: "Report lifecycle status: preliminary, final, amended, cancelled."
+        monitor_type:
+          type: string
+          enum:
+            - 24-hour
+            - 48-hour
+            - 7-day
+            - 14-day
+            - event-recorder
+            - implantable-loop-recorder
+            - other
+            - ""
+          description: "Monitor type actually used: 24-hour, 48-hour, 7-day, 14-day, event-recorder, implantable-loop-recorder, other."
+        performed_date:
+          type: [string, 'null']
+          format: date
+          description: Date the Holter recording was performed (recording start / hook-up).
+        reported_date:
+          type: [string, 'null']
+          format: date
+          description: Date the report was authored / signed.
+        recording_duration_hours:
+          type: [number, 'null']
+          format: double
+          description: Total analysable recording duration in hours, for recording-quality assessment.
+        analysed_percent:
+          type: [number, 'null']
+          format: double
+          description: Percentage of the recording that was analysable / interpretable (0-100), for recording-quality assessment.
+        clinical_history:
+          type: string
+          maxLength: 1000
+          description: Clinical history and the question the monitoring was performed to answer.
+        predominant_rhythm:
+          type: string
+          enum:
+            - sinus
+            - atrial-fibrillation
+            - paced
+            - other
+            - ""
+          description: "Predominant underlying rhythm: sinus, atrial-fibrillation, paced, other."
+        mean_heart_rate_bpm:
+          type: [integer, 'null']
+          format: int32
+          description: Mean (24-hour average) heart rate in beats per minute.
+        minimum_heart_rate_bpm:
+          type: [integer, 'null']
+          format: int32
+          description: Minimum heart rate in beats per minute (bradycardia screen).
+        maximum_heart_rate_bpm:
+          type: [integer, 'null']
+          format: int32
+          description: Maximum heart rate in beats per minute (tachycardia screen).
+        longest_pause_seconds:
+          type: [number, 'null']
+          format: double
+          description: Longest R-R pause in seconds; pauses > 3 seconds are clinically significant.
+        ventricular_ectopic_percent:
+          type: [number, 'null']
+          format: double
+          description: Ventricular ectopic (VE / PVC) burden as a percentage of total beats.
+        supraventricular_ectopic_percent:
+          type: [number, 'null']
+          format: double
+          description: Supraventricular ectopic (SVE / PAC) burden as a percentage of total beats.
+        atrial_fibrillation_detected:
+          type: boolean
+          description: Whether atrial fibrillation (or flutter) was detected during the recording.
+        significant_pauses:
+          type: boolean
+          description: Whether significant pauses (> 3 seconds) were recorded.
+        ventricular_tachycardia:
+          type: boolean
+          description: Whether ventricular tachycardia (sustained or non-sustained) was recorded (critical finding).
+        supraventricular_tachycardia:
+          type: boolean
+          description: Whether supraventricular tachycardia (SVT) was recorded.
+        high_grade_av_block:
+          type: boolean
+          description: Whether high-grade AV block (Mobitz II or third-degree) was recorded (critical finding).
+        symptom_rhythm_correlation:
+          type: boolean
+          description: Whether reported symptoms correlated with a recorded rhythm abnormality (diary correlation).
+        normal_study:
+          type: boolean
+          description: Whether the study is normal (no significant arrhythmia, conduction abnormality, or pause).
+        findings_narrative:
+          type: string
+          maxLength: 2000
+          description: Narrative description of the rhythm findings (the body of the report).
+        comparison_with_previous:
+          type: string
+          maxLength: 1000
+          description: Comparison with relevant previous ambulatory ECG studies.
+        impression:
+          type: string
+          maxLength: 2000
+          description: Summary impression / conclusion answering the clinical question.
+        reporting_category:
+          type: string
+          maxLength: 50
+          description: Free-text structured-reporting category label (e.g. a rhythm or AF-burden category).
+        recommended_follow_up:
+          type: string
+          maxLength: 1000
+          description: Recommended follow-up monitoring, referral, or management.
+        critical_result_communicated:
+          type: boolean
+          description: Whether a critical or unexpected significant result was communicated directly to the referrer.
+        reported_to:
+          type: string
+          maxLength: 500
+          description: Who the critical / urgent result was communicated to, with date and time if applicable.
+      required:
+        - patient_id
+        - clinician_id
+        - originating_request_reference
+        - report_status
+        - monitor_type
+        - clinical_history
+        - predominant_rhythm
+        - atrial_fibrillation_detected
+        - significant_pauses
+        - ventricular_tachycardia
+        - supraventricular_tachycardia
+        - high_grade_av_block
+        - symptom_rhythm_correlation
+        - normal_study
+        - findings_narrative
+        - comparison_with_previous
+        - impression
+        - reporting_category
+        - recommended_follow_up
+        - critical_result_communicated
+        - reported_to
+    HolterMonitorTestResultPatch:
+      type: object
+      description: Partial merge-patch fields for a HolterMonitorTestResult (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the reporting clinician (cardiologist / cardiac physiologist).
+        originating_request_reference:
+          type: string
+          maxLength: 255
+          description: Free-text reference linking this report back to the originating Holter monitor request (referral).
+        report_status:
+          type: string
+          enum:
+            - preliminary
+            - final
+            - amended
+            - cancelled
+            - ""
+          description: "Report lifecycle status: preliminary, final, amended, cancelled."
+        monitor_type:
+          type: string
+          enum:
+            - 24-hour
+            - 48-hour
+            - 7-day
+            - 14-day
+            - event-recorder
+            - implantable-loop-recorder
+            - other
+            - ""
+          description: "Monitor type actually used: 24-hour, 48-hour, 7-day, 14-day, event-recorder, implantable-loop-recorder, other."
+        performed_date:
+          type: [string, 'null']
+          format: date
+          description: Date the Holter recording was performed (recording start / hook-up).
+        reported_date:
+          type: [string, 'null']
+          format: date
+          description: Date the report was authored / signed.
+        recording_duration_hours:
+          type: [number, 'null']
+          format: double
+          description: Total analysable recording duration in hours, for recording-quality assessment.
+        analysed_percent:
+          type: [number, 'null']
+          format: double
+          description: Percentage of the recording that was analysable / interpretable (0-100), for recording-quality assessment.
+        clinical_history:
+          type: string
+          maxLength: 1000
+          description: Clinical history and the question the monitoring was performed to answer.
+        predominant_rhythm:
+          type: string
+          enum:
+            - sinus
+            - atrial-fibrillation
+            - paced
+            - other
+            - ""
+          description: "Predominant underlying rhythm: sinus, atrial-fibrillation, paced, other."
+        mean_heart_rate_bpm:
+          type: [integer, 'null']
+          format: int32
+          description: Mean (24-hour average) heart rate in beats per minute.
+        minimum_heart_rate_bpm:
+          type: [integer, 'null']
+          format: int32
+          description: Minimum heart rate in beats per minute (bradycardia screen).
+        maximum_heart_rate_bpm:
+          type: [integer, 'null']
+          format: int32
+          description: Maximum heart rate in beats per minute (tachycardia screen).
+        longest_pause_seconds:
+          type: [number, 'null']
+          format: double
+          description: Longest R-R pause in seconds; pauses > 3 seconds are clinically significant.
+        ventricular_ectopic_percent:
+          type: [number, 'null']
+          format: double
+          description: Ventricular ectopic (VE / PVC) burden as a percentage of total beats.
+        supraventricular_ectopic_percent:
+          type: [number, 'null']
+          format: double
+          description: Supraventricular ectopic (SVE / PAC) burden as a percentage of total beats.
+        atrial_fibrillation_detected:
+          type: boolean
+          description: Whether atrial fibrillation (or flutter) was detected during the recording.
+        significant_pauses:
+          type: boolean
+          description: Whether significant pauses (> 3 seconds) were recorded.
+        ventricular_tachycardia:
+          type: boolean
+          description: Whether ventricular tachycardia (sustained or non-sustained) was recorded (critical finding).
+        supraventricular_tachycardia:
+          type: boolean
+          description: Whether supraventricular tachycardia (SVT) was recorded.
+        high_grade_av_block:
+          type: boolean
+          description: Whether high-grade AV block (Mobitz II or third-degree) was recorded (critical finding).
+        symptom_rhythm_correlation:
+          type: boolean
+          description: Whether reported symptoms correlated with a recorded rhythm abnormality (diary correlation).
+        normal_study:
+          type: boolean
+          description: Whether the study is normal (no significant arrhythmia, conduction abnormality, or pause).
+        findings_narrative:
+          type: string
+          maxLength: 2000
+          description: Narrative description of the rhythm findings (the body of the report).
+        comparison_with_previous:
+          type: string
+          maxLength: 1000
+          description: Comparison with relevant previous ambulatory ECG studies.
+        impression:
+          type: string
+          maxLength: 2000
+          description: Summary impression / conclusion answering the clinical question.
+        reporting_category:
+          type: string
+          maxLength: 50
+          description: Free-text structured-reporting category label (e.g. a rhythm or AF-burden category).
+        recommended_follow_up:
+          type: string
+          maxLength: 1000
+          description: Recommended follow-up monitoring, referral, or management.
+        critical_result_communicated:
+          type: boolean
+          description: Whether a critical or unexpected significant result was communicated directly to the referrer.
+        reported_to:
+          type: string
+          maxLength: 500
+          description: Who the critical / urgent result was communicated to, with date and time if applicable.

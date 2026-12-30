@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CtScanTestRequestGradeFlag'
+              $ref: '#/components/schemas/CtScanTestRequestGradeFlagCreate'
       responses:
         '200':
           description: The newly created CtScanTestRequestGradeFlag
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CtScanTestRequestGradeFlag'
+              $ref: '#/components/schemas/CtScanTestRequestGradeFlagPatch'
       responses:
         '200':
           description: The updated CtScanTestRequestGradeFlag
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CtScanTestRequestGradeFlag'
+              $ref: '#/components/schemas/CtScanTestRequestGradeFlagCreate'
       responses:
         '200':
           description: The updated CtScanTestRequestGradeFlag
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CtScanTestRequestGradeRule'
+              $ref: '#/components/schemas/CtScanTestRequestGradeRuleCreate'
       responses:
         '200':
           description: The newly created CtScanTestRequestGradeRule
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CtScanTestRequestGradeRule'
+              $ref: '#/components/schemas/CtScanTestRequestGradeRulePatch'
       responses:
         '200':
           description: The updated CtScanTestRequestGradeRule
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CtScanTestRequestGradeRule'
+              $ref: '#/components/schemas/CtScanTestRequestGradeRuleCreate'
       responses:
         '200':
           description: The updated CtScanTestRequestGradeRule
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CtScanTestRequestGrade'
+              $ref: '#/components/schemas/CtScanTestRequestGradeCreate'
       responses:
         '200':
           description: The newly created CtScanTestRequestGrade
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CtScanTestRequestGrade'
+              $ref: '#/components/schemas/CtScanTestRequestGradePatch'
       responses:
         '200':
           description: The updated CtScanTestRequestGrade
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CtScanTestRequestGrade'
+              $ref: '#/components/schemas/CtScanTestRequestGradeCreate'
       responses:
         '200':
           description: The updated CtScanTestRequestGrade
@@ -1113,7 +1113,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CtScanTestRequest'
+              $ref: '#/components/schemas/CtScanTestRequestCreate'
       responses:
         '200':
           description: The newly created CtScanTestRequest
@@ -1197,7 +1197,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CtScanTestRequest'
+              $ref: '#/components/schemas/CtScanTestRequestPatch'
       responses:
         '200':
           description: The updated CtScanTestRequest
@@ -1244,7 +1244,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CtScanTestRequest'
+              $ref: '#/components/schemas/CtScanTestRequestCreate'
       responses:
         '200':
           description: The updated CtScanTestRequest
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -1663,6 +1663,143 @@ components:
       - registrationBody
       - registrationNumber
       description: Requesting clinician (referrer) who completes the CT scan request.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - radiologist
+          - gp
+          - hospital-doctor
+          - surgeon
+          - oncologist
+          - emergency-physician
+          - radiographer
+          - other
+          - ''
+          description: 'Clinician role: radiologist, gp, hospital-doctor, surgeon, oncologist, emergency-physician,
+            radiographer, other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - other
+          - ''
+          description: 'Clinician registration body: GMC, NMC, HCPC, other.'
+        registrationNumber:
+          type: string
+          description: Clinician registration number.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - radiologist
+          - gp
+          - hospital-doctor
+          - surgeon
+          - oncologist
+          - emergency-physician
+          - radiographer
+          - other
+          - ''
+          description: 'Clinician role: radiologist, gp, hospital-doctor, surgeon, oncologist, emergency-physician,
+            radiographer, other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - other
+          - ''
+          description: 'Clinician registration body: GMC, NMC, HCPC, other.'
+        registrationNumber:
+          type: string
+          description: Clinician registration number.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
     CtScanTestRequest:
       type: object
       properties:
@@ -1878,6 +2015,206 @@ components:
       description: CT (computed tomography) scan request (referral). Captures the requested body region,
         the clinical indication and question, relevant history, contrast and radiation-safety factors
         (eGFR, allergy, metformin, pregnancy), the IR(ME)R radiation justification, and triage urgency.
+    CtScanTestRequestCreate:
+      type: object
+      description: Writable fields to create or replace a CtScanTestRequest (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinicianId:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - vetted
+          - scheduled
+          - rejected
+          - ''
+          description: 'Request lifecycle status: draft, submitted, vetted, scheduled, rejected.'
+        siteName:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+          - outpatient
+          - inpatient
+          - community
+          - emergency
+          - ''
+          description: 'Care setting: outpatient, inpatient, community, emergency.'
+        referralDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the referral was made.
+        requestedByDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date by which the scan is requested to be performed.
+        bodyRegion:
+          type: string
+          enum:
+          - head
+          - neck
+          - chest
+          - abdomen
+          - pelvis
+          - abdomen-pelvis
+          - spine
+          - ct-angiogram
+          - ct-colonography
+          - whole-body
+          - extremity
+          - other
+          - ''
+          description: 'Requested CT body region: head, neck, chest, abdomen, pelvis, abdomen-pelvis,
+            spine, ct-angiogram, ct-colonography, whole-body, extremity, other.'
+        primaryIndication:
+          type: string
+          enum:
+          - trauma
+          - suspected-stroke
+          - suspected-malignancy
+          - cancer-staging
+          - pulmonary-embolism
+          - abdominal-pain
+          - renal-colic
+          - infection-abscess
+          - pre-surgical-planning
+          - follow-up-surveillance
+          - headache
+          - other
+          - ''
+          description: Primary clinical indication, used for ACR appropriateness scoring.
+        clinicalQuestion:
+          type: string
+          maxLength: 1000
+          description: Specific clinical question the scan should answer (highest-value field).
+        relevantHistory:
+          type: string
+          maxLength: 1000
+          description: Relevant medical, surgical, and oncological history.
+        contrastRequired:
+          type: string
+          enum:
+          - none
+          - iv-iodinated
+          - oral
+          - both
+          - unknown
+          - ''
+          description: 'Contrast requirement: none, iv-iodinated, oral, both, unknown.'
+        pregnancyStatus:
+          type: string
+          enum:
+          - not-pregnant
+          - pregnant
+          - possible
+          - unknown
+          - not-applicable
+          - ''
+          description: 'Pregnancy status for radiation justification: not-pregnant, pregnant, possible,
+            unknown, not-applicable.'
+        egfr:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Estimated glomerular filtration rate (mL/min/1.73m2), for contrast nephropathy
+            risk.
+        previousContrastReaction:
+          type: string
+          enum:
+          - none
+          - mild
+          - moderate
+          - severe
+          - unknown
+          - ''
+          description: 'Severity of any previous iodinated contrast reaction: none, mild, moderate, severe,
+            unknown.'
+        iodineContrastAllergy:
+          type: boolean
+          description: Whether the patient has a known iodinated contrast allergy.
+        metformin:
+          type: boolean
+          description: Whether the patient is taking metformin (contrast / renal interaction).
+        diabetes:
+          type: boolean
+          description: Whether the patient has diabetes.
+        renalImpairment:
+          type: boolean
+          description: Whether the patient has known renal impairment.
+        screenComplete:
+          type: boolean
+          description: Every question behind the contrast-safety band was asked; unticked ones do not
+            apply.
+        weightKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Patient weight in kilograms, affecting dose and scanner table limits.
+        relevantPreviousImaging:
+          type: string
+          maxLength: 1000
+          description: Details of relevant previous imaging being followed up or compared.
+        urgency:
+          type: string
+          enum:
+          - routine
+          - urgent
+          - emergency
+          - ''
+          description: 'Requested triage urgency: routine, urgent, emergency.'
+        supervisingConsultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        irMeRJustification:
+          type: string
+          maxLength: 1000
+          description: 'IR(ME)R radiation justification: why the benefit of the exposure outweighs the
+            radiation detriment.'
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.
+      required:
+      - patientId
+      - clinicianId
+      - status
+      - siteName
+      - setting
+      - bodyRegion
+      - primaryIndication
+      - clinicalQuestion
+      - relevantHistory
+      - contrastRequired
+      - pregnancyStatus
+      - previousContrastReaction
+      - iodineContrastAllergy
+      - metformin
+      - diabetes
+      - renalImpairment
+      - screenComplete
+      - relevantPreviousImaging
+      - urgency
+      - supervisingConsultant
+      - irMeRJustification
+      - notes
     CtScanTestRequestGrade:
       type: object
       properties:
@@ -1987,6 +2324,101 @@ components:
       - gradedAt
       description: 'Computed four-axis grading result: appropriateness (ACR 1-9), radiation / contrast
         safety (RCR / ESUR + IR(ME)R), request completeness, and triage priority.'
+    CtScanTestRequestGradeCreate:
+      type: object
+      description: Writable fields to create or replace a CtScanTestRequestGrade (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        ctScanTestRequestId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent request (unique, 1:1).
+        appropriatenessScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: ACR Appropriateness Criteria score (1-9).
+        appropriatenessBand:
+          type: string
+          enum:
+          - usually-appropriate
+          - may-be-appropriate
+          - usually-not-appropriate
+          - ''
+          description: 'Appropriateness band: usually-appropriate (7-9), may-be-appropriate (4-6), usually-not-appropriate
+            (1-3).'
+        contrastSafetyBand:
+          type: string
+          enum:
+          - safe
+          - caution
+          - contraindicated
+          - ''
+          description: 'Contrast safety band derived from eGFR, allergy, and previous reaction: safe,
+            caution, contraindicated.'
+        estimatedDoseBand:
+          type: string
+          enum:
+          - low
+          - moderate
+          - high
+          - ''
+          description: 'Estimated radiation dose band for the requested study: low, moderate, high.'
+        renalRisk:
+          type: boolean
+          description: Whether the request carries a contrast-induced nephropathy / renal risk (eGFR-driven).
+        completenessPercent:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Request completeness as a percentage of mandatory fields (0-100).
+        triageTier:
+          type: string
+          enum:
+          - routine
+          - urgent
+          - emergency
+          - ''
+          description: 'Assigned triage tier: routine, urgent, emergency.'
+        targetTimeframe:
+          type: string
+          maxLength: 50
+          description: Target timeframe for the scan implied by the triage tier.
+        recommendation:
+          type: string
+          enum:
+          - accept
+          - query-referrer
+          - redirect
+          - reject
+          - ''
+          description: 'Vetting recommendation: accept, query-referrer, redirect, reject.'
+        clinicianNotes:
+          type: string
+          description: Free-text vetting notes.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of vetting clinician electronic signature.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
+      required:
+      - ctScanTestRequestId
+      - appropriatenessBand
+      - contrastSafetyBand
+      - estimatedDoseBand
+      - renalRisk
+      - triageTier
+      - targetTimeframe
+      - recommendation
+      - clinicianNotes
+      - gradedAt
     CtScanTestRequestGradeFlag:
       type: object
       properties:
@@ -2052,6 +2484,185 @@ components:
       - suggestedAction
       description: Safety-critical flags that fire independently of the four axes, with priority and a
         suggested action for the imaging team.
+    CtScanTestRequestGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a CtScanTestRequestGradeFlag (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        ctScanTestRequestGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-CONTRAST-ALLERGY-001).
+        category:
+          type: string
+          enum:
+          - pregnancy
+          - contrast-allergy
+          - renal-impairment
+          - metformin-contrast
+          - high-radiation-dose
+          - unjustified-exposure
+          - missing-indication
+          - missing-clinical-question
+          - missing-egfr
+          - other
+          - ''
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "obtain eGFR before contrast administration").
+      required:
+      - ctScanTestRequestGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    CtScanTestRequestGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a CtScanTestRequestGradeFlag (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        ctScanTestRequestGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-CONTRAST-ALLERGY-001).
+        category:
+          type: string
+          enum:
+          - pregnancy
+          - contrast-allergy
+          - renal-impairment
+          - metformin-contrast
+          - high-radiation-dose
+          - unjustified-exposure
+          - missing-indication
+          - missing-clinical-question
+          - missing-egfr
+          - other
+          - ''
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "obtain eGFR before contrast administration").
+    CtScanTestRequestGradePatch:
+      type: object
+      description: Partial merge-patch fields for a CtScanTestRequestGrade (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        ctScanTestRequestId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent request (unique, 1:1).
+        appropriatenessScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: ACR Appropriateness Criteria score (1-9).
+        appropriatenessBand:
+          type: string
+          enum:
+          - usually-appropriate
+          - may-be-appropriate
+          - usually-not-appropriate
+          - ''
+          description: 'Appropriateness band: usually-appropriate (7-9), may-be-appropriate (4-6), usually-not-appropriate
+            (1-3).'
+        contrastSafetyBand:
+          type: string
+          enum:
+          - safe
+          - caution
+          - contraindicated
+          - ''
+          description: 'Contrast safety band derived from eGFR, allergy, and previous reaction: safe,
+            caution, contraindicated.'
+        estimatedDoseBand:
+          type: string
+          enum:
+          - low
+          - moderate
+          - high
+          - ''
+          description: 'Estimated radiation dose band for the requested study: low, moderate, high.'
+        renalRisk:
+          type: boolean
+          description: Whether the request carries a contrast-induced nephropathy / renal risk (eGFR-driven).
+        completenessPercent:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Request completeness as a percentage of mandatory fields (0-100).
+        triageTier:
+          type: string
+          enum:
+          - routine
+          - urgent
+          - emergency
+          - ''
+          description: 'Assigned triage tier: routine, urgent, emergency.'
+        targetTimeframe:
+          type: string
+          maxLength: 50
+          description: Target timeframe for the scan implied by the triage tier.
+        recommendation:
+          type: string
+          enum:
+          - accept
+          - query-referrer
+          - redirect
+          - reject
+          - ''
+          description: 'Vetting recommendation: accept, query-referrer, redirect, reject.'
+        clinicianNotes:
+          type: string
+          description: Free-text vetting notes.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of vetting clinician electronic signature.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
     CtScanTestRequestGradeRule:
       type: object
       properties:
@@ -2102,6 +2713,249 @@ components:
       - description
       description: Audit trail of every appropriateness / safety / completeness / triage rule that fired
         for this request.
+    CtScanTestRequestGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a CtScanTestRequestGradeRule (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        ctScanTestRequestGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-APPROP-TRAUMA-01).
+        axis:
+          type: string
+          enum:
+          - appropriateness
+          - safety
+          - completeness
+          - triage
+          - ''
+          description: 'Scoring axis the rule belongs to: appropriateness, safety, completeness, triage.'
+        category:
+          type: string
+          maxLength: 50
+          description: Category or indication the rule relates to.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - ctScanTestRequestGradeId
+      - ruleId
+      - axis
+      - category
+      - description
+    CtScanTestRequestGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a CtScanTestRequestGradeRule (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        ctScanTestRequestGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-APPROP-TRAUMA-01).
+        axis:
+          type: string
+          enum:
+          - appropriateness
+          - safety
+          - completeness
+          - triage
+          - ''
+          description: 'Scoring axis the rule belongs to: appropriateness, safety, completeness, triage.'
+        category:
+          type: string
+          maxLength: 50
+          description: Category or indication the rule relates to.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    CtScanTestRequestPatch:
+      type: object
+      description: Partial merge-patch fields for a CtScanTestRequest (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinicianId:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - vetted
+          - scheduled
+          - rejected
+          - ''
+          description: 'Request lifecycle status: draft, submitted, vetted, scheduled, rejected.'
+        siteName:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+          - outpatient
+          - inpatient
+          - community
+          - emergency
+          - ''
+          description: 'Care setting: outpatient, inpatient, community, emergency.'
+        referralDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the referral was made.
+        requestedByDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date by which the scan is requested to be performed.
+        bodyRegion:
+          type: string
+          enum:
+          - head
+          - neck
+          - chest
+          - abdomen
+          - pelvis
+          - abdomen-pelvis
+          - spine
+          - ct-angiogram
+          - ct-colonography
+          - whole-body
+          - extremity
+          - other
+          - ''
+          description: 'Requested CT body region: head, neck, chest, abdomen, pelvis, abdomen-pelvis,
+            spine, ct-angiogram, ct-colonography, whole-body, extremity, other.'
+        primaryIndication:
+          type: string
+          enum:
+          - trauma
+          - suspected-stroke
+          - suspected-malignancy
+          - cancer-staging
+          - pulmonary-embolism
+          - abdominal-pain
+          - renal-colic
+          - infection-abscess
+          - pre-surgical-planning
+          - follow-up-surveillance
+          - headache
+          - other
+          - ''
+          description: Primary clinical indication, used for ACR appropriateness scoring.
+        clinicalQuestion:
+          type: string
+          maxLength: 1000
+          description: Specific clinical question the scan should answer (highest-value field).
+        relevantHistory:
+          type: string
+          maxLength: 1000
+          description: Relevant medical, surgical, and oncological history.
+        contrastRequired:
+          type: string
+          enum:
+          - none
+          - iv-iodinated
+          - oral
+          - both
+          - unknown
+          - ''
+          description: 'Contrast requirement: none, iv-iodinated, oral, both, unknown.'
+        pregnancyStatus:
+          type: string
+          enum:
+          - not-pregnant
+          - pregnant
+          - possible
+          - unknown
+          - not-applicable
+          - ''
+          description: 'Pregnancy status for radiation justification: not-pregnant, pregnant, possible,
+            unknown, not-applicable.'
+        egfr:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Estimated glomerular filtration rate (mL/min/1.73m2), for contrast nephropathy
+            risk.
+        previousContrastReaction:
+          type: string
+          enum:
+          - none
+          - mild
+          - moderate
+          - severe
+          - unknown
+          - ''
+          description: 'Severity of any previous iodinated contrast reaction: none, mild, moderate, severe,
+            unknown.'
+        iodineContrastAllergy:
+          type: boolean
+          description: Whether the patient has a known iodinated contrast allergy.
+        metformin:
+          type: boolean
+          description: Whether the patient is taking metformin (contrast / renal interaction).
+        diabetes:
+          type: boolean
+          description: Whether the patient has diabetes.
+        renalImpairment:
+          type: boolean
+          description: Whether the patient has known renal impairment.
+        screenComplete:
+          type: boolean
+          description: Every question behind the contrast-safety band was asked; unticked ones do not
+            apply.
+        weightKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Patient weight in kilograms, affecting dose and scanner table limits.
+        relevantPreviousImaging:
+          type: string
+          maxLength: 1000
+          description: Details of relevant previous imaging being followed up or compared.
+        urgency:
+          type: string
+          enum:
+          - routine
+          - urgent
+          - emergency
+          - ''
+          description: 'Requested triage urgency: routine, urgent, emergency.'
+        supervisingConsultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        irMeRJustification:
+          type: string
+          maxLength: 1000
+          description: 'IR(ME)R radiation justification: why the benefit of the exposure outweighs the
+            radiation detriment.'
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.
     Patient:
       type: object
       properties:
@@ -2205,6 +3059,182 @@ components:
       - familyName
       - birthDate
       description: Patient
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        givenName:
+          type: string
+          maxLength: 255
+          description: Given name or names. Blank if not recorded, or if the person has only one name.
+        familyName:
+          type: string
+          maxLength: 255
+          description: Family name, or the whole name if the person has only one name.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        waistAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio
+            (WHR).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating waist-height ratio (WHR).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight as kg.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement.
+        waistHeightRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist-height ratio (WHR) measurement.
+        vo2Max:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: VO2 max measurement.
+      required:
+      - givenName
+      - familyName
+      - birthDate
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        givenName:
+          type: string
+          maxLength: 255
+          description: Given name or names. Blank if not recorded, or if the person has only one name.
+        familyName:
+          type: string
+          maxLength: 255
+          description: Family name, or the whole name if the person has only one name.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        waistAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio
+            (WHR).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating waist-height ratio (WHR).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight as kg.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement.
+        waistHeightRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist-height ratio (WHR) measurement.
+        vo2Max:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: VO2 max measurement.
     Problem:
       type: object
       description: RFC 9457 problem details

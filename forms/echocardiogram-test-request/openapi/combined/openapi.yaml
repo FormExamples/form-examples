@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EchocardiogramTestRequestGradeFlag'
+              $ref: '#/components/schemas/EchocardiogramTestRequestGradeFlagCreate'
       responses:
         '200':
           description: The newly created EchocardiogramTestRequestGradeFlag
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EchocardiogramTestRequestGradeFlag'
+              $ref: '#/components/schemas/EchocardiogramTestRequestGradeFlagPatch'
       responses:
         '200':
           description: The updated EchocardiogramTestRequestGradeFlag
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EchocardiogramTestRequestGradeFlag'
+              $ref: '#/components/schemas/EchocardiogramTestRequestGradeFlagCreate'
       responses:
         '200':
           description: The updated EchocardiogramTestRequestGradeFlag
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EchocardiogramTestRequestGradeRule'
+              $ref: '#/components/schemas/EchocardiogramTestRequestGradeRuleCreate'
       responses:
         '200':
           description: The newly created EchocardiogramTestRequestGradeRule
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EchocardiogramTestRequestGradeRule'
+              $ref: '#/components/schemas/EchocardiogramTestRequestGradeRulePatch'
       responses:
         '200':
           description: The updated EchocardiogramTestRequestGradeRule
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EchocardiogramTestRequestGradeRule'
+              $ref: '#/components/schemas/EchocardiogramTestRequestGradeRuleCreate'
       responses:
         '200':
           description: The updated EchocardiogramTestRequestGradeRule
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EchocardiogramTestRequestGrade'
+              $ref: '#/components/schemas/EchocardiogramTestRequestGradeCreate'
       responses:
         '200':
           description: The newly created EchocardiogramTestRequestGrade
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EchocardiogramTestRequestGrade'
+              $ref: '#/components/schemas/EchocardiogramTestRequestGradePatch'
       responses:
         '200':
           description: The updated EchocardiogramTestRequestGrade
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EchocardiogramTestRequestGrade'
+              $ref: '#/components/schemas/EchocardiogramTestRequestGradeCreate'
       responses:
         '200':
           description: The updated EchocardiogramTestRequestGrade
@@ -1113,7 +1113,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EchocardiogramTestRequest'
+              $ref: '#/components/schemas/EchocardiogramTestRequestCreate'
       responses:
         '200':
           description: The newly created EchocardiogramTestRequest
@@ -1197,7 +1197,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EchocardiogramTestRequest'
+              $ref: '#/components/schemas/EchocardiogramTestRequestPatch'
       responses:
         '200':
           description: The updated EchocardiogramTestRequest
@@ -1244,7 +1244,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EchocardiogramTestRequest'
+              $ref: '#/components/schemas/EchocardiogramTestRequestCreate'
       responses:
         '200':
           description: The updated EchocardiogramTestRequest
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -1661,6 +1661,139 @@ components:
       - registrationBody
       - registrationNumber
       description: Requesting clinician (referrer) who completes the echocardiogram request.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - cardiologist
+          - gp
+          - hospital-doctor
+          - heart-failure-nurse
+          - physiologist
+          - other
+          - ''
+          description: 'Clinician role: cardiologist, gp, hospital-doctor, heart-failure-nurse, physiologist,
+            other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - other
+          - ''
+          description: 'Clinician registration body: GMC, NMC, HCPC, other.'
+        registrationNumber:
+          type: string
+          description: Clinician registration number.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - cardiologist
+          - gp
+          - hospital-doctor
+          - heart-failure-nurse
+          - physiologist
+          - other
+          - ''
+          description: 'Clinician role: cardiologist, gp, hospital-doctor, heart-failure-nurse, physiologist,
+            other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - other
+          - ''
+          description: 'Clinician registration body: GMC, NMC, HCPC, other.'
+        registrationNumber:
+          type: string
+          description: Clinician registration number.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
     EchocardiogramTestRequest:
       type: object
       properties:
@@ -1892,6 +2025,222 @@ components:
       description: Cardiac echocardiogram request (referral). Captures the requested echo type, clinical
         indication and question, relevant history, symptoms, NYHA class, ECG and natriuretic-peptide findings,
         prior echo, cardiotoxic-chemotherapy status, and triage urgency.
+    EchocardiogramTestRequestCreate:
+      type: object
+      description: Writable fields to create or replace a EchocardiogramTestRequest (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinicianId:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - vetted
+          - scheduled
+          - rejected
+          - ''
+          description: 'Request lifecycle status: draft, submitted, vetted, scheduled, rejected.'
+        siteName:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+          - outpatient
+          - inpatient
+          - community
+          - emergency
+          - ''
+          description: 'Care setting: outpatient, inpatient, community, emergency.'
+        referralDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the referral was made.
+        requestedByDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date by which the echocardiogram is requested to be performed.
+        echoType:
+          type: string
+          enum:
+          - transthoracic-tte
+          - transoesophageal-toe
+          - stress-echo
+          - contrast-echo
+          - other
+          - ''
+          description: 'Requested echocardiogram type: transthoracic-tte, transoesophageal-toe, stress-echo,
+            contrast-echo, other.'
+        primaryIndication:
+          type: string
+          enum:
+          - heart-failure
+          - murmur
+          - suspected-valve-disease
+          - breathlessness
+          - palpitations
+          - chest-pain
+          - hypertension
+          - cardiomyopathy
+          - endocarditis
+          - post-mi
+          - pulmonary-hypertension
+          - pre-chemotherapy
+          - stroke-tia-source
+          - congenital
+          - surveillance-known-disease
+          - other
+          - ''
+          description: Primary clinical indication, used for appropriateness scoring.
+        clinicalQuestion:
+          type: string
+          maxLength: 1000
+          description: Specific clinical question the echocardiogram should answer (highest-value field).
+        relevantHistory:
+          type: string
+          maxLength: 1000
+          description: Relevant cardiac, medical, and surgical history.
+        breathlessness:
+          type: boolean
+          description: Whether the patient reports breathlessness (dyspnoea).
+        chestPain:
+          type: boolean
+          description: Whether the patient reports chest pain.
+        palpitations:
+          type: boolean
+          description: Whether the patient reports palpitations.
+        syncope:
+          type: boolean
+          description: Whether the patient reports syncope (transient loss of consciousness).
+        oedema:
+          type: boolean
+          description: Whether the patient has peripheral oedema.
+        nyhaClass:
+          type: string
+          enum:
+          - i
+          - ii
+          - iii
+          - iv
+          - ''
+          description: 'New York Heart Association functional class: i, ii, iii, iv.'
+        ecgFindings:
+          type: string
+          maxLength: 1000
+          description: Relevant electrocardiogram (ECG) findings.
+        bnpOrNtProbnp:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Natriuretic peptide level (BNP or NT-proBNP), in ng/L, used for heart-failure priority.
+        knownMurmur:
+          type: boolean
+          description: Whether a cardiac murmur has been auscultated.
+        previousEcho:
+          type: string
+          enum:
+          - none
+          - normal
+          - abnormal
+          - unknown
+          - ''
+          description: 'Result of any previous echocardiogram: none, normal, abnormal, unknown.'
+        previousEchoDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of the most recent previous echocardiogram.
+        ejectionFractionKnown:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Known left-ventricular ejection fraction (%) from a prior study, if available.
+        onCardiotoxicChemotherapy:
+          type: boolean
+          description: Whether the patient is on, or about to start, cardiotoxic chemotherapy (e.g. anthracyclines,
+            trastuzumab).
+        relevantMedications:
+          type: string
+          maxLength: 1000
+          description: Relevant cardiac and other medications.
+        suspectedEndocarditis:
+          type: boolean
+          description: Whether infective endocarditis is suspected.
+        severeSymptomaticValve:
+          type: boolean
+          description: Whether the patient has severe symptomatic valve disease.
+        acuteHeartFailure:
+          type: boolean
+          description: Whether the patient has acute heart failure.
+        screenComplete:
+          type: boolean
+          description: Every question behind the clinical-priority band was asked; unticked ones do not
+            apply.
+        urgency:
+          type: string
+          enum:
+          - routine
+          - urgent
+          - emergency
+          - ''
+          description: 'Requested triage urgency: routine, urgent, emergency.'
+        supervisingConsultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requesterContact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.
+      required:
+      - patientId
+      - clinicianId
+      - status
+      - siteName
+      - setting
+      - echoType
+      - primaryIndication
+      - clinicalQuestion
+      - relevantHistory
+      - breathlessness
+      - chestPain
+      - palpitations
+      - syncope
+      - oedema
+      - nyhaClass
+      - ecgFindings
+      - knownMurmur
+      - previousEcho
+      - onCardiotoxicChemotherapy
+      - relevantMedications
+      - suspectedEndocarditis
+      - severeSymptomaticValve
+      - acuteHeartFailure
+      - screenComplete
+      - urgency
+      - supervisingConsultant
+      - requesterContact
+      - notes
     EchocardiogramTestRequestGrade:
       type: object
       properties:
@@ -1989,6 +2338,89 @@ components:
       - gradedAt
       description: 'Computed four-axis grading result: appropriateness (ACC/AHA/ASE & BSE AUC 1-9), urgency
         triage, request completeness, and clinical priority.'
+    EchocardiogramTestRequestGradeCreate:
+      type: object
+      description: Writable fields to create or replace a EchocardiogramTestRequestGrade (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        echocardiogramTestRequestId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent request (unique, 1:1).
+        appropriatenessScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: ACC/AHA/ASE & BSE Appropriate Use Criteria score (1-9).
+        appropriatenessBand:
+          type: string
+          enum:
+          - appropriate
+          - may-be-appropriate
+          - rarely-appropriate
+          - ''
+          description: 'Appropriateness band: appropriate (7-9), may-be-appropriate (4-6), rarely-appropriate
+            (1-3).'
+        triageTier:
+          type: string
+          enum:
+          - routine
+          - urgent
+          - emergency
+          - ''
+          description: 'Assigned urgency triage tier: routine, urgent, emergency.'
+        targetTimeframe:
+          type: string
+          maxLength: 50
+          description: Target timeframe for the echocardiogram implied by the triage tier.
+        completenessPercent:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Request completeness as a percentage of mandatory fields (0-100); indication and
+            clinical question weighted highest.
+        priorityBand:
+          type: string
+          enum:
+          - low
+          - moderate
+          - high
+          - ''
+          description: 'Clinical priority band: low, moderate, high, driven by NYHA class, natriuretic
+            peptide, and suspected severe pathology.'
+        recommendation:
+          type: string
+          enum:
+          - accept
+          - query-referrer
+          - redirect
+          - reject
+          - ''
+          description: 'Vetting recommendation: accept, query-referrer, redirect, reject.'
+        clinicianNotes:
+          type: string
+          description: Free-text vetting notes.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of vetting clinician electronic signature.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
+      required:
+      - echocardiogramTestRequestId
+      - appropriatenessBand
+      - triageTier
+      - targetTimeframe
+      - priorityBand
+      - recommendation
+      - clinicianNotes
+      - gradedAt
     EchocardiogramTestRequestGradeFlag:
       type: object
       properties:
@@ -2054,6 +2486,175 @@ components:
       - suggestedAction
       description: Safety-critical flags that fire independently of the four axes, with priority and a
         suggested action for the imaging / physiology team.
+    EchocardiogramTestRequestGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a EchocardiogramTestRequestGradeFlag (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        echocardiogramTestRequestGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-SUSPECTED-ENDOCARDITIS-001).
+        category:
+          type: string
+          enum:
+          - suspected-endocarditis
+          - severe-symptomatic-valve
+          - acute-heart-failure
+          - raised-bnp
+          - rarely-appropriate-indication
+          - missing-indication
+          - missing-clinical-question
+          - duplicate-recent-echo
+          - other
+          - ''
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "arrange urgent inpatient echo and discuss with
+            cardiology").
+      required:
+      - echocardiogramTestRequestGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    EchocardiogramTestRequestGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a EchocardiogramTestRequestGradeFlag (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        echocardiogramTestRequestGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-SUSPECTED-ENDOCARDITIS-001).
+        category:
+          type: string
+          enum:
+          - suspected-endocarditis
+          - severe-symptomatic-valve
+          - acute-heart-failure
+          - raised-bnp
+          - rarely-appropriate-indication
+          - missing-indication
+          - missing-clinical-question
+          - duplicate-recent-echo
+          - other
+          - ''
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "arrange urgent inpatient echo and discuss with
+            cardiology").
+    EchocardiogramTestRequestGradePatch:
+      type: object
+      description: Partial merge-patch fields for a EchocardiogramTestRequestGrade (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        echocardiogramTestRequestId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent request (unique, 1:1).
+        appropriatenessScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: ACC/AHA/ASE & BSE Appropriate Use Criteria score (1-9).
+        appropriatenessBand:
+          type: string
+          enum:
+          - appropriate
+          - may-be-appropriate
+          - rarely-appropriate
+          - ''
+          description: 'Appropriateness band: appropriate (7-9), may-be-appropriate (4-6), rarely-appropriate
+            (1-3).'
+        triageTier:
+          type: string
+          enum:
+          - routine
+          - urgent
+          - emergency
+          - ''
+          description: 'Assigned urgency triage tier: routine, urgent, emergency.'
+        targetTimeframe:
+          type: string
+          maxLength: 50
+          description: Target timeframe for the echocardiogram implied by the triage tier.
+        completenessPercent:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Request completeness as a percentage of mandatory fields (0-100); indication and
+            clinical question weighted highest.
+        priorityBand:
+          type: string
+          enum:
+          - low
+          - moderate
+          - high
+          - ''
+          description: 'Clinical priority band: low, moderate, high, driven by NYHA class, natriuretic
+            peptide, and suspected severe pathology.'
+        recommendation:
+          type: string
+          enum:
+          - accept
+          - query-referrer
+          - redirect
+          - reject
+          - ''
+          description: 'Vetting recommendation: accept, query-referrer, redirect, reject.'
+        clinicianNotes:
+          type: string
+          description: Free-text vetting notes.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of vetting clinician electronic signature.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
     EchocardiogramTestRequestGradeRule:
       type: object
       properties:
@@ -2104,6 +2705,259 @@ components:
       - description
       description: Audit trail of every appropriateness / urgency / completeness / priority rule that
         fired for this request.
+    EchocardiogramTestRequestGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a EchocardiogramTestRequestGradeRule (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        echocardiogramTestRequestGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 80
+          description: Stable rule identifier (e.g. R-APPROP-MURMUR-01).
+        axis:
+          type: string
+          enum:
+          - appropriateness
+          - urgency
+          - completeness
+          - priority
+          - ''
+          description: 'Scoring axis the rule belongs to: appropriateness, urgency, completeness, priority.'
+        category:
+          type: string
+          maxLength: 50
+          description: Category or indication the rule relates to.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - echocardiogramTestRequestGradeId
+      - ruleId
+      - axis
+      - category
+      - description
+    EchocardiogramTestRequestGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a EchocardiogramTestRequestGradeRule (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        echocardiogramTestRequestGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 80
+          description: Stable rule identifier (e.g. R-APPROP-MURMUR-01).
+        axis:
+          type: string
+          enum:
+          - appropriateness
+          - urgency
+          - completeness
+          - priority
+          - ''
+          description: 'Scoring axis the rule belongs to: appropriateness, urgency, completeness, priority.'
+        category:
+          type: string
+          maxLength: 50
+          description: Category or indication the rule relates to.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    EchocardiogramTestRequestPatch:
+      type: object
+      description: Partial merge-patch fields for a EchocardiogramTestRequest (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinicianId:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - vetted
+          - scheduled
+          - rejected
+          - ''
+          description: 'Request lifecycle status: draft, submitted, vetted, scheduled, rejected.'
+        siteName:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+          - outpatient
+          - inpatient
+          - community
+          - emergency
+          - ''
+          description: 'Care setting: outpatient, inpatient, community, emergency.'
+        referralDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the referral was made.
+        requestedByDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date by which the echocardiogram is requested to be performed.
+        echoType:
+          type: string
+          enum:
+          - transthoracic-tte
+          - transoesophageal-toe
+          - stress-echo
+          - contrast-echo
+          - other
+          - ''
+          description: 'Requested echocardiogram type: transthoracic-tte, transoesophageal-toe, stress-echo,
+            contrast-echo, other.'
+        primaryIndication:
+          type: string
+          enum:
+          - heart-failure
+          - murmur
+          - suspected-valve-disease
+          - breathlessness
+          - palpitations
+          - chest-pain
+          - hypertension
+          - cardiomyopathy
+          - endocarditis
+          - post-mi
+          - pulmonary-hypertension
+          - pre-chemotherapy
+          - stroke-tia-source
+          - congenital
+          - surveillance-known-disease
+          - other
+          - ''
+          description: Primary clinical indication, used for appropriateness scoring.
+        clinicalQuestion:
+          type: string
+          maxLength: 1000
+          description: Specific clinical question the echocardiogram should answer (highest-value field).
+        relevantHistory:
+          type: string
+          maxLength: 1000
+          description: Relevant cardiac, medical, and surgical history.
+        breathlessness:
+          type: boolean
+          description: Whether the patient reports breathlessness (dyspnoea).
+        chestPain:
+          type: boolean
+          description: Whether the patient reports chest pain.
+        palpitations:
+          type: boolean
+          description: Whether the patient reports palpitations.
+        syncope:
+          type: boolean
+          description: Whether the patient reports syncope (transient loss of consciousness).
+        oedema:
+          type: boolean
+          description: Whether the patient has peripheral oedema.
+        nyhaClass:
+          type: string
+          enum:
+          - i
+          - ii
+          - iii
+          - iv
+          - ''
+          description: 'New York Heart Association functional class: i, ii, iii, iv.'
+        ecgFindings:
+          type: string
+          maxLength: 1000
+          description: Relevant electrocardiogram (ECG) findings.
+        bnpOrNtProbnp:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Natriuretic peptide level (BNP or NT-proBNP), in ng/L, used for heart-failure priority.
+        knownMurmur:
+          type: boolean
+          description: Whether a cardiac murmur has been auscultated.
+        previousEcho:
+          type: string
+          enum:
+          - none
+          - normal
+          - abnormal
+          - unknown
+          - ''
+          description: 'Result of any previous echocardiogram: none, normal, abnormal, unknown.'
+        previousEchoDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of the most recent previous echocardiogram.
+        ejectionFractionKnown:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Known left-ventricular ejection fraction (%) from a prior study, if available.
+        onCardiotoxicChemotherapy:
+          type: boolean
+          description: Whether the patient is on, or about to start, cardiotoxic chemotherapy (e.g. anthracyclines,
+            trastuzumab).
+        relevantMedications:
+          type: string
+          maxLength: 1000
+          description: Relevant cardiac and other medications.
+        suspectedEndocarditis:
+          type: boolean
+          description: Whether infective endocarditis is suspected.
+        severeSymptomaticValve:
+          type: boolean
+          description: Whether the patient has severe symptomatic valve disease.
+        acuteHeartFailure:
+          type: boolean
+          description: Whether the patient has acute heart failure.
+        screenComplete:
+          type: boolean
+          description: Every question behind the clinical-priority band was asked; unticked ones do not
+            apply.
+        urgency:
+          type: string
+          enum:
+          - routine
+          - urgent
+          - emergency
+          - ''
+          description: 'Requested triage urgency: routine, urgent, emergency.'
+        supervisingConsultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requesterContact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.
     Patient:
       type: object
       properties:
@@ -2207,6 +3061,182 @@ components:
       - familyName
       - birthDate
       description: Patient
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        givenName:
+          type: string
+          maxLength: 255
+          description: Given name or names. Blank if not recorded, or if the person has only one name.
+        familyName:
+          type: string
+          maxLength: 255
+          description: Family name, or the whole name if the person has only one name.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        waistAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio
+            (WHR).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating waist-height ratio (WHR).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight as kg.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement.
+        waistHeightRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist-height ratio (WHR) measurement.
+        vo2Max:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: VO2 max measurement.
+      required:
+      - givenName
+      - familyName
+      - birthDate
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        givenName:
+          type: string
+          maxLength: 255
+          description: Given name or names. Blank if not recorded, or if the person has only one name.
+        familyName:
+          type: string
+          maxLength: 255
+          description: Family name, or the whole name if the person has only one name.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        waistAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio
+            (WHR).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating waist-height ratio (WHR).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight as kg.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement.
+        waistHeightRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist-height ratio (WHR) measurement.
+        vo2Max:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: VO2 max measurement.
     Problem:
       type: object
       description: RFC 9457 problem details

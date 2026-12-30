@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicalRenalTransplantRecipientRequestTest"
+              $ref: "#/components/schemas/MedicalRenalTransplantRecipientRequestTestCreate"
       responses:
         "200":
           description: The newly created MedicalRenalTransplantRecipientRequestTest
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicalRenalTransplantRecipientRequestTest"
+              $ref: "#/components/schemas/MedicalRenalTransplantRecipientRequestTestPatch"
       responses:
         "200":
           description: The updated MedicalRenalTransplantRecipientRequestTest
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicalRenalTransplantRecipientRequestTest"
+              $ref: "#/components/schemas/MedicalRenalTransplantRecipientRequestTestCreate"
       responses:
         "200":
           description: The updated MedicalRenalTransplantRecipientRequestTest
@@ -346,3 +346,73 @@ components:
         - test_code
         - test_detail
       description: One requested test of a transplant recipient request, such as typing, crossmatch, HLA antibody monitoring or rejection investigation.
+    MedicalRenalTransplantRecipientRequestTestCreate:
+      type: object
+      description: Writable fields to create or replace a MedicalRenalTransplantRecipientRequestTest (server-managed id, created_at, and updated_at omitted).
+      properties:
+        request_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent request.
+        test_code:
+          type: string
+          enum:
+            - list-registration-first-typing-and-retyping
+            - list-registration-returning-to-list
+            - list-registration-other
+            - deceased-donor-full-crossmatch
+            - deceased-donor-day-of-transplant
+            - living-donor-full-crossmatch
+            - living-donor-day-of-transplant
+            - living-donor-virtual-crossmatch
+            - living-donor-match-grade
+            - living-donor-abo-titres-only
+            - autologous-crossmatch
+            - hla-antibody-monitoring-routine-transplant-list
+            - hla-antibody-monitoring-routine-post-transplant
+            - hla-antibody-monitoring-post-transfusion
+            - hla-rejection-investigation
+            - abo-incompatible-transplant-monitoring
+            - red-cell-antibody-follow-up
+          description: Requested test code, one of the 17 tests offered in section 7 of the request.
+        test_detail:
+          type: string
+          maxLength: 255
+          description: "Free-text detail, for example the specific test when \"other\" is chosen (e.g. ABO only)."
+      required:
+        - request_id
+        - test_code
+        - test_detail
+    MedicalRenalTransplantRecipientRequestTestPatch:
+      type: object
+      description: Partial merge-patch fields for a MedicalRenalTransplantRecipientRequestTest (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        request_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent request.
+        test_code:
+          type: string
+          enum:
+            - list-registration-first-typing-and-retyping
+            - list-registration-returning-to-list
+            - list-registration-other
+            - deceased-donor-full-crossmatch
+            - deceased-donor-day-of-transplant
+            - living-donor-full-crossmatch
+            - living-donor-day-of-transplant
+            - living-donor-virtual-crossmatch
+            - living-donor-match-grade
+            - living-donor-abo-titres-only
+            - autologous-crossmatch
+            - hla-antibody-monitoring-routine-transplant-list
+            - hla-antibody-monitoring-routine-post-transplant
+            - hla-antibody-monitoring-post-transfusion
+            - hla-rejection-investigation
+            - abo-incompatible-transplant-monitoring
+            - red-cell-antibody-follow-up
+          description: Requested test code, one of the 17 tests offered in section 7 of the request.
+        test_detail:
+          type: string
+          maxLength: 255
+          description: "Free-text detail, for example the specific test when \"other\" is chosen (e.g. ABO only)."

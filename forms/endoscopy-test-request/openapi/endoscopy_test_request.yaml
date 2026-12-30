@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/EndoscopyTestRequest"
+              $ref: "#/components/schemas/EndoscopyTestRequestCreate"
       responses:
         "200":
           description: The newly created EndoscopyTestRequest
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/EndoscopyTestRequest"
+              $ref: "#/components/schemas/EndoscopyTestRequestPatch"
       responses:
         "200":
           description: The updated EndoscopyTestRequest
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/EndoscopyTestRequest"
+              $ref: "#/components/schemas/EndoscopyTestRequestCreate"
       responses:
         "200":
           description: The updated EndoscopyTestRequest
@@ -615,3 +615,572 @@ components:
         - interpreter_required
         - notes
       description: GI endoscopy procedure request (referral). Captures the requested procedure, clinical indication and question, ALARM red flags, FIT and haematinic results, anticoagulant / antiplatelet medication, diabetes, allergies, comorbidities, infection-control flags, bowel-prep and sedation plans, and triage urgency.
+    EndoscopyTestRequestCreate:
+      type: object
+      description: Writable fields to create or replace a EndoscopyTestRequest (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - vetted
+            - scheduled
+            - rejected
+            - ""
+          description: "Request lifecycle status: draft, submitted, vetted, scheduled, rejected."
+        site_name:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+            - outpatient
+            - inpatient
+            - community
+            - emergency
+            - ""
+          description: "Care setting: outpatient, inpatient, community, emergency."
+        referral_date:
+          type: [string, 'null']
+          format: date
+          description: Date the referral was made.
+        requested_by_date:
+          type: [string, 'null']
+          format: date
+          description: Date by which the procedure is requested to be performed.
+        requested_procedure:
+          type: string
+          enum:
+            - ogd
+            - gastroscopy
+            - colonoscopy
+            - flexible-sigmoidoscopy
+            - ercp
+            - eus
+            - capsule
+            - other
+            - ""
+          description: "Requested endoscopic procedure: ogd, gastroscopy, colonoscopy, flexible-sigmoidoscopy, ercp, eus, capsule, other."
+        primary_indication:
+          type: string
+          enum:
+            - dyspepsia
+            - gord
+            - dysphagia
+            - upper-gi-bleeding
+            - iron-deficiency-anaemia
+            - weight-loss
+            - suspected-malignancy
+            - barretts-surveillance
+            - h-pylori
+            - rectal-bleeding
+            - change-in-bowel-habit
+            - positive-fit
+            - ibd-surveillance
+            - polyp-surveillance
+            - abnormal-imaging
+            - other
+            - ""
+          description: Primary clinical indication, used for appropriateness scoring.
+        clinical_question:
+          type: string
+          maxLength: 1000
+          description: Specific clinical question the procedure should answer (highest-value field).
+        relevant_history:
+          type: string
+          maxLength: 1000
+          description: Relevant medical, surgical, and endoscopic history.
+        red_flag_dysphagia:
+          type: boolean
+          description: "ALARM red flag: dysphagia (NICE NG12 suspected upper-GI cancer feature)."
+        red_flag_weight_loss:
+          type: boolean
+          description: "ALARM red flag: unexplained weight loss."
+        red_flag_anaemia:
+          type: boolean
+          description: "ALARM red flag: iron-deficiency anaemia."
+        red_flag_gi_bleeding:
+          type: boolean
+          description: "ALARM red flag: gastrointestinal bleeding (haematemesis, melaena, or rectal bleeding)."
+        red_flag_abdominal_mass:
+          type: boolean
+          description: "ALARM red flag: palpable abdominal or epigastric mass."
+        red_flag_age_over_55:
+          type: boolean
+          description: "ALARM red flag: age 55 or over (NICE NG12 age threshold for upper-GI referral)."
+        fit_result_ug_g:
+          type: [number, 'null']
+          format: double
+          description: Faecal immunochemical test (FIT) result in micrograms of haemoglobin per gram of faeces; NICE DG56 referral threshold is >= 10 ug/g.
+        haemoglobin_g_l:
+          type: [number, 'null']
+          format: double
+          description: Haemoglobin concentration in g/L.
+        ferritin_ug_l:
+          type: [number, 'null']
+          format: double
+          description: Serum ferritin in ug/L (micrograms per litre).
+        taking_anticoagulant:
+          type: boolean
+          description: Whether the patient is taking an anticoagulant.
+        anticoagulant_agent:
+          type: string
+          enum:
+            - none
+            - warfarin
+            - apixaban
+            - rivaroxaban
+            - edoxaban
+            - dabigatran
+            - lmwh
+            - other
+            - ""
+          description: "Anticoagulant agent: none, warfarin, apixaban, rivaroxaban, edoxaban, dabigatran, lmwh, other."
+        taking_antiplatelet:
+          type: boolean
+          description: Whether the patient is taking an antiplatelet agent.
+        antiplatelet_agent:
+          type: string
+          enum:
+            - none
+            - aspirin
+            - clopidogrel
+            - ticagrelor
+            - prasugrel
+            - dipyridamole
+            - dual
+            - other
+            - ""
+          description: "Antiplatelet agent: none, aspirin, clopidogrel, ticagrelor, prasugrel, dipyridamole, dual, other."
+        diabetes_medication:
+          type: string
+          enum:
+            - none
+            - oral
+            - insulin
+            - ""
+          description: "Diabetes medication category affecting fasting / prep plans: none, oral, insulin."
+        allergies:
+          type: string
+          maxLength: 1000
+          description: Free-text allergy list.
+        latex_allergy:
+          type: boolean
+          description: Whether the patient has a latex allergy (theatre / equipment precaution).
+        cardiac_nyha_class:
+          type: string
+          enum:
+            - I
+            - II
+            - III
+            - IV
+            - ""
+          description: "New York Heart Association (NYHA) functional class: I, II, III, IV."
+        pacemaker_icd:
+          type: boolean
+          description: Whether the patient has a pacemaker or implantable cardioverter-defibrillator (diathermy precaution).
+        chronic_kidney_disease:
+          type: boolean
+          description: Whether the patient has chronic kidney disease (affects bowel-prep choice).
+        egfr_ml_min:
+          type: [number, 'null']
+          format: double
+          description: Estimated glomerular filtration rate (eGFR) in mL/min/1.73m2.
+        sleep_apnoea:
+          type: boolean
+          description: Whether the patient has obstructive sleep apnoea (sedation risk).
+        neutropenia:
+          type: boolean
+          description: Whether the patient is neutropenic (antibiotic-prophylaxis / infection consideration).
+        screen_complete:
+          type: boolean
+          description: Every question behind the pre-procedure risk band was asked; unticked ones do not apply.
+        asa_grade:
+          type: string
+          enum:
+            - I
+            - II
+            - III
+            - IV
+            - V
+            - ""
+          description: "American Society of Anesthesiologists (ASA) physical-status grade: I, II, III, IV, V."
+        vcjd_risk:
+          type: boolean
+          description: "Infection flag: variant Creutzfeldt-Jakob disease (vCJD) risk requiring single-use or quarantined instruments."
+        cpe_carriage:
+          type: boolean
+          description: "Infection flag: carbapenemase-producing Enterobacterales (CPE) carriage."
+        mrsa:
+          type: boolean
+          description: "Infection flag: meticillin-resistant Staphylococcus aureus (MRSA) colonisation."
+        blood_borne_virus:
+          type: boolean
+          description: "Infection flag: known blood-borne virus (HIV, hepatitis B, hepatitis C)."
+        fit_for_bowel_prep:
+          type: boolean
+          description: Whether the patient is assessed as fit to take bowel preparation.
+        bowel_prep_agent:
+          type: string
+          enum:
+            - none
+            - moviprep
+            - plenvu
+            - klean-prep
+            - picolax
+            - citramag
+            - other
+            - ""
+          description: "Bowel-preparation agent: none, moviprep, plenvu, klean-prep, picolax, citramag, other."
+        sedation:
+          type: string
+          enum:
+            - none
+            - throat-spray
+            - conscious
+            - deep
+            - ""
+          description: "Planned sedation: none, throat-spray, conscious, deep."
+        escort_available:
+          type: boolean
+          description: Whether a responsible escort is available post-sedation.
+        urgency:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - two-week-wait
+            - emergency
+            - ""
+          description: "Requested triage urgency: routine, urgent, two-week-wait, emergency."
+        supervising_consultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requester_contact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        interpreter_required:
+          type: boolean
+          description: Whether an interpreter is required.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.
+      required:
+        - patient_id
+        - clinician_id
+        - status
+        - site_name
+        - setting
+        - requested_procedure
+        - primary_indication
+        - clinical_question
+        - relevant_history
+        - red_flag_dysphagia
+        - red_flag_weight_loss
+        - red_flag_anaemia
+        - red_flag_gi_bleeding
+        - red_flag_abdominal_mass
+        - red_flag_age_over_55
+        - taking_anticoagulant
+        - anticoagulant_agent
+        - taking_antiplatelet
+        - antiplatelet_agent
+        - diabetes_medication
+        - allergies
+        - latex_allergy
+        - cardiac_nyha_class
+        - pacemaker_icd
+        - chronic_kidney_disease
+        - sleep_apnoea
+        - neutropenia
+        - screen_complete
+        - asa_grade
+        - vcjd_risk
+        - cpe_carriage
+        - mrsa
+        - blood_borne_virus
+        - fit_for_bowel_prep
+        - bowel_prep_agent
+        - sedation
+        - escort_available
+        - urgency
+        - supervising_consultant
+        - requester_contact
+        - interpreter_required
+        - notes
+    EndoscopyTestRequestPatch:
+      type: object
+      description: Partial merge-patch fields for a EndoscopyTestRequest (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - vetted
+            - scheduled
+            - rejected
+            - ""
+          description: "Request lifecycle status: draft, submitted, vetted, scheduled, rejected."
+        site_name:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+            - outpatient
+            - inpatient
+            - community
+            - emergency
+            - ""
+          description: "Care setting: outpatient, inpatient, community, emergency."
+        referral_date:
+          type: [string, 'null']
+          format: date
+          description: Date the referral was made.
+        requested_by_date:
+          type: [string, 'null']
+          format: date
+          description: Date by which the procedure is requested to be performed.
+        requested_procedure:
+          type: string
+          enum:
+            - ogd
+            - gastroscopy
+            - colonoscopy
+            - flexible-sigmoidoscopy
+            - ercp
+            - eus
+            - capsule
+            - other
+            - ""
+          description: "Requested endoscopic procedure: ogd, gastroscopy, colonoscopy, flexible-sigmoidoscopy, ercp, eus, capsule, other."
+        primary_indication:
+          type: string
+          enum:
+            - dyspepsia
+            - gord
+            - dysphagia
+            - upper-gi-bleeding
+            - iron-deficiency-anaemia
+            - weight-loss
+            - suspected-malignancy
+            - barretts-surveillance
+            - h-pylori
+            - rectal-bleeding
+            - change-in-bowel-habit
+            - positive-fit
+            - ibd-surveillance
+            - polyp-surveillance
+            - abnormal-imaging
+            - other
+            - ""
+          description: Primary clinical indication, used for appropriateness scoring.
+        clinical_question:
+          type: string
+          maxLength: 1000
+          description: Specific clinical question the procedure should answer (highest-value field).
+        relevant_history:
+          type: string
+          maxLength: 1000
+          description: Relevant medical, surgical, and endoscopic history.
+        red_flag_dysphagia:
+          type: boolean
+          description: "ALARM red flag: dysphagia (NICE NG12 suspected upper-GI cancer feature)."
+        red_flag_weight_loss:
+          type: boolean
+          description: "ALARM red flag: unexplained weight loss."
+        red_flag_anaemia:
+          type: boolean
+          description: "ALARM red flag: iron-deficiency anaemia."
+        red_flag_gi_bleeding:
+          type: boolean
+          description: "ALARM red flag: gastrointestinal bleeding (haematemesis, melaena, or rectal bleeding)."
+        red_flag_abdominal_mass:
+          type: boolean
+          description: "ALARM red flag: palpable abdominal or epigastric mass."
+        red_flag_age_over_55:
+          type: boolean
+          description: "ALARM red flag: age 55 or over (NICE NG12 age threshold for upper-GI referral)."
+        fit_result_ug_g:
+          type: [number, 'null']
+          format: double
+          description: Faecal immunochemical test (FIT) result in micrograms of haemoglobin per gram of faeces; NICE DG56 referral threshold is >= 10 ug/g.
+        haemoglobin_g_l:
+          type: [number, 'null']
+          format: double
+          description: Haemoglobin concentration in g/L.
+        ferritin_ug_l:
+          type: [number, 'null']
+          format: double
+          description: Serum ferritin in ug/L (micrograms per litre).
+        taking_anticoagulant:
+          type: boolean
+          description: Whether the patient is taking an anticoagulant.
+        anticoagulant_agent:
+          type: string
+          enum:
+            - none
+            - warfarin
+            - apixaban
+            - rivaroxaban
+            - edoxaban
+            - dabigatran
+            - lmwh
+            - other
+            - ""
+          description: "Anticoagulant agent: none, warfarin, apixaban, rivaroxaban, edoxaban, dabigatran, lmwh, other."
+        taking_antiplatelet:
+          type: boolean
+          description: Whether the patient is taking an antiplatelet agent.
+        antiplatelet_agent:
+          type: string
+          enum:
+            - none
+            - aspirin
+            - clopidogrel
+            - ticagrelor
+            - prasugrel
+            - dipyridamole
+            - dual
+            - other
+            - ""
+          description: "Antiplatelet agent: none, aspirin, clopidogrel, ticagrelor, prasugrel, dipyridamole, dual, other."
+        diabetes_medication:
+          type: string
+          enum:
+            - none
+            - oral
+            - insulin
+            - ""
+          description: "Diabetes medication category affecting fasting / prep plans: none, oral, insulin."
+        allergies:
+          type: string
+          maxLength: 1000
+          description: Free-text allergy list.
+        latex_allergy:
+          type: boolean
+          description: Whether the patient has a latex allergy (theatre / equipment precaution).
+        cardiac_nyha_class:
+          type: string
+          enum:
+            - I
+            - II
+            - III
+            - IV
+            - ""
+          description: "New York Heart Association (NYHA) functional class: I, II, III, IV."
+        pacemaker_icd:
+          type: boolean
+          description: Whether the patient has a pacemaker or implantable cardioverter-defibrillator (diathermy precaution).
+        chronic_kidney_disease:
+          type: boolean
+          description: Whether the patient has chronic kidney disease (affects bowel-prep choice).
+        egfr_ml_min:
+          type: [number, 'null']
+          format: double
+          description: Estimated glomerular filtration rate (eGFR) in mL/min/1.73m2.
+        sleep_apnoea:
+          type: boolean
+          description: Whether the patient has obstructive sleep apnoea (sedation risk).
+        neutropenia:
+          type: boolean
+          description: Whether the patient is neutropenic (antibiotic-prophylaxis / infection consideration).
+        screen_complete:
+          type: boolean
+          description: Every question behind the pre-procedure risk band was asked; unticked ones do not apply.
+        asa_grade:
+          type: string
+          enum:
+            - I
+            - II
+            - III
+            - IV
+            - V
+            - ""
+          description: "American Society of Anesthesiologists (ASA) physical-status grade: I, II, III, IV, V."
+        vcjd_risk:
+          type: boolean
+          description: "Infection flag: variant Creutzfeldt-Jakob disease (vCJD) risk requiring single-use or quarantined instruments."
+        cpe_carriage:
+          type: boolean
+          description: "Infection flag: carbapenemase-producing Enterobacterales (CPE) carriage."
+        mrsa:
+          type: boolean
+          description: "Infection flag: meticillin-resistant Staphylococcus aureus (MRSA) colonisation."
+        blood_borne_virus:
+          type: boolean
+          description: "Infection flag: known blood-borne virus (HIV, hepatitis B, hepatitis C)."
+        fit_for_bowel_prep:
+          type: boolean
+          description: Whether the patient is assessed as fit to take bowel preparation.
+        bowel_prep_agent:
+          type: string
+          enum:
+            - none
+            - moviprep
+            - plenvu
+            - klean-prep
+            - picolax
+            - citramag
+            - other
+            - ""
+          description: "Bowel-preparation agent: none, moviprep, plenvu, klean-prep, picolax, citramag, other."
+        sedation:
+          type: string
+          enum:
+            - none
+            - throat-spray
+            - conscious
+            - deep
+            - ""
+          description: "Planned sedation: none, throat-spray, conscious, deep."
+        escort_available:
+          type: boolean
+          description: Whether a responsible escort is available post-sedation.
+        urgency:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - two-week-wait
+            - emergency
+            - ""
+          description: "Requested triage urgency: routine, urgent, two-week-wait, emergency."
+        supervising_consultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requester_contact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        interpreter_required:
+          type: boolean
+          description: Whether an interpreter is required.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.

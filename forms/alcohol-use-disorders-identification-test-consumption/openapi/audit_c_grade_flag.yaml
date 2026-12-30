@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AuditCGradeFlag"
+              $ref: "#/components/schemas/AuditCGradeFlagCreate"
       responses:
         "200":
           description: The newly created AuditCGradeFlag
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AuditCGradeFlag"
+              $ref: "#/components/schemas/AuditCGradeFlagPatch"
       responses:
         "200":
           description: The updated AuditCGradeFlag
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AuditCGradeFlag"
+              $ref: "#/components/schemas/AuditCGradeFlagCreate"
       responses:
         "200":
           description: The updated AuditCGradeFlag
@@ -355,3 +355,88 @@ components:
         - description
         - suggested_action
       description: Red-flag issues that fire independently of the total score, with priority and a suggested action for the clinical team.
+    AuditCGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a AuditCGradeFlag (server-managed id, created_at, and updated_at omitted).
+      properties:
+        audit_c_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flag_id:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-ESCALATE-FULL-AUDIT-001).
+        category:
+          type: string
+          enum:
+            - brief-intervention
+            - high-consumption
+            - dependence-indicators
+            - escalate-full-audit
+            - incomplete
+            - other
+            - ""
+          description: Flag category (see CHECK constraint for enumeration).
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Priority: low, medium, high."
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: "Suggested clinical action (e.g. \"complete the full 10-item AUDIT and deliver a brief intervention\")."
+      required:
+        - audit_c_grade_id
+        - flag_id
+        - category
+        - priority
+        - description
+        - suggested_action
+    AuditCGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a AuditCGradeFlag (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        audit_c_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flag_id:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-ESCALATE-FULL-AUDIT-001).
+        category:
+          type: string
+          enum:
+            - brief-intervention
+            - high-consumption
+            - dependence-indicators
+            - escalate-full-audit
+            - incomplete
+            - other
+            - ""
+          description: Flag category (see CHECK constraint for enumeration).
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Priority: low, medium, high."
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: "Suggested clinical action (e.g. \"complete the full 10-item AUDIT and deliver a brief intervention\")."

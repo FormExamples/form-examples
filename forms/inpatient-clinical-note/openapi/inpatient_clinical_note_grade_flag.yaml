@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/InpatientClinicalNoteGradeFlag"
+              $ref: "#/components/schemas/InpatientClinicalNoteGradeFlagCreate"
       responses:
         "200":
           description: The newly created InpatientClinicalNoteGradeFlag
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/InpatientClinicalNoteGradeFlag"
+              $ref: "#/components/schemas/InpatientClinicalNoteGradeFlagPatch"
       responses:
         "200":
           description: The updated InpatientClinicalNoteGradeFlag
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/InpatientClinicalNoteGradeFlag"
+              $ref: "#/components/schemas/InpatientClinicalNoteGradeFlagCreate"
       responses:
         "200":
           description: The updated InpatientClinicalNoteGradeFlag
@@ -362,3 +362,102 @@ components:
         - description
         - suggested_action
       description: Safety flags that fire independently of the completeness status and the acuity band, with priority and a suggested action for the clinician or governance team.
+    InpatientClinicalNoteGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a InpatientClinicalNoteGradeFlag (server-managed id, created_at, and updated_at omitted).
+      properties:
+        inpatient_clinical_note_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flag_id:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-VTE-NOT-ASSESSED-001).
+        category:
+          type: string
+          enum:
+            - deteriorating-news2-no-escalation
+            - sepsis-screen-positive-no-action
+            - vte-not-assessed
+            - abnormal-result-not-actioned
+            - no-plan-documented
+            - allergy-not-checked
+            - no-senior-review
+            - ceiling-of-care-undocumented
+            - antimicrobial-review-overdue
+            - no-capacity-assessment
+            - long-stay-no-discharge-plan
+            - incomplete-entry
+            - other
+            - ""
+          description: Flag category, one of the twelve defined in the spec, or other.
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Priority: low, medium, or high."
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: "Suggested clinical or governance action (e.g. \"escalate to the senior on call\", \"complete the VTE assessment\")."
+      required:
+        - inpatient_clinical_note_grade_id
+        - flag_id
+        - category
+        - priority
+        - description
+        - suggested_action
+    InpatientClinicalNoteGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a InpatientClinicalNoteGradeFlag (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        inpatient_clinical_note_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flag_id:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-VTE-NOT-ASSESSED-001).
+        category:
+          type: string
+          enum:
+            - deteriorating-news2-no-escalation
+            - sepsis-screen-positive-no-action
+            - vte-not-assessed
+            - abnormal-result-not-actioned
+            - no-plan-documented
+            - allergy-not-checked
+            - no-senior-review
+            - ceiling-of-care-undocumented
+            - antimicrobial-review-overdue
+            - no-capacity-assessment
+            - long-stay-no-discharge-plan
+            - incomplete-entry
+            - other
+            - ""
+          description: Flag category, one of the twelve defined in the spec, or other.
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Priority: low, medium, or high."
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: "Suggested clinical or governance action (e.g. \"escalate to the senior on call\", \"complete the VTE assessment\")."

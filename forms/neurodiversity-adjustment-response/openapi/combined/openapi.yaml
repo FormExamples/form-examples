@@ -137,7 +137,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/NeurodiversityAdjustmentResponse'
+              $ref: '#/components/schemas/NeurodiversityAdjustmentResponseCreate'
       responses:
         '200':
           description: The newly created NeurodiversityAdjustmentResponse
@@ -221,7 +221,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/NeurodiversityAdjustmentResponse'
+              $ref: '#/components/schemas/NeurodiversityAdjustmentResponsePatch'
       responses:
         '200':
           description: The updated NeurodiversityAdjustmentResponse
@@ -579,6 +579,206 @@ components:
         review date, support / resources / responsibilities, and any escalation. This is the source-of-truth
         record that the four-axis grade is computed from. Aligned with the ACAS reasonable-adjustment
         confirmation and review templates and the Equality Act 2010 duty to make reasonable adjustments.'
+    NeurodiversityAdjustmentResponseCreate:
+      type: object
+      description: Writable fields to create or replace a NeurodiversityAdjustmentResponse (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        workerId:
+          type: string
+          format: uuid
+          description: Foreign key to the worker the response is for.
+        managerId:
+          type: string
+          format: uuid
+          description: Foreign key to the manager / HR contact authoring the response.
+        responseStatus:
+          type: string
+          enum:
+          - draft
+          - agreed
+          - partially-agreed
+          - trial
+          - declined
+          - deferred
+          - cancelled
+          - ''
+          description: 'Response lifecycle status: draft, agreed, partially-agreed, trial, declined, deferred,
+            cancelled.'
+        requestReference:
+          type: string
+          maxLength: 64
+          description: Reference to the originating reasonable-adjustments request.
+        handlingMethod:
+          type: string
+          enum:
+          - meeting
+          - occupational-health-referral
+          - email
+          - hr-review
+          - other
+          - ''
+          description: 'How the request was handled: meeting, occupational-health-referral, email, hr-review,
+            other.'
+        assessedDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the request was assessed / discussed with the worker.
+        respondedDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the response was issued to the worker.
+        effectiveDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the agreed adjustments take effect.
+        overallDecision:
+          type: string
+          enum:
+          - agreed
+          - partially-agreed
+          - alternative-offered
+          - declined
+          - deferred
+          - ''
+          description: 'Overall decision: agreed, partially-agreed, alternative-offered, declined, deferred.'
+        decisionRationale:
+          type: string
+          maxLength: 2000
+          description: Rationale for the decision, including the reasonableness justification where any
+            adjustment is declined.
+        declineReasonCategory:
+          type: string
+          enum:
+          - not-reasonable
+          - disproportionate-cost
+          - health-and-safety
+          - operational-impact
+          - alternative-provided
+          - insufficient-information
+          - none
+          - ''
+          description: 'Where an adjustment is declined, the reasonableness category: not-reasonable,
+            disproportionate-cost, health-and-safety, operational-impact, alternative-provided, insufficient-information,
+            none.'
+        agreedWorkingEnvironment:
+          type: boolean
+          description: 'Agreed adjustment category: changes to the physical working environment.'
+        agreedEquipmentTechnology:
+          type: boolean
+          description: 'Agreed adjustment category: equipment or assistive technology.'
+        agreedWorkingArrangements:
+          type: boolean
+          description: 'Agreed adjustment category: changes to working arrangements.'
+        agreedCommunication:
+          type: boolean
+          description: 'Agreed adjustment category: changes to communication.'
+        agreedSupportMentoring:
+          type: boolean
+          description: 'Agreed adjustment category: additional support / mentoring.'
+        agreedRecruitmentProcess:
+          type: boolean
+          description: 'Agreed adjustment category: adjustments to a recruitment / assessment process.'
+        agreedPolicyDress:
+          type: boolean
+          description: 'Agreed adjustment category: changes to policies (dress code / uniform, absence
+            policy).'
+        agreedOther:
+          type: boolean
+          description: 'Agreed adjustment category: another adjustment not separately listed.'
+        agreedAdjustmentsDetail:
+          type: string
+          maxLength: 2000
+          description: Free-text detail of the specific adjustments agreed.
+        alternativeAdjustmentsDetail:
+          type: string
+          maxLength: 2000
+          description: Free-text detail of any alternative adjustments offered where the original request
+            was not agreed as-is.
+        trialPeriod:
+          type: boolean
+          description: Whether the agreed adjustments are being tried for a time-limited trial period
+            before permanent implementation.
+        trialPeriodWeeks:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Length of the trial period in weeks, if a trial applies (0-104).
+        reviewScheduled:
+          type: boolean
+          description: Whether a review of the adjustments has been scheduled.
+        reviewDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the adjustments will be reviewed.
+        occupationalHealthReferred:
+          type: boolean
+          description: Whether the worker has been referred to occupational health.
+        accessToWorkReferred:
+          type: boolean
+          description: Whether the worker has been signposted / referred to the government Access to Work
+            scheme.
+        supportResourcesDetail:
+          type: string
+          maxLength: 1000
+          description: Free-text detail of support resources allocated (budget, equipment orders, training).
+        responsibilitiesDetail:
+          type: string
+          maxLength: 1000
+          description: Free-text detail of who is responsible for implementing each agreed adjustment.
+        pointOfContact:
+          type: string
+          maxLength: 255
+          description: Named point of contact for the worker to raise concerns about the adjustments.
+        escalated:
+          type: boolean
+          description: Whether the matter has been escalated (e.g. dispute, grievance, or appeal).
+        escalationDetail:
+          type: string
+          maxLength: 500
+          description: Free-text detail of any escalation, dispute, or appeal.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text notes accompanying the response.
+      required:
+      - workerId
+      - managerId
+      - responseStatus
+      - requestReference
+      - handlingMethod
+      - overallDecision
+      - decisionRationale
+      - declineReasonCategory
+      - agreedWorkingEnvironment
+      - agreedEquipmentTechnology
+      - agreedWorkingArrangements
+      - agreedCommunication
+      - agreedSupportMentoring
+      - agreedRecruitmentProcess
+      - agreedPolicyDress
+      - agreedOther
+      - agreedAdjustmentsDetail
+      - alternativeAdjustmentsDetail
+      - trialPeriod
+      - reviewScheduled
+      - occupationalHealthReferred
+      - accessToWorkReferred
+      - supportResourcesDetail
+      - responsibilitiesDetail
+      - pointOfContact
+      - escalated
+      - escalationDetail
+      - notes
     NeurodiversityAdjustmentResponseDashboardRow:
       type: object
       required:
@@ -805,6 +1005,177 @@ components:
       - description
       description: Audit trail of every outcome / legal-risk / completeness / follow-up rule that fired
         for this response.
+    NeurodiversityAdjustmentResponsePatch:
+      type: object
+      description: Partial merge-patch fields for a NeurodiversityAdjustmentResponse (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        workerId:
+          type: string
+          format: uuid
+          description: Foreign key to the worker the response is for.
+        managerId:
+          type: string
+          format: uuid
+          description: Foreign key to the manager / HR contact authoring the response.
+        responseStatus:
+          type: string
+          enum:
+          - draft
+          - agreed
+          - partially-agreed
+          - trial
+          - declined
+          - deferred
+          - cancelled
+          - ''
+          description: 'Response lifecycle status: draft, agreed, partially-agreed, trial, declined, deferred,
+            cancelled.'
+        requestReference:
+          type: string
+          maxLength: 64
+          description: Reference to the originating reasonable-adjustments request.
+        handlingMethod:
+          type: string
+          enum:
+          - meeting
+          - occupational-health-referral
+          - email
+          - hr-review
+          - other
+          - ''
+          description: 'How the request was handled: meeting, occupational-health-referral, email, hr-review,
+            other.'
+        assessedDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the request was assessed / discussed with the worker.
+        respondedDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the response was issued to the worker.
+        effectiveDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the agreed adjustments take effect.
+        overallDecision:
+          type: string
+          enum:
+          - agreed
+          - partially-agreed
+          - alternative-offered
+          - declined
+          - deferred
+          - ''
+          description: 'Overall decision: agreed, partially-agreed, alternative-offered, declined, deferred.'
+        decisionRationale:
+          type: string
+          maxLength: 2000
+          description: Rationale for the decision, including the reasonableness justification where any
+            adjustment is declined.
+        declineReasonCategory:
+          type: string
+          enum:
+          - not-reasonable
+          - disproportionate-cost
+          - health-and-safety
+          - operational-impact
+          - alternative-provided
+          - insufficient-information
+          - none
+          - ''
+          description: 'Where an adjustment is declined, the reasonableness category: not-reasonable,
+            disproportionate-cost, health-and-safety, operational-impact, alternative-provided, insufficient-information,
+            none.'
+        agreedWorkingEnvironment:
+          type: boolean
+          description: 'Agreed adjustment category: changes to the physical working environment.'
+        agreedEquipmentTechnology:
+          type: boolean
+          description: 'Agreed adjustment category: equipment or assistive technology.'
+        agreedWorkingArrangements:
+          type: boolean
+          description: 'Agreed adjustment category: changes to working arrangements.'
+        agreedCommunication:
+          type: boolean
+          description: 'Agreed adjustment category: changes to communication.'
+        agreedSupportMentoring:
+          type: boolean
+          description: 'Agreed adjustment category: additional support / mentoring.'
+        agreedRecruitmentProcess:
+          type: boolean
+          description: 'Agreed adjustment category: adjustments to a recruitment / assessment process.'
+        agreedPolicyDress:
+          type: boolean
+          description: 'Agreed adjustment category: changes to policies (dress code / uniform, absence
+            policy).'
+        agreedOther:
+          type: boolean
+          description: 'Agreed adjustment category: another adjustment not separately listed.'
+        agreedAdjustmentsDetail:
+          type: string
+          maxLength: 2000
+          description: Free-text detail of the specific adjustments agreed.
+        alternativeAdjustmentsDetail:
+          type: string
+          maxLength: 2000
+          description: Free-text detail of any alternative adjustments offered where the original request
+            was not agreed as-is.
+        trialPeriod:
+          type: boolean
+          description: Whether the agreed adjustments are being tried for a time-limited trial period
+            before permanent implementation.
+        trialPeriodWeeks:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Length of the trial period in weeks, if a trial applies (0-104).
+        reviewScheduled:
+          type: boolean
+          description: Whether a review of the adjustments has been scheduled.
+        reviewDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the adjustments will be reviewed.
+        occupationalHealthReferred:
+          type: boolean
+          description: Whether the worker has been referred to occupational health.
+        accessToWorkReferred:
+          type: boolean
+          description: Whether the worker has been signposted / referred to the government Access to Work
+            scheme.
+        supportResourcesDetail:
+          type: string
+          maxLength: 1000
+          description: Free-text detail of support resources allocated (budget, equipment orders, training).
+        responsibilitiesDetail:
+          type: string
+          maxLength: 1000
+          description: Free-text detail of who is responsible for implementing each agreed adjustment.
+        pointOfContact:
+          type: string
+          maxLength: 255
+          description: Named point of contact for the worker to raise concerns about the adjustments.
+        escalated:
+          type: boolean
+          description: Whether the matter has been escalated (e.g. dispute, grievance, or appeal).
+        escalationDetail:
+          type: string
+          maxLength: 500
+          description: Free-text detail of any escalation, dispute, or appeal.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text notes accompanying the response.
     NeurodiversityAdjustmentResponseResult:
       type: object
       required:

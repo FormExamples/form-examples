@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Registrar"
+              $ref: "#/components/schemas/RegistrarCreate"
       responses:
         "200":
           description: The newly created Registrar
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Registrar"
+              $ref: "#/components/schemas/RegistrarPatch"
       responses:
         "200":
           description: The updated Registrar
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Registrar"
+              $ref: "#/components/schemas/RegistrarCreate"
       responses:
         "200":
           description: The updated Registrar
@@ -357,3 +357,90 @@ components:
         - registration_body
         - registration_number
       description: Registrar or register-office officer who receives the notice and checks the evidence for the United Kingdom marriage certificate application.
+    RegistrarCreate:
+      type: object
+      description: Writable fields to create or replace a Registrar (server-managed id, created_at, and updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Full name of the registrar handling the notice.
+        email:
+          type: string
+          description: Email address of the register office.
+        phone:
+          type: string
+          description: Telephone number of the register office.
+        postal_address_as_full_text:
+          type: string
+          description: Postal address of the register office as full text.
+        postcode:
+          type: string
+          description: Postcode of the register office.
+        role:
+          type: string
+          enum:
+            - registrar
+            - superintendent-registrar
+            - deputy-registrar
+            - other
+            - ""
+          description: "Role of the officer: registrar, superintendent-registrar, deputy-registrar, or other."
+        registration_body:
+          type: string
+          enum:
+            - GRO
+            - local-authority
+            - other
+            - ""
+          description: "Body that employs or oversees the registrar: the General Register Office, a local authority, or other."
+        registration_number:
+          type: string
+          description: Registrar's authorization or staff reference number.
+      required:
+        - name
+        - email
+        - phone
+        - postal_address_as_full_text
+        - postcode
+        - role
+        - registration_body
+        - registration_number
+    RegistrarPatch:
+      type: object
+      description: Partial merge-patch fields for a Registrar (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Full name of the registrar handling the notice.
+        email:
+          type: string
+          description: Email address of the register office.
+        phone:
+          type: string
+          description: Telephone number of the register office.
+        postal_address_as_full_text:
+          type: string
+          description: Postal address of the register office as full text.
+        postcode:
+          type: string
+          description: Postcode of the register office.
+        role:
+          type: string
+          enum:
+            - registrar
+            - superintendent-registrar
+            - deputy-registrar
+            - other
+            - ""
+          description: "Role of the officer: registrar, superintendent-registrar, deputy-registrar, or other."
+        registration_body:
+          type: string
+          enum:
+            - GRO
+            - local-authority
+            - other
+            - ""
+          description: "Body that employs or oversees the registrar: the General Register Office, a local authority, or other."
+        registration_number:
+          type: string
+          description: Registrar's authorization or staff reference number.

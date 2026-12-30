@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedKingdomDivorceApplicationGradeRule"
+              $ref: "#/components/schemas/UnitedKingdomDivorceApplicationGradeRuleCreate"
       responses:
         "200":
           description: The newly created UnitedKingdomDivorceApplicationGradeRule
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedKingdomDivorceApplicationGradeRule"
+              $ref: "#/components/schemas/UnitedKingdomDivorceApplicationGradeRulePatch"
       responses:
         "200":
           description: The updated UnitedKingdomDivorceApplicationGradeRule
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedKingdomDivorceApplicationGradeRule"
+              $ref: "#/components/schemas/UnitedKingdomDivorceApplicationGradeRuleCreate"
       responses:
         "200":
           description: The updated UnitedKingdomDivorceApplicationGradeRule
@@ -348,3 +348,75 @@ components:
         - category
         - description
       description: "Audit trail of every readiness rule that fired during classification: application dimension, category, and description."
+    UnitedKingdomDivorceApplicationGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedKingdomDivorceApplicationGradeRule (server-managed id, created_at, and updated_at omitted).
+      properties:
+        united_kingdom_divorce_application_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-MARRIAGE-DATE-MISSING-01).
+        dimension:
+          type: string
+          enum:
+            - eligibility
+            - jurisdiction
+            - documents
+            - service
+            - children
+            - finances
+            - timing
+            - classification
+            - ""
+          description: "Application dimension the rule concerns: eligibility, jurisdiction, documents, service, children, finances, timing, or classification."
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. required-field, stage-gate, jurisdiction-ground).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+        - united_kingdom_divorce_application_grade_id
+        - rule_id
+        - dimension
+        - category
+        - description
+    UnitedKingdomDivorceApplicationGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedKingdomDivorceApplicationGradeRule (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        united_kingdom_divorce_application_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-MARRIAGE-DATE-MISSING-01).
+        dimension:
+          type: string
+          enum:
+            - eligibility
+            - jurisdiction
+            - documents
+            - service
+            - children
+            - finances
+            - timing
+            - classification
+            - ""
+          description: "Application dimension the rule concerns: eligibility, jurisdiction, documents, service, children, finances, timing, or classification."
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. required-field, stage-gate, jurisdiction-ground).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.

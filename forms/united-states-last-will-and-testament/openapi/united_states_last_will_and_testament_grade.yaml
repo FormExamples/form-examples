@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedStatesLastWillAndTestamentGrade"
+              $ref: "#/components/schemas/UnitedStatesLastWillAndTestamentGradeCreate"
       responses:
         "200":
           description: The newly created UnitedStatesLastWillAndTestamentGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedStatesLastWillAndTestamentGrade"
+              $ref: "#/components/schemas/UnitedStatesLastWillAndTestamentGradePatch"
       responses:
         "200":
           description: The updated UnitedStatesLastWillAndTestamentGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedStatesLastWillAndTestamentGrade"
+              $ref: "#/components/schemas/UnitedStatesLastWillAndTestamentGradeCreate"
       responses:
         "200":
           description: The updated UnitedStatesLastWillAndTestamentGrade
@@ -369,3 +369,116 @@ components:
         - state_rule_source
         - graded_at
       description: "Computed completeness and validity-classification result for a will plan: validity class (valid-ready-to-execute/incomplete/formality-risk), residuary total, estimated spousal elective share, witness count, whether self-proved, federal estate-tax exposure, and the source of the state rule."
+    UnitedStatesLastWillAndTestamentGradeCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedStatesLastWillAndTestamentGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        united_states_last_will_and_testament_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent record (unique, 1:1).
+        validity_class:
+          type: string
+          enum:
+            - valid-ready-to-execute
+            - incomplete
+            - formality-risk
+            - ""
+          description: "Validity classification: valid-ready-to-execute, incomplete, or formality-risk (formality-risk takes precedence)."
+        residuary_percent_total:
+          type: [number, 'null']
+          format: double
+          description: Sum of the named residuary percentages; must be 100 when a residuary clause is present.
+        elective_share_amount:
+          type: [number, 'null']
+          format: double
+          description: Estimated spousal elective share in US dollars; null when not applicable.
+        witness_count:
+          type: [integer, 'null']
+          format: int32
+          description: Number of witnesses named.
+        self_proved:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the will is self-proved under the state rule (yes/no).
+        federal_estate_tax_exposure:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the estimated estate exceeds the 2026 federal basic exclusion of $15,000,000 (yes/no).
+        state_rule_source:
+          type: string
+          enum:
+            - state-table
+            - uniform-default
+            - ""
+          description: "Where the state rule came from: state-table or uniform-default."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.
+      required:
+        - united_states_last_will_and_testament_id
+        - validity_class
+        - self_proved
+        - federal_estate_tax_exposure
+        - state_rule_source
+        - graded_at
+    UnitedStatesLastWillAndTestamentGradePatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedStatesLastWillAndTestamentGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        united_states_last_will_and_testament_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent record (unique, 1:1).
+        validity_class:
+          type: string
+          enum:
+            - valid-ready-to-execute
+            - incomplete
+            - formality-risk
+            - ""
+          description: "Validity classification: valid-ready-to-execute, incomplete, or formality-risk (formality-risk takes precedence)."
+        residuary_percent_total:
+          type: [number, 'null']
+          format: double
+          description: Sum of the named residuary percentages; must be 100 when a residuary clause is present.
+        elective_share_amount:
+          type: [number, 'null']
+          format: double
+          description: Estimated spousal elective share in US dollars; null when not applicable.
+        witness_count:
+          type: [integer, 'null']
+          format: int32
+          description: Number of witnesses named.
+        self_proved:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the will is self-proved under the state rule (yes/no).
+        federal_estate_tax_exposure:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the estimated estate exceeds the 2026 federal basic exclusion of $15,000,000 (yes/no).
+        state_rule_source:
+          type: string
+          enum:
+            - state-table
+            - uniform-default
+            - ""
+          description: "Where the state rule came from: state-table or uniform-default."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.

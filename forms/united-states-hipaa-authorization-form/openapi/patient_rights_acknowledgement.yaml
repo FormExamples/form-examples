@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PatientRightsAcknowledgement"
+              $ref: "#/components/schemas/PatientRightsAcknowledgementCreate"
       responses:
         "200":
           description: The newly created PatientRightsAcknowledgement
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PatientRightsAcknowledgement"
+              $ref: "#/components/schemas/PatientRightsAcknowledgementPatch"
       responses:
         "200":
           description: The updated PatientRightsAcknowledgement
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PatientRightsAcknowledgement"
+              $ref: "#/components/schemas/PatientRightsAcknowledgementCreate"
       responses:
         "200":
           description: The updated PatientRightsAcknowledgement
@@ -367,3 +367,111 @@ components:
         - acknowledged_right_to_copy
         - acknowledged_right_to_inspect_disclosed
       description: Patient acknowledgement of HIPAA-required statements. One-to-one child of hipaa_authorization. Required by 45 CFR § 164.508(c)(2).
+    PatientRightsAcknowledgementCreate:
+      type: object
+      description: Writable fields to create or replace a PatientRightsAcknowledgement (server-managed id, created_at, and updated_at omitted).
+      properties:
+        hipaa_authorization_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent HIPAA authorization (unique, enforcing 1:1).
+        acknowledged_right_to_revoke:
+          type: string
+          enum:
+            - ""
+            - "yes"
+            - "no"
+          description: "Patient acknowledged the right to revoke the authorization in writing per § 164.508(c)(2)(i): yes, no, or empty."
+        acknowledged_revocation_procedure:
+          type: string
+          enum:
+            - ""
+            - "yes"
+            - "no"
+          description: "Patient acknowledged the procedure for revocation and any exceptions: yes, no, or empty."
+        acknowledged_no_conditioning:
+          type: string
+          enum:
+            - ""
+            - "yes"
+            - "no"
+          description: "Patient acknowledged that treatment, payment, enrolment, or eligibility are not conditioned on signing per § 164.508(c)(2)(ii): yes, no, or empty."
+        acknowledged_redisclosure_warning:
+          type: string
+          enum:
+            - ""
+            - "yes"
+            - "no"
+          description: "Patient acknowledged the potential for the disclosed information to be re-disclosed and no longer protected per § 164.508(c)(2)(iii): yes, no, or empty."
+        acknowledged_right_to_copy:
+          type: string
+          enum:
+            - ""
+            - "yes"
+            - "no"
+          description: "Patient acknowledged the right to receive a copy of the signed authorization per § 164.508(c)(4): yes, no, or empty."
+        acknowledged_right_to_inspect_disclosed:
+          type: string
+          enum:
+            - ""
+            - "yes"
+            - "no"
+          description: "Patient acknowledged the right to inspect and copy the information that is disclosed: yes, no, or empty."
+      required:
+        - hipaa_authorization_id
+        - acknowledged_right_to_revoke
+        - acknowledged_revocation_procedure
+        - acknowledged_no_conditioning
+        - acknowledged_redisclosure_warning
+        - acknowledged_right_to_copy
+        - acknowledged_right_to_inspect_disclosed
+    PatientRightsAcknowledgementPatch:
+      type: object
+      description: Partial merge-patch fields for a PatientRightsAcknowledgement (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        hipaa_authorization_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent HIPAA authorization (unique, enforcing 1:1).
+        acknowledged_right_to_revoke:
+          type: string
+          enum:
+            - ""
+            - "yes"
+            - "no"
+          description: "Patient acknowledged the right to revoke the authorization in writing per § 164.508(c)(2)(i): yes, no, or empty."
+        acknowledged_revocation_procedure:
+          type: string
+          enum:
+            - ""
+            - "yes"
+            - "no"
+          description: "Patient acknowledged the procedure for revocation and any exceptions: yes, no, or empty."
+        acknowledged_no_conditioning:
+          type: string
+          enum:
+            - ""
+            - "yes"
+            - "no"
+          description: "Patient acknowledged that treatment, payment, enrolment, or eligibility are not conditioned on signing per § 164.508(c)(2)(ii): yes, no, or empty."
+        acknowledged_redisclosure_warning:
+          type: string
+          enum:
+            - ""
+            - "yes"
+            - "no"
+          description: "Patient acknowledged the potential for the disclosed information to be re-disclosed and no longer protected per § 164.508(c)(2)(iii): yes, no, or empty."
+        acknowledged_right_to_copy:
+          type: string
+          enum:
+            - ""
+            - "yes"
+            - "no"
+          description: "Patient acknowledged the right to receive a copy of the signed authorization per § 164.508(c)(4): yes, no, or empty."
+        acknowledged_right_to_inspect_disclosed:
+          type: string
+          enum:
+            - ""
+            - "yes"
+            - "no"
+          description: "Patient acknowledged the right to inspect and copy the information that is disclosed: yes, no, or empty."

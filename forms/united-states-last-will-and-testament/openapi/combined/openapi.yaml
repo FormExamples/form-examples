@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Attorney'
+              $ref: '#/components/schemas/AttorneyCreate'
       responses:
         '200':
           description: The newly created Attorney
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Attorney'
+              $ref: '#/components/schemas/AttorneyPatch'
       responses:
         '200':
           description: The updated Attorney
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Attorney'
+              $ref: '#/components/schemas/AttorneyCreate'
       responses:
         '200':
           description: The updated Attorney
@@ -352,7 +352,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Testator'
+              $ref: '#/components/schemas/TestatorCreate'
       responses:
         '200':
           description: The newly created Testator
@@ -436,7 +436,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Testator'
+              $ref: '#/components/schemas/TestatorPatch'
       responses:
         '200':
           description: The updated Testator
@@ -483,7 +483,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Testator'
+              $ref: '#/components/schemas/TestatorCreate'
       responses:
         '200':
           description: The updated Testator
@@ -610,7 +610,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedStatesLastWillAndTestamentGradeFlag'
+              $ref: '#/components/schemas/UnitedStatesLastWillAndTestamentGradeFlagCreate'
       responses:
         '200':
           description: The newly created UnitedStatesLastWillAndTestamentGradeFlag
@@ -694,7 +694,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedStatesLastWillAndTestamentGradeFlag'
+              $ref: '#/components/schemas/UnitedStatesLastWillAndTestamentGradeFlagPatch'
       responses:
         '200':
           description: The updated UnitedStatesLastWillAndTestamentGradeFlag
@@ -741,7 +741,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedStatesLastWillAndTestamentGradeFlag'
+              $ref: '#/components/schemas/UnitedStatesLastWillAndTestamentGradeFlagCreate'
       responses:
         '200':
           description: The updated UnitedStatesLastWillAndTestamentGradeFlag
@@ -868,7 +868,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedStatesLastWillAndTestamentGradeRule'
+              $ref: '#/components/schemas/UnitedStatesLastWillAndTestamentGradeRuleCreate'
       responses:
         '200':
           description: The newly created UnitedStatesLastWillAndTestamentGradeRule
@@ -952,7 +952,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedStatesLastWillAndTestamentGradeRule'
+              $ref: '#/components/schemas/UnitedStatesLastWillAndTestamentGradeRulePatch'
       responses:
         '200':
           description: The updated UnitedStatesLastWillAndTestamentGradeRule
@@ -999,7 +999,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedStatesLastWillAndTestamentGradeRule'
+              $ref: '#/components/schemas/UnitedStatesLastWillAndTestamentGradeRuleCreate'
       responses:
         '200':
           description: The updated UnitedStatesLastWillAndTestamentGradeRule
@@ -1126,7 +1126,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedStatesLastWillAndTestamentGrade'
+              $ref: '#/components/schemas/UnitedStatesLastWillAndTestamentGradeCreate'
       responses:
         '200':
           description: The newly created UnitedStatesLastWillAndTestamentGrade
@@ -1210,7 +1210,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedStatesLastWillAndTestamentGrade'
+              $ref: '#/components/schemas/UnitedStatesLastWillAndTestamentGradePatch'
       responses:
         '200':
           description: The updated UnitedStatesLastWillAndTestamentGrade
@@ -1257,7 +1257,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedStatesLastWillAndTestamentGrade'
+              $ref: '#/components/schemas/UnitedStatesLastWillAndTestamentGradeCreate'
       responses:
         '200':
           description: The updated UnitedStatesLastWillAndTestamentGrade
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedStatesLastWillAndTestament'
+              $ref: '#/components/schemas/UnitedStatesLastWillAndTestamentCreate'
       responses:
         '200':
           description: The newly created UnitedStatesLastWillAndTestament
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedStatesLastWillAndTestament'
+              $ref: '#/components/schemas/UnitedStatesLastWillAndTestamentPatch'
       responses:
         '200':
           description: The updated UnitedStatesLastWillAndTestament
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedStatesLastWillAndTestament'
+              $ref: '#/components/schemas/UnitedStatesLastWillAndTestamentCreate'
       responses:
         '200':
           description: The updated UnitedStatesLastWillAndTestament
@@ -1648,6 +1648,113 @@ components:
       - barState
       - barNumber
       description: Attorney who drafts, supervises, or reviews the will, with bar admission details.
+    AttorneyCreate:
+      type: object
+      description: Writable fields to create or replace a Attorney (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Full name of the attorney.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: ZIP or postal code.
+        role:
+          type: string
+          enum:
+          - drafting-attorney
+          - supervising-attorney
+          - reviewing-attorney
+          - other
+          - ''
+          description: 'Role on this will: drafting-attorney, supervising-attorney, reviewing-attorney,
+            or other.'
+        barState:
+          type: string
+          maxLength: 2
+          description: Two-letter state of bar admission.
+        barNumber:
+          type: string
+          description: State bar number.
+      required:
+      - name
+      - role
+      - barState
+      - barNumber
+    AttorneyPatch:
+      type: object
+      description: Partial merge-patch fields for a Attorney (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Full name of the attorney.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: ZIP or postal code.
+        role:
+          type: string
+          enum:
+          - drafting-attorney
+          - supervising-attorney
+          - reviewing-attorney
+          - other
+          - ''
+          description: 'Role on this will: drafting-attorney, supervising-attorney, reviewing-attorney,
+            or other.'
+        barState:
+          type: string
+          maxLength: 2
+          description: Two-letter state of bar admission.
+        barNumber:
+          type: string
+          description: State bar number.
     Problem:
       type: object
       description: RFC 9457 problem details
@@ -1750,6 +1857,120 @@ components:
       - citizenshipStatus
       description: 'Testator: the person making the will, with contact details, state of domicile, and
         citizenship status.'
+    TestatorCreate:
+      type: object
+      description: Writable fields to create or replace a Testator (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full legal name of the testator.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth of the testator.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        state:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Two-letter US state or territory code of domicile.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: ZIP or postal code.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        citizenshipStatus:
+          type: string
+          enum:
+          - us-citizen
+          - us-resident-alien
+          - non-resident-alien
+          - unknown
+          - ''
+          description: 'Citizenship status for estate-tax purposes: us-citizen, us-resident-alien, non-resident-alien,
+            or unknown.'
+      required:
+      - name
+      - birthDate
+      - citizenshipStatus
+    TestatorPatch:
+      type: object
+      description: Partial merge-patch fields for a Testator (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full legal name of the testator.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth of the testator.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        state:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Two-letter US state or territory code of domicile.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: ZIP or postal code.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        citizenshipStatus:
+          type: string
+          enum:
+          - us-citizen
+          - us-resident-alien
+          - non-resident-alien
+          - unknown
+          - ''
+          description: 'Citizenship status for estate-tax purposes: us-citizen, us-resident-alien, non-resident-alien,
+            or unknown.'
     UnitedStatesLastWillAndTestament:
       type: object
       properties:
@@ -2097,6 +2318,337 @@ components:
         spouse, estate and bequests, personal representative and clauses, execution plan and witnesses,
         and the self-proving affidavit. Validity classification, fired rules, and flags live in child
         tables.'
+    UnitedStatesLastWillAndTestamentCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedStatesLastWillAndTestament (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        testatorId:
+          type: string
+          format: uuid
+          description: Foreign key to the testator (restrict delete).
+        attorneyId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the drafting attorney (restrict delete); optional.
+        state:
+          type: string
+          maxLength: 2
+          description: Two-letter state code whose law governs the will; unknown states fall back to the
+            Uniform Probate Code default.
+        testatorName:
+          type: string
+          description: Full legal name of the testator as written in the will.
+        testatorDateOfBirth:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of birth of the testator; the testator must be 18 or older on the execution
+            date.
+        soundMind:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - uncertain
+          - ''
+          description: 'Testamentary capacity: whether the testator is of sound mind: yes, no, or uncertain.'
+        undueInfluenceConcern:
+          type: string
+          enum:
+          - none
+          - possible
+          - ''
+          description: 'Whether there is a concern of undue influence: none or possible.'
+        maritalStatus:
+          type: string
+          enum:
+          - single
+          - married
+          - divorced
+          - widowed
+          - ''
+          description: 'Marital status of the testator: single, married, divorced, or widowed.'
+        spouseName:
+          type: string
+          description: Full name of the testator's spouse, when married.
+        spouseInheritanceValue:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Value in US dollars left to the surviving spouse.
+        spouseWaivedElectiveShare:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the spouse has waived the elective share in writing (yes/no).
+        hasMinorChildren:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the testator has minor children (yes/no).
+        guardianForMinorsName:
+          type: string
+          description: Nominated guardian for minor children.
+        disinheritsChild:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the will leaves a child out (yes/no).
+        disinheritedChildNamed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the omitted child is named in the will (yes/no).
+        estimatedEstateValue:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Estimated gross estate value in US dollars.
+        specificBequestsTotal:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Total value in US dollars of all specific bequests.
+        specificBequestsSummary:
+          type: string
+          description: Free-text summary of the specific bequests.
+        residuaryClausePresent:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the will has a residuary clause giving away everything not otherwise given
+            (yes/no).
+        residuary1Name:
+          type: string
+          description: Residuary beneficiary 1 name.
+        residuary1Percent:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Residuary beneficiary 1 share, percent.
+        residuary2Name:
+          type: string
+          description: Residuary beneficiary 2 name.
+        residuary2Percent:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Residuary beneficiary 2 share, percent.
+        residuary3Name:
+          type: string
+          description: Residuary beneficiary 3 name.
+        residuary3Percent:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Residuary beneficiary 3 share, percent.
+        contingentBeneficiaryNamed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a contingent (backup) beneficiary is named (yes/no).
+        personalRepresentativeName:
+          type: string
+          description: Personal representative (executor) named in the will.
+        successorPersonalRepresentativeName:
+          type: string
+          description: Successor personal representative named in the will.
+        bondWaived:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the will waives the personal representative's bond (yes/no).
+        revokesPriorWillsClause:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the will expressly revokes all earlier wills and codicils (yes/no).
+        noContestClause:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the will has a no-contest (in terrorem) clause (yes/no).
+        digitalAssetsClause:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the will authorizes access to digital assets under RUFADAA (yes/no).
+        estateTaxReviewed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a tax adviser has reviewed estate tax (yes/no).
+        originalWillLocation:
+          type: string
+          description: Where the signed original will is kept.
+        drafterNote:
+          type: string
+          description: Free-text note from the drafter.
+        executionForm:
+          type: string
+          enum:
+          - witnessed
+          - holographic
+          - electronic
+          - ''
+          description: 'Form of execution: witnessed, holographic, or electronic.'
+        executionDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the will is or was signed.
+        signedAtEnd:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the testator signs at the end of the will (yes/no).
+        signedInWitnessPresence:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the testator signs or acknowledges the signature in front of the witnesses
+            (yes/no).
+        witnessesSignedInTestatorPresence:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the witnesses sign in the testator's presence (yes/no).
+        holographicEntirelyHandwritten:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: For a holographic will, whether the signature and material provisions are in the
+            testator's handwriting (yes/no).
+        witness1Name:
+          type: string
+          description: Witness 1 name.
+        witness1Beneficiary:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether witness 1 takes a gift under the will (yes/no).
+        witness2Name:
+          type: string
+          description: Witness 2 name.
+        witness2Beneficiary:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether witness 2 takes a gift under the will (yes/no).
+        witness3Name:
+          type: string
+          description: Witness 3 name (optional extra witness).
+        witness3Beneficiary:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether witness 3 takes a gift under the will (yes/no).
+        selfProvingAffidavit:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a self-proving affidavit will be signed (yes/no).
+        notaryName:
+          type: string
+          description: Name of the notary on the self-proving affidavit.
+        notaryAcknowledged:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the notary acknowledged the signatures (yes/no).
+      required:
+      - testatorId
+      - state
+      - testatorName
+      - soundMind
+      - undueInfluenceConcern
+      - maritalStatus
+      - spouseName
+      - spouseWaivedElectiveShare
+      - hasMinorChildren
+      - guardianForMinorsName
+      - disinheritsChild
+      - disinheritedChildNamed
+      - specificBequestsSummary
+      - residuaryClausePresent
+      - residuary1Name
+      - residuary2Name
+      - residuary3Name
+      - contingentBeneficiaryNamed
+      - personalRepresentativeName
+      - successorPersonalRepresentativeName
+      - bondWaived
+      - revokesPriorWillsClause
+      - noContestClause
+      - digitalAssetsClause
+      - estateTaxReviewed
+      - originalWillLocation
+      - drafterNote
+      - executionForm
+      - signedAtEnd
+      - signedInWitnessPresence
+      - witnessesSignedInTestatorPresence
+      - holographicEntirelyHandwritten
+      - witness1Name
+      - witness1Beneficiary
+      - witness2Name
+      - witness2Beneficiary
+      - witness3Name
+      - witness3Beneficiary
+      - selfProvingAffidavit
+      - notaryName
+      - notaryAcknowledged
     UnitedStatesLastWillAndTestamentGrade:
       type: object
       properties:
@@ -2183,6 +2735,76 @@ components:
         class (valid-ready-to-execute/incomplete/formality-risk), residuary total, estimated spousal elective
         share, witness count, whether self-proved, federal estate-tax exposure, and the source of the
         state rule.'
+    UnitedStatesLastWillAndTestamentGradeCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedStatesLastWillAndTestamentGrade (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        unitedStatesLastWillAndTestamentId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent record (unique, 1:1).
+        validityClass:
+          type: string
+          enum:
+          - valid-ready-to-execute
+          - incomplete
+          - formality-risk
+          - ''
+          description: 'Validity classification: valid-ready-to-execute, incomplete, or formality-risk
+            (formality-risk takes precedence).'
+        residuaryPercentTotal:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Sum of the named residuary percentages; must be 100 when a residuary clause is
+            present.
+        electiveShareAmount:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Estimated spousal elective share in US dollars; null when not applicable.
+        witnessCount:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of witnesses named.
+        selfProved:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the will is self-proved under the state rule (yes/no).
+        federalEstateTaxExposure:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the estimated estate exceeds the 2026 federal basic exclusion of $15,000,000
+            (yes/no).
+        stateRuleSource:
+          type: string
+          enum:
+          - state-table
+          - uniform-default
+          - ''
+          description: 'Where the state rule came from: state-table or uniform-default.'
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.
+      required:
+      - unitedStatesLastWillAndTestamentId
+      - validityClass
+      - selfProved
+      - federalEstateTaxExposure
+      - stateRuleSource
+      - gradedAt
     UnitedStatesLastWillAndTestamentGradeFlag:
       type: object
       properties:
@@ -2252,6 +2874,172 @@ components:
       - suggestedAction
       description: Flagged issues that fire independently of the validity class, with priority and a suggested
         action for the drafter or supervising attorney.
+    UnitedStatesLastWillAndTestamentGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedStatesLastWillAndTestamentGradeFlag (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        unitedStatesLastWillAndTestamentGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-WILL-011).
+        category:
+          type: string
+          enum:
+          - capacity
+          - execution-formality
+          - witness
+          - self-proving
+          - bequest-arithmetic
+          - spousal-protection
+          - fiduciary
+          - state-rule
+          - digital-assets
+          - estate-tax
+          - incomplete
+          - other
+          - ''
+          description: 'Flag category: capacity, execution-formality, witness, self-proving, bequest-arithmetic,
+            spousal-protection, fiduciary, state-rule, digital-assets, estate-tax, incomplete, or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested drafting action (e.g. "use two disinterested witnesses", "adjust the
+            residuary percentages so they total 100").
+      required:
+      - unitedStatesLastWillAndTestamentGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    UnitedStatesLastWillAndTestamentGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedStatesLastWillAndTestamentGradeFlag (omitted
+        fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        unitedStatesLastWillAndTestamentGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-WILL-011).
+        category:
+          type: string
+          enum:
+          - capacity
+          - execution-formality
+          - witness
+          - self-proving
+          - bequest-arithmetic
+          - spousal-protection
+          - fiduciary
+          - state-rule
+          - digital-assets
+          - estate-tax
+          - incomplete
+          - other
+          - ''
+          description: 'Flag category: capacity, execution-formality, witness, self-proving, bequest-arithmetic,
+            spousal-protection, fiduciary, state-rule, digital-assets, estate-tax, incomplete, or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested drafting action (e.g. "use two disinterested witnesses", "adjust the
+            residuary percentages so they total 100").
+    UnitedStatesLastWillAndTestamentGradePatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedStatesLastWillAndTestamentGrade (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        unitedStatesLastWillAndTestamentId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent record (unique, 1:1).
+        validityClass:
+          type: string
+          enum:
+          - valid-ready-to-execute
+          - incomplete
+          - formality-risk
+          - ''
+          description: 'Validity classification: valid-ready-to-execute, incomplete, or formality-risk
+            (formality-risk takes precedence).'
+        residuaryPercentTotal:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Sum of the named residuary percentages; must be 100 when a residuary clause is
+            present.
+        electiveShareAmount:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Estimated spousal elective share in US dollars; null when not applicable.
+        witnessCount:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of witnesses named.
+        selfProved:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the will is self-proved under the state rule (yes/no).
+        federalEstateTaxExposure:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the estimated estate exceeds the 2026 federal basic exclusion of $15,000,000
+            (yes/no).
+        stateRuleSource:
+          type: string
+          enum:
+          - state-table
+          - uniform-default
+          - ''
+          description: 'Where the state rule came from: state-table or uniform-default.'
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.
     UnitedStatesLastWillAndTestamentGradeRule:
       type: object
       properties:
@@ -2307,3 +3095,368 @@ components:
       - description
       description: 'Audit trail of every validity rule that fired during classification: will dimension,
         category, and description.'
+    UnitedStatesLastWillAndTestamentGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedStatesLastWillAndTestamentGradeRule (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        unitedStatesLastWillAndTestamentGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-WITNESS-COUNT-01).
+        dimension:
+          type: string
+          enum:
+          - capacity
+          - execution
+          - witnesses
+          - bequests
+          - family
+          - fiduciary
+          - jurisdiction
+          - classification
+          - ''
+          description: 'Will dimension the rule concerns: capacity, execution, witnesses, bequests, family,
+            fiduciary, jurisdiction, or classification.'
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. witness-count, residuary-total, elective-share).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - unitedStatesLastWillAndTestamentGradeId
+      - ruleId
+      - dimension
+      - category
+      - description
+    UnitedStatesLastWillAndTestamentGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedStatesLastWillAndTestamentGradeRule (omitted
+        fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        unitedStatesLastWillAndTestamentGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-WITNESS-COUNT-01).
+        dimension:
+          type: string
+          enum:
+          - capacity
+          - execution
+          - witnesses
+          - bequests
+          - family
+          - fiduciary
+          - jurisdiction
+          - classification
+          - ''
+          description: 'Will dimension the rule concerns: capacity, execution, witnesses, bequests, family,
+            fiduciary, jurisdiction, or classification.'
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. witness-count, residuary-total, elective-share).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    UnitedStatesLastWillAndTestamentPatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedStatesLastWillAndTestament (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        testatorId:
+          type: string
+          format: uuid
+          description: Foreign key to the testator (restrict delete).
+        attorneyId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the drafting attorney (restrict delete); optional.
+        state:
+          type: string
+          maxLength: 2
+          description: Two-letter state code whose law governs the will; unknown states fall back to the
+            Uniform Probate Code default.
+        testatorName:
+          type: string
+          description: Full legal name of the testator as written in the will.
+        testatorDateOfBirth:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of birth of the testator; the testator must be 18 or older on the execution
+            date.
+        soundMind:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - uncertain
+          - ''
+          description: 'Testamentary capacity: whether the testator is of sound mind: yes, no, or uncertain.'
+        undueInfluenceConcern:
+          type: string
+          enum:
+          - none
+          - possible
+          - ''
+          description: 'Whether there is a concern of undue influence: none or possible.'
+        maritalStatus:
+          type: string
+          enum:
+          - single
+          - married
+          - divorced
+          - widowed
+          - ''
+          description: 'Marital status of the testator: single, married, divorced, or widowed.'
+        spouseName:
+          type: string
+          description: Full name of the testator's spouse, when married.
+        spouseInheritanceValue:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Value in US dollars left to the surviving spouse.
+        spouseWaivedElectiveShare:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the spouse has waived the elective share in writing (yes/no).
+        hasMinorChildren:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the testator has minor children (yes/no).
+        guardianForMinorsName:
+          type: string
+          description: Nominated guardian for minor children.
+        disinheritsChild:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the will leaves a child out (yes/no).
+        disinheritedChildNamed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the omitted child is named in the will (yes/no).
+        estimatedEstateValue:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Estimated gross estate value in US dollars.
+        specificBequestsTotal:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Total value in US dollars of all specific bequests.
+        specificBequestsSummary:
+          type: string
+          description: Free-text summary of the specific bequests.
+        residuaryClausePresent:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the will has a residuary clause giving away everything not otherwise given
+            (yes/no).
+        residuary1Name:
+          type: string
+          description: Residuary beneficiary 1 name.
+        residuary1Percent:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Residuary beneficiary 1 share, percent.
+        residuary2Name:
+          type: string
+          description: Residuary beneficiary 2 name.
+        residuary2Percent:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Residuary beneficiary 2 share, percent.
+        residuary3Name:
+          type: string
+          description: Residuary beneficiary 3 name.
+        residuary3Percent:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Residuary beneficiary 3 share, percent.
+        contingentBeneficiaryNamed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a contingent (backup) beneficiary is named (yes/no).
+        personalRepresentativeName:
+          type: string
+          description: Personal representative (executor) named in the will.
+        successorPersonalRepresentativeName:
+          type: string
+          description: Successor personal representative named in the will.
+        bondWaived:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the will waives the personal representative's bond (yes/no).
+        revokesPriorWillsClause:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the will expressly revokes all earlier wills and codicils (yes/no).
+        noContestClause:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the will has a no-contest (in terrorem) clause (yes/no).
+        digitalAssetsClause:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the will authorizes access to digital assets under RUFADAA (yes/no).
+        estateTaxReviewed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a tax adviser has reviewed estate tax (yes/no).
+        originalWillLocation:
+          type: string
+          description: Where the signed original will is kept.
+        drafterNote:
+          type: string
+          description: Free-text note from the drafter.
+        executionForm:
+          type: string
+          enum:
+          - witnessed
+          - holographic
+          - electronic
+          - ''
+          description: 'Form of execution: witnessed, holographic, or electronic.'
+        executionDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the will is or was signed.
+        signedAtEnd:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the testator signs at the end of the will (yes/no).
+        signedInWitnessPresence:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the testator signs or acknowledges the signature in front of the witnesses
+            (yes/no).
+        witnessesSignedInTestatorPresence:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the witnesses sign in the testator's presence (yes/no).
+        holographicEntirelyHandwritten:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: For a holographic will, whether the signature and material provisions are in the
+            testator's handwriting (yes/no).
+        witness1Name:
+          type: string
+          description: Witness 1 name.
+        witness1Beneficiary:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether witness 1 takes a gift under the will (yes/no).
+        witness2Name:
+          type: string
+          description: Witness 2 name.
+        witness2Beneficiary:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether witness 2 takes a gift under the will (yes/no).
+        witness3Name:
+          type: string
+          description: Witness 3 name (optional extra witness).
+        witness3Beneficiary:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether witness 3 takes a gift under the will (yes/no).
+        selfProvingAffidavit:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a self-proving affidavit will be signed (yes/no).
+        notaryName:
+          type: string
+          description: Name of the notary on the self-proving affidavit.
+        notaryAcknowledged:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the notary acknowledged the signatures (yes/no).

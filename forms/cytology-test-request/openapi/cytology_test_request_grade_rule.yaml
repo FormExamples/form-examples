@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CytologyTestRequestGradeRule"
+              $ref: "#/components/schemas/CytologyTestRequestGradeRuleCreate"
       responses:
         "200":
           description: The newly created CytologyTestRequestGradeRule
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CytologyTestRequestGradeRule"
+              $ref: "#/components/schemas/CytologyTestRequestGradeRulePatch"
       responses:
         "200":
           description: The updated CytologyTestRequestGradeRule
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CytologyTestRequestGradeRule"
+              $ref: "#/components/schemas/CytologyTestRequestGradeRuleCreate"
       responses:
         "200":
           description: The updated CytologyTestRequestGradeRule
@@ -344,3 +344,67 @@ components:
         - category
         - description
       description: Audit trail of every appropriateness / preanalytical / completeness / urgency rule that fired for this request.
+    CytologyTestRequestGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a CytologyTestRequestGradeRule (server-managed id, created_at, and updated_at omitted).
+      properties:
+        cytology_test_request_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-APPROP-CERVICAL-01).
+        axis:
+          type: string
+          enum:
+            - appropriateness
+            - preanalytical
+            - completeness
+            - urgency
+            - ""
+          description: "Scoring axis the rule belongs to: appropriateness, preanalytical, completeness, urgency."
+        category:
+          type: string
+          maxLength: 50
+          description: Category or indication the rule relates to.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+        - cytology_test_request_grade_id
+        - rule_id
+        - axis
+        - category
+        - description
+    CytologyTestRequestGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a CytologyTestRequestGradeRule (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        cytology_test_request_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-APPROP-CERVICAL-01).
+        axis:
+          type: string
+          enum:
+            - appropriateness
+            - preanalytical
+            - completeness
+            - urgency
+            - ""
+          description: "Scoring axis the rule belongs to: appropriateness, preanalytical, completeness, urgency."
+        category:
+          type: string
+          maxLength: 50
+          description: Category or indication the rule relates to.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.

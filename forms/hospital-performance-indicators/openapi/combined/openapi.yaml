@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HospitalPerformanceIndicatorValue'
+              $ref: '#/components/schemas/HospitalPerformanceIndicatorValueCreate'
       responses:
         '200':
           description: The newly created HospitalPerformanceIndicatorValue
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HospitalPerformanceIndicatorValue'
+              $ref: '#/components/schemas/HospitalPerformanceIndicatorValuePatch'
       responses:
         '200':
           description: The updated HospitalPerformanceIndicatorValue
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HospitalPerformanceIndicatorValue'
+              $ref: '#/components/schemas/HospitalPerformanceIndicatorValueCreate'
       responses:
         '200':
           description: The updated HospitalPerformanceIndicatorValue
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HospitalPerformanceIndicators'
+              $ref: '#/components/schemas/HospitalPerformanceIndicatorsCreate'
       responses:
         '200':
           description: The newly created HospitalPerformanceIndicators
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HospitalPerformanceIndicators'
+              $ref: '#/components/schemas/HospitalPerformanceIndicatorsPatch'
       responses:
         '200':
           description: The updated HospitalPerformanceIndicators
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HospitalPerformanceIndicators'
+              $ref: '#/components/schemas/HospitalPerformanceIndicatorsCreate'
       responses:
         '200':
           description: The updated HospitalPerformanceIndicators
@@ -604,6 +604,85 @@ components:
       - notes
       description: One recorded Balanced Scorecard indicator (of 50) within a hospital performance reporting
         period.
+    HospitalPerformanceIndicatorValueCreate:
+      type: object
+      description: Writable fields to create or replace a HospitalPerformanceIndicatorValue (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        hospitalPerformanceIndicatorsId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent reporting period.
+        indicatorCode:
+          type: string
+          maxLength: 10
+          description: Stable dotted indicator identifier from spec/index.md, e.g. 1.1, 2.15, 4.5.
+        categoryNumber:
+          type: integer
+          format: int32
+          description: Balanced Scorecard perspective number (1=Finance, 2=Process, 3=Learning and Growth,
+            4=Customer).
+        categoryTitle:
+          type: string
+          maxLength: 255
+          description: Balanced Scorecard perspective title, mirrored from the catalogue for reporting
+            convenience.
+        indicatorText:
+          type: string
+          description: Full indicator name, mirrored from the catalogue for reporting convenience.
+        indicatorValue:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Recorded numeric value for this indicator; unit is implied by the indicator name.
+            NULL if not yet recorded.
+        notes:
+          type: string
+          description: Optional free-text note about this indicator value.
+      required:
+      - hospitalPerformanceIndicatorsId
+      - indicatorCode
+      - categoryNumber
+      - categoryTitle
+      - indicatorText
+      - notes
+    HospitalPerformanceIndicatorValuePatch:
+      type: object
+      description: Partial merge-patch fields for a HospitalPerformanceIndicatorValue (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        hospitalPerformanceIndicatorsId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent reporting period.
+        indicatorCode:
+          type: string
+          maxLength: 10
+          description: Stable dotted indicator identifier from spec/index.md, e.g. 1.1, 2.15, 4.5.
+        categoryNumber:
+          type: integer
+          format: int32
+          description: Balanced Scorecard perspective number (1=Finance, 2=Process, 3=Learning and Growth,
+            4=Customer).
+        categoryTitle:
+          type: string
+          maxLength: 255
+          description: Balanced Scorecard perspective title, mirrored from the catalogue for reporting
+            convenience.
+        indicatorText:
+          type: string
+          description: Full indicator name, mirrored from the catalogue for reporting convenience.
+        indicatorValue:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Recorded numeric value for this indicator; unit is implied by the indicator name.
+            NULL if not yet recorded.
+        notes:
+          type: string
+          description: Optional free-text note about this indicator value.
     HospitalPerformanceIndicators:
       type: object
       properties:
@@ -663,6 +742,91 @@ components:
       - status
       description: 'One hospital Balanced Scorecard reporting period: hospital/site, period month/year,
         prepared-by, and sign-off notes.'
+    HospitalPerformanceIndicatorsCreate:
+      type: object
+      description: Writable fields to create or replace a HospitalPerformanceIndicators (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        hospitalName:
+          type: string
+          maxLength: 255
+          description: Name of the hospital or facility being reported on.
+        periodMonth:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Reporting period month, 1-12.
+        periodYear:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Reporting period year.
+        preparedByName:
+          type: string
+          maxLength: 255
+          description: Name of the person who compiled this scorecard.
+        overallNotes:
+          type: string
+          description: Free-text overall notes recorded at sign-off.
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          description: 'Submission status: draft or submitted.'
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp the preparer signed off this scorecard.
+      required:
+      - hospitalName
+      - preparedByName
+      - overallNotes
+      - status
+    HospitalPerformanceIndicatorsPatch:
+      type: object
+      description: Partial merge-patch fields for a HospitalPerformanceIndicators (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        hospitalName:
+          type: string
+          maxLength: 255
+          description: Name of the hospital or facility being reported on.
+        periodMonth:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Reporting period month, 1-12.
+        periodYear:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Reporting period year.
+        preparedByName:
+          type: string
+          maxLength: 255
+          description: Name of the person who compiled this scorecard.
+        overallNotes:
+          type: string
+          description: Free-text overall notes recorded at sign-off.
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          description: 'Submission status: draft or submitted.'
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp the preparer signed off this scorecard.
     Problem:
       type: object
       description: RFC 9457 problem details

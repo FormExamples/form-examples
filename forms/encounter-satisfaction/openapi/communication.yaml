@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Communication"
+              $ref: "#/components/schemas/CommunicationCreate"
       responses:
         "200":
           description: The newly created Communication
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Communication"
+              $ref: "#/components/schemas/CommunicationPatch"
       responses:
         "200":
           description: The updated Communication
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Communication"
+              $ref: "#/components/schemas/CommunicationCreate"
       responses:
         "200":
           description: The updated Communication
@@ -335,3 +335,53 @@ components:
         - updated_at
         - encounter_satisfaction_id
       description: "1:1 with encounter_satisfaction. Communication domain: 4 Likert-scale satisfaction questions."
+    CommunicationCreate:
+      type: object
+      description: Writable fields to create or replace a Communication (server-managed id, created_at, and updated_at omitted).
+      properties:
+        encounter_satisfaction_id:
+          type: string
+          format: uuid
+          description: FK to encounter_satisfaction (UNIQUE = 1:1 relationship).
+        listening:
+          type: [integer, 'null']
+          format: int32
+          description: Satisfaction with how well the provider listened (1-5 Likert). NULL if unanswered.
+        explaining_condition:
+          type: [integer, 'null']
+          format: int32
+          description: Satisfaction with how clearly the condition was explained (1-5 Likert). NULL if unanswered.
+        answering_questions:
+          type: [integer, 'null']
+          format: int32
+          description: Satisfaction with how thoroughly questions were answered (1-5 Likert). NULL if unanswered.
+        time_spent:
+          type: [integer, 'null']
+          format: int32
+          description: Satisfaction with time the provider spent with patient (1-5 Likert). NULL if unanswered.
+      required:
+        - encounter_satisfaction_id
+    CommunicationPatch:
+      type: object
+      description: Partial merge-patch fields for a Communication (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        encounter_satisfaction_id:
+          type: string
+          format: uuid
+          description: FK to encounter_satisfaction (UNIQUE = 1:1 relationship).
+        listening:
+          type: [integer, 'null']
+          format: int32
+          description: Satisfaction with how well the provider listened (1-5 Likert). NULL if unanswered.
+        explaining_condition:
+          type: [integer, 'null']
+          format: int32
+          description: Satisfaction with how clearly the condition was explained (1-5 Likert). NULL if unanswered.
+        answering_questions:
+          type: [integer, 'null']
+          format: int32
+          description: Satisfaction with how thoroughly questions were answered (1-5 Likert). NULL if unanswered.
+        time_spent:
+          type: [integer, 'null']
+          format: int32
+          description: Satisfaction with time the provider spent with patient (1-5 Likert). NULL if unanswered.

@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentCurrentMedications"
+              $ref: "#/components/schemas/AssessmentCurrentMedicationsCreate"
       responses:
         "200":
           description: The newly created AssessmentCurrentMedications
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentCurrentMedications"
+              $ref: "#/components/schemas/AssessmentCurrentMedicationsPatch"
       responses:
         "200":
           description: The updated AssessmentCurrentMedications
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentCurrentMedications"
+              $ref: "#/components/schemas/AssessmentCurrentMedicationsCreate"
       responses:
         "200":
           description: The updated AssessmentCurrentMedications
@@ -363,3 +363,102 @@ components:
         - hormone_therapy_details
         - medication_notes
       description: "Current medications section: regular, OTC, herbal supplements, and hormone therapy. One-to-one child of assessment."
+    AssessmentCurrentMedicationsCreate:
+      type: object
+      description: Writable fields to create or replace a AssessmentCurrentMedications (server-managed id, created_at, and updated_at omitted).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        takes_regular_medications:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the patient takes regular prescription medications: yes, no, or empty string."
+        takes_over_the_counter:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the patient takes over-the-counter medications: yes, no, or empty string."
+        takes_herbal_supplements:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the patient takes herbal or dietary supplements: yes, no, or empty string."
+        herbal_supplement_details:
+          type: string
+          description: Details of herbal or dietary supplements.
+        hormone_therapy:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the patient is on hormone therapy (HRT, oral contraceptives): yes, no, or empty string."
+        hormone_therapy_details:
+          type: string
+          description: Details of hormone therapy.
+        medication_notes:
+          type: string
+          description: Free-text notes on medications.
+      required:
+        - assessment_id
+        - takes_regular_medications
+        - takes_over_the_counter
+        - takes_herbal_supplements
+        - herbal_supplement_details
+        - hormone_therapy
+        - hormone_therapy_details
+        - medication_notes
+    AssessmentCurrentMedicationsPatch:
+      type: object
+      description: Partial merge-patch fields for a AssessmentCurrentMedications (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        takes_regular_medications:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the patient takes regular prescription medications: yes, no, or empty string."
+        takes_over_the_counter:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the patient takes over-the-counter medications: yes, no, or empty string."
+        takes_herbal_supplements:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the patient takes herbal or dietary supplements: yes, no, or empty string."
+        herbal_supplement_details:
+          type: string
+          description: Details of herbal or dietary supplements.
+        hormone_therapy:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the patient is on hormone therapy (HRT, oral contraceptives): yes, no, or empty string."
+        hormone_therapy_details:
+          type: string
+          description: Details of hormone therapy.
+        medication_notes:
+          type: string
+          description: Free-text notes on medications.

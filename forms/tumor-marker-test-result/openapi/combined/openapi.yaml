@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -352,7 +352,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -436,7 +436,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -483,7 +483,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -610,7 +610,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/TumorMarkerTestResultGradeFlag'
+              $ref: '#/components/schemas/TumorMarkerTestResultGradeFlagCreate'
       responses:
         '200':
           description: The newly created TumorMarkerTestResultGradeFlag
@@ -694,7 +694,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/TumorMarkerTestResultGradeFlag'
+              $ref: '#/components/schemas/TumorMarkerTestResultGradeFlagPatch'
       responses:
         '200':
           description: The updated TumorMarkerTestResultGradeFlag
@@ -741,7 +741,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/TumorMarkerTestResultGradeFlag'
+              $ref: '#/components/schemas/TumorMarkerTestResultGradeFlagCreate'
       responses:
         '200':
           description: The updated TumorMarkerTestResultGradeFlag
@@ -868,7 +868,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/TumorMarkerTestResultGradeRule'
+              $ref: '#/components/schemas/TumorMarkerTestResultGradeRuleCreate'
       responses:
         '200':
           description: The newly created TumorMarkerTestResultGradeRule
@@ -952,7 +952,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/TumorMarkerTestResultGradeRule'
+              $ref: '#/components/schemas/TumorMarkerTestResultGradeRulePatch'
       responses:
         '200':
           description: The updated TumorMarkerTestResultGradeRule
@@ -999,7 +999,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/TumorMarkerTestResultGradeRule'
+              $ref: '#/components/schemas/TumorMarkerTestResultGradeRuleCreate'
       responses:
         '200':
           description: The updated TumorMarkerTestResultGradeRule
@@ -1126,7 +1126,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/TumorMarkerTestResultGrade'
+              $ref: '#/components/schemas/TumorMarkerTestResultGradeCreate'
       responses:
         '200':
           description: The newly created TumorMarkerTestResultGrade
@@ -1210,7 +1210,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/TumorMarkerTestResultGrade'
+              $ref: '#/components/schemas/TumorMarkerTestResultGradePatch'
       responses:
         '200':
           description: The updated TumorMarkerTestResultGrade
@@ -1257,7 +1257,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/TumorMarkerTestResultGrade'
+              $ref: '#/components/schemas/TumorMarkerTestResultGradeCreate'
       responses:
         '200':
           description: The updated TumorMarkerTestResultGrade
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/TumorMarkerTestResult'
+              $ref: '#/components/schemas/TumorMarkerTestResultCreate'
       responses:
         '200':
           description: The newly created TumorMarkerTestResult
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/TumorMarkerTestResult'
+              $ref: '#/components/schemas/TumorMarkerTestResultPatch'
       responses:
         '200':
           description: The updated TumorMarkerTestResult
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/TumorMarkerTestResult'
+              $ref: '#/components/schemas/TumorMarkerTestResultCreate'
       responses:
         '200':
           description: The updated TumorMarkerTestResult
@@ -1659,6 +1659,133 @@ components:
       - registrationNumber
       description: Reporting clinician (clinical biochemist, oncologist, or reporting clinician) who authors
         and signs the tumour-marker result report.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - clinical-biochemist
+          - oncologist
+          - reporting-clinician
+          - other
+          - ''
+          description: 'Reporting clinician role: clinical-biochemist, oncologist, reporting-clinician,
+            other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - HCPC
+          - other
+          - ''
+          description: 'Clinician registration body: GMC, HCPC, other.'
+        registrationNumber:
+          type: string
+          description: Clinician registration number.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - clinical-biochemist
+          - oncologist
+          - reporting-clinician
+          - other
+          - ''
+          description: 'Reporting clinician role: clinical-biochemist, oncologist, reporting-clinician,
+            other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - HCPC
+          - other
+          - ''
+          description: 'Clinician registration body: GMC, HCPC, other.'
+        registrationNumber:
+          type: string
+          description: Clinician registration number.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
     Patient:
       type: object
       properties:
@@ -1757,6 +1884,173 @@ components:
       - name
       - birthDate
       description: Patient
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Name.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        waistAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio
+            (WHR).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating waist-height ratio (WHR).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight as kg.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement.
+        waistHeightRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist-height ratio (WHR) measurement.
+        vo2Max:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: VO2 max measurement.
+      required:
+      - name
+      - birthDate
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Name.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        waistAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio
+            (WHR).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating waist-height ratio (WHR).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight as kg.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement.
+        waistHeightRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist-height ratio (WHR) measurement.
+        vo2Max:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: VO2 max measurement.
     Problem:
       type: object
       description: RFC 9457 problem details
@@ -2002,6 +2296,206 @@ components:
         serum tumour marker (NUMERIC), the prior value and trend, an overall result status, the interpretive
         narrative and impression, recommended follow-up, and critical-result communication. This is the
         source-of-truth record that the four-axis interpretation grade is computed from.
+    TumorMarkerTestResultCreate:
+      type: object
+      description: Writable fields to create or replace a TumorMarkerTestResult (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinicianId:
+          type: string
+          format: uuid
+          description: Foreign key to the reporting clinician (clinical biochemist / oncologist / reporting
+            clinician).
+        originatingRequestReference:
+          type: string
+          maxLength: 255
+          description: Free-text reference linking this report back to the originating tumour-marker test
+            request (referral).
+        reportStatus:
+          type: string
+          enum:
+          - preliminary
+          - final
+          - amended
+          - cancelled
+          - ''
+          description: 'Report lifecycle status: preliminary, final, amended, cancelled.'
+        performedDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the specimen was collected / the assay was performed.
+        reportedDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the report was authored / signed.
+        specimenCondition:
+          type: string
+          enum:
+          - satisfactory
+          - haemolysed
+          - lipaemic
+          - insufficient
+          - ''
+          description: 'Specimen condition affecting assay validity: satisfactory, haemolysed, lipaemic,
+            insufficient.'
+        clinicalHistory:
+          type: string
+          maxLength: 1000
+          description: Clinical history and the question the test was performed to answer.
+        knownCancerSite:
+          type: string
+          maxLength: 255
+          description: Known or suspected primary cancer site, if any (context for interpretation).
+        psa:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Measured prostate-specific antigen (PSA) value in ng/mL; NULL if not measured.
+        ca125:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Measured CA125 value in IU/mL (suspected ovarian cancer; NICE CG122 ultrasound
+            threshold 35 IU/mL); NULL if not measured.
+        ca199:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Measured CA19-9 value in U/mL (pancreatic / hepatobiliary cancer; reference < 37
+            U/mL); NULL if not measured.
+        carcinoembryonicAntigenCea:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Measured carcinoembryonic antigen (CEA) value in ng/mL (colorectal cancer monitoring);
+            NULL if not measured.
+        alphaFetoproteinAfp:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Measured alpha-fetoprotein (AFP) value in ng/mL (hepatocellular carcinoma, germ-cell
+            tumours); a very high value suggests a germ-cell tumour; NULL if not measured.
+        betaHcg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Measured beta human chorionic gonadotrophin (beta-hCG) value in IU/L (germ-cell
+            / trophoblastic tumours); a very high value suggests a germ-cell tumour; NULL if not measured.
+        ca153:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Measured CA15-3 value in U/mL (breast cancer monitoring); NULL if not measured.
+        lactateDehydrogenaseLdh:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Measured lactate dehydrogenase (LDH) value in U/L (germ-cell tumour staging, lymphoma
+            prognosis); NULL if not measured.
+        calcitonin:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Measured calcitonin value in ng/L (medullary thyroid carcinoma); NULL if not measured.
+        chromograninA:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Measured chromogranin A value in nmol/L (neuroendocrine tumours); NULL if not measured.
+        previousValue:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Most recent previous value of the principal marker, for trend / response interpretation;
+            NULL if none.
+        trend:
+          type: string
+          enum:
+          - rising
+          - stable
+          - falling
+          - not-applicable
+          - ''
+          description: 'Trend of the principal marker versus the previous value: rising, stable, falling,
+            not-applicable.'
+        comparisonWithPrevious:
+          type: string
+          maxLength: 1000
+          description: Narrative comparison with previous tumour-marker results.
+        overallResultStatus:
+          type: string
+          enum:
+          - normal
+          - abnormal
+          - critical
+          - ''
+          description: 'Overall result status: normal, abnormal, critical.'
+        markedlyElevated:
+          type: boolean
+          description: Whether one or more markers are markedly elevated above the reference range.
+        findingsNarrative:
+          type: string
+          maxLength: 2000
+          description: Narrative description of the measured values and their interpretation (the body
+            of the report).
+        impression:
+          type: string
+          maxLength: 2000
+          description: Summary impression / conclusion answering the clinical question.
+        reportingCategory:
+          type: string
+          maxLength: 50
+          description: Structured-reporting category label (e.g. a germ-cell-marker pattern or monitoring-trend
+            category).
+        recommendedFollowUp:
+          type: string
+          maxLength: 1000
+          description: 'Recommended follow-up: repeat interval, referral, or further investigation.'
+        criticalResultCommunicated:
+          type: boolean
+          description: Whether a critical or unexpected significant result was communicated directly to
+            the requester.
+        reportedTo:
+          type: string
+          maxLength: 500
+          description: Who the critical / urgent result was communicated to, with date and time if applicable.
+      required:
+      - patientId
+      - clinicianId
+      - originatingRequestReference
+      - reportStatus
+      - specimenCondition
+      - clinicalHistory
+      - knownCancerSite
+      - trend
+      - comparisonWithPrevious
+      - overallResultStatus
+      - markedlyElevated
+      - findingsNarrative
+      - impression
+      - reportingCategory
+      - recommendedFollowUp
+      - criticalResultCommunicated
+      - reportedTo
     TumorMarkerTestResultGrade:
       type: object
       properties:
@@ -2109,6 +2603,96 @@ components:
         value or rising trend on treatment drives an abnormal/urgent oncology review; a very high AFP
         / beta-hCG (suggesting a germ-cell tumour) auto-escalates the follow-up urgency to critical-alert
         regardless of the other axes.'
+    TumorMarkerTestResultGradeCreate:
+      type: object
+      description: Writable fields to create or replace a TumorMarkerTestResultGrade (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        tumorMarkerTestResultId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent result (unique, 1:1).
+        resultClassification:
+          type: string
+          enum:
+          - normal
+          - abnormal
+          - critical
+          - inconclusive
+          - ''
+          description: 'Axis A overall classification: normal, abnormal, critical, inconclusive.'
+        abnormalitySeverity:
+          type: string
+          enum:
+          - none
+          - minor
+          - moderate
+          - major
+          - ''
+          description: 'Axis B abnormality severity: none, minor, moderate, major.'
+        reportingCategory:
+          type: string
+          maxLength: 50
+          description: Axis B structured-reporting score / category label (e.g. a germ-cell-marker pattern
+            or monitoring-trend category).
+        reportCompletenessPercent:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Axis C report completeness as a percentage of mandatory report sections (0-100).
+        followUpUrgency:
+          type: string
+          enum:
+          - routine
+          - recommended
+          - urgent
+          - critical-alert
+          - ''
+          description: 'Axis D follow-up urgency: routine, recommended, urgent, critical-alert.'
+        targetTimeframe:
+          type: string
+          maxLength: 50
+          description: Target timeframe for the recommended follow-up implied by the urgency.
+        recommendedAction:
+          type: string
+          maxLength: 500
+          description: Axis D concise recommended action derived from the urgency.
+        recommendation:
+          type: string
+          enum:
+          - no-action
+          - routine-follow-up
+          - repeat-marker
+          - specialist-referral
+          - urgent-review
+          - ''
+          description: 'Overall recommendation: no-action, routine-follow-up, repeat-marker, specialist-referral,
+            urgent-review.'
+        clinicianNotes:
+          type: string
+          description: Free-text interpretation / sign-off notes.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of the reporting clinician electronic signature.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
+      required:
+      - tumorMarkerTestResultId
+      - resultClassification
+      - abnormalitySeverity
+      - reportingCategory
+      - followUpUrgency
+      - targetTimeframe
+      - recommendedAction
+      - recommendation
+      - clinicianNotes
+      - gradedAt
     TumorMarkerTestResultGradeFlag:
       type: object
       properties:
@@ -2174,6 +2758,180 @@ components:
       - suggestedAction
       description: Safety-critical flags that fire independently of the four axes, with priority and a
         suggested action for the reporting / requesting team.
+    TumorMarkerTestResultGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a TumorMarkerTestResultGradeFlag (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        tumorMarkerTestResultGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-CRITICAL-RESULT-001).
+        category:
+          type: string
+          enum:
+          - critical-result-alert
+          - incidental-finding
+          - discrepancy-with-request
+          - abnormal-requiring-action
+          - urgent-referral
+          - inadequate-technique
+          - unexpected-finding
+          - missing-impression
+          - missing-measurement
+          - other
+          - ''
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "communicate critical result to requester and document").
+      required:
+      - tumorMarkerTestResultGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    TumorMarkerTestResultGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a TumorMarkerTestResultGradeFlag (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        tumorMarkerTestResultGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-CRITICAL-RESULT-001).
+        category:
+          type: string
+          enum:
+          - critical-result-alert
+          - incidental-finding
+          - discrepancy-with-request
+          - abnormal-requiring-action
+          - urgent-referral
+          - inadequate-technique
+          - unexpected-finding
+          - missing-impression
+          - missing-measurement
+          - other
+          - ''
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "communicate critical result to requester and document").
+    TumorMarkerTestResultGradePatch:
+      type: object
+      description: Partial merge-patch fields for a TumorMarkerTestResultGrade (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        tumorMarkerTestResultId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent result (unique, 1:1).
+        resultClassification:
+          type: string
+          enum:
+          - normal
+          - abnormal
+          - critical
+          - inconclusive
+          - ''
+          description: 'Axis A overall classification: normal, abnormal, critical, inconclusive.'
+        abnormalitySeverity:
+          type: string
+          enum:
+          - none
+          - minor
+          - moderate
+          - major
+          - ''
+          description: 'Axis B abnormality severity: none, minor, moderate, major.'
+        reportingCategory:
+          type: string
+          maxLength: 50
+          description: Axis B structured-reporting score / category label (e.g. a germ-cell-marker pattern
+            or monitoring-trend category).
+        reportCompletenessPercent:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Axis C report completeness as a percentage of mandatory report sections (0-100).
+        followUpUrgency:
+          type: string
+          enum:
+          - routine
+          - recommended
+          - urgent
+          - critical-alert
+          - ''
+          description: 'Axis D follow-up urgency: routine, recommended, urgent, critical-alert.'
+        targetTimeframe:
+          type: string
+          maxLength: 50
+          description: Target timeframe for the recommended follow-up implied by the urgency.
+        recommendedAction:
+          type: string
+          maxLength: 500
+          description: Axis D concise recommended action derived from the urgency.
+        recommendation:
+          type: string
+          enum:
+          - no-action
+          - routine-follow-up
+          - repeat-marker
+          - specialist-referral
+          - urgent-review
+          - ''
+          description: 'Overall recommendation: no-action, routine-follow-up, repeat-marker, specialist-referral,
+            urgent-review.'
+        clinicianNotes:
+          type: string
+          description: Free-text interpretation / sign-off notes.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of the reporting clinician electronic signature.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
     TumorMarkerTestResultGradeRule:
       type: object
       properties:
@@ -2224,3 +2982,251 @@ components:
       - description
       description: Audit trail of every classification / severity / completeness / follow-up rule that
         fired for this result.
+    TumorMarkerTestResultGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a TumorMarkerTestResultGradeRule (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        tumorMarkerTestResultGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-CLASS-CRITICAL-01).
+        axis:
+          type: string
+          enum:
+          - classification
+          - severity
+          - completeness
+          - follow-up
+          - ''
+          description: 'Scoring axis the rule belongs to: classification, severity, completeness, follow-up.'
+        category:
+          type: string
+          maxLength: 50
+          description: Category or finding the rule relates to.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - tumorMarkerTestResultGradeId
+      - ruleId
+      - axis
+      - category
+      - description
+    TumorMarkerTestResultGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a TumorMarkerTestResultGradeRule (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        tumorMarkerTestResultGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-CLASS-CRITICAL-01).
+        axis:
+          type: string
+          enum:
+          - classification
+          - severity
+          - completeness
+          - follow-up
+          - ''
+          description: 'Scoring axis the rule belongs to: classification, severity, completeness, follow-up.'
+        category:
+          type: string
+          maxLength: 50
+          description: Category or finding the rule relates to.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    TumorMarkerTestResultPatch:
+      type: object
+      description: Partial merge-patch fields for a TumorMarkerTestResult (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinicianId:
+          type: string
+          format: uuid
+          description: Foreign key to the reporting clinician (clinical biochemist / oncologist / reporting
+            clinician).
+        originatingRequestReference:
+          type: string
+          maxLength: 255
+          description: Free-text reference linking this report back to the originating tumour-marker test
+            request (referral).
+        reportStatus:
+          type: string
+          enum:
+          - preliminary
+          - final
+          - amended
+          - cancelled
+          - ''
+          description: 'Report lifecycle status: preliminary, final, amended, cancelled.'
+        performedDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the specimen was collected / the assay was performed.
+        reportedDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the report was authored / signed.
+        specimenCondition:
+          type: string
+          enum:
+          - satisfactory
+          - haemolysed
+          - lipaemic
+          - insufficient
+          - ''
+          description: 'Specimen condition affecting assay validity: satisfactory, haemolysed, lipaemic,
+            insufficient.'
+        clinicalHistory:
+          type: string
+          maxLength: 1000
+          description: Clinical history and the question the test was performed to answer.
+        knownCancerSite:
+          type: string
+          maxLength: 255
+          description: Known or suspected primary cancer site, if any (context for interpretation).
+        psa:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Measured prostate-specific antigen (PSA) value in ng/mL; NULL if not measured.
+        ca125:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Measured CA125 value in IU/mL (suspected ovarian cancer; NICE CG122 ultrasound
+            threshold 35 IU/mL); NULL if not measured.
+        ca199:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Measured CA19-9 value in U/mL (pancreatic / hepatobiliary cancer; reference < 37
+            U/mL); NULL if not measured.
+        carcinoembryonicAntigenCea:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Measured carcinoembryonic antigen (CEA) value in ng/mL (colorectal cancer monitoring);
+            NULL if not measured.
+        alphaFetoproteinAfp:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Measured alpha-fetoprotein (AFP) value in ng/mL (hepatocellular carcinoma, germ-cell
+            tumours); a very high value suggests a germ-cell tumour; NULL if not measured.
+        betaHcg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Measured beta human chorionic gonadotrophin (beta-hCG) value in IU/L (germ-cell
+            / trophoblastic tumours); a very high value suggests a germ-cell tumour; NULL if not measured.
+        ca153:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Measured CA15-3 value in U/mL (breast cancer monitoring); NULL if not measured.
+        lactateDehydrogenaseLdh:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Measured lactate dehydrogenase (LDH) value in U/L (germ-cell tumour staging, lymphoma
+            prognosis); NULL if not measured.
+        calcitonin:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Measured calcitonin value in ng/L (medullary thyroid carcinoma); NULL if not measured.
+        chromograninA:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Measured chromogranin A value in nmol/L (neuroendocrine tumours); NULL if not measured.
+        previousValue:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Most recent previous value of the principal marker, for trend / response interpretation;
+            NULL if none.
+        trend:
+          type: string
+          enum:
+          - rising
+          - stable
+          - falling
+          - not-applicable
+          - ''
+          description: 'Trend of the principal marker versus the previous value: rising, stable, falling,
+            not-applicable.'
+        comparisonWithPrevious:
+          type: string
+          maxLength: 1000
+          description: Narrative comparison with previous tumour-marker results.
+        overallResultStatus:
+          type: string
+          enum:
+          - normal
+          - abnormal
+          - critical
+          - ''
+          description: 'Overall result status: normal, abnormal, critical.'
+        markedlyElevated:
+          type: boolean
+          description: Whether one or more markers are markedly elevated above the reference range.
+        findingsNarrative:
+          type: string
+          maxLength: 2000
+          description: Narrative description of the measured values and their interpretation (the body
+            of the report).
+        impression:
+          type: string
+          maxLength: 2000
+          description: Summary impression / conclusion answering the clinical question.
+        reportingCategory:
+          type: string
+          maxLength: 50
+          description: Structured-reporting category label (e.g. a germ-cell-marker pattern or monitoring-trend
+            category).
+        recommendedFollowUp:
+          type: string
+          maxLength: 1000
+          description: 'Recommended follow-up: repeat interval, referral, or further investigation.'
+        criticalResultCommunicated:
+          type: boolean
+          description: Whether a critical or unexpected significant result was communicated directly to
+            the requester.
+        reportedTo:
+          type: string
+          maxLength: 500
+          description: Who the critical / urgent result was communicated to, with date and time if applicable.

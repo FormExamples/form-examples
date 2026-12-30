@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/WaterlowPressureUlcerRiskAssessment"
+              $ref: "#/components/schemas/WaterlowPressureUlcerRiskAssessmentCreate"
       responses:
         "200":
           description: The newly created WaterlowPressureUlcerRiskAssessment
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/WaterlowPressureUlcerRiskAssessment"
+              $ref: "#/components/schemas/WaterlowPressureUlcerRiskAssessmentPatch"
       responses:
         "200":
           description: The updated WaterlowPressureUlcerRiskAssessment
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/WaterlowPressureUlcerRiskAssessment"
+              $ref: "#/components/schemas/WaterlowPressureUlcerRiskAssessmentCreate"
       responses:
         "200":
           description: The updated WaterlowPressureUlcerRiskAssessment
@@ -484,3 +484,331 @@ components:
         - existing_pressure_damage
         - clinical_note
       description: "Main Waterlow pressure ulcer risk assessment record: assessment context, patient identification, the five weighted core category inputs, the four special-risk group inputs, and the existing-pressure-damage flag."
+    WaterlowPressureUlcerRiskAssessmentCreate:
+      type: object
+      description: Writable fields to create or replace a WaterlowPressureUlcerRiskAssessment (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being assessed (delete restricted).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the assessing clinician (optional; delete restricted).
+        nurse_name:
+          type: string
+          maxLength: 255
+          description: Name of the assessing nurse as recorded on the assessment.
+        nurse_role:
+          type: string
+          enum:
+            - registered-nurse
+            - healthcare-assistant
+            - tissue-viability
+            - other
+            - ""
+          description: "Role of the assessing nurse: registered-nurse, healthcare-assistant, tissue-viability, or other."
+        assessed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time the assessment was performed.
+        care_setting:
+          type: string
+          enum:
+            - acute-ward
+            - community
+            - care-home
+            - hospice
+            - other
+            - ""
+          description: "Care setting: acute-ward, community, care-home, hospice, or other."
+        assessment_reason:
+          type: string
+          enum:
+            - admission
+            - routine
+            - change-in-condition
+            - ""
+          description: "Reason the assessment was performed: admission, routine, or change-in-condition."
+        patient_identifier:
+          type: string
+          maxLength: 100
+          description: Local patient identifier as recorded on the assessment.
+        age_band:
+          type: string
+          enum:
+            - 14-49
+            - 50-64
+            - 65-74
+            - 75-80
+            - 81-plus
+            - ""
+          description: "Adult age band scoring the age category: 14-49, 50-64, 65-74, 75-80, or 81-plus."
+        sex:
+          type: string
+          enum:
+            - female
+            - male
+            - ""
+          description: "Patient sex scoring the sex category: female or male."
+        build_weight_for_height:
+          type: string
+          enum:
+            - average
+            - above-average
+            - obese
+            - below-average
+            - ""
+          description: "Core category — build / weight for height (BMI proxy): average, above-average, obese, or below-average."
+        skin_type:
+          type: string
+          maxLength: 100
+          description: "Core category — skin type / visual risk area: healthy, tissue-paper, dry, oedematous, clammy-pyrexial, discoloured, or broken. Several can apply, as a comma-separated list."
+        continence:
+          type: string
+          enum:
+            - complete-catheterised
+            - incontinent-urine
+            - incontinent-faeces
+            - doubly-incontinent
+            - ""
+          description: "Core category — continence: complete-catheterised, incontinent-urine, incontinent-faeces, or doubly-incontinent."
+        mobility:
+          type: string
+          maxLength: 100
+          description: "Core category — mobility: fully-mobile, restless, apathetic, restricted, bedbound, or chairbound. Several can apply, as a comma-separated list."
+        recent_weight_loss:
+          type: string
+          enum:
+            - "no"
+            - "yes"
+            - unsure
+            - ""
+          description: "Malnutrition screening: recent weight loss (no, yes, or unsure)."
+        weight_loss_amount:
+          type: string
+          enum:
+            - 0-5-to-5-kg
+            - 5-to-10-kg
+            - 10-to-15-kg
+            - over-15-kg
+            - unsure
+            - ""
+          description: "Malnutrition screening: amount of weight lost (0-5-to-5-kg is 0.5 to 5 kg)."
+        eating_poorly:
+          type: string
+          enum:
+            - "no"
+            - "yes"
+            - ""
+          description: "Malnutrition screening: eating poorly or lack of appetite (no or yes)."
+        tissue_malnutrition:
+          type: string
+          maxLength: 150
+          description: "Special-risk group — tissue malnutrition: none, smoking, anaemia, peripheral-vascular-disease, single-organ-failure, multiple-organ-failure, or terminal-cachexia. Several can apply, as a comma-separated list."
+        neurological_deficit:
+          type: string
+          enum:
+            - none
+            - mild
+            - moderate
+            - severe
+            - ""
+          description: "Special-risk group — neurological deficit: none, mild, moderate, or severe."
+        major_surgery_trauma:
+          type: string
+          maxLength: 100
+          description: "Special-risk group — major surgery or trauma: none, orthopaedic-spinal, on-table-over-2h, or on-table-over-6h. Several can apply, as a comma-separated list."
+        medication:
+          type: string
+          enum:
+            - none
+            - high-dose-steroids-cytotoxics-anti-inflammatory
+            - ""
+          description: "Special-risk group — medication: none, or high-dose-steroids-cytotoxics-anti-inflammatory."
+        existing_pressure_damage:
+          type: string
+          enum:
+            - "no"
+            - "yes"
+            - ""
+          description: "Whether existing pressure damage is present: no or yes. Drives an existing-pressure-damage flag."
+        clinical_note:
+          type: string
+          description: Free-text clinical note recorded with the assessment.
+      required:
+        - patient_id
+        - nurse_name
+        - nurse_role
+        - care_setting
+        - assessment_reason
+        - patient_identifier
+        - age_band
+        - sex
+        - build_weight_for_height
+        - skin_type
+        - continence
+        - mobility
+        - recent_weight_loss
+        - weight_loss_amount
+        - eating_poorly
+        - tissue_malnutrition
+        - neurological_deficit
+        - major_surgery_trauma
+        - medication
+        - existing_pressure_damage
+        - clinical_note
+    WaterlowPressureUlcerRiskAssessmentPatch:
+      type: object
+      description: Partial merge-patch fields for a WaterlowPressureUlcerRiskAssessment (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being assessed (delete restricted).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the assessing clinician (optional; delete restricted).
+        nurse_name:
+          type: string
+          maxLength: 255
+          description: Name of the assessing nurse as recorded on the assessment.
+        nurse_role:
+          type: string
+          enum:
+            - registered-nurse
+            - healthcare-assistant
+            - tissue-viability
+            - other
+            - ""
+          description: "Role of the assessing nurse: registered-nurse, healthcare-assistant, tissue-viability, or other."
+        assessed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time the assessment was performed.
+        care_setting:
+          type: string
+          enum:
+            - acute-ward
+            - community
+            - care-home
+            - hospice
+            - other
+            - ""
+          description: "Care setting: acute-ward, community, care-home, hospice, or other."
+        assessment_reason:
+          type: string
+          enum:
+            - admission
+            - routine
+            - change-in-condition
+            - ""
+          description: "Reason the assessment was performed: admission, routine, or change-in-condition."
+        patient_identifier:
+          type: string
+          maxLength: 100
+          description: Local patient identifier as recorded on the assessment.
+        age_band:
+          type: string
+          enum:
+            - 14-49
+            - 50-64
+            - 65-74
+            - 75-80
+            - 81-plus
+            - ""
+          description: "Adult age band scoring the age category: 14-49, 50-64, 65-74, 75-80, or 81-plus."
+        sex:
+          type: string
+          enum:
+            - female
+            - male
+            - ""
+          description: "Patient sex scoring the sex category: female or male."
+        build_weight_for_height:
+          type: string
+          enum:
+            - average
+            - above-average
+            - obese
+            - below-average
+            - ""
+          description: "Core category — build / weight for height (BMI proxy): average, above-average, obese, or below-average."
+        skin_type:
+          type: string
+          maxLength: 100
+          description: "Core category — skin type / visual risk area: healthy, tissue-paper, dry, oedematous, clammy-pyrexial, discoloured, or broken. Several can apply, as a comma-separated list."
+        continence:
+          type: string
+          enum:
+            - complete-catheterised
+            - incontinent-urine
+            - incontinent-faeces
+            - doubly-incontinent
+            - ""
+          description: "Core category — continence: complete-catheterised, incontinent-urine, incontinent-faeces, or doubly-incontinent."
+        mobility:
+          type: string
+          maxLength: 100
+          description: "Core category — mobility: fully-mobile, restless, apathetic, restricted, bedbound, or chairbound. Several can apply, as a comma-separated list."
+        recent_weight_loss:
+          type: string
+          enum:
+            - "no"
+            - "yes"
+            - unsure
+            - ""
+          description: "Malnutrition screening: recent weight loss (no, yes, or unsure)."
+        weight_loss_amount:
+          type: string
+          enum:
+            - 0-5-to-5-kg
+            - 5-to-10-kg
+            - 10-to-15-kg
+            - over-15-kg
+            - unsure
+            - ""
+          description: "Malnutrition screening: amount of weight lost (0-5-to-5-kg is 0.5 to 5 kg)."
+        eating_poorly:
+          type: string
+          enum:
+            - "no"
+            - "yes"
+            - ""
+          description: "Malnutrition screening: eating poorly or lack of appetite (no or yes)."
+        tissue_malnutrition:
+          type: string
+          maxLength: 150
+          description: "Special-risk group — tissue malnutrition: none, smoking, anaemia, peripheral-vascular-disease, single-organ-failure, multiple-organ-failure, or terminal-cachexia. Several can apply, as a comma-separated list."
+        neurological_deficit:
+          type: string
+          enum:
+            - none
+            - mild
+            - moderate
+            - severe
+            - ""
+          description: "Special-risk group — neurological deficit: none, mild, moderate, or severe."
+        major_surgery_trauma:
+          type: string
+          maxLength: 100
+          description: "Special-risk group — major surgery or trauma: none, orthopaedic-spinal, on-table-over-2h, or on-table-over-6h. Several can apply, as a comma-separated list."
+        medication:
+          type: string
+          enum:
+            - none
+            - high-dose-steroids-cytotoxics-anti-inflammatory
+            - ""
+          description: "Special-risk group — medication: none, or high-dose-steroids-cytotoxics-anti-inflammatory."
+        existing_pressure_damage:
+          type: string
+          enum:
+            - "no"
+            - "yes"
+            - ""
+          description: "Whether existing pressure damage is present: no or yes. Drives an existing-pressure-damage flag."
+        clinical_note:
+          type: string
+          description: Free-text clinical note recorded with the assessment.

@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CasualtyCardPainAssessment"
+              $ref: "#/components/schemas/CasualtyCardPainAssessmentCreate"
       responses:
         "200":
           description: The newly created CasualtyCardPainAssessment
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CasualtyCardPainAssessment"
+              $ref: "#/components/schemas/CasualtyCardPainAssessmentPatch"
       responses:
         "200":
           description: The updated CasualtyCardPainAssessment
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CasualtyCardPainAssessment"
+              $ref: "#/components/schemas/CasualtyCardPainAssessmentCreate"
       responses:
         "200":
           description: The updated CasualtyCardPainAssessment
@@ -352,3 +352,82 @@ components:
         - pain_onset
         - pain_severity_category
       description: 1:1 with casualty_card. Structured pain assessment using NRS and descriptive characterisation.
+    CasualtyCardPainAssessmentCreate:
+      type: object
+      description: Writable fields to create or replace a CasualtyCardPainAssessment (server-managed id, created_at, and updated_at omitted).
+      properties:
+        casualty_card_id:
+          type: string
+          format: uuid
+          description: FK to casualty_card (UNIQUE = 1:1 relationship).
+        pain_present:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether pain is present: yes, no, or empty string if unanswered."
+        pain_score:
+          type: [integer, 'null']
+          format: int32
+          description: Numeric Rating Scale 0-10 (0 = no pain, 10 = worst pain imaginable). NULL if not assessed.
+        pain_location:
+          type: string
+          description: Anatomical location of the pain.
+        pain_character:
+          type: string
+          description: Nature of the pain (e.g. sharp, dull, burning, throbbing).
+        pain_onset:
+          type: string
+          description: When the pain started.
+        pain_severity_category:
+          type: string
+          enum:
+            - mild
+            - moderate
+            - severe
+            - ""
+          description: "Severity category: mild, moderate, severe, or empty string if unanswered."
+      required:
+        - casualty_card_id
+        - pain_present
+        - pain_location
+        - pain_character
+        - pain_onset
+        - pain_severity_category
+    CasualtyCardPainAssessmentPatch:
+      type: object
+      description: Partial merge-patch fields for a CasualtyCardPainAssessment (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        casualty_card_id:
+          type: string
+          format: uuid
+          description: FK to casualty_card (UNIQUE = 1:1 relationship).
+        pain_present:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether pain is present: yes, no, or empty string if unanswered."
+        pain_score:
+          type: [integer, 'null']
+          format: int32
+          description: Numeric Rating Scale 0-10 (0 = no pain, 10 = worst pain imaginable). NULL if not assessed.
+        pain_location:
+          type: string
+          description: Anatomical location of the pain.
+        pain_character:
+          type: string
+          description: Nature of the pain (e.g. sharp, dull, burning, throbbing).
+        pain_onset:
+          type: string
+          description: When the pain started.
+        pain_severity_category:
+          type: string
+          enum:
+            - mild
+            - moderate
+            - severe
+            - ""
+          description: "Severity category: mild, moderate, severe, or empty string if unanswered."

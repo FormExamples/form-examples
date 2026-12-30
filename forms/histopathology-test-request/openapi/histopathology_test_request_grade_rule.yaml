@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/HistopathologyTestRequestGradeRule"
+              $ref: "#/components/schemas/HistopathologyTestRequestGradeRuleCreate"
       responses:
         "200":
           description: The newly created HistopathologyTestRequestGradeRule
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/HistopathologyTestRequestGradeRule"
+              $ref: "#/components/schemas/HistopathologyTestRequestGradeRulePatch"
       responses:
         "200":
           description: The updated HistopathologyTestRequestGradeRule
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/HistopathologyTestRequestGradeRule"
+              $ref: "#/components/schemas/HistopathologyTestRequestGradeRuleCreate"
       responses:
         "200":
           description: The updated HistopathologyTestRequestGradeRule
@@ -344,3 +344,67 @@ components:
         - category
         - description
       description: Audit trail of every appropriateness / specimen / completeness / urgency rule that fired for this request.
+    HistopathologyTestRequestGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a HistopathologyTestRequestGradeRule (server-managed id, created_at, and updated_at omitted).
+      properties:
+        histopathology_test_request_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-APPROP-SUSPECTED-MALIGNANCY-01).
+        axis:
+          type: string
+          enum:
+            - appropriateness
+            - specimen
+            - completeness
+            - urgency
+            - ""
+          description: "Scoring axis the rule belongs to: appropriateness, specimen, completeness, urgency."
+        category:
+          type: string
+          maxLength: 50
+          description: Category or indication the rule relates to.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+        - histopathology_test_request_grade_id
+        - rule_id
+        - axis
+        - category
+        - description
+    HistopathologyTestRequestGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a HistopathologyTestRequestGradeRule (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        histopathology_test_request_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-APPROP-SUSPECTED-MALIGNANCY-01).
+        axis:
+          type: string
+          enum:
+            - appropriateness
+            - specimen
+            - completeness
+            - urgency
+            - ""
+          description: "Scoring axis the rule belongs to: appropriateness, specimen, completeness, urgency."
+        category:
+          type: string
+          maxLength: 50
+          description: Category or indication the rule relates to.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.

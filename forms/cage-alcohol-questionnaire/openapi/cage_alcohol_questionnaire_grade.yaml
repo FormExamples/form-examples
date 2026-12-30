@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CageAlcoholQuestionnaireGrade"
+              $ref: "#/components/schemas/CageAlcoholQuestionnaireGradeCreate"
       responses:
         "200":
           description: The newly created CageAlcoholQuestionnaireGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CageAlcoholQuestionnaireGrade"
+              $ref: "#/components/schemas/CageAlcoholQuestionnaireGradePatch"
       responses:
         "200":
           description: The updated CageAlcoholQuestionnaireGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CageAlcoholQuestionnaireGrade"
+              $ref: "#/components/schemas/CageAlcoholQuestionnaireGradeCreate"
       responses:
         "200":
           description: The updated CageAlcoholQuestionnaireGrade
@@ -353,3 +353,87 @@ components:
         - interpretation
         - graded_at
       description: "Computed CAGE grading result: per-criterion points, summed total (0-4), and derived binary interpretation (negative/positive) against the >= 2 cut-off."
+    CageAlcoholQuestionnaireGradeCreate:
+      type: object
+      description: Writable fields to create or replace a CageAlcoholQuestionnaireGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        cage_alcohol_questionnaire_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        cut_down_point:
+          type: [integer, 'null']
+          format: int32
+          description: Point (0-1) awarded for criterion C, cut down.
+        annoyed_point:
+          type: [integer, 'null']
+          format: int32
+          description: Point (0-1) awarded for criterion A, annoyed.
+        guilty_point:
+          type: [integer, 'null']
+          format: int32
+          description: Point (0-1) awarded for criterion G, guilty.
+        eye_opener_point:
+          type: [integer, 'null']
+          format: int32
+          description: Point (0-1) awarded for criterion E, eye-opener.
+        total_score:
+          type: [integer, 'null']
+          format: int32
+          description: Summed CAGE score across the four criteria (0-4).
+        interpretation:
+          type: string
+          enum:
+            - negative
+            - low
+            - positive
+            - ""
+          description: "Derived interpretation: negative (total 0), low (total 1), or positive (total >= 2). Empty while an answer it needs is missing."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+      required:
+        - cage_alcohol_questionnaire_id
+        - interpretation
+        - graded_at
+    CageAlcoholQuestionnaireGradePatch:
+      type: object
+      description: Partial merge-patch fields for a CageAlcoholQuestionnaireGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        cage_alcohol_questionnaire_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        cut_down_point:
+          type: [integer, 'null']
+          format: int32
+          description: Point (0-1) awarded for criterion C, cut down.
+        annoyed_point:
+          type: [integer, 'null']
+          format: int32
+          description: Point (0-1) awarded for criterion A, annoyed.
+        guilty_point:
+          type: [integer, 'null']
+          format: int32
+          description: Point (0-1) awarded for criterion G, guilty.
+        eye_opener_point:
+          type: [integer, 'null']
+          format: int32
+          description: Point (0-1) awarded for criterion E, eye-opener.
+        total_score:
+          type: [integer, 'null']
+          format: int32
+          description: Summed CAGE score across the four criteria (0-4).
+        interpretation:
+          type: string
+          enum:
+            - negative
+            - low
+            - positive
+            - ""
+          description: "Derived interpretation: negative (total 0), low (total 1), or positive (total >= 2). Empty while an answer it needs is missing."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.

@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/NationalEarlyWarningScore2"
+              $ref: "#/components/schemas/NationalEarlyWarningScore2Create"
       responses:
         "200":
           description: The newly created NationalEarlyWarningScore2
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/NationalEarlyWarningScore2"
+              $ref: "#/components/schemas/NationalEarlyWarningScore2Patch"
       responses:
         "200":
           description: The updated NationalEarlyWarningScore2
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/NationalEarlyWarningScore2"
+              $ref: "#/components/schemas/NationalEarlyWarningScore2Create"
       responses:
         "200":
           description: The updated NationalEarlyWarningScore2
@@ -448,3 +448,268 @@ components:
         - has_spinal_cord_injury
         - clinical_notes
       description: "Main NEWS2 observation record: raw physiological observations for a single vital-sign set plus recording context (ward/location, observation timestamp, SpO2 scale, supplemental-oxygen details). Subscores, aggregate, risk band, rules, and flags live in child tables."
+    NationalEarlyWarningScore2Create:
+      type: object
+      description: Writable fields to create or replace a NationalEarlyWarningScore2 (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: "Foreign key to the patient observed (RESTRICT: patients are not deleted while observations exist)."
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the clinician who recorded the observation set (RESTRICT); NULL until assigned.
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - amended
+            - signed
+          description: "Workflow status: draft, submitted, amended, or signed."
+        observation_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time the observation set was taken; NULL when not yet recorded.
+        ward_or_location:
+          type: string
+          maxLength: 255
+          description: Ward or clinical location where the observations were recorded.
+        spo2_scale:
+          type: string
+          enum:
+            - scale-1
+            - scale-2
+            - ""
+          description: "SpO2 scoring scale: scale-1 (default) or scale-2 (prescribed 88-92% target, e.g. hypercapnic respiratory failure)."
+        spo2_scale2_endorsed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether a clinician has endorsed use of Scale 2 for this patient.
+        respiratory_rate:
+          type: [integer, 'null']
+          format: int32
+          description: Respiration rate in breaths per minute; NULL when not recorded.
+        spo2:
+          type: [integer, 'null']
+          format: int32
+          description: Oxygen saturation as a percentage; NULL when not recorded.
+        on_oxygen:
+          type: string
+          enum:
+            - air
+            - oxygen
+            - ""
+          description: Whether the patient is breathing air or receiving supplemental oxygen.
+        oxygen_device:
+          type: string
+          enum:
+            - nasal-cannula
+            - simple-face-mask
+            - venturi-mask
+            - non-rebreather-mask
+            - humidified
+            - cpap
+            - niv
+            - tracheostomy
+            - ventilator
+            - other
+            - ""
+          description: Supplemental-oxygen delivery device when on oxygen.
+        oxygen_flow_rate_l_min:
+          type: [number, 'null']
+          format: double
+          description: Supplemental-oxygen flow rate in litres per minute; NULL when not recorded.
+        inspired_oxygen_fraction_percent:
+          type: [integer, 'null']
+          format: int32
+          description: Fraction of inspired oxygen (FiO2) as a percentage; NULL when not recorded.
+        systolic_blood_pressure:
+          type: [integer, 'null']
+          format: int32
+          description: Systolic blood pressure in mmHg; NULL when not recorded.
+        pulse:
+          type: [integer, 'null']
+          format: int32
+          description: Pulse rate in beats per minute; NULL when not recorded.
+        consciousness_acvpu:
+          type: string
+          enum:
+            - A
+            - C
+            - V
+            - P
+            - U
+            - ""
+          description: "Consciousness level on the ACVPU scale: A (alert), C (new confusion), V (voice), P (pain), U (unresponsive)."
+        temperature:
+          type: [number, 'null']
+          format: double
+          description: Body temperature in degrees Celsius; NULL when not recorded.
+        is_under_16:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the patient is under 16 years old (NEWS2 not validated; raises out-of-scope flag).
+        is_pregnant:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the patient is pregnant (NEWS2 not validated; raises out-of-scope flag).
+        has_spinal_cord_injury:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the patient has a spinal-cord injury (NEWS2 not validated; raises out-of-scope flag).
+        clinical_notes:
+          type: string
+          description: Free-text clinical notes accompanying the observation set.
+      required:
+        - patient_id
+        - status
+        - ward_or_location
+        - spo2_scale
+        - spo2_scale2_endorsed
+        - on_oxygen
+        - oxygen_device
+        - consciousness_acvpu
+        - is_under_16
+        - is_pregnant
+        - has_spinal_cord_injury
+        - clinical_notes
+    NationalEarlyWarningScore2Patch:
+      type: object
+      description: Partial merge-patch fields for a NationalEarlyWarningScore2 (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: "Foreign key to the patient observed (RESTRICT: patients are not deleted while observations exist)."
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the clinician who recorded the observation set (RESTRICT); NULL until assigned.
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - amended
+            - signed
+          description: "Workflow status: draft, submitted, amended, or signed."
+        observation_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time the observation set was taken; NULL when not yet recorded.
+        ward_or_location:
+          type: string
+          maxLength: 255
+          description: Ward or clinical location where the observations were recorded.
+        spo2_scale:
+          type: string
+          enum:
+            - scale-1
+            - scale-2
+            - ""
+          description: "SpO2 scoring scale: scale-1 (default) or scale-2 (prescribed 88-92% target, e.g. hypercapnic respiratory failure)."
+        spo2_scale2_endorsed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether a clinician has endorsed use of Scale 2 for this patient.
+        respiratory_rate:
+          type: [integer, 'null']
+          format: int32
+          description: Respiration rate in breaths per minute; NULL when not recorded.
+        spo2:
+          type: [integer, 'null']
+          format: int32
+          description: Oxygen saturation as a percentage; NULL when not recorded.
+        on_oxygen:
+          type: string
+          enum:
+            - air
+            - oxygen
+            - ""
+          description: Whether the patient is breathing air or receiving supplemental oxygen.
+        oxygen_device:
+          type: string
+          enum:
+            - nasal-cannula
+            - simple-face-mask
+            - venturi-mask
+            - non-rebreather-mask
+            - humidified
+            - cpap
+            - niv
+            - tracheostomy
+            - ventilator
+            - other
+            - ""
+          description: Supplemental-oxygen delivery device when on oxygen.
+        oxygen_flow_rate_l_min:
+          type: [number, 'null']
+          format: double
+          description: Supplemental-oxygen flow rate in litres per minute; NULL when not recorded.
+        inspired_oxygen_fraction_percent:
+          type: [integer, 'null']
+          format: int32
+          description: Fraction of inspired oxygen (FiO2) as a percentage; NULL when not recorded.
+        systolic_blood_pressure:
+          type: [integer, 'null']
+          format: int32
+          description: Systolic blood pressure in mmHg; NULL when not recorded.
+        pulse:
+          type: [integer, 'null']
+          format: int32
+          description: Pulse rate in beats per minute; NULL when not recorded.
+        consciousness_acvpu:
+          type: string
+          enum:
+            - A
+            - C
+            - V
+            - P
+            - U
+            - ""
+          description: "Consciousness level on the ACVPU scale: A (alert), C (new confusion), V (voice), P (pain), U (unresponsive)."
+        temperature:
+          type: [number, 'null']
+          format: double
+          description: Body temperature in degrees Celsius; NULL when not recorded.
+        is_under_16:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the patient is under 16 years old (NEWS2 not validated; raises out-of-scope flag).
+        is_pregnant:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the patient is pregnant (NEWS2 not validated; raises out-of-scope flag).
+        has_spinal_cord_injury:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the patient has a spinal-cord injury (NEWS2 not validated; raises out-of-scope flag).
+        clinical_notes:
+          type: string
+          description: Free-text clinical notes accompanying the observation set.

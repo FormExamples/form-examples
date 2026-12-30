@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/HistopathologyTestRequest"
+              $ref: "#/components/schemas/HistopathologyTestRequestCreate"
       responses:
         "200":
           description: The newly created HistopathologyTestRequest
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/HistopathologyTestRequest"
+              $ref: "#/components/schemas/HistopathologyTestRequestPatch"
       responses:
         "200":
           description: The updated HistopathologyTestRequest
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/HistopathologyTestRequest"
+              $ref: "#/components/schemas/HistopathologyTestRequestCreate"
       responses:
         "200":
           description: The updated HistopathologyTestRequest
@@ -455,3 +455,275 @@ components:
         - requester_contact
         - notes
       description: Tissue histopathology specimen request (referral). Captures the specimen, the clinical indication and question, clinical details, provisional diagnosis, previous histology, and triage urgency.
+    HistopathologyTestRequestCreate:
+      type: object
+      description: Writable fields to create or replace a HistopathologyTestRequest (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - vetted
+            - scheduled
+            - rejected
+            - ""
+          description: "Request lifecycle status: draft, submitted, vetted, scheduled, rejected."
+        site_name:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+            - outpatient
+            - inpatient
+            - community
+            - emergency
+            - ""
+          description: "Care setting: outpatient, inpatient, community, emergency."
+        referral_date:
+          type: [string, 'null']
+          format: date
+          description: Date the referral was made.
+        requested_by_date:
+          type: [string, 'null']
+          format: date
+          description: Date by which the report is requested to be available.
+        specimen_type:
+          type: string
+          enum:
+            - biopsy
+            - excision
+            - resection
+            - endoscopic-biopsy
+            - skin-lesion
+            - frozen-section
+            - other
+            - ""
+          description: "Specimen type: biopsy, excision, resection, endoscopic-biopsy, skin-lesion, frozen-section, other."
+        specimen_site:
+          type: string
+          maxLength: 255
+          description: Anatomical site the specimen was taken from.
+        number_of_specimens:
+          type: [integer, 'null']
+          format: int32
+          description: Number of specimen containers / pots submitted (0-100).
+        fixative:
+          type: string
+          enum:
+            - formalin
+            - fresh
+            - other
+            - ""
+          description: "Fixative used: formalin, fresh, other."
+        primary_indication:
+          type: string
+          enum:
+            - suspected-malignancy
+            - cancer-staging
+            - inflammatory-disease
+            - infection
+            - characterise-lesion
+            - margin-assessment
+            - transplant-monitoring
+            - other
+            - ""
+          description: Primary clinical indication, used for appropriateness scoring.
+        clinical_question:
+          type: string
+          maxLength: 1000
+          description: Specific clinical question the report should answer (highest-value field).
+        clinical_details:
+          type: string
+          maxLength: 1000
+          description: Relevant clinical details, history, and context for the pathologist.
+        provisional_diagnosis:
+          type: string
+          maxLength: 1000
+          description: Provisional or working diagnosis.
+        previous_histology:
+          type: string
+          maxLength: 1000
+          description: Reference to relevant previous histology / cytology.
+        urgent_frozen_section:
+          type: boolean
+          description: Whether an intra-operative urgent frozen section is requested (red flag, immediate).
+        two_week_wait:
+          type: boolean
+          description: Whether this is a suspected-cancer two-week-wait (2WW) pathway request (red flag).
+        urgency:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - two-week-wait
+            - ""
+          description: "Requested triage urgency: routine, urgent, two-week-wait."
+        supervising_consultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requester_contact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.
+      required:
+        - patient_id
+        - clinician_id
+        - status
+        - site_name
+        - setting
+        - specimen_type
+        - specimen_site
+        - fixative
+        - primary_indication
+        - clinical_question
+        - clinical_details
+        - provisional_diagnosis
+        - previous_histology
+        - urgent_frozen_section
+        - two_week_wait
+        - urgency
+        - supervising_consultant
+        - requester_contact
+        - notes
+    HistopathologyTestRequestPatch:
+      type: object
+      description: Partial merge-patch fields for a HistopathologyTestRequest (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - vetted
+            - scheduled
+            - rejected
+            - ""
+          description: "Request lifecycle status: draft, submitted, vetted, scheduled, rejected."
+        site_name:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+            - outpatient
+            - inpatient
+            - community
+            - emergency
+            - ""
+          description: "Care setting: outpatient, inpatient, community, emergency."
+        referral_date:
+          type: [string, 'null']
+          format: date
+          description: Date the referral was made.
+        requested_by_date:
+          type: [string, 'null']
+          format: date
+          description: Date by which the report is requested to be available.
+        specimen_type:
+          type: string
+          enum:
+            - biopsy
+            - excision
+            - resection
+            - endoscopic-biopsy
+            - skin-lesion
+            - frozen-section
+            - other
+            - ""
+          description: "Specimen type: biopsy, excision, resection, endoscopic-biopsy, skin-lesion, frozen-section, other."
+        specimen_site:
+          type: string
+          maxLength: 255
+          description: Anatomical site the specimen was taken from.
+        number_of_specimens:
+          type: [integer, 'null']
+          format: int32
+          description: Number of specimen containers / pots submitted (0-100).
+        fixative:
+          type: string
+          enum:
+            - formalin
+            - fresh
+            - other
+            - ""
+          description: "Fixative used: formalin, fresh, other."
+        primary_indication:
+          type: string
+          enum:
+            - suspected-malignancy
+            - cancer-staging
+            - inflammatory-disease
+            - infection
+            - characterise-lesion
+            - margin-assessment
+            - transplant-monitoring
+            - other
+            - ""
+          description: Primary clinical indication, used for appropriateness scoring.
+        clinical_question:
+          type: string
+          maxLength: 1000
+          description: Specific clinical question the report should answer (highest-value field).
+        clinical_details:
+          type: string
+          maxLength: 1000
+          description: Relevant clinical details, history, and context for the pathologist.
+        provisional_diagnosis:
+          type: string
+          maxLength: 1000
+          description: Provisional or working diagnosis.
+        previous_histology:
+          type: string
+          maxLength: 1000
+          description: Reference to relevant previous histology / cytology.
+        urgent_frozen_section:
+          type: boolean
+          description: Whether an intra-operative urgent frozen section is requested (red flag, immediate).
+        two_week_wait:
+          type: boolean
+          description: Whether this is a suspected-cancer two-week-wait (2WW) pathway request (red flag).
+        urgency:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - two-week-wait
+            - ""
+          description: "Requested triage urgency: routine, urgent, two-week-wait."
+        supervising_consultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requester_contact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.

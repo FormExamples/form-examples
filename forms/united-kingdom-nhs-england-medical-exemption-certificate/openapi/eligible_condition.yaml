@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/EligibleCondition"
+              $ref: "#/components/schemas/EligibleConditionCreate"
       responses:
         "200":
           description: The newly created EligibleCondition
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/EligibleCondition"
+              $ref: "#/components/schemas/EligibleConditionPatch"
       responses:
         "200":
           description: The updated EligibleCondition
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/EligibleCondition"
+              $ref: "#/components/schemas/EligibleConditionCreate"
       responses:
         "200":
           description: The updated EligibleCondition
@@ -383,3 +383,140 @@ components:
         - snomed_ct_reference
         - icd10_reference
       description: Closed list of the ten NHSBSA-recognised qualifying conditions for FP92A.
+    EligibleConditionCreate:
+      type: object
+      description: Writable fields to create or replace a EligibleCondition (server-managed id, created_at, and updated_at omitted).
+      properties:
+        code:
+          type: string
+          enum:
+            - permanent-fistula
+            - hypoadrenalism
+            - diabetes-insipidus-or-hypopituitarism
+            - diabetes-mellitus-not-diet-only
+            - hypoparathyroidism
+            - myasthenia-gravis
+            - myxoedema
+            - epilepsy-on-anticonvulsant
+            - continuing-physical-disability
+            - cancer-or-effects
+          description: Machine-readable condition code from the closed NHSBSA list.
+        label:
+          type: string
+          maxLength: 255
+          description: Human-readable label matching the FP92A wording.
+        description:
+          type: string
+          description: Long-form description with NHSBSA inclusion / exclusion criteria.
+        requires_appliance_detail:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+          description: Whether the application must capture appliance / dressing detail (fistula).
+        requires_substitution_therapy_detail:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+          description: Whether the application must capture substitution-therapy detail (hypoadrenalism, hypopituitarism, hypoparathyroidism, myxoedema).
+        requires_disability_attestation:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+          description: Whether the practitioner must attest that the patient cannot leave home unaided.
+        requires_cancer_detail:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+          description: Whether the application must capture cancer site and treatment phase.
+        excludes_diet_only_diabetes:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+          description: Whether diet-only diabetes is explicitly excluded (true for diabetes mellitus).
+        snomed_ct_reference:
+          type: string
+          maxLength: 50
+          description: Optional SNOMED CT concept identifier for the condition.
+        icd10_reference:
+          type: string
+          maxLength: 20
+          description: Optional ICD-10 code for the condition.
+      required:
+        - code
+        - label
+        - description
+        - requires_appliance_detail
+        - requires_substitution_therapy_detail
+        - requires_disability_attestation
+        - requires_cancer_detail
+        - excludes_diet_only_diabetes
+        - snomed_ct_reference
+        - icd10_reference
+    EligibleConditionPatch:
+      type: object
+      description: Partial merge-patch fields for a EligibleCondition (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        code:
+          type: string
+          enum:
+            - permanent-fistula
+            - hypoadrenalism
+            - diabetes-insipidus-or-hypopituitarism
+            - diabetes-mellitus-not-diet-only
+            - hypoparathyroidism
+            - myasthenia-gravis
+            - myxoedema
+            - epilepsy-on-anticonvulsant
+            - continuing-physical-disability
+            - cancer-or-effects
+          description: Machine-readable condition code from the closed NHSBSA list.
+        label:
+          type: string
+          maxLength: 255
+          description: Human-readable label matching the FP92A wording.
+        description:
+          type: string
+          description: Long-form description with NHSBSA inclusion / exclusion criteria.
+        requires_appliance_detail:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+          description: Whether the application must capture appliance / dressing detail (fistula).
+        requires_substitution_therapy_detail:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+          description: Whether the application must capture substitution-therapy detail (hypoadrenalism, hypopituitarism, hypoparathyroidism, myxoedema).
+        requires_disability_attestation:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+          description: Whether the practitioner must attest that the patient cannot leave home unaided.
+        requires_cancer_detail:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+          description: Whether the application must capture cancer site and treatment phase.
+        excludes_diet_only_diabetes:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+          description: Whether diet-only diabetes is explicitly excluded (true for diabetes mellitus).
+        snomed_ct_reference:
+          type: string
+          maxLength: 50
+          description: Optional SNOMED CT concept identifier for the condition.
+        icd10_reference:
+          type: string
+          maxLength: 20
+          description: Optional ICD-10 code for the condition.

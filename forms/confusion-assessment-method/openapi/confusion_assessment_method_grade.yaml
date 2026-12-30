@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ConfusionAssessmentMethodGrade"
+              $ref: "#/components/schemas/ConfusionAssessmentMethodGradeCreate"
       responses:
         "200":
           description: The newly created ConfusionAssessmentMethodGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ConfusionAssessmentMethodGrade"
+              $ref: "#/components/schemas/ConfusionAssessmentMethodGradePatch"
       responses:
         "200":
           description: The updated ConfusionAssessmentMethodGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ConfusionAssessmentMethodGrade"
+              $ref: "#/components/schemas/ConfusionAssessmentMethodGradeCreate"
       responses:
         "200":
           description: The updated ConfusionAssessmentMethodGrade
@@ -362,3 +362,103 @@ components:
         - motoric_subtype
         - graded_at
       description: "Computed CAM classification result (1:1): boolean delirium status, derived classification (present / absent / unable-to-assess), the positive-feature set, and the motoric subtype. Status result with no numeric total."
+    ConfusionAssessmentMethodGradeCreate:
+      type: object
+      description: Writable fields to create or replace a ConfusionAssessmentMethodGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        confusion_assessment_method_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        classification:
+          type: string
+          enum:
+            - present
+            - absent
+            - unable-to-assess
+            - ""
+          description: "Derived classification: present, absent, or unable-to-assess (empty when not yet graded)."
+        delirium_present:
+          type: [boolean, 'null']
+          description: "Boolean result of the diagnostic algorithm: 1 AND 2 AND (3 OR 4). Null when unable-to-assess or not graded."
+        feature_1_positive:
+          type: [boolean, 'null']
+          description: Whether feature 1 (acute onset and fluctuating course) was positive.
+        feature_2_positive:
+          type: [boolean, 'null']
+          description: Whether feature 2 (inattention) was positive.
+        feature_3_positive:
+          type: [boolean, 'null']
+          description: Whether feature 3 (disorganised thinking) was positive.
+        feature_4_positive:
+          type: [boolean, 'null']
+          description: Whether feature 4 (altered level of consciousness) was positive.
+        positive_features:
+          type: string
+          description: "Comma-separated subset of {1,2,3,4} that were positive (e.g. \"1,2,4\"), for auditable reasoning."
+        motoric_subtype:
+          type: string
+          enum:
+            - hypoactive
+            - hyperactive
+            - mixed
+            - normal
+            - ""
+          description: "Psychomotor subtype carried through to the result: hypoactive, hyperactive, mixed, or normal."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.
+      required:
+        - confusion_assessment_method_id
+        - classification
+        - positive_features
+        - motoric_subtype
+        - graded_at
+    ConfusionAssessmentMethodGradePatch:
+      type: object
+      description: Partial merge-patch fields for a ConfusionAssessmentMethodGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        confusion_assessment_method_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        classification:
+          type: string
+          enum:
+            - present
+            - absent
+            - unable-to-assess
+            - ""
+          description: "Derived classification: present, absent, or unable-to-assess (empty when not yet graded)."
+        delirium_present:
+          type: [boolean, 'null']
+          description: "Boolean result of the diagnostic algorithm: 1 AND 2 AND (3 OR 4). Null when unable-to-assess or not graded."
+        feature_1_positive:
+          type: [boolean, 'null']
+          description: Whether feature 1 (acute onset and fluctuating course) was positive.
+        feature_2_positive:
+          type: [boolean, 'null']
+          description: Whether feature 2 (inattention) was positive.
+        feature_3_positive:
+          type: [boolean, 'null']
+          description: Whether feature 3 (disorganised thinking) was positive.
+        feature_4_positive:
+          type: [boolean, 'null']
+          description: Whether feature 4 (altered level of consciousness) was positive.
+        positive_features:
+          type: string
+          description: "Comma-separated subset of {1,2,3,4} that were positive (e.g. \"1,2,4\"), for auditable reasoning."
+        motoric_subtype:
+          type: string
+          enum:
+            - hypoactive
+            - hyperactive
+            - mixed
+            - normal
+            - ""
+          description: "Psychomotor subtype carried through to the result: hypoactive, hyperactive, mixed, or normal."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.

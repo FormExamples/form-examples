@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PartogramGrade"
+              $ref: "#/components/schemas/PartogramGradeCreate"
       responses:
         "200":
           description: The newly created PartogramGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PartogramGrade"
+              $ref: "#/components/schemas/PartogramGradePatch"
       responses:
         "200":
           description: The updated PartogramGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PartogramGrade"
+              $ref: "#/components/schemas/PartogramGradeCreate"
       responses:
         "200":
           description: The updated PartogramGrade
@@ -337,3 +337,55 @@ components:
         - progress_status
         - graded_at
       description: "Computed labour-progress grading result for a partogram: overall progress classification and the latest cervical dilatation plotted against the alert and action lines."
+    PartogramGradeCreate:
+      type: object
+      description: Writable fields to create or replace a PartogramGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        partogram_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent partogram labour record (unique, 1:1).
+        progress_status:
+          type: string
+          enum:
+            - normal
+            - alertLineCrossed
+            - actionLineCrossed
+            - ""
+          description: "Labour progress against the partogram lines: normal, alertLineCrossed, or actionLineCrossed. Empty while an answer it needs is missing."
+        latest_dilatation_cm:
+          type: [number, 'null']
+          format: double
+          description: Latest observed cervical dilatation in centimetres (0-10) that the engine plotted against the reference lines.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+      required:
+        - partogram_id
+        - progress_status
+        - graded_at
+    PartogramGradePatch:
+      type: object
+      description: Partial merge-patch fields for a PartogramGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        partogram_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent partogram labour record (unique, 1:1).
+        progress_status:
+          type: string
+          enum:
+            - normal
+            - alertLineCrossed
+            - actionLineCrossed
+            - ""
+          description: "Labour progress against the partogram lines: normal, alertLineCrossed, or actionLineCrossed. Empty while an answer it needs is missing."
+        latest_dilatation_cm:
+          type: [number, 'null']
+          format: double
+          description: Latest observed cervical dilatation in centimetres (0-10) that the engine plotted against the reference lines.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.

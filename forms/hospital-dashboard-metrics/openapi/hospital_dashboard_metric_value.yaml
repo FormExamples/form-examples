@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/HospitalDashboardMetricValue"
+              $ref: "#/components/schemas/HospitalDashboardMetricValueCreate"
       responses:
         "200":
           description: The newly created HospitalDashboardMetricValue
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/HospitalDashboardMetricValue"
+              $ref: "#/components/schemas/HospitalDashboardMetricValuePatch"
       responses:
         "200":
           description: The updated HospitalDashboardMetricValue
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/HospitalDashboardMetricValue"
+              $ref: "#/components/schemas/HospitalDashboardMetricValueCreate"
       responses:
         "200":
           description: The updated HospitalDashboardMetricValue
@@ -346,3 +346,70 @@ components:
         - metric_text
         - notes
       description: One recorded metric (of 67) within a hospital dashboard reporting period.
+    HospitalDashboardMetricValueCreate:
+      type: object
+      description: Writable fields to create or replace a HospitalDashboardMetricValue (server-managed id, created_at, and updated_at omitted).
+      properties:
+        hospital_dashboard_metrics_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent reporting period.
+        metric_code:
+          type: string
+          maxLength: 10
+          description: Stable dotted metric identifier from spec/index.md, e.g. 1.1, 4.3, 14.6.
+        category_number:
+          type: integer
+          format: int32
+          description: Top-level category number (1-14) this metric belongs to.
+        category_title:
+          type: string
+          maxLength: 255
+          description: Top-level category title, mirrored from the catalogue for reporting convenience.
+        metric_text:
+          type: string
+          description: Full metric name, mirrored from the catalogue for reporting convenience.
+        metric_value:
+          type: [number, 'null']
+          format: double
+          description: Recorded numeric value for this metric; unit is implied by the metric name. NULL if not yet recorded.
+        notes:
+          type: string
+          description: Optional free-text note about this metric value.
+      required:
+        - hospital_dashboard_metrics_id
+        - metric_code
+        - category_number
+        - category_title
+        - metric_text
+        - notes
+    HospitalDashboardMetricValuePatch:
+      type: object
+      description: Partial merge-patch fields for a HospitalDashboardMetricValue (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        hospital_dashboard_metrics_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent reporting period.
+        metric_code:
+          type: string
+          maxLength: 10
+          description: Stable dotted metric identifier from spec/index.md, e.g. 1.1, 4.3, 14.6.
+        category_number:
+          type: integer
+          format: int32
+          description: Top-level category number (1-14) this metric belongs to.
+        category_title:
+          type: string
+          maxLength: 255
+          description: Top-level category title, mirrored from the catalogue for reporting convenience.
+        metric_text:
+          type: string
+          description: Full metric name, mirrored from the catalogue for reporting convenience.
+        metric_value:
+          type: [number, 'null']
+          format: double
+          description: Recorded numeric value for this metric; unit is implied by the metric name. NULL if not yet recorded.
+        notes:
+          type: string
+          description: Optional free-text note about this metric value.

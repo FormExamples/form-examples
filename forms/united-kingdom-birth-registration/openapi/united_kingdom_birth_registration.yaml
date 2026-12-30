@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedKingdomBirthRegistration"
+              $ref: "#/components/schemas/UnitedKingdomBirthRegistrationCreate"
       responses:
         "200":
           description: The newly created UnitedKingdomBirthRegistration
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedKingdomBirthRegistration"
+              $ref: "#/components/schemas/UnitedKingdomBirthRegistrationPatch"
       responses:
         "200":
           description: The updated UnitedKingdomBirthRegistration
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedKingdomBirthRegistration"
+              $ref: "#/components/schemas/UnitedKingdomBirthRegistrationCreate"
       responses:
         "200":
           description: The updated UnitedKingdomBirthRegistration
@@ -585,3 +585,521 @@ components:
         - payment_confirmed
         - applicant_note
       description: "Main United Kingdom Birth Registration record: the child, mother, parentage basis for a second parent, informant and identity evidence, and the birth-certificate order for registering a birth in England and Wales. Readiness classification, fired rules, and flags live in child tables."
+    UnitedKingdomBirthRegistrationCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedKingdomBirthRegistration (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the child whose birth is being registered (restrict delete).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the registrar or staff member handling the application (restrict delete); optional.
+        child_given_name:
+          type: string
+          description: Forename(s) the parents wish to register for the child.
+        child_family_name:
+          type: string
+          description: Surname to be registered for the child.
+        sex:
+          type: string
+          enum:
+            - female
+            - male
+            - indeterminate
+            - ""
+          description: "Sex of the child as it will be registered: female, male or indeterminate (rare; registrar guidance applies)."
+        date_of_birth:
+          type: [string, 'null']
+          format: date
+          description: Date of birth of the child.
+        time_of_birth:
+          type: [string, 'null']
+          format: time
+          description: Time of birth; recorded for multiple births.
+        place_of_birth_type:
+          type: string
+          enum:
+            - hospital
+            - home
+            - birth-centre
+            - other
+            - ""
+          description: "Type of place of birth: hospital, home, birth-centre or other."
+        place_of_birth:
+          type: string
+          description: Name and address of the place of birth (determines the registration district).
+        birth_country:
+          type: string
+          enum:
+            - england
+            - wales
+            - scotland
+            - northern-ireland
+            - abroad
+            - ""
+          description: Country where the child was born; only england and wales are registered under this service.
+        multiple_birth:
+          type: string
+          enum:
+            - single
+            - twins
+            - triplets-or-more
+            - ""
+          description: Whether the child was a single or multiple birth; each child of a multiple birth is registered separately.
+        stillbirth:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the child was born dead after the 24th week of pregnancy (a stillbirth, registered separately).
+        mother_name:
+          type: string
+          description: Full name of the mother (the person who gave birth) at the time of registration.
+        mother_maiden_surname:
+          type: string
+          description: Mothers surname at birth (maiden surname), if different from her current surname.
+        mother_date_of_birth:
+          type: [string, 'null']
+          format: date
+          description: Date of birth of the mother.
+        mother_place_of_birth:
+          type: string
+          description: Town and country of birth of the mother.
+        mother_occupation:
+          type: string
+          description: Occupation of the mother.
+        mother_address:
+          type: string
+          description: Usual address of the mother.
+        parents_relationship:
+          type: string
+          enum:
+            - married-or-civil-partners
+            - unmarried
+            - female-couple-married
+            - female-couple-unmarried
+            - male-couple
+            - mother-only
+            - ""
+          description: "Legal relationship of the parents: married or civil partners, unmarried, female couple (married or unmarried), male couple, or mother only."
+        marriage_date:
+          type: [string, 'null']
+          format: date
+          description: Date of the parents marriage or civil partnership, if any.
+        second_parent_included:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether a second parent (father or female parent) is to be recorded on the entry.
+        second_parent_name:
+          type: string
+          description: Full name of the second parent.
+        second_parent_date_of_birth:
+          type: [string, 'null']
+          format: date
+          description: Date of birth of the second parent.
+        second_parent_place_of_birth:
+          type: string
+          description: Town and country of birth of the second parent.
+        second_parent_occupation:
+          type: string
+          description: Occupation of the second parent.
+        paternity_basis:
+          type: string
+          enum:
+            - married-or-civil-partners
+            - joint-registration
+            - statutory-declaration
+            - court-order-parental-responsibility
+            - parental-order
+            - none
+            - ""
+          description: "Basis on which the second parent may be recorded: marriage/civil partnership, joint registration, statutory declaration, court order, parental order, or none."
+        paternity_evidence_held:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the signed declaration or court document required by the basis is in hand.
+        licensed_clinic_treatment:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "For a female couple not married or civil partners: whether both were treated together by a UK licensed clinic under a parenthood agreement."
+        informant_relationship:
+          type: string
+          enum:
+            - mother
+            - father
+            - second-parent
+            - both-parents
+            - person-present-at-birth
+            - person-responsible-for-child
+            - hospital-administrator
+            - other
+            - ""
+          description: Relationship of the informant to the child; only the qualified informants may register.
+        informant_name:
+          type: string
+          description: Full name of the informant who will attend or sign.
+        parents_unable_to_register:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the parents are unable to register (for example for medical reasons); required for a non-parent informant.
+        registration_route:
+          type: string
+          enum:
+            - local-register-office
+            - hospital
+            - other-register-office
+            - ""
+          description: "Where the birth is to be registered: the local register office for the birth area, the hospital, or any other register office."
+        registration_date:
+          type: [string, 'null']
+          format: date
+          description: Date the birth is, or is intended to be, registered; the 42-day period runs from the date of birth.
+        identity_primary_document:
+          type: string
+          enum:
+            - passport
+            - uk-photocard-driving-licence
+            - eu-photocard-driving-licence
+            - uk-birth-or-adoption-certificate
+            - biometric-immigration-document
+            - uk-travel-document
+            - refugee-or-stateless-travel-document
+            - eu-identity-card
+            - proof-of-age-card
+            - none
+            - ""
+          description: Accepted single identity document the informant will bring, or none.
+        identity_secondary_count:
+          type: [integer, 'null']
+          format: int32
+          description: Number of acceptable secondary documents (utility bill, bank statement, council tax and so on) the informant will bring if no single document is held.
+        identity_originals:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the identity documents are originals (photocopies are not accepted).
+        red_book_presented:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the personal child health record (red book) will be brought; a registrar may ask to see it.
+        certificates_requested:
+          type: [integer, 'null']
+          format: int32
+          description: Number of birth certificates ordered with the registration.
+        service_level:
+          type: string
+          enum:
+            - standard
+            - priority
+            - ""
+          description: "Certificate service level: standard or priority (next working day if ordered by 4pm)."
+        delivery_address:
+          type: string
+          description: Postal address to which the ordered certificates are sent.
+        payment_confirmed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether payment of the certificate fee by debit or credit card is confirmed.
+        applicant_note:
+          type: string
+          description: Free-text note from the applicant to the registrar.
+      required:
+        - patient_id
+        - child_given_name
+        - child_family_name
+        - sex
+        - place_of_birth_type
+        - place_of_birth
+        - birth_country
+        - multiple_birth
+        - stillbirth
+        - mother_name
+        - mother_maiden_surname
+        - mother_place_of_birth
+        - mother_occupation
+        - mother_address
+        - parents_relationship
+        - second_parent_included
+        - second_parent_name
+        - second_parent_place_of_birth
+        - second_parent_occupation
+        - paternity_basis
+        - paternity_evidence_held
+        - licensed_clinic_treatment
+        - informant_relationship
+        - informant_name
+        - parents_unable_to_register
+        - registration_route
+        - identity_primary_document
+        - identity_originals
+        - red_book_presented
+        - service_level
+        - delivery_address
+        - payment_confirmed
+        - applicant_note
+    UnitedKingdomBirthRegistrationPatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedKingdomBirthRegistration (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the child whose birth is being registered (restrict delete).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the registrar or staff member handling the application (restrict delete); optional.
+        child_given_name:
+          type: string
+          description: Forename(s) the parents wish to register for the child.
+        child_family_name:
+          type: string
+          description: Surname to be registered for the child.
+        sex:
+          type: string
+          enum:
+            - female
+            - male
+            - indeterminate
+            - ""
+          description: "Sex of the child as it will be registered: female, male or indeterminate (rare; registrar guidance applies)."
+        date_of_birth:
+          type: [string, 'null']
+          format: date
+          description: Date of birth of the child.
+        time_of_birth:
+          type: [string, 'null']
+          format: time
+          description: Time of birth; recorded for multiple births.
+        place_of_birth_type:
+          type: string
+          enum:
+            - hospital
+            - home
+            - birth-centre
+            - other
+            - ""
+          description: "Type of place of birth: hospital, home, birth-centre or other."
+        place_of_birth:
+          type: string
+          description: Name and address of the place of birth (determines the registration district).
+        birth_country:
+          type: string
+          enum:
+            - england
+            - wales
+            - scotland
+            - northern-ireland
+            - abroad
+            - ""
+          description: Country where the child was born; only england and wales are registered under this service.
+        multiple_birth:
+          type: string
+          enum:
+            - single
+            - twins
+            - triplets-or-more
+            - ""
+          description: Whether the child was a single or multiple birth; each child of a multiple birth is registered separately.
+        stillbirth:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the child was born dead after the 24th week of pregnancy (a stillbirth, registered separately).
+        mother_name:
+          type: string
+          description: Full name of the mother (the person who gave birth) at the time of registration.
+        mother_maiden_surname:
+          type: string
+          description: Mothers surname at birth (maiden surname), if different from her current surname.
+        mother_date_of_birth:
+          type: [string, 'null']
+          format: date
+          description: Date of birth of the mother.
+        mother_place_of_birth:
+          type: string
+          description: Town and country of birth of the mother.
+        mother_occupation:
+          type: string
+          description: Occupation of the mother.
+        mother_address:
+          type: string
+          description: Usual address of the mother.
+        parents_relationship:
+          type: string
+          enum:
+            - married-or-civil-partners
+            - unmarried
+            - female-couple-married
+            - female-couple-unmarried
+            - male-couple
+            - mother-only
+            - ""
+          description: "Legal relationship of the parents: married or civil partners, unmarried, female couple (married or unmarried), male couple, or mother only."
+        marriage_date:
+          type: [string, 'null']
+          format: date
+          description: Date of the parents marriage or civil partnership, if any.
+        second_parent_included:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether a second parent (father or female parent) is to be recorded on the entry.
+        second_parent_name:
+          type: string
+          description: Full name of the second parent.
+        second_parent_date_of_birth:
+          type: [string, 'null']
+          format: date
+          description: Date of birth of the second parent.
+        second_parent_place_of_birth:
+          type: string
+          description: Town and country of birth of the second parent.
+        second_parent_occupation:
+          type: string
+          description: Occupation of the second parent.
+        paternity_basis:
+          type: string
+          enum:
+            - married-or-civil-partners
+            - joint-registration
+            - statutory-declaration
+            - court-order-parental-responsibility
+            - parental-order
+            - none
+            - ""
+          description: "Basis on which the second parent may be recorded: marriage/civil partnership, joint registration, statutory declaration, court order, parental order, or none."
+        paternity_evidence_held:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the signed declaration or court document required by the basis is in hand.
+        licensed_clinic_treatment:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "For a female couple not married or civil partners: whether both were treated together by a UK licensed clinic under a parenthood agreement."
+        informant_relationship:
+          type: string
+          enum:
+            - mother
+            - father
+            - second-parent
+            - both-parents
+            - person-present-at-birth
+            - person-responsible-for-child
+            - hospital-administrator
+            - other
+            - ""
+          description: Relationship of the informant to the child; only the qualified informants may register.
+        informant_name:
+          type: string
+          description: Full name of the informant who will attend or sign.
+        parents_unable_to_register:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the parents are unable to register (for example for medical reasons); required for a non-parent informant.
+        registration_route:
+          type: string
+          enum:
+            - local-register-office
+            - hospital
+            - other-register-office
+            - ""
+          description: "Where the birth is to be registered: the local register office for the birth area, the hospital, or any other register office."
+        registration_date:
+          type: [string, 'null']
+          format: date
+          description: Date the birth is, or is intended to be, registered; the 42-day period runs from the date of birth.
+        identity_primary_document:
+          type: string
+          enum:
+            - passport
+            - uk-photocard-driving-licence
+            - eu-photocard-driving-licence
+            - uk-birth-or-adoption-certificate
+            - biometric-immigration-document
+            - uk-travel-document
+            - refugee-or-stateless-travel-document
+            - eu-identity-card
+            - proof-of-age-card
+            - none
+            - ""
+          description: Accepted single identity document the informant will bring, or none.
+        identity_secondary_count:
+          type: [integer, 'null']
+          format: int32
+          description: Number of acceptable secondary documents (utility bill, bank statement, council tax and so on) the informant will bring if no single document is held.
+        identity_originals:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the identity documents are originals (photocopies are not accepted).
+        red_book_presented:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the personal child health record (red book) will be brought; a registrar may ask to see it.
+        certificates_requested:
+          type: [integer, 'null']
+          format: int32
+          description: Number of birth certificates ordered with the registration.
+        service_level:
+          type: string
+          enum:
+            - standard
+            - priority
+            - ""
+          description: "Certificate service level: standard or priority (next working day if ordered by 4pm)."
+        delivery_address:
+          type: string
+          description: Postal address to which the ordered certificates are sent.
+        payment_confirmed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether payment of the certificate fee by debit or credit card is confirmed.
+        applicant_note:
+          type: string
+          description: Free-text note from the applicant to the registrar.

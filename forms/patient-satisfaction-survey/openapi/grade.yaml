@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradeCreate"
       responses:
         "200":
           description: The newly created Grade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradePatch"
       responses:
         "200":
           description: The updated Grade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradeCreate"
       responses:
         "200":
           description: The updated Grade
@@ -368,3 +368,116 @@ components:
         - satisfaction_category
         - graded_at
       description: Computed satisfaction grading result. Normalized score 0-100 with domain sub-scores. One-to-one child of assessment.
+    GradeCreate:
+      type: object
+      description: Writable fields to create or replace a Grade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        normalized_score:
+          type: number
+          format: double
+          description: Overall normalized satisfaction score (0-100).
+        satisfaction_category:
+          type: string
+          enum:
+            - excellent
+            - good
+            - satisfactory
+            - poor
+            - very-poor
+            - ""
+          description: "Satisfaction category: excellent, good, satisfactory, poor, very-poor, or empty."
+        domain_access_score:
+          type: [number, 'null']
+          format: double
+          description: Normalized score for access and waiting times domain (0-100).
+        domain_communication_score:
+          type: [number, 'null']
+          format: double
+          description: Normalized score for communication and information domain (0-100).
+        domain_clinical_care_score:
+          type: [number, 'null']
+          format: double
+          description: Normalized score for clinical care quality domain (0-100).
+        domain_staff_score:
+          type: [number, 'null']
+          format: double
+          description: Normalized score for staff attitude domain (0-100).
+        domain_environment_score:
+          type: [number, 'null']
+          format: double
+          description: Normalized score for environment and facilities domain (0-100).
+        domain_discharge_score:
+          type: [number, 'null']
+          format: double
+          description: Normalized score for discharge and follow-up domain (0-100).
+        domain_overall_score:
+          type: [number, 'null']
+          format: double
+          description: Normalized score for overall experience domain (0-100).
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the grading was computed.
+      required:
+        - assessment_id
+        - normalized_score
+        - satisfaction_category
+        - graded_at
+    GradePatch:
+      type: object
+      description: Partial merge-patch fields for a Grade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        normalized_score:
+          type: number
+          format: double
+          description: Overall normalized satisfaction score (0-100).
+        satisfaction_category:
+          type: string
+          enum:
+            - excellent
+            - good
+            - satisfactory
+            - poor
+            - very-poor
+            - ""
+          description: "Satisfaction category: excellent, good, satisfactory, poor, very-poor, or empty."
+        domain_access_score:
+          type: [number, 'null']
+          format: double
+          description: Normalized score for access and waiting times domain (0-100).
+        domain_communication_score:
+          type: [number, 'null']
+          format: double
+          description: Normalized score for communication and information domain (0-100).
+        domain_clinical_care_score:
+          type: [number, 'null']
+          format: double
+          description: Normalized score for clinical care quality domain (0-100).
+        domain_staff_score:
+          type: [number, 'null']
+          format: double
+          description: Normalized score for staff attitude domain (0-100).
+        domain_environment_score:
+          type: [number, 'null']
+          format: double
+          description: Normalized score for environment and facilities domain (0-100).
+        domain_discharge_score:
+          type: [number, 'null']
+          format: double
+          description: Normalized score for discharge and follow-up domain (0-100).
+        domain_overall_score:
+          type: [number, 'null']
+          format: double
+          description: Normalized score for overall experience domain (0-100).
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the grading was computed.

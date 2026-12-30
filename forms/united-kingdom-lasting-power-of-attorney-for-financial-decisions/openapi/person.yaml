@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Person"
+              $ref: "#/components/schemas/PersonCreate"
       responses:
         "200":
           description: The newly created Person
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Person"
+              $ref: "#/components/schemas/PersonPatch"
       responses:
         "200":
           description: The updated Person
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Person"
+              $ref: "#/components/schemas/PersonCreate"
       responses:
         "200":
           description: The updated Person
@@ -362,3 +362,98 @@ components:
         - is_bankrupt
         - has_debt_relief_order
       description: Person — every named individual involved in an LPA (donor, attorney, replacement attorney, certificate provider, person to notify, witness, applicant, recipient).
+    PersonCreate:
+      type: object
+      description: Writable fields to create or replace a Person (server-managed id, created_at, and updated_at omitted).
+      properties:
+        title:
+          type: string
+          description: Honorific title such as Mr, Mrs, Ms, Mx, Dr.
+        given_name:
+          type: string
+          description: First name(s) including any middle names, as written on the LP1F deed.
+        family_name:
+          type: string
+          description: Last name (surname / family name) as written on the LP1F deed.
+        other_names:
+          type: string
+          description: Other names the person is or has been known by, such as a maiden name.
+        date_of_birth:
+          type: [string, 'null']
+          format: date
+          description: Date of birth — used to compute age for the donor (must be 18+) and attorneys (must be 18+).
+        email:
+          type: string
+          description: Email address.
+        phone:
+          type: string
+          description: Phone number.
+        address_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the address table; nullable because some persons (witnesses captured only by name and signature) may not have a recorded address.
+        is_trust_corporation:
+          type: boolean
+          description: "TRUE if this \"person\" is a trust corporation appointed as a corporate attorney (LP1F section 2); requires LPC continuation sheet 4."
+        trust_corporation_number:
+          type: string
+          description: Companies House registration number or other corporate identifier of the trust corporation; empty if not a trust corporation.
+        is_bankrupt:
+          type: boolean
+          description: TRUE if the person is currently bankrupt — a bankrupt person cannot be appointed as a financial attorney (MCA 2005 s. 10(2)).
+        has_debt_relief_order:
+          type: boolean
+          description: TRUE if the person is currently subject to a debt relief order — same statutory disqualification as bankruptcy for financial attorneys (MCA 2005 s. 13(8)).
+      required:
+        - title
+        - given_name
+        - family_name
+        - other_names
+        - email
+        - phone
+        - is_trust_corporation
+        - trust_corporation_number
+        - is_bankrupt
+        - has_debt_relief_order
+    PersonPatch:
+      type: object
+      description: Partial merge-patch fields for a Person (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        title:
+          type: string
+          description: Honorific title such as Mr, Mrs, Ms, Mx, Dr.
+        given_name:
+          type: string
+          description: First name(s) including any middle names, as written on the LP1F deed.
+        family_name:
+          type: string
+          description: Last name (surname / family name) as written on the LP1F deed.
+        other_names:
+          type: string
+          description: Other names the person is or has been known by, such as a maiden name.
+        date_of_birth:
+          type: [string, 'null']
+          format: date
+          description: Date of birth — used to compute age for the donor (must be 18+) and attorneys (must be 18+).
+        email:
+          type: string
+          description: Email address.
+        phone:
+          type: string
+          description: Phone number.
+        address_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the address table; nullable because some persons (witnesses captured only by name and signature) may not have a recorded address.
+        is_trust_corporation:
+          type: boolean
+          description: "TRUE if this \"person\" is a trust corporation appointed as a corporate attorney (LP1F section 2); requires LPC continuation sheet 4."
+        trust_corporation_number:
+          type: string
+          description: Companies House registration number or other corporate identifier of the trust corporation; empty if not a trust corporation.
+        is_bankrupt:
+          type: boolean
+          description: TRUE if the person is currently bankrupt — a bankrupt person cannot be appointed as a financial attorney (MCA 2005 s. 10(2)).
+        has_debt_relief_order:
+          type: boolean
+          description: TRUE if the person is currently subject to a debt relief order — same statutory disqualification as bankruptcy for financial attorneys (MCA 2005 s. 13(8)).

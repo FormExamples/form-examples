@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/TimiRiskScoreForAcuteCoronarySyndromeGrade"
+              $ref: "#/components/schemas/TimiRiskScoreForAcuteCoronarySyndromeGradeCreate"
       responses:
         "200":
           description: The newly created TimiRiskScoreForAcuteCoronarySyndromeGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/TimiRiskScoreForAcuteCoronarySyndromeGrade"
+              $ref: "#/components/schemas/TimiRiskScoreForAcuteCoronarySyndromeGradePatch"
       responses:
         "200":
           description: The updated TimiRiskScoreForAcuteCoronarySyndromeGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/TimiRiskScoreForAcuteCoronarySyndromeGrade"
+              $ref: "#/components/schemas/TimiRiskScoreForAcuteCoronarySyndromeGradeCreate"
       responses:
         "200":
           description: The updated TimiRiskScoreForAcuteCoronarySyndromeGrade
@@ -345,3 +345,70 @@ components:
         - management
         - graded_at
       description: "Computed TIMI grading result: summed total score (0-7), derived risk band (low/intermediate/high), looked-up 14-day composite-event risk percentage, and a management recommendation."
+    TimiRiskScoreForAcuteCoronarySyndromeGradeCreate:
+      type: object
+      description: Writable fields to create or replace a TimiRiskScoreForAcuteCoronarySyndromeGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        timi_risk_score_for_acute_coronary_syndrome_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        total_score:
+          type: [integer, 'null']
+          format: int32
+          description: Summed TIMI score across the seven criteria (0-7 when complete).
+        risk_band:
+          type: string
+          enum:
+            - low
+            - intermediate
+            - high
+            - ""
+          description: "Derived risk band: low (0-1), intermediate (2-4), or high (5-7)."
+        fourteen_day_event_risk_percent:
+          type: [number, 'null']
+          format: double
+          description: "Looked-up 14-day risk (%) of the composite end point: all-cause death, new/recurrent MI, or severe recurrent ischaemia requiring urgent revascularisation."
+        management:
+          type: string
+          description: Free-text management recommendation associated with the risk band (e.g. early invasive strategy).
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+      required:
+        - timi_risk_score_for_acute_coronary_syndrome_id
+        - risk_band
+        - management
+        - graded_at
+    TimiRiskScoreForAcuteCoronarySyndromeGradePatch:
+      type: object
+      description: Partial merge-patch fields for a TimiRiskScoreForAcuteCoronarySyndromeGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        timi_risk_score_for_acute_coronary_syndrome_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        total_score:
+          type: [integer, 'null']
+          format: int32
+          description: Summed TIMI score across the seven criteria (0-7 when complete).
+        risk_band:
+          type: string
+          enum:
+            - low
+            - intermediate
+            - high
+            - ""
+          description: "Derived risk band: low (0-1), intermediate (2-4), or high (5-7)."
+        fourteen_day_event_risk_percent:
+          type: [number, 'null']
+          format: double
+          description: "Looked-up 14-day risk (%) of the composite end point: all-cause death, new/recurrent MI, or severe recurrent ischaemia requiring urgent revascularisation."
+        management:
+          type: string
+          description: Free-text management recommendation associated with the risk band (e.g. early invasive strategy).
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.

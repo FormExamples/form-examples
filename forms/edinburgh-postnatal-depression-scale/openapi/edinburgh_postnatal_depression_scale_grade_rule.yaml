@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/EdinburghPostnatalDepressionScaleGradeRule"
+              $ref: "#/components/schemas/EdinburghPostnatalDepressionScaleGradeRuleCreate"
       responses:
         "200":
           description: The newly created EdinburghPostnatalDepressionScaleGradeRule
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/EdinburghPostnatalDepressionScaleGradeRule"
+              $ref: "#/components/schemas/EdinburghPostnatalDepressionScaleGradeRulePatch"
       responses:
         "200":
           description: The updated EdinburghPostnatalDepressionScaleGradeRule
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/EdinburghPostnatalDepressionScaleGradeRule"
+              $ref: "#/components/schemas/EdinburghPostnatalDepressionScaleGradeRuleCreate"
       responses:
         "200":
           description: The updated EdinburghPostnatalDepressionScaleGradeRule
@@ -350,3 +350,79 @@ components:
         - category
         - description
       description: "Audit trail of every grading rule that fired during EPDS computation: parameter, points contributed, category, and description."
+    EdinburghPostnatalDepressionScaleGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a EdinburghPostnatalDepressionScaleGradeRule (server-managed id, created_at, and updated_at omitted).
+      properties:
+        edinburgh_postnatal_depression_scale_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-ITEM-10-SCORE-01).
+        parameter:
+          type: string
+          enum:
+            - item
+            - total
+            - band
+            - self-harm
+            - anxiety-subscale
+            - other
+            - ""
+          description: "Aspect the rule belongs to: item, total, band, self-harm, anxiety-subscale, or other."
+        points:
+          type: [integer, 'null']
+          format: int32
+          description: Points (0-3) contributed by this rule, where applicable.
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. item-score, band-threshold, safety).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+        - edinburgh_postnatal_depression_scale_grade_id
+        - rule_id
+        - parameter
+        - category
+        - description
+    EdinburghPostnatalDepressionScaleGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a EdinburghPostnatalDepressionScaleGradeRule (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        edinburgh_postnatal_depression_scale_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-ITEM-10-SCORE-01).
+        parameter:
+          type: string
+          enum:
+            - item
+            - total
+            - band
+            - self-harm
+            - anxiety-subscale
+            - other
+            - ""
+          description: "Aspect the rule belongs to: item, total, band, self-harm, anxiety-subscale, or other."
+        points:
+          type: [integer, 'null']
+          format: int32
+          description: Points (0-3) contributed by this rule, where applicable.
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. item-score, band-threshold, safety).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.

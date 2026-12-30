@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentMedicationItem"
+              $ref: "#/components/schemas/AssessmentMedicationItemCreate"
       responses:
         "200":
           description: The newly created AssessmentMedicationItem
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentMedicationItem"
+              $ref: "#/components/schemas/AssessmentMedicationItemPatch"
       responses:
         "200":
           description: The updated AssessmentMedicationItem
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentMedicationItem"
+              $ref: "#/components/schemas/AssessmentMedicationItemCreate"
       responses:
         "200":
           description: The updated AssessmentMedicationItem
@@ -361,3 +361,98 @@ components:
         - prescribing_clinician
         - sort_order
       description: Individual medication entry with name, dose, frequency, and classification.
+    AssessmentMedicationItemCreate:
+      type: object
+      description: Writable fields to create or replace a AssessmentMedicationItem (server-managed id, created_at, and updated_at omitted).
+      properties:
+        current_medications_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment_current_medications table.
+        medication_name:
+          type: string
+          maxLength: 255
+          description: Name of the medication.
+        dose:
+          type: string
+          maxLength: 100
+          description: Dosage amount and unit (e.g. 20mg, 100mg).
+        frequency:
+          type: string
+          maxLength: 100
+          description: Dosing frequency (e.g. once daily, twice daily, as needed).
+        medication_type:
+          type: string
+          enum:
+            - antidepressant
+            - antipsychotic
+            - anxiolytic
+            - mood-stabiliser
+            - hypnotic
+            - stimulant
+            - other
+            - ""
+          description: "Medication classification: antidepressant, antipsychotic, anxiolytic, mood-stabiliser, hypnotic, stimulant, other, or empty."
+        indication:
+          type: string
+          description: Clinical indication for the medication.
+        prescribing_clinician:
+          type: string
+          maxLength: 255
+          description: Prescribing clinician.
+        sort_order:
+          type: integer
+          format: int32
+          description: Display order of the medication in the list.
+      required:
+        - current_medications_id
+        - medication_name
+        - dose
+        - frequency
+        - medication_type
+        - indication
+        - prescribing_clinician
+        - sort_order
+    AssessmentMedicationItemPatch:
+      type: object
+      description: Partial merge-patch fields for a AssessmentMedicationItem (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        current_medications_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment_current_medications table.
+        medication_name:
+          type: string
+          maxLength: 255
+          description: Name of the medication.
+        dose:
+          type: string
+          maxLength: 100
+          description: Dosage amount and unit (e.g. 20mg, 100mg).
+        frequency:
+          type: string
+          maxLength: 100
+          description: Dosing frequency (e.g. once daily, twice daily, as needed).
+        medication_type:
+          type: string
+          enum:
+            - antidepressant
+            - antipsychotic
+            - anxiolytic
+            - mood-stabiliser
+            - hypnotic
+            - stimulant
+            - other
+            - ""
+          description: "Medication classification: antidepressant, antipsychotic, anxiolytic, mood-stabiliser, hypnotic, stimulant, other, or empty."
+        indication:
+          type: string
+          description: Clinical indication for the medication.
+        prescribing_clinician:
+          type: string
+          maxLength: 255
+          description: Prescribing clinician.
+        sort_order:
+          type: integer
+          format: int32
+          description: Display order of the medication in the list.

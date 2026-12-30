@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ArchitectureDecisionRecord"
+              $ref: "#/components/schemas/ArchitectureDecisionRecordCreate"
       responses:
         "200":
           description: The newly created ArchitectureDecisionRecord
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ArchitectureDecisionRecord"
+              $ref: "#/components/schemas/ArchitectureDecisionRecordPatch"
       responses:
         "200":
           description: The updated ArchitectureDecisionRecord
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ArchitectureDecisionRecord"
+              $ref: "#/components/schemas/ArchitectureDecisionRecordCreate"
       responses:
         "200":
           description: The updated ArchitectureDecisionRecord
@@ -412,3 +412,193 @@ components:
         - related_principles
         - signed_off_by
       description: Architecture decision record (Tyree & Akerman 14-section template).
+    ArchitectureDecisionRecordCreate:
+      type: object
+      description: Writable fields to create or replace a ArchitectureDecisionRecord (server-managed id, created_at, and updated_at omitted).
+      properties:
+        author_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to author.id; the architect or decision-maker.
+        organization_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to organization.id; the org context.
+        slug:
+          type: string
+          description: "URL-safe identifier such as \"use-postgres-for-primary-storage\"."
+        number:
+          type: [integer, 'null']
+          format: int32
+          description: Sequential ADR number, e.g. 0042; optional, may be assigned post-merge.
+        title:
+          type: string
+          description: Short human-readable title summarising the decision.
+        decision_date:
+          type: [string, 'null']
+          format: date
+          description: Date on which the decision was made (status transitions to decided/approved).
+        status:
+          type: string
+          enum:
+            - pending
+            - decided
+            - approved
+            - superseded
+            - deprecated
+            - ""
+          description: "Status: pending, decided, approved, superseded, deprecated."
+        decision_group:
+          type: string
+          enum:
+            - business
+            - data
+            - integration
+            - presentation
+            - security
+            - infrastructure
+            - operations
+            - governance
+            - other
+            - ""
+          description: "Tyree & Akerman section 4: organising group such as data, integration, security."
+        issue:
+          type: string
+          description: "Tyree & Akerman section 1: the architectural design issue being addressed."
+        decision:
+          type: string
+          description: "Tyree & Akerman section 2: the position chosen, stated clearly."
+        assumptions:
+          type: string
+          description: "Tyree & Akerman section 5: environmental factors influencing the decision."
+        constraints:
+          type: string
+          description: "Tyree & Akerman section 6: environmental limits imposed by the decision."
+        argument:
+          type: string
+          description: "Tyree & Akerman section 8: rationale for the chosen position."
+        implications:
+          type: string
+          description: "Tyree & Akerman section 9: consequences, follow-on decisions, scope/schedule impact."
+        related_decisions:
+          type: string
+          description: "Tyree & Akerman section 10: other ADRs this one depends on or supersedes."
+        related_requirements:
+          type: string
+          description: "Tyree & Akerman section 11: business or functional requirements addressed."
+        related_artifacts:
+          type: string
+          description: "Tyree & Akerman section 12: designs, models, scope documents impacted."
+        related_principles:
+          type: string
+          description: "Tyree & Akerman section 13: enterprise principles this aligns with or breaks."
+        signed_off_by:
+          type: string
+          description: Name of the person who signed off the decision.
+        signed_off_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp when the decision was signed off.
+      required:
+        - slug
+        - title
+        - status
+        - decision_group
+        - issue
+        - decision
+        - assumptions
+        - constraints
+        - argument
+        - implications
+        - related_decisions
+        - related_requirements
+        - related_artifacts
+        - related_principles
+        - signed_off_by
+    ArchitectureDecisionRecordPatch:
+      type: object
+      description: Partial merge-patch fields for a ArchitectureDecisionRecord (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        author_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to author.id; the architect or decision-maker.
+        organization_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to organization.id; the org context.
+        slug:
+          type: string
+          description: "URL-safe identifier such as \"use-postgres-for-primary-storage\"."
+        number:
+          type: [integer, 'null']
+          format: int32
+          description: Sequential ADR number, e.g. 0042; optional, may be assigned post-merge.
+        title:
+          type: string
+          description: Short human-readable title summarising the decision.
+        decision_date:
+          type: [string, 'null']
+          format: date
+          description: Date on which the decision was made (status transitions to decided/approved).
+        status:
+          type: string
+          enum:
+            - pending
+            - decided
+            - approved
+            - superseded
+            - deprecated
+            - ""
+          description: "Status: pending, decided, approved, superseded, deprecated."
+        decision_group:
+          type: string
+          enum:
+            - business
+            - data
+            - integration
+            - presentation
+            - security
+            - infrastructure
+            - operations
+            - governance
+            - other
+            - ""
+          description: "Tyree & Akerman section 4: organising group such as data, integration, security."
+        issue:
+          type: string
+          description: "Tyree & Akerman section 1: the architectural design issue being addressed."
+        decision:
+          type: string
+          description: "Tyree & Akerman section 2: the position chosen, stated clearly."
+        assumptions:
+          type: string
+          description: "Tyree & Akerman section 5: environmental factors influencing the decision."
+        constraints:
+          type: string
+          description: "Tyree & Akerman section 6: environmental limits imposed by the decision."
+        argument:
+          type: string
+          description: "Tyree & Akerman section 8: rationale for the chosen position."
+        implications:
+          type: string
+          description: "Tyree & Akerman section 9: consequences, follow-on decisions, scope/schedule impact."
+        related_decisions:
+          type: string
+          description: "Tyree & Akerman section 10: other ADRs this one depends on or supersedes."
+        related_requirements:
+          type: string
+          description: "Tyree & Akerman section 11: business or functional requirements addressed."
+        related_artifacts:
+          type: string
+          description: "Tyree & Akerman section 12: designs, models, scope documents impacted."
+        related_principles:
+          type: string
+          description: "Tyree & Akerman section 13: enterprise principles this aligns with or breaks."
+        signed_off_by:
+          type: string
+          description: Name of the person who signed off the decision.
+        signed_off_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp when the decision was signed off.

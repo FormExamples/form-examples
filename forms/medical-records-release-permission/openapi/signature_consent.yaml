@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/SignatureConsent"
+              $ref: "#/components/schemas/SignatureConsentCreate"
       responses:
         "200":
           description: The newly created SignatureConsent
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/SignatureConsent"
+              $ref: "#/components/schemas/SignatureConsentPatch"
       responses:
         "200":
           description: The updated SignatureConsent
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/SignatureConsent"
+              $ref: "#/components/schemas/SignatureConsentCreate"
       responses:
         "200":
           description: The updated SignatureConsent
@@ -353,3 +353,85 @@ components:
         - witness_signature_confirmed
         - parent_guardian_name
       description: Signature and consent confirmations for the release form. One-to-one child of release_form.
+    SignatureConsentCreate:
+      type: object
+      description: Writable fields to create or replace a SignatureConsent (server-managed id, created_at, and updated_at omitted).
+      properties:
+        release_form_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent release form (unique, enforcing 1:1).
+        patient_signature_confirmed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the patient has confirmed their signature: yes, no, or empty string."
+        signature_date:
+          type: [string, 'null']
+          format: date
+          description: Date the patient signed the consent form.
+        witness_name:
+          type: string
+          maxLength: 255
+          description: Full name of the witness.
+        witness_signature_confirmed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the witness has confirmed their signature: yes, no, or empty string."
+        witness_date:
+          type: [string, 'null']
+          format: date
+          description: Date the witness signed.
+        parent_guardian_name:
+          type: string
+          maxLength: 255
+          description: Name of parent or guardian if patient is a minor or lacks capacity.
+      required:
+        - release_form_id
+        - patient_signature_confirmed
+        - witness_name
+        - witness_signature_confirmed
+        - parent_guardian_name
+    SignatureConsentPatch:
+      type: object
+      description: Partial merge-patch fields for a SignatureConsent (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        release_form_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent release form (unique, enforcing 1:1).
+        patient_signature_confirmed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the patient has confirmed their signature: yes, no, or empty string."
+        signature_date:
+          type: [string, 'null']
+          format: date
+          description: Date the patient signed the consent form.
+        witness_name:
+          type: string
+          maxLength: 255
+          description: Full name of the witness.
+        witness_signature_confirmed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the witness has confirmed their signature: yes, no, or empty string."
+        witness_date:
+          type: [string, 'null']
+          format: date
+          description: Date the witness signed.
+        parent_guardian_name:
+          type: string
+          maxLength: 255
+          description: Name of parent or guardian if patient is a minor or lacks capacity.

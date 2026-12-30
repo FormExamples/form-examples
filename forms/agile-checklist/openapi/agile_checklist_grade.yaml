@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AgileChecklistGrade"
+              $ref: "#/components/schemas/AgileChecklistGradeCreate"
       responses:
         "200":
           description: The newly created AgileChecklistGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AgileChecklistGrade"
+              $ref: "#/components/schemas/AgileChecklistGradePatch"
       responses:
         "200":
           description: The updated AgileChecklistGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AgileChecklistGrade"
+              $ref: "#/components/schemas/AgileChecklistGradeCreate"
       responses:
         "200":
           description: The updated AgileChecklistGrade
@@ -440,3 +440,247 @@ components:
         - coach_notes
         - graded_at
       description: Computed grading and signed-off action plan. One-to-one with agile_checklist.
+    AgileChecklistGradeCreate:
+      type: object
+      description: Writable fields to create or replace a AgileChecklistGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        agile_checklist_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent checklist (unique, 1:1).
+        answered_count:
+          type: integer
+          format: int32
+          description: Total number of items (0-57) that received an answer of yes / no / not-applicable.
+        teams_yes_count:
+          type: integer
+          format: int32
+          description: Number of Teams items (0-25) answered yes.
+        teams_applicable_count:
+          type: integer
+          format: int32
+          description: Number of Teams items (0-25) answered yes or no (excludes not-applicable and unanswered).
+        teams_percent:
+          type: [number, 'null']
+          format: double
+          description: Teams section percentage of yes answers over applicable answers; NULL if no items applicable.
+        stakeholders_yes_count:
+          type: integer
+          format: int32
+          description: Number of Stakeholders items (0-14) answered yes.
+        stakeholders_applicable_count:
+          type: integer
+          format: int32
+          description: Number of Stakeholders items (0-14) answered yes or no.
+        stakeholders_percent:
+          type: [number, 'null']
+          format: double
+          description: Stakeholders section percentage of yes answers over applicable answers; NULL if no items applicable.
+        practices_yes_count:
+          type: integer
+          format: int32
+          description: Number of Practices items (0-18) answered yes.
+        practices_applicable_count:
+          type: integer
+          format: int32
+          description: Number of Practices items (0-18) answered yes or no.
+        practices_percent:
+          type: [number, 'null']
+          format: double
+          description: Practices section percentage of yes answers over applicable answers; NULL if no items applicable.
+        overall_percent:
+          type: [number, 'null']
+          format: double
+          description: Unweighted mean of the three section percentages; NULL when fewer than 30 items have been answered.
+        teams_band:
+          type: string
+          enum:
+            - high
+            - mid
+            - low
+            - unanswered
+            - ""
+          description: "Teams band derived from teams_percent: high (>=75), mid (50-74), low (<50), unanswered."
+        stakeholders_band:
+          type: string
+          enum:
+            - high
+            - mid
+            - low
+            - unanswered
+            - ""
+          description: Stakeholders band derived from stakeholders_percent.
+        practices_band:
+          type: string
+          enum:
+            - high
+            - mid
+            - low
+            - unanswered
+            - ""
+          description: Practices band derived from practices_percent.
+        maturity:
+          type: string
+          enum:
+            - optimising
+            - mature
+            - developing
+            - initial
+            - ad-hoc
+            - insufficient-data
+            - ""
+          description: "Composite maturity level: optimising, mature, developing, initial, ad-hoc, or insufficient-data."
+        top_action_1:
+          type: string
+          maxLength: 500
+          description: First prioritised action drawn from the weakest section.
+        top_action_2:
+          type: string
+          maxLength: 500
+          description: Second prioritised action drawn from the weakest section.
+        top_action_3:
+          type: string
+          maxLength: 500
+          description: Third prioritised action drawn from the weakest section.
+        coach_notes:
+          type: string
+          description: Free-text agile-coach notes accompanying the action plan.
+        signed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp of electronic sign-off.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp the engine last computed this result.
+      required:
+        - agile_checklist_id
+        - answered_count
+        - teams_yes_count
+        - teams_applicable_count
+        - stakeholders_yes_count
+        - stakeholders_applicable_count
+        - practices_yes_count
+        - practices_applicable_count
+        - teams_band
+        - stakeholders_band
+        - practices_band
+        - maturity
+        - top_action_1
+        - top_action_2
+        - top_action_3
+        - coach_notes
+        - graded_at
+    AgileChecklistGradePatch:
+      type: object
+      description: Partial merge-patch fields for a AgileChecklistGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        agile_checklist_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent checklist (unique, 1:1).
+        answered_count:
+          type: integer
+          format: int32
+          description: Total number of items (0-57) that received an answer of yes / no / not-applicable.
+        teams_yes_count:
+          type: integer
+          format: int32
+          description: Number of Teams items (0-25) answered yes.
+        teams_applicable_count:
+          type: integer
+          format: int32
+          description: Number of Teams items (0-25) answered yes or no (excludes not-applicable and unanswered).
+        teams_percent:
+          type: [number, 'null']
+          format: double
+          description: Teams section percentage of yes answers over applicable answers; NULL if no items applicable.
+        stakeholders_yes_count:
+          type: integer
+          format: int32
+          description: Number of Stakeholders items (0-14) answered yes.
+        stakeholders_applicable_count:
+          type: integer
+          format: int32
+          description: Number of Stakeholders items (0-14) answered yes or no.
+        stakeholders_percent:
+          type: [number, 'null']
+          format: double
+          description: Stakeholders section percentage of yes answers over applicable answers; NULL if no items applicable.
+        practices_yes_count:
+          type: integer
+          format: int32
+          description: Number of Practices items (0-18) answered yes.
+        practices_applicable_count:
+          type: integer
+          format: int32
+          description: Number of Practices items (0-18) answered yes or no.
+        practices_percent:
+          type: [number, 'null']
+          format: double
+          description: Practices section percentage of yes answers over applicable answers; NULL if no items applicable.
+        overall_percent:
+          type: [number, 'null']
+          format: double
+          description: Unweighted mean of the three section percentages; NULL when fewer than 30 items have been answered.
+        teams_band:
+          type: string
+          enum:
+            - high
+            - mid
+            - low
+            - unanswered
+            - ""
+          description: "Teams band derived from teams_percent: high (>=75), mid (50-74), low (<50), unanswered."
+        stakeholders_band:
+          type: string
+          enum:
+            - high
+            - mid
+            - low
+            - unanswered
+            - ""
+          description: Stakeholders band derived from stakeholders_percent.
+        practices_band:
+          type: string
+          enum:
+            - high
+            - mid
+            - low
+            - unanswered
+            - ""
+          description: Practices band derived from practices_percent.
+        maturity:
+          type: string
+          enum:
+            - optimising
+            - mature
+            - developing
+            - initial
+            - ad-hoc
+            - insufficient-data
+            - ""
+          description: "Composite maturity level: optimising, mature, developing, initial, ad-hoc, or insufficient-data."
+        top_action_1:
+          type: string
+          maxLength: 500
+          description: First prioritised action drawn from the weakest section.
+        top_action_2:
+          type: string
+          maxLength: 500
+          description: Second prioritised action drawn from the weakest section.
+        top_action_3:
+          type: string
+          maxLength: 500
+          description: Third prioritised action drawn from the weakest section.
+        coach_notes:
+          type: string
+          description: Free-text agile-coach notes accompanying the action plan.
+        signed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp of electronic sign-off.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp the engine last computed this result.

@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ChronicKidneyDiseaseReviewGradeFlag'
+              $ref: '#/components/schemas/ChronicKidneyDiseaseReviewGradeFlagCreate'
       responses:
         '200':
           description: The newly created ChronicKidneyDiseaseReviewGradeFlag
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ChronicKidneyDiseaseReviewGradeFlag'
+              $ref: '#/components/schemas/ChronicKidneyDiseaseReviewGradeFlagPatch'
       responses:
         '200':
           description: The updated ChronicKidneyDiseaseReviewGradeFlag
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ChronicKidneyDiseaseReviewGradeFlag'
+              $ref: '#/components/schemas/ChronicKidneyDiseaseReviewGradeFlagCreate'
       responses:
         '200':
           description: The updated ChronicKidneyDiseaseReviewGradeFlag
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ChronicKidneyDiseaseReviewGradeRule'
+              $ref: '#/components/schemas/ChronicKidneyDiseaseReviewGradeRuleCreate'
       responses:
         '200':
           description: The newly created ChronicKidneyDiseaseReviewGradeRule
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ChronicKidneyDiseaseReviewGradeRule'
+              $ref: '#/components/schemas/ChronicKidneyDiseaseReviewGradeRulePatch'
       responses:
         '200':
           description: The updated ChronicKidneyDiseaseReviewGradeRule
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ChronicKidneyDiseaseReviewGradeRule'
+              $ref: '#/components/schemas/ChronicKidneyDiseaseReviewGradeRuleCreate'
       responses:
         '200':
           description: The updated ChronicKidneyDiseaseReviewGradeRule
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ChronicKidneyDiseaseReviewGrade'
+              $ref: '#/components/schemas/ChronicKidneyDiseaseReviewGradeCreate'
       responses:
         '200':
           description: The newly created ChronicKidneyDiseaseReviewGrade
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ChronicKidneyDiseaseReviewGrade'
+              $ref: '#/components/schemas/ChronicKidneyDiseaseReviewGradePatch'
       responses:
         '200':
           description: The updated ChronicKidneyDiseaseReviewGrade
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ChronicKidneyDiseaseReviewGrade'
+              $ref: '#/components/schemas/ChronicKidneyDiseaseReviewGradeCreate'
       responses:
         '200':
           description: The updated ChronicKidneyDiseaseReviewGrade
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ChronicKidneyDiseaseReview'
+              $ref: '#/components/schemas/ChronicKidneyDiseaseReviewCreate'
       responses:
         '200':
           description: The newly created ChronicKidneyDiseaseReview
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ChronicKidneyDiseaseReview'
+              $ref: '#/components/schemas/ChronicKidneyDiseaseReviewPatch'
       responses:
         '200':
           description: The updated ChronicKidneyDiseaseReview
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ChronicKidneyDiseaseReview'
+              $ref: '#/components/schemas/ChronicKidneyDiseaseReviewCreate'
       responses:
         '200':
           description: The updated ChronicKidneyDiseaseReview
@@ -1113,7 +1113,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -1197,7 +1197,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -1244,7 +1244,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -1875,6 +1875,285 @@ components:
         the prior eGFR for the decline check, blood pressure, a structured medication review, and the
         core CKD bloods. The derived G-stage, albuminuria stage, KDIGO risk zone, completeness grade,
         fired rules, and flags live in child tables.'
+    ChronicKidneyDiseaseReviewCreate:
+      type: object
+      description: Writable fields to create or replace a ChronicKidneyDiseaseReview (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient this review documents (restrict delete).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the reviewing clinician (restrict delete); optional.
+        clinicianName:
+          type: string
+          maxLength: 200
+          description: Name of the reviewing clinician as recorded on the review.
+        clinicianRole:
+          type: string
+          enum:
+          - gp
+          - nurse
+          - pharmacist
+          - nephrology
+          - other
+          - ''
+          description: 'Reviewing clinician role: gp, nurse, pharmacist, nephrology, or other.'
+        reviewedAt:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the CKD review was conducted.
+        careSetting:
+          type: string
+          enum:
+          - general-practice
+          - long-term-conditions-clinic
+          - community-nephrology
+          - other
+          - ''
+          description: 'Care setting of the review: general-practice, long-term-conditions-clinic, community-nephrology,
+            or other.'
+        reviewType:
+          type: string
+          enum:
+          - annual
+          - interval
+          - post-referral
+          - ''
+          description: 'Review type: annual, interval, or post-referral.'
+        patientIdentifier:
+          type: string
+          maxLength: 100
+          description: NHS number or local patient identifier as recorded on the review.
+        ageBand:
+          type: string
+          enum:
+          - 18-39
+          - 40-59
+          - 60-79
+          - '>=80'
+          - ''
+          description: 'Adult age band: 18-39, 40-59, 60-79, or >=80.'
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Patient sex: female, male, intersex, or unknown.'
+        diabetesStatus:
+          type: string
+          enum:
+          - none
+          - type1
+          - type2
+          - ''
+          description: 'Diabetes status: none, type1, or type2. It does not change the blood-pressure
+            target.'
+        primaryCause:
+          type: string
+          enum:
+          - diabetic
+          - hypertensive
+          - glomerular
+          - polycystic
+          - obstructive
+          - unknown
+          - other
+          - ''
+          description: 'Primary cause of CKD: diabetic, hypertensive, glomerular, polycystic, obstructive,
+            unknown, or other.'
+        monthsSinceDiagnosis:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Duration of known CKD in months.
+        egfr:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Current estimated glomerular filtration rate in mL/min/1.73m^2; maps to the G-stage.
+        egfrSampleDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of the current eGFR sample.
+        previousEgfr:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Prior estimated glomerular filtration rate in mL/min/1.73m^2, used for the rapid-decline
+            check.
+        previousEgfrDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of the prior eGFR sample.
+        acr:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Urine albumin:creatinine ratio in mg/mmol; maps to the albuminuria stage.
+        acrSampleDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of the urine ACR sample.
+        acrMeasured:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the urine ACR was measured at this review (yes/no).
+        systolicBloodPressure:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Systolic blood pressure in mmHg.
+        diastolicBloodPressure:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Diastolic blood pressure in mmHg.
+        aceiOrArbPrescribed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - contraindicated
+          - ''
+          description: 'ACE inhibitor or ARB (RAAS blockade) status: yes, no, or contraindicated.'
+        sglt2iPrescribed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - not-indicated
+          - ''
+          description: 'SGLT2 inhibitor status: yes, no, or not-indicated.'
+        statinPrescribed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - declined
+          - ''
+          description: 'Statin (cardiovascular risk) status: yes, no, or declined.'
+        nephrotoxicDrugPresent:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a nephrotoxic drug (e.g. NSAID, certain antibiotics) is present (yes/no).
+        nephrotoxicDoseAdjusted:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - not-applicable
+          - ''
+          description: 'Whether any nephrotoxic drug was dose-adjusted or held: yes, no, or not-applicable.'
+        medicationReviewCompleted:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a structured medication review was documented (yes/no).
+        hba1c:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: HbA1c in mmol/mol (glycaemic control).
+        potassium:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Serum potassium in mmol/L (hyperkalaemia check).
+        bicarbonate:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Serum bicarbonate in mmol/L (acidosis check).
+        calcium:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Serum calcium in mmol/L (CKD-MBD).
+        phosphate:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Serum phosphate in mmol/L (CKD-MBD).
+        pth:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Parathyroid hormone in pmol/L (CKD-MBD).
+        haemoglobin:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Haemoglobin in g/L (anaemia of CKD check).
+        referralDecision:
+          type: string
+          enum:
+          - none
+          - monitor
+          - refer-nephrology
+          - already-under-nephrology
+          - ''
+          description: 'Referral decision: none, monitor, refer-nephrology, or already-under-nephrology.'
+        clinicalNote:
+          type: string
+          description: Optional free-text clinical note or narrative shown in the summary.
+      required:
+      - patientId
+      - clinicianName
+      - clinicianRole
+      - careSetting
+      - reviewType
+      - patientIdentifier
+      - ageBand
+      - sex
+      - diabetesStatus
+      - primaryCause
+      - acrMeasured
+      - aceiOrArbPrescribed
+      - sglt2iPrescribed
+      - statinPrescribed
+      - nephrotoxicDrugPresent
+      - nephrotoxicDoseAdjusted
+      - medicationReviewCompleted
+      - referralDecision
+      - clinicalNote
     ChronicKidneyDiseaseReviewGrade:
       type: object
       properties:
@@ -1981,6 +2260,97 @@ components:
       description: 'Computed KDIGO classification and completeness grading result for a CKD annual review:
         G-stage, albuminuria stage, KDIGO risk zone, review status, the selected blood-pressure target
         and whether it is met, and the completeness score. 1:1 with the parent review.'
+    ChronicKidneyDiseaseReviewGradeCreate:
+      type: object
+      description: Writable fields to create or replace a ChronicKidneyDiseaseReviewGrade (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        chronicKidneyDiseaseReviewId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent CKD review (unique, 1:1).
+        gfrCategory:
+          type:
+          - string
+          - 'null'
+          enum:
+          - G1
+          - G2
+          - G3a
+          - G3b
+          - G4
+          - G5
+          - ''
+          - null
+          description: 'KDIGO G-stage from the current eGFR: G1, G2, G3a, G3b, G4, or G5 (null when eGFR
+            missing).'
+        albuminuriaCategory:
+          type:
+          - string
+          - 'null'
+          enum:
+          - A1
+          - A2
+          - A3
+          - ''
+          - null
+          description: 'KDIGO albuminuria stage from the urine ACR: A1, A2, or A3 (null when ACR missing).'
+        kdigoRiskZone:
+          type:
+          - string
+          - 'null'
+          enum:
+          - low
+          - moderate
+          - high
+          - very-high
+          - ''
+          - null
+          description: 'KDIGO risk zone from the G-stage x albuminuria-stage heat-map: low, moderate,
+            high, or very-high (null when either stage missing).'
+        reviewStatus:
+          type: string
+          enum:
+          - complete
+          - partial
+          - incomplete
+          - ''
+          description: 'Review completeness: complete, partial, or incomplete.'
+        bloodPressureTargetSystolic:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Selected systolic blood-pressure target in mmHg (130 when ACR >= 70, else 140;
+            null until the ACR is recorded).
+        bloodPressureTargetDiastolic:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Selected diastolic blood-pressure target in mmHg (80 when ACR >= 70, else 90; null
+            until the ACR is recorded).
+        bloodPressureAtTarget:
+          type:
+          - boolean
+          - 'null'
+          description: Whether the recorded blood pressure is below the selected target (null when blood
+            pressure missing).
+        completenessScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Integer count of recorded review bundle items (eGFR, ACR, BP, medication review,
+            core bloods).
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+      required:
+      - chronicKidneyDiseaseReviewId
+      - reviewStatus
+      - gradedAt
     ChronicKidneyDiseaseReviewGradeFlag:
       type: object
       properties:
@@ -2049,6 +2419,194 @@ components:
       - suggestedAction
       description: Flags that fire independently of the risk zone and completeness status, with priority
         and a suggested action for the clinician or governance team.
+    ChronicKidneyDiseaseReviewGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a ChronicKidneyDiseaseReviewGradeFlag (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        chronicKidneyDiseaseReviewGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-VERY-HIGH-RISK-REFERRAL-001).
+        category:
+          type: string
+          enum:
+          - very-high-risk-referral
+          - egfr-referral
+          - acr-referral
+          - rapid-decline
+          - hyperkalaemia
+          - anaemia
+          - uncontrolled-bp
+          - nephrotoxic-drug
+          - missing-acr
+          - incomplete
+          - other
+          - ''
+          description: 'Flag category: very-high-risk-referral, egfr-referral, acr-referral, rapid-decline,
+            hyperkalaemia, anaemia, uncontrolled-bp, nephrotoxic-drug, missing-acr, incomplete, or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical or governance action (e.g. "refer to nephrology", "recheck potassium
+            and review RAAS blockade").
+      required:
+      - chronicKidneyDiseaseReviewGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    ChronicKidneyDiseaseReviewGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a ChronicKidneyDiseaseReviewGradeFlag (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        chronicKidneyDiseaseReviewGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-VERY-HIGH-RISK-REFERRAL-001).
+        category:
+          type: string
+          enum:
+          - very-high-risk-referral
+          - egfr-referral
+          - acr-referral
+          - rapid-decline
+          - hyperkalaemia
+          - anaemia
+          - uncontrolled-bp
+          - nephrotoxic-drug
+          - missing-acr
+          - incomplete
+          - other
+          - ''
+          description: 'Flag category: very-high-risk-referral, egfr-referral, acr-referral, rapid-decline,
+            hyperkalaemia, anaemia, uncontrolled-bp, nephrotoxic-drug, missing-acr, incomplete, or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical or governance action (e.g. "refer to nephrology", "recheck potassium
+            and review RAAS blockade").
+    ChronicKidneyDiseaseReviewGradePatch:
+      type: object
+      description: Partial merge-patch fields for a ChronicKidneyDiseaseReviewGrade (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        chronicKidneyDiseaseReviewId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent CKD review (unique, 1:1).
+        gfrCategory:
+          type:
+          - string
+          - 'null'
+          enum:
+          - G1
+          - G2
+          - G3a
+          - G3b
+          - G4
+          - G5
+          - ''
+          - null
+          description: 'KDIGO G-stage from the current eGFR: G1, G2, G3a, G3b, G4, or G5 (null when eGFR
+            missing).'
+        albuminuriaCategory:
+          type:
+          - string
+          - 'null'
+          enum:
+          - A1
+          - A2
+          - A3
+          - ''
+          - null
+          description: 'KDIGO albuminuria stage from the urine ACR: A1, A2, or A3 (null when ACR missing).'
+        kdigoRiskZone:
+          type:
+          - string
+          - 'null'
+          enum:
+          - low
+          - moderate
+          - high
+          - very-high
+          - ''
+          - null
+          description: 'KDIGO risk zone from the G-stage x albuminuria-stage heat-map: low, moderate,
+            high, or very-high (null when either stage missing).'
+        reviewStatus:
+          type: string
+          enum:
+          - complete
+          - partial
+          - incomplete
+          - ''
+          description: 'Review completeness: complete, partial, or incomplete.'
+        bloodPressureTargetSystolic:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Selected systolic blood-pressure target in mmHg (130 when ACR >= 70, else 140;
+            null until the ACR is recorded).
+        bloodPressureTargetDiastolic:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Selected diastolic blood-pressure target in mmHg (80 when ACR >= 70, else 90; null
+            until the ACR is recorded).
+        bloodPressureAtTarget:
+          type:
+          - boolean
+          - 'null'
+          description: Whether the recorded blood pressure is below the selected target (null when blood
+            pressure missing).
+        completenessScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Integer count of recorded review bundle items (eGFR, ACR, BP, medication review,
+            core bloods).
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
     ChronicKidneyDiseaseReviewGradeRule:
       type: object
       properties:
@@ -2101,6 +2659,335 @@ components:
       - description
       description: 'Audit trail of every classification or completeness rule that fired during grading:
         section, category, and description.'
+    ChronicKidneyDiseaseReviewGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a ChronicKidneyDiseaseReviewGradeRule (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        chronicKidneyDiseaseReviewGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-GFR-STAGE-G3B-01).
+        section:
+          type: string
+          enum:
+          - gfr-stage
+          - albuminuria-stage
+          - risk-zone
+          - bp-target
+          - completeness
+          - ''
+          description: 'Section the rule concerns: gfr-stage, albuminuria-stage, risk-zone, bp-target,
+            or completeness.'
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. staging, heat-map, target-selection, required-component).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - chronicKidneyDiseaseReviewGradeId
+      - ruleId
+      - section
+      - category
+      - description
+    ChronicKidneyDiseaseReviewGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a ChronicKidneyDiseaseReviewGradeRule (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        chronicKidneyDiseaseReviewGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-GFR-STAGE-G3B-01).
+        section:
+          type: string
+          enum:
+          - gfr-stage
+          - albuminuria-stage
+          - risk-zone
+          - bp-target
+          - completeness
+          - ''
+          description: 'Section the rule concerns: gfr-stage, albuminuria-stage, risk-zone, bp-target,
+            or completeness.'
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. staging, heat-map, target-selection, required-component).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    ChronicKidneyDiseaseReviewPatch:
+      type: object
+      description: Partial merge-patch fields for a ChronicKidneyDiseaseReview (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient this review documents (restrict delete).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the reviewing clinician (restrict delete); optional.
+        clinicianName:
+          type: string
+          maxLength: 200
+          description: Name of the reviewing clinician as recorded on the review.
+        clinicianRole:
+          type: string
+          enum:
+          - gp
+          - nurse
+          - pharmacist
+          - nephrology
+          - other
+          - ''
+          description: 'Reviewing clinician role: gp, nurse, pharmacist, nephrology, or other.'
+        reviewedAt:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the CKD review was conducted.
+        careSetting:
+          type: string
+          enum:
+          - general-practice
+          - long-term-conditions-clinic
+          - community-nephrology
+          - other
+          - ''
+          description: 'Care setting of the review: general-practice, long-term-conditions-clinic, community-nephrology,
+            or other.'
+        reviewType:
+          type: string
+          enum:
+          - annual
+          - interval
+          - post-referral
+          - ''
+          description: 'Review type: annual, interval, or post-referral.'
+        patientIdentifier:
+          type: string
+          maxLength: 100
+          description: NHS number or local patient identifier as recorded on the review.
+        ageBand:
+          type: string
+          enum:
+          - 18-39
+          - 40-59
+          - 60-79
+          - '>=80'
+          - ''
+          description: 'Adult age band: 18-39, 40-59, 60-79, or >=80.'
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Patient sex: female, male, intersex, or unknown.'
+        diabetesStatus:
+          type: string
+          enum:
+          - none
+          - type1
+          - type2
+          - ''
+          description: 'Diabetes status: none, type1, or type2. It does not change the blood-pressure
+            target.'
+        primaryCause:
+          type: string
+          enum:
+          - diabetic
+          - hypertensive
+          - glomerular
+          - polycystic
+          - obstructive
+          - unknown
+          - other
+          - ''
+          description: 'Primary cause of CKD: diabetic, hypertensive, glomerular, polycystic, obstructive,
+            unknown, or other.'
+        monthsSinceDiagnosis:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Duration of known CKD in months.
+        egfr:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Current estimated glomerular filtration rate in mL/min/1.73m^2; maps to the G-stage.
+        egfrSampleDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of the current eGFR sample.
+        previousEgfr:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Prior estimated glomerular filtration rate in mL/min/1.73m^2, used for the rapid-decline
+            check.
+        previousEgfrDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of the prior eGFR sample.
+        acr:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Urine albumin:creatinine ratio in mg/mmol; maps to the albuminuria stage.
+        acrSampleDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of the urine ACR sample.
+        acrMeasured:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the urine ACR was measured at this review (yes/no).
+        systolicBloodPressure:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Systolic blood pressure in mmHg.
+        diastolicBloodPressure:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Diastolic blood pressure in mmHg.
+        aceiOrArbPrescribed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - contraindicated
+          - ''
+          description: 'ACE inhibitor or ARB (RAAS blockade) status: yes, no, or contraindicated.'
+        sglt2iPrescribed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - not-indicated
+          - ''
+          description: 'SGLT2 inhibitor status: yes, no, or not-indicated.'
+        statinPrescribed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - declined
+          - ''
+          description: 'Statin (cardiovascular risk) status: yes, no, or declined.'
+        nephrotoxicDrugPresent:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a nephrotoxic drug (e.g. NSAID, certain antibiotics) is present (yes/no).
+        nephrotoxicDoseAdjusted:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - not-applicable
+          - ''
+          description: 'Whether any nephrotoxic drug was dose-adjusted or held: yes, no, or not-applicable.'
+        medicationReviewCompleted:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a structured medication review was documented (yes/no).
+        hba1c:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: HbA1c in mmol/mol (glycaemic control).
+        potassium:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Serum potassium in mmol/L (hyperkalaemia check).
+        bicarbonate:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Serum bicarbonate in mmol/L (acidosis check).
+        calcium:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Serum calcium in mmol/L (CKD-MBD).
+        phosphate:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Serum phosphate in mmol/L (CKD-MBD).
+        pth:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Parathyroid hormone in pmol/L (CKD-MBD).
+        haemoglobin:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Haemoglobin in g/L (anaemia of CKD check).
+        referralDecision:
+          type: string
+          enum:
+          - none
+          - monitor
+          - refer-nephrology
+          - already-under-nephrology
+          - ''
+          description: 'Referral decision: none, monitor, refer-nephrology, or already-under-nephrology.'
+        clinicalNote:
+          type: string
+          description: Optional free-text clinical note or narrative shown in the summary.
     Clinician:
       type: object
       properties:
@@ -2177,6 +3064,125 @@ components:
       - registrationNumber
       description: Clinician identifying information for the clinician who conducted the chronic kidney
         disease annual review.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Clinician full name as recorded in the rota.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - gp
+          - practice-nurse
+          - pharmacist
+          - nephrology
+          - other
+          - ''
+          description: 'Primary clinical role of the reviewer: gp, practice-nurse, pharmacist, nephrology,
+            or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Clinician full name as recorded in the rota.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - gp
+          - practice-nurse
+          - pharmacist
+          - nephrology
+          - other
+          - ''
+          description: 'Primary clinical role of the reviewer: gp, practice-nurse, pharmacist, nephrology,
+            or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
     Patient:
       type: object
       properties:
@@ -2276,6 +3282,173 @@ components:
       - sex
       - allergiesSummary
       description: Patient demographic information used by the chronic kidney disease annual-review record.
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
+      required:
+      - name
+      - birthDate
+      - sex
+      - allergiesSummary
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
     Problem:
       type: object
       description: RFC 9457 problem details

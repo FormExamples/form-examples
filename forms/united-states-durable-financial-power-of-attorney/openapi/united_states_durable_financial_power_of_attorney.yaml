@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedStatesDurableFinancialPowerOfAttorney"
+              $ref: "#/components/schemas/UnitedStatesDurableFinancialPowerOfAttorneyCreate"
       responses:
         "200":
           description: The newly created UnitedStatesDurableFinancialPowerOfAttorney
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedStatesDurableFinancialPowerOfAttorney"
+              $ref: "#/components/schemas/UnitedStatesDurableFinancialPowerOfAttorneyPatch"
       responses:
         "200":
           description: The updated UnitedStatesDurableFinancialPowerOfAttorney
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedStatesDurableFinancialPowerOfAttorney"
+              $ref: "#/components/schemas/UnitedStatesDurableFinancialPowerOfAttorneyCreate"
       responses:
         "200":
           description: The updated UnitedStatesDurableFinancialPowerOfAttorney
@@ -651,3 +651,645 @@ components:
         - bank_form_completed
         - form2848_status
       description: "Main United States durable financial power of attorney record: principal, durability and effectiveness, agent and successor, general grants and hot powers, execution plan, and acceptance plan. Classification, fired rules, and flags live in child tables."
+    UnitedStatesDurableFinancialPowerOfAttorneyCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedStatesDurableFinancialPowerOfAttorney (server-managed id, created_at, and updated_at omitted).
+      properties:
+        principal_id:
+          type: string
+          format: uuid
+          description: Foreign key to the principal who signs the instrument (restrict delete).
+        agent_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the primary agent (restrict delete); optional.
+        principal_name:
+          type: string
+          description: Full legal name of the principal as written in the instrument.
+        date_of_birth:
+          type: [string, 'null']
+          format: date
+          description: Date of birth of the principal.
+        state:
+          type: string
+          maxLength: 2
+          description: Governing state as the two-letter United States postal code; empty when unanswered.
+        principal_address:
+          type: string
+          description: Principal address.
+        capacity_confirmed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the principal has capacity to sign and understands the document (yes/no).
+        durable_statement:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the instrument is durable: its authority survives the principal incapacity (yes/no)."
+        effectiveness:
+          type: string
+          enum:
+            - immediate
+            - springing
+            - ""
+          description: "When the power takes effect: immediate on signing, or springing on a later event."
+        springing_trigger:
+          type: string
+          enum:
+            - physician-certification
+            - named-person-declaration
+            - court-determination
+            - ""
+          description: "Who determines the springing event: physician-certification, named-person-declaration, or court-determination."
+        statutory_notice_included:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the mandatory statutory notice text for the governing state is included (yes/no).
+        agent_name:
+          type: string
+          description: Full name of the primary agent.
+        agent_relationship:
+          type: string
+          enum:
+            - spouse
+            - child
+            - other-family
+            - friend
+            - professional
+            - financial-institution
+            - ""
+          description: Relationship of the agent to the principal.
+        agent_is_adult:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the agent is an adult individual (18 or older) or a qualifying institution (yes/no).
+        agent_signed_acknowledgment:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the agent has signed the acknowledgment of duties required by some states (yes/no).
+        successor_agent_name:
+          type: string
+          description: Full name of the successor agent, if any.
+        co_agents_mode:
+          type: string
+          enum:
+            - sole
+            - jointly
+            - independently
+            - ""
+          description: "How multiple agents act: sole, jointly, or independently."
+        compensation:
+          type: string
+          enum:
+            - none
+            - reasonable
+            - fixed
+            - ""
+          description: "Agent compensation: none, reasonable, or fixed."
+        compensation_amount:
+          type: [number, 'null']
+          format: double
+          description: Fixed annual compensation in US dollars, when compensation is fixed.
+        grant_banking:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: General authority granted over banking and financial institutions (yes/no).
+        grant_real_estate:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: General authority granted over real estate (yes/no).
+        grant_investments:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: General authority granted over stocks, bonds, and investments (yes/no).
+        grant_business:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: General authority granted over business operations (yes/no).
+        grant_insurance:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: General authority granted over insurance and annuities (yes/no).
+        grant_tax_matters:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: General authority granted over tax matters (yes/no).
+        grant_benefits:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: General authority granted over government and public benefits (yes/no).
+        grant_retirement:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: General authority granted over retirement plans (yes/no).
+        grant_claims:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: General authority granted over claims and litigation (yes/no).
+        grant_personal_property:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: General authority granted over personal property (yes/no).
+        hot_create_trust:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Express grant of the hot power to create, amend, revoke, or terminate a trust (yes/no).
+        hot_gift:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Express grant of the hot power to make gifts (yes/no).
+        hot_survivorship:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Express grant of the hot power to create or change rights of survivorship (yes/no).
+        hot_beneficiary:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Express grant of the hot power to create or change a beneficiary designation (yes/no).
+        hot_delegate:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Express grant of the hot power to delegate the agent authority (yes/no).
+        hot_annuity_waiver:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Express grant of the hot power to waive the principal right to a joint and survivor annuity benefit (yes/no).
+        hot_disclaim:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Express grant of the hot power to disclaim property (yes/no).
+        hot_powers_initialed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the principal initials beside each hot power, required in Florida (yes/no).
+        gift_limit_type:
+          type: string
+          enum:
+            - annual-exclusion
+            - fixed-amount
+            - unlimited
+            - none
+            - ""
+          description: "Gift limit: annual-exclusion, fixed-amount, unlimited, or none."
+        gift_limit_amount:
+          type: [number, 'null']
+          format: double
+          description: Fixed per-year gift limit in US dollars, when the limit is a fixed amount.
+        self_gifting_allowed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the agent may make gifts to the agent (yes/no).
+        notary_arranged:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether a notary acknowledgment is arranged for the principal signature (yes/no).
+        witness_count:
+          type: [integer, 'null']
+          format: int32
+          description: Number of witnesses arranged, not counting the notary.
+        witness_is_agent:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether any witness is an agent or successor agent (yes/no).
+        used_for_real_estate:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the instrument will be recorded for a real-estate transaction (yes/no).
+        bank_form_completed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - not-needed
+            - ""
+          description: "Whether the financial institution own POA form is completed: yes, no, or not-needed."
+        form2848_status:
+          type: string
+          enum:
+            - filed
+            - not-filed
+            - not-needed
+            - ""
+          description: "Status of IRS Form 2848 for tax representation: filed, not-filed, or not-needed."
+      required:
+        - principal_id
+        - principal_name
+        - state
+        - principal_address
+        - capacity_confirmed
+        - durable_statement
+        - effectiveness
+        - springing_trigger
+        - statutory_notice_included
+        - agent_name
+        - agent_relationship
+        - agent_is_adult
+        - agent_signed_acknowledgment
+        - successor_agent_name
+        - co_agents_mode
+        - compensation
+        - grant_banking
+        - grant_real_estate
+        - grant_investments
+        - grant_business
+        - grant_insurance
+        - grant_tax_matters
+        - grant_benefits
+        - grant_retirement
+        - grant_claims
+        - grant_personal_property
+        - hot_create_trust
+        - hot_gift
+        - hot_survivorship
+        - hot_beneficiary
+        - hot_delegate
+        - hot_annuity_waiver
+        - hot_disclaim
+        - hot_powers_initialed
+        - gift_limit_type
+        - self_gifting_allowed
+        - notary_arranged
+        - witness_is_agent
+        - used_for_real_estate
+        - bank_form_completed
+        - form2848_status
+    UnitedStatesDurableFinancialPowerOfAttorneyPatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedStatesDurableFinancialPowerOfAttorney (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        principal_id:
+          type: string
+          format: uuid
+          description: Foreign key to the principal who signs the instrument (restrict delete).
+        agent_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the primary agent (restrict delete); optional.
+        principal_name:
+          type: string
+          description: Full legal name of the principal as written in the instrument.
+        date_of_birth:
+          type: [string, 'null']
+          format: date
+          description: Date of birth of the principal.
+        state:
+          type: string
+          maxLength: 2
+          description: Governing state as the two-letter United States postal code; empty when unanswered.
+        principal_address:
+          type: string
+          description: Principal address.
+        capacity_confirmed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the principal has capacity to sign and understands the document (yes/no).
+        durable_statement:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the instrument is durable: its authority survives the principal incapacity (yes/no)."
+        effectiveness:
+          type: string
+          enum:
+            - immediate
+            - springing
+            - ""
+          description: "When the power takes effect: immediate on signing, or springing on a later event."
+        springing_trigger:
+          type: string
+          enum:
+            - physician-certification
+            - named-person-declaration
+            - court-determination
+            - ""
+          description: "Who determines the springing event: physician-certification, named-person-declaration, or court-determination."
+        statutory_notice_included:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the mandatory statutory notice text for the governing state is included (yes/no).
+        agent_name:
+          type: string
+          description: Full name of the primary agent.
+        agent_relationship:
+          type: string
+          enum:
+            - spouse
+            - child
+            - other-family
+            - friend
+            - professional
+            - financial-institution
+            - ""
+          description: Relationship of the agent to the principal.
+        agent_is_adult:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the agent is an adult individual (18 or older) or a qualifying institution (yes/no).
+        agent_signed_acknowledgment:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the agent has signed the acknowledgment of duties required by some states (yes/no).
+        successor_agent_name:
+          type: string
+          description: Full name of the successor agent, if any.
+        co_agents_mode:
+          type: string
+          enum:
+            - sole
+            - jointly
+            - independently
+            - ""
+          description: "How multiple agents act: sole, jointly, or independently."
+        compensation:
+          type: string
+          enum:
+            - none
+            - reasonable
+            - fixed
+            - ""
+          description: "Agent compensation: none, reasonable, or fixed."
+        compensation_amount:
+          type: [number, 'null']
+          format: double
+          description: Fixed annual compensation in US dollars, when compensation is fixed.
+        grant_banking:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: General authority granted over banking and financial institutions (yes/no).
+        grant_real_estate:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: General authority granted over real estate (yes/no).
+        grant_investments:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: General authority granted over stocks, bonds, and investments (yes/no).
+        grant_business:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: General authority granted over business operations (yes/no).
+        grant_insurance:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: General authority granted over insurance and annuities (yes/no).
+        grant_tax_matters:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: General authority granted over tax matters (yes/no).
+        grant_benefits:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: General authority granted over government and public benefits (yes/no).
+        grant_retirement:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: General authority granted over retirement plans (yes/no).
+        grant_claims:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: General authority granted over claims and litigation (yes/no).
+        grant_personal_property:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: General authority granted over personal property (yes/no).
+        hot_create_trust:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Express grant of the hot power to create, amend, revoke, or terminate a trust (yes/no).
+        hot_gift:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Express grant of the hot power to make gifts (yes/no).
+        hot_survivorship:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Express grant of the hot power to create or change rights of survivorship (yes/no).
+        hot_beneficiary:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Express grant of the hot power to create or change a beneficiary designation (yes/no).
+        hot_delegate:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Express grant of the hot power to delegate the agent authority (yes/no).
+        hot_annuity_waiver:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Express grant of the hot power to waive the principal right to a joint and survivor annuity benefit (yes/no).
+        hot_disclaim:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Express grant of the hot power to disclaim property (yes/no).
+        hot_powers_initialed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the principal initials beside each hot power, required in Florida (yes/no).
+        gift_limit_type:
+          type: string
+          enum:
+            - annual-exclusion
+            - fixed-amount
+            - unlimited
+            - none
+            - ""
+          description: "Gift limit: annual-exclusion, fixed-amount, unlimited, or none."
+        gift_limit_amount:
+          type: [number, 'null']
+          format: double
+          description: Fixed per-year gift limit in US dollars, when the limit is a fixed amount.
+        self_gifting_allowed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the agent may make gifts to the agent (yes/no).
+        notary_arranged:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether a notary acknowledgment is arranged for the principal signature (yes/no).
+        witness_count:
+          type: [integer, 'null']
+          format: int32
+          description: Number of witnesses arranged, not counting the notary.
+        witness_is_agent:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether any witness is an agent or successor agent (yes/no).
+        used_for_real_estate:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the instrument will be recorded for a real-estate transaction (yes/no).
+        bank_form_completed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - not-needed
+            - ""
+          description: "Whether the financial institution own POA form is completed: yes, no, or not-needed."
+        form2848_status:
+          type: string
+          enum:
+            - filed
+            - not-filed
+            - not-needed
+            - ""
+          description: "Status of IRS Form 2848 for tax representation: filed, not-filed, or not-needed."

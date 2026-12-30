@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicalCertificateOfCauseOfDeathGradeFlag"
+              $ref: "#/components/schemas/MedicalCertificateOfCauseOfDeathGradeFlagCreate"
       responses:
         "200":
           description: The newly created MedicalCertificateOfCauseOfDeathGradeFlag
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicalCertificateOfCauseOfDeathGradeFlag"
+              $ref: "#/components/schemas/MedicalCertificateOfCauseOfDeathGradeFlagPatch"
       responses:
         "200":
           description: The updated MedicalCertificateOfCauseOfDeathGradeFlag
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicalCertificateOfCauseOfDeathGradeFlag"
+              $ref: "#/components/schemas/MedicalCertificateOfCauseOfDeathGradeFlagCreate"
       responses:
         "200":
           description: The updated MedicalCertificateOfCauseOfDeathGradeFlag
@@ -365,3 +365,108 @@ components:
         - description
         - suggested_action
       description: Flagged issues that fire independently of the validity class, with priority and a suggested action for the certifying doctor, coroner, or medical examiner.
+    MedicalCertificateOfCauseOfDeathGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a MedicalCertificateOfCauseOfDeathGradeFlag (server-managed id, created_at, and updated_at omitted).
+      properties:
+        medical_certificate_of_cause_of_death_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flag_id:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-CORONER-REFERRAL-REQUIRED-001).
+        category:
+          type: string
+          enum:
+            - coroner-referral-required
+            - unacceptable-sole-cause
+            - missing-part-i
+            - illogical-sequence
+            - medical-examiner-scrutiny
+            - missing-interval
+            - incomplete-certifier
+            - certifier-not-attending
+            - trauma-in-cause
+            - prohibited-abbreviation
+            - insufficient-specificity
+            - implanted-device-present
+            - implanted-device-not-recorded
+            - ethnicity-not-recorded
+            - pregnancy-status-not-recorded
+            - other
+            - ""
+          description: "Flag category: coroner-referral-required, unacceptable-sole-cause, missing-part-i, illogical-sequence, medical-examiner-scrutiny, missing-interval, incomplete-certifier, certifier-not-attending, trauma-in-cause, prohibited-abbreviation, insufficient-specificity, implanted-device-present, implanted-device-not-recorded, ethnicity-not-recorded, pregnancy-status-not-recorded, or other."
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Priority: low, medium, high."
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: "Suggested clinical or statutory action (e.g. \"refer to the coroner before issuing the MCCD\", \"state the underlying disease, not the mode of death\")."
+      required:
+        - medical_certificate_of_cause_of_death_grade_id
+        - flag_id
+        - category
+        - priority
+        - description
+        - suggested_action
+    MedicalCertificateOfCauseOfDeathGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a MedicalCertificateOfCauseOfDeathGradeFlag (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        medical_certificate_of_cause_of_death_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flag_id:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-CORONER-REFERRAL-REQUIRED-001).
+        category:
+          type: string
+          enum:
+            - coroner-referral-required
+            - unacceptable-sole-cause
+            - missing-part-i
+            - illogical-sequence
+            - medical-examiner-scrutiny
+            - missing-interval
+            - incomplete-certifier
+            - certifier-not-attending
+            - trauma-in-cause
+            - prohibited-abbreviation
+            - insufficient-specificity
+            - implanted-device-present
+            - implanted-device-not-recorded
+            - ethnicity-not-recorded
+            - pregnancy-status-not-recorded
+            - other
+            - ""
+          description: "Flag category: coroner-referral-required, unacceptable-sole-cause, missing-part-i, illogical-sequence, medical-examiner-scrutiny, missing-interval, incomplete-certifier, certifier-not-attending, trauma-in-cause, prohibited-abbreviation, insufficient-specificity, implanted-device-present, implanted-device-not-recorded, ethnicity-not-recorded, pregnancy-status-not-recorded, or other."
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Priority: low, medium, high."
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: "Suggested clinical or statutory action (e.g. \"refer to the coroner before issuing the MCCD\", \"state the underlying disease, not the mode of death\")."

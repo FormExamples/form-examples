@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/LpaPreference"
+              $ref: "#/components/schemas/LpaPreferenceCreate"
       responses:
         "200":
           description: The newly created LpaPreference
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/LpaPreference"
+              $ref: "#/components/schemas/LpaPreferencePatch"
       responses:
         "200":
           description: The updated LpaPreference
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/LpaPreference"
+              $ref: "#/components/schemas/LpaPreferenceCreate"
       responses:
         "200":
           description: The updated LpaPreference
@@ -342,3 +342,64 @@ components:
         - category
         - statement
       description: Non-binding preference statement guiding the attorneys. LP1H s.7 (preferences).
+    LpaPreferenceCreate:
+      type: object
+      description: Writable fields to create or replace a LpaPreference (server-managed id, created_at, and updated_at omitted).
+      properties:
+        lpa_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent LPA.
+        order_position:
+          type: integer
+          format: int32
+          description: Order in which the preference appears in the LP1H s.7 block.
+        category:
+          type: string
+          enum:
+            - residence
+            - contact-with-others
+            - religion-and-belief
+            - food-and-drink
+            - end-of-life-care
+            - daily-routine
+            - medical-treatment
+            - other
+            - ""
+          description: Topical category for the preference; informational only, not statutory.
+        statement:
+          type: string
+          description: The preference statement itself.
+      required:
+        - lpa_id
+        - order_position
+        - category
+        - statement
+    LpaPreferencePatch:
+      type: object
+      description: Partial merge-patch fields for a LpaPreference (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        lpa_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent LPA.
+        order_position:
+          type: integer
+          format: int32
+          description: Order in which the preference appears in the LP1H s.7 block.
+        category:
+          type: string
+          enum:
+            - residence
+            - contact-with-others
+            - religion-and-belief
+            - food-and-drink
+            - end-of-life-care
+            - daily-routine
+            - medical-treatment
+            - other
+            - ""
+          description: Topical category for the preference; informational only, not statutory.
+        statement:
+          type: string
+          description: The preference statement itself.

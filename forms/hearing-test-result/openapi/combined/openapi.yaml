@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HearingTestResultGradeFlag'
+              $ref: '#/components/schemas/HearingTestResultGradeFlagCreate'
       responses:
         '200':
           description: The newly created HearingTestResultGradeFlag
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HearingTestResultGradeFlag'
+              $ref: '#/components/schemas/HearingTestResultGradeFlagPatch'
       responses:
         '200':
           description: The updated HearingTestResultGradeFlag
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HearingTestResultGradeFlag'
+              $ref: '#/components/schemas/HearingTestResultGradeFlagCreate'
       responses:
         '200':
           description: The updated HearingTestResultGradeFlag
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HearingTestResultGradeRule'
+              $ref: '#/components/schemas/HearingTestResultGradeRuleCreate'
       responses:
         '200':
           description: The newly created HearingTestResultGradeRule
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HearingTestResultGradeRule'
+              $ref: '#/components/schemas/HearingTestResultGradeRulePatch'
       responses:
         '200':
           description: The updated HearingTestResultGradeRule
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HearingTestResultGradeRule'
+              $ref: '#/components/schemas/HearingTestResultGradeRuleCreate'
       responses:
         '200':
           description: The updated HearingTestResultGradeRule
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HearingTestResultGrade'
+              $ref: '#/components/schemas/HearingTestResultGradeCreate'
       responses:
         '200':
           description: The newly created HearingTestResultGrade
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HearingTestResultGrade'
+              $ref: '#/components/schemas/HearingTestResultGradePatch'
       responses:
         '200':
           description: The updated HearingTestResultGrade
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HearingTestResultGrade'
+              $ref: '#/components/schemas/HearingTestResultGradeCreate'
       responses:
         '200':
           description: The updated HearingTestResultGrade
@@ -1113,7 +1113,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HearingTestResult'
+              $ref: '#/components/schemas/HearingTestResultCreate'
       responses:
         '200':
           description: The newly created HearingTestResult
@@ -1197,7 +1197,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HearingTestResult'
+              $ref: '#/components/schemas/HearingTestResultPatch'
       responses:
         '200':
           description: The updated HearingTestResult
@@ -1244,7 +1244,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HearingTestResult'
+              $ref: '#/components/schemas/HearingTestResultCreate'
       responses:
         '200':
           description: The updated HearingTestResult
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -1660,6 +1660,135 @@ components:
       - registrationNumber
       description: Reporting clinician (audiologist, ENT surgeon, or hearing therapist) who authors and
         signs the hearing test result report.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - audiologist
+          - ent-surgeon
+          - hearing-therapist
+          - other
+          - ''
+          description: 'Reporting clinician role: audiologist, ent-surgeon, hearing-therapist, other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - HCPC
+          - RCCP
+          - AHCS
+          - other
+          - ''
+          description: 'Clinician registration body: GMC, HCPC, RCCP, AHCS, other.'
+        registrationNumber:
+          type: string
+          description: Clinician registration number.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - audiologist
+          - ent-surgeon
+          - hearing-therapist
+          - other
+          - ''
+          description: 'Reporting clinician role: audiologist, ent-surgeon, hearing-therapist, other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - HCPC
+          - RCCP
+          - AHCS
+          - other
+          - ''
+          description: 'Clinician registration body: GMC, HCPC, RCCP, AHCS, other.'
+        registrationNumber:
+          type: string
+          description: Clinician registration number.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
     HearingTestResult:
       type: object
       properties:
@@ -1885,6 +2014,214 @@ components:
         tympanometry types, the narrative and structured findings, the impression, recommended follow-up,
         and critical-result communication. This is the source-of-truth record that the four-axis interpretation
         grade is computed from.
+    HearingTestResultCreate:
+      type: object
+      description: Writable fields to create or replace a HearingTestResult (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinicianId:
+          type: string
+          format: uuid
+          description: Foreign key to the reporting clinician (audiologist / ENT surgeon / hearing therapist).
+        originatingRequestReference:
+          type: string
+          maxLength: 255
+          description: Free-text reference linking this report back to the originating hearing test request
+            (referral).
+        reportStatus:
+          type: string
+          enum:
+          - preliminary
+          - final
+          - amended
+          - cancelled
+          - ''
+          description: 'Report lifecycle status: preliminary, final, amended, cancelled.'
+        performedDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the hearing test was performed.
+        reportedDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the report was authored / signed.
+        testType:
+          type: string
+          enum:
+          - pure-tone-audiometry
+          - tympanometry
+          - speech-audiometry
+          - otoacoustic-emissions
+          - auditory-brainstem-response
+          - newborn-hearing-screen
+          - other
+          - ''
+          description: 'Performed audiology test type: pure-tone-audiometry, tympanometry, speech-audiometry,
+            otoacoustic-emissions, auditory-brainstem-response, newborn-hearing-screen, other.'
+        testReliability:
+          type: string
+          enum:
+          - good
+          - fair
+          - poor
+          - ''
+          description: 'Reliability / validity of the test result: good, fair, poor (e.g. patient cooperation,
+            masking, test conditions).'
+        clinicalHistory:
+          type: string
+          maxLength: 1000
+          description: Clinical history and the question the test was performed to answer.
+        pureToneAverageRightDb:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: 'Right-ear pure-tone average (PTA) in dB HL (BSA: mean of thresholds across the
+            standard frequencies; no-response frequencies counted at 130 dB HL).'
+        pureToneAverageLeftDb:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: 'Left-ear pure-tone average (PTA) in dB HL (BSA: mean of thresholds across the
+            standard frequencies; no-response frequencies counted at 130 dB HL).'
+        hearingLossTypeRight:
+          type: string
+          enum:
+          - none
+          - conductive
+          - sensorineural
+          - mixed
+          - ''
+          description: 'Right-ear hearing-loss type: none, conductive, sensorineural, mixed.'
+        hearingLossTypeLeft:
+          type: string
+          enum:
+          - none
+          - conductive
+          - sensorineural
+          - mixed
+          - ''
+          description: 'Left-ear hearing-loss type: none, conductive, sensorineural, mixed.'
+        hearingLossSeverityRight:
+          type: string
+          enum:
+          - normal
+          - mild
+          - moderate
+          - moderately-severe
+          - severe
+          - profound
+          - ''
+          description: 'Right-ear hearing-loss severity (BSA descriptors): normal, mild, moderate, moderately-severe,
+            severe, profound.'
+        hearingLossSeverityLeft:
+          type: string
+          enum:
+          - normal
+          - mild
+          - moderate
+          - moderately-severe
+          - severe
+          - profound
+          - ''
+          description: 'Left-ear hearing-loss severity (BSA descriptors): normal, mild, moderate, moderately-severe,
+            severe, profound.'
+        tympanometryTypeRight:
+          type: string
+          enum:
+          - A
+          - As
+          - Ad
+          - B
+          - C
+          - ''
+          description: 'Right-ear tympanogram type (Jerger): A, As, Ad, B, C.'
+        tympanometryTypeLeft:
+          type: string
+          enum:
+          - A
+          - As
+          - Ad
+          - B
+          - C
+          - ''
+          description: 'Left-ear tympanogram type (Jerger): A, As, Ad, B, C.'
+        hearingLossPresent:
+          type: boolean
+          description: Whether any hearing loss is present on this test.
+        asymmetricLoss:
+          type: boolean
+          description: Whether there is a marked asymmetry between ears (red flag for retrocochlear pathology).
+        suddenSensorineuralLoss:
+          type: boolean
+          description: Whether the result is consistent with sudden sensorineural hearing loss (otological
+            emergency).
+        conductiveComponent:
+          type: boolean
+          description: Whether a conductive component is present (e.g. air-bone gap, abnormal tympanometry).
+        normalHearing:
+          type: boolean
+          description: Whether the test demonstrates normal hearing bilaterally.
+        findingsNarrative:
+          type: string
+          maxLength: 2000
+          description: Narrative description of the audiometric findings (the body of the report).
+        impression:
+          type: string
+          maxLength: 2000
+          description: Summary impression / conclusion answering the clinical question.
+        reportingCategory:
+          type: string
+          maxLength: 50
+          description: Free-text structured-reporting category label (e.g. a configuration or audiometric
+            descriptor).
+        recommendedFollowUp:
+          type: string
+          maxLength: 1000
+          description: Recommended follow-up testing, referral, or management (e.g. hearing-aid fitting,
+            ENT referral, MRI IAM).
+        criticalResultCommunicated:
+          type: boolean
+          description: Whether a critical or unexpected significant result was communicated directly to
+            the referrer.
+        reportedTo:
+          type: string
+          maxLength: 500
+          description: Who the critical / urgent result was communicated to, with date and time if applicable.
+      required:
+      - patientId
+      - clinicianId
+      - originatingRequestReference
+      - reportStatus
+      - testType
+      - testReliability
+      - clinicalHistory
+      - hearingLossTypeRight
+      - hearingLossTypeLeft
+      - hearingLossSeverityRight
+      - hearingLossSeverityLeft
+      - tympanometryTypeRight
+      - tympanometryTypeLeft
+      - hearingLossPresent
+      - asymmetricLoss
+      - suddenSensorineuralLoss
+      - conductiveComponent
+      - normalHearing
+      - findingsNarrative
+      - impression
+      - reportingCategory
+      - recommendedFollowUp
+      - criticalResultCommunicated
+      - reportedTo
     HearingTestResultGrade:
       type: object
       properties:
@@ -1991,6 +2328,96 @@ components:
         / structured-reporting category, report completeness, and follow-up urgency. A critical result
         (sudden sensorineural loss or marked asymmetry suggesting retrocochlear pathology) auto-escalates
         the follow-up urgency to critical-alert regardless of the other axes.'
+    HearingTestResultGradeCreate:
+      type: object
+      description: Writable fields to create or replace a HearingTestResultGrade (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        hearingTestResultId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent result (unique, 1:1).
+        resultClassification:
+          type: string
+          enum:
+          - normal
+          - abnormal
+          - critical
+          - inconclusive
+          - ''
+          description: 'Axis A overall classification: normal, abnormal, critical, inconclusive.'
+        abnormalitySeverity:
+          type: string
+          enum:
+          - none
+          - minor
+          - moderate
+          - major
+          - ''
+          description: 'Axis B abnormality severity: none, minor, moderate, major.'
+        reportingCategory:
+          type: string
+          maxLength: 50
+          description: Axis B structured-reporting score / category label (e.g. a BSA audiometric descriptor
+            or configuration).
+        reportCompletenessPercent:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Axis C report completeness as a percentage of mandatory report sections (0-100).
+        followUpUrgency:
+          type: string
+          enum:
+          - routine
+          - recommended
+          - urgent
+          - critical-alert
+          - ''
+          description: 'Axis D follow-up urgency: routine, recommended, urgent, critical-alert.'
+        targetTimeframe:
+          type: string
+          maxLength: 50
+          description: Target timeframe for the recommended follow-up implied by the urgency.
+        recommendedAction:
+          type: string
+          maxLength: 500
+          description: Axis D concise recommended action derived from the urgency.
+        recommendation:
+          type: string
+          enum:
+          - no-action
+          - routine-follow-up
+          - further-imaging
+          - specialist-referral
+          - urgent-review
+          - ''
+          description: 'Overall recommendation: no-action, routine-follow-up, further-imaging, specialist-referral,
+            urgent-review.'
+        clinicianNotes:
+          type: string
+          description: Free-text interpretation / sign-off notes.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of the reporting clinician electronic signature.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
+      required:
+      - hearingTestResultId
+      - resultClassification
+      - abnormalitySeverity
+      - reportingCategory
+      - followUpUrgency
+      - targetTimeframe
+      - recommendedAction
+      - recommendation
+      - clinicianNotes
+      - gradedAt
     HearingTestResultGradeFlag:
       type: object
       properties:
@@ -2057,6 +2484,182 @@ components:
       - suggestedAction
       description: Safety-critical flags that fire independently of the four axes, with priority and a
         suggested action for the reporting / referring team.
+    HearingTestResultGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a HearingTestResultGradeFlag (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        hearingTestResultGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-CRITICAL-RESULT-001).
+        category:
+          type: string
+          enum:
+          - critical-result-alert
+          - sudden-sensorineural-loss
+          - asymmetric-loss-retrocochlear
+          - discrepancy-with-request
+          - abnormal-requiring-action
+          - urgent-referral
+          - unreliable-test
+          - unexpected-finding
+          - missing-impression
+          - missing-measurement
+          - other
+          - ''
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "communicate critical result to referrer and document").
+      required:
+      - hearingTestResultGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    HearingTestResultGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a HearingTestResultGradeFlag (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        hearingTestResultGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-CRITICAL-RESULT-001).
+        category:
+          type: string
+          enum:
+          - critical-result-alert
+          - sudden-sensorineural-loss
+          - asymmetric-loss-retrocochlear
+          - discrepancy-with-request
+          - abnormal-requiring-action
+          - urgent-referral
+          - unreliable-test
+          - unexpected-finding
+          - missing-impression
+          - missing-measurement
+          - other
+          - ''
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "communicate critical result to referrer and document").
+    HearingTestResultGradePatch:
+      type: object
+      description: Partial merge-patch fields for a HearingTestResultGrade (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        hearingTestResultId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent result (unique, 1:1).
+        resultClassification:
+          type: string
+          enum:
+          - normal
+          - abnormal
+          - critical
+          - inconclusive
+          - ''
+          description: 'Axis A overall classification: normal, abnormal, critical, inconclusive.'
+        abnormalitySeverity:
+          type: string
+          enum:
+          - none
+          - minor
+          - moderate
+          - major
+          - ''
+          description: 'Axis B abnormality severity: none, minor, moderate, major.'
+        reportingCategory:
+          type: string
+          maxLength: 50
+          description: Axis B structured-reporting score / category label (e.g. a BSA audiometric descriptor
+            or configuration).
+        reportCompletenessPercent:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Axis C report completeness as a percentage of mandatory report sections (0-100).
+        followUpUrgency:
+          type: string
+          enum:
+          - routine
+          - recommended
+          - urgent
+          - critical-alert
+          - ''
+          description: 'Axis D follow-up urgency: routine, recommended, urgent, critical-alert.'
+        targetTimeframe:
+          type: string
+          maxLength: 50
+          description: Target timeframe for the recommended follow-up implied by the urgency.
+        recommendedAction:
+          type: string
+          maxLength: 500
+          description: Axis D concise recommended action derived from the urgency.
+        recommendation:
+          type: string
+          enum:
+          - no-action
+          - routine-follow-up
+          - further-imaging
+          - specialist-referral
+          - urgent-review
+          - ''
+          description: 'Overall recommendation: no-action, routine-follow-up, further-imaging, specialist-referral,
+            urgent-review.'
+        clinicianNotes:
+          type: string
+          description: Free-text interpretation / sign-off notes.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of the reporting clinician electronic signature.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
     HearingTestResultGradeRule:
       type: object
       properties:
@@ -2107,6 +2710,255 @@ components:
       - description
       description: Audit trail of every classification / severity / completeness / follow-up rule that
         fired for this result.
+    HearingTestResultGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a HearingTestResultGradeRule (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        hearingTestResultGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-CLASS-CRITICAL-01).
+        axis:
+          type: string
+          enum:
+          - classification
+          - severity
+          - completeness
+          - follow-up
+          - ''
+          description: 'Scoring axis the rule belongs to: classification, severity, completeness, follow-up.'
+        category:
+          type: string
+          maxLength: 50
+          description: Category or finding the rule relates to.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - hearingTestResultGradeId
+      - ruleId
+      - axis
+      - category
+      - description
+    HearingTestResultGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a HearingTestResultGradeRule (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        hearingTestResultGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-CLASS-CRITICAL-01).
+        axis:
+          type: string
+          enum:
+          - classification
+          - severity
+          - completeness
+          - follow-up
+          - ''
+          description: 'Scoring axis the rule belongs to: classification, severity, completeness, follow-up.'
+        category:
+          type: string
+          maxLength: 50
+          description: Category or finding the rule relates to.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    HearingTestResultPatch:
+      type: object
+      description: Partial merge-patch fields for a HearingTestResult (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinicianId:
+          type: string
+          format: uuid
+          description: Foreign key to the reporting clinician (audiologist / ENT surgeon / hearing therapist).
+        originatingRequestReference:
+          type: string
+          maxLength: 255
+          description: Free-text reference linking this report back to the originating hearing test request
+            (referral).
+        reportStatus:
+          type: string
+          enum:
+          - preliminary
+          - final
+          - amended
+          - cancelled
+          - ''
+          description: 'Report lifecycle status: preliminary, final, amended, cancelled.'
+        performedDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the hearing test was performed.
+        reportedDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the report was authored / signed.
+        testType:
+          type: string
+          enum:
+          - pure-tone-audiometry
+          - tympanometry
+          - speech-audiometry
+          - otoacoustic-emissions
+          - auditory-brainstem-response
+          - newborn-hearing-screen
+          - other
+          - ''
+          description: 'Performed audiology test type: pure-tone-audiometry, tympanometry, speech-audiometry,
+            otoacoustic-emissions, auditory-brainstem-response, newborn-hearing-screen, other.'
+        testReliability:
+          type: string
+          enum:
+          - good
+          - fair
+          - poor
+          - ''
+          description: 'Reliability / validity of the test result: good, fair, poor (e.g. patient cooperation,
+            masking, test conditions).'
+        clinicalHistory:
+          type: string
+          maxLength: 1000
+          description: Clinical history and the question the test was performed to answer.
+        pureToneAverageRightDb:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: 'Right-ear pure-tone average (PTA) in dB HL (BSA: mean of thresholds across the
+            standard frequencies; no-response frequencies counted at 130 dB HL).'
+        pureToneAverageLeftDb:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: 'Left-ear pure-tone average (PTA) in dB HL (BSA: mean of thresholds across the
+            standard frequencies; no-response frequencies counted at 130 dB HL).'
+        hearingLossTypeRight:
+          type: string
+          enum:
+          - none
+          - conductive
+          - sensorineural
+          - mixed
+          - ''
+          description: 'Right-ear hearing-loss type: none, conductive, sensorineural, mixed.'
+        hearingLossTypeLeft:
+          type: string
+          enum:
+          - none
+          - conductive
+          - sensorineural
+          - mixed
+          - ''
+          description: 'Left-ear hearing-loss type: none, conductive, sensorineural, mixed.'
+        hearingLossSeverityRight:
+          type: string
+          enum:
+          - normal
+          - mild
+          - moderate
+          - moderately-severe
+          - severe
+          - profound
+          - ''
+          description: 'Right-ear hearing-loss severity (BSA descriptors): normal, mild, moderate, moderately-severe,
+            severe, profound.'
+        hearingLossSeverityLeft:
+          type: string
+          enum:
+          - normal
+          - mild
+          - moderate
+          - moderately-severe
+          - severe
+          - profound
+          - ''
+          description: 'Left-ear hearing-loss severity (BSA descriptors): normal, mild, moderate, moderately-severe,
+            severe, profound.'
+        tympanometryTypeRight:
+          type: string
+          enum:
+          - A
+          - As
+          - Ad
+          - B
+          - C
+          - ''
+          description: 'Right-ear tympanogram type (Jerger): A, As, Ad, B, C.'
+        tympanometryTypeLeft:
+          type: string
+          enum:
+          - A
+          - As
+          - Ad
+          - B
+          - C
+          - ''
+          description: 'Left-ear tympanogram type (Jerger): A, As, Ad, B, C.'
+        hearingLossPresent:
+          type: boolean
+          description: Whether any hearing loss is present on this test.
+        asymmetricLoss:
+          type: boolean
+          description: Whether there is a marked asymmetry between ears (red flag for retrocochlear pathology).
+        suddenSensorineuralLoss:
+          type: boolean
+          description: Whether the result is consistent with sudden sensorineural hearing loss (otological
+            emergency).
+        conductiveComponent:
+          type: boolean
+          description: Whether a conductive component is present (e.g. air-bone gap, abnormal tympanometry).
+        normalHearing:
+          type: boolean
+          description: Whether the test demonstrates normal hearing bilaterally.
+        findingsNarrative:
+          type: string
+          maxLength: 2000
+          description: Narrative description of the audiometric findings (the body of the report).
+        impression:
+          type: string
+          maxLength: 2000
+          description: Summary impression / conclusion answering the clinical question.
+        reportingCategory:
+          type: string
+          maxLength: 50
+          description: Free-text structured-reporting category label (e.g. a configuration or audiometric
+            descriptor).
+        recommendedFollowUp:
+          type: string
+          maxLength: 1000
+          description: Recommended follow-up testing, referral, or management (e.g. hearing-aid fitting,
+            ENT referral, MRI IAM).
+        criticalResultCommunicated:
+          type: boolean
+          description: Whether a critical or unexpected significant result was communicated directly to
+            the referrer.
+        reportedTo:
+          type: string
+          maxLength: 500
+          description: Who the critical / urgent result was communicated to, with date and time if applicable.
     Patient:
       type: object
       properties:
@@ -2205,6 +3057,173 @@ components:
       - name
       - birthDate
       description: Patient
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Name.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        waistAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio
+            (WHR).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating waist-height ratio (WHR).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight as kg.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement.
+        waistHeightRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist-height ratio (WHR) measurement.
+        vo2Max:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: VO2 max measurement.
+      required:
+      - name
+      - birthDate
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Name.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        waistAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio
+            (WHR).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating waist-height ratio (WHR).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight as kg.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement.
+        waistHeightRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist-height ratio (WHR) measurement.
+        vo2Max:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: VO2 max measurement.
     Problem:
       type: object
       description: RFC 9457 problem details

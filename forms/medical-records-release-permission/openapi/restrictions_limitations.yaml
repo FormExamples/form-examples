@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/RestrictionsLimitations"
+              $ref: "#/components/schemas/RestrictionsLimitationsCreate"
       responses:
         "200":
           description: The newly created RestrictionsLimitations
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/RestrictionsLimitations"
+              $ref: "#/components/schemas/RestrictionsLimitationsPatch"
       responses:
         "200":
           description: The updated RestrictionsLimitations
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/RestrictionsLimitations"
+              $ref: "#/components/schemas/RestrictionsLimitationsCreate"
       responses:
         "200":
           description: The updated RestrictionsLimitations
@@ -363,3 +363,103 @@ components:
         - exclude_sti
         - additional_restrictions
       description: Patient restrictions on which sensitive record categories to exclude from release. One-to-one child of release_form.
+    RestrictionsLimitationsCreate:
+      type: object
+      description: Writable fields to create or replace a RestrictionsLimitations (server-managed id, created_at, and updated_at omitted).
+      properties:
+        release_form_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent release form (unique, enforcing 1:1).
+        exclude_hiv:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Exclude HIV/AIDS-related records: yes, no, or empty string."
+        exclude_substance_abuse:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Exclude substance abuse records: yes, no, or empty string."
+        exclude_mental_health:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Exclude mental health records: yes, no, or empty string."
+        exclude_genetic_info:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Exclude genetic information records: yes, no, or empty string."
+        exclude_sti:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Exclude sexually transmitted infection records: yes, no, or empty string."
+        additional_restrictions:
+          type: string
+          description: Free-text additional restrictions specified by the patient.
+      required:
+        - release_form_id
+        - exclude_hiv
+        - exclude_substance_abuse
+        - exclude_mental_health
+        - exclude_genetic_info
+        - exclude_sti
+        - additional_restrictions
+    RestrictionsLimitationsPatch:
+      type: object
+      description: Partial merge-patch fields for a RestrictionsLimitations (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        release_form_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent release form (unique, enforcing 1:1).
+        exclude_hiv:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Exclude HIV/AIDS-related records: yes, no, or empty string."
+        exclude_substance_abuse:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Exclude substance abuse records: yes, no, or empty string."
+        exclude_mental_health:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Exclude mental health records: yes, no, or empty string."
+        exclude_genetic_info:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Exclude genetic information records: yes, no, or empty string."
+        exclude_sti:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Exclude sexually transmitted infection records: yes, no, or empty string."
+        additional_restrictions:
+          type: string
+          description: Free-text additional restrictions specified by the patient.

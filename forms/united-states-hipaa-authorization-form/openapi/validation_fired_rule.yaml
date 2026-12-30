@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ValidationFiredRule"
+              $ref: "#/components/schemas/ValidationFiredRuleCreate"
       responses:
         "200":
           description: The newly created ValidationFiredRule
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ValidationFiredRule"
+              $ref: "#/components/schemas/ValidationFiredRulePatch"
       responses:
         "200":
           description: The updated ValidationFiredRule
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ValidationFiredRule"
+              $ref: "#/components/schemas/ValidationFiredRuleCreate"
       responses:
         "200":
           description: The updated ValidationFiredRule
@@ -353,3 +353,84 @@ components:
         - description
         - priority
       description: Validation rules that fired during the HIPAA-authorization check. Many-to-one child of validation_result.
+    ValidationFiredRuleCreate:
+      type: object
+      description: Writable fields to create or replace a ValidationFiredRule (server-managed id, created_at, and updated_at omitted).
+      properties:
+        validation_result_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent validation result.
+        rule_id:
+          type: string
+          maxLength: 60
+          description: Identifier of the validation rule that fired (e.g. phi-description-specific).
+        citation:
+          type: string
+          maxLength: 80
+          description: Regulatory citation backing the rule (e.g. 45 CFR § 164.508(c)(1)(i)).
+        domain:
+          type: string
+          enum:
+            - ""
+            - core-element
+            - required-statement
+            - sensitive-category
+            - compound
+            - expiration
+            - representative
+          description: "Rule domain: core-element, required-statement, sensitive-category, compound, expiration, representative, or empty."
+        description:
+          type: string
+          description: Human-readable description of what the rule checks.
+        priority:
+          type: string
+          enum:
+            - high
+            - medium
+            - low
+          description: "Rule priority: high, medium, or low."
+      required:
+        - validation_result_id
+        - rule_id
+        - citation
+        - domain
+        - description
+        - priority
+    ValidationFiredRulePatch:
+      type: object
+      description: Partial merge-patch fields for a ValidationFiredRule (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        validation_result_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent validation result.
+        rule_id:
+          type: string
+          maxLength: 60
+          description: Identifier of the validation rule that fired (e.g. phi-description-specific).
+        citation:
+          type: string
+          maxLength: 80
+          description: Regulatory citation backing the rule (e.g. 45 CFR § 164.508(c)(1)(i)).
+        domain:
+          type: string
+          enum:
+            - ""
+            - core-element
+            - required-statement
+            - sensitive-category
+            - compound
+            - expiration
+            - representative
+          description: "Rule domain: core-element, required-statement, sensitive-category, compound, expiration, representative, or empty."
+        description:
+          type: string
+          description: Human-readable description of what the rule checks.
+        priority:
+          type: string
+          enum:
+            - high
+            - medium
+            - low
+          description: "Rule priority: high, medium, or low."

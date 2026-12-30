@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradeCreate"
       responses:
         "200":
           description: The newly created Grade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradePatch"
       responses:
         "200":
           description: The updated Grade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradeCreate"
       responses:
         "200":
           description: The updated Grade
@@ -340,3 +340,61 @@ components:
         - ecog_category
         - graded_at
       description: Computed ECOG Performance Status grading result for the oncology assessment. One-to-one child of assessment.
+    GradeCreate:
+      type: object
+      description: Writable fields to create or replace a Grade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        ecog_score:
+          type: [integer, 'null']
+          format: int32
+          description: "ECOG Performance Status score: 0 = Fully active, 1 = Restricted, 2 = Ambulatory, 3 = Limited self-care, 4 = Completely disabled, 5 = Dead. Null while an answer it needs is missing."
+        ecog_category:
+          type: string
+          enum:
+            - fully-active
+            - restricted
+            - ambulatory
+            - limited-self-care
+            - completely-disabled
+            - dead
+            - ""
+          description: "ECOG category label: fully-active, restricted, ambulatory, limited-self-care, completely-disabled, dead, or empty."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the ECOG grading was computed.
+      required:
+        - assessment_id
+        - ecog_category
+        - graded_at
+    GradePatch:
+      type: object
+      description: Partial merge-patch fields for a Grade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        ecog_score:
+          type: [integer, 'null']
+          format: int32
+          description: "ECOG Performance Status score: 0 = Fully active, 1 = Restricted, 2 = Ambulatory, 3 = Limited self-care, 4 = Completely disabled, 5 = Dead. Null while an answer it needs is missing."
+        ecog_category:
+          type: string
+          enum:
+            - fully-active
+            - restricted
+            - ambulatory
+            - limited-self-care
+            - completely-disabled
+            - dead
+            - ""
+          description: "ECOG category label: fully-active, restricted, ambulatory, limited-self-care, completely-disabled, dead, or empty."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the ECOG grading was computed.

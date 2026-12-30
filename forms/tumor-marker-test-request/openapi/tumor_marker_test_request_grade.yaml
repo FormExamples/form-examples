@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/TumorMarkerTestRequestGrade"
+              $ref: "#/components/schemas/TumorMarkerTestRequestGradeCreate"
       responses:
         "200":
           description: The newly created TumorMarkerTestRequestGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/TumorMarkerTestRequestGrade"
+              $ref: "#/components/schemas/TumorMarkerTestRequestGradePatch"
       responses:
         "200":
           description: The updated TumorMarkerTestRequestGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/TumorMarkerTestRequestGrade"
+              $ref: "#/components/schemas/TumorMarkerTestRequestGradeCreate"
       responses:
         "200":
           description: The updated TumorMarkerTestRequestGrade
@@ -382,3 +382,140 @@ components:
         - clinician_notes
         - graded_at
       description: "Computed four-axis grading result: appropriateness (marker-to-indication fit, 1-9), interpretation safety, request completeness, and urgency / triage priority."
+    TumorMarkerTestRequestGradeCreate:
+      type: object
+      description: Writable fields to create or replace a TumorMarkerTestRequestGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        tumor_marker_test_request_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent request (unique, 1:1).
+        appropriateness_score:
+          type: [integer, 'null']
+          format: int32
+          description: Appropriateness score (1-9), anchored on marker-to-indication fit; not a single published instrument.
+        appropriateness_band:
+          type: string
+          enum:
+            - usually-appropriate
+            - may-be-appropriate
+            - usually-not-appropriate
+            - ""
+          description: "Appropriateness band: usually-appropriate (7-9), may-be-appropriate (4-6), usually-not-appropriate (1-3)."
+        interpretation_band:
+          type: string
+          enum:
+            - ok
+            - caution
+            - misuse-risk
+            - ""
+          description: "Interpretation-safety band reflecting timing, treatment effects, and screening misuse: ok, caution, misuse-risk."
+        completeness_percent:
+          type: [integer, 'null']
+          format: int32
+          description: Request completeness as a percentage of mandatory fields (0-100).
+        triage_tier:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - two-week-wait
+            - ""
+          description: "Assigned triage tier: routine, urgent, two-week-wait."
+        target_timeframe:
+          type: string
+          maxLength: 50
+          description: Target timeframe for the test implied by the triage tier.
+        recommendation:
+          type: string
+          enum:
+            - accept
+            - query-referrer
+            - redirect
+            - reject
+            - ""
+          description: "Vetting recommendation: accept, query-referrer, redirect, reject."
+        clinician_notes:
+          type: string
+          description: Free-text vetting notes.
+        signed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp of vetting clinician electronic signature.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
+      required:
+        - tumor_marker_test_request_id
+        - appropriateness_band
+        - interpretation_band
+        - triage_tier
+        - target_timeframe
+        - recommendation
+        - clinician_notes
+        - graded_at
+    TumorMarkerTestRequestGradePatch:
+      type: object
+      description: Partial merge-patch fields for a TumorMarkerTestRequestGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        tumor_marker_test_request_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent request (unique, 1:1).
+        appropriateness_score:
+          type: [integer, 'null']
+          format: int32
+          description: Appropriateness score (1-9), anchored on marker-to-indication fit; not a single published instrument.
+        appropriateness_band:
+          type: string
+          enum:
+            - usually-appropriate
+            - may-be-appropriate
+            - usually-not-appropriate
+            - ""
+          description: "Appropriateness band: usually-appropriate (7-9), may-be-appropriate (4-6), usually-not-appropriate (1-3)."
+        interpretation_band:
+          type: string
+          enum:
+            - ok
+            - caution
+            - misuse-risk
+            - ""
+          description: "Interpretation-safety band reflecting timing, treatment effects, and screening misuse: ok, caution, misuse-risk."
+        completeness_percent:
+          type: [integer, 'null']
+          format: int32
+          description: Request completeness as a percentage of mandatory fields (0-100).
+        triage_tier:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - two-week-wait
+            - ""
+          description: "Assigned triage tier: routine, urgent, two-week-wait."
+        target_timeframe:
+          type: string
+          maxLength: 50
+          description: Target timeframe for the test implied by the triage tier.
+        recommendation:
+          type: string
+          enum:
+            - accept
+            - query-referrer
+            - redirect
+            - reject
+            - ""
+          description: "Vetting recommendation: accept, query-referrer, redirect, reject."
+        clinician_notes:
+          type: string
+          description: Free-text vetting notes.
+        signed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp of vetting clinician electronic signature.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.

@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PurposeOfRelease"
+              $ref: "#/components/schemas/PurposeOfReleaseCreate"
       responses:
         "200":
           description: The newly created PurposeOfRelease
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PurposeOfRelease"
+              $ref: "#/components/schemas/PurposeOfReleasePatch"
       responses:
         "200":
           description: The updated PurposeOfRelease
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PurposeOfRelease"
+              $ref: "#/components/schemas/PurposeOfReleaseCreate"
       responses:
         "200":
           description: The updated PurposeOfRelease
@@ -337,3 +337,55 @@ components:
         - purpose
         - other_details
       description: Stated purpose for the medical records release. One-to-one child of release_form.
+    PurposeOfReleaseCreate:
+      type: object
+      description: Writable fields to create or replace a PurposeOfRelease (server-managed id, created_at, and updated_at omitted).
+      properties:
+        release_form_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent release form (unique, enforcing 1:1).
+        purpose:
+          type: string
+          enum:
+            - continuing-care
+            - second-opinion
+            - insurance
+            - legal
+            - personal
+            - research
+            - employment
+            - other
+            - ""
+          description: "Release purpose: continuing-care, second-opinion, insurance, legal, personal, research, employment, other, or empty string."
+        other_details:
+          type: string
+          description: Free-text details required when purpose is other. Must not be NULL when purpose is other.
+      required:
+        - release_form_id
+        - purpose
+        - other_details
+    PurposeOfReleasePatch:
+      type: object
+      description: Partial merge-patch fields for a PurposeOfRelease (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        release_form_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent release form (unique, enforcing 1:1).
+        purpose:
+          type: string
+          enum:
+            - continuing-care
+            - second-opinion
+            - insurance
+            - legal
+            - personal
+            - research
+            - employment
+            - other
+            - ""
+          description: "Release purpose: continuing-care, second-opinion, insurance, legal, personal, research, employment, other, or empty string."
+        other_details:
+          type: string
+          description: Free-text details required when purpose is other. Must not be NULL when purpose is other.

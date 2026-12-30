@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BhutaniBilirubinNomogramGradeFlag'
+              $ref: '#/components/schemas/BhutaniBilirubinNomogramGradeFlagCreate'
       responses:
         '200':
           description: The newly created BhutaniBilirubinNomogramGradeFlag
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BhutaniBilirubinNomogramGradeFlag'
+              $ref: '#/components/schemas/BhutaniBilirubinNomogramGradeFlagPatch'
       responses:
         '200':
           description: The updated BhutaniBilirubinNomogramGradeFlag
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BhutaniBilirubinNomogramGradeFlag'
+              $ref: '#/components/schemas/BhutaniBilirubinNomogramGradeFlagCreate'
       responses:
         '200':
           description: The updated BhutaniBilirubinNomogramGradeFlag
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BhutaniBilirubinNomogramGradeRule'
+              $ref: '#/components/schemas/BhutaniBilirubinNomogramGradeRuleCreate'
       responses:
         '200':
           description: The newly created BhutaniBilirubinNomogramGradeRule
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BhutaniBilirubinNomogramGradeRule'
+              $ref: '#/components/schemas/BhutaniBilirubinNomogramGradeRulePatch'
       responses:
         '200':
           description: The updated BhutaniBilirubinNomogramGradeRule
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BhutaniBilirubinNomogramGradeRule'
+              $ref: '#/components/schemas/BhutaniBilirubinNomogramGradeRuleCreate'
       responses:
         '200':
           description: The updated BhutaniBilirubinNomogramGradeRule
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BhutaniBilirubinNomogramGrade'
+              $ref: '#/components/schemas/BhutaniBilirubinNomogramGradeCreate'
       responses:
         '200':
           description: The newly created BhutaniBilirubinNomogramGrade
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BhutaniBilirubinNomogramGrade'
+              $ref: '#/components/schemas/BhutaniBilirubinNomogramGradePatch'
       responses:
         '200':
           description: The updated BhutaniBilirubinNomogramGrade
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BhutaniBilirubinNomogramGrade'
+              $ref: '#/components/schemas/BhutaniBilirubinNomogramGradeCreate'
       responses:
         '200':
           description: The updated BhutaniBilirubinNomogramGrade
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BhutaniBilirubinNomogram'
+              $ref: '#/components/schemas/BhutaniBilirubinNomogramCreate'
       responses:
         '200':
           description: The newly created BhutaniBilirubinNomogram
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BhutaniBilirubinNomogram'
+              $ref: '#/components/schemas/BhutaniBilirubinNomogramPatch'
       responses:
         '200':
           description: The updated BhutaniBilirubinNomogram
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BhutaniBilirubinNomogram'
+              $ref: '#/components/schemas/BhutaniBilirubinNomogramCreate'
       responses:
         '200':
           description: The updated BhutaniBilirubinNomogram
@@ -1113,7 +1113,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -1197,7 +1197,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -1244,7 +1244,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -1746,6 +1746,158 @@ components:
       description: 'Main Bhutani bilirubin nomogram assessment record: assessment context, infant identification,
         measurement inputs (age in hours, total serum bilirubin, measurement method, gestational age),
         and neonatal hyperbilirubinaemia risk factors.'
+    BhutaniBilirubinNomogramCreate:
+      type: object
+      description: Writable fields to create or replace a BhutaniBilirubinNomogram (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the infant being assessed (delete restricted).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the assessing clinician (optional; delete restricted).
+        clinicianName:
+          type: string
+          maxLength: 255
+          description: Name of the assessing clinician as recorded on the assessment.
+        clinicianRole:
+          type: string
+          enum:
+          - midwife
+          - neonatal-nurse
+          - paediatrician
+          - other
+          - ''
+          description: 'Role of the assessing clinician: midwife, neonatal-nurse, paediatrician, or other.'
+        assessedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the assessment was performed.
+        careSetting:
+          type: string
+          enum:
+          - postnatal-ward
+          - neonatal-unit
+          - midwife-led-unit
+          - community
+          - other
+          - ''
+          description: 'Care setting: postnatal-ward, neonatal-unit, midwife-led-unit, community, or other.'
+        infantIdentifier:
+          type: string
+          maxLength: 100
+          description: Local infant identifier as recorded on the assessment.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Infant sex recorded for the assessment: female, male, intersex, or unknown.'
+        bornAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time of birth; used with assessed_at to derive age in hours.
+        gestationalAgeWeeks:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Gestational age at birth in completed weeks; selects the gestation-specific threshold
+            curve.
+        ageHours:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Age at measurement in hours; the nomogram x-axis (may be derived from born_at and
+            assessed_at or entered directly).
+        totalSerumBilirubinUmolL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Measured total serum bilirubin (TSB) in micromoles per litre (umol/L); the nomogram
+            y-axis.
+        measurementMethod:
+          type: string
+          enum:
+          - serum
+          - transcutaneous
+          - ''
+          description: 'Bilirubin measurement method: serum or transcutaneous.'
+        pretermUnder38:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Risk factor (yes/no): gestational age below 38 weeks.'
+        previousSiblingJaundice:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Risk factor (yes/no): previous sibling required phototherapy or had neonatal jaundice.'
+        exclusiveBreastfeeding:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Risk factor (yes/no): infant is exclusively breastfed.'
+        bruising:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Risk factor (yes/no): significant bruising or cephalohaematoma.'
+        bloodGroupIncompatibility:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Risk factor (yes/no): ABO or Rhesus incompatibility, or positive direct antiglobulin
+            test (DAT).'
+        earlyOnsetUnder24h:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Risk factor (yes/no): jaundice onset before 24 hours of age.'
+        clinicalNote:
+          type: string
+          description: Free-text clinical note recorded with the assessment.
+      required:
+      - patientId
+      - clinicianName
+      - clinicianRole
+      - careSetting
+      - infantIdentifier
+      - sex
+      - measurementMethod
+      - pretermUnder38
+      - previousSiblingJaundice
+      - exclusiveBreastfeeding
+      - bruising
+      - bloodGroupIncompatibility
+      - earlyOnsetUnder24h
+      - clinicalNote
     BhutaniBilirubinNomogramGrade:
       type: object
       properties:
@@ -1834,6 +1986,79 @@ components:
       description: 'Computed Bhutani bilirubin nomogram classification result (1:1): percentile risk zone,
         mirrored percentile band, interpolated gestation-specific phototherapy and exchange thresholds,
         and the yes/no above-threshold signals.'
+    BhutaniBilirubinNomogramGradeCreate:
+      type: object
+      description: Writable fields to create or replace a BhutaniBilirubinNomogramGrade (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        bhutaniBilirubinNomogramId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        riskZone:
+          type:
+          - string
+          - 'null'
+          enum:
+          - low
+          - low-intermediate
+          - high-intermediate
+          - high
+          - ''
+          - null
+          description: 'Percentile risk zone assigned by the nomogram: low, low-intermediate, high-intermediate,
+            or high (null when age or TSB is missing).'
+        percentileBand:
+          type:
+          - string
+          - 'null'
+          enum:
+          - <40
+          - 40-75
+          - 75-95
+          - '>=95'
+          - ''
+          - null
+          description: 'Percentile band mirroring the risk zone: <40, 40-75, 75-95, or >=95. Null while
+            an answer it needs is missing.'
+        phototherapyThresholdUmolL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Interpolated gestation-specific phototherapy threshold at the infant age in micromoles
+            per litre (umol/L).
+        exchangeThresholdUmolL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Interpolated gestation-specific exchange-transfusion threshold at the infant age
+            in micromoles per litre (umol/L).
+        abovePhototherapyThreshold:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether the measured TSB is at or above the phototherapy threshold: yes or no.'
+        aboveExchangeThreshold:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether the measured TSB is at or above the exchange-transfusion threshold: yes
+            or no.'
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.
+      required:
+      - bhutaniBilirubinNomogramId
+      - abovePhototherapyThreshold
+      - aboveExchangeThreshold
+      - gradedAt
     BhutaniBilirubinNomogramGradeFlag:
       type: object
       properties:
@@ -1899,6 +2124,169 @@ components:
       - suggestedAction
       description: Red-flag issues that fire independently of the risk zone, with priority and a suggested
         action for the clinical team.
+    BhutaniBilirubinNomogramGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a BhutaniBilirubinNomogramGradeFlag (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        bhutaniBilirubinNomogramGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-ABOVE-EXCHANGE-001).
+        category:
+          type: string
+          enum:
+          - above-exchange
+          - above-phototherapy
+          - high-risk-zone
+          - rapid-rise
+          - early-jaundice
+          - risk-factors
+          - incomplete
+          - other
+          - ''
+          description: 'Flag category: above-exchange, above-phototherapy, high-risk-zone, rapid-rise,
+            early-jaundice, risk-factors, incomplete, or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "urgent neonatal review and prepare for exchange
+            transfusion").
+      required:
+      - bhutaniBilirubinNomogramGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    BhutaniBilirubinNomogramGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a BhutaniBilirubinNomogramGradeFlag (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        bhutaniBilirubinNomogramGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-ABOVE-EXCHANGE-001).
+        category:
+          type: string
+          enum:
+          - above-exchange
+          - above-phototherapy
+          - high-risk-zone
+          - rapid-rise
+          - early-jaundice
+          - risk-factors
+          - incomplete
+          - other
+          - ''
+          description: 'Flag category: above-exchange, above-phototherapy, high-risk-zone, rapid-rise,
+            early-jaundice, risk-factors, incomplete, or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "urgent neonatal review and prepare for exchange
+            transfusion").
+    BhutaniBilirubinNomogramGradePatch:
+      type: object
+      description: Partial merge-patch fields for a BhutaniBilirubinNomogramGrade (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        bhutaniBilirubinNomogramId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        riskZone:
+          type:
+          - string
+          - 'null'
+          enum:
+          - low
+          - low-intermediate
+          - high-intermediate
+          - high
+          - ''
+          - null
+          description: 'Percentile risk zone assigned by the nomogram: low, low-intermediate, high-intermediate,
+            or high (null when age or TSB is missing).'
+        percentileBand:
+          type:
+          - string
+          - 'null'
+          enum:
+          - <40
+          - 40-75
+          - 75-95
+          - '>=95'
+          - ''
+          - null
+          description: 'Percentile band mirroring the risk zone: <40, 40-75, 75-95, or >=95. Null while
+            an answer it needs is missing.'
+        phototherapyThresholdUmolL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Interpolated gestation-specific phototherapy threshold at the infant age in micromoles
+            per litre (umol/L).
+        exchangeThresholdUmolL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Interpolated gestation-specific exchange-transfusion threshold at the infant age
+            in micromoles per litre (umol/L).
+        abovePhototherapyThreshold:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether the measured TSB is at or above the phototherapy threshold: yes or no.'
+        aboveExchangeThreshold:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether the measured TSB is at or above the exchange-transfusion threshold: yes
+            or no.'
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.
     BhutaniBilirubinNomogramGradeRule:
       type: object
       properties:
@@ -1939,6 +2327,190 @@ components:
       - description
       description: 'Audit trail of every classification rule that fired during Bhutani bilirubin nomogram
         computation: rule identifier, category, and description.'
+    BhutaniBilirubinNomogramGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a BhutaniBilirubinNomogramGradeRule (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        bhutaniBilirubinNomogramGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-ZONE-HIGH-INTERMEDIATE-01).
+        category:
+          type: string
+          maxLength: 50
+          description: Rule category (e.g. zone-lookup, phototherapy-threshold, exchange-threshold).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - bhutaniBilirubinNomogramGradeId
+      - ruleId
+      - category
+      - description
+    BhutaniBilirubinNomogramGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a BhutaniBilirubinNomogramGradeRule (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        bhutaniBilirubinNomogramGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-ZONE-HIGH-INTERMEDIATE-01).
+        category:
+          type: string
+          maxLength: 50
+          description: Rule category (e.g. zone-lookup, phototherapy-threshold, exchange-threshold).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    BhutaniBilirubinNomogramPatch:
+      type: object
+      description: Partial merge-patch fields for a BhutaniBilirubinNomogram (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the infant being assessed (delete restricted).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the assessing clinician (optional; delete restricted).
+        clinicianName:
+          type: string
+          maxLength: 255
+          description: Name of the assessing clinician as recorded on the assessment.
+        clinicianRole:
+          type: string
+          enum:
+          - midwife
+          - neonatal-nurse
+          - paediatrician
+          - other
+          - ''
+          description: 'Role of the assessing clinician: midwife, neonatal-nurse, paediatrician, or other.'
+        assessedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the assessment was performed.
+        careSetting:
+          type: string
+          enum:
+          - postnatal-ward
+          - neonatal-unit
+          - midwife-led-unit
+          - community
+          - other
+          - ''
+          description: 'Care setting: postnatal-ward, neonatal-unit, midwife-led-unit, community, or other.'
+        infantIdentifier:
+          type: string
+          maxLength: 100
+          description: Local infant identifier as recorded on the assessment.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Infant sex recorded for the assessment: female, male, intersex, or unknown.'
+        bornAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time of birth; used with assessed_at to derive age in hours.
+        gestationalAgeWeeks:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Gestational age at birth in completed weeks; selects the gestation-specific threshold
+            curve.
+        ageHours:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Age at measurement in hours; the nomogram x-axis (may be derived from born_at and
+            assessed_at or entered directly).
+        totalSerumBilirubinUmolL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Measured total serum bilirubin (TSB) in micromoles per litre (umol/L); the nomogram
+            y-axis.
+        measurementMethod:
+          type: string
+          enum:
+          - serum
+          - transcutaneous
+          - ''
+          description: 'Bilirubin measurement method: serum or transcutaneous.'
+        pretermUnder38:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Risk factor (yes/no): gestational age below 38 weeks.'
+        previousSiblingJaundice:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Risk factor (yes/no): previous sibling required phototherapy or had neonatal jaundice.'
+        exclusiveBreastfeeding:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Risk factor (yes/no): infant is exclusively breastfed.'
+        bruising:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Risk factor (yes/no): significant bruising or cephalohaematoma.'
+        bloodGroupIncompatibility:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Risk factor (yes/no): ABO or Rhesus incompatibility, or positive direct antiglobulin
+            test (DAT).'
+        earlyOnsetUnder24h:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Risk factor (yes/no): jaundice onset before 24 hours of age.'
+        clinicalNote:
+          type: string
+          description: Free-text clinical note recorded with the assessment.
     Clinician:
       type: object
       properties:
@@ -2013,6 +2585,123 @@ components:
       - registrationBody
       - registrationNumber
       description: Clinician identifying information for the assessing clinician.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Clinician full name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - midwife
+          - neonatal-nurse
+          - paediatrician
+          - other
+          - ''
+          description: 'Primary clinical role: midwife, neonatal-nurse, paediatrician, or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Clinician full name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - midwife
+          - neonatal-nurse
+          - paediatrician
+          - other
+          - ''
+          description: 'Primary clinical role: midwife, neonatal-nurse, paediatrician, or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
     Patient:
       type: object
       properties:
@@ -2113,6 +2802,173 @@ components:
       - allergiesSummary
       description: Patient demographic information for the newborn infant used by the Bhutani bilirubin
         nomogram assessment record.
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full infant name.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address (of the parent or guardian).
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number (of the parent or guardian).
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Length in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Birth or current weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
+      required:
+      - name
+      - birthDate
+      - sex
+      - allergiesSummary
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full infant name.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address (of the parent or guardian).
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number (of the parent or guardian).
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Length in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Birth or current weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
     Problem:
       type: object
       description: RFC 9457 problem details

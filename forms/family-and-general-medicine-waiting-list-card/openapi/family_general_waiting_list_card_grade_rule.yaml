@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/FamilyGeneralWaitingListCardGradeRule"
+              $ref: "#/components/schemas/FamilyGeneralWaitingListCardGradeRuleCreate"
       responses:
         "200":
           description: The newly created FamilyGeneralWaitingListCardGradeRule
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/FamilyGeneralWaitingListCardGradeRule"
+              $ref: "#/components/schemas/FamilyGeneralWaitingListCardGradeRulePatch"
       responses:
         "200":
           description: The updated FamilyGeneralWaitingListCardGradeRule
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/FamilyGeneralWaitingListCardGradeRule"
+              $ref: "#/components/schemas/FamilyGeneralWaitingListCardGradeRuleCreate"
       responses:
         "200":
           description: The updated FamilyGeneralWaitingListCardGradeRule
@@ -352,3 +352,82 @@ components:
         - category
         - description
       description: Audit trail of every waiting-time-status / clinical-priority / long-wait rule that fired during grading of a waiting list card.
+    FamilyGeneralWaitingListCardGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a FamilyGeneralWaitingListCardGradeRule (server-managed id, created_at, and updated_at omitted).
+      properties:
+        family_general_waiting_list_card_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade row.
+        rule_id:
+          type: string
+          maxLength: 50
+          description: Stable rule identifier (e.g. R-WTS-BREACHED-001).
+        instrument:
+          type: string
+          enum:
+            - waiting-time-status
+            - clinical-priority
+            - long-wait
+          description: "Scoring instrument the rule belongs to: waiting-time-status, clinical-priority, long-wait."
+        band:
+          type: string
+          enum:
+            - within-target
+            - approaching-breach
+            - breached
+            - long-wait
+            - ""
+          description: Band contributed by this rule (e.g. breached).
+        category:
+          type: string
+          maxLength: 50
+          description: Category descriptor (e.g. rtt-18-week, priority-target, long-waiter).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+        - family_general_waiting_list_card_grade_id
+        - rule_id
+        - instrument
+        - band
+        - category
+        - description
+    FamilyGeneralWaitingListCardGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a FamilyGeneralWaitingListCardGradeRule (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        family_general_waiting_list_card_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade row.
+        rule_id:
+          type: string
+          maxLength: 50
+          description: Stable rule identifier (e.g. R-WTS-BREACHED-001).
+        instrument:
+          type: string
+          enum:
+            - waiting-time-status
+            - clinical-priority
+            - long-wait
+          description: "Scoring instrument the rule belongs to: waiting-time-status, clinical-priority, long-wait."
+        band:
+          type: string
+          enum:
+            - within-target
+            - approaching-breach
+            - breached
+            - long-wait
+            - ""
+          description: Band contributed by this rule (e.g. breached).
+        category:
+          type: string
+          maxLength: 50
+          description: Category descriptor (e.g. rtt-18-week, priority-target, long-waiter).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.

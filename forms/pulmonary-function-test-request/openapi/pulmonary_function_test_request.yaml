@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PulmonaryFunctionTestRequest"
+              $ref: "#/components/schemas/PulmonaryFunctionTestRequestCreate"
       responses:
         "200":
           description: The newly created PulmonaryFunctionTestRequest
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PulmonaryFunctionTestRequest"
+              $ref: "#/components/schemas/PulmonaryFunctionTestRequestPatch"
       responses:
         "200":
           description: The updated PulmonaryFunctionTestRequest
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PulmonaryFunctionTestRequest"
+              $ref: "#/components/schemas/PulmonaryFunctionTestRequestCreate"
       responses:
         "200":
           description: The updated PulmonaryFunctionTestRequest
@@ -465,3 +465,291 @@ components:
         - requester_contact
         - notes
       description: Pulmonary function test (lung-function / spirometry) request (referral). Captures the requested test, the clinical indication and question, symptoms, smoking and inhaler background, a safety / contraindication screen, and triage urgency.
+    PulmonaryFunctionTestRequestCreate:
+      type: object
+      description: Writable fields to create or replace a PulmonaryFunctionTestRequest (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - vetted
+            - scheduled
+            - rejected
+            - ""
+          description: "Request lifecycle status: draft, submitted, vetted, scheduled, rejected."
+        site_name:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+            - outpatient
+            - inpatient
+            - community
+            - emergency
+            - ""
+          description: "Care setting: outpatient, inpatient, community, emergency."
+        referral_date:
+          type: [string, 'null']
+          format: date
+          description: Date the referral was made.
+        requested_by_date:
+          type: [string, 'null']
+          format: date
+          description: Date by which the test is requested to be performed.
+        test_type:
+          type: string
+          enum:
+            - spirometry
+            - spirometry-with-reversibility
+            - full-lung-function
+            - gas-transfer-dlco
+            - peak-flow
+            - feno
+            - other
+            - ""
+          description: "Requested test type: spirometry, spirometry-with-reversibility, full-lung-function, gas-transfer-dlco, peak-flow, feno, other."
+        primary_indication:
+          type: string
+          enum:
+            - suspected-asthma
+            - suspected-copd
+            - breathlessness
+            - chronic-cough
+            - pre-operative
+            - occupational-lung-disease
+            - monitoring
+            - restrictive-disease
+            - other
+            - ""
+          description: Primary clinical indication, used for appropriateness scoring.
+        clinical_question:
+          type: string
+          maxLength: 1000
+          description: Specific clinical question the test should answer (highest-value field).
+        relevant_history:
+          type: string
+          maxLength: 1000
+          description: Relevant medical, respiratory, and occupational history.
+        symptom_breathlessness:
+          type: boolean
+          description: Whether the patient reports breathlessness.
+        symptom_cough:
+          type: boolean
+          description: Whether the patient reports cough.
+        symptom_wheeze:
+          type: boolean
+          description: Whether the patient reports wheeze.
+        smoking_status:
+          type: string
+          enum:
+            - never
+            - ex
+            - current
+            - ""
+          description: "Smoking status: never, ex, current."
+        current_inhalers:
+          type: string
+          maxLength: 1000
+          description: Current inhaler / respiratory medication, relevant to withhold instructions before reversibility testing.
+        recent_respiratory_infection:
+          type: boolean
+          description: Whether the patient had a recent respiratory infection (infection-control and result-validity flag).
+        recent_mi_or_eye_abdominal_surgery:
+          type: boolean
+          description: Whether the patient had a recent myocardial infarction or recent eye / thoracic / abdominal surgery (forced-expiration contraindication screen).
+        suspected_active_tuberculosis:
+          type: boolean
+          description: Whether active tuberculosis is suspected (infection-control contraindication for shared equipment).
+        haemoptysis:
+          type: boolean
+          description: Whether the patient has haemoptysis (coughing up blood).
+        screen_complete:
+          type: boolean
+          description: Every question behind the contraindication band was asked; unticked ones do not apply.
+        urgency:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - ""
+          description: "Requested triage urgency: routine, urgent."
+        supervising_consultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requester_contact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.
+      required:
+        - patient_id
+        - clinician_id
+        - status
+        - site_name
+        - setting
+        - test_type
+        - primary_indication
+        - clinical_question
+        - relevant_history
+        - symptom_breathlessness
+        - symptom_cough
+        - symptom_wheeze
+        - smoking_status
+        - current_inhalers
+        - recent_respiratory_infection
+        - recent_mi_or_eye_abdominal_surgery
+        - suspected_active_tuberculosis
+        - haemoptysis
+        - screen_complete
+        - urgency
+        - supervising_consultant
+        - requester_contact
+        - notes
+    PulmonaryFunctionTestRequestPatch:
+      type: object
+      description: Partial merge-patch fields for a PulmonaryFunctionTestRequest (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - vetted
+            - scheduled
+            - rejected
+            - ""
+          description: "Request lifecycle status: draft, submitted, vetted, scheduled, rejected."
+        site_name:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+            - outpatient
+            - inpatient
+            - community
+            - emergency
+            - ""
+          description: "Care setting: outpatient, inpatient, community, emergency."
+        referral_date:
+          type: [string, 'null']
+          format: date
+          description: Date the referral was made.
+        requested_by_date:
+          type: [string, 'null']
+          format: date
+          description: Date by which the test is requested to be performed.
+        test_type:
+          type: string
+          enum:
+            - spirometry
+            - spirometry-with-reversibility
+            - full-lung-function
+            - gas-transfer-dlco
+            - peak-flow
+            - feno
+            - other
+            - ""
+          description: "Requested test type: spirometry, spirometry-with-reversibility, full-lung-function, gas-transfer-dlco, peak-flow, feno, other."
+        primary_indication:
+          type: string
+          enum:
+            - suspected-asthma
+            - suspected-copd
+            - breathlessness
+            - chronic-cough
+            - pre-operative
+            - occupational-lung-disease
+            - monitoring
+            - restrictive-disease
+            - other
+            - ""
+          description: Primary clinical indication, used for appropriateness scoring.
+        clinical_question:
+          type: string
+          maxLength: 1000
+          description: Specific clinical question the test should answer (highest-value field).
+        relevant_history:
+          type: string
+          maxLength: 1000
+          description: Relevant medical, respiratory, and occupational history.
+        symptom_breathlessness:
+          type: boolean
+          description: Whether the patient reports breathlessness.
+        symptom_cough:
+          type: boolean
+          description: Whether the patient reports cough.
+        symptom_wheeze:
+          type: boolean
+          description: Whether the patient reports wheeze.
+        smoking_status:
+          type: string
+          enum:
+            - never
+            - ex
+            - current
+            - ""
+          description: "Smoking status: never, ex, current."
+        current_inhalers:
+          type: string
+          maxLength: 1000
+          description: Current inhaler / respiratory medication, relevant to withhold instructions before reversibility testing.
+        recent_respiratory_infection:
+          type: boolean
+          description: Whether the patient had a recent respiratory infection (infection-control and result-validity flag).
+        recent_mi_or_eye_abdominal_surgery:
+          type: boolean
+          description: Whether the patient had a recent myocardial infarction or recent eye / thoracic / abdominal surgery (forced-expiration contraindication screen).
+        suspected_active_tuberculosis:
+          type: boolean
+          description: Whether active tuberculosis is suspected (infection-control contraindication for shared equipment).
+        haemoptysis:
+          type: boolean
+          description: Whether the patient has haemoptysis (coughing up blood).
+        screen_complete:
+          type: boolean
+          description: Every question behind the contraindication band was asked; unticked ones do not apply.
+        urgency:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - ""
+          description: "Requested triage urgency: routine, urgent."
+        supervising_consultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requester_contact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.

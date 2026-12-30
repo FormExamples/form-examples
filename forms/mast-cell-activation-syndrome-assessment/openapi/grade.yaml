@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradeCreate"
       responses:
         "200":
           description: The newly created Grade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradePatch"
       responses:
         "200":
           description: The updated Grade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradeCreate"
       responses:
         "200":
           description: The updated Grade
@@ -372,3 +372,118 @@ components:
         - trigger_count
         - graded_at
       description: Computed MCAS symptom grading result across multiple organ systems. One-to-one child of assessment.
+    GradeCreate:
+      type: object
+      description: Writable fields to create or replace a Grade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        total_symptom_score:
+          type: [integer, 'null']
+          format: int32
+          description: Total cumulative symptom severity score across all organ systems. Null while an answer it needs is missing.
+        dermatological_score:
+          type: integer
+          format: int32
+          description: Symptom severity score for dermatological system.
+        gastrointestinal_score:
+          type: integer
+          format: int32
+          description: Symptom severity score for gastrointestinal system.
+        cardiovascular_score:
+          type: integer
+          format: int32
+          description: Symptom severity score for cardiovascular system.
+        respiratory_score:
+          type: integer
+          format: int32
+          description: Symptom severity score for respiratory system.
+        neurological_score:
+          type: integer
+          format: int32
+          description: Symptom severity score for neurological system.
+        organ_system_count:
+          type: integer
+          format: int32
+          description: Number of organ systems affected (0-5).
+        severity_level:
+          type: string
+          enum:
+            - mild
+            - moderate
+            - severe
+            - ""
+          description: "Overall severity classification: mild, moderate, or severe."
+        trigger_count:
+          type: integer
+          format: int32
+          description: Number of identified symptom triggers.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the grading was computed.
+      required:
+        - assessment_id
+        - dermatological_score
+        - gastrointestinal_score
+        - cardiovascular_score
+        - respiratory_score
+        - neurological_score
+        - organ_system_count
+        - severity_level
+        - trigger_count
+        - graded_at
+    GradePatch:
+      type: object
+      description: Partial merge-patch fields for a Grade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        total_symptom_score:
+          type: [integer, 'null']
+          format: int32
+          description: Total cumulative symptom severity score across all organ systems. Null while an answer it needs is missing.
+        dermatological_score:
+          type: integer
+          format: int32
+          description: Symptom severity score for dermatological system.
+        gastrointestinal_score:
+          type: integer
+          format: int32
+          description: Symptom severity score for gastrointestinal system.
+        cardiovascular_score:
+          type: integer
+          format: int32
+          description: Symptom severity score for cardiovascular system.
+        respiratory_score:
+          type: integer
+          format: int32
+          description: Symptom severity score for respiratory system.
+        neurological_score:
+          type: integer
+          format: int32
+          description: Symptom severity score for neurological system.
+        organ_system_count:
+          type: integer
+          format: int32
+          description: Number of organ systems affected (0-5).
+        severity_level:
+          type: string
+          enum:
+            - mild
+            - moderate
+            - severe
+            - ""
+          description: "Overall severity classification: mild, moderate, or severe."
+        trigger_count:
+          type: integer
+          format: int32
+          description: Number of identified symptom triggers.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the grading was computed.

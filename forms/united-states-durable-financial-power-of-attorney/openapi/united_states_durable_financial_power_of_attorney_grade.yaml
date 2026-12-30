@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedStatesDurableFinancialPowerOfAttorneyGrade"
+              $ref: "#/components/schemas/UnitedStatesDurableFinancialPowerOfAttorneyGradeCreate"
       responses:
         "200":
           description: The newly created UnitedStatesDurableFinancialPowerOfAttorneyGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedStatesDurableFinancialPowerOfAttorneyGrade"
+              $ref: "#/components/schemas/UnitedStatesDurableFinancialPowerOfAttorneyGradePatch"
       responses:
         "200":
           description: The updated UnitedStatesDurableFinancialPowerOfAttorneyGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedStatesDurableFinancialPowerOfAttorneyGrade"
+              $ref: "#/components/schemas/UnitedStatesDurableFinancialPowerOfAttorneyGradeCreate"
       responses:
         "200":
           description: The updated UnitedStatesDurableFinancialPowerOfAttorneyGrade
@@ -345,3 +345,69 @@ components:
         - execution_risk_indicated
         - graded_at
       description: "Computed execution-readiness classification: validity class, governing state rule applied, and whether an execution risk is indicated."
+    UnitedStatesDurableFinancialPowerOfAttorneyGradeCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedStatesDurableFinancialPowerOfAttorneyGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        united_states_durable_financial_power_of_attorney_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent instrument (unique, 1:1).
+        validity_class:
+          type: string
+          enum:
+            - ready-to-execute
+            - incomplete
+            - execution-risk
+            - ""
+          description: "Validity classification: ready-to-execute, incomplete, or execution-risk (execution-risk takes precedence)."
+        governing_state:
+          type: string
+          description: Name of the state rule applied, or Uniform default (verify) for an unknown state.
+        execution_risk_indicated:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether an execution risk is indicated (yes/no).
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.
+      required:
+        - united_states_durable_financial_power_of_attorney_id
+        - validity_class
+        - governing_state
+        - execution_risk_indicated
+        - graded_at
+    UnitedStatesDurableFinancialPowerOfAttorneyGradePatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedStatesDurableFinancialPowerOfAttorneyGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        united_states_durable_financial_power_of_attorney_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent instrument (unique, 1:1).
+        validity_class:
+          type: string
+          enum:
+            - ready-to-execute
+            - incomplete
+            - execution-risk
+            - ""
+          description: "Validity classification: ready-to-execute, incomplete, or execution-risk (execution-risk takes precedence)."
+        governing_state:
+          type: string
+          description: Name of the state rule applied, or Uniform default (verify) for an unknown state.
+        execution_risk_indicated:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether an execution risk is indicated (yes/no).
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.

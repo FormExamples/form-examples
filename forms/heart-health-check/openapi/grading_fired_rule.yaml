@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/GradingFiredRule"
+              $ref: "#/components/schemas/GradingFiredRuleCreate"
       responses:
         "200":
           description: The newly created GradingFiredRule
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/GradingFiredRule"
+              $ref: "#/components/schemas/GradingFiredRulePatch"
       responses:
         "200":
           description: The updated GradingFiredRule
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/GradingFiredRule"
+              $ref: "#/components/schemas/GradingFiredRuleCreate"
       responses:
         "200":
           description: The updated GradingFiredRule
@@ -341,3 +341,61 @@ components:
         - description
         - risk_level
       description: Individual risk rules that fired during the Heart Health Check grading. Many-to-one child of grade.
+    GradingFiredRuleCreate:
+      type: object
+      description: Writable fields to create or replace a GradingFiredRule (server-managed id, created_at, and updated_at omitted).
+      properties:
+        grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the grade table.
+        rule_id:
+          type: string
+          maxLength: 20
+          description: Rule identifier (e.g. HHC-001).
+        category:
+          type: string
+          maxLength: 50
+          description: Risk factor category (e.g. Blood Pressure, Diabetes).
+        description:
+          type: string
+          description: Human-readable description of the fired rule.
+        risk_level:
+          type: string
+          enum:
+            - high
+            - medium
+            - low
+          description: "Risk level: high, medium, or low."
+      required:
+        - grade_id
+        - rule_id
+        - category
+        - description
+        - risk_level
+    GradingFiredRulePatch:
+      type: object
+      description: Partial merge-patch fields for a GradingFiredRule (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the grade table.
+        rule_id:
+          type: string
+          maxLength: 20
+          description: Rule identifier (e.g. HHC-001).
+        category:
+          type: string
+          maxLength: 50
+          description: Risk factor category (e.g. Blood Pressure, Diabetes).
+        description:
+          type: string
+          description: Human-readable description of the fired rule.
+        risk_level:
+          type: string
+          enum:
+            - high
+            - medium
+            - low
+          description: "Risk level: high, medium, or low."

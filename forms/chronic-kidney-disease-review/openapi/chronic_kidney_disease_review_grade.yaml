@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ChronicKidneyDiseaseReviewGrade"
+              $ref: "#/components/schemas/ChronicKidneyDiseaseReviewGradeCreate"
       responses:
         "200":
           description: The newly created ChronicKidneyDiseaseReviewGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ChronicKidneyDiseaseReviewGrade"
+              $ref: "#/components/schemas/ChronicKidneyDiseaseReviewGradePatch"
       responses:
         "200":
           description: The updated ChronicKidneyDiseaseReviewGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ChronicKidneyDiseaseReviewGrade"
+              $ref: "#/components/schemas/ChronicKidneyDiseaseReviewGradeCreate"
       responses:
         "200":
           description: The updated ChronicKidneyDiseaseReviewGrade
@@ -379,3 +379,139 @@ components:
         - review_status
         - graded_at
       description: "Computed KDIGO classification and completeness grading result for a CKD annual review: G-stage, albuminuria stage, KDIGO risk zone, review status, the selected blood-pressure target and whether it is met, and the completeness score. 1:1 with the parent review."
+    ChronicKidneyDiseaseReviewGradeCreate:
+      type: object
+      description: Writable fields to create or replace a ChronicKidneyDiseaseReviewGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        chronic_kidney_disease_review_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent CKD review (unique, 1:1).
+        gfr_category:
+          type: [string, 'null']
+          enum:
+            - G1
+            - G2
+            - G3a
+            - G3b
+            - G4
+            - G5
+            - ""
+            - null
+          description: "KDIGO G-stage from the current eGFR: G1, G2, G3a, G3b, G4, or G5 (null when eGFR missing)."
+        albuminuria_category:
+          type: [string, 'null']
+          enum:
+            - A1
+            - A2
+            - A3
+            - ""
+            - null
+          description: "KDIGO albuminuria stage from the urine ACR: A1, A2, or A3 (null when ACR missing)."
+        kdigo_risk_zone:
+          type: [string, 'null']
+          enum:
+            - low
+            - moderate
+            - high
+            - very-high
+            - ""
+            - null
+          description: "KDIGO risk zone from the G-stage x albuminuria-stage heat-map: low, moderate, high, or very-high (null when either stage missing)."
+        review_status:
+          type: string
+          enum:
+            - complete
+            - partial
+            - incomplete
+            - ""
+          description: "Review completeness: complete, partial, or incomplete."
+        blood_pressure_target_systolic:
+          type: [integer, 'null']
+          format: int32
+          description: Selected systolic blood-pressure target in mmHg (130 when ACR >= 70, else 140; null until the ACR is recorded).
+        blood_pressure_target_diastolic:
+          type: [integer, 'null']
+          format: int32
+          description: Selected diastolic blood-pressure target in mmHg (80 when ACR >= 70, else 90; null until the ACR is recorded).
+        blood_pressure_at_target:
+          type: [boolean, 'null']
+          description: Whether the recorded blood pressure is below the selected target (null when blood pressure missing).
+        completeness_score:
+          type: [integer, 'null']
+          format: int32
+          description: Integer count of recorded review bundle items (eGFR, ACR, BP, medication review, core bloods).
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+      required:
+        - chronic_kidney_disease_review_id
+        - review_status
+        - graded_at
+    ChronicKidneyDiseaseReviewGradePatch:
+      type: object
+      description: Partial merge-patch fields for a ChronicKidneyDiseaseReviewGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        chronic_kidney_disease_review_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent CKD review (unique, 1:1).
+        gfr_category:
+          type: [string, 'null']
+          enum:
+            - G1
+            - G2
+            - G3a
+            - G3b
+            - G4
+            - G5
+            - ""
+            - null
+          description: "KDIGO G-stage from the current eGFR: G1, G2, G3a, G3b, G4, or G5 (null when eGFR missing)."
+        albuminuria_category:
+          type: [string, 'null']
+          enum:
+            - A1
+            - A2
+            - A3
+            - ""
+            - null
+          description: "KDIGO albuminuria stage from the urine ACR: A1, A2, or A3 (null when ACR missing)."
+        kdigo_risk_zone:
+          type: [string, 'null']
+          enum:
+            - low
+            - moderate
+            - high
+            - very-high
+            - ""
+            - null
+          description: "KDIGO risk zone from the G-stage x albuminuria-stage heat-map: low, moderate, high, or very-high (null when either stage missing)."
+        review_status:
+          type: string
+          enum:
+            - complete
+            - partial
+            - incomplete
+            - ""
+          description: "Review completeness: complete, partial, or incomplete."
+        blood_pressure_target_systolic:
+          type: [integer, 'null']
+          format: int32
+          description: Selected systolic blood-pressure target in mmHg (130 when ACR >= 70, else 140; null until the ACR is recorded).
+        blood_pressure_target_diastolic:
+          type: [integer, 'null']
+          format: int32
+          description: Selected diastolic blood-pressure target in mmHg (80 when ACR >= 70, else 90; null until the ACR is recorded).
+        blood_pressure_at_target:
+          type: [boolean, 'null']
+          description: Whether the recorded blood pressure is below the selected target (null when blood pressure missing).
+        completeness_score:
+          type: [integer, 'null']
+          format: int32
+          description: Integer count of recorded review bundle items (eGFR, ACR, BP, medication review, core bloods).
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.

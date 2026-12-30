@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/OkrGradeFlag"
+              $ref: "#/components/schemas/OkrGradeFlagCreate"
       responses:
         "200":
           description: The newly created OkrGradeFlag
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/OkrGradeFlag"
+              $ref: "#/components/schemas/OkrGradeFlagPatch"
       responses:
         "200":
           description: The updated OkrGradeFlag
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/OkrGradeFlag"
+              $ref: "#/components/schemas/OkrGradeFlagCreate"
       responses:
         "200":
           description: The updated OkrGradeFlag
@@ -350,3 +350,80 @@ components:
         - priority
         - description
       description: A risk flag attached to an OKR grade. Computed independently of the composite RAG.
+    OkrGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a OkrGradeFlag (server-managed id, created_at, and updated_at omitted).
+      properties:
+        okr_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent okr_grade.
+        flag_code:
+          type: string
+          enum:
+            - mis-aligned
+            - orphaned
+            - non-smart
+            - unmeasurable
+            - no-dri
+            - committed-at-risk
+            - pace-collapse
+            - confidence-collapse
+            - stale-check-in
+            - cascading-broken
+            - over-scoped
+            - moonshot-progress
+            - ""
+          description: "Flag code: mis-aligned, orphaned, non-smart, unmeasurable, no-dri, committed-at-risk, pace-collapse, confidence-collapse, stale-check-in, cascading-broken, over-scoped, moonshot-progress."
+        priority:
+          type: string
+          enum:
+            - high
+            - medium
+            - low
+            - ""
+          description: "Flag priority: high, medium, low."
+        description:
+          type: string
+          description: Human-readable description of why the flag fired.
+      required:
+        - okr_grade_id
+        - flag_code
+        - priority
+        - description
+    OkrGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a OkrGradeFlag (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        okr_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent okr_grade.
+        flag_code:
+          type: string
+          enum:
+            - mis-aligned
+            - orphaned
+            - non-smart
+            - unmeasurable
+            - no-dri
+            - committed-at-risk
+            - pace-collapse
+            - confidence-collapse
+            - stale-check-in
+            - cascading-broken
+            - over-scoped
+            - moonshot-progress
+            - ""
+          description: "Flag code: mis-aligned, orphaned, non-smart, unmeasurable, no-dri, committed-at-risk, pace-collapse, confidence-collapse, stale-check-in, cascading-broken, over-scoped, moonshot-progress."
+        priority:
+          type: string
+          enum:
+            - high
+            - medium
+            - low
+            - ""
+          description: "Flag priority: high, medium, low."
+        description:
+          type: string
+          description: Human-readable description of why the flag fired.

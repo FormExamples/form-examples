@@ -82,7 +82,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CapriniVenousThromboembolismRiskAssessmentGradeFlag'
+              $ref: '#/components/schemas/CapriniVenousThromboembolismRiskAssessmentGradeFlagCreate'
       responses:
         '200':
           description: The newly created CapriniVenousThromboembolismRiskAssessmentGradeFlag
@@ -166,7 +166,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CapriniVenousThromboembolismRiskAssessmentGradeFlag'
+              $ref: '#/components/schemas/CapriniVenousThromboembolismRiskAssessmentGradeFlagPatch'
       responses:
         '200':
           description: The updated CapriniVenousThromboembolismRiskAssessmentGradeFlag
@@ -213,7 +213,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CapriniVenousThromboembolismRiskAssessmentGradeFlag'
+              $ref: '#/components/schemas/CapriniVenousThromboembolismRiskAssessmentGradeFlagCreate'
       responses:
         '200':
           description: The updated CapriniVenousThromboembolismRiskAssessmentGradeFlag
@@ -341,7 +341,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CapriniVenousThromboembolismRiskAssessmentGradeRule'
+              $ref: '#/components/schemas/CapriniVenousThromboembolismRiskAssessmentGradeRuleCreate'
       responses:
         '200':
           description: The newly created CapriniVenousThromboembolismRiskAssessmentGradeRule
@@ -425,7 +425,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CapriniVenousThromboembolismRiskAssessmentGradeRule'
+              $ref: '#/components/schemas/CapriniVenousThromboembolismRiskAssessmentGradeRulePatch'
       responses:
         '200':
           description: The updated CapriniVenousThromboembolismRiskAssessmentGradeRule
@@ -472,7 +472,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CapriniVenousThromboembolismRiskAssessmentGradeRule'
+              $ref: '#/components/schemas/CapriniVenousThromboembolismRiskAssessmentGradeRuleCreate'
       responses:
         '200':
           description: The updated CapriniVenousThromboembolismRiskAssessmentGradeRule
@@ -599,7 +599,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CapriniVenousThromboembolismRiskAssessmentGrade'
+              $ref: '#/components/schemas/CapriniVenousThromboembolismRiskAssessmentGradeCreate'
       responses:
         '200':
           description: The newly created CapriniVenousThromboembolismRiskAssessmentGrade
@@ -683,7 +683,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CapriniVenousThromboembolismRiskAssessmentGrade'
+              $ref: '#/components/schemas/CapriniVenousThromboembolismRiskAssessmentGradePatch'
       responses:
         '200':
           description: The updated CapriniVenousThromboembolismRiskAssessmentGrade
@@ -730,7 +730,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CapriniVenousThromboembolismRiskAssessmentGrade'
+              $ref: '#/components/schemas/CapriniVenousThromboembolismRiskAssessmentGradeCreate'
       responses:
         '200':
           description: The updated CapriniVenousThromboembolismRiskAssessmentGrade
@@ -857,7 +857,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CapriniVenousThromboembolismRiskAssessment'
+              $ref: '#/components/schemas/CapriniVenousThromboembolismRiskAssessmentCreate'
       responses:
         '200':
           description: The newly created CapriniVenousThromboembolismRiskAssessment
@@ -941,7 +941,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CapriniVenousThromboembolismRiskAssessment'
+              $ref: '#/components/schemas/CapriniVenousThromboembolismRiskAssessmentPatch'
       responses:
         '200':
           description: The updated CapriniVenousThromboembolismRiskAssessment
@@ -988,7 +988,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CapriniVenousThromboembolismRiskAssessment'
+              $ref: '#/components/schemas/CapriniVenousThromboembolismRiskAssessmentCreate'
       responses:
         '200':
           description: The updated CapriniVenousThromboembolismRiskAssessment
@@ -1115,7 +1115,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -1199,7 +1199,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -1246,7 +1246,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -1386,7 +1386,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -1470,7 +1470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -1517,7 +1517,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -1979,6 +1979,389 @@ components:
       description: 'Main Caprini VTE risk-assessment record: assessment context, patient identification,
         age band, weighted yes/no risk-factor inputs (1-, 2-, 3-, and 5-point groups), and the bleeding-risk
         input.'
+    CapriniVenousThromboembolismRiskAssessmentCreate:
+      type: object
+      description: Writable fields to create or replace a CapriniVenousThromboembolismRiskAssessment (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being assessed (delete restricted).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the assessing clinician (optional; delete restricted).
+        clinicianName:
+          type: string
+          maxLength: 255
+          description: Name of the assessing clinician as recorded on the assessment.
+        clinicianRole:
+          type: string
+          enum:
+          - doctor
+          - surgeon
+          - nurse
+          - pharmacist
+          - other
+          - ''
+          description: 'Role of the assessing clinician: doctor, surgeon, nurse, pharmacist, or other.'
+        assessedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the assessment was performed.
+        careSetting:
+          type: string
+          enum:
+          - surgical-ward
+          - medical-ward
+          - pre-operative-clinic
+          - other
+          - ''
+          description: 'Care setting: surgical-ward, medical-ward, pre-operative-clinic, or other.'
+        admissionType:
+          type: string
+          enum:
+          - surgical
+          - medical
+          - ''
+          description: 'Admission type: surgical or medical.'
+        patientIdentifier:
+          type: string
+          maxLength: 100
+          description: Local patient identifier as recorded on the assessment.
+        ageBand:
+          type: string
+          enum:
+          - under-41
+          - 41-60
+          - 61-74
+          - 75-plus
+          - ''
+          description: 'Age band contributing weight: under-41 (0), 41-60 (1), 61-74 (2), or 75-plus (3).'
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Patient sex recorded for the assessment: female, male, intersex, or unknown.'
+        minorSurgery:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 1-point factor — minor surgery planned or performed.
+        recentMajorSurgery:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 1-point factor — major surgery within the past month.
+        varicoseVeins:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 1-point factor — varicose veins.
+        inflammatoryBowelDisease:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 1-point factor — inflammatory bowel disease.
+        swollenLegs:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 1-point factor — swollen legs (current).
+        obesity:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 1-point factor — obesity (BMI >= 30).
+        acuteMyocardialInfarction:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 1-point factor — acute myocardial infarction.
+        congestiveHeartFailure:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 1-point factor — congestive heart failure (within the past month).
+        sepsis:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 1-point factor — sepsis (within the past month).
+        seriousLungDisease:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 1-point factor — serious lung disease including pneumonia (within the past month).
+        abnormalPulmonaryFunction:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 1-point factor — abnormal pulmonary function (e.g. COPD).
+        medicalPatientBedRest:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 1-point factor — medical patient currently on bed rest.
+        oralContraceptiveOrHrt:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 1-point factor — oral contraceptive or hormone replacement therapy.
+        pregnancyOrPostpartum:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 1-point factor — pregnancy or postpartum (within the past month).
+        adversePregnancyHistory:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 1-point factor — history of unexplained or recurrent spontaneous abortion.
+        arthroscopicSurgery:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 2-point factor — arthroscopic surgery.
+        majorOpenSurgery:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 2-point factor — major open surgery (> 45 minutes).
+        laparoscopicSurgery:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 2-point factor — laparoscopic surgery (> 45 minutes).
+        malignancy:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 2-point factor — malignancy (present or previous).
+        confinedToBed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 2-point factor — confined to bed (> 72 hours).
+        immobilisingCast:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 2-point factor — immobilising plaster cast.
+        centralVenousAccess:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 2-point factor — central venous access.
+        historyOfVte:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 3-point factor — personal history of venous thromboembolism.
+        familyHistoryOfThrombosis:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 3-point factor — family history of thrombosis.
+        factorVLeiden:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 3-point factor — Factor V Leiden mutation.
+        prothrombin20210a:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 3-point factor — prothrombin 20210A mutation.
+        lupusAnticoagulant:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 3-point factor — lupus anticoagulant positive.
+        anticardiolipinAntibodies:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 3-point factor — elevated anticardiolipin antibodies.
+        elevatedHomocysteine:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 3-point factor — elevated serum homocysteine.
+        heparinInducedThrombocytopenia:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 3-point factor — heparin-induced thrombocytopenia (HIT).
+        otherThrombophilia:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 3-point factor — other congenital or acquired thrombophilia.
+        stroke:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 5-point factor — stroke (within the past month).
+        electiveArthroplasty:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 5-point factor — elective major lower-extremity arthroplasty.
+        hipPelvisLegFracture:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 5-point factor — hip, pelvis, or leg fracture.
+        acuteSpinalCordInjury:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 5-point factor — acute spinal cord injury with paralysis (within the past month).
+        multipleTrauma:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 5-point factor — multiple trauma (within the past month).
+        highBleedingRisk:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Bleeding-risk input — an active or high risk of bleeding that contraindicates pharmacological
+            prophylaxis.
+        clinicalNote:
+          type: string
+          description: Free-text clinical note recorded with the assessment.
+      required:
+      - patientId
+      - clinicianName
+      - clinicianRole
+      - careSetting
+      - admissionType
+      - patientIdentifier
+      - ageBand
+      - sex
+      - minorSurgery
+      - recentMajorSurgery
+      - varicoseVeins
+      - inflammatoryBowelDisease
+      - swollenLegs
+      - obesity
+      - acuteMyocardialInfarction
+      - congestiveHeartFailure
+      - sepsis
+      - seriousLungDisease
+      - abnormalPulmonaryFunction
+      - medicalPatientBedRest
+      - oralContraceptiveOrHrt
+      - pregnancyOrPostpartum
+      - adversePregnancyHistory
+      - arthroscopicSurgery
+      - majorOpenSurgery
+      - laparoscopicSurgery
+      - malignancy
+      - confinedToBed
+      - immobilisingCast
+      - centralVenousAccess
+      - historyOfVte
+      - familyHistoryOfThrombosis
+      - factorVLeiden
+      - prothrombin20210a
+      - lupusAnticoagulant
+      - anticardiolipinAntibodies
+      - elevatedHomocysteine
+      - heparinInducedThrombocytopenia
+      - otherThrombophilia
+      - stroke
+      - electiveArthroplasty
+      - hipPelvisLegFracture
+      - acuteSpinalCordInjury
+      - multipleTrauma
+      - highBleedingRisk
+      - clinicalNote
     CapriniVenousThromboembolismRiskAssessmentGrade:
       type: object
       properties:
@@ -2032,6 +2415,45 @@ components:
       - gradedAt
       description: 'Computed Caprini grading result: summed total score, derived risk band (very-low /
         low / moderate / high), and the recommended prophylaxis strategy.'
+    CapriniVenousThromboembolismRiskAssessmentGradeCreate:
+      type: object
+      description: Writable fields to create or replace a CapriniVenousThromboembolismRiskAssessmentGrade
+        (server-managed id, created_at, and updated_at omitted).
+      properties:
+        capriniVenousThromboembolismRiskAssessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        totalScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Summed Caprini score: age-band weight plus the fixed weight of every fired factor
+            (0..40+).'
+        riskBand:
+          type: string
+          enum:
+          - very-low
+          - low
+          - moderate
+          - high
+          - ''
+          description: 'Derived risk band: very-low (0), low (1-2), moderate (3-4), or high (>= 5). Empty
+            while an answer it needs is missing.'
+        prophylaxisRecommendation:
+          type: string
+          description: 'Recommended prophylaxis strategy: early-ambulation, mechanical, pharmacological-or-mechanical,
+            or pharmacological-plus-mechanical (downgraded to mechanical when the bleeding risk is high).'
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+      required:
+      - capriniVenousThromboembolismRiskAssessmentId
+      - riskBand
+      - prophylaxisRecommendation
+      - gradedAt
     CapriniVenousThromboembolismRiskAssessmentGradeFlag:
       type: object
       properties:
@@ -2095,6 +2517,131 @@ components:
       - suggestedAction
       description: Red-flag issues that fire independently of the total score, with priority and a suggested
         action for the clinical team.
+    CapriniVenousThromboembolismRiskAssessmentGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a CapriniVenousThromboembolismRiskAssessmentGradeFlag
+        (server-managed id, created_at, and updated_at omitted).
+      properties:
+        capriniVenousThromboembolismRiskAssessmentGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-HIGH-VTE-RISK-001).
+        category:
+          type: string
+          enum:
+          - high-vte-risk
+          - bleeding-contraindication
+          - prior-vte
+          - known-thrombophilia
+          - incomplete-assessment
+          - other
+          - ''
+          description: 'Flag category: high-vte-risk, bleeding-contraindication, prior-vte, known-thrombophilia,
+            incomplete-assessment, or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "commence pharmacological prophylaxis after bleeding-risk
+            review").
+      required:
+      - capriniVenousThromboembolismRiskAssessmentGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    CapriniVenousThromboembolismRiskAssessmentGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a CapriniVenousThromboembolismRiskAssessmentGradeFlag
+        (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        capriniVenousThromboembolismRiskAssessmentGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-HIGH-VTE-RISK-001).
+        category:
+          type: string
+          enum:
+          - high-vte-risk
+          - bleeding-contraindication
+          - prior-vte
+          - known-thrombophilia
+          - incomplete-assessment
+          - other
+          - ''
+          description: 'Flag category: high-vte-risk, bleeding-contraindication, prior-vte, known-thrombophilia,
+            incomplete-assessment, or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "commence pharmacological prophylaxis after bleeding-risk
+            review").
+    CapriniVenousThromboembolismRiskAssessmentGradePatch:
+      type: object
+      description: Partial merge-patch fields for a CapriniVenousThromboembolismRiskAssessmentGrade (omitted
+        fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        capriniVenousThromboembolismRiskAssessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        totalScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Summed Caprini score: age-band weight plus the fixed weight of every fired factor
+            (0..40+).'
+        riskBand:
+          type: string
+          enum:
+          - very-low
+          - low
+          - moderate
+          - high
+          - ''
+          description: 'Derived risk band: very-low (0), low (1-2), moderate (3-4), or high (>= 5). Empty
+            while an answer it needs is missing.'
+        prophylaxisRecommendation:
+          type: string
+          description: 'Recommended prophylaxis strategy: early-ambulation, mechanical, pharmacological-or-mechanical,
+            or pharmacological-plus-mechanical (downgraded to mechanical when the bleeding risk is high).'
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
     CapriniVenousThromboembolismRiskAssessmentGradeRule:
       type: object
       properties:
@@ -2157,6 +2704,431 @@ components:
       - description
       description: 'Audit trail of every grading rule that fired during Caprini computation: fired factor
         (or age band), weight group, points contributed, category, and description.'
+    CapriniVenousThromboembolismRiskAssessmentGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a CapriniVenousThromboembolismRiskAssessmentGradeRule
+        (server-managed id, created_at, and updated_at omitted).
+      properties:
+        capriniVenousThromboembolismRiskAssessmentGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 80
+          description: Stable rule identifier (e.g. R-HISTORY-OF-VTE-3POINT-01).
+        factor:
+          type: string
+          maxLength: 60
+          description: Fired factor key (e.g. history_of_vte) or age_band that contributed the points.
+        weightGroup:
+          type: string
+          enum:
+          - age
+          - 1-point
+          - 2-point
+          - 3-point
+          - 5-point
+          - ''
+          description: 'Weight group the rule belongs to: age, 1-point, 2-point, 3-point, or 5-point.'
+        points:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points contributed by this rule (1, 2, 3, 5, or the 0-3 age-band weight).
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. surgical, thrombophilia, mobility, age-band).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - capriniVenousThromboembolismRiskAssessmentGradeId
+      - ruleId
+      - factor
+      - weightGroup
+      - category
+      - description
+    CapriniVenousThromboembolismRiskAssessmentGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a CapriniVenousThromboembolismRiskAssessmentGradeRule
+        (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        capriniVenousThromboembolismRiskAssessmentGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 80
+          description: Stable rule identifier (e.g. R-HISTORY-OF-VTE-3POINT-01).
+        factor:
+          type: string
+          maxLength: 60
+          description: Fired factor key (e.g. history_of_vte) or age_band that contributed the points.
+        weightGroup:
+          type: string
+          enum:
+          - age
+          - 1-point
+          - 2-point
+          - 3-point
+          - 5-point
+          - ''
+          description: 'Weight group the rule belongs to: age, 1-point, 2-point, 3-point, or 5-point.'
+        points:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points contributed by this rule (1, 2, 3, 5, or the 0-3 age-band weight).
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. surgical, thrombophilia, mobility, age-band).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    CapriniVenousThromboembolismRiskAssessmentPatch:
+      type: object
+      description: Partial merge-patch fields for a CapriniVenousThromboembolismRiskAssessment (omitted
+        fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being assessed (delete restricted).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the assessing clinician (optional; delete restricted).
+        clinicianName:
+          type: string
+          maxLength: 255
+          description: Name of the assessing clinician as recorded on the assessment.
+        clinicianRole:
+          type: string
+          enum:
+          - doctor
+          - surgeon
+          - nurse
+          - pharmacist
+          - other
+          - ''
+          description: 'Role of the assessing clinician: doctor, surgeon, nurse, pharmacist, or other.'
+        assessedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the assessment was performed.
+        careSetting:
+          type: string
+          enum:
+          - surgical-ward
+          - medical-ward
+          - pre-operative-clinic
+          - other
+          - ''
+          description: 'Care setting: surgical-ward, medical-ward, pre-operative-clinic, or other.'
+        admissionType:
+          type: string
+          enum:
+          - surgical
+          - medical
+          - ''
+          description: 'Admission type: surgical or medical.'
+        patientIdentifier:
+          type: string
+          maxLength: 100
+          description: Local patient identifier as recorded on the assessment.
+        ageBand:
+          type: string
+          enum:
+          - under-41
+          - 41-60
+          - 61-74
+          - 75-plus
+          - ''
+          description: 'Age band contributing weight: under-41 (0), 41-60 (1), 61-74 (2), or 75-plus (3).'
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Patient sex recorded for the assessment: female, male, intersex, or unknown.'
+        minorSurgery:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 1-point factor — minor surgery planned or performed.
+        recentMajorSurgery:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 1-point factor — major surgery within the past month.
+        varicoseVeins:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 1-point factor — varicose veins.
+        inflammatoryBowelDisease:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 1-point factor — inflammatory bowel disease.
+        swollenLegs:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 1-point factor — swollen legs (current).
+        obesity:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 1-point factor — obesity (BMI >= 30).
+        acuteMyocardialInfarction:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 1-point factor — acute myocardial infarction.
+        congestiveHeartFailure:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 1-point factor — congestive heart failure (within the past month).
+        sepsis:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 1-point factor — sepsis (within the past month).
+        seriousLungDisease:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 1-point factor — serious lung disease including pneumonia (within the past month).
+        abnormalPulmonaryFunction:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 1-point factor — abnormal pulmonary function (e.g. COPD).
+        medicalPatientBedRest:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 1-point factor — medical patient currently on bed rest.
+        oralContraceptiveOrHrt:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 1-point factor — oral contraceptive or hormone replacement therapy.
+        pregnancyOrPostpartum:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 1-point factor — pregnancy or postpartum (within the past month).
+        adversePregnancyHistory:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 1-point factor — history of unexplained or recurrent spontaneous abortion.
+        arthroscopicSurgery:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 2-point factor — arthroscopic surgery.
+        majorOpenSurgery:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 2-point factor — major open surgery (> 45 minutes).
+        laparoscopicSurgery:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 2-point factor — laparoscopic surgery (> 45 minutes).
+        malignancy:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 2-point factor — malignancy (present or previous).
+        confinedToBed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 2-point factor — confined to bed (> 72 hours).
+        immobilisingCast:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 2-point factor — immobilising plaster cast.
+        centralVenousAccess:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 2-point factor — central venous access.
+        historyOfVte:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 3-point factor — personal history of venous thromboembolism.
+        familyHistoryOfThrombosis:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 3-point factor — family history of thrombosis.
+        factorVLeiden:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 3-point factor — Factor V Leiden mutation.
+        prothrombin20210a:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 3-point factor — prothrombin 20210A mutation.
+        lupusAnticoagulant:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 3-point factor — lupus anticoagulant positive.
+        anticardiolipinAntibodies:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 3-point factor — elevated anticardiolipin antibodies.
+        elevatedHomocysteine:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 3-point factor — elevated serum homocysteine.
+        heparinInducedThrombocytopenia:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 3-point factor — heparin-induced thrombocytopenia (HIT).
+        otherThrombophilia:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 3-point factor — other congenital or acquired thrombophilia.
+        stroke:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 5-point factor — stroke (within the past month).
+        electiveArthroplasty:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 5-point factor — elective major lower-extremity arthroplasty.
+        hipPelvisLegFracture:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 5-point factor — hip, pelvis, or leg fracture.
+        acuteSpinalCordInjury:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 5-point factor — acute spinal cord injury with paralysis (within the past month).
+        multipleTrauma:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 5-point factor — multiple trauma (within the past month).
+        highBleedingRisk:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Bleeding-risk input — an active or high risk of bleeding that contraindicates pharmacological
+            prophylaxis.
+        clinicalNote:
+          type: string
+          description: Free-text clinical note recorded with the assessment.
     Clinician:
       type: object
       properties:
@@ -2232,6 +3204,125 @@ components:
       - registrationBody
       - registrationNumber
       description: Clinician identifying information for the assessing clinician.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Clinician full name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - doctor
+          - surgeon
+          - nurse
+          - pharmacist
+          - other
+          - ''
+          description: 'Primary clinical role: doctor, surgeon, nurse, pharmacist, or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Clinician full name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - doctor
+          - surgeon
+          - nurse
+          - pharmacist
+          - other
+          - ''
+          description: 'Primary clinical role: doctor, surgeon, nurse, pharmacist, or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
     Patient:
       type: object
       properties:
@@ -2331,6 +3422,173 @@ components:
       - sex
       - allergiesSummary
       description: Patient demographic information used by the Caprini VTE risk-assessment record.
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
+      required:
+      - name
+      - birthDate
+      - sex
+      - allergiesSummary
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
     Problem:
       type: object
       description: RFC 9457 problem details

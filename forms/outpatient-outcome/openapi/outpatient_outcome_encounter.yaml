@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/OutpatientOutcomeEncounter"
+              $ref: "#/components/schemas/OutpatientOutcomeEncounterCreate"
       responses:
         "200":
           description: The newly created OutpatientOutcomeEncounter
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/OutpatientOutcomeEncounter"
+              $ref: "#/components/schemas/OutpatientOutcomeEncounterPatch"
       responses:
         "200":
           description: The updated OutpatientOutcomeEncounter
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/OutpatientOutcomeEncounter"
+              $ref: "#/components/schemas/OutpatientOutcomeEncounterCreate"
       responses:
         "200":
           description: The updated OutpatientOutcomeEncounter
@@ -350,3 +350,80 @@ components:
         - modality
         - appointment_type
       description: "Outpatient encounter metadata: clinic date, specialty, clinician, modality, appointment type."
+    OutpatientOutcomeEncounterCreate:
+      type: object
+      description: Writable fields to create or replace a OutpatientOutcomeEncounter (server-managed id, created_at, and updated_at omitted).
+      properties:
+        outpatient_outcome_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        clinic_date:
+          type: [string, 'null']
+          format: date
+          description: Date of the outpatient clinic attendance.
+        specialty:
+          type: string
+          maxLength: 100
+          description: Clinical specialty (e.g., cardiology, orthopaedics).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the clinician who saw the patient.
+        modality:
+          type: string
+          enum:
+            - in_person
+            - telephone
+            - video
+            - ""
+          description: "Consultation modality: in_person, telephone, video, or empty."
+        appointment_type:
+          type: string
+          enum:
+            - new
+            - follow_up
+            - pifu
+            - ""
+          description: "Appointment type: new, follow_up, pifu (patient initiated follow up), or empty."
+      required:
+        - outpatient_outcome_id
+        - specialty
+        - modality
+        - appointment_type
+    OutpatientOutcomeEncounterPatch:
+      type: object
+      description: Partial merge-patch fields for a OutpatientOutcomeEncounter (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        outpatient_outcome_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        clinic_date:
+          type: [string, 'null']
+          format: date
+          description: Date of the outpatient clinic attendance.
+        specialty:
+          type: string
+          maxLength: 100
+          description: Clinical specialty (e.g., cardiology, orthopaedics).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the clinician who saw the patient.
+        modality:
+          type: string
+          enum:
+            - in_person
+            - telephone
+            - video
+            - ""
+          description: "Consultation modality: in_person, telephone, video, or empty."
+        appointment_type:
+          type: string
+          enum:
+            - new
+            - follow_up
+            - pifu
+            - ""
+          description: "Appointment type: new, follow_up, pifu (patient initiated follow up), or empty."

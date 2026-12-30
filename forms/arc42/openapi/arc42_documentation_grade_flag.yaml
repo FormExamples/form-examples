@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Arc42DocumentationGradeFlag"
+              $ref: "#/components/schemas/Arc42DocumentationGradeFlagCreate"
       responses:
         "200":
           description: The newly created Arc42DocumentationGradeFlag
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Arc42DocumentationGradeFlag"
+              $ref: "#/components/schemas/Arc42DocumentationGradeFlagPatch"
       responses:
         "200":
           description: The updated Arc42DocumentationGradeFlag
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Arc42DocumentationGradeFlag"
+              $ref: "#/components/schemas/Arc42DocumentationGradeFlagCreate"
       responses:
         "200":
           description: The updated Arc42DocumentationGradeFlag
@@ -341,3 +341,61 @@ components:
         - priority
         - description
       description: Additional flag fired during arc42 documentation grading, independent of the maturity band.
+    Arc42DocumentationGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a Arc42DocumentationGradeFlag (server-managed id, created_at, and updated_at omitted).
+      properties:
+        arc42_documentation_grade_id:
+          type: string
+          format: uuid
+          description: Parent grade record (cascade-deleted).
+        ordinal:
+          type: integer
+          format: int32
+          description: Display/order index within the parent grade record.
+        category:
+          type: string
+          description: Category of the flag (e.g. missing-stakeholders, insufficient-adrs, no-deployment-view).
+        priority:
+          type: string
+          enum:
+            - high
+            - medium
+            - low
+            - ""
+          description: "Priority of the flag: high, medium, or low."
+        description:
+          type: string
+          description: Human-readable description of the architectural omission or concern flagged.
+      required:
+        - arc42_documentation_grade_id
+        - ordinal
+        - category
+        - priority
+        - description
+    Arc42DocumentationGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a Arc42DocumentationGradeFlag (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        arc42_documentation_grade_id:
+          type: string
+          format: uuid
+          description: Parent grade record (cascade-deleted).
+        ordinal:
+          type: integer
+          format: int32
+          description: Display/order index within the parent grade record.
+        category:
+          type: string
+          description: Category of the flag (e.g. missing-stakeholders, insufficient-adrs, no-deployment-view).
+        priority:
+          type: string
+          enum:
+            - high
+            - medium
+            - low
+            - ""
+          description: "Priority of the flag: high, medium, or low."
+        description:
+          type: string
+          description: Human-readable description of the architectural omission or concern flagged.

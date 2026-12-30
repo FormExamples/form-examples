@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentCurrentManagement"
+              $ref: "#/components/schemas/AssessmentCurrentManagementCreate"
       responses:
         "200":
           description: The newly created AssessmentCurrentManagement
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentCurrentManagement"
+              $ref: "#/components/schemas/AssessmentCurrentManagementPatch"
       responses:
         "200":
           description: The updated AssessmentCurrentManagement
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentCurrentManagement"
+              $ref: "#/components/schemas/AssessmentCurrentManagementCreate"
       responses:
         "200":
           description: The updated AssessmentCurrentManagement
@@ -375,3 +375,124 @@ components:
         - biologic_details
         - allergen_avoidance_strategies
       description: "Current allergy management: medications, immunotherapy, biologics, and avoidance strategies. One-to-one child of assessment."
+    AssessmentCurrentManagementCreate:
+      type: object
+      description: Writable fields to create or replace a AssessmentCurrentManagement (server-managed id, created_at, and updated_at omitted).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        antihistamines:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Antihistamines. One of: yes, no."
+        antihistamine_details:
+          type: string
+          description: Antihistamine details.
+        nasal_steroids:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Nasal steroids. One of: yes, no."
+        adrenaline_auto_injector:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Adrenaline auto injector. One of: yes, no."
+        immunotherapy:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Immunotherapy. One of: yes, no."
+        immunotherapy_details:
+          type: string
+          description: Immunotherapy details.
+        biologics:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Biologics. One of: yes, no."
+        biologic_details:
+          type: string
+          description: Biologic details.
+        allergen_avoidance_strategies:
+          type: string
+          description: Allergen avoidance strategies.
+      required:
+        - assessment_id
+        - antihistamines
+        - antihistamine_details
+        - nasal_steroids
+        - adrenaline_auto_injector
+        - immunotherapy
+        - immunotherapy_details
+        - biologics
+        - biologic_details
+        - allergen_avoidance_strategies
+    AssessmentCurrentManagementPatch:
+      type: object
+      description: Partial merge-patch fields for a AssessmentCurrentManagement (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        antihistamines:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Antihistamines. One of: yes, no."
+        antihistamine_details:
+          type: string
+          description: Antihistamine details.
+        nasal_steroids:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Nasal steroids. One of: yes, no."
+        adrenaline_auto_injector:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Adrenaline auto injector. One of: yes, no."
+        immunotherapy:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Immunotherapy. One of: yes, no."
+        immunotherapy_details:
+          type: string
+          description: Immunotherapy details.
+        biologics:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Biologics. One of: yes, no."
+        biologic_details:
+          type: string
+          description: Biologic details.
+        allergen_avoidance_strategies:
+          type: string
+          description: Allergen avoidance strategies.

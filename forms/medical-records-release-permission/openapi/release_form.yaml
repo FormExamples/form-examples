@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ReleaseForm"
+              $ref: "#/components/schemas/ReleaseFormCreate"
       responses:
         "200":
           description: The newly created ReleaseForm
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ReleaseForm"
+              $ref: "#/components/schemas/ReleaseFormPatch"
       responses:
         "200":
           description: The updated ReleaseForm
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ReleaseForm"
+              $ref: "#/components/schemas/ReleaseFormCreate"
       responses:
         "200":
           description: The updated ReleaseForm
@@ -329,3 +329,40 @@ components:
         - patient_id
         - status
       description: Medical records release permission form. Parent entity for all form sections.
+    ReleaseFormCreate:
+      type: object
+      description: Writable fields to create or replace a ReleaseForm (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient who owns this release form.
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - approved
+            - expired
+            - revoked
+          description: "Lifecycle status: draft, submitted, approved, expired, or revoked."
+      required:
+        - patient_id
+        - status
+    ReleaseFormPatch:
+      type: object
+      description: Partial merge-patch fields for a ReleaseForm (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient who owns this release form.
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - approved
+            - expired
+            - revoked
+          description: "Lifecycle status: draft, submitted, approved, expired, or revoked."

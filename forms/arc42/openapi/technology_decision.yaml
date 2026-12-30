@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/TechnologyDecision"
+              $ref: "#/components/schemas/TechnologyDecisionCreate"
       responses:
         "200":
           description: The newly created TechnologyDecision
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/TechnologyDecision"
+              $ref: "#/components/schemas/TechnologyDecisionPatch"
       responses:
         "200":
           description: The updated TechnologyDecision
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/TechnologyDecision"
+              $ref: "#/components/schemas/TechnologyDecisionCreate"
       responses:
         "200":
           description: The updated TechnologyDecision
@@ -336,3 +336,51 @@ components:
         - choice
         - rationale
       description: Technology decision captured in §4 Solution Strategy of the arc42 documentation.
+    TechnologyDecisionCreate:
+      type: object
+      description: Writable fields to create or replace a TechnologyDecision (server-managed id, created_at, and updated_at omitted).
+      properties:
+        arc42_documentation_id:
+          type: string
+          format: uuid
+          description: Parent documentation (cascade-deleted).
+        ordinal:
+          type: integer
+          format: int32
+          description: Display/order index within the parent documentation.
+        category:
+          type: string
+          description: Category of the technology decision (e.g. language, database, framework, infrastructure).
+        choice:
+          type: string
+          description: The specific technology or approach chosen.
+        rationale:
+          type: string
+          description: Rationale explaining why this technology was chosen over alternatives.
+      required:
+        - arc42_documentation_id
+        - ordinal
+        - category
+        - choice
+        - rationale
+    TechnologyDecisionPatch:
+      type: object
+      description: Partial merge-patch fields for a TechnologyDecision (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        arc42_documentation_id:
+          type: string
+          format: uuid
+          description: Parent documentation (cascade-deleted).
+        ordinal:
+          type: integer
+          format: int32
+          description: Display/order index within the parent documentation.
+        category:
+          type: string
+          description: Category of the technology decision (e.g. language, database, framework, infrastructure).
+        choice:
+          type: string
+          description: The specific technology or approach chosen.
+        rationale:
+          type: string
+          description: Rationale explaining why this technology was chosen over alternatives.

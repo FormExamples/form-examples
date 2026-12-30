@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CareQuality"
+              $ref: "#/components/schemas/CareQualityCreate"
       responses:
         "200":
           description: The newly created CareQuality
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CareQuality"
+              $ref: "#/components/schemas/CareQualityPatch"
       responses:
         "200":
           description: The updated CareQuality
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CareQuality"
+              $ref: "#/components/schemas/CareQualityCreate"
       responses:
         "200":
           description: The updated CareQuality
@@ -331,3 +331,45 @@ components:
         - updated_at
         - encounter_satisfaction_id
       description: "1:1 with encounter_satisfaction. Care Quality domain: 3 Likert-scale satisfaction questions."
+    CareQualityCreate:
+      type: object
+      description: Writable fields to create or replace a CareQuality (server-managed id, created_at, and updated_at omitted).
+      properties:
+        encounter_satisfaction_id:
+          type: string
+          format: uuid
+          description: FK to encounter_satisfaction (UNIQUE = 1:1 relationship).
+        involvement_in_decisions:
+          type: [integer, 'null']
+          format: int32
+          description: Satisfaction with involvement in care decisions (1-5 Likert). NULL if unanswered.
+        treatment_plan_explanation:
+          type: [integer, 'null']
+          format: int32
+          description: Satisfaction with treatment plan explanation (1-5 Likert). NULL if unanswered.
+        confidence_in_care:
+          type: [integer, 'null']
+          format: int32
+          description: Confidence in the care received (1-5 Likert). NULL if unanswered.
+      required:
+        - encounter_satisfaction_id
+    CareQualityPatch:
+      type: object
+      description: Partial merge-patch fields for a CareQuality (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        encounter_satisfaction_id:
+          type: string
+          format: uuid
+          description: FK to encounter_satisfaction (UNIQUE = 1:1 relationship).
+        involvement_in_decisions:
+          type: [integer, 'null']
+          format: int32
+          description: Satisfaction with involvement in care decisions (1-5 Likert). NULL if unanswered.
+        treatment_plan_explanation:
+          type: [integer, 'null']
+          format: int32
+          description: Satisfaction with treatment plan explanation (1-5 Likert). NULL if unanswered.
+        confidence_in_care:
+          type: [integer, 'null']
+          format: int32
+          description: Confidence in the care received (1-5 Likert). NULL if unanswered.

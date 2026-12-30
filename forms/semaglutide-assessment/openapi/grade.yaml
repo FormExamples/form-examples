@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradeCreate"
       responses:
         "200":
           description: The newly created Grade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradePatch"
       responses:
         "200":
           description: The updated Grade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradeCreate"
       responses:
         "200":
           description: The updated Grade
@@ -343,3 +343,65 @@ components:
         - relative_contraindication_count
         - graded_at
       description: Computed semaglutide eligibility grading result. One-to-one child of assessment.
+    GradeCreate:
+      type: object
+      description: Writable fields to create or replace a Grade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        eligibility_status:
+          type: string
+          enum:
+            - Eligible
+            - Conditional
+            - Ineligible
+            - ""
+          description: "Eligibility classification: Eligible, Conditional, Ineligible, or empty string if not yet graded."
+        absolute_contraindication_count:
+          type: integer
+          format: int32
+          description: Number of absolute contraindications identified.
+        relative_contraindication_count:
+          type: integer
+          format: int32
+          description: Number of relative contraindications identified.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the grading was computed.
+      required:
+        - assessment_id
+        - eligibility_status
+        - absolute_contraindication_count
+        - relative_contraindication_count
+        - graded_at
+    GradePatch:
+      type: object
+      description: Partial merge-patch fields for a Grade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        eligibility_status:
+          type: string
+          enum:
+            - Eligible
+            - Conditional
+            - Ineligible
+            - ""
+          description: "Eligibility classification: Eligible, Conditional, Ineligible, or empty string if not yet graded."
+        absolute_contraindication_count:
+          type: integer
+          format: int32
+          description: Number of absolute contraindications identified.
+        relative_contraindication_count:
+          type: integer
+          format: int32
+          description: Number of relative contraindications identified.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the grading was computed.

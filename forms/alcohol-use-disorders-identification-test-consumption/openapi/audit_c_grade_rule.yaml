@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AuditCGradeRule"
+              $ref: "#/components/schemas/AuditCGradeRuleCreate"
       responses:
         "200":
           description: The newly created AuditCGradeRule
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AuditCGradeRule"
+              $ref: "#/components/schemas/AuditCGradeRulePatch"
       responses:
         "200":
           description: The updated AuditCGradeRule
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AuditCGradeRule"
+              $ref: "#/components/schemas/AuditCGradeRuleCreate"
       responses:
         "200":
           description: The updated AuditCGradeRule
@@ -347,3 +347,73 @@ components:
         - category
         - description
       description: "Audit trail of every grading rule that fired during AUDIT-C computation: item, points contributed, category, and description."
+    AuditCGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a AuditCGradeRule (server-managed id, created_at, and updated_at omitted).
+      properties:
+        audit_c_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-FREQUENCY-3POINT-01).
+        item:
+          type: string
+          enum:
+            - frequency-of-drinking
+            - typical-quantity
+            - heavy-episode-frequency
+            - total
+          description: "Scored item the rule belongs to: frequency-of-drinking (Q1), typical-quantity (Q2), heavy-episode-frequency (Q3), or total (total risk band)."
+        points:
+          type: [integer, 'null']
+          format: int32
+          description: Points (0-4) contributed by this rule for its item.
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. item-score, band).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+        - audit_c_grade_id
+        - rule_id
+        - item
+        - category
+        - description
+    AuditCGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a AuditCGradeRule (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        audit_c_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-FREQUENCY-3POINT-01).
+        item:
+          type: string
+          enum:
+            - frequency-of-drinking
+            - typical-quantity
+            - heavy-episode-frequency
+            - total
+          description: "Scored item the rule belongs to: frequency-of-drinking (Q1), typical-quantity (Q2), heavy-episode-frequency (Q3), or total (total risk band)."
+        points:
+          type: [integer, 'null']
+          format: int32
+          description: Points (0-4) contributed by this rule for its item.
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. item-score, band).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.

@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Assessor"
+              $ref: "#/components/schemas/AssessorCreate"
       responses:
         "200":
           description: The newly created Assessor
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Assessor"
+              $ref: "#/components/schemas/AssessorPatch"
       responses:
         "200":
           description: The updated Assessor
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Assessor"
+              $ref: "#/components/schemas/AssessorCreate"
       responses:
         "200":
           description: The updated Assessor
@@ -340,3 +340,61 @@ components:
         - role
         - organization
       description: Assessor.
+    AssessorCreate:
+      type: object
+      description: Writable fields to create or replace a Assessor (server-managed id, created_at, and updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type: [string, 'null']
+          description: Email.
+        phone:
+          type: [string, 'null']
+          description: Phone.
+        role:
+          type: string
+          enum:
+            - regulatory-affairs
+            - clinical-engineer
+            - quality-manager
+            - clinical-safety-officer
+            - notified-body-reviewer
+            - other
+            - ""
+          description: "Role. One of: regulatory-affairs, clinical-engineer, quality-manager, clinical-safety-officer, notified-body-reviewer, other."
+        organization:
+          type: string
+          description: Organization.
+      required:
+        - name
+        - role
+        - organization
+    AssessorPatch:
+      type: object
+      description: Partial merge-patch fields for a Assessor (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type: [string, 'null']
+          description: Email.
+        phone:
+          type: [string, 'null']
+          description: Phone.
+        role:
+          type: string
+          enum:
+            - regulatory-affairs
+            - clinical-engineer
+            - quality-manager
+            - clinical-safety-officer
+            - notified-body-reviewer
+            - other
+            - ""
+          description: "Role. One of: regulatory-affairs, clinical-engineer, quality-manager, clinical-safety-officer, notified-body-reviewer, other."
+        organization:
+          type: string
+          description: Organization.

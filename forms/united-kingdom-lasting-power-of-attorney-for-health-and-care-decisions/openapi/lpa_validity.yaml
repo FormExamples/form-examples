@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/LpaValidity"
+              $ref: "#/components/schemas/LpaValidityCreate"
       responses:
         "200":
           description: The newly created LpaValidity
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/LpaValidity"
+              $ref: "#/components/schemas/LpaValidityPatch"
       responses:
         "200":
           description: The updated LpaValidity
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/LpaValidity"
+              $ref: "#/components/schemas/LpaValidityCreate"
       responses:
         "200":
           description: The updated LpaValidity
@@ -351,3 +351,80 @@ components:
         - engine_version
         - notes
       description: Computed validity result for an LPA. One row per LPA (1:1). Engine output is reproducible from the LPA inputs and engine_version.
+    LpaValidityCreate:
+      type: object
+      description: Writable fields to create or replace a LpaValidity (server-managed id, created_at, and updated_at omitted).
+      properties:
+        lpa_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent LPA (unique, 1:1).
+        validity_status:
+          type: string
+          enum:
+            - ready-to-register
+            - needs-correction
+            - invalid
+            - ""
+          description: "Overall status: ready-to-register, needs-correction, or invalid."
+        completeness_score:
+          type: integer
+          format: int32
+          description: Percent of statutorily required fields populated, 0..100.
+        effective_date:
+          type: [string, 'null']
+          format: date
+          description: Earliest date the LPA could be submitted to the OPG after the last fatal rule clears.
+        computed_at:
+          type: string
+          format: date-time
+          description: Timestamp at which the engine last computed this result.
+        engine_version:
+          type: string
+          maxLength: 20
+          description: Engine version used for the computation (semver). Lets a future result be recomputed deterministically.
+        notes:
+          type: string
+          description: Human-readable engine notes.
+      required:
+        - lpa_id
+        - validity_status
+        - completeness_score
+        - computed_at
+        - engine_version
+        - notes
+    LpaValidityPatch:
+      type: object
+      description: Partial merge-patch fields for a LpaValidity (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        lpa_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent LPA (unique, 1:1).
+        validity_status:
+          type: string
+          enum:
+            - ready-to-register
+            - needs-correction
+            - invalid
+            - ""
+          description: "Overall status: ready-to-register, needs-correction, or invalid."
+        completeness_score:
+          type: integer
+          format: int32
+          description: Percent of statutorily required fields populated, 0..100.
+        effective_date:
+          type: [string, 'null']
+          format: date
+          description: Earliest date the LPA could be submitted to the OPG after the last fatal rule clears.
+        computed_at:
+          type: string
+          format: date-time
+          description: Timestamp at which the engine last computed this result.
+        engine_version:
+          type: string
+          maxLength: 20
+          description: Engine version used for the computation (semver). Lets a future result be recomputed deterministically.
+        notes:
+          type: string
+          description: Human-readable engine notes.

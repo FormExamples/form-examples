@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicationReconciliationDiscrepancy"
+              $ref: "#/components/schemas/MedicationReconciliationDiscrepancyCreate"
       responses:
         "200":
           description: The newly created MedicationReconciliationDiscrepancy
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicationReconciliationDiscrepancy"
+              $ref: "#/components/schemas/MedicationReconciliationDiscrepancyPatch"
       responses:
         "200":
           description: The updated MedicationReconciliationDiscrepancy
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicationReconciliationDiscrepancy"
+              $ref: "#/components/schemas/MedicationReconciliationDiscrepancyCreate"
       responses:
         "200":
           description: The updated MedicationReconciliationDiscrepancy
@@ -359,3 +359,95 @@ components:
         - rationale
         - intentional
       description: Reconciliation discrepancies between the BPMH and the inpatient list, classified by type and by intentional / unintentional, cascading from the parent reconciliation.
+    MedicationReconciliationDiscrepancyCreate:
+      type: object
+      description: Writable fields to create or replace a MedicationReconciliationDiscrepancy (server-managed id, created_at, and updated_at omitted).
+      properties:
+        medication_reconciliation_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent medication reconciliation.
+        discrepancy_type:
+          type: string
+          enum:
+            - omission
+            - commission
+            - duplication
+            - dose
+            - frequency
+            - route
+            - formulation
+            - ""
+          description: "Type of difference: omission, commission, duplication, dose, frequency, route, or formulation."
+        bpmh_item_ref:
+          type: string
+          description: Reference to the matched BPMH line item (free text; empty when not applicable).
+        inpatient_item_ref:
+          type: string
+          description: Reference to the matched inpatient line item (free text; empty when not applicable).
+        intended_action:
+          type: string
+          enum:
+            - continue
+            - hold
+            - stop
+            - change
+            - start
+            - ""
+          description: "Documented action for an intentional discrepancy: continue, hold, stop, change, or start."
+        rationale:
+          type: string
+          description: Clinical reason for the intended action.
+        intentional:
+          type: boolean
+          description: True when the discrepancy is a documented decision; false when unexplained (an error).
+      required:
+        - medication_reconciliation_id
+        - discrepancy_type
+        - bpmh_item_ref
+        - inpatient_item_ref
+        - intended_action
+        - rationale
+        - intentional
+    MedicationReconciliationDiscrepancyPatch:
+      type: object
+      description: Partial merge-patch fields for a MedicationReconciliationDiscrepancy (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        medication_reconciliation_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent medication reconciliation.
+        discrepancy_type:
+          type: string
+          enum:
+            - omission
+            - commission
+            - duplication
+            - dose
+            - frequency
+            - route
+            - formulation
+            - ""
+          description: "Type of difference: omission, commission, duplication, dose, frequency, route, or formulation."
+        bpmh_item_ref:
+          type: string
+          description: Reference to the matched BPMH line item (free text; empty when not applicable).
+        inpatient_item_ref:
+          type: string
+          description: Reference to the matched inpatient line item (free text; empty when not applicable).
+        intended_action:
+          type: string
+          enum:
+            - continue
+            - hold
+            - stop
+            - change
+            - start
+            - ""
+          description: "Documented action for an intentional discrepancy: continue, hold, stop, change, or start."
+        rationale:
+          type: string
+          description: Clinical reason for the intended action.
+        intentional:
+          type: boolean
+          description: True when the discrepancy is a documented decision; false when unexplained (an error).

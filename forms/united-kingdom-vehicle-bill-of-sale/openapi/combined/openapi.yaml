@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Buyer'
+              $ref: '#/components/schemas/BuyerCreate'
       responses:
         '200':
           description: The newly created Buyer
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Buyer'
+              $ref: '#/components/schemas/BuyerPatch'
       responses:
         '200':
           description: The updated Buyer
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Buyer'
+              $ref: '#/components/schemas/BuyerCreate'
       responses:
         '200':
           description: The updated Buyer
@@ -352,7 +352,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Seller'
+              $ref: '#/components/schemas/SellerCreate'
       responses:
         '200':
           description: The newly created Seller
@@ -436,7 +436,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Seller'
+              $ref: '#/components/schemas/SellerPatch'
       responses:
         '200':
           description: The updated Seller
@@ -483,7 +483,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Seller'
+              $ref: '#/components/schemas/SellerCreate'
       responses:
         '200':
           description: The updated Seller
@@ -610,7 +610,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomVehicleBillOfSaleGradeFlag'
+              $ref: '#/components/schemas/UnitedKingdomVehicleBillOfSaleGradeFlagCreate'
       responses:
         '200':
           description: The newly created UnitedKingdomVehicleBillOfSaleGradeFlag
@@ -694,7 +694,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomVehicleBillOfSaleGradeFlag'
+              $ref: '#/components/schemas/UnitedKingdomVehicleBillOfSaleGradeFlagPatch'
       responses:
         '200':
           description: The updated UnitedKingdomVehicleBillOfSaleGradeFlag
@@ -741,7 +741,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomVehicleBillOfSaleGradeFlag'
+              $ref: '#/components/schemas/UnitedKingdomVehicleBillOfSaleGradeFlagCreate'
       responses:
         '200':
           description: The updated UnitedKingdomVehicleBillOfSaleGradeFlag
@@ -868,7 +868,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomVehicleBillOfSaleGradeRule'
+              $ref: '#/components/schemas/UnitedKingdomVehicleBillOfSaleGradeRuleCreate'
       responses:
         '200':
           description: The newly created UnitedKingdomVehicleBillOfSaleGradeRule
@@ -952,7 +952,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomVehicleBillOfSaleGradeRule'
+              $ref: '#/components/schemas/UnitedKingdomVehicleBillOfSaleGradeRulePatch'
       responses:
         '200':
           description: The updated UnitedKingdomVehicleBillOfSaleGradeRule
@@ -999,7 +999,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomVehicleBillOfSaleGradeRule'
+              $ref: '#/components/schemas/UnitedKingdomVehicleBillOfSaleGradeRuleCreate'
       responses:
         '200':
           description: The updated UnitedKingdomVehicleBillOfSaleGradeRule
@@ -1126,7 +1126,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomVehicleBillOfSaleGrade'
+              $ref: '#/components/schemas/UnitedKingdomVehicleBillOfSaleGradeCreate'
       responses:
         '200':
           description: The newly created UnitedKingdomVehicleBillOfSaleGrade
@@ -1210,7 +1210,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomVehicleBillOfSaleGrade'
+              $ref: '#/components/schemas/UnitedKingdomVehicleBillOfSaleGradePatch'
       responses:
         '200':
           description: The updated UnitedKingdomVehicleBillOfSaleGrade
@@ -1257,7 +1257,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomVehicleBillOfSaleGrade'
+              $ref: '#/components/schemas/UnitedKingdomVehicleBillOfSaleGradeCreate'
       responses:
         '200':
           description: The updated UnitedKingdomVehicleBillOfSaleGrade
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomVehicleBillOfSale'
+              $ref: '#/components/schemas/UnitedKingdomVehicleBillOfSaleCreate'
       responses:
         '200':
           description: The newly created UnitedKingdomVehicleBillOfSale
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomVehicleBillOfSale'
+              $ref: '#/components/schemas/UnitedKingdomVehicleBillOfSalePatch'
       responses:
         '200':
           description: The updated UnitedKingdomVehicleBillOfSale
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomVehicleBillOfSale'
+              $ref: '#/components/schemas/UnitedKingdomVehicleBillOfSaleCreate'
       responses:
         '200':
           description: The updated UnitedKingdomVehicleBillOfSale
@@ -1629,6 +1629,78 @@ components:
       - updatedAt
       - name
       description: 'The buyer of the vehicle: contact details of the person buying.'
+    BuyerCreate:
+      type: object
+      description: Writable fields to create or replace a Buyer (server-managed id, created_at, and updated_at
+        omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full name of the buyer.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+      required:
+      - name
+    BuyerPatch:
+      type: object
+      description: Partial merge-patch fields for a Buyer (omitted fields keep their stored values; explicit
+        null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full name of the buyer.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
     Problem:
       type: object
       description: RFC 9457 problem details
@@ -1708,6 +1780,78 @@ components:
       - updatedAt
       - name
       description: 'The seller of the vehicle: contact details of the person or trader selling.'
+    SellerCreate:
+      type: object
+      description: Writable fields to create or replace a Seller (server-managed id, created_at, and updated_at
+        omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full name of the seller.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+      required:
+      - name
+    SellerPatch:
+      type: object
+      description: Partial merge-patch fields for a Seller (omitted fields keep their stored values; explicit
+        null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full name of the seller.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
     UnitedKingdomVehicleBillOfSale:
       type: object
       properties:
@@ -1963,6 +2107,246 @@ components:
       description: 'Main bill of sale record for a private UK vehicle sale: sale, vehicle, V5C / MOT /
         finance checks, price and payment, condition terms, DVLA steps, and signatures. Classification,
         fired rules, and flags live in child tables. Documentation support, not legal advice.'
+    UnitedKingdomVehicleBillOfSaleCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedKingdomVehicleBillOfSale (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        sellerId:
+          type: string
+          format: uuid
+          description: Foreign key to the seller (restrict delete).
+        buyerId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the buyer (restrict delete); optional.
+        saleDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of the sale and handover.
+        salePlace:
+          type: string
+          description: Where the sale took place.
+        sellerCapacity:
+          type: string
+          enum:
+          - private
+          - trader
+          - ''
+          description: Whether the seller sells as a private individual or as a trader.
+        sellerIsRegisteredKeeper:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the seller is the registered keeper named on the V5C (yes/no).
+        vehicleRegistration:
+          type: string
+          maxLength: 20
+          description: Vehicle registration number (number plate).
+        vehicleMake:
+          type: string
+          maxLength: 50
+          description: Vehicle make.
+        vehicleModel:
+          type: string
+          maxLength: 50
+          description: Vehicle model.
+        vehicleColour:
+          type: string
+          maxLength: 30
+          description: Vehicle colour.
+        vehicleVin:
+          type: string
+          maxLength: 30
+          description: Vehicle identification number (VIN, chassis number).
+        firstRegisteredYear:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Year the vehicle was first registered.
+        fuelType:
+          type: string
+          enum:
+          - petrol
+          - diesel
+          - hybrid
+          - electric
+          - other
+          - ''
+          description: 'Fuel type: petrol, diesel, hybrid, electric, or other.'
+        mileage:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Odometer reading in miles at the time of sale.
+        mileageAccuracy:
+          type: string
+          enum:
+          - recorded
+          - not-known
+          - ''
+          description: Whether the mileage is a recorded reading or not known.
+        v5cPresent:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the seller has the V5C registration certificate (log book) (yes/no).
+        v5cDetailsMatch:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the V5C details match the vehicle and the seller (yes/no).
+        motStatus:
+          type: string
+          enum:
+          - valid
+          - expired
+          - exempt
+          - none
+          - ''
+          description: 'MOT status: valid, expired, exempt, or none.'
+        motExpiryDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: MOT expiry date.
+        financeStatus:
+          type: string
+          enum:
+          - none
+          - outstanding
+          - unchecked
+          - ''
+          description: 'Outstanding finance status: none, outstanding, or unchecked.'
+        financeCheckDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date a vehicle history or finance check was run.
+        priceAsGbp:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Agreed price in pounds sterling.
+        depositAsGbp:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Deposit paid in pounds sterling, if any.
+        paymentMethod:
+          type: string
+          enum:
+          - bank-transfer
+          - cash
+          - cheque
+          - card
+          - other
+          - ''
+          description: 'Payment method: bank-transfer, cash, cheque, card, or other.'
+        paymentReceived:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the seller has received cleared funds (yes/no).
+        saleTerms:
+          type: string
+          enum:
+          - sold-as-seen
+          - warranty-given
+          - ''
+          description: 'Sale terms: sold-as-seen or warranty-given.'
+        knownFaults:
+          type: string
+          description: Faults disclosed by the seller.
+        descriptionMatchesAdvert:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the vehicle matches the advert and verbal description (yes/no).
+        newKeeperSlipGiven:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the seller gave the buyer the V5C/2 new keeper section (yes/no).
+        dvlaNotification:
+          type: string
+          enum:
+          - online
+          - post
+          - not-yet
+          - ''
+          description: 'How the seller told DVLA of the sale: online, post, or not-yet.'
+        sellerSigned:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the seller has signed (yes/no).
+        buyerSigned:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the buyer has signed (yes/no).
+        signatureDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of signing.
+        note:
+          type: string
+          description: Free-text note.
+      required:
+      - sellerId
+      - salePlace
+      - sellerCapacity
+      - sellerIsRegisteredKeeper
+      - vehicleRegistration
+      - vehicleMake
+      - vehicleModel
+      - vehicleColour
+      - vehicleVin
+      - fuelType
+      - mileageAccuracy
+      - v5cPresent
+      - v5cDetailsMatch
+      - motStatus
+      - financeStatus
+      - paymentMethod
+      - paymentReceived
+      - saleTerms
+      - knownFaults
+      - descriptionMatchesAdvert
+      - newKeeperSlipGiven
+      - dvlaNotification
+      - sellerSigned
+      - buyerSigned
+      - note
     UnitedKingdomVehicleBillOfSaleGrade:
       type: object
       properties:
@@ -2014,6 +2398,43 @@ components:
       - gradedAt
       description: 'Computed completeness classification for a vehicle bill of sale: classification (complete/incomplete/risk-flagged),
         missing item count, and risk flag count.'
+    UnitedKingdomVehicleBillOfSaleGradeCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedKingdomVehicleBillOfSaleGrade (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        unitedKingdomVehicleBillOfSaleId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent bill of sale (unique, 1:1).
+        classification:
+          type: string
+          enum:
+          - complete
+          - incomplete
+          - risk-flagged
+          - ''
+          description: 'Classification: complete, incomplete, or risk-flagged (risk-flagged takes precedence).'
+        missingItemCount:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of required items still missing.
+        riskFlagCount:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of risk conditions that hold.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.
+      required:
+      - unitedKingdomVehicleBillOfSaleId
+      - classification
+      - gradedAt
     UnitedKingdomVehicleBillOfSaleGradeFlag:
       type: object
       properties:
@@ -2085,6 +2506,146 @@ components:
       - suggestedAction
       description: Flagged issues raised independently of the classification, with a priority and a suggested
         action.
+    UnitedKingdomVehicleBillOfSaleGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedKingdomVehicleBillOfSaleGradeFlag (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        unitedKingdomVehicleBillOfSaleGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-NO-VIN-001).
+        category:
+          type: string
+          enum:
+          - no-vin
+          - no-mileage
+          - finance-outstanding
+          - finance-unchecked
+          - v5c-missing
+          - v5c-mismatch
+          - seller-not-keeper
+          - payment-risk
+          - unsigned
+          - description-mismatch
+          - mot-issue
+          - trader-sale
+          - keeper-slip
+          - dvla-notification
+          - faults-not-recorded
+          - other
+          - ''
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Flag priority: low, medium, or high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of the flagged issue.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested action for the seller or buyer.
+      required:
+      - unitedKingdomVehicleBillOfSaleGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    UnitedKingdomVehicleBillOfSaleGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedKingdomVehicleBillOfSaleGradeFlag (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        unitedKingdomVehicleBillOfSaleGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-NO-VIN-001).
+        category:
+          type: string
+          enum:
+          - no-vin
+          - no-mileage
+          - finance-outstanding
+          - finance-unchecked
+          - v5c-missing
+          - v5c-mismatch
+          - seller-not-keeper
+          - payment-risk
+          - unsigned
+          - description-mismatch
+          - mot-issue
+          - trader-sale
+          - keeper-slip
+          - dvla-notification
+          - faults-not-recorded
+          - other
+          - ''
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Flag priority: low, medium, or high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of the flagged issue.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested action for the seller or buyer.
+    UnitedKingdomVehicleBillOfSaleGradePatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedKingdomVehicleBillOfSaleGrade (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        unitedKingdomVehicleBillOfSaleId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent bill of sale (unique, 1:1).
+        classification:
+          type: string
+          enum:
+          - complete
+          - incomplete
+          - risk-flagged
+          - ''
+          description: 'Classification: complete, incomplete, or risk-flagged (risk-flagged takes precedence).'
+        missingItemCount:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of required items still missing.
+        riskFlagCount:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of risk conditions that hold.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.
     UnitedKingdomVehicleBillOfSaleGradeRule:
       type: object
       properties:
@@ -2139,3 +2700,291 @@ components:
       - description
       description: 'Audit trail of every rule that fired during classification: dimension, category, and
         description.'
+    UnitedKingdomVehicleBillOfSaleGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedKingdomVehicleBillOfSaleGradeRule (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        unitedKingdomVehicleBillOfSaleGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-MISSING-VIN-01).
+        dimension:
+          type: string
+          enum:
+          - parties
+          - vehicle
+          - price
+          - condition
+          - dvla
+          - signatures
+          - classification
+          - ''
+          description: 'Dimension the rule concerns: parties, vehicle, price, condition, dvla, signatures,
+            or classification.'
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. required-item, risk-condition).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - unitedKingdomVehicleBillOfSaleGradeId
+      - ruleId
+      - dimension
+      - category
+      - description
+    UnitedKingdomVehicleBillOfSaleGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedKingdomVehicleBillOfSaleGradeRule (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        unitedKingdomVehicleBillOfSaleGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-MISSING-VIN-01).
+        dimension:
+          type: string
+          enum:
+          - parties
+          - vehicle
+          - price
+          - condition
+          - dvla
+          - signatures
+          - classification
+          - ''
+          description: 'Dimension the rule concerns: parties, vehicle, price, condition, dvla, signatures,
+            or classification.'
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. required-item, risk-condition).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    UnitedKingdomVehicleBillOfSalePatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedKingdomVehicleBillOfSale (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        sellerId:
+          type: string
+          format: uuid
+          description: Foreign key to the seller (restrict delete).
+        buyerId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the buyer (restrict delete); optional.
+        saleDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of the sale and handover.
+        salePlace:
+          type: string
+          description: Where the sale took place.
+        sellerCapacity:
+          type: string
+          enum:
+          - private
+          - trader
+          - ''
+          description: Whether the seller sells as a private individual or as a trader.
+        sellerIsRegisteredKeeper:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the seller is the registered keeper named on the V5C (yes/no).
+        vehicleRegistration:
+          type: string
+          maxLength: 20
+          description: Vehicle registration number (number plate).
+        vehicleMake:
+          type: string
+          maxLength: 50
+          description: Vehicle make.
+        vehicleModel:
+          type: string
+          maxLength: 50
+          description: Vehicle model.
+        vehicleColour:
+          type: string
+          maxLength: 30
+          description: Vehicle colour.
+        vehicleVin:
+          type: string
+          maxLength: 30
+          description: Vehicle identification number (VIN, chassis number).
+        firstRegisteredYear:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Year the vehicle was first registered.
+        fuelType:
+          type: string
+          enum:
+          - petrol
+          - diesel
+          - hybrid
+          - electric
+          - other
+          - ''
+          description: 'Fuel type: petrol, diesel, hybrid, electric, or other.'
+        mileage:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Odometer reading in miles at the time of sale.
+        mileageAccuracy:
+          type: string
+          enum:
+          - recorded
+          - not-known
+          - ''
+          description: Whether the mileage is a recorded reading or not known.
+        v5cPresent:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the seller has the V5C registration certificate (log book) (yes/no).
+        v5cDetailsMatch:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the V5C details match the vehicle and the seller (yes/no).
+        motStatus:
+          type: string
+          enum:
+          - valid
+          - expired
+          - exempt
+          - none
+          - ''
+          description: 'MOT status: valid, expired, exempt, or none.'
+        motExpiryDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: MOT expiry date.
+        financeStatus:
+          type: string
+          enum:
+          - none
+          - outstanding
+          - unchecked
+          - ''
+          description: 'Outstanding finance status: none, outstanding, or unchecked.'
+        financeCheckDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date a vehicle history or finance check was run.
+        priceAsGbp:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Agreed price in pounds sterling.
+        depositAsGbp:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Deposit paid in pounds sterling, if any.
+        paymentMethod:
+          type: string
+          enum:
+          - bank-transfer
+          - cash
+          - cheque
+          - card
+          - other
+          - ''
+          description: 'Payment method: bank-transfer, cash, cheque, card, or other.'
+        paymentReceived:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the seller has received cleared funds (yes/no).
+        saleTerms:
+          type: string
+          enum:
+          - sold-as-seen
+          - warranty-given
+          - ''
+          description: 'Sale terms: sold-as-seen or warranty-given.'
+        knownFaults:
+          type: string
+          description: Faults disclosed by the seller.
+        descriptionMatchesAdvert:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the vehicle matches the advert and verbal description (yes/no).
+        newKeeperSlipGiven:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the seller gave the buyer the V5C/2 new keeper section (yes/no).
+        dvlaNotification:
+          type: string
+          enum:
+          - online
+          - post
+          - not-yet
+          - ''
+          description: 'How the seller told DVLA of the sale: online, post, or not-yet.'
+        sellerSigned:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the seller has signed (yes/no).
+        buyerSigned:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the buyer has signed (yes/no).
+        signatureDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of signing.
+        note:
+          type: string
+          description: Free-text note.

@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/GeneralPractitionerReferralLetter"
+              $ref: "#/components/schemas/GeneralPractitionerReferralLetterCreate"
       responses:
         "200":
           description: The newly created GeneralPractitionerReferralLetter
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/GeneralPractitionerReferralLetter"
+              $ref: "#/components/schemas/GeneralPractitionerReferralLetterPatch"
       responses:
         "200":
           description: The updated GeneralPractitionerReferralLetter
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/GeneralPractitionerReferralLetter"
+              $ref: "#/components/schemas/GeneralPractitionerReferralLetterCreate"
       responses:
         "200":
           description: The updated GeneralPractitionerReferralLetter
@@ -442,3 +442,243 @@ components:
         - safety_netting
         - clinical_note
       description: "Main general-practitioner referral letter record: referral destination, urgency, reason and history, examination and investigation findings, medications and allergies, and the patient's expectations, consent, and safety-netting, plus patient and referrer identification. Completeness grade, fired rules, and flags live in child tables."
+    GeneralPractitionerReferralLetterCreate:
+      type: object
+      description: Writable fields to create or replace a GeneralPractitionerReferralLetter (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being referred (restrict delete).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the referring clinician (restrict delete); optional.
+        patient_identifier:
+          type: string
+          maxLength: 100
+          description: NHS number or local patient identifier as recorded on the letter.
+        referrer_role:
+          type: string
+          enum:
+            - gp
+            - gp-registrar
+            - nurse-practitioner
+            - pharmacist
+            - paramedic
+            - other
+            - ""
+          description: "Referrer role: gp, gp-registrar, nurse-practitioner, pharmacist, paramedic, or other."
+        referring_practice:
+          type: string
+          description: Referring practice name.
+        referral_date:
+          type: [string, 'null']
+          format: date
+          description: Date of referral.
+        access_needs:
+          type: string
+          description: Interpreter or accessibility needs recorded for the patient.
+        referral_specialty:
+          type: string
+          description: Specialty or service being referred to (always mandatory).
+        named_clinician:
+          type: string
+          description: Named consultant or team being referred to (optional).
+        receiving_organisation:
+          type: string
+          description: Receiving hospital, trust, or community provider.
+        urgency:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - two-week-wait
+            - emergency
+            - ""
+          description: "Urgency classification: routine, urgent, two-week-wait, or emergency (always mandatory)."
+        urgency_reason:
+          type: string
+          description: Why the referral is urgent; mandatory for urgent and two-week-wait.
+        suspected_cancer_criterion:
+          type: string
+          description: Named NICE NG12 criterion; mandatory for two-week-wait.
+        suspected_cancer_pathway:
+          type: string
+          description: Tumour-site suspected-cancer pathway; mandatory for two-week-wait.
+        reason_for_referral:
+          type: string
+          description: Primary reason for the referral (always mandatory).
+        relevant_history:
+          type: string
+          description: Relevant clinical history (always mandatory).
+        presenting_problem:
+          type: string
+          description: Presenting problem.
+        symptom_duration:
+          type: string
+          description: Duration of symptoms.
+        red_flag_symptoms:
+          type: string
+          description: Documented red-flag symptoms; presence drives the emergency-features flag.
+        examination_findings:
+          type: string
+          description: Examination findings.
+        investigation_results:
+          type: string
+          description: Bloods, imaging, or other investigations already done.
+        current_medications:
+          type: string
+          description: Current medications.
+        allergies:
+          type: string
+          description: Allergies and reactions.
+        patient_expectations:
+          type: string
+          description: Patient's expectations or question to the specialist.
+        consent_to_share:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether consent to share information is documented (yes/no); anything other than yes raises the consent-not-documented flag.
+        safety_netting:
+          type: string
+          description: Safety-netting advice given to the patient while waiting; absence raises the no-safety-netting flag.
+        clinical_note:
+          type: string
+          description: Optional free-text note shown in the summary.
+      required:
+        - patient_id
+        - patient_identifier
+        - referrer_role
+        - referring_practice
+        - access_needs
+        - referral_specialty
+        - named_clinician
+        - receiving_organisation
+        - urgency
+        - urgency_reason
+        - suspected_cancer_criterion
+        - suspected_cancer_pathway
+        - reason_for_referral
+        - relevant_history
+        - presenting_problem
+        - symptom_duration
+        - red_flag_symptoms
+        - examination_findings
+        - investigation_results
+        - current_medications
+        - allergies
+        - patient_expectations
+        - consent_to_share
+        - safety_netting
+        - clinical_note
+    GeneralPractitionerReferralLetterPatch:
+      type: object
+      description: Partial merge-patch fields for a GeneralPractitionerReferralLetter (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being referred (restrict delete).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the referring clinician (restrict delete); optional.
+        patient_identifier:
+          type: string
+          maxLength: 100
+          description: NHS number or local patient identifier as recorded on the letter.
+        referrer_role:
+          type: string
+          enum:
+            - gp
+            - gp-registrar
+            - nurse-practitioner
+            - pharmacist
+            - paramedic
+            - other
+            - ""
+          description: "Referrer role: gp, gp-registrar, nurse-practitioner, pharmacist, paramedic, or other."
+        referring_practice:
+          type: string
+          description: Referring practice name.
+        referral_date:
+          type: [string, 'null']
+          format: date
+          description: Date of referral.
+        access_needs:
+          type: string
+          description: Interpreter or accessibility needs recorded for the patient.
+        referral_specialty:
+          type: string
+          description: Specialty or service being referred to (always mandatory).
+        named_clinician:
+          type: string
+          description: Named consultant or team being referred to (optional).
+        receiving_organisation:
+          type: string
+          description: Receiving hospital, trust, or community provider.
+        urgency:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - two-week-wait
+            - emergency
+            - ""
+          description: "Urgency classification: routine, urgent, two-week-wait, or emergency (always mandatory)."
+        urgency_reason:
+          type: string
+          description: Why the referral is urgent; mandatory for urgent and two-week-wait.
+        suspected_cancer_criterion:
+          type: string
+          description: Named NICE NG12 criterion; mandatory for two-week-wait.
+        suspected_cancer_pathway:
+          type: string
+          description: Tumour-site suspected-cancer pathway; mandatory for two-week-wait.
+        reason_for_referral:
+          type: string
+          description: Primary reason for the referral (always mandatory).
+        relevant_history:
+          type: string
+          description: Relevant clinical history (always mandatory).
+        presenting_problem:
+          type: string
+          description: Presenting problem.
+        symptom_duration:
+          type: string
+          description: Duration of symptoms.
+        red_flag_symptoms:
+          type: string
+          description: Documented red-flag symptoms; presence drives the emergency-features flag.
+        examination_findings:
+          type: string
+          description: Examination findings.
+        investigation_results:
+          type: string
+          description: Bloods, imaging, or other investigations already done.
+        current_medications:
+          type: string
+          description: Current medications.
+        allergies:
+          type: string
+          description: Allergies and reactions.
+        patient_expectations:
+          type: string
+          description: Patient's expectations or question to the specialist.
+        consent_to_share:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether consent to share information is documented (yes/no); anything other than yes raises the consent-not-documented flag.
+        safety_netting:
+          type: string
+          description: Safety-netting advice given to the patient while waiting; absence raises the no-safety-netting flag.
+        clinical_note:
+          type: string
+          description: Optional free-text note shown in the summary.

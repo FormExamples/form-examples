@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MentalHealthActAssessmentGrade"
+              $ref: "#/components/schemas/MentalHealthActAssessmentGradeCreate"
       responses:
         "200":
           description: The newly created MentalHealthActAssessmentGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MentalHealthActAssessmentGrade"
+              $ref: "#/components/schemas/MentalHealthActAssessmentGradePatch"
       responses:
         "200":
           description: The updated MentalHealthActAssessmentGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MentalHealthActAssessmentGrade"
+              $ref: "#/components/schemas/MentalHealthActAssessmentGradeCreate"
       responses:
         "200":
           description: The updated MentalHealthActAssessmentGrade
@@ -354,3 +354,87 @@ components:
         - urgency
         - graded_at
       description: "Computed legal-completeness and classification result for a Mental Health Act assessment: completeness status (valid/incomplete), recommended-section class, and urgency class. No automated detention decision is made."
+    MentalHealthActAssessmentGradeCreate:
+      type: object
+      description: Writable fields to create or replace a MentalHealthActAssessmentGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        mental_health_act_assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        completeness_status:
+          type: string
+          enum:
+            - valid
+            - incomplete
+            - ""
+          description: "Legal-completeness status: valid or incomplete."
+        recommended_section_class:
+          type: string
+          enum:
+            - section-2
+            - section-3
+            - section-4
+            - section-5-2
+            - section-5-4
+            - section-136
+            - none
+            - ""
+          description: "Recommended-section classification: section-2, section-3, section-4, section-5-2, section-5-4, section-136, or none."
+        urgency:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - emergency
+            - ""
+          description: "Urgency classification: routine, urgent, or emergency."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+      required:
+        - mental_health_act_assessment_id
+        - completeness_status
+        - recommended_section_class
+        - urgency
+        - graded_at
+    MentalHealthActAssessmentGradePatch:
+      type: object
+      description: Partial merge-patch fields for a MentalHealthActAssessmentGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        mental_health_act_assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        completeness_status:
+          type: string
+          enum:
+            - valid
+            - incomplete
+            - ""
+          description: "Legal-completeness status: valid or incomplete."
+        recommended_section_class:
+          type: string
+          enum:
+            - section-2
+            - section-3
+            - section-4
+            - section-5-2
+            - section-5-4
+            - section-136
+            - none
+            - ""
+          description: "Recommended-section classification: section-2, section-3, section-4, section-5-2, section-5-4, section-136, or none."
+        urgency:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - emergency
+            - ""
+          description: "Urgency classification: routine, urgent, or emergency."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.

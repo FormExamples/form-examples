@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/LpaValidationRule"
+              $ref: "#/components/schemas/LpaValidationRuleCreate"
       responses:
         "200":
           description: The newly created LpaValidationRule
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/LpaValidationRule"
+              $ref: "#/components/schemas/LpaValidationRulePatch"
       responses:
         "200":
           description: The updated LpaValidationRule
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/LpaValidationRule"
+              $ref: "#/components/schemas/LpaValidationRuleCreate"
       responses:
         "200":
           description: The updated LpaValidationRule
@@ -345,3 +345,68 @@ components:
         - remediation_hint
         - fired_at
       description: LPA validation rule — statutory blocker rules that fired during validation (e.g. DonorUnderEighteen, NoAttorneyAppointed).
+    LpaValidationRuleCreate:
+      type: object
+      description: Writable fields to create or replace a LpaValidationRule (server-managed id, created_at, and updated_at omitted).
+      properties:
+        lpa_id:
+          type: string
+          format: uuid
+          description: Foreign key to the lasting_power_of_attorney table; cascades on delete.
+        rule_name:
+          type: string
+          description: Programmatic name of the fired rule (e.g. DonorUnderEighteen, AttorneyBankruptOrDRO).
+        priority:
+          type: string
+          enum:
+            - low
+            - moderate
+            - high
+            - critical
+          description: "Severity priority of the rule. One of: low, moderate, high, critical (statutory blockers are always critical)."
+        statutory_citation:
+          type: string
+          description: "Statutory citation for the rule (e.g. \"MCA 2005 s. 9(2)(a)\" for DonorUnderEighteen)."
+        remediation_hint:
+          type: string
+          description: User-facing hint explaining how to fix the LPA so this rule no longer fires.
+        fired_at:
+          type: string
+          format: date-time
+          description: Timestamp when this rule fired during validation.
+      required:
+        - lpa_id
+        - rule_name
+        - priority
+        - statutory_citation
+        - remediation_hint
+        - fired_at
+    LpaValidationRulePatch:
+      type: object
+      description: Partial merge-patch fields for a LpaValidationRule (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        lpa_id:
+          type: string
+          format: uuid
+          description: Foreign key to the lasting_power_of_attorney table; cascades on delete.
+        rule_name:
+          type: string
+          description: Programmatic name of the fired rule (e.g. DonorUnderEighteen, AttorneyBankruptOrDRO).
+        priority:
+          type: string
+          enum:
+            - low
+            - moderate
+            - high
+            - critical
+          description: "Severity priority of the rule. One of: low, moderate, high, critical (statutory blockers are always critical)."
+        statutory_citation:
+          type: string
+          description: "Statutory citation for the rule (e.g. \"MCA 2005 s. 9(2)(a)\" for DonorUnderEighteen)."
+        remediation_hint:
+          type: string
+          description: User-facing hint explaining how to fix the LPA so this rule no longer fires.
+        fired_at:
+          type: string
+          format: date-time
+          description: Timestamp when this rule fired during validation.

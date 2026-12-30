@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Assessment"
+              $ref: "#/components/schemas/AssessmentCreate"
       responses:
         "200":
           description: The newly created Assessment
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Assessment"
+              $ref: "#/components/schemas/AssessmentPatch"
       responses:
         "200":
           description: The updated Assessment
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Assessment"
+              $ref: "#/components/schemas/AssessmentCreate"
       responses:
         "200":
           description: The updated Assessment
@@ -328,3 +328,38 @@ components:
         - patient_id
         - status
       description: Top-level assessment instance for blood-donation-assessment. Parent entity for domain-specific sections and the grading result.
+    AssessmentCreate:
+      type: object
+      description: Writable fields to create or replace a Assessment (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient who owns this assessment.
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - reviewed
+            - urgent
+          description: "Lifecycle status: draft, submitted, reviewed, or urgent."
+      required:
+        - patient_id
+        - status
+    AssessmentPatch:
+      type: object
+      description: Partial merge-patch fields for a Assessment (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient who owns this assessment.
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - reviewed
+            - urgent
+          description: "Lifecycle status: draft, submitted, reviewed, or urgent."

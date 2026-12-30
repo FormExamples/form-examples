@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/GraceScoreForAcuteCoronarySyndromeGrade"
+              $ref: "#/components/schemas/GraceScoreForAcuteCoronarySyndromeGradeCreate"
       responses:
         "200":
           description: The newly created GraceScoreForAcuteCoronarySyndromeGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/GraceScoreForAcuteCoronarySyndromeGrade"
+              $ref: "#/components/schemas/GraceScoreForAcuteCoronarySyndromeGradePatch"
       responses:
         "200":
           description: The updated GraceScoreForAcuteCoronarySyndromeGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/GraceScoreForAcuteCoronarySyndromeGrade"
+              $ref: "#/components/schemas/GraceScoreForAcuteCoronarySyndromeGradeCreate"
       responses:
         "200":
           description: The updated GraceScoreForAcuteCoronarySyndromeGrade
@@ -359,3 +359,96 @@ components:
         - invasive_strategy
         - graded_at
       description: "Computed GRACE grading result: weighted point total, in-hospital and 6-month mortality risk bands, overall risk category (max-band rule), and the derived invasive-strategy recommendation."
+    GraceScoreForAcuteCoronarySyndromeGradeCreate:
+      type: object
+      description: Writable fields to create or replace a GraceScoreForAcuteCoronarySyndromeGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        grace_score_for_acute_coronary_syndrome_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        grace_score:
+          type: [integer, 'null']
+          format: int32
+          description: Weighted GRACE point total summed across the eight variable contributions.
+        in_hospital_risk_band:
+          type: string
+          enum:
+            - low
+            - intermediate
+            - high
+            - ""
+          description: "In-hospital mortality band: low (<=108), intermediate (109-140), or high (>140)."
+        six_month_risk_band:
+          type: string
+          enum:
+            - low
+            - intermediate
+            - high
+            - ""
+          description: "Always empty: the engine gives no six-month band, because its limits (88 and 118) belong to the separate GRACE discharge-to-six-months model."
+        overall_band:
+          type: string
+          enum:
+            - low
+            - intermediate
+            - high
+            - ""
+          description: "Overall risk category, the same as the in-hospital band: low, intermediate, or high. Empty while an answer it needs is missing."
+        invasive_strategy:
+          type: string
+          description: Derived invasive-strategy recommendation keyed on the overall risk category (e.g. early angiography within 24 h for high risk).
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+      required:
+        - grace_score_for_acute_coronary_syndrome_id
+        - in_hospital_risk_band
+        - six_month_risk_band
+        - overall_band
+        - invasive_strategy
+        - graded_at
+    GraceScoreForAcuteCoronarySyndromeGradePatch:
+      type: object
+      description: Partial merge-patch fields for a GraceScoreForAcuteCoronarySyndromeGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        grace_score_for_acute_coronary_syndrome_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        grace_score:
+          type: [integer, 'null']
+          format: int32
+          description: Weighted GRACE point total summed across the eight variable contributions.
+        in_hospital_risk_band:
+          type: string
+          enum:
+            - low
+            - intermediate
+            - high
+            - ""
+          description: "In-hospital mortality band: low (<=108), intermediate (109-140), or high (>140)."
+        six_month_risk_band:
+          type: string
+          enum:
+            - low
+            - intermediate
+            - high
+            - ""
+          description: "Always empty: the engine gives no six-month band, because its limits (88 and 118) belong to the separate GRACE discharge-to-six-months model."
+        overall_band:
+          type: string
+          enum:
+            - low
+            - intermediate
+            - high
+            - ""
+          description: "Overall risk category, the same as the in-hospital band: low, intermediate, or high. Empty while an answer it needs is missing."
+        invasive_strategy:
+          type: string
+          description: Derived invasive-strategy recommendation keyed on the overall risk category (e.g. early angiography within 24 h for high risk).
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.

@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GraceScoreForAcuteCoronarySyndromeGradeFlag'
+              $ref: '#/components/schemas/GraceScoreForAcuteCoronarySyndromeGradeFlagCreate'
       responses:
         '200':
           description: The newly created GraceScoreForAcuteCoronarySyndromeGradeFlag
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GraceScoreForAcuteCoronarySyndromeGradeFlag'
+              $ref: '#/components/schemas/GraceScoreForAcuteCoronarySyndromeGradeFlagPatch'
       responses:
         '200':
           description: The updated GraceScoreForAcuteCoronarySyndromeGradeFlag
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GraceScoreForAcuteCoronarySyndromeGradeFlag'
+              $ref: '#/components/schemas/GraceScoreForAcuteCoronarySyndromeGradeFlagCreate'
       responses:
         '200':
           description: The updated GraceScoreForAcuteCoronarySyndromeGradeFlag
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GraceScoreForAcuteCoronarySyndromeGradeRule'
+              $ref: '#/components/schemas/GraceScoreForAcuteCoronarySyndromeGradeRuleCreate'
       responses:
         '200':
           description: The newly created GraceScoreForAcuteCoronarySyndromeGradeRule
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GraceScoreForAcuteCoronarySyndromeGradeRule'
+              $ref: '#/components/schemas/GraceScoreForAcuteCoronarySyndromeGradeRulePatch'
       responses:
         '200':
           description: The updated GraceScoreForAcuteCoronarySyndromeGradeRule
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GraceScoreForAcuteCoronarySyndromeGradeRule'
+              $ref: '#/components/schemas/GraceScoreForAcuteCoronarySyndromeGradeRuleCreate'
       responses:
         '200':
           description: The updated GraceScoreForAcuteCoronarySyndromeGradeRule
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GraceScoreForAcuteCoronarySyndromeGrade'
+              $ref: '#/components/schemas/GraceScoreForAcuteCoronarySyndromeGradeCreate'
       responses:
         '200':
           description: The newly created GraceScoreForAcuteCoronarySyndromeGrade
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GraceScoreForAcuteCoronarySyndromeGrade'
+              $ref: '#/components/schemas/GraceScoreForAcuteCoronarySyndromeGradePatch'
       responses:
         '200':
           description: The updated GraceScoreForAcuteCoronarySyndromeGrade
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GraceScoreForAcuteCoronarySyndromeGrade'
+              $ref: '#/components/schemas/GraceScoreForAcuteCoronarySyndromeGradeCreate'
       responses:
         '200':
           description: The updated GraceScoreForAcuteCoronarySyndromeGrade
@@ -1113,7 +1113,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GraceScoreForAcuteCoronarySyndrome'
+              $ref: '#/components/schemas/GraceScoreForAcuteCoronarySyndromeCreate'
       responses:
         '200':
           description: The newly created GraceScoreForAcuteCoronarySyndrome
@@ -1197,7 +1197,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GraceScoreForAcuteCoronarySyndrome'
+              $ref: '#/components/schemas/GraceScoreForAcuteCoronarySyndromePatch'
       responses:
         '200':
           description: The updated GraceScoreForAcuteCoronarySyndrome
@@ -1244,7 +1244,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GraceScoreForAcuteCoronarySyndrome'
+              $ref: '#/components/schemas/GraceScoreForAcuteCoronarySyndromeCreate'
       responses:
         '200':
           description: The updated GraceScoreForAcuteCoronarySyndrome
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -1655,6 +1655,127 @@ components:
       - registrationBody
       - registrationNumber
       description: Clinician identifying information for the assessing clinician.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Clinician full name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - emergency-physician
+          - acute-physician
+          - cardiologist
+          - nurse
+          - other
+          - ''
+          description: 'Primary clinical role: emergency-physician, acute-physician, cardiologist, nurse,
+            or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Clinician full name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - emergency-physician
+          - acute-physician
+          - cardiologist
+          - nurse
+          - other
+          - ''
+          description: 'Primary clinical role: emergency-physician, acute-physician, cardiologist, nurse,
+            or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
     GraceScoreForAcuteCoronarySyndrome:
       type: object
       properties:
@@ -1819,6 +1940,155 @@ components:
       description: 'Main GRACE assessment record: assessment context, patient identification, and the
         eight GRACE variable inputs (age, heart rate, systolic blood pressure, serum creatinine, Killip
         class, cardiac arrest at admission, ST-segment deviation, elevated cardiac enzymes).'
+    GraceScoreForAcuteCoronarySyndromeCreate:
+      type: object
+      description: Writable fields to create or replace a GraceScoreForAcuteCoronarySyndrome (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being assessed (delete restricted).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the assessing clinician (optional; delete restricted).
+        clinicianName:
+          type: string
+          maxLength: 255
+          description: Name of the assessing clinician as recorded on the assessment.
+        clinicianRole:
+          type: string
+          enum:
+          - emergency-physician
+          - acute-physician
+          - cardiologist
+          - nurse
+          - other
+          - ''
+          description: 'Role of the assessing clinician: emergency-physician, acute-physician, cardiologist,
+            nurse, or other.'
+        assessedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the assessment was performed.
+        careSetting:
+          type: string
+          enum:
+          - emergency-department
+          - acute-medical-unit
+          - coronary-care-unit
+          - cardiology-ward
+          - other
+          - ''
+          description: 'Care setting: emergency-department, acute-medical-unit, coronary-care-unit, cardiology-ward,
+            or other.'
+        presentationType:
+          type: string
+          enum:
+          - nstemi
+          - unstable-angina
+          - stemi
+          - ''
+          description: 'Acute coronary syndrome presentation: nstemi, unstable-angina, or stemi.'
+        patientIdentifier:
+          type: string
+          maxLength: 100
+          description: Local patient identifier as recorded on the assessment.
+        ageYears:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Variable 1 — patient age in whole years.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Patient sex recorded for the assessment: female, male, intersex, or unknown.'
+        heartRate:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Variable 2 — admission heart rate in beats per minute.
+        systolicBloodPressure:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Variable 3 — admission systolic blood pressure in mmHg (inverse weight: lower
+            pressure scores higher).'
+        serumCreatinine:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Variable 4 — measured serum creatinine (raw value; unit held separately). Normalised
+            to mg/dL before banding.
+        serumCreatinineUnit:
+          type: string
+          enum:
+          - mg/dL
+          - umol/L
+          - ''
+          description: 'Unit for the serum creatinine value: mg/dL or umol/L (umol/L divided by 88.4 to
+            obtain mg/dL).'
+        killipClass:
+          type: string
+          enum:
+          - I
+          - II
+          - III
+          - IV
+          - ''
+          description: 'Variable 5 — Killip class of heart-failure severity: I, II, III, or IV.'
+        cardiacArrestAtAdmission:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Variable 6 — cardiac arrest at admission: yes or no.'
+        stSegmentDeviation:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Variable 7 — ST-segment deviation on the admission ECG: yes or no.'
+        elevatedCardiacEnzymes:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Variable 8 — elevated cardiac enzymes / troponin: yes or no.'
+        clinicalNote:
+          type: string
+          description: Free-text clinical note recorded with the assessment.
+      required:
+      - patientId
+      - clinicianName
+      - clinicianRole
+      - careSetting
+      - presentationType
+      - patientIdentifier
+      - sex
+      - serumCreatinineUnit
+      - killipClass
+      - cardiacArrestAtAdmission
+      - stSegmentDeviation
+      - elevatedCardiacEnzymes
+      - clinicalNote
     GraceScoreForAcuteCoronarySyndromeGrade:
       type: object
       properties:
@@ -1889,6 +2159,62 @@ components:
       - gradedAt
       description: 'Computed GRACE grading result: weighted point total, in-hospital and 6-month mortality
         risk bands, overall risk category (max-band rule), and the derived invasive-strategy recommendation.'
+    GraceScoreForAcuteCoronarySyndromeGradeCreate:
+      type: object
+      description: Writable fields to create or replace a GraceScoreForAcuteCoronarySyndromeGrade (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        graceScoreForAcuteCoronarySyndromeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        graceScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Weighted GRACE point total summed across the eight variable contributions.
+        inHospitalRiskBand:
+          type: string
+          enum:
+          - low
+          - intermediate
+          - high
+          - ''
+          description: 'In-hospital mortality band: low (<=108), intermediate (109-140), or high (>140).'
+        sixMonthRiskBand:
+          type: string
+          enum:
+          - low
+          - intermediate
+          - high
+          - ''
+          description: 'Always empty: the engine gives no six-month band, because its limits (88 and 118)
+            belong to the separate GRACE discharge-to-six-months model.'
+        overallBand:
+          type: string
+          enum:
+          - low
+          - intermediate
+          - high
+          - ''
+          description: 'Overall risk category, the same as the in-hospital band: low, intermediate, or
+            high. Empty while an answer it needs is missing.'
+        invasiveStrategy:
+          type: string
+          description: Derived invasive-strategy recommendation keyed on the overall risk category (e.g.
+            early angiography within 24 h for high risk).
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+      required:
+      - graceScoreForAcuteCoronarySyndromeId
+      - inHospitalRiskBand
+      - sixMonthRiskBand
+      - overallBand
+      - invasiveStrategy
+      - gradedAt
     GraceScoreForAcuteCoronarySyndromeGradeFlag:
       type: object
       properties:
@@ -1954,6 +2280,150 @@ components:
       - suggestedAction
       description: Red-flag issues that fire independently of the total score, with priority and a suggested
         action for the clinical team.
+    GraceScoreForAcuteCoronarySyndromeGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a GraceScoreForAcuteCoronarySyndromeGradeFlag
+        (server-managed id, created_at, and updated_at omitted).
+      properties:
+        graceScoreForAcuteCoronarySyndromeGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-HIGH-RISK-EARLY-ANGIOGRAPHY-001).
+        category:
+          type: string
+          enum:
+          - high-risk-early-angiography
+          - cardiac-arrest
+          - killip-2-plus
+          - hypotension
+          - renal-impairment
+          - st-segment-deviation
+          - incomplete
+          - other
+          - ''
+          description: 'Flag category (see CHECK constraint for enumeration): high-risk-early-angiography,
+            cardiac-arrest, killip-2-plus, hypotension, renal-impairment, st-segment-deviation, incomplete,
+            or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "arrange coronary angiography within 24 h").
+      required:
+      - graceScoreForAcuteCoronarySyndromeGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    GraceScoreForAcuteCoronarySyndromeGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a GraceScoreForAcuteCoronarySyndromeGradeFlag (omitted
+        fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        graceScoreForAcuteCoronarySyndromeGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-HIGH-RISK-EARLY-ANGIOGRAPHY-001).
+        category:
+          type: string
+          enum:
+          - high-risk-early-angiography
+          - cardiac-arrest
+          - killip-2-plus
+          - hypotension
+          - renal-impairment
+          - st-segment-deviation
+          - incomplete
+          - other
+          - ''
+          description: 'Flag category (see CHECK constraint for enumeration): high-risk-early-angiography,
+            cardiac-arrest, killip-2-plus, hypotension, renal-impairment, st-segment-deviation, incomplete,
+            or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "arrange coronary angiography within 24 h").
+    GraceScoreForAcuteCoronarySyndromeGradePatch:
+      type: object
+      description: Partial merge-patch fields for a GraceScoreForAcuteCoronarySyndromeGrade (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        graceScoreForAcuteCoronarySyndromeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        graceScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Weighted GRACE point total summed across the eight variable contributions.
+        inHospitalRiskBand:
+          type: string
+          enum:
+          - low
+          - intermediate
+          - high
+          - ''
+          description: 'In-hospital mortality band: low (<=108), intermediate (109-140), or high (>140).'
+        sixMonthRiskBand:
+          type: string
+          enum:
+          - low
+          - intermediate
+          - high
+          - ''
+          description: 'Always empty: the engine gives no six-month band, because its limits (88 and 118)
+            belong to the separate GRACE discharge-to-six-months model.'
+        overallBand:
+          type: string
+          enum:
+          - low
+          - intermediate
+          - high
+          - ''
+          description: 'Overall risk category, the same as the in-hospital band: low, intermediate, or
+            high. Empty while an answer it needs is missing.'
+        invasiveStrategy:
+          type: string
+          description: Derived invasive-strategy recommendation keyed on the overall risk category (e.g.
+            early angiography within 24 h for high risk).
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
     GraceScoreForAcuteCoronarySyndromeGradeRule:
       type: object
       properties:
@@ -2015,6 +2485,229 @@ components:
       - description
       description: 'Audit trail of every grading rule (per-variable point contributor) that fired during
         GRACE computation: GRACE variable, points contributed, category, and description.'
+    GraceScoreForAcuteCoronarySyndromeGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a GraceScoreForAcuteCoronarySyndromeGradeRule
+        (server-managed id, created_at, and updated_at omitted).
+      properties:
+        graceScoreForAcuteCoronarySyndromeGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-AGE-BAND-04).
+        variable:
+          type: string
+          enum:
+          - age
+          - heart-rate
+          - systolic-blood-pressure
+          - creatinine
+          - killip
+          - cardiac-arrest
+          - st-deviation
+          - elevated-enzymes
+          - band
+          description: 'GRACE variable the contributor belongs to: age, heart-rate, systolic-blood-pressure,
+            creatinine, killip, cardiac-arrest, st-deviation, elevated-enzymes, or band.'
+        points:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Weighted points contributed by this variable to the GRACE total.
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. weighted-band, mortality-band).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - graceScoreForAcuteCoronarySyndromeGradeId
+      - ruleId
+      - variable
+      - category
+      - description
+    GraceScoreForAcuteCoronarySyndromeGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a GraceScoreForAcuteCoronarySyndromeGradeRule (omitted
+        fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        graceScoreForAcuteCoronarySyndromeGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-AGE-BAND-04).
+        variable:
+          type: string
+          enum:
+          - age
+          - heart-rate
+          - systolic-blood-pressure
+          - creatinine
+          - killip
+          - cardiac-arrest
+          - st-deviation
+          - elevated-enzymes
+          - band
+          description: 'GRACE variable the contributor belongs to: age, heart-rate, systolic-blood-pressure,
+            creatinine, killip, cardiac-arrest, st-deviation, elevated-enzymes, or band.'
+        points:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Weighted points contributed by this variable to the GRACE total.
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. weighted-band, mortality-band).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    GraceScoreForAcuteCoronarySyndromePatch:
+      type: object
+      description: Partial merge-patch fields for a GraceScoreForAcuteCoronarySyndrome (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being assessed (delete restricted).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the assessing clinician (optional; delete restricted).
+        clinicianName:
+          type: string
+          maxLength: 255
+          description: Name of the assessing clinician as recorded on the assessment.
+        clinicianRole:
+          type: string
+          enum:
+          - emergency-physician
+          - acute-physician
+          - cardiologist
+          - nurse
+          - other
+          - ''
+          description: 'Role of the assessing clinician: emergency-physician, acute-physician, cardiologist,
+            nurse, or other.'
+        assessedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the assessment was performed.
+        careSetting:
+          type: string
+          enum:
+          - emergency-department
+          - acute-medical-unit
+          - coronary-care-unit
+          - cardiology-ward
+          - other
+          - ''
+          description: 'Care setting: emergency-department, acute-medical-unit, coronary-care-unit, cardiology-ward,
+            or other.'
+        presentationType:
+          type: string
+          enum:
+          - nstemi
+          - unstable-angina
+          - stemi
+          - ''
+          description: 'Acute coronary syndrome presentation: nstemi, unstable-angina, or stemi.'
+        patientIdentifier:
+          type: string
+          maxLength: 100
+          description: Local patient identifier as recorded on the assessment.
+        ageYears:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Variable 1 — patient age in whole years.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Patient sex recorded for the assessment: female, male, intersex, or unknown.'
+        heartRate:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Variable 2 — admission heart rate in beats per minute.
+        systolicBloodPressure:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Variable 3 — admission systolic blood pressure in mmHg (inverse weight: lower
+            pressure scores higher).'
+        serumCreatinine:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Variable 4 — measured serum creatinine (raw value; unit held separately). Normalised
+            to mg/dL before banding.
+        serumCreatinineUnit:
+          type: string
+          enum:
+          - mg/dL
+          - umol/L
+          - ''
+          description: 'Unit for the serum creatinine value: mg/dL or umol/L (umol/L divided by 88.4 to
+            obtain mg/dL).'
+        killipClass:
+          type: string
+          enum:
+          - I
+          - II
+          - III
+          - IV
+          - ''
+          description: 'Variable 5 — Killip class of heart-failure severity: I, II, III, or IV.'
+        cardiacArrestAtAdmission:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Variable 6 — cardiac arrest at admission: yes or no.'
+        stSegmentDeviation:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Variable 7 — ST-segment deviation on the admission ECG: yes or no.'
+        elevatedCardiacEnzymes:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Variable 8 — elevated cardiac enzymes / troponin: yes or no.'
+        clinicalNote:
+          type: string
+          description: Free-text clinical note recorded with the assessment.
     Patient:
       type: object
       properties:
@@ -2114,6 +2807,173 @@ components:
       - sex
       - allergiesSummary
       description: Patient demographic information used by the GRACE assessment record.
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
+      required:
+      - name
+      - birthDate
+      - sex
+      - allergiesSummary
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
     Problem:
       type: object
       description: RFC 9457 problem details

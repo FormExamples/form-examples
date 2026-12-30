@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/QualityScenario"
+              $ref: "#/components/schemas/QualityScenarioCreate"
       responses:
         "200":
           description: The newly created QualityScenario
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/QualityScenario"
+              $ref: "#/components/schemas/QualityScenarioPatch"
       responses:
         "200":
           description: The updated QualityScenario
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/QualityScenario"
+              $ref: "#/components/schemas/QualityScenarioCreate"
       responses:
         "200":
           description: The updated QualityScenario
@@ -344,3 +344,65 @@ components:
         - response
         - measure
       description: Quality scenario captured in §10 Quality Requirements of the arc42 documentation.
+    QualityScenarioCreate:
+      type: object
+      description: Writable fields to create or replace a QualityScenario (server-managed id, created_at, and updated_at omitted).
+      properties:
+        arc42_documentation_id:
+          type: string
+          format: uuid
+          description: Parent documentation (cascade-deleted).
+        ordinal:
+          type: integer
+          format: int32
+          description: Display/order index within the parent documentation.
+        source:
+          type: string
+          description: Source of the stimulus (e.g. end user, external system, time-based event).
+        stimulus:
+          type: string
+          description: The stimulus or event that triggers the scenario.
+        artifact:
+          type: string
+          description: The system artifact or component being stimulated.
+        response:
+          type: string
+          description: The expected response of the system to the stimulus.
+        measure:
+          type: string
+          description: Measurable criterion defining when the response is acceptable.
+      required:
+        - arc42_documentation_id
+        - ordinal
+        - source
+        - stimulus
+        - artifact
+        - response
+        - measure
+    QualityScenarioPatch:
+      type: object
+      description: Partial merge-patch fields for a QualityScenario (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        arc42_documentation_id:
+          type: string
+          format: uuid
+          description: Parent documentation (cascade-deleted).
+        ordinal:
+          type: integer
+          format: int32
+          description: Display/order index within the parent documentation.
+        source:
+          type: string
+          description: Source of the stimulus (e.g. end user, external system, time-based event).
+        stimulus:
+          type: string
+          description: The stimulus or event that triggers the scenario.
+        artifact:
+          type: string
+          description: The system artifact or component being stimulated.
+        response:
+          type: string
+          description: The expected response of the system to the stimulus.
+        measure:
+          type: string
+          description: Measurable criterion defining when the response is acceptable.

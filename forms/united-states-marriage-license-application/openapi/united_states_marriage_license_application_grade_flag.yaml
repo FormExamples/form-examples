@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedStatesMarriageLicenseApplicationGradeFlag"
+              $ref: "#/components/schemas/UnitedStatesMarriageLicenseApplicationGradeFlagCreate"
       responses:
         "200":
           description: The newly created UnitedStatesMarriageLicenseApplicationGradeFlag
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedStatesMarriageLicenseApplicationGradeFlag"
+              $ref: "#/components/schemas/UnitedStatesMarriageLicenseApplicationGradeFlagPatch"
       responses:
         "200":
           description: The updated UnitedStatesMarriageLicenseApplicationGradeFlag
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedStatesMarriageLicenseApplicationGradeFlag"
+              $ref: "#/components/schemas/UnitedStatesMarriageLicenseApplicationGradeFlagCreate"
       responses:
         "200":
           description: The updated UnitedStatesMarriageLicenseApplicationGradeFlag
@@ -370,3 +370,118 @@ components:
         - description
         - suggested_action
       description: Flagged issues that fire independently of the eligibility class, with priority and a suggested action.
+    UnitedStatesMarriageLicenseApplicationGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedStatesMarriageLicenseApplicationGradeFlag (server-managed id, created_at, and updated_at omitted).
+      properties:
+        united_states_marriage_license_application_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flag_id:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-USMLA-001).
+        category:
+          type: string
+          enum:
+            - underage
+            - minor-consent
+            - existing-marriage
+            - prohibited-relationship
+            - proxy-not-permitted
+            - missing-required-data
+            - prior-marriage-undocumented
+            - identification
+            - in-person-appearance
+            - waiting-period
+            - license-expired
+            - ceremony-timing
+            - witnesses
+            - officiant
+            - certificate-return
+            - state-rule
+            - fee
+            - same-sex-couple
+            - social-security-number
+            - blood-test
+            - other
+            - ""
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Priority: low, medium, high."
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: "Suggested action for the applicants or the clerk (for example \"wait until the 72-hour waiting period has passed\")."
+      required:
+        - united_states_marriage_license_application_grade_id
+        - flag_id
+        - category
+        - priority
+        - description
+        - suggested_action
+    UnitedStatesMarriageLicenseApplicationGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedStatesMarriageLicenseApplicationGradeFlag (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        united_states_marriage_license_application_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flag_id:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-USMLA-001).
+        category:
+          type: string
+          enum:
+            - underage
+            - minor-consent
+            - existing-marriage
+            - prohibited-relationship
+            - proxy-not-permitted
+            - missing-required-data
+            - prior-marriage-undocumented
+            - identification
+            - in-person-appearance
+            - waiting-period
+            - license-expired
+            - ceremony-timing
+            - witnesses
+            - officiant
+            - certificate-return
+            - state-rule
+            - fee
+            - same-sex-couple
+            - social-security-number
+            - blood-test
+            - other
+            - ""
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Priority: low, medium, high."
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: "Suggested action for the applicants or the clerk (for example \"wait until the 72-hour waiting period has passed\")."

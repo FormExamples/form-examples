@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/RecognitionOfStrokeInTheEmergencyRoomGradeFlag"
+              $ref: "#/components/schemas/RecognitionOfStrokeInTheEmergencyRoomGradeFlagCreate"
       responses:
         "200":
           description: The newly created RecognitionOfStrokeInTheEmergencyRoomGradeFlag
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/RecognitionOfStrokeInTheEmergencyRoomGradeFlag"
+              $ref: "#/components/schemas/RecognitionOfStrokeInTheEmergencyRoomGradeFlagPatch"
       responses:
         "200":
           description: The updated RecognitionOfStrokeInTheEmergencyRoomGradeFlag
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/RecognitionOfStrokeInTheEmergencyRoomGradeFlag"
+              $ref: "#/components/schemas/RecognitionOfStrokeInTheEmergencyRoomGradeFlagCreate"
       responses:
         "200":
           description: The updated RecognitionOfStrokeInTheEmergencyRoomGradeFlag
@@ -355,3 +355,88 @@ components:
         - description
         - suggested_action
       description: Red-flag issues that fire independently of the signed total, with priority and a suggested action for the emergency-department team.
+    RecognitionOfStrokeInTheEmergencyRoomGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a RecognitionOfStrokeInTheEmergencyRoomGradeFlag (server-managed id, created_at, and updated_at omitted).
+      properties:
+        recognition_of_stroke_in_the_emergency_room_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flag_id:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-ACTIVATE-STROKE-PATHWAY-001).
+        category:
+          type: string
+          enum:
+            - activate-stroke-pathway
+            - hypoglycaemia-mimic
+            - seizure-loc-caution
+            - clinical-suspicion-override
+            - incomplete-assessment
+            - other
+            - ""
+          description: Flag category (see CHECK constraint for enumeration).
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Priority: low, medium, high."
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: "Suggested clinical action (e.g. \"activate the acute stroke pathway and start the thrombolysis clock\")."
+      required:
+        - recognition_of_stroke_in_the_emergency_room_grade_id
+        - flag_id
+        - category
+        - priority
+        - description
+        - suggested_action
+    RecognitionOfStrokeInTheEmergencyRoomGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a RecognitionOfStrokeInTheEmergencyRoomGradeFlag (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        recognition_of_stroke_in_the_emergency_room_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flag_id:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-ACTIVATE-STROKE-PATHWAY-001).
+        category:
+          type: string
+          enum:
+            - activate-stroke-pathway
+            - hypoglycaemia-mimic
+            - seizure-loc-caution
+            - clinical-suspicion-override
+            - incomplete-assessment
+            - other
+            - ""
+          description: Flag category (see CHECK constraint for enumeration).
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Priority: low, medium, high."
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: "Suggested clinical action (e.g. \"activate the acute stroke pathway and start the thrombolysis clock\")."

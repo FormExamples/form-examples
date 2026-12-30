@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PaduaVenousThromboembolismRiskAssessmentGradeFlag"
+              $ref: "#/components/schemas/PaduaVenousThromboembolismRiskAssessmentGradeFlagCreate"
       responses:
         "200":
           description: The newly created PaduaVenousThromboembolismRiskAssessmentGradeFlag
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PaduaVenousThromboembolismRiskAssessmentGradeFlag"
+              $ref: "#/components/schemas/PaduaVenousThromboembolismRiskAssessmentGradeFlagPatch"
       responses:
         "200":
           description: The updated PaduaVenousThromboembolismRiskAssessmentGradeFlag
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PaduaVenousThromboembolismRiskAssessmentGradeFlag"
+              $ref: "#/components/schemas/PaduaVenousThromboembolismRiskAssessmentGradeFlagCreate"
       responses:
         "200":
           description: The updated PaduaVenousThromboembolismRiskAssessmentGradeFlag
@@ -355,3 +355,88 @@ components:
         - description
         - suggested_action
       description: Red-flag issues that fire independently of the total score, with priority and a suggested action for the clinical team.
+    PaduaVenousThromboembolismRiskAssessmentGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a PaduaVenousThromboembolismRiskAssessmentGradeFlag (server-managed id, created_at, and updated_at omitted).
+      properties:
+        padua_venous_thromboembolism_risk_assessment_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flag_id:
+          type: string
+          maxLength: 60
+          description: Stable flag identifier (e.g. F-HIGH-RISK-PROPHYLAXIS-001).
+        category:
+          type: string
+          enum:
+            - high-risk-prophylaxis
+            - bleeding-contraindication
+            - active-cancer
+            - previous-vte
+            - incomplete-assessment
+            - other
+            - ""
+          description: "Flag category: high-risk-prophylaxis, bleeding-contraindication, active-cancer, previous-vte, incomplete-assessment, or other."
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Priority: low, medium, high."
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: "Suggested clinical action (e.g. \"consider pharmacological thromboprophylaxis\")."
+      required:
+        - padua_venous_thromboembolism_risk_assessment_grade_id
+        - flag_id
+        - category
+        - priority
+        - description
+        - suggested_action
+    PaduaVenousThromboembolismRiskAssessmentGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a PaduaVenousThromboembolismRiskAssessmentGradeFlag (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        padua_venous_thromboembolism_risk_assessment_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flag_id:
+          type: string
+          maxLength: 60
+          description: Stable flag identifier (e.g. F-HIGH-RISK-PROPHYLAXIS-001).
+        category:
+          type: string
+          enum:
+            - high-risk-prophylaxis
+            - bleeding-contraindication
+            - active-cancer
+            - previous-vte
+            - incomplete-assessment
+            - other
+            - ""
+          description: "Flag category: high-risk-prophylaxis, bleeding-contraindication, active-cancer, previous-vte, incomplete-assessment, or other."
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Priority: low, medium, high."
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: "Suggested clinical action (e.g. \"consider pharmacological thromboprophylaxis\")."

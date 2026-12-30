@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Clinician"
+              $ref: "#/components/schemas/ClinicianCreate"
       responses:
         "200":
           description: The newly created Clinician
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Clinician"
+              $ref: "#/components/schemas/ClinicianPatch"
       responses:
         "200":
           description: The updated Clinician
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Clinician"
+              $ref: "#/components/schemas/ClinicianCreate"
       responses:
         "200":
           description: The updated Clinician
@@ -352,3 +352,84 @@ components:
         - organization
         - staff_identifier
       description: Clinician information for the preparer or assisting staff member who helps complete the Social Security card application.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Full name of the preparer or staff member.
+        email:
+          type: [string, 'null']
+          description: Email address.
+        phone:
+          type: [string, 'null']
+          description: Phone number.
+        postal_address_as_full_text:
+          type: [string, 'null']
+          description: Postal address as a single text block.
+        country_as_iso_3166_1_alpha_2:
+          type: [string, 'null']
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type: [string, 'null']
+          description: Postal code (ZIP code).
+        role:
+          type: string
+          enum:
+            - preparer
+            - field-office-staff
+            - legal-guardian
+            - other
+            - ""
+          description: "Role: preparer, field-office-staff, legal-guardian, or other."
+        organization:
+          type: string
+          description: Organization the preparer works for, such as a school, agency, or field office.
+        staff_identifier:
+          type: string
+          description: Organization-assigned identifier of the preparer.
+      required:
+        - name
+        - role
+        - organization
+        - staff_identifier
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Full name of the preparer or staff member.
+        email:
+          type: [string, 'null']
+          description: Email address.
+        phone:
+          type: [string, 'null']
+          description: Phone number.
+        postal_address_as_full_text:
+          type: [string, 'null']
+          description: Postal address as a single text block.
+        country_as_iso_3166_1_alpha_2:
+          type: [string, 'null']
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type: [string, 'null']
+          description: Postal code (ZIP code).
+        role:
+          type: string
+          enum:
+            - preparer
+            - field-office-staff
+            - legal-guardian
+            - other
+            - ""
+          description: "Role: preparer, field-office-staff, legal-guardian, or other."
+        organization:
+          type: string
+          description: Organization the preparer works for, such as a school, agency, or field office.
+        staff_identifier:
+          type: string
+          description: Organization-assigned identifier of the preparer.

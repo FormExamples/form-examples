@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ImmunizationHistory"
+              $ref: "#/components/schemas/ImmunizationHistoryCreate"
       responses:
         "200":
           description: The newly created ImmunizationHistory
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ImmunizationHistory"
+              $ref: "#/components/schemas/ImmunizationHistoryPatch"
       responses:
         "200":
           description: The updated ImmunizationHistory
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ImmunizationHistory"
+              $ref: "#/components/schemas/ImmunizationHistoryCreate"
       responses:
         "200":
           description: The updated ImmunizationHistory
@@ -367,3 +367,111 @@ components:
         - immunocompromised
         - immunocompromised_details
       description: Immunization history including record source and adverse reaction screening. One-to-one child of assessment.
+    ImmunizationHistoryCreate:
+      type: object
+      description: Writable fields to create or replace a ImmunizationHistory (server-managed id, created_at, and updated_at omitted).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        has_vaccination_record:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - unknown
+            - ""
+          description: "Has vaccination record. One of: yes, no, unknown."
+        record_source:
+          type: string
+          enum:
+            - redBook
+            - gpRecords
+            - nhsApp
+            - patientRecall
+            - other
+            - ""
+          description: "Record source. One of: redBook, gpRecords, nhsApp, patientRecall, other."
+        last_review_date:
+          type: [string, 'null']
+          format: date
+          description: Last review date.
+        previous_adverse_reactions:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Previous adverse reactions. One of: yes, no."
+        adverse_reaction_details:
+          type: string
+          description: Adverse reaction details.
+        immunocompromised:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Immunocompromised. One of: yes, no."
+        immunocompromised_details:
+          type: string
+          description: Immunocompromised details.
+      required:
+        - assessment_id
+        - has_vaccination_record
+        - record_source
+        - previous_adverse_reactions
+        - adverse_reaction_details
+        - immunocompromised
+        - immunocompromised_details
+    ImmunizationHistoryPatch:
+      type: object
+      description: Partial merge-patch fields for a ImmunizationHistory (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        has_vaccination_record:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - unknown
+            - ""
+          description: "Has vaccination record. One of: yes, no, unknown."
+        record_source:
+          type: string
+          enum:
+            - redBook
+            - gpRecords
+            - nhsApp
+            - patientRecall
+            - other
+            - ""
+          description: "Record source. One of: redBook, gpRecords, nhsApp, patientRecall, other."
+        last_review_date:
+          type: [string, 'null']
+          format: date
+          description: Last review date.
+        previous_adverse_reactions:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Previous adverse reactions. One of: yes, no."
+        adverse_reaction_details:
+          type: string
+          description: Adverse reaction details.
+        immunocompromised:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Immunocompromised. One of: yes, no."
+        immunocompromised_details:
+          type: string
+          description: Immunocompromised details.

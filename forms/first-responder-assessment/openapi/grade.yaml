@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradeCreate"
       responses:
         "200":
           description: The newly created Grade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradePatch"
       responses:
         "200":
           description: The updated Grade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradeCreate"
       responses:
         "200":
           description: The updated Grade
@@ -394,3 +394,163 @@ components:
         - overall_fitness
         - graded_at
       description: Computed first responder competency grading result. Domain competency levels and overall fitness decision. One-to-one child of assessment.
+    GradeCreate:
+      type: object
+      description: Writable fields to create or replace a Grade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        physical_fitness_level:
+          type: string
+          enum:
+            - not-competent
+            - developing
+            - competent
+            - expert
+            - ""
+          description: Aggregated physical fitness competency level.
+        clinical_skills_level:
+          type: string
+          enum:
+            - not-competent
+            - developing
+            - competent
+            - expert
+            - ""
+          description: Aggregated clinical skills competency level.
+        equipment_vehicle_level:
+          type: string
+          enum:
+            - not-competent
+            - developing
+            - competent
+            - expert
+            - ""
+          description: Aggregated equipment and vehicle competency level.
+        communication_level:
+          type: string
+          enum:
+            - not-competent
+            - developing
+            - competent
+            - expert
+            - ""
+          description: Aggregated communication competency level.
+        psychological_level:
+          type: string
+          enum:
+            - not-competent
+            - developing
+            - competent
+            - expert
+            - ""
+          description: Aggregated psychological readiness competency level.
+        overall_competency:
+          type: string
+          enum:
+            - not-competent
+            - developing
+            - competent
+            - expert
+            - ""
+          description: Overall competency across all domains.
+        overall_fitness:
+          type: string
+          enum:
+            - fit-for-duty
+            - fit-with-restrictions
+            - temporarily-unfit
+            - permanently-unfit
+            - ""
+          description: "Overall fitness decision: fit-for-duty, fit-with-restrictions, temporarily-unfit, permanently-unfit, or empty."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the grading was computed.
+      required:
+        - assessment_id
+        - physical_fitness_level
+        - clinical_skills_level
+        - equipment_vehicle_level
+        - communication_level
+        - psychological_level
+        - overall_competency
+        - overall_fitness
+        - graded_at
+    GradePatch:
+      type: object
+      description: Partial merge-patch fields for a Grade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        physical_fitness_level:
+          type: string
+          enum:
+            - not-competent
+            - developing
+            - competent
+            - expert
+            - ""
+          description: Aggregated physical fitness competency level.
+        clinical_skills_level:
+          type: string
+          enum:
+            - not-competent
+            - developing
+            - competent
+            - expert
+            - ""
+          description: Aggregated clinical skills competency level.
+        equipment_vehicle_level:
+          type: string
+          enum:
+            - not-competent
+            - developing
+            - competent
+            - expert
+            - ""
+          description: Aggregated equipment and vehicle competency level.
+        communication_level:
+          type: string
+          enum:
+            - not-competent
+            - developing
+            - competent
+            - expert
+            - ""
+          description: Aggregated communication competency level.
+        psychological_level:
+          type: string
+          enum:
+            - not-competent
+            - developing
+            - competent
+            - expert
+            - ""
+          description: Aggregated psychological readiness competency level.
+        overall_competency:
+          type: string
+          enum:
+            - not-competent
+            - developing
+            - competent
+            - expert
+            - ""
+          description: Overall competency across all domains.
+        overall_fitness:
+          type: string
+          enum:
+            - fit-for-duty
+            - fit-with-restrictions
+            - temporarily-unfit
+            - permanently-unfit
+            - ""
+          description: "Overall fitness decision: fit-for-duty, fit-with-restrictions, temporarily-unfit, permanently-unfit, or empty."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the grading was computed.

@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/BodyMassIndexAndBodySurfaceAreaCalculatorGrade"
+              $ref: "#/components/schemas/BodyMassIndexAndBodySurfaceAreaCalculatorGradeCreate"
       responses:
         "200":
           description: The newly created BodyMassIndexAndBodySurfaceAreaCalculatorGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/BodyMassIndexAndBodySurfaceAreaCalculatorGrade"
+              $ref: "#/components/schemas/BodyMassIndexAndBodySurfaceAreaCalculatorGradePatch"
       responses:
         "200":
           description: The updated BodyMassIndexAndBodySurfaceAreaCalculatorGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/BodyMassIndexAndBodySurfaceAreaCalculatorGrade"
+              $ref: "#/components/schemas/BodyMassIndexAndBodySurfaceAreaCalculatorGradeCreate"
       responses:
         "200":
           description: The updated BodyMassIndexAndBodySurfaceAreaCalculatorGrade
@@ -348,3 +348,77 @@ components:
         - bmi_category
         - graded_at
       description: "Computed anthropometry result: body mass index and its WHO adult weight-status category, plus both body-surface-area values (1:1 with the parent calculation record)."
+    BodyMassIndexAndBodySurfaceAreaCalculatorGradeCreate:
+      type: object
+      description: Writable fields to create or replace a BodyMassIndexAndBodySurfaceAreaCalculatorGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        body_mass_index_and_body_surface_area_calculator_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent calculation record (unique, 1:1).
+        bmi:
+          type: [number, 'null']
+          format: double
+          description: Body mass index in kg/m^2 at full precision (null when either input is missing); rounded to 1 decimal place for display.
+        bmi_category:
+          type: string
+          enum:
+            - underweight
+            - normal
+            - overweight
+            - obese-class-1
+            - obese-class-2
+            - obese-class-3
+            - ""
+          description: "WHO adult weight-status category: underweight, normal, overweight, obese-class-1, obese-class-2, or obese-class-3."
+        bsa_mosteller:
+          type: [number, 'null']
+          format: double
+          description: Body surface area in m^2 by the Mosteller formula (null when either input is missing).
+        bsa_du_bois:
+          type: [number, 'null']
+          format: double
+          description: Body surface area in m^2 by the Du Bois formula (null when either input is missing).
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
+      required:
+        - body_mass_index_and_body_surface_area_calculator_id
+        - bmi_category
+        - graded_at
+    BodyMassIndexAndBodySurfaceAreaCalculatorGradePatch:
+      type: object
+      description: Partial merge-patch fields for a BodyMassIndexAndBodySurfaceAreaCalculatorGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        body_mass_index_and_body_surface_area_calculator_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent calculation record (unique, 1:1).
+        bmi:
+          type: [number, 'null']
+          format: double
+          description: Body mass index in kg/m^2 at full precision (null when either input is missing); rounded to 1 decimal place for display.
+        bmi_category:
+          type: string
+          enum:
+            - underweight
+            - normal
+            - overweight
+            - obese-class-1
+            - obese-class-2
+            - obese-class-3
+            - ""
+          description: "WHO adult weight-status category: underweight, normal, overweight, obese-class-1, obese-class-2, or obese-class-3."
+        bsa_mosteller:
+          type: [number, 'null']
+          format: double
+          description: Body surface area in m^2 by the Mosteller formula (null when either input is missing).
+        bsa_du_bois:
+          type: [number, 'null']
+          format: double
+          description: Body surface area in m^2 by the Du Bois formula (null when either input is missing).
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.

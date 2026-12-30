@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/DieticAssessmentGradeRule"
+              $ref: "#/components/schemas/DieticAssessmentGradeRuleCreate"
       responses:
         "200":
           description: The newly created DieticAssessmentGradeRule
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/DieticAssessmentGradeRule"
+              $ref: "#/components/schemas/DieticAssessmentGradeRulePatch"
       responses:
         "200":
           description: The updated DieticAssessmentGradeRule
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/DieticAssessmentGradeRule"
+              $ref: "#/components/schemas/DieticAssessmentGradeRuleCreate"
       responses:
         "200":
           description: The updated DieticAssessmentGradeRule
@@ -360,3 +360,97 @@ components:
         - category
         - description
       description: Audit trail of every MUST, GLIM, NRS-2002, SARC-F, SCOFF, refeeding, or composite rule that fired for this assessment.
+    DieticAssessmentGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a DieticAssessmentGradeRule (server-managed id, created_at, and updated_at omitted).
+      properties:
+        dietic_assessment_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent dietic_assessment_grade table.
+        rule_id:
+          type: string
+          maxLength: 30
+          description: Stable rule identifier, such as R-MUST-BMI-2 or R-GLIM-P-WL.
+        instrument:
+          type: string
+          enum:
+            - must
+            - glim
+            - nrs-2002
+            - sarcf
+            - scoff
+            - refeeding
+            - composite
+          description: "Scoring instrument the rule belongs to: must, glim, nrs-2002, sarcf, scoff, refeeding, or composite."
+        component:
+          type: string
+          maxLength: 50
+          description: Instrument component the rule scores, such as bmi, weight-loss, or acute-disease for MUST.
+        score:
+          type: [integer, 'null']
+          format: int32
+          description: Score contributed by this rule, where the instrument is numeric.
+        band:
+          type: string
+          maxLength: 20
+          description: Risk band contributed by this rule, such as low, moderate, high, or critical.
+        category:
+          type: string
+          maxLength: 50
+          description: Assessment domain the rule belongs to, such as anthropometry, weight history, or acute illness.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+        - dietic_assessment_grade_id
+        - rule_id
+        - instrument
+        - component
+        - band
+        - category
+        - description
+    DieticAssessmentGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a DieticAssessmentGradeRule (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        dietic_assessment_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent dietic_assessment_grade table.
+        rule_id:
+          type: string
+          maxLength: 30
+          description: Stable rule identifier, such as R-MUST-BMI-2 or R-GLIM-P-WL.
+        instrument:
+          type: string
+          enum:
+            - must
+            - glim
+            - nrs-2002
+            - sarcf
+            - scoff
+            - refeeding
+            - composite
+          description: "Scoring instrument the rule belongs to: must, glim, nrs-2002, sarcf, scoff, refeeding, or composite."
+        component:
+          type: string
+          maxLength: 50
+          description: Instrument component the rule scores, such as bmi, weight-loss, or acute-disease for MUST.
+        score:
+          type: [integer, 'null']
+          format: int32
+          description: Score contributed by this rule, where the instrument is numeric.
+        band:
+          type: string
+          maxLength: 20
+          description: Risk band contributed by this rule, such as low, moderate, high, or critical.
+        category:
+          type: string
+          maxLength: 50
+          description: Assessment domain the rule belongs to, such as anthropometry, weight history, or acute illness.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.

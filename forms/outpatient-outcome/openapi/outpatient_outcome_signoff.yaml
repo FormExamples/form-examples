@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/OutpatientOutcomeSignoff"
+              $ref: "#/components/schemas/OutpatientOutcomeSignoffCreate"
       responses:
         "200":
           description: The newly created OutpatientOutcomeSignoff
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/OutpatientOutcomeSignoff"
+              $ref: "#/components/schemas/OutpatientOutcomeSignoffPatch"
       responses:
         "200":
           description: The updated OutpatientOutcomeSignoff
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/OutpatientOutcomeSignoff"
+              $ref: "#/components/schemas/OutpatientOutcomeSignoffCreate"
       responses:
         "200":
           description: The updated OutpatientOutcomeSignoff
@@ -337,3 +337,55 @@ components:
         - reporting_clinician_name
         - reporting_clinician_role
       description: "Reporting clinician sign-off: who completed the report and when."
+    OutpatientOutcomeSignoffCreate:
+      type: object
+      description: Writable fields to create or replace a OutpatientOutcomeSignoff (server-managed id, created_at, and updated_at omitted).
+      properties:
+        outpatient_outcome_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        reporting_clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the clinician who signed off; null if not linked.
+        reporting_clinician_name:
+          type: string
+          maxLength: 255
+          description: Typed name of the reporting clinician (redundant with clinician.name for audit).
+        reporting_clinician_role:
+          type: string
+          maxLength: 100
+          description: Role of the reporting clinician at time of sign-off.
+        signed_off_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp of sign-off; null when the report is still a draft.
+      required:
+        - outpatient_outcome_id
+        - reporting_clinician_name
+        - reporting_clinician_role
+    OutpatientOutcomeSignoffPatch:
+      type: object
+      description: Partial merge-patch fields for a OutpatientOutcomeSignoff (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        outpatient_outcome_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        reporting_clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the clinician who signed off; null if not linked.
+        reporting_clinician_name:
+          type: string
+          maxLength: 255
+          description: Typed name of the reporting clinician (redundant with clinician.name for audit).
+        reporting_clinician_role:
+          type: string
+          maxLength: 100
+          description: Role of the reporting clinician at time of sign-off.
+        signed_off_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp of sign-off; null when the report is still a draft.

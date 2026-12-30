@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Medication"
+              $ref: "#/components/schemas/MedicationCreate"
       responses:
         "200":
           description: The newly created Medication
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Medication"
+              $ref: "#/components/schemas/MedicationPatch"
       responses:
         "200":
           description: The updated Medication
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Medication"
+              $ref: "#/components/schemas/MedicationCreate"
       responses:
         "200":
           description: The updated Medication
@@ -374,3 +374,125 @@ components:
         - perioperative_hold_guidance
         - description
       description: Medication catalogue, carrying the perioperative hold guidance that drives the medication optimization domain.
+    MedicationCreate:
+      type: object
+      description: Writable fields to create or replace a Medication (server-managed id, created_at, and updated_at omitted).
+      properties:
+        international_nonproprietary_name:
+          type: string
+          description: International Nonproprietary Name (INN) of the medication, as designated by the WHO.
+        brand_name:
+          type: string
+          description: Brand name as the patient knows the product, such as for reconciling a patient-reported medicine to its ingredient.
+        kind:
+          type: string
+          enum:
+            - prescription
+            - over-the-counter
+            - herbal
+            - complementary
+            - vitamin
+            - mineral
+            - other
+            - ""
+          description: Kind of product, such as prescription, over-the-counter, or herbal.
+        hold_class:
+          type: string
+          enum:
+            - anticoagulant
+            - antiplatelet
+            - ace-inhibitor-or-arb
+            - sglt2-inhibitor
+            - glp1-agonist
+            - insulin
+            - other-diabetes
+            - corticosteroid
+            - immunosuppressant
+            - hormone-therapy
+            - herbal
+            - psychotropic
+            - none
+            - ""
+          description: Perioperative hold class, such as anticoagulant, sglt2-inhibitor, or glp1-agonist. Drives which prompt the front-end shows and which safety flag can fire.
+        hold_required:
+          type: boolean
+          description: Whether this product normally requires a perioperative hold-and-restart plan.
+        default_hold_start_before_days:
+          type: [integer, 'null']
+          format: int32
+          description: Default number of days before surgery to stop the product, for reference only. The prescriber owns the decision.
+        default_restart_after_days:
+          type: [integer, 'null']
+          format: int32
+          description: Default number of days after surgery to restart the product, for reference only. The prescriber owns the decision.
+        perioperative_hold_guidance:
+          type: string
+          description: Free-text local guidance for holding and restarting this product around surgery.
+        description:
+          type: string
+          description: Description of the medication, including its uses and properties.
+      required:
+        - international_nonproprietary_name
+        - brand_name
+        - kind
+        - hold_class
+        - hold_required
+        - perioperative_hold_guidance
+        - description
+    MedicationPatch:
+      type: object
+      description: Partial merge-patch fields for a Medication (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        international_nonproprietary_name:
+          type: string
+          description: International Nonproprietary Name (INN) of the medication, as designated by the WHO.
+        brand_name:
+          type: string
+          description: Brand name as the patient knows the product, such as for reconciling a patient-reported medicine to its ingredient.
+        kind:
+          type: string
+          enum:
+            - prescription
+            - over-the-counter
+            - herbal
+            - complementary
+            - vitamin
+            - mineral
+            - other
+            - ""
+          description: Kind of product, such as prescription, over-the-counter, or herbal.
+        hold_class:
+          type: string
+          enum:
+            - anticoagulant
+            - antiplatelet
+            - ace-inhibitor-or-arb
+            - sglt2-inhibitor
+            - glp1-agonist
+            - insulin
+            - other-diabetes
+            - corticosteroid
+            - immunosuppressant
+            - hormone-therapy
+            - herbal
+            - psychotropic
+            - none
+            - ""
+          description: Perioperative hold class, such as anticoagulant, sglt2-inhibitor, or glp1-agonist. Drives which prompt the front-end shows and which safety flag can fire.
+        hold_required:
+          type: boolean
+          description: Whether this product normally requires a perioperative hold-and-restart plan.
+        default_hold_start_before_days:
+          type: [integer, 'null']
+          format: int32
+          description: Default number of days before surgery to stop the product, for reference only. The prescriber owns the decision.
+        default_restart_after_days:
+          type: [integer, 'null']
+          format: int32
+          description: Default number of days after surgery to restart the product, for reference only. The prescriber owns the decision.
+        perioperative_hold_guidance:
+          type: string
+          description: Free-text local guidance for holding and restarting this product around surgery.
+        description:
+          type: string
+          description: Description of the medication, including its uses and properties.

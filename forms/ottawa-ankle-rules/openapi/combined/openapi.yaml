@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -352,7 +352,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/OttawaAnkleRules'
+              $ref: '#/components/schemas/OttawaAnkleRulesCreate'
       responses:
         '200':
           description: The newly created OttawaAnkleRules
@@ -436,7 +436,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/OttawaAnkleRules'
+              $ref: '#/components/schemas/OttawaAnkleRulesPatch'
       responses:
         '200':
           description: The updated OttawaAnkleRules
@@ -483,7 +483,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/OttawaAnkleRules'
+              $ref: '#/components/schemas/OttawaAnkleRulesCreate'
       responses:
         '200':
           description: The updated OttawaAnkleRules
@@ -610,7 +610,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/OttawaAnkleRulesGradeFlag'
+              $ref: '#/components/schemas/OttawaAnkleRulesGradeFlagCreate'
       responses:
         '200':
           description: The newly created OttawaAnkleRulesGradeFlag
@@ -694,7 +694,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/OttawaAnkleRulesGradeFlag'
+              $ref: '#/components/schemas/OttawaAnkleRulesGradeFlagPatch'
       responses:
         '200':
           description: The updated OttawaAnkleRulesGradeFlag
@@ -741,7 +741,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/OttawaAnkleRulesGradeFlag'
+              $ref: '#/components/schemas/OttawaAnkleRulesGradeFlagCreate'
       responses:
         '200':
           description: The updated OttawaAnkleRulesGradeFlag
@@ -868,7 +868,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/OttawaAnkleRulesGradeRule'
+              $ref: '#/components/schemas/OttawaAnkleRulesGradeRuleCreate'
       responses:
         '200':
           description: The newly created OttawaAnkleRulesGradeRule
@@ -952,7 +952,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/OttawaAnkleRulesGradeRule'
+              $ref: '#/components/schemas/OttawaAnkleRulesGradeRulePatch'
       responses:
         '200':
           description: The updated OttawaAnkleRulesGradeRule
@@ -999,7 +999,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/OttawaAnkleRulesGradeRule'
+              $ref: '#/components/schemas/OttawaAnkleRulesGradeRuleCreate'
       responses:
         '200':
           description: The updated OttawaAnkleRulesGradeRule
@@ -1126,7 +1126,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/OttawaAnkleRulesGrade'
+              $ref: '#/components/schemas/OttawaAnkleRulesGradeCreate'
       responses:
         '200':
           description: The newly created OttawaAnkleRulesGrade
@@ -1210,7 +1210,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/OttawaAnkleRulesGrade'
+              $ref: '#/components/schemas/OttawaAnkleRulesGradePatch'
       responses:
         '200':
           description: The updated OttawaAnkleRulesGrade
@@ -1257,7 +1257,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/OttawaAnkleRulesGrade'
+              $ref: '#/components/schemas/OttawaAnkleRulesGradeCreate'
       responses:
         '200':
           description: The updated OttawaAnkleRulesGrade
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -1655,6 +1655,127 @@ components:
       - registrationBody
       - registrationNumber
       description: Clinician identifying information for the assessing clinician.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Clinician full name as recorded in the rota.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - doctor
+          - nurse-practitioner
+          - paramedic
+          - physiotherapist
+          - other
+          - ''
+          description: 'Primary clinical role: doctor, nurse-practitioner, paramedic, physiotherapist,
+            or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Clinician full name as recorded in the rota.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - doctor
+          - nurse-practitioner
+          - paramedic
+          - physiotherapist
+          - other
+          - ''
+          description: 'Primary clinical role: doctor, nurse-practitioner, paramedic, physiotherapist,
+            or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
     OttawaAnkleRules:
       type: object
       properties:
@@ -1826,6 +1947,163 @@ components:
       - clinicalNotes
       description: 'Main Ottawa Ankle Rules assessment record: identification, context, the applicability
         flag, and the eight objective bedside criterion inputs.'
+    OttawaAnkleRulesCreate:
+      type: object
+      description: Writable fields to create or replace a OttawaAnkleRules (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being assessed (restricts delete).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the assessing clinician (restricts delete).
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - amended
+          - signed
+          - ''
+          description: 'Workflow status: draft, submitted, amended, or signed.'
+        patientIdentifier:
+          type: string
+          maxLength: 64
+          description: Local patient identifier as recorded at the point of assessment.
+        assessedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the assessment was carried out.
+        careSetting:
+          type: string
+          enum:
+          - emergency-department
+          - minor-injury-unit
+          - urgent-care
+          - other
+          - ''
+          description: 'Care setting: emergency-department, minor-injury-unit, urgent-care, or other.'
+        injuredSide:
+          type: string
+          enum:
+          - left
+          - right
+          - ''
+          description: 'Injured side: left or right.'
+        hoursSinceInjury:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Time elapsed since the injury, in hours.
+        ageYears:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Patient age in years; ages below 18 raise an applicability flag.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        assessmentReliable:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Applicability: no intoxication, distracting injury, or sensory deficit that could
+            invalidate the rule (yes/no).'
+        malleolarZonePain:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Ankle precondition: pain in the malleolar zone (yes/no).'
+        lateralMalleolusTenderness:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Ankle criterion A1: bone tenderness at the posterior edge or tip of the lateral
+            malleolus (yes/no).'
+        medialMalleolusTenderness:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Ankle criterion A2: bone tenderness at the posterior edge or tip of the medial
+            malleolus (yes/no).'
+        midfootZonePain:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Foot precondition: pain in the midfoot zone (yes/no).'
+        fifthMetatarsalBaseTenderness:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Foot criterion F1: bone tenderness at the base of the fifth metatarsal (yes/no).'
+        navicularTenderness:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Foot criterion F2: bone tenderness at the navicular (yes/no).'
+        ableToBearWeightImmediately:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Able to bear weight (take four steps) immediately after the injury (yes/no).
+        ableToBearWeightNow:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Able to bear weight (take four steps) at the time of assessment (yes/no).
+        clinicalNotes:
+          type: string
+          description: Free-text clinical notes captured alongside the assessment.
+      required:
+      - patientId
+      - status
+      - patientIdentifier
+      - careSetting
+      - injuredSide
+      - sex
+      - assessmentReliable
+      - malleolarZonePain
+      - lateralMalleolusTenderness
+      - medialMalleolusTenderness
+      - midfootZonePain
+      - fifthMetatarsalBaseTenderness
+      - navicularTenderness
+      - ableToBearWeightImmediately
+      - ableToBearWeightNow
+      - clinicalNotes
     OttawaAnkleRulesGrade:
       type: object
       properties:
@@ -1888,6 +2166,54 @@ components:
       - gradedAt
       description: 'Computed Ottawa Ankle Rules decision result: the derived unable-to-bear-weight finding
         and the two independent imaging decisions. One-to-one with the parent assessment.'
+    OttawaAnkleRulesGradeCreate:
+      type: object
+      description: Writable fields to create or replace a OttawaAnkleRulesGrade (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        ottawaAnkleRulesId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        unableToBearWeight:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Derived: patient cannot take four steps both immediately after injury and at assessment
+            (yes/no); contributes to both the ankle and foot decisions.'
+        ankleXrayIndicated:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Decision: an ankle X-ray series is indicated (yes/no), true when malleolar-zone
+            pain plus any of lateral tenderness, medial tenderness, or unable-to-bear-weight.'
+        footXrayIndicated:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Decision: a foot X-ray series is indicated (yes/no), true when midfoot-zone pain
+            plus any of fifth-metatarsal-base tenderness, navicular tenderness, or unable-to-bear-weight.'
+        recommendedAction:
+          type: string
+          description: Recommended imaging action derived from the two decisions (e.g. request ankle and
+            foot radiographs, no imaging indicated).
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the decision.
+      required:
+      - ottawaAnkleRulesId
+      - unableToBearWeight
+      - ankleXrayIndicated
+      - footXrayIndicated
+      - recommendedAction
+      - gradedAt
     OttawaAnkleRulesGradeFlag:
       type: object
       properties:
@@ -1952,6 +2278,140 @@ components:
       - suggestedAction
       description: Clinically significant flags that fire independently of the imaging decisions, with
         priority and a suggested action for the assessing team.
+    OttawaAnkleRulesGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a OttawaAnkleRulesGradeFlag (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        ottawaAnkleRulesGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-ANKLE-XRAY-INDICATED-001).
+        category:
+          type: string
+          enum:
+          - ankle-xray-indicated
+          - foot-xray-indicated
+          - unable-to-bear-weight
+          - applicability-age
+          - unreliable-assessment
+          - incomplete-assessment
+          - other
+          - ''
+          description: 'Flag category: ankle-xray-indicated, foot-xray-indicated, unable-to-bear-weight,
+            applicability-age, unreliable-assessment, incomplete-assessment, or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "request an ankle radiograph series", "apply paediatric
+            caution or local guidance").
+      required:
+      - ottawaAnkleRulesGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    OttawaAnkleRulesGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a OttawaAnkleRulesGradeFlag (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        ottawaAnkleRulesGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-ANKLE-XRAY-INDICATED-001).
+        category:
+          type: string
+          enum:
+          - ankle-xray-indicated
+          - foot-xray-indicated
+          - unable-to-bear-weight
+          - applicability-age
+          - unreliable-assessment
+          - incomplete-assessment
+          - other
+          - ''
+          description: 'Flag category: ankle-xray-indicated, foot-xray-indicated, unable-to-bear-weight,
+            applicability-age, unreliable-assessment, incomplete-assessment, or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "request an ankle radiograph series", "apply paediatric
+            caution or local guidance").
+    OttawaAnkleRulesGradePatch:
+      type: object
+      description: Partial merge-patch fields for a OttawaAnkleRulesGrade (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        ottawaAnkleRulesId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        unableToBearWeight:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Derived: patient cannot take four steps both immediately after injury and at assessment
+            (yes/no); contributes to both the ankle and foot decisions.'
+        ankleXrayIndicated:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Decision: an ankle X-ray series is indicated (yes/no), true when malleolar-zone
+            pain plus any of lateral tenderness, medial tenderness, or unable-to-bear-weight.'
+        footXrayIndicated:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Decision: a foot X-ray series is indicated (yes/no), true when midfoot-zone pain
+            plus any of fifth-metatarsal-base tenderness, navicular tenderness, or unable-to-bear-weight.'
+        recommendedAction:
+          type: string
+          description: Recommended imaging action derived from the two decisions (e.g. request ankle and
+            foot radiographs, no imaging indicated).
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the decision.
     OttawaAnkleRulesGradeRule:
       type: object
       properties:
@@ -2013,6 +2473,233 @@ components:
       - description
       description: 'Audit trail of every decision-rule criterion that fired during the Ottawa Ankle Rules
         computation: instrument, imaging region, category, and description.'
+    OttawaAnkleRulesGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a OttawaAnkleRulesGradeRule (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        ottawaAnkleRulesGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-ANKLE-A1-LATERAL-MALLEOLUS-01).
+        instrument:
+          type: string
+          enum:
+          - precondition
+          - ankle-criterion
+          - foot-criterion
+          - weight-bearing
+          - decision
+          description: 'Decision instrument the criterion belongs to: precondition, ankle-criterion, foot-criterion,
+            weight-bearing, or decision.'
+        region:
+          type: string
+          enum:
+          - ankle
+          - foot
+          - both
+          - ''
+          description: 'Imaging region the criterion informs: ankle, foot, or both (unable-to-bear-weight
+            feeds both).'
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. zone-pain, bone-tenderness, weight-bearing).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the criterion fired.
+      required:
+      - ottawaAnkleRulesGradeId
+      - ruleId
+      - instrument
+      - region
+      - category
+      - description
+    OttawaAnkleRulesGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a OttawaAnkleRulesGradeRule (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        ottawaAnkleRulesGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-ANKLE-A1-LATERAL-MALLEOLUS-01).
+        instrument:
+          type: string
+          enum:
+          - precondition
+          - ankle-criterion
+          - foot-criterion
+          - weight-bearing
+          - decision
+          description: 'Decision instrument the criterion belongs to: precondition, ankle-criterion, foot-criterion,
+            weight-bearing, or decision.'
+        region:
+          type: string
+          enum:
+          - ankle
+          - foot
+          - both
+          - ''
+          description: 'Imaging region the criterion informs: ankle, foot, or both (unable-to-bear-weight
+            feeds both).'
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. zone-pain, bone-tenderness, weight-bearing).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the criterion fired.
+    OttawaAnkleRulesPatch:
+      type: object
+      description: Partial merge-patch fields for a OttawaAnkleRules (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being assessed (restricts delete).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the assessing clinician (restricts delete).
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - amended
+          - signed
+          - ''
+          description: 'Workflow status: draft, submitted, amended, or signed.'
+        patientIdentifier:
+          type: string
+          maxLength: 64
+          description: Local patient identifier as recorded at the point of assessment.
+        assessedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the assessment was carried out.
+        careSetting:
+          type: string
+          enum:
+          - emergency-department
+          - minor-injury-unit
+          - urgent-care
+          - other
+          - ''
+          description: 'Care setting: emergency-department, minor-injury-unit, urgent-care, or other.'
+        injuredSide:
+          type: string
+          enum:
+          - left
+          - right
+          - ''
+          description: 'Injured side: left or right.'
+        hoursSinceInjury:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Time elapsed since the injury, in hours.
+        ageYears:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Patient age in years; ages below 18 raise an applicability flag.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        assessmentReliable:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Applicability: no intoxication, distracting injury, or sensory deficit that could
+            invalidate the rule (yes/no).'
+        malleolarZonePain:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Ankle precondition: pain in the malleolar zone (yes/no).'
+        lateralMalleolusTenderness:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Ankle criterion A1: bone tenderness at the posterior edge or tip of the lateral
+            malleolus (yes/no).'
+        medialMalleolusTenderness:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Ankle criterion A2: bone tenderness at the posterior edge or tip of the medial
+            malleolus (yes/no).'
+        midfootZonePain:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Foot precondition: pain in the midfoot zone (yes/no).'
+        fifthMetatarsalBaseTenderness:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Foot criterion F1: bone tenderness at the base of the fifth metatarsal (yes/no).'
+        navicularTenderness:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Foot criterion F2: bone tenderness at the navicular (yes/no).'
+        ableToBearWeightImmediately:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Able to bear weight (take four steps) immediately after the injury (yes/no).
+        ableToBearWeightNow:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Able to bear weight (take four steps) at the time of assessment (yes/no).
+        clinicalNotes:
+          type: string
+          description: Free-text clinical notes captured alongside the assessment.
     Patient:
       type: object
       properties:
@@ -2112,6 +2799,173 @@ components:
       - sex
       - allergiesSummary
       description: Patient demographic information used by the Ottawa Ankle Rules assessment record.
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name as recorded on the wristband.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
+      required:
+      - name
+      - birthDate
+      - sex
+      - allergiesSummary
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name as recorded on the wristband.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
     Problem:
       type: object
       description: RFC 9457 problem details

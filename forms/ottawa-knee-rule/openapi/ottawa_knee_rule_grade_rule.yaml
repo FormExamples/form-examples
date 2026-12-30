@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/OttawaKneeRuleGradeRule"
+              $ref: "#/components/schemas/OttawaKneeRuleGradeRuleCreate"
       responses:
         "200":
           description: The newly created OttawaKneeRuleGradeRule
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/OttawaKneeRuleGradeRule"
+              $ref: "#/components/schemas/OttawaKneeRuleGradeRulePatch"
       responses:
         "200":
           description: The updated OttawaKneeRuleGradeRule
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/OttawaKneeRuleGradeRule"
+              $ref: "#/components/schemas/OttawaKneeRuleGradeRuleCreate"
       responses:
         "200":
           description: The updated OttawaKneeRuleGradeRule
@@ -359,3 +359,95 @@ components:
         - category
         - description
       description: "Audit trail of every decision rule evaluated during Ottawa Knee Rule computation: instrument, criterion, whether it fired, category, and description."
+    OttawaKneeRuleGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a OttawaKneeRuleGradeRule (server-managed id, created_at, and updated_at omitted).
+      properties:
+        ottawa_knee_rule_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-AGE-01, R-ISOLATED-PATELLAR-01).
+        instrument:
+          type: string
+          enum:
+            - criterion
+            - composite
+            - ""
+          description: "Decision instrument the rule belongs to: criterion (one of the five) or composite (the ANY-of decision)."
+        criterion:
+          type: string
+          enum:
+            - age
+            - isolated-patellar-tenderness
+            - fibular-head-tenderness
+            - flexion
+            - weight-bearing
+            - decision
+            - other
+            - ""
+          description: "Criterion the rule relates to: age, isolated-patellar-tenderness, fibular-head-tenderness, flexion, weight-bearing, or decision."
+        fired:
+          type: boolean
+          description: Whether this criterion was present (true) and therefore contributed to indicating imaging.
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. age, bony-tenderness, range-of-motion, weight-bearing, decision).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired or did not fire.
+      required:
+        - ottawa_knee_rule_grade_id
+        - rule_id
+        - instrument
+        - criterion
+        - fired
+        - category
+        - description
+    OttawaKneeRuleGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a OttawaKneeRuleGradeRule (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        ottawa_knee_rule_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-AGE-01, R-ISOLATED-PATELLAR-01).
+        instrument:
+          type: string
+          enum:
+            - criterion
+            - composite
+            - ""
+          description: "Decision instrument the rule belongs to: criterion (one of the five) or composite (the ANY-of decision)."
+        criterion:
+          type: string
+          enum:
+            - age
+            - isolated-patellar-tenderness
+            - fibular-head-tenderness
+            - flexion
+            - weight-bearing
+            - decision
+            - other
+            - ""
+          description: "Criterion the rule relates to: age, isolated-patellar-tenderness, fibular-head-tenderness, flexion, weight-bearing, or decision."
+        fired:
+          type: boolean
+          description: Whether this criterion was present (true) and therefore contributed to indicating imaging.
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. age, bony-tenderness, range-of-motion, weight-bearing, decision).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired or did not fire.

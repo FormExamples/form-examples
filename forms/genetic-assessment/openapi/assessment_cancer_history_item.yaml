@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentCancerHistoryItem"
+              $ref: "#/components/schemas/AssessmentCancerHistoryItemCreate"
       responses:
         "200":
           description: The newly created AssessmentCancerHistoryItem
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentCancerHistoryItem"
+              $ref: "#/components/schemas/AssessmentCancerHistoryItemPatch"
       responses:
         "200":
           description: The updated AssessmentCancerHistoryItem
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentCancerHistoryItem"
+              $ref: "#/components/schemas/AssessmentCancerHistoryItemCreate"
       responses:
         "200":
           description: The updated AssessmentCancerHistoryItem
@@ -347,3 +347,73 @@ components:
         - outcome
         - sort_order
       description: Individual family cancer entry with relative, cancer type, age at diagnosis, and outcome.
+    AssessmentCancerHistoryItemCreate:
+      type: object
+      description: Writable fields to create or replace a AssessmentCancerHistoryItem (server-managed id, created_at, and updated_at omitted).
+      properties:
+        cancer_history_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment_cancer_history table.
+        relative_relationship:
+          type: string
+          maxLength: 50
+          description: Relationship to the patient (e.g. mother, father, sister, maternal aunt).
+        cancer_type:
+          type: string
+          maxLength: 255
+          description: Type of cancer diagnosed.
+        age_at_diagnosis:
+          type: [integer, 'null']
+          format: int32
+          description: Age at cancer diagnosis in years, NULL if unknown.
+        outcome:
+          type: string
+          enum:
+            - alive
+            - deceased
+            - unknown
+            - ""
+          description: "Outcome: alive, deceased, unknown, or empty string."
+        sort_order:
+          type: integer
+          format: int32
+          description: Display order within the list.
+      required:
+        - cancer_history_id
+        - relative_relationship
+        - cancer_type
+        - outcome
+        - sort_order
+    AssessmentCancerHistoryItemPatch:
+      type: object
+      description: Partial merge-patch fields for a AssessmentCancerHistoryItem (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        cancer_history_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment_cancer_history table.
+        relative_relationship:
+          type: string
+          maxLength: 50
+          description: Relationship to the patient (e.g. mother, father, sister, maternal aunt).
+        cancer_type:
+          type: string
+          maxLength: 255
+          description: Type of cancer diagnosed.
+        age_at_diagnosis:
+          type: [integer, 'null']
+          format: int32
+          description: Age at cancer diagnosis in years, NULL if unknown.
+        outcome:
+          type: string
+          enum:
+            - alive
+            - deceased
+            - unknown
+            - ""
+          description: "Outcome: alive, deceased, unknown, or empty string."
+        sort_order:
+          type: integer
+          format: int32
+          description: Display order within the list.

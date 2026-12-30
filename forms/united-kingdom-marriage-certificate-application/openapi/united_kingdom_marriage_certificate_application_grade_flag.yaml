@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedKingdomMarriageCertificateApplicationGradeFlag"
+              $ref: "#/components/schemas/UnitedKingdomMarriageCertificateApplicationGradeFlagCreate"
       responses:
         "200":
           description: The newly created UnitedKingdomMarriageCertificateApplicationGradeFlag
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedKingdomMarriageCertificateApplicationGradeFlag"
+              $ref: "#/components/schemas/UnitedKingdomMarriageCertificateApplicationGradeFlagPatch"
       responses:
         "200":
           description: The updated UnitedKingdomMarriageCertificateApplicationGradeFlag
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedKingdomMarriageCertificateApplicationGradeFlag"
+              $ref: "#/components/schemas/UnitedKingdomMarriageCertificateApplicationGradeFlagCreate"
       responses:
         "200":
           description: The updated UnitedKingdomMarriageCertificateApplicationGradeFlag
@@ -368,3 +368,114 @@ components:
         - description
         - suggested_action
       description: Flagged issues that fire independently of the application class, with priority and a suggested action for the applicant or registrar.
+    UnitedKingdomMarriageCertificateApplicationGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedKingdomMarriageCertificateApplicationGradeFlag (server-managed id, created_at, and updated_at omitted).
+      properties:
+        united_kingdom_marriage_certificate_application_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flag_id:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-PARTY-UNDER-18-001).
+        category:
+          type: string
+          enum:
+            - party-under-18
+            - already-married-or-civil-partnered
+            - closely-related
+            - notice-period-too-short
+            - notice-expires-before-ceremony
+            - prior-relationship-evidence-missing
+            - immigration-status-referral
+            - joint-notice-required
+            - residence-under-7-days
+            - identity-missing
+            - address-proof-missing
+            - venue-not-confirmed
+            - witnesses-insufficient
+            - required-fields-missing
+            - certificate-service-missing
+            - certificate-copies-invalid
+            - gro-index-reference-missing
+            - prior-evidence-check-fee
+            - other
+            - ""
+          description: "Flag category: one of the eighteen flag categories (party-under-18, already-married-or-civil-partnered, closely-related, notice-period-too-short, notice-expires-before-ceremony, prior-relationship-evidence-missing, immigration-status-referral, joint-notice-required, residence-under-7-days, identity-missing, address-proof-missing, venue-not-confirmed, witnesses-insufficient, required-fields-missing, certificate-service-missing, certificate-copies-invalid, gro-index-reference-missing, prior-evidence-check-fee), or other."
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Priority: low, medium, high."
+        description:
+          type: string
+          maxLength: 1000
+          description: Human-readable description of what fired the flag.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: "Suggested action for the applicant or registrar (e.g. \"bring the original decree absolute\", \"move the ceremony to the earliest permitted date or later\")."
+      required:
+        - united_kingdom_marriage_certificate_application_grade_id
+        - flag_id
+        - category
+        - priority
+        - description
+        - suggested_action
+    UnitedKingdomMarriageCertificateApplicationGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedKingdomMarriageCertificateApplicationGradeFlag (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        united_kingdom_marriage_certificate_application_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flag_id:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-PARTY-UNDER-18-001).
+        category:
+          type: string
+          enum:
+            - party-under-18
+            - already-married-or-civil-partnered
+            - closely-related
+            - notice-period-too-short
+            - notice-expires-before-ceremony
+            - prior-relationship-evidence-missing
+            - immigration-status-referral
+            - joint-notice-required
+            - residence-under-7-days
+            - identity-missing
+            - address-proof-missing
+            - venue-not-confirmed
+            - witnesses-insufficient
+            - required-fields-missing
+            - certificate-service-missing
+            - certificate-copies-invalid
+            - gro-index-reference-missing
+            - prior-evidence-check-fee
+            - other
+            - ""
+          description: "Flag category: one of the eighteen flag categories (party-under-18, already-married-or-civil-partnered, closely-related, notice-period-too-short, notice-expires-before-ceremony, prior-relationship-evidence-missing, immigration-status-referral, joint-notice-required, residence-under-7-days, identity-missing, address-proof-missing, venue-not-confirmed, witnesses-insufficient, required-fields-missing, certificate-service-missing, certificate-copies-invalid, gro-index-reference-missing, prior-evidence-check-fee), or other."
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Priority: low, medium, high."
+        description:
+          type: string
+          maxLength: 1000
+          description: Human-readable description of what fired the flag.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: "Suggested action for the applicant or registrar (e.g. \"bring the original decree absolute\", \"move the ceremony to the earliest permitted date or later\")."

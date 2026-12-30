@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/BronchoscopyTestRequest"
+              $ref: "#/components/schemas/BronchoscopyTestRequestCreate"
       responses:
         "200":
           description: The newly created BronchoscopyTestRequest
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/BronchoscopyTestRequest"
+              $ref: "#/components/schemas/BronchoscopyTestRequestPatch"
       responses:
         "200":
           description: The updated BronchoscopyTestRequest
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/BronchoscopyTestRequest"
+              $ref: "#/components/schemas/BronchoscopyTestRequestCreate"
       responses:
         "200":
           description: The updated BronchoscopyTestRequest
@@ -494,3 +494,345 @@ components:
         - requester_contact
         - notes
       description: Bronchoscopy (airway endoscopy) request (referral). Captures the requested procedure, the clinical indication and question, symptoms, imaging findings, bleeding / anticoagulation risk, procedural risk, and triage urgency.
+    BronchoscopyTestRequestCreate:
+      type: object
+      description: Writable fields to create or replace a BronchoscopyTestRequest (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - vetted
+            - scheduled
+            - rejected
+            - ""
+          description: "Request lifecycle status: draft, submitted, vetted, scheduled, rejected."
+        site_name:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+            - outpatient
+            - inpatient
+            - community
+            - emergency
+            - ""
+          description: "Care setting: outpatient, inpatient, community, emergency."
+        referral_date:
+          type: [string, 'null']
+          format: date
+          description: Date the referral was made.
+        requested_by_date:
+          type: [string, 'null']
+          format: date
+          description: Date by which the procedure is requested to be performed.
+        procedure:
+          type: string
+          enum:
+            - flexible-bronchoscopy
+            - ebus
+            - rigid-bronchoscopy
+            - bronchoalveolar-lavage
+            - other
+            - ""
+          description: "Requested procedure: flexible-bronchoscopy, ebus, rigid-bronchoscopy, bronchoalveolar-lavage, other."
+        primary_indication:
+          type: string
+          enum:
+            - suspected-lung-cancer
+            - haemoptysis
+            - persistent-cough
+            - lung-mass-on-imaging
+            - mediastinal-lymphadenopathy
+            - infection-sampling
+            - foreign-body
+            - stridor
+            - other
+            - ""
+          description: Primary clinical indication, used for appropriateness scoring.
+        clinical_question:
+          type: string
+          maxLength: 1000
+          description: Specific clinical question the procedure should answer (highest-value field).
+        relevant_history:
+          type: string
+          maxLength: 1000
+          description: Relevant medical, surgical, and respiratory history.
+        symptom_haemoptysis:
+          type: boolean
+          description: Whether the patient reports coughing up blood (haemoptysis).
+        symptom_cough:
+          type: boolean
+          description: Whether the patient reports a persistent cough.
+        symptom_breathlessness:
+          type: boolean
+          description: Whether the patient reports breathlessness (dyspnoea).
+        symptom_weight_loss:
+          type: boolean
+          description: Whether the patient reports unexplained weight loss.
+        imaging_findings:
+          type: string
+          maxLength: 1000
+          description: Summary of relevant imaging findings (chest x-ray, CT) supporting the request.
+        taking_anticoagulant:
+          type: boolean
+          description: Whether the patient is taking an anticoagulant (bleeding risk).
+        anticoagulant_agent:
+          type: string
+          maxLength: 255
+          description: Name of the anticoagulant agent, if any (e.g. warfarin, apixaban).
+        taking_antiplatelet:
+          type: boolean
+          description: Whether the patient is taking an antiplatelet agent (bleeding risk).
+        antiplatelet_agent:
+          type: string
+          maxLength: 255
+          description: Name of the antiplatelet agent, if any (e.g. clopidogrel, aspirin).
+        platelet_count:
+          type: [number, 'null']
+          format: double
+          description: Platelet count (x10^9/L), affecting bleeding risk for biopsy.
+        oxygen_dependent:
+          type: boolean
+          description: Whether the patient is oxygen-dependent (hypoxia / procedural risk).
+        asa_grade:
+          type: string
+          enum:
+            - I
+            - II
+            - III
+            - IV
+            - V
+            - ""
+          description: "American Society of Anesthesiologists physical status grade: I, II, III, IV, V."
+        sedation:
+          type: string
+          enum:
+            - conscious
+            - deep
+            - general
+            - ""
+          description: "Planned sedation level: conscious, deep, general."
+        haemodynamically_unstable:
+          type: boolean
+          description: Whether the patient is haemodynamically unstable.
+        screen_complete:
+          type: boolean
+          description: Every question behind the pre-procedure risk band was asked; unticked ones do not apply.
+        urgency:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - two-week-wait
+            - emergency
+            - ""
+          description: "Requested triage urgency: routine, urgent, two-week-wait, emergency."
+        supervising_consultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requester_contact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.
+      required:
+        - patient_id
+        - clinician_id
+        - status
+        - site_name
+        - setting
+        - procedure
+        - primary_indication
+        - clinical_question
+        - relevant_history
+        - symptom_haemoptysis
+        - symptom_cough
+        - symptom_breathlessness
+        - symptom_weight_loss
+        - imaging_findings
+        - taking_anticoagulant
+        - anticoagulant_agent
+        - taking_antiplatelet
+        - antiplatelet_agent
+        - oxygen_dependent
+        - asa_grade
+        - sedation
+        - haemodynamically_unstable
+        - screen_complete
+        - urgency
+        - supervising_consultant
+        - requester_contact
+        - notes
+    BronchoscopyTestRequestPatch:
+      type: object
+      description: Partial merge-patch fields for a BronchoscopyTestRequest (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - vetted
+            - scheduled
+            - rejected
+            - ""
+          description: "Request lifecycle status: draft, submitted, vetted, scheduled, rejected."
+        site_name:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+            - outpatient
+            - inpatient
+            - community
+            - emergency
+            - ""
+          description: "Care setting: outpatient, inpatient, community, emergency."
+        referral_date:
+          type: [string, 'null']
+          format: date
+          description: Date the referral was made.
+        requested_by_date:
+          type: [string, 'null']
+          format: date
+          description: Date by which the procedure is requested to be performed.
+        procedure:
+          type: string
+          enum:
+            - flexible-bronchoscopy
+            - ebus
+            - rigid-bronchoscopy
+            - bronchoalveolar-lavage
+            - other
+            - ""
+          description: "Requested procedure: flexible-bronchoscopy, ebus, rigid-bronchoscopy, bronchoalveolar-lavage, other."
+        primary_indication:
+          type: string
+          enum:
+            - suspected-lung-cancer
+            - haemoptysis
+            - persistent-cough
+            - lung-mass-on-imaging
+            - mediastinal-lymphadenopathy
+            - infection-sampling
+            - foreign-body
+            - stridor
+            - other
+            - ""
+          description: Primary clinical indication, used for appropriateness scoring.
+        clinical_question:
+          type: string
+          maxLength: 1000
+          description: Specific clinical question the procedure should answer (highest-value field).
+        relevant_history:
+          type: string
+          maxLength: 1000
+          description: Relevant medical, surgical, and respiratory history.
+        symptom_haemoptysis:
+          type: boolean
+          description: Whether the patient reports coughing up blood (haemoptysis).
+        symptom_cough:
+          type: boolean
+          description: Whether the patient reports a persistent cough.
+        symptom_breathlessness:
+          type: boolean
+          description: Whether the patient reports breathlessness (dyspnoea).
+        symptom_weight_loss:
+          type: boolean
+          description: Whether the patient reports unexplained weight loss.
+        imaging_findings:
+          type: string
+          maxLength: 1000
+          description: Summary of relevant imaging findings (chest x-ray, CT) supporting the request.
+        taking_anticoagulant:
+          type: boolean
+          description: Whether the patient is taking an anticoagulant (bleeding risk).
+        anticoagulant_agent:
+          type: string
+          maxLength: 255
+          description: Name of the anticoagulant agent, if any (e.g. warfarin, apixaban).
+        taking_antiplatelet:
+          type: boolean
+          description: Whether the patient is taking an antiplatelet agent (bleeding risk).
+        antiplatelet_agent:
+          type: string
+          maxLength: 255
+          description: Name of the antiplatelet agent, if any (e.g. clopidogrel, aspirin).
+        platelet_count:
+          type: [number, 'null']
+          format: double
+          description: Platelet count (x10^9/L), affecting bleeding risk for biopsy.
+        oxygen_dependent:
+          type: boolean
+          description: Whether the patient is oxygen-dependent (hypoxia / procedural risk).
+        asa_grade:
+          type: string
+          enum:
+            - I
+            - II
+            - III
+            - IV
+            - V
+            - ""
+          description: "American Society of Anesthesiologists physical status grade: I, II, III, IV, V."
+        sedation:
+          type: string
+          enum:
+            - conscious
+            - deep
+            - general
+            - ""
+          description: "Planned sedation level: conscious, deep, general."
+        haemodynamically_unstable:
+          type: boolean
+          description: Whether the patient is haemodynamically unstable.
+        screen_complete:
+          type: boolean
+          description: Every question behind the pre-procedure risk band was asked; unticked ones do not apply.
+        urgency:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - two-week-wait
+            - emergency
+            - ""
+          description: "Requested triage urgency: routine, urgent, two-week-wait, emergency."
+        supervising_consultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requester_contact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.

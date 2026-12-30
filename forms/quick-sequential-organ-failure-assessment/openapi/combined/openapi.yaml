@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -352,7 +352,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -436,7 +436,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -483,7 +483,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -610,7 +610,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/QuickSequentialOrganFailureAssessmentGradeFlag'
+              $ref: '#/components/schemas/QuickSequentialOrganFailureAssessmentGradeFlagCreate'
       responses:
         '200':
           description: The newly created QuickSequentialOrganFailureAssessmentGradeFlag
@@ -694,7 +694,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/QuickSequentialOrganFailureAssessmentGradeFlag'
+              $ref: '#/components/schemas/QuickSequentialOrganFailureAssessmentGradeFlagPatch'
       responses:
         '200':
           description: The updated QuickSequentialOrganFailureAssessmentGradeFlag
@@ -741,7 +741,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/QuickSequentialOrganFailureAssessmentGradeFlag'
+              $ref: '#/components/schemas/QuickSequentialOrganFailureAssessmentGradeFlagCreate'
       responses:
         '200':
           description: The updated QuickSequentialOrganFailureAssessmentGradeFlag
@@ -868,7 +868,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/QuickSequentialOrganFailureAssessmentGradeRule'
+              $ref: '#/components/schemas/QuickSequentialOrganFailureAssessmentGradeRuleCreate'
       responses:
         '200':
           description: The newly created QuickSequentialOrganFailureAssessmentGradeRule
@@ -952,7 +952,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/QuickSequentialOrganFailureAssessmentGradeRule'
+              $ref: '#/components/schemas/QuickSequentialOrganFailureAssessmentGradeRulePatch'
       responses:
         '200':
           description: The updated QuickSequentialOrganFailureAssessmentGradeRule
@@ -999,7 +999,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/QuickSequentialOrganFailureAssessmentGradeRule'
+              $ref: '#/components/schemas/QuickSequentialOrganFailureAssessmentGradeRuleCreate'
       responses:
         '200':
           description: The updated QuickSequentialOrganFailureAssessmentGradeRule
@@ -1126,7 +1126,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/QuickSequentialOrganFailureAssessmentGrade'
+              $ref: '#/components/schemas/QuickSequentialOrganFailureAssessmentGradeCreate'
       responses:
         '200':
           description: The newly created QuickSequentialOrganFailureAssessmentGrade
@@ -1210,7 +1210,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/QuickSequentialOrganFailureAssessmentGrade'
+              $ref: '#/components/schemas/QuickSequentialOrganFailureAssessmentGradePatch'
       responses:
         '200':
           description: The updated QuickSequentialOrganFailureAssessmentGrade
@@ -1257,7 +1257,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/QuickSequentialOrganFailureAssessmentGrade'
+              $ref: '#/components/schemas/QuickSequentialOrganFailureAssessmentGradeCreate'
       responses:
         '200':
           description: The updated QuickSequentialOrganFailureAssessmentGrade
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/QuickSequentialOrganFailureAssessment'
+              $ref: '#/components/schemas/QuickSequentialOrganFailureAssessmentCreate'
       responses:
         '200':
           description: The newly created QuickSequentialOrganFailureAssessment
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/QuickSequentialOrganFailureAssessment'
+              $ref: '#/components/schemas/QuickSequentialOrganFailureAssessmentPatch'
       responses:
         '200':
           description: The updated QuickSequentialOrganFailureAssessment
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/QuickSequentialOrganFailureAssessment'
+              $ref: '#/components/schemas/QuickSequentialOrganFailureAssessmentCreate'
       responses:
         '200':
           description: The updated QuickSequentialOrganFailureAssessment
@@ -1653,6 +1653,123 @@ components:
       - registrationBody
       - registrationNumber
       description: Clinician identifying information for the assessing clinician.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Clinician full name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - doctor
+          - nurse
+          - paramedic
+          - other
+          - ''
+          description: 'Primary clinical role: doctor, nurse, paramedic, or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Clinician full name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - doctor
+          - nurse
+          - paramedic
+          - other
+          - ''
+          description: 'Primary clinical role: doctor, nurse, paramedic, or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
     Patient:
       type: object
       properties:
@@ -1752,6 +1869,173 @@ components:
       - sex
       - allergiesSummary
       description: Patient demographic information used by the qSOFA assessment record.
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
+      required:
+      - name
+      - birthDate
+      - sex
+      - allergiesSummary
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
     Problem:
       type: object
       description: RFC 9457 problem details
@@ -1905,6 +2189,116 @@ components:
       - clinicalNote
       description: 'Main qSOFA assessment record: assessment context, patient identification, and the
         three scored criterion inputs (respiratory rate, mentation, systolic blood pressure).'
+    QuickSequentialOrganFailureAssessmentCreate:
+      type: object
+      description: Writable fields to create or replace a QuickSequentialOrganFailureAssessment (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being assessed (delete restricted).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the assessing clinician (optional; delete restricted).
+        clinicianName:
+          type: string
+          maxLength: 255
+          description: Name of the assessing clinician as recorded on the assessment.
+        clinicianRole:
+          type: string
+          enum:
+          - doctor
+          - nurse
+          - paramedic
+          - other
+          - ''
+          description: 'Role of the assessing clinician: doctor, nurse, paramedic, or other.'
+        assessedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the assessment was performed.
+        careSetting:
+          type: string
+          enum:
+          - emergency-department
+          - ward
+          - pre-hospital
+          - other
+          - ''
+          description: 'Care setting: emergency-department, ward, pre-hospital, or other.'
+        suspectedSource:
+          type: string
+          description: Suspected or confirmed infection source recorded with the assessment.
+        patientIdentifier:
+          type: string
+          maxLength: 100
+          description: Local patient identifier as recorded on the assessment.
+        ageBand:
+          type: string
+          enum:
+          - 16-39
+          - 40-59
+          - 60-74
+          - 75-plus
+          - ''
+          description: 'Adult age band: 16-39, 40-59, 60-74, or 75-plus.'
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Patient sex recorded for the assessment: female, male, intersex, or unknown.'
+        respiratoryRate:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Criterion 1 — measured respiratory rate in breaths per minute; scores 1 point when
+            >= 22.
+        glasgowComaScale:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Criterion 2 — Glasgow Coma Scale total (3-15); scores 1 point when < 15.
+        mentationAltered:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Criterion 2 — altered-mentation flag (yes/no); scores the mentation point at the
+            bedside when a formal GCS is unavailable.
+        systolicBloodPressure:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Criterion 3 — measured systolic blood pressure in mmHg; scores 1 point when <=
+            100.
+        clinicalNote:
+          type: string
+          description: Free-text clinical note recorded with the assessment.
+      required:
+      - patientId
+      - clinicianName
+      - clinicianRole
+      - careSetting
+      - suspectedSource
+      - patientIdentifier
+      - ageBand
+      - sex
+      - mentationAltered
+      - clinicalNote
     QuickSequentialOrganFailureAssessmentGrade:
       type: object
       properties:
@@ -1975,6 +2369,62 @@ components:
       - gradedAt
       description: 'Computed qSOFA grading result: per-criterion 0-1 points, summed total (0-3), derived
         risk band (lower/higher), and whether the >= 2 escalation threshold was met.'
+    QuickSequentialOrganFailureAssessmentGradeCreate:
+      type: object
+      description: Writable fields to create or replace a QuickSequentialOrganFailureAssessmentGrade (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        quickSequentialOrganFailureAssessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        respiratoryRatePoint:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Point (0 or 1) awarded for criterion 1, respiratory rate (>= 22 breaths/min).
+        mentationPoint:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Point (0 or 1) awarded for criterion 2, mentation (GCS < 15 or altered mentation).
+        systolicBloodPressurePoint:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Point (0 or 1) awarded for criterion 3, systolic blood pressure (<= 100 mmHg).
+        totalScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Summed qSOFA score across the three criteria (0-3).
+        riskBand:
+          type: string
+          enum:
+          - lower
+          - higher
+          - ''
+          description: 'Derived risk band: lower (< 2) or higher (>= 2).'
+        thresholdMet:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether the qSOFA >= 2 positive-screen escalation threshold was met: yes or no.'
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+      required:
+      - quickSequentialOrganFailureAssessmentId
+      - riskBand
+      - thresholdMet
+      - gradedAt
     QuickSequentialOrganFailureAssessmentGradeFlag:
       type: object
       properties:
@@ -2036,6 +2486,144 @@ components:
       - suggestedAction
       description: Red-flag issues that fire independently of the total score, with priority and a suggested
         action for the clinical team.
+    QuickSequentialOrganFailureAssessmentGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a QuickSequentialOrganFailureAssessmentGradeFlag
+        (server-managed id, created_at, and updated_at omitted).
+      properties:
+        quickSequentialOrganFailureAssessmentGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-SEPSIS-ESCALATION-001).
+        category:
+          type: string
+          enum:
+          - sepsis-escalation
+          - hypotension
+          - altered-mentation
+          - tachypnoea
+          - incomplete-assessment
+          - other
+          - ''
+          description: Flag category (see CHECK constraint for enumeration).
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "escalate to full SOFA and sepsis workup").
+      required:
+      - quickSequentialOrganFailureAssessmentGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    QuickSequentialOrganFailureAssessmentGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a QuickSequentialOrganFailureAssessmentGradeFlag (omitted
+        fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        quickSequentialOrganFailureAssessmentGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-SEPSIS-ESCALATION-001).
+        category:
+          type: string
+          enum:
+          - sepsis-escalation
+          - hypotension
+          - altered-mentation
+          - tachypnoea
+          - incomplete-assessment
+          - other
+          - ''
+          description: Flag category (see CHECK constraint for enumeration).
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "escalate to full SOFA and sepsis workup").
+    QuickSequentialOrganFailureAssessmentGradePatch:
+      type: object
+      description: Partial merge-patch fields for a QuickSequentialOrganFailureAssessmentGrade (omitted
+        fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        quickSequentialOrganFailureAssessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        respiratoryRatePoint:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Point (0 or 1) awarded for criterion 1, respiratory rate (>= 22 breaths/min).
+        mentationPoint:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Point (0 or 1) awarded for criterion 2, mentation (GCS < 15 or altered mentation).
+        systolicBloodPressurePoint:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Point (0 or 1) awarded for criterion 3, systolic blood pressure (<= 100 mmHg).
+        totalScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Summed qSOFA score across the three criteria (0-3).
+        riskBand:
+          type: string
+          enum:
+          - lower
+          - higher
+          - ''
+          description: 'Derived risk band: lower (< 2) or higher (>= 2).'
+        thresholdMet:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether the qSOFA >= 2 positive-screen escalation threshold was met: yes or no.'
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
     QuickSequentialOrganFailureAssessmentGradeRule:
       type: object
       properties:
@@ -2092,3 +2680,180 @@ components:
       - description
       description: 'Audit trail of every grading rule that fired during qSOFA computation: criterion,
         point contributed, category, and description.'
+    QuickSequentialOrganFailureAssessmentGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a QuickSequentialOrganFailureAssessmentGradeRule
+        (server-managed id, created_at, and updated_at omitted).
+      properties:
+        quickSequentialOrganFailureAssessmentGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-RESPIRATORY-RATE-01).
+        criterion:
+          type: string
+          enum:
+          - respiratory-rate
+          - mentation
+          - systolic-blood-pressure
+          - band
+          description: 'Scored criterion the rule belongs to: respiratory-rate, mentation, systolic-blood-pressure,
+            or band.'
+        points:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Point (0 or 1) contributed by this rule for its criterion.
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. threshold-band, risk-band).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - quickSequentialOrganFailureAssessmentGradeId
+      - ruleId
+      - criterion
+      - category
+      - description
+    QuickSequentialOrganFailureAssessmentGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a QuickSequentialOrganFailureAssessmentGradeRule (omitted
+        fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        quickSequentialOrganFailureAssessmentGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-RESPIRATORY-RATE-01).
+        criterion:
+          type: string
+          enum:
+          - respiratory-rate
+          - mentation
+          - systolic-blood-pressure
+          - band
+          description: 'Scored criterion the rule belongs to: respiratory-rate, mentation, systolic-blood-pressure,
+            or band.'
+        points:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Point (0 or 1) contributed by this rule for its criterion.
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. threshold-band, risk-band).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    QuickSequentialOrganFailureAssessmentPatch:
+      type: object
+      description: Partial merge-patch fields for a QuickSequentialOrganFailureAssessment (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being assessed (delete restricted).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the assessing clinician (optional; delete restricted).
+        clinicianName:
+          type: string
+          maxLength: 255
+          description: Name of the assessing clinician as recorded on the assessment.
+        clinicianRole:
+          type: string
+          enum:
+          - doctor
+          - nurse
+          - paramedic
+          - other
+          - ''
+          description: 'Role of the assessing clinician: doctor, nurse, paramedic, or other.'
+        assessedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the assessment was performed.
+        careSetting:
+          type: string
+          enum:
+          - emergency-department
+          - ward
+          - pre-hospital
+          - other
+          - ''
+          description: 'Care setting: emergency-department, ward, pre-hospital, or other.'
+        suspectedSource:
+          type: string
+          description: Suspected or confirmed infection source recorded with the assessment.
+        patientIdentifier:
+          type: string
+          maxLength: 100
+          description: Local patient identifier as recorded on the assessment.
+        ageBand:
+          type: string
+          enum:
+          - 16-39
+          - 40-59
+          - 60-74
+          - 75-plus
+          - ''
+          description: 'Adult age band: 16-39, 40-59, 60-74, or 75-plus.'
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Patient sex recorded for the assessment: female, male, intersex, or unknown.'
+        respiratoryRate:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Criterion 1 — measured respiratory rate in breaths per minute; scores 1 point when
+            >= 22.
+        glasgowComaScale:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Criterion 2 — Glasgow Coma Scale total (3-15); scores 1 point when < 15.
+        mentationAltered:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Criterion 2 — altered-mentation flag (yes/no); scores the mentation point at the
+            bedside when a formal GCS is unavailable.
+        systolicBloodPressure:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Criterion 3 — measured systolic blood pressure in mmHg; scores 1 point when <=
+            100.
+        clinicalNote:
+          type: string
+          description: Free-text clinical note recorded with the assessment.

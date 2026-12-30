@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/GlasgowBlatchfordBleedingScore"
+              $ref: "#/components/schemas/GlasgowBlatchfordBleedingScoreCreate"
       responses:
         "200":
           description: The newly created GlasgowBlatchfordBleedingScore
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/GlasgowBlatchfordBleedingScore"
+              $ref: "#/components/schemas/GlasgowBlatchfordBleedingScorePatch"
       responses:
         "200":
           description: The updated GlasgowBlatchfordBleedingScore
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/GlasgowBlatchfordBleedingScore"
+              $ref: "#/components/schemas/GlasgowBlatchfordBleedingScoreCreate"
       responses:
         "200":
           description: The updated GlasgowBlatchfordBleedingScore
@@ -439,3 +439,249 @@ components:
         - cardiac_failure
         - clinical_note
       description: "Main Glasgow-Blatchford Bleeding Score assessment record: assessment context, patient identification, and the eight weighted admission parameter inputs (blood urea, haemoglobin, systolic blood pressure, pulse, melaena, syncope, hepatic disease, cardiac failure)."
+    GlasgowBlatchfordBleedingScoreCreate:
+      type: object
+      description: Writable fields to create or replace a GlasgowBlatchfordBleedingScore (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being assessed (delete restricted).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the assessing clinician (optional; delete restricted).
+        clinician_name:
+          type: string
+          maxLength: 255
+          description: Name of the assessing clinician as recorded on the assessment.
+        clinician_role:
+          type: string
+          enum:
+            - doctor
+            - nurse
+            - advanced-practitioner
+            - other
+            - ""
+          description: "Role of the assessing clinician: doctor, nurse, advanced-practitioner, or other."
+        assessed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time the assessment was performed.
+        care_setting:
+          type: string
+          enum:
+            - emergency-department
+            - acute-medical-unit
+            - ward
+            - other
+            - ""
+          description: "Care setting: emergency-department, acute-medical-unit, ward, or other."
+        presenting_complaint:
+          type: string
+          enum:
+            - haematemesis
+            - coffee-ground
+            - melaena
+            - other
+            - ""
+          description: "Presenting complaint: haematemesis, coffee-ground (vomit), melaena, or other."
+        patient_identifier:
+          type: string
+          maxLength: 100
+          description: Local patient identifier as recorded on the assessment.
+        age_band:
+          type: string
+          enum:
+            - 16-39
+            - 40-59
+            - 60-74
+            - 75-plus
+            - ""
+          description: "Adult age band: 16-39, 40-59, 60-74, or 75-plus."
+        sex:
+          type: string
+          enum:
+            - female
+            - male
+            - intersex
+            - unknown
+            - ""
+          description: "Patient sex recorded for the assessment: female, male, intersex, or unknown. Selects the haemoglobin band table; unknown falls back to the female table."
+        blood_urea_mmol_l:
+          type: [number, 'null']
+          format: double
+          description: Parameter 1 — measured blood urea in millimoles per litre (mmol/L).
+        haemoglobin_g_l:
+          type: [number, 'null']
+          format: double
+          description: Parameters 2/3 — measured haemoglobin in grams per litre (g/L); scored against sex-specific bands.
+        systolic_blood_pressure_mmhg:
+          type: [integer, 'null']
+          format: int32
+          description: Parameter 4 — measured systolic blood pressure in millimetres of mercury (mmHg).
+        pulse_beats_per_min:
+          type: [integer, 'null']
+          format: int32
+          description: Parameter 5 — measured pulse rate in beats per minute.
+        melaena_present:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Parameter 6 — melaena (black tarry stool) present: yes or no."
+        syncope:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Parameter 7 — syncope (fainting) present: yes or no."
+        hepatic_disease:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Parameter 8 — history of hepatic (liver) disease: yes or no."
+        cardiac_failure:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Parameter 9 — history of cardiac failure: yes or no."
+        clinical_note:
+          type: string
+          description: Free-text clinical context note recorded with the assessment.
+      required:
+        - patient_id
+        - clinician_name
+        - clinician_role
+        - care_setting
+        - presenting_complaint
+        - patient_identifier
+        - age_band
+        - sex
+        - melaena_present
+        - syncope
+        - hepatic_disease
+        - cardiac_failure
+        - clinical_note
+    GlasgowBlatchfordBleedingScorePatch:
+      type: object
+      description: Partial merge-patch fields for a GlasgowBlatchfordBleedingScore (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being assessed (delete restricted).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the assessing clinician (optional; delete restricted).
+        clinician_name:
+          type: string
+          maxLength: 255
+          description: Name of the assessing clinician as recorded on the assessment.
+        clinician_role:
+          type: string
+          enum:
+            - doctor
+            - nurse
+            - advanced-practitioner
+            - other
+            - ""
+          description: "Role of the assessing clinician: doctor, nurse, advanced-practitioner, or other."
+        assessed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time the assessment was performed.
+        care_setting:
+          type: string
+          enum:
+            - emergency-department
+            - acute-medical-unit
+            - ward
+            - other
+            - ""
+          description: "Care setting: emergency-department, acute-medical-unit, ward, or other."
+        presenting_complaint:
+          type: string
+          enum:
+            - haematemesis
+            - coffee-ground
+            - melaena
+            - other
+            - ""
+          description: "Presenting complaint: haematemesis, coffee-ground (vomit), melaena, or other."
+        patient_identifier:
+          type: string
+          maxLength: 100
+          description: Local patient identifier as recorded on the assessment.
+        age_band:
+          type: string
+          enum:
+            - 16-39
+            - 40-59
+            - 60-74
+            - 75-plus
+            - ""
+          description: "Adult age band: 16-39, 40-59, 60-74, or 75-plus."
+        sex:
+          type: string
+          enum:
+            - female
+            - male
+            - intersex
+            - unknown
+            - ""
+          description: "Patient sex recorded for the assessment: female, male, intersex, or unknown. Selects the haemoglobin band table; unknown falls back to the female table."
+        blood_urea_mmol_l:
+          type: [number, 'null']
+          format: double
+          description: Parameter 1 — measured blood urea in millimoles per litre (mmol/L).
+        haemoglobin_g_l:
+          type: [number, 'null']
+          format: double
+          description: Parameters 2/3 — measured haemoglobin in grams per litre (g/L); scored against sex-specific bands.
+        systolic_blood_pressure_mmhg:
+          type: [integer, 'null']
+          format: int32
+          description: Parameter 4 — measured systolic blood pressure in millimetres of mercury (mmHg).
+        pulse_beats_per_min:
+          type: [integer, 'null']
+          format: int32
+          description: Parameter 5 — measured pulse rate in beats per minute.
+        melaena_present:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Parameter 6 — melaena (black tarry stool) present: yes or no."
+        syncope:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Parameter 7 — syncope (fainting) present: yes or no."
+        hepatic_disease:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Parameter 8 — history of hepatic (liver) disease: yes or no."
+        cardiac_failure:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Parameter 9 — history of cardiac failure: yes or no."
+        clinical_note:
+          type: string
+          description: Free-text clinical context note recorded with the assessment.

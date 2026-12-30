@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/LearningDisabilityAnnualHealthCheckGrade"
+              $ref: "#/components/schemas/LearningDisabilityAnnualHealthCheckGradeCreate"
       responses:
         "200":
           description: The newly created LearningDisabilityAnnualHealthCheckGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/LearningDisabilityAnnualHealthCheckGrade"
+              $ref: "#/components/schemas/LearningDisabilityAnnualHealthCheckGradePatch"
       responses:
         "200":
           description: The updated LearningDisabilityAnnualHealthCheckGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/LearningDisabilityAnnualHealthCheckGrade"
+              $ref: "#/components/schemas/LearningDisabilityAnnualHealthCheckGradeCreate"
       responses:
         "200":
           description: The updated LearningDisabilityAnnualHealthCheckGrade
@@ -344,3 +344,68 @@ components:
         - health_action_plan_complete
         - graded_at
       description: "Computed documentation-completeness grading result for an annual health check: status (complete/incomplete), completeness percentage against required components, and Health Action Plan completeness."
+    LearningDisabilityAnnualHealthCheckGradeCreate:
+      type: object
+      description: Writable fields to create or replace a LearningDisabilityAnnualHealthCheckGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        learning_disability_annual_health_check_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent annual health check (unique, 1:1).
+        status:
+          type: string
+          enum:
+            - complete
+            - incomplete
+            - ""
+          description: "Completeness status: complete (every required component completed and the Health Action Plan complete) or incomplete."
+        completeness_percent:
+          type: [integer, 'null']
+          format: int32
+          description: "Completeness percentage (0..100): completed required components / total required components x 100."
+        health_action_plan_complete:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the Health Action Plan is complete (produced and shared): yes or no."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+      required:
+        - learning_disability_annual_health_check_id
+        - status
+        - health_action_plan_complete
+        - graded_at
+    LearningDisabilityAnnualHealthCheckGradePatch:
+      type: object
+      description: Partial merge-patch fields for a LearningDisabilityAnnualHealthCheckGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        learning_disability_annual_health_check_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent annual health check (unique, 1:1).
+        status:
+          type: string
+          enum:
+            - complete
+            - incomplete
+            - ""
+          description: "Completeness status: complete (every required component completed and the Health Action Plan complete) or incomplete."
+        completeness_percent:
+          type: [integer, 'null']
+          format: int32
+          description: "Completeness percentage (0..100): completed required components / total required components x 100."
+        health_action_plan_complete:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the Health Action Plan is complete (produced and shared): yes or no."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.

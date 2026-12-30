@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LearningDisabilityAnnualHealthCheckGradeFlag'
+              $ref: '#/components/schemas/LearningDisabilityAnnualHealthCheckGradeFlagCreate'
       responses:
         '200':
           description: The newly created LearningDisabilityAnnualHealthCheckGradeFlag
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LearningDisabilityAnnualHealthCheckGradeFlag'
+              $ref: '#/components/schemas/LearningDisabilityAnnualHealthCheckGradeFlagPatch'
       responses:
         '200':
           description: The updated LearningDisabilityAnnualHealthCheckGradeFlag
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LearningDisabilityAnnualHealthCheckGradeFlag'
+              $ref: '#/components/schemas/LearningDisabilityAnnualHealthCheckGradeFlagCreate'
       responses:
         '200':
           description: The updated LearningDisabilityAnnualHealthCheckGradeFlag
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LearningDisabilityAnnualHealthCheckGradeRule'
+              $ref: '#/components/schemas/LearningDisabilityAnnualHealthCheckGradeRuleCreate'
       responses:
         '200':
           description: The newly created LearningDisabilityAnnualHealthCheckGradeRule
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LearningDisabilityAnnualHealthCheckGradeRule'
+              $ref: '#/components/schemas/LearningDisabilityAnnualHealthCheckGradeRulePatch'
       responses:
         '200':
           description: The updated LearningDisabilityAnnualHealthCheckGradeRule
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LearningDisabilityAnnualHealthCheckGradeRule'
+              $ref: '#/components/schemas/LearningDisabilityAnnualHealthCheckGradeRuleCreate'
       responses:
         '200':
           description: The updated LearningDisabilityAnnualHealthCheckGradeRule
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LearningDisabilityAnnualHealthCheckGrade'
+              $ref: '#/components/schemas/LearningDisabilityAnnualHealthCheckGradeCreate'
       responses:
         '200':
           description: The newly created LearningDisabilityAnnualHealthCheckGrade
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LearningDisabilityAnnualHealthCheckGrade'
+              $ref: '#/components/schemas/LearningDisabilityAnnualHealthCheckGradePatch'
       responses:
         '200':
           description: The updated LearningDisabilityAnnualHealthCheckGrade
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LearningDisabilityAnnualHealthCheckGrade'
+              $ref: '#/components/schemas/LearningDisabilityAnnualHealthCheckGradeCreate'
       responses:
         '200':
           description: The updated LearningDisabilityAnnualHealthCheckGrade
@@ -1113,7 +1113,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LearningDisabilityAnnualHealthCheck'
+              $ref: '#/components/schemas/LearningDisabilityAnnualHealthCheckCreate'
       responses:
         '200':
           description: The newly created LearningDisabilityAnnualHealthCheck
@@ -1197,7 +1197,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LearningDisabilityAnnualHealthCheck'
+              $ref: '#/components/schemas/LearningDisabilityAnnualHealthCheckPatch'
       responses:
         '200':
           description: The updated LearningDisabilityAnnualHealthCheck
@@ -1244,7 +1244,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LearningDisabilityAnnualHealthCheck'
+              $ref: '#/components/schemas/LearningDisabilityAnnualHealthCheckCreate'
       responses:
         '200':
           description: The updated LearningDisabilityAnnualHealthCheck
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -1657,6 +1657,129 @@ components:
       - registrationNumber
       description: Clinician identifying information for the clinician who completed the learning-disability
         annual health check.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Clinician full name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - gp
+          - practice-nurse
+          - healthcare-assistant
+          - ld-nurse
+          - ld-team
+          - other
+          - ''
+          description: 'Primary clinical role: gp, practice-nurse, healthcare-assistant, ld-nurse, ld-team,
+            or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Clinician full name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - gp
+          - practice-nurse
+          - healthcare-assistant
+          - ld-nurse
+          - ld-team
+          - other
+          - ''
+          description: 'Primary clinical role: gp, practice-nurse, healthcare-assistant, ld-nurse, ld-team,
+            or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
     LearningDisabilityAnnualHealthCheck:
       type: object
       properties:
@@ -2053,6 +2176,385 @@ components:
         and immunisation uptake, medication review including STOMP, mental health and behaviour, syndrome-specific
         checks, carer and social), and the Health Action Plan. Completeness grade, fired rules, and flags
         live in child tables.'
+    LearningDisabilityAnnualHealthCheckCreate:
+      type: object
+      description: Writable fields to create or replace a LearningDisabilityAnnualHealthCheck (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient this check documents (restrict delete).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the clinician who completed the check (restrict delete); optional.
+        clinicianName:
+          type: string
+          description: Name of the clinician completing the check.
+        clinicianRole:
+          type: string
+          enum:
+          - gp
+          - practice-nurse
+          - healthcare-assistant
+          - ld-team
+          - other
+          - ''
+          description: 'Role of the clinician completing the check: gp, practice-nurse, healthcare-assistant,
+            ld-team, or other.'
+        checkedOn:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the annual health check was carried out.
+        practiceName:
+          type: string
+          description: Name of the GP practice conducting the check.
+        easyReadInvitationSent:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether an easy-read invitation was sent to the person (yes/no).
+        preCheckDone:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a pre-check health questionnaire was completed beforehand (yes/no).
+        personIdentifier:
+          type: string
+          maxLength: 100
+          description: Local identifier for the person.
+        ageBand:
+          type: string
+          enum:
+          - 14-17
+          - 18-24
+          - 25-44
+          - 45-64
+          - 65+
+          - ''
+          description: 'Age band of the person: 14-17, 18-24, 25-44, 45-64, or 65+.'
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Person''s sex: female, male, intersex, or unknown.'
+        ldRegisterStatus:
+          type: string
+          enum:
+          - on-register
+          - not-on-register
+          - newly-added
+          - ''
+          description: 'Learning-disability register status: on-register, not-on-register, or newly-added.'
+        mainCarer:
+          type: string
+          description: Main carer or supporter for the person.
+        communicationNeeds:
+          type: string
+          description: Reasonable adjustments and communication needs (free text); required component.
+        reasonableAdjustmentsRecorded:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether reasonable adjustments were recorded (yes/no).
+        healthPassport:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - not-applicable
+          - ''
+          description: Whether a hospital / health passport is in place (yes/no/not-applicable).
+        consentCapacityNote:
+          type: string
+          description: Consent and mental-capacity note (free text).
+        weightBmiStatus:
+          type: string
+          enum:
+          - recorded
+          - not-recorded
+          - declined
+          - ''
+          description: 'Weight / BMI component status: recorded, not-recorded, or declined.'
+        bmi:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body-mass index (kg/m^2) recorded at the check.
+        bloodPressureStatus:
+          type: string
+          enum:
+          - normal
+          - raised
+          - recorded
+          - not-recorded
+          - ''
+          description: 'Blood-pressure component status: normal, raised, recorded, or not-recorded.'
+        epilepsyStatus:
+          type: string
+          enum:
+          - reviewed
+          - not-reviewed
+          - not-applicable
+          - ''
+          description: 'Epilepsy review status: reviewed, not-reviewed, or not-applicable.'
+        constipationStatus:
+          type: string
+          enum:
+          - none
+          - present
+          - not-assessed
+          - ''
+          description: 'Constipation component status: none, present, or not-assessed.'
+        dysphagiaStatus:
+          type: string
+          enum:
+          - none
+          - present
+          - not-assessed
+          - ''
+          description: 'Dysphagia / swallowing component status: none, present, or not-assessed.'
+        continenceStatus:
+          type: string
+          enum:
+          - ok
+          - issue
+          - not-assessed
+          - ''
+          description: 'Continence component status: ok, issue, or not-assessed.'
+        mobilityFallsStatus:
+          type: string
+          enum:
+          - ok
+          - issue
+          - not-assessed
+          - ''
+          description: 'Mobility and falls component status: ok, issue, or not-assessed.'
+        dentalStatus:
+          type: string
+          enum:
+          - ok
+          - issue
+          - not-assessed
+          - ''
+          description: 'Dental / oral-health component status: ok, issue, or not-assessed.'
+        visionStatus:
+          type: string
+          enum:
+          - ok
+          - issue
+          - not-assessed
+          - ''
+          description: 'Vision component status: ok, issue, or not-assessed.'
+        hearingStatus:
+          type: string
+          enum:
+          - ok
+          - issue
+          - not-assessed
+          - ''
+          description: 'Hearing component status: ok, issue, or not-assessed.'
+        footHealthStatus:
+          type: string
+          enum:
+          - ok
+          - issue
+          - not-assessed
+          - ''
+          description: 'Foot-health component status: ok, issue, or not-assessed.'
+        skinStatus:
+          type: string
+          enum:
+          - ok
+          - issue
+          - not-assessed
+          - ''
+          description: 'Skin component status: ok, issue, or not-assessed.'
+        physicalHealthActions:
+          type: string
+          description: Actions arising from the physical-health review (free text).
+        cancerScreeningStatus:
+          type: string
+          enum:
+          - up-to-date
+          - declined
+          - not-eligible
+          - not-recorded
+          - ''
+          description: 'National cancer-screening uptake status: up-to-date, declined, not-eligible, or
+            not-recorded.'
+        otherScreeningStatus:
+          type: string
+          enum:
+          - up-to-date
+          - declined
+          - not-eligible
+          - not-recorded
+          - ''
+          description: 'Other screening uptake status: up-to-date, declined, not-eligible, or not-recorded.'
+        immunisationStatus:
+          type: string
+          enum:
+          - up-to-date
+          - declined
+          - not-recorded
+          - ''
+          description: 'Immunisation uptake status: up-to-date, declined, or not-recorded.'
+        medicationReconciled:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the medication list was reconciled at the check (yes/no).
+        psychotropicPrescribed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a psychotropic medicine is prescribed (yes/no); drives the STOMP flag.
+        psychotropicIndication:
+          type: string
+          description: Documented indication for the psychotropic medicine (free text).
+        psychotropicLastReviewed:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the psychotropic medicine was last reviewed.
+        stompDiscussed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - not-applicable
+          - ''
+          description: Whether STOMP was discussed (yes/no/not-applicable).
+        medicationSideEffects:
+          type: string
+          description: Side effects reviewed at the medication review (free text).
+        mentalHealthStatus:
+          type: string
+          enum:
+          - ok
+          - concern
+          - not-assessed
+          - ''
+          description: 'Mental-health component status: ok, concern, or not-assessed.'
+        behaviourStatus:
+          type: string
+          enum:
+          - none
+          - challenging
+          - not-assessed
+          - ''
+          description: 'Behaviour component status: none, challenging, or not-assessed.'
+        behaviourTriggers:
+          type: string
+          description: Triggers for behaviour that challenges (free text).
+        syndromeSpecificStatus:
+          type: string
+          enum:
+          - done
+          - not-applicable
+          - not-done
+          - ''
+          description: 'Syndrome-specific check status: done, not-applicable, or not-done.'
+        carerNeedsStatus:
+          type: string
+          enum:
+          - assessed
+          - not-assessed
+          - no-carer
+          - ''
+          description: 'Carer-needs component status: assessed, not-assessed, or no-carer.'
+        socialCircumstances:
+          type: string
+          description: Social circumstances, day activity, and employment (free text).
+        healthActionPlanProduced:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a Health Action Plan was produced (yes/no); required output.
+        healthActionPlanShared:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the Health Action Plan was shared with the person and carer (yes/no).
+        healthActionPlanActions:
+          type: string
+          description: Collated Health Action Plan actions (free text).
+        clinicianNote:
+          type: string
+          description: Free-text summary note for the check.
+      required:
+      - patientId
+      - clinicianName
+      - clinicianRole
+      - practiceName
+      - easyReadInvitationSent
+      - preCheckDone
+      - personIdentifier
+      - ageBand
+      - sex
+      - ldRegisterStatus
+      - mainCarer
+      - communicationNeeds
+      - reasonableAdjustmentsRecorded
+      - healthPassport
+      - consentCapacityNote
+      - weightBmiStatus
+      - bloodPressureStatus
+      - epilepsyStatus
+      - constipationStatus
+      - dysphagiaStatus
+      - continenceStatus
+      - mobilityFallsStatus
+      - dentalStatus
+      - visionStatus
+      - hearingStatus
+      - footHealthStatus
+      - skinStatus
+      - physicalHealthActions
+      - cancerScreeningStatus
+      - otherScreeningStatus
+      - immunisationStatus
+      - medicationReconciled
+      - psychotropicPrescribed
+      - psychotropicIndication
+      - stompDiscussed
+      - medicationSideEffects
+      - mentalHealthStatus
+      - behaviourStatus
+      - behaviourTriggers
+      - syndromeSpecificStatus
+      - carerNeedsStatus
+      - socialCircumstances
+      - healthActionPlanProduced
+      - healthActionPlanShared
+      - healthActionPlanActions
+      - clinicianNote
     LearningDisabilityAnnualHealthCheckGrade:
       type: object
       properties:
@@ -2108,6 +2610,46 @@ components:
       description: 'Computed documentation-completeness grading result for an annual health check: status
         (complete/incomplete), completeness percentage against required components, and Health Action
         Plan completeness.'
+    LearningDisabilityAnnualHealthCheckGradeCreate:
+      type: object
+      description: Writable fields to create or replace a LearningDisabilityAnnualHealthCheckGrade (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        learningDisabilityAnnualHealthCheckId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent annual health check (unique, 1:1).
+        status:
+          type: string
+          enum:
+          - complete
+          - incomplete
+          - ''
+          description: 'Completeness status: complete (every required component completed and the Health
+            Action Plan complete) or incomplete.'
+        completenessPercent:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Completeness percentage (0..100): completed required components / total required
+            components x 100.'
+        healthActionPlanComplete:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether the Health Action Plan is complete (produced and shared): yes or no.'
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+      required:
+      - learningDisabilityAnnualHealthCheckId
+      - status
+      - healthActionPlanComplete
+      - gradedAt
     LearningDisabilityAnnualHealthCheckGradeFlag:
       type: object
       properties:
@@ -2176,6 +2718,142 @@ components:
       - suggestedAction
       description: Clinical flags that fire independently of the completeness status, with priority and
         a suggested action for the clinician or governance team.
+    LearningDisabilityAnnualHealthCheckGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a LearningDisabilityAnnualHealthCheckGradeFlag
+        (server-managed id, created_at, and updated_at omitted).
+      properties:
+        learningDisabilityAnnualHealthCheckGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-STOMP-001).
+        category:
+          type: string
+          enum:
+          - stomp
+          - missing-screening-uptake
+          - unaddressed-physical-health
+          - no-health-action-plan
+          - reasonable-adjustments-not-recorded
+          - dysphagia-constipation-risk
+          - incomplete
+          - dysphagia-risk
+          - constipation-risk
+          - other
+          - ''
+          description: 'Flag category: stomp, missing-screening-uptake, unaddressed-physical-health, no-health-action-plan,
+            reasonable-adjustments-not-recorded, dysphagia-constipation-risk, incomplete, dysphagia-risk,
+            constipation-risk, or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical or governance action (e.g. "arrange a STOMP medication review",
+            "produce a Health Action Plan").
+      required:
+      - learningDisabilityAnnualHealthCheckGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    LearningDisabilityAnnualHealthCheckGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a LearningDisabilityAnnualHealthCheckGradeFlag (omitted
+        fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        learningDisabilityAnnualHealthCheckGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-STOMP-001).
+        category:
+          type: string
+          enum:
+          - stomp
+          - missing-screening-uptake
+          - unaddressed-physical-health
+          - no-health-action-plan
+          - reasonable-adjustments-not-recorded
+          - dysphagia-constipation-risk
+          - incomplete
+          - dysphagia-risk
+          - constipation-risk
+          - other
+          - ''
+          description: 'Flag category: stomp, missing-screening-uptake, unaddressed-physical-health, no-health-action-plan,
+            reasonable-adjustments-not-recorded, dysphagia-constipation-risk, incomplete, dysphagia-risk,
+            constipation-risk, or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical or governance action (e.g. "arrange a STOMP medication review",
+            "produce a Health Action Plan").
+    LearningDisabilityAnnualHealthCheckGradePatch:
+      type: object
+      description: Partial merge-patch fields for a LearningDisabilityAnnualHealthCheckGrade (omitted
+        fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        learningDisabilityAnnualHealthCheckId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent annual health check (unique, 1:1).
+        status:
+          type: string
+          enum:
+          - complete
+          - incomplete
+          - ''
+          description: 'Completeness status: complete (every required component completed and the Health
+            Action Plan complete) or incomplete.'
+        completenessPercent:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Completeness percentage (0..100): completed required components / total required
+            components x 100.'
+        healthActionPlanComplete:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether the Health Action Plan is complete (produced and shared): yes or no.'
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
     LearningDisabilityAnnualHealthCheckGradeRule:
       type: object
       properties:
@@ -2230,6 +2908,411 @@ components:
       - description
       description: 'Audit trail of every completeness rule that fired during grading: required component,
         whether it was completed, category, and description.'
+    LearningDisabilityAnnualHealthCheckGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a LearningDisabilityAnnualHealthCheckGradeRule
+        (server-managed id, created_at, and updated_at omitted).
+      properties:
+        learningDisabilityAnnualHealthCheckGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-PHYSICAL-HEALTH-01).
+        component:
+          type: string
+          maxLength: 50
+          description: Required component the rule concerns (e.g. reasonable-adjustments, physical-health,
+            medication-review).
+        completed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the required component was completed (yes/no).
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. required-component).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - learningDisabilityAnnualHealthCheckGradeId
+      - ruleId
+      - component
+      - completed
+      - category
+      - description
+    LearningDisabilityAnnualHealthCheckGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a LearningDisabilityAnnualHealthCheckGradeRule (omitted
+        fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        learningDisabilityAnnualHealthCheckGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-PHYSICAL-HEALTH-01).
+        component:
+          type: string
+          maxLength: 50
+          description: Required component the rule concerns (e.g. reasonable-adjustments, physical-health,
+            medication-review).
+        completed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the required component was completed (yes/no).
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. required-component).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    LearningDisabilityAnnualHealthCheckPatch:
+      type: object
+      description: Partial merge-patch fields for a LearningDisabilityAnnualHealthCheck (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient this check documents (restrict delete).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the clinician who completed the check (restrict delete); optional.
+        clinicianName:
+          type: string
+          description: Name of the clinician completing the check.
+        clinicianRole:
+          type: string
+          enum:
+          - gp
+          - practice-nurse
+          - healthcare-assistant
+          - ld-team
+          - other
+          - ''
+          description: 'Role of the clinician completing the check: gp, practice-nurse, healthcare-assistant,
+            ld-team, or other.'
+        checkedOn:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the annual health check was carried out.
+        practiceName:
+          type: string
+          description: Name of the GP practice conducting the check.
+        easyReadInvitationSent:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether an easy-read invitation was sent to the person (yes/no).
+        preCheckDone:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a pre-check health questionnaire was completed beforehand (yes/no).
+        personIdentifier:
+          type: string
+          maxLength: 100
+          description: Local identifier for the person.
+        ageBand:
+          type: string
+          enum:
+          - 14-17
+          - 18-24
+          - 25-44
+          - 45-64
+          - 65+
+          - ''
+          description: 'Age band of the person: 14-17, 18-24, 25-44, 45-64, or 65+.'
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Person''s sex: female, male, intersex, or unknown.'
+        ldRegisterStatus:
+          type: string
+          enum:
+          - on-register
+          - not-on-register
+          - newly-added
+          - ''
+          description: 'Learning-disability register status: on-register, not-on-register, or newly-added.'
+        mainCarer:
+          type: string
+          description: Main carer or supporter for the person.
+        communicationNeeds:
+          type: string
+          description: Reasonable adjustments and communication needs (free text); required component.
+        reasonableAdjustmentsRecorded:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether reasonable adjustments were recorded (yes/no).
+        healthPassport:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - not-applicable
+          - ''
+          description: Whether a hospital / health passport is in place (yes/no/not-applicable).
+        consentCapacityNote:
+          type: string
+          description: Consent and mental-capacity note (free text).
+        weightBmiStatus:
+          type: string
+          enum:
+          - recorded
+          - not-recorded
+          - declined
+          - ''
+          description: 'Weight / BMI component status: recorded, not-recorded, or declined.'
+        bmi:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body-mass index (kg/m^2) recorded at the check.
+        bloodPressureStatus:
+          type: string
+          enum:
+          - normal
+          - raised
+          - recorded
+          - not-recorded
+          - ''
+          description: 'Blood-pressure component status: normal, raised, recorded, or not-recorded.'
+        epilepsyStatus:
+          type: string
+          enum:
+          - reviewed
+          - not-reviewed
+          - not-applicable
+          - ''
+          description: 'Epilepsy review status: reviewed, not-reviewed, or not-applicable.'
+        constipationStatus:
+          type: string
+          enum:
+          - none
+          - present
+          - not-assessed
+          - ''
+          description: 'Constipation component status: none, present, or not-assessed.'
+        dysphagiaStatus:
+          type: string
+          enum:
+          - none
+          - present
+          - not-assessed
+          - ''
+          description: 'Dysphagia / swallowing component status: none, present, or not-assessed.'
+        continenceStatus:
+          type: string
+          enum:
+          - ok
+          - issue
+          - not-assessed
+          - ''
+          description: 'Continence component status: ok, issue, or not-assessed.'
+        mobilityFallsStatus:
+          type: string
+          enum:
+          - ok
+          - issue
+          - not-assessed
+          - ''
+          description: 'Mobility and falls component status: ok, issue, or not-assessed.'
+        dentalStatus:
+          type: string
+          enum:
+          - ok
+          - issue
+          - not-assessed
+          - ''
+          description: 'Dental / oral-health component status: ok, issue, or not-assessed.'
+        visionStatus:
+          type: string
+          enum:
+          - ok
+          - issue
+          - not-assessed
+          - ''
+          description: 'Vision component status: ok, issue, or not-assessed.'
+        hearingStatus:
+          type: string
+          enum:
+          - ok
+          - issue
+          - not-assessed
+          - ''
+          description: 'Hearing component status: ok, issue, or not-assessed.'
+        footHealthStatus:
+          type: string
+          enum:
+          - ok
+          - issue
+          - not-assessed
+          - ''
+          description: 'Foot-health component status: ok, issue, or not-assessed.'
+        skinStatus:
+          type: string
+          enum:
+          - ok
+          - issue
+          - not-assessed
+          - ''
+          description: 'Skin component status: ok, issue, or not-assessed.'
+        physicalHealthActions:
+          type: string
+          description: Actions arising from the physical-health review (free text).
+        cancerScreeningStatus:
+          type: string
+          enum:
+          - up-to-date
+          - declined
+          - not-eligible
+          - not-recorded
+          - ''
+          description: 'National cancer-screening uptake status: up-to-date, declined, not-eligible, or
+            not-recorded.'
+        otherScreeningStatus:
+          type: string
+          enum:
+          - up-to-date
+          - declined
+          - not-eligible
+          - not-recorded
+          - ''
+          description: 'Other screening uptake status: up-to-date, declined, not-eligible, or not-recorded.'
+        immunisationStatus:
+          type: string
+          enum:
+          - up-to-date
+          - declined
+          - not-recorded
+          - ''
+          description: 'Immunisation uptake status: up-to-date, declined, or not-recorded.'
+        medicationReconciled:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the medication list was reconciled at the check (yes/no).
+        psychotropicPrescribed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a psychotropic medicine is prescribed (yes/no); drives the STOMP flag.
+        psychotropicIndication:
+          type: string
+          description: Documented indication for the psychotropic medicine (free text).
+        psychotropicLastReviewed:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the psychotropic medicine was last reviewed.
+        stompDiscussed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - not-applicable
+          - ''
+          description: Whether STOMP was discussed (yes/no/not-applicable).
+        medicationSideEffects:
+          type: string
+          description: Side effects reviewed at the medication review (free text).
+        mentalHealthStatus:
+          type: string
+          enum:
+          - ok
+          - concern
+          - not-assessed
+          - ''
+          description: 'Mental-health component status: ok, concern, or not-assessed.'
+        behaviourStatus:
+          type: string
+          enum:
+          - none
+          - challenging
+          - not-assessed
+          - ''
+          description: 'Behaviour component status: none, challenging, or not-assessed.'
+        behaviourTriggers:
+          type: string
+          description: Triggers for behaviour that challenges (free text).
+        syndromeSpecificStatus:
+          type: string
+          enum:
+          - done
+          - not-applicable
+          - not-done
+          - ''
+          description: 'Syndrome-specific check status: done, not-applicable, or not-done.'
+        carerNeedsStatus:
+          type: string
+          enum:
+          - assessed
+          - not-assessed
+          - no-carer
+          - ''
+          description: 'Carer-needs component status: assessed, not-assessed, or no-carer.'
+        socialCircumstances:
+          type: string
+          description: Social circumstances, day activity, and employment (free text).
+        healthActionPlanProduced:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a Health Action Plan was produced (yes/no); required output.
+        healthActionPlanShared:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the Health Action Plan was shared with the person and carer (yes/no).
+        healthActionPlanActions:
+          type: string
+          description: Collated Health Action Plan actions (free text).
+        clinicianNote:
+          type: string
+          description: Free-text summary note for the check.
     Patient:
       type: object
       properties:
@@ -2330,6 +3413,173 @@ components:
       - allergiesSummary
       description: Patient demographic information used by the learning-disability annual-health-check
         record.
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
+      required:
+      - name
+      - birthDate
+      - sex
+      - allergiesSummary
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
     Problem:
       type: object
       description: RFC 9457 problem details

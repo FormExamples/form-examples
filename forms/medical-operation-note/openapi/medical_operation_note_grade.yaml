@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicalOperationNoteGrade"
+              $ref: "#/components/schemas/MedicalOperationNoteGradeCreate"
       responses:
         "200":
           description: The newly created MedicalOperationNoteGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicalOperationNoteGrade"
+              $ref: "#/components/schemas/MedicalOperationNoteGradePatch"
       responses:
         "200":
           description: The updated MedicalOperationNoteGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicalOperationNoteGrade"
+              $ref: "#/components/schemas/MedicalOperationNoteGradeCreate"
       responses:
         "200":
           description: The updated MedicalOperationNoteGrade
@@ -421,3 +421,214 @@ components:
         - surgeon_notes
         - graded_at
       description: Computed and signed-off operative-risk grading result. Stores both the engine-computed composite risk grade and the surgeon-final grade with an override reason.
+    MedicalOperationNoteGradeCreate:
+      type: object
+      description: Writable fields to create or replace a MedicalOperationNoteGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        medical_operation_note_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent operation note (unique, 1:1).
+        computed_composite_risk:
+          type: string
+          enum:
+            - routine
+            - complicated
+            - high-risk
+            - critical
+            - ""
+          description: Composite operative risk computed by the engine from operative-team data.
+        final_composite_risk:
+          type: string
+          enum:
+            - routine
+            - complicated
+            - high-risk
+            - critical
+            - ""
+          description: Composite operative risk signed off by the surgeon (may equal or differ from computed).
+        override_reason:
+          type: string
+          maxLength: 500
+          description: Reason the surgeon set final differently from computed (mandatory when they differ).
+        worst_clavien_dindo_grade:
+          type: string
+          enum:
+            - "0"
+            - I
+            - II
+            - IIIa
+            - IIIb
+            - IVa
+            - IVb
+            - V
+            - ""
+          description: Worst Clavien-Dindo grade across all complications recorded for this case.
+        asa_physical_status:
+          type: string
+          enum:
+            - I
+            - II
+            - III
+            - IV
+            - V
+            - VI
+            - ""
+          description: ASA Physical Status carried over from pre-op assessment.
+        blood_loss_band:
+          type: string
+          enum:
+            - minimal
+            - mild
+            - moderate
+            - severe
+            - massive
+            - ""
+          description: "Blood loss band: minimal (<= 100 mL), mild (101-500 mL), moderate (501-1500 mL), severe (1501-3000 mL), massive (> 3000 mL)."
+        counts_agreed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether swab, needle, and instrument final counts were all agreed.
+        never_event_suspected:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether any never-event candidate is suspected.
+        recommendation:
+          type: string
+          enum:
+            - routine-recovery
+            - enhanced-monitoring
+            - critical-care
+            - urgent-review
+            - datix-required
+            - ""
+          description: "Overall recommendation: routine-recovery, enhanced-monitoring, critical-care, urgent-review, or datix-required."
+        surgeon_notes:
+          type: string
+          description: Free-text surgeon summary notes for the report.
+        signed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp of surgeon electronic signature on the grade.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+      required:
+        - medical_operation_note_id
+        - computed_composite_risk
+        - final_composite_risk
+        - override_reason
+        - worst_clavien_dindo_grade
+        - asa_physical_status
+        - blood_loss_band
+        - counts_agreed
+        - never_event_suspected
+        - recommendation
+        - surgeon_notes
+        - graded_at
+    MedicalOperationNoteGradePatch:
+      type: object
+      description: Partial merge-patch fields for a MedicalOperationNoteGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        medical_operation_note_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent operation note (unique, 1:1).
+        computed_composite_risk:
+          type: string
+          enum:
+            - routine
+            - complicated
+            - high-risk
+            - critical
+            - ""
+          description: Composite operative risk computed by the engine from operative-team data.
+        final_composite_risk:
+          type: string
+          enum:
+            - routine
+            - complicated
+            - high-risk
+            - critical
+            - ""
+          description: Composite operative risk signed off by the surgeon (may equal or differ from computed).
+        override_reason:
+          type: string
+          maxLength: 500
+          description: Reason the surgeon set final differently from computed (mandatory when they differ).
+        worst_clavien_dindo_grade:
+          type: string
+          enum:
+            - "0"
+            - I
+            - II
+            - IIIa
+            - IIIb
+            - IVa
+            - IVb
+            - V
+            - ""
+          description: Worst Clavien-Dindo grade across all complications recorded for this case.
+        asa_physical_status:
+          type: string
+          enum:
+            - I
+            - II
+            - III
+            - IV
+            - V
+            - VI
+            - ""
+          description: ASA Physical Status carried over from pre-op assessment.
+        blood_loss_band:
+          type: string
+          enum:
+            - minimal
+            - mild
+            - moderate
+            - severe
+            - massive
+            - ""
+          description: "Blood loss band: minimal (<= 100 mL), mild (101-500 mL), moderate (501-1500 mL), severe (1501-3000 mL), massive (> 3000 mL)."
+        counts_agreed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether swab, needle, and instrument final counts were all agreed.
+        never_event_suspected:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether any never-event candidate is suspected.
+        recommendation:
+          type: string
+          enum:
+            - routine-recovery
+            - enhanced-monitoring
+            - critical-care
+            - urgent-review
+            - datix-required
+            - ""
+          description: "Overall recommendation: routine-recovery, enhanced-monitoring, critical-care, urgent-review, or datix-required."
+        surgeon_notes:
+          type: string
+          description: Free-text surgeon summary notes for the report.
+        signed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp of surgeon electronic signature on the grade.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.

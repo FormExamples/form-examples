@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CardiologyRequest'
+              $ref: '#/components/schemas/CardiologyRequestCreate'
       responses:
         '200':
           description: The newly created CardiologyRequest
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CardiologyRequest'
+              $ref: '#/components/schemas/CardiologyRequestPatch'
       responses:
         '200':
           description: The updated CardiologyRequest
@@ -622,6 +622,244 @@ components:
         class, acute red flags, investigations already performed (ECG, troponin, BNP), cardiac history
         and risk factors, and triage details. This is the source-of-truth record that the four-axis vetting
         grade is computed from.
+    CardiologyRequestCreate:
+      type: object
+      description: Writable fields to create or replace a CardiologyRequest (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being referred.
+        clinicianId:
+          type: string
+          format: uuid
+          description: Foreign key to the referring clinician (referrer).
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - triaged
+          - accepted
+          - redirected
+          - rejected
+          - ''
+          description: 'Referral lifecycle status: draft, submitted, triaged, accepted, redirected, rejected.'
+        siteName:
+          type: string
+          maxLength: 255
+          description: Name of the referring site / practice / ward.
+        setting:
+          type: string
+          enum:
+          - outpatient
+          - inpatient
+          - community
+          - emergency
+          - ''
+          description: 'Care setting the referral originates from: outpatient, inpatient, community, emergency.'
+        referralDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the referral was made.
+        requestedByDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date by which the referrer requests the patient be seen.
+        requestedService:
+          type: string
+          enum:
+          - general-cardiology
+          - rapid-access-chest-pain
+          - heart-failure
+          - arrhythmia-ep
+          - valve-clinic
+          - inherited-cardiac-conditions
+          - pre-operative-cardiac
+          - other
+          - ''
+          description: 'Requested cardiology service: general-cardiology, rapid-access-chest-pain, heart-failure,
+            arrhythmia-ep, valve-clinic, inherited-cardiac-conditions, pre-operative-cardiac, other.'
+        referralReason:
+          type: string
+          enum:
+          - chest-pain
+          - breathlessness
+          - palpitations
+          - syncope
+          - heart-failure-symptoms
+          - murmur-or-valve
+          - abnormal-ecg
+          - hypertension
+          - arrhythmia
+          - pre-operative-assessment
+          - other
+          - ''
+          description: 'Primary reason for referral: chest-pain, breathlessness, palpitations, syncope,
+            heart-failure-symptoms, murmur-or-valve, abnormal-ecg, hypertension, arrhythmia, pre-operative-assessment,
+            other.'
+        clinicalQuestion:
+          type: string
+          maxLength: 1000
+          description: Specific clinical question the cardiology team is asked to answer.
+        relevantHistory:
+          type: string
+          maxLength: 1000
+          description: Relevant clinical history and context for the referral.
+        symptomChestPain:
+          type: boolean
+          description: Whether the patient has chest pain.
+        chestPainCharacter:
+          type: string
+          enum:
+          - typical-angina
+          - atypical
+          - non-anginal
+          - none
+          - ''
+          description: 'Character of chest pain per the angina typicality model: typical-angina, atypical,
+            non-anginal, none.'
+        symptomBreathlessness:
+          type: boolean
+          description: Whether the patient has breathlessness / dyspnoea.
+        nyhaClass:
+          type: string
+          enum:
+          - i
+          - ii
+          - iii
+          - iv
+          - ''
+          description: 'New York Heart Association functional class for breathlessness: i, ii, iii, iv.'
+        symptomPalpitations:
+          type: boolean
+          description: Whether the patient has palpitations.
+        symptomSyncope:
+          type: boolean
+          description: Whether the patient has had syncope or blackout.
+        symptomOedema:
+          type: boolean
+          description: Whether the patient has peripheral oedema.
+        suspectedAcs:
+          type: boolean
+          description: 'Red flag: suspected acute coronary syndrome (warrants emergency pathway, not routine
+            referral).'
+        exertionalSyncope:
+          type: boolean
+          description: 'Red flag: syncope on exertion (possible structural / arrhythmic cause requiring
+            urgent assessment).'
+        newOnsetHeartFailure:
+          type: boolean
+          description: 'Red flag: new-onset heart failure (warrants urgent assessment per NICE).'
+        ecgDone:
+          type: boolean
+          description: Whether a resting ECG has been performed prior to referral.
+        ecgFindings:
+          type: string
+          maxLength: 1000
+          description: Resting ECG findings, if performed.
+        troponinStatus:
+          type: string
+          enum:
+          - elevated
+          - normal
+          - not-done
+          - ''
+          description: 'Troponin result status: elevated, normal, not-done.'
+        bnpStatus:
+          type: string
+          enum:
+          - elevated
+          - normal
+          - not-done
+          - ''
+          description: 'BNP / NT-proBNP result status: elevated, normal, not-done.'
+        knownCoronaryArteryDisease:
+          type: boolean
+          description: 'History: known coronary artery disease.'
+        previousMi:
+          type: boolean
+          description: 'History: previous myocardial infarction.'
+        heartFailure:
+          type: boolean
+          description: 'History: established heart failure.'
+        valveDisease:
+          type: boolean
+          description: 'History: known valve disease.'
+        arrhythmia:
+          type: boolean
+          description: 'History: known arrhythmia.'
+        hypertension:
+          type: boolean
+          description: 'History: hypertension.'
+        diabetes:
+          type: boolean
+          description: 'History: diabetes mellitus.'
+        currentMedications:
+          type: string
+          maxLength: 1000
+          description: Current cardiac and other relevant medications.
+        urgency:
+          type: string
+          enum:
+          - routine
+          - urgent
+          - emergency
+          - ''
+          description: 'Requested triage urgency: routine, urgent, emergency.'
+        supervisingConsultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising consultant, if the referrer is in training.
+        requesterContact:
+          type: string
+          maxLength: 255
+          description: Contact details for the referrer for any vetting queries.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text notes accompanying the referral.
+      required:
+      - patientId
+      - clinicianId
+      - status
+      - siteName
+      - setting
+      - requestedService
+      - referralReason
+      - clinicalQuestion
+      - relevantHistory
+      - symptomChestPain
+      - chestPainCharacter
+      - symptomBreathlessness
+      - nyhaClass
+      - symptomPalpitations
+      - symptomSyncope
+      - symptomOedema
+      - suspectedAcs
+      - exertionalSyncope
+      - newOnsetHeartFailure
+      - ecgDone
+      - ecgFindings
+      - troponinStatus
+      - bnpStatus
+      - knownCoronaryArteryDisease
+      - previousMi
+      - heartFailure
+      - valveDisease
+      - arrhythmia
+      - hypertension
+      - diabetes
+      - currentMedications
+      - urgency
+      - supervisingConsultant
+      - requesterContact
+      - notes
     CardiologyRequestDashboardRow:
       type: object
       required:
@@ -838,6 +1076,208 @@ components:
       - description
       description: Audit trail of every appropriateness / safety / completeness / triage rule that fired
         for this referral.
+    CardiologyRequestPatch:
+      type: object
+      description: Partial merge-patch fields for a CardiologyRequest (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being referred.
+        clinicianId:
+          type: string
+          format: uuid
+          description: Foreign key to the referring clinician (referrer).
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - triaged
+          - accepted
+          - redirected
+          - rejected
+          - ''
+          description: 'Referral lifecycle status: draft, submitted, triaged, accepted, redirected, rejected.'
+        siteName:
+          type: string
+          maxLength: 255
+          description: Name of the referring site / practice / ward.
+        setting:
+          type: string
+          enum:
+          - outpatient
+          - inpatient
+          - community
+          - emergency
+          - ''
+          description: 'Care setting the referral originates from: outpatient, inpatient, community, emergency.'
+        referralDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the referral was made.
+        requestedByDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date by which the referrer requests the patient be seen.
+        requestedService:
+          type: string
+          enum:
+          - general-cardiology
+          - rapid-access-chest-pain
+          - heart-failure
+          - arrhythmia-ep
+          - valve-clinic
+          - inherited-cardiac-conditions
+          - pre-operative-cardiac
+          - other
+          - ''
+          description: 'Requested cardiology service: general-cardiology, rapid-access-chest-pain, heart-failure,
+            arrhythmia-ep, valve-clinic, inherited-cardiac-conditions, pre-operative-cardiac, other.'
+        referralReason:
+          type: string
+          enum:
+          - chest-pain
+          - breathlessness
+          - palpitations
+          - syncope
+          - heart-failure-symptoms
+          - murmur-or-valve
+          - abnormal-ecg
+          - hypertension
+          - arrhythmia
+          - pre-operative-assessment
+          - other
+          - ''
+          description: 'Primary reason for referral: chest-pain, breathlessness, palpitations, syncope,
+            heart-failure-symptoms, murmur-or-valve, abnormal-ecg, hypertension, arrhythmia, pre-operative-assessment,
+            other.'
+        clinicalQuestion:
+          type: string
+          maxLength: 1000
+          description: Specific clinical question the cardiology team is asked to answer.
+        relevantHistory:
+          type: string
+          maxLength: 1000
+          description: Relevant clinical history and context for the referral.
+        symptomChestPain:
+          type: boolean
+          description: Whether the patient has chest pain.
+        chestPainCharacter:
+          type: string
+          enum:
+          - typical-angina
+          - atypical
+          - non-anginal
+          - none
+          - ''
+          description: 'Character of chest pain per the angina typicality model: typical-angina, atypical,
+            non-anginal, none.'
+        symptomBreathlessness:
+          type: boolean
+          description: Whether the patient has breathlessness / dyspnoea.
+        nyhaClass:
+          type: string
+          enum:
+          - i
+          - ii
+          - iii
+          - iv
+          - ''
+          description: 'New York Heart Association functional class for breathlessness: i, ii, iii, iv.'
+        symptomPalpitations:
+          type: boolean
+          description: Whether the patient has palpitations.
+        symptomSyncope:
+          type: boolean
+          description: Whether the patient has had syncope or blackout.
+        symptomOedema:
+          type: boolean
+          description: Whether the patient has peripheral oedema.
+        suspectedAcs:
+          type: boolean
+          description: 'Red flag: suspected acute coronary syndrome (warrants emergency pathway, not routine
+            referral).'
+        exertionalSyncope:
+          type: boolean
+          description: 'Red flag: syncope on exertion (possible structural / arrhythmic cause requiring
+            urgent assessment).'
+        newOnsetHeartFailure:
+          type: boolean
+          description: 'Red flag: new-onset heart failure (warrants urgent assessment per NICE).'
+        ecgDone:
+          type: boolean
+          description: Whether a resting ECG has been performed prior to referral.
+        ecgFindings:
+          type: string
+          maxLength: 1000
+          description: Resting ECG findings, if performed.
+        troponinStatus:
+          type: string
+          enum:
+          - elevated
+          - normal
+          - not-done
+          - ''
+          description: 'Troponin result status: elevated, normal, not-done.'
+        bnpStatus:
+          type: string
+          enum:
+          - elevated
+          - normal
+          - not-done
+          - ''
+          description: 'BNP / NT-proBNP result status: elevated, normal, not-done.'
+        knownCoronaryArteryDisease:
+          type: boolean
+          description: 'History: known coronary artery disease.'
+        previousMi:
+          type: boolean
+          description: 'History: previous myocardial infarction.'
+        heartFailure:
+          type: boolean
+          description: 'History: established heart failure.'
+        valveDisease:
+          type: boolean
+          description: 'History: known valve disease.'
+        arrhythmia:
+          type: boolean
+          description: 'History: known arrhythmia.'
+        hypertension:
+          type: boolean
+          description: 'History: hypertension.'
+        diabetes:
+          type: boolean
+          description: 'History: diabetes mellitus.'
+        currentMedications:
+          type: string
+          maxLength: 1000
+          description: Current cardiac and other relevant medications.
+        urgency:
+          type: string
+          enum:
+          - routine
+          - urgent
+          - emergency
+          - ''
+          description: 'Requested triage urgency: routine, urgent, emergency.'
+        supervisingConsultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising consultant, if the referrer is in training.
+        requesterContact:
+          type: string
+          maxLength: 255
+          description: Contact details for the referrer for any vetting queries.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text notes accompanying the referral.
     CardiologyRequestResult:
       type: object
       required:

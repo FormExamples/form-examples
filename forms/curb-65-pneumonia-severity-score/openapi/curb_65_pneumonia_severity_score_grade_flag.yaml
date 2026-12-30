@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Curb65PneumoniaSeverityScoreGradeFlag"
+              $ref: "#/components/schemas/Curb65PneumoniaSeverityScoreGradeFlagCreate"
       responses:
         "200":
           description: The newly created Curb65PneumoniaSeverityScoreGradeFlag
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Curb65PneumoniaSeverityScoreGradeFlag"
+              $ref: "#/components/schemas/Curb65PneumoniaSeverityScoreGradeFlagPatch"
       responses:
         "200":
           description: The updated Curb65PneumoniaSeverityScoreGradeFlag
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Curb65PneumoniaSeverityScoreGradeFlag"
+              $ref: "#/components/schemas/Curb65PneumoniaSeverityScoreGradeFlagCreate"
       responses:
         "200":
           description: The updated Curb65PneumoniaSeverityScoreGradeFlag
@@ -356,3 +356,90 @@ components:
         - description
         - suggested_action
       description: Advisory safety flags that fire independently of the numeric band, with priority and a suggested action for the clinical team.
+    Curb65PneumoniaSeverityScoreGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a Curb65PneumoniaSeverityScoreGradeFlag (server-managed id, created_at, and updated_at omitted).
+      properties:
+        curb_65_pneumonia_severity_score_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flag_id:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-HIGH-SEVERITY-ADMIT-001).
+        category:
+          type: string
+          enum:
+            - high-severity-admit
+            - consider-icu
+            - hypotension
+            - new-confusion
+            - hypoxia
+            - incomplete-criterion
+            - other
+            - ""
+          description: "Flag category: high-severity-admit, consider-icu, hypotension, new-confusion, hypoxia, incomplete-criterion, or other."
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Priority: low, medium, high."
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: "Suggested clinical action (e.g. \"hospitalise and manage as severe CAP\", \"assess for intensive-care / HDU admission\")."
+      required:
+        - curb_65_pneumonia_severity_score_grade_id
+        - flag_id
+        - category
+        - priority
+        - description
+        - suggested_action
+    Curb65PneumoniaSeverityScoreGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a Curb65PneumoniaSeverityScoreGradeFlag (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        curb_65_pneumonia_severity_score_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flag_id:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-HIGH-SEVERITY-ADMIT-001).
+        category:
+          type: string
+          enum:
+            - high-severity-admit
+            - consider-icu
+            - hypotension
+            - new-confusion
+            - hypoxia
+            - incomplete-criterion
+            - other
+            - ""
+          description: "Flag category: high-severity-admit, consider-icu, hypotension, new-confusion, hypoxia, incomplete-criterion, or other."
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Priority: low, medium, high."
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: "Suggested clinical action (e.g. \"hospitalise and manage as severe CAP\", \"assess for intensive-care / HDU admission\")."

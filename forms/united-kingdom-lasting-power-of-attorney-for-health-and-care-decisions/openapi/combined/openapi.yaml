@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Attorney'
+              $ref: '#/components/schemas/AttorneyCreate'
       responses:
         '200':
           description: The newly created Attorney
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Attorney'
+              $ref: '#/components/schemas/AttorneyPatch'
       responses:
         '200':
           description: The updated Attorney
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Attorney'
+              $ref: '#/components/schemas/AttorneyCreate'
       responses:
         '200':
           description: The updated Attorney
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CertificateProvider'
+              $ref: '#/components/schemas/CertificateProviderCreate'
       responses:
         '200':
           description: The newly created CertificateProvider
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CertificateProvider'
+              $ref: '#/components/schemas/CertificateProviderPatch'
       responses:
         '200':
           description: The updated CertificateProvider
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CertificateProvider'
+              $ref: '#/components/schemas/CertificateProviderCreate'
       responses:
         '200':
           description: The updated CertificateProvider
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Donor'
+              $ref: '#/components/schemas/DonorCreate'
       responses:
         '200':
           description: The newly created Donor
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Donor'
+              $ref: '#/components/schemas/DonorPatch'
       responses:
         '200':
           description: The updated Donor
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Donor'
+              $ref: '#/components/schemas/DonorCreate'
       responses:
         '200':
           description: The updated Donor
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LpaAttorney'
+              $ref: '#/components/schemas/LpaAttorneyCreate'
       responses:
         '200':
           description: The newly created LpaAttorney
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LpaAttorney'
+              $ref: '#/components/schemas/LpaAttorneyPatch'
       responses:
         '200':
           description: The updated LpaAttorney
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LpaAttorney'
+              $ref: '#/components/schemas/LpaAttorneyCreate'
       responses:
         '200':
           description: The updated LpaAttorney
@@ -1113,7 +1113,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LpaDecisionRule'
+              $ref: '#/components/schemas/LpaDecisionRuleCreate'
       responses:
         '200':
           description: The newly created LpaDecisionRule
@@ -1197,7 +1197,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LpaDecisionRule'
+              $ref: '#/components/schemas/LpaDecisionRulePatch'
       responses:
         '200':
           description: The updated LpaDecisionRule
@@ -1244,7 +1244,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LpaDecisionRule'
+              $ref: '#/components/schemas/LpaDecisionRuleCreate'
       responses:
         '200':
           description: The updated LpaDecisionRule
@@ -1371,7 +1371,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LpaInstruction'
+              $ref: '#/components/schemas/LpaInstructionCreate'
       responses:
         '200':
           description: The newly created LpaInstruction
@@ -1455,7 +1455,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LpaInstruction'
+              $ref: '#/components/schemas/LpaInstructionPatch'
       responses:
         '200':
           description: The updated LpaInstruction
@@ -1502,7 +1502,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LpaInstruction'
+              $ref: '#/components/schemas/LpaInstructionCreate'
       responses:
         '200':
           description: The updated LpaInstruction
@@ -1629,7 +1629,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LpaLstChoice'
+              $ref: '#/components/schemas/LpaLstChoiceCreate'
       responses:
         '200':
           description: The newly created LpaLstChoice
@@ -1713,7 +1713,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LpaLstChoice'
+              $ref: '#/components/schemas/LpaLstChoicePatch'
       responses:
         '200':
           description: The updated LpaLstChoice
@@ -1760,7 +1760,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LpaLstChoice'
+              $ref: '#/components/schemas/LpaLstChoiceCreate'
       responses:
         '200':
           description: The updated LpaLstChoice
@@ -1887,7 +1887,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LpaPersonToNotify'
+              $ref: '#/components/schemas/LpaPersonToNotifyCreate'
       responses:
         '200':
           description: The newly created LpaPersonToNotify
@@ -1971,7 +1971,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LpaPersonToNotify'
+              $ref: '#/components/schemas/LpaPersonToNotifyPatch'
       responses:
         '200':
           description: The updated LpaPersonToNotify
@@ -2018,7 +2018,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LpaPersonToNotify'
+              $ref: '#/components/schemas/LpaPersonToNotifyCreate'
       responses:
         '200':
           description: The updated LpaPersonToNotify
@@ -2145,7 +2145,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LpaPreference'
+              $ref: '#/components/schemas/LpaPreferenceCreate'
       responses:
         '200':
           description: The newly created LpaPreference
@@ -2229,7 +2229,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LpaPreference'
+              $ref: '#/components/schemas/LpaPreferencePatch'
       responses:
         '200':
           description: The updated LpaPreference
@@ -2276,7 +2276,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LpaPreference'
+              $ref: '#/components/schemas/LpaPreferenceCreate'
       responses:
         '200':
           description: The updated LpaPreference
@@ -2403,7 +2403,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LpaRegistrationApplication'
+              $ref: '#/components/schemas/LpaRegistrationApplicationCreate'
       responses:
         '200':
           description: The newly created LpaRegistrationApplication
@@ -2487,7 +2487,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LpaRegistrationApplication'
+              $ref: '#/components/schemas/LpaRegistrationApplicationPatch'
       responses:
         '200':
           description: The updated LpaRegistrationApplication
@@ -2534,7 +2534,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LpaRegistrationApplication'
+              $ref: '#/components/schemas/LpaRegistrationApplicationCreate'
       responses:
         '200':
           description: The updated LpaRegistrationApplication
@@ -2661,7 +2661,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LpaReplacementAttorney'
+              $ref: '#/components/schemas/LpaReplacementAttorneyCreate'
       responses:
         '200':
           description: The newly created LpaReplacementAttorney
@@ -2745,7 +2745,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LpaReplacementAttorney'
+              $ref: '#/components/schemas/LpaReplacementAttorneyPatch'
       responses:
         '200':
           description: The updated LpaReplacementAttorney
@@ -2792,7 +2792,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LpaReplacementAttorney'
+              $ref: '#/components/schemas/LpaReplacementAttorneyCreate'
       responses:
         '200':
           description: The updated LpaReplacementAttorney
@@ -2919,7 +2919,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LpaSignature'
+              $ref: '#/components/schemas/LpaSignatureCreate'
       responses:
         '200':
           description: The newly created LpaSignature
@@ -3003,7 +3003,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LpaSignature'
+              $ref: '#/components/schemas/LpaSignaturePatch'
       responses:
         '200':
           description: The updated LpaSignature
@@ -3050,7 +3050,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LpaSignature'
+              $ref: '#/components/schemas/LpaSignatureCreate'
       responses:
         '200':
           description: The updated LpaSignature
@@ -3177,7 +3177,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LpaValidity'
+              $ref: '#/components/schemas/LpaValidityCreate'
       responses:
         '200':
           description: The newly created LpaValidity
@@ -3261,7 +3261,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LpaValidity'
+              $ref: '#/components/schemas/LpaValidityPatch'
       responses:
         '200':
           description: The updated LpaValidity
@@ -3308,7 +3308,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LpaValidity'
+              $ref: '#/components/schemas/LpaValidityCreate'
       responses:
         '200':
           description: The updated LpaValidity
@@ -3435,7 +3435,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LpaValidityAdditionalFlag'
+              $ref: '#/components/schemas/LpaValidityAdditionalFlagCreate'
       responses:
         '200':
           description: The newly created LpaValidityAdditionalFlag
@@ -3519,7 +3519,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LpaValidityAdditionalFlag'
+              $ref: '#/components/schemas/LpaValidityAdditionalFlagPatch'
       responses:
         '200':
           description: The updated LpaValidityAdditionalFlag
@@ -3566,7 +3566,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LpaValidityAdditionalFlag'
+              $ref: '#/components/schemas/LpaValidityAdditionalFlagCreate'
       responses:
         '200':
           description: The updated LpaValidityAdditionalFlag
@@ -3693,7 +3693,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LpaValidityFiredRule'
+              $ref: '#/components/schemas/LpaValidityFiredRuleCreate'
       responses:
         '200':
           description: The newly created LpaValidityFiredRule
@@ -3777,7 +3777,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LpaValidityFiredRule'
+              $ref: '#/components/schemas/LpaValidityFiredRulePatch'
       responses:
         '200':
           description: The updated LpaValidityFiredRule
@@ -3824,7 +3824,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LpaValidityFiredRule'
+              $ref: '#/components/schemas/LpaValidityFiredRuleCreate'
       responses:
         '200':
           description: The updated LpaValidityFiredRule
@@ -3951,7 +3951,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Lpa'
+              $ref: '#/components/schemas/LpaCreate'
       responses:
         '200':
           description: The newly created Lpa
@@ -4035,7 +4035,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Lpa'
+              $ref: '#/components/schemas/LpaPatch'
       responses:
         '200':
           description: The updated Lpa
@@ -4082,7 +4082,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Lpa'
+              $ref: '#/components/schemas/LpaCreate'
       responses:
         '200':
           description: The updated Lpa
@@ -4222,7 +4222,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PersonToNotify'
+              $ref: '#/components/schemas/PersonToNotifyCreate'
       responses:
         '200':
           description: The newly created PersonToNotify
@@ -4306,7 +4306,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PersonToNotify'
+              $ref: '#/components/schemas/PersonToNotifyPatch'
       responses:
         '200':
           description: The updated PersonToNotify
@@ -4353,7 +4353,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PersonToNotify'
+              $ref: '#/components/schemas/PersonToNotifyCreate'
       responses:
         '200':
           description: The updated PersonToNotify
@@ -4480,7 +4480,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ReplacementAttorney'
+              $ref: '#/components/schemas/ReplacementAttorneyCreate'
       responses:
         '200':
           description: The newly created ReplacementAttorney
@@ -4564,7 +4564,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ReplacementAttorney'
+              $ref: '#/components/schemas/ReplacementAttorneyPatch'
       responses:
         '200':
           description: The updated ReplacementAttorney
@@ -4611,7 +4611,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ReplacementAttorney'
+              $ref: '#/components/schemas/ReplacementAttorneyCreate'
       responses:
         '200':
           description: The updated ReplacementAttorney
@@ -4768,6 +4768,152 @@ components:
       - capacityDeclared
       description: A person nominated as an attorney by the donor. Must be ≥ 18 with capacity per MCA
         2005 s.10.
+    AttorneyCreate:
+      type: object
+      description: Writable fields to create or replace a Attorney (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        title:
+          type: string
+          maxLength: 20
+          description: Honorific title.
+        givenName:
+          type: string
+          maxLength: 255
+          description: Given names of the attorney.
+        familyName:
+          type: string
+          maxLength: 255
+          description: Family name of the attorney.
+        birthDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of birth. Used to verify attorney age ≥ 18 (R-MCA-ATT-AGE).
+        email:
+          type: string
+          description: Email address.
+        phone:
+          type: string
+          description: Phone number.
+        postalAddressAsFullText:
+          type: string
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type: string
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type: string
+          description: Postal code.
+        relationshipToDonor:
+          type: string
+          enum:
+          - spouse
+          - civil-partner
+          - child
+          - parent
+          - sibling
+          - friend
+          - professional
+          - other
+          - ''
+          description: Stated relationship to the donor.
+        isBankrupt:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the attorney is currently bankrupt. Informational for H&W LPAs (statutory
+            bar applies only to property/financial LPAs).
+        capacityDeclared:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the attorney has declared capacity to act.
+      required:
+      - title
+      - givenName
+      - familyName
+      - email
+      - phone
+      - postalAddressAsFullText
+      - countryAsIso31661Alpha2
+      - postcode
+      - relationshipToDonor
+      - isBankrupt
+      - capacityDeclared
+    AttorneyPatch:
+      type: object
+      description: Partial merge-patch fields for a Attorney (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        title:
+          type: string
+          maxLength: 20
+          description: Honorific title.
+        givenName:
+          type: string
+          maxLength: 255
+          description: Given names of the attorney.
+        familyName:
+          type: string
+          maxLength: 255
+          description: Family name of the attorney.
+        birthDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of birth. Used to verify attorney age ≥ 18 (R-MCA-ATT-AGE).
+        email:
+          type: string
+          description: Email address.
+        phone:
+          type: string
+          description: Phone number.
+        postalAddressAsFullText:
+          type: string
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type: string
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type: string
+          description: Postal code.
+        relationshipToDonor:
+          type: string
+          enum:
+          - spouse
+          - civil-partner
+          - child
+          - parent
+          - sibling
+          - friend
+          - professional
+          - other
+          - ''
+          description: Stated relationship to the donor.
+        isBankrupt:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the attorney is currently bankrupt. Informational for H&W LPAs (statutory
+            bar applies only to property/financial LPAs).
+        capacityDeclared:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the attorney has declared capacity to act.
     CertificateProvider:
       type: object
       properties:
@@ -4898,6 +5044,222 @@ components:
       - declaredNotAttorney
       description: Independent certificate provider per Lasting Powers of Attorney Regulations 2007 Sch.1
         Pt.2.
+    CertificateProviderCreate:
+      type: object
+      description: Writable fields to create or replace a CertificateProvider (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        title:
+          type: string
+          maxLength: 20
+          description: Honorific title.
+        givenName:
+          type: string
+          maxLength: 255
+          description: Given names.
+        familyName:
+          type: string
+          maxLength: 255
+          description: Family name.
+        email:
+          type: string
+          description: Email address.
+        phone:
+          type: string
+          description: Phone number.
+        postalAddressAsFullText:
+          type: string
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type: string
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type: string
+          description: Postal code.
+        route:
+          type: string
+          enum:
+          - skill-based
+          - knowledge-based
+          - ''
+          description: 'Eligibility route: skill-based (registered profession) or knowledge-based (known
+            donor ≥ 2 years).'
+        profession:
+          type: string
+          enum:
+          - solicitor
+          - barrister
+          - general-practitioner
+          - consultant
+          - registered-nurse
+          - registered-social-worker
+          - imca
+          - psychiatrist
+          - psychologist
+          - other-registered-professional
+          - ''
+          description: Profession when route = skill-based.
+        professionRegistrationNumber:
+          type: string
+          maxLength: 50
+          description: Professional registration number (e.g. SRA, GMC, NMC, HCPC number).
+        yearsKnownDonor:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Years known the donor personally. Must be ≥ 2 when route = knowledge-based (R-MCA-CP-ROUTE).
+        relationshipToDonor:
+          type: string
+          enum:
+          - professional
+          - friend
+          - colleague
+          - neighbour
+          - other
+          - ''
+          description: Nature of the relationship with the donor.
+        declaredNotFamily:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Self-declaration that the certificate provider is not a family member of donor
+            or attorney (R-MCA-CP-FAM).
+        declaredNotEmployee:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Self-declaration that the certificate provider is not a business partner or employee
+            of donor or attorney (R-MCA-CP-EMP).
+        declaredNotAttorney:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Self-declaration that the certificate provider is not an attorney named in this
+            LPA.
+      required:
+      - title
+      - givenName
+      - familyName
+      - email
+      - phone
+      - postalAddressAsFullText
+      - countryAsIso31661Alpha2
+      - postcode
+      - route
+      - profession
+      - professionRegistrationNumber
+      - relationshipToDonor
+      - declaredNotFamily
+      - declaredNotEmployee
+      - declaredNotAttorney
+    CertificateProviderPatch:
+      type: object
+      description: Partial merge-patch fields for a CertificateProvider (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        title:
+          type: string
+          maxLength: 20
+          description: Honorific title.
+        givenName:
+          type: string
+          maxLength: 255
+          description: Given names.
+        familyName:
+          type: string
+          maxLength: 255
+          description: Family name.
+        email:
+          type: string
+          description: Email address.
+        phone:
+          type: string
+          description: Phone number.
+        postalAddressAsFullText:
+          type: string
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type: string
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type: string
+          description: Postal code.
+        route:
+          type: string
+          enum:
+          - skill-based
+          - knowledge-based
+          - ''
+          description: 'Eligibility route: skill-based (registered profession) or knowledge-based (known
+            donor ≥ 2 years).'
+        profession:
+          type: string
+          enum:
+          - solicitor
+          - barrister
+          - general-practitioner
+          - consultant
+          - registered-nurse
+          - registered-social-worker
+          - imca
+          - psychiatrist
+          - psychologist
+          - other-registered-professional
+          - ''
+          description: Profession when route = skill-based.
+        professionRegistrationNumber:
+          type: string
+          maxLength: 50
+          description: Professional registration number (e.g. SRA, GMC, NMC, HCPC number).
+        yearsKnownDonor:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Years known the donor personally. Must be ≥ 2 when route = knowledge-based (R-MCA-CP-ROUTE).
+        relationshipToDonor:
+          type: string
+          enum:
+          - professional
+          - friend
+          - colleague
+          - neighbour
+          - other
+          - ''
+          description: Nature of the relationship with the donor.
+        declaredNotFamily:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Self-declaration that the certificate provider is not a family member of donor
+            or attorney (R-MCA-CP-FAM).
+        declaredNotEmployee:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Self-declaration that the certificate provider is not a business partner or employee
+            of donor or attorney (R-MCA-CP-EMP).
+        declaredNotAttorney:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Self-declaration that the certificate provider is not an attorney named in this
+            LPA.
     Donor:
       type: object
       properties:
@@ -5002,6 +5364,173 @@ components:
       - capacityDeclared
       description: The person creating the LPA. Must be ≥ 18 with mental capacity at signing per Mental
         Capacity Act 2005 s.9.
+    DonorCreate:
+      type: object
+      description: Writable fields to create or replace a Donor (server-managed id, created_at, and updated_at
+        omitted).
+      properties:
+        title:
+          type: string
+          maxLength: 20
+          description: Honorific title (Mr, Mrs, Dr, …).
+        givenName:
+          type: string
+          maxLength: 255
+          description: Given names of the donor.
+        familyName:
+          type: string
+          maxLength: 255
+          description: Family name of the donor.
+        otherNamesUsed:
+          type: string
+          maxLength: 500
+          description: Any other names the donor uses (LP1H s.1 requires this be listed).
+        birthDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of birth. Used to verify donor age ≥ 18 at signing (R-MCA-S9-AGE).
+        email:
+          type: string
+          description: Email address.
+        phone:
+          type: string
+          description: Phone number.
+        postalAddressAsFullText:
+          type: string
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type: string
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 (expected GB for England and Wales).
+        postcode:
+          type: string
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, optional but useful for cross-form ADRT check.
+        jurisdiction:
+          type: string
+          enum:
+          - england
+          - wales
+          - ''
+          description: 'Jurisdiction within the UK: england or wales. Scotland and Northern Ireland use
+            different schemes.'
+        preferredLanguage:
+          type: string
+          enum:
+          - en
+          - cy
+          - ''
+          description: 'Preferred language: en (English) or cy (Cymraeg / Welsh).'
+        capacityDeclared:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the donor has declared capacity at the point of signing the LPA.
+        capacityDeclaredAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp at which capacity was declared.
+      required:
+      - title
+      - givenName
+      - familyName
+      - otherNamesUsed
+      - email
+      - phone
+      - postalAddressAsFullText
+      - countryAsIso31661Alpha2
+      - postcode
+      - jurisdiction
+      - preferredLanguage
+      - capacityDeclared
+    DonorPatch:
+      type: object
+      description: Partial merge-patch fields for a Donor (omitted fields keep their stored values; explicit
+        null clears nullable fields).
+      properties:
+        title:
+          type: string
+          maxLength: 20
+          description: Honorific title (Mr, Mrs, Dr, …).
+        givenName:
+          type: string
+          maxLength: 255
+          description: Given names of the donor.
+        familyName:
+          type: string
+          maxLength: 255
+          description: Family name of the donor.
+        otherNamesUsed:
+          type: string
+          maxLength: 500
+          description: Any other names the donor uses (LP1H s.1 requires this be listed).
+        birthDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of birth. Used to verify donor age ≥ 18 at signing (R-MCA-S9-AGE).
+        email:
+          type: string
+          description: Email address.
+        phone:
+          type: string
+          description: Phone number.
+        postalAddressAsFullText:
+          type: string
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type: string
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 (expected GB for England and Wales).
+        postcode:
+          type: string
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, optional but useful for cross-form ADRT check.
+        jurisdiction:
+          type: string
+          enum:
+          - england
+          - wales
+          - ''
+          description: 'Jurisdiction within the UK: england or wales. Scotland and Northern Ireland use
+            different schemes.'
+        preferredLanguage:
+          type: string
+          enum:
+          - en
+          - cy
+          - ''
+          description: 'Preferred language: en (English) or cy (Cymraeg / Welsh).'
+        capacityDeclared:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the donor has declared capacity at the point of signing the LPA.
+        capacityDeclaredAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp at which capacity was declared.
     Lpa:
       type: object
       properties:
@@ -5114,6 +5643,108 @@ components:
       - attorneyId
       - orderPosition
       description: Join table linking an LPA to its 1-4 named attorneys, with their order on the form.
+    LpaAttorneyCreate:
+      type: object
+      description: Writable fields to create or replace a LpaAttorney (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        lpaId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent LPA.
+        attorneyId:
+          type: string
+          format: uuid
+          description: Foreign key to the attorney.
+        orderPosition:
+          type: integer
+          format: int32
+          description: Order position 1-4 in which this attorney appears on the LP1H form.
+      required:
+      - lpaId
+      - attorneyId
+      - orderPosition
+    LpaAttorneyPatch:
+      type: object
+      description: Partial merge-patch fields for a LpaAttorney (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        lpaId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent LPA.
+        attorneyId:
+          type: string
+          format: uuid
+          description: Foreign key to the attorney.
+        orderPosition:
+          type: integer
+          format: int32
+          description: Order position 1-4 in which this attorney appears on the LP1H form.
+    LpaCreate:
+      type: object
+      description: Writable fields to create or replace a Lpa (server-managed id, created_at, and updated_at
+        omitted).
+      properties:
+        donorId:
+          type: string
+          format: uuid
+          description: Foreign key to the donor.
+        certificateProviderId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the certificate provider. Nullable while the LPA is still in draft
+            and the certificate provider has not been chosen.
+        formVersion:
+          type: string
+          maxLength: 20
+          description: Version of the LP1H form template used (e.g. LP1H-2024).
+        jurisdiction:
+          type: string
+          enum:
+          - england
+          - wales
+          - ''
+          description: 'Jurisdiction: england or wales (Mental Capacity Act 2005 applies to both).'
+        status:
+          type: string
+          enum:
+          - draft
+          - awaiting-signatures
+          - ready-to-register
+          - submitted-to-opg
+          - registered
+          - rejected
+          - revoked
+          description: Lifecycle status of the LPA instrument.
+        opgReference:
+          type: string
+          maxLength: 50
+          description: Office of the Public Guardian reference number once registered.
+        registeredAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp at which the OPG registered this LPA.
+        effectiveFrom:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Earliest date the LPA can be used (after registration and loss of capacity).
+        notes:
+          type: string
+          description: Free-text notes from the donor, solicitor, or case manager.
+      required:
+      - donorId
+      - formVersion
+      - jurisdiction
+      - status
+      - opgReference
+      - notes
     LpaDecisionRule:
       type: object
       properties:
@@ -5152,6 +5783,52 @@ components:
       - decisionRule
       - jointDecisionSet
       description: How the attorneys must act together when making decisions (LP1H s.3, MCA 2005 s.10(4)).
+    LpaDecisionRuleCreate:
+      type: object
+      description: Writable fields to create or replace a LpaDecisionRule (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        lpaId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent LPA (unique, 1:1).
+        decisionRule:
+          type: string
+          enum:
+          - jointly
+          - jointly-and-severally
+          - mixed
+          - ''
+          description: 'Decision-making rule: jointly, jointly-and-severally, or mixed.'
+        jointDecisionSet:
+          type: string
+          description: 'When decision_rule = mixed: list of decisions that must be made jointly. Required
+            when mixed (R-MCA-JOINT-MIXED-SCOPE).'
+      required:
+      - lpaId
+      - decisionRule
+      - jointDecisionSet
+    LpaDecisionRulePatch:
+      type: object
+      description: Partial merge-patch fields for a LpaDecisionRule (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        lpaId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent LPA (unique, 1:1).
+        decisionRule:
+          type: string
+          enum:
+          - jointly
+          - jointly-and-severally
+          - mixed
+          - ''
+          description: 'Decision-making rule: jointly, jointly-and-severally, or mixed.'
+        jointDecisionSet:
+          type: string
+          description: 'When decision_rule = mixed: list of decisions that must be made jointly. Required
+            when mixed (R-MCA-JOINT-MIXED-SCOPE).'
     LpaInstruction:
       type: object
       properties:
@@ -5216,6 +5893,101 @@ components:
       - lawfulnessAssessed
       - contradictsAdrt
       description: Binding instruction the attorneys must follow. LP1H s.7 (instructions), MCA 2005 s.9(4).
+    LpaInstructionCreate:
+      type: object
+      description: Writable fields to create or replace a LpaInstruction (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        lpaId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent LPA.
+        orderPosition:
+          type: integer
+          format: int32
+          description: Order in which the instruction appears in the LP1H s.7 block.
+        category:
+          type: string
+          enum:
+          - medical-treatment-limit
+          - residence-restriction
+          - contact-restriction
+          - religion-and-belief
+          - food-and-drink
+          - end-of-life-care
+          - other
+          - ''
+          description: Topical category for the instruction.
+        statement:
+          type: string
+          description: The binding instruction text.
+        lawfulnessAssessed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a solicitor or certificate provider has assessed the instruction as lawful
+            (R-MCA-INSTR-LAW).
+        contradictsAdrt:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether this instruction is known to contradict a paired ADRT (R-MCA-INSTR-ADRT
+            fires when yes).
+      required:
+      - lpaId
+      - orderPosition
+      - category
+      - statement
+      - lawfulnessAssessed
+      - contradictsAdrt
+    LpaInstructionPatch:
+      type: object
+      description: Partial merge-patch fields for a LpaInstruction (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        lpaId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent LPA.
+        orderPosition:
+          type: integer
+          format: int32
+          description: Order in which the instruction appears in the LP1H s.7 block.
+        category:
+          type: string
+          enum:
+          - medical-treatment-limit
+          - residence-restriction
+          - contact-restriction
+          - religion-and-belief
+          - food-and-drink
+          - end-of-life-care
+          - other
+          - ''
+          description: Topical category for the instruction.
+        statement:
+          type: string
+          description: The binding instruction text.
+        lawfulnessAssessed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a solicitor or certificate provider has assessed the instruction as lawful
+            (R-MCA-INSTR-LAW).
+        contradictsAdrt:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether this instruction is known to contradict a paired ADRT (R-MCA-INSTR-ADRT
+            fires when yes).
     LpaLstChoice:
       type: object
       properties:
@@ -5264,6 +6036,129 @@ components:
       - lstChoice
       - donorInitialled
       description: Donor election under MCA 2005 s.11(7) on life-sustaining treatment authority for attorneys.
+    LpaLstChoiceCreate:
+      type: object
+      description: Writable fields to create or replace a LpaLstChoice (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        lpaId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent LPA (unique, 1:1).
+        lstChoice:
+          type: string
+          enum:
+          - option-a
+          - option-b
+          - ''
+          description: 'option-a: attorneys may decide; option-b: donor reserves the decision. Empty until
+            donor selects (R-MCA-LST-CHOICE fires fatal until set).'
+        donorInitialled:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the donor has personally initialled the chosen option as required by the
+            statutory form.
+        initialledAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp when the donor initialled the option.
+      required:
+      - lpaId
+      - lstChoice
+      - donorInitialled
+    LpaLstChoicePatch:
+      type: object
+      description: Partial merge-patch fields for a LpaLstChoice (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        lpaId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent LPA (unique, 1:1).
+        lstChoice:
+          type: string
+          enum:
+          - option-a
+          - option-b
+          - ''
+          description: 'option-a: attorneys may decide; option-b: donor reserves the decision. Empty until
+            donor selects (R-MCA-LST-CHOICE fires fatal until set).'
+        donorInitialled:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the donor has personally initialled the chosen option as required by the
+            statutory form.
+        initialledAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp when the donor initialled the option.
+    LpaPatch:
+      type: object
+      description: Partial merge-patch fields for a Lpa (omitted fields keep their stored values; explicit
+        null clears nullable fields).
+      properties:
+        donorId:
+          type: string
+          format: uuid
+          description: Foreign key to the donor.
+        certificateProviderId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the certificate provider. Nullable while the LPA is still in draft
+            and the certificate provider has not been chosen.
+        formVersion:
+          type: string
+          maxLength: 20
+          description: Version of the LP1H form template used (e.g. LP1H-2024).
+        jurisdiction:
+          type: string
+          enum:
+          - england
+          - wales
+          - ''
+          description: 'Jurisdiction: england or wales (Mental Capacity Act 2005 applies to both).'
+        status:
+          type: string
+          enum:
+          - draft
+          - awaiting-signatures
+          - ready-to-register
+          - submitted-to-opg
+          - registered
+          - rejected
+          - revoked
+          description: Lifecycle status of the LPA instrument.
+        opgReference:
+          type: string
+          maxLength: 50
+          description: Office of the Public Guardian reference number once registered.
+        registeredAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp at which the OPG registered this LPA.
+        effectiveFrom:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Earliest date the LPA can be used (after registration and loss of capacity).
+        notes:
+          type: string
+          description: Free-text notes from the donor, solicitor, or case manager.
     LpaPersonToNotify:
       type: object
       properties:
@@ -5298,6 +6193,44 @@ components:
       - personToNotifyId
       - orderPosition
       description: Join table linking an LPA to the (up to 5) persons to notify on registration (R-MCA-NOTIFY-MAX).
+    LpaPersonToNotifyCreate:
+      type: object
+      description: Writable fields to create or replace a LpaPersonToNotify (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        lpaId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent LPA.
+        personToNotifyId:
+          type: string
+          format: uuid
+          description: Foreign key to the person to notify.
+        orderPosition:
+          type: integer
+          format: int32
+          description: Order position 1-5 in which this person appears on the LP1H form.
+      required:
+      - lpaId
+      - personToNotifyId
+      - orderPosition
+    LpaPersonToNotifyPatch:
+      type: object
+      description: Partial merge-patch fields for a LpaPersonToNotify (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        lpaId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent LPA.
+        personToNotifyId:
+          type: string
+          format: uuid
+          description: Foreign key to the person to notify.
+        orderPosition:
+          type: integer
+          format: int32
+          description: Order position 1-5 in which this person appears on the LP1H form.
     LpaPreference:
       type: object
       properties:
@@ -5345,6 +6278,69 @@ components:
       - category
       - statement
       description: Non-binding preference statement guiding the attorneys. LP1H s.7 (preferences).
+    LpaPreferenceCreate:
+      type: object
+      description: Writable fields to create or replace a LpaPreference (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        lpaId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent LPA.
+        orderPosition:
+          type: integer
+          format: int32
+          description: Order in which the preference appears in the LP1H s.7 block.
+        category:
+          type: string
+          enum:
+          - residence
+          - contact-with-others
+          - religion-and-belief
+          - food-and-drink
+          - end-of-life-care
+          - daily-routine
+          - medical-treatment
+          - other
+          - ''
+          description: Topical category for the preference; informational only, not statutory.
+        statement:
+          type: string
+          description: The preference statement itself.
+      required:
+      - lpaId
+      - orderPosition
+      - category
+      - statement
+    LpaPreferencePatch:
+      type: object
+      description: Partial merge-patch fields for a LpaPreference (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        lpaId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent LPA.
+        orderPosition:
+          type: integer
+          format: int32
+          description: Order in which the preference appears in the LP1H s.7 block.
+        category:
+          type: string
+          enum:
+          - residence
+          - contact-with-others
+          - religion-and-belief
+          - food-and-drink
+          - end-of-life-care
+          - daily-routine
+          - medical-treatment
+          - other
+          - ''
+          description: Topical category for the preference; informational only, not statutory.
+        statement:
+          type: string
+          description: The preference statement itself.
     LpaRegistrationApplication:
       type: object
       properties:
@@ -5428,6 +6424,139 @@ components:
       - feeRemissionReason
       - submissionChannel
       description: OPG registration application (LP1H Part C). 1:1 with lpa.
+    LpaRegistrationApplicationCreate:
+      type: object
+      description: Writable fields to create or replace a LpaRegistrationApplication (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        lpaId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent LPA (unique, 1:1).
+        applicantRole:
+          type: string
+          enum:
+          - donor
+          - attorney
+          - attorneys-jointly
+          - ''
+          description: 'Who is applying to register: donor, attorney (one), or attorneys-jointly (all).'
+        applicantSignedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp at which the applicant signed Part C.
+        feeAmountPounds:
+          type: number
+          format: double
+          description: Application fee in GBP. Standard £82 (2026); zero when full exemption applies.
+        feeRemission:
+          type: string
+          enum:
+          - none
+          - half
+          - full-exempt
+          - ''
+          description: 'Remission level: none, half (50% off), or full-exempt.'
+        feeRemissionReason:
+          type: string
+          enum:
+          - low-income
+          - universal-credit
+          - income-support
+          - pension-credit-guarantee
+          - housing-benefit
+          - employment-and-support-allowance
+          - jobseekers-allowance
+          - working-tax-credit
+          - other
+          - ''
+          description: Statutory basis for the remission or exemption claim.
+        submittedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp at which the application was submitted to the OPG.
+        submissionChannel:
+          type: string
+          enum:
+          - post
+          - opg-digital
+          - solicitor-portal
+          - ''
+          description: 'Channel: post, opg-digital (Powers of Attorney Act 2023), or solicitor-portal.'
+      required:
+      - lpaId
+      - applicantRole
+      - feeAmountPounds
+      - feeRemission
+      - feeRemissionReason
+      - submissionChannel
+    LpaRegistrationApplicationPatch:
+      type: object
+      description: Partial merge-patch fields for a LpaRegistrationApplication (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        lpaId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent LPA (unique, 1:1).
+        applicantRole:
+          type: string
+          enum:
+          - donor
+          - attorney
+          - attorneys-jointly
+          - ''
+          description: 'Who is applying to register: donor, attorney (one), or attorneys-jointly (all).'
+        applicantSignedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp at which the applicant signed Part C.
+        feeAmountPounds:
+          type: number
+          format: double
+          description: Application fee in GBP. Standard £82 (2026); zero when full exemption applies.
+        feeRemission:
+          type: string
+          enum:
+          - none
+          - half
+          - full-exempt
+          - ''
+          description: 'Remission level: none, half (50% off), or full-exempt.'
+        feeRemissionReason:
+          type: string
+          enum:
+          - low-income
+          - universal-credit
+          - income-support
+          - pension-credit-guarantee
+          - housing-benefit
+          - employment-and-support-allowance
+          - jobseekers-allowance
+          - working-tax-credit
+          - other
+          - ''
+          description: Statutory basis for the remission or exemption claim.
+        submittedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp at which the application was submitted to the OPG.
+        submissionChannel:
+          type: string
+          enum:
+          - post
+          - opg-digital
+          - solicitor-portal
+          - ''
+          description: 'Channel: post, opg-digital (Powers of Attorney Act 2023), or solicitor-portal.'
     LpaReplacementAttorney:
       type: object
       properties:
@@ -5467,6 +6596,53 @@ components:
       - orderPosition
       - replacementTrigger
       description: Join table linking an LPA to its replacement attorneys.
+    LpaReplacementAttorneyCreate:
+      type: object
+      description: Writable fields to create or replace a LpaReplacementAttorney (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        lpaId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent LPA.
+        replacementAttorneyId:
+          type: string
+          format: uuid
+          description: Foreign key to the replacement attorney.
+        orderPosition:
+          type: integer
+          format: int32
+          description: Order position 1-4 in which this replacement appears on the LP1H form.
+        replacementTrigger:
+          type: string
+          description: Free-text description of the conditions under which this replacement steps in.
+            OPG accepts free text but unusual triggers raise R-MCA-INSTR-LAW.
+      required:
+      - lpaId
+      - replacementAttorneyId
+      - orderPosition
+      - replacementTrigger
+    LpaReplacementAttorneyPatch:
+      type: object
+      description: Partial merge-patch fields for a LpaReplacementAttorney (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        lpaId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent LPA.
+        replacementAttorneyId:
+          type: string
+          format: uuid
+          description: Foreign key to the replacement attorney.
+        orderPosition:
+          type: integer
+          format: int32
+          description: Order position 1-4 in which this replacement appears on the LP1H form.
+        replacementTrigger:
+          type: string
+          description: Free-text description of the conditions under which this replacement steps in.
+            OPG accepts free text but unusual triggers raise R-MCA-INSTR-LAW.
     LpaSignature:
       type: object
       properties:
@@ -5555,6 +6731,147 @@ components:
       - witnessIsAttorney
       description: Captured signatures and witness details. Sign-order donor → certificate provider →
         attorneys is enforced by the validity engine (R-MCA-ORDER).
+    LpaSignatureCreate:
+      type: object
+      description: Writable fields to create or replace a LpaSignature (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        lpaId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent LPA.
+        signerRole:
+          type: string
+          enum:
+          - donor
+          - certificate-provider
+          - attorney
+          - replacement-attorney
+          - ''
+          description: 'Role of the signer: donor, certificate-provider, attorney, replacement-attorney.'
+        signerId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: UUID of the signer in the corresponding role table (donor, certificate_provider,
+            attorney, replacement_attorney). Not foreign-keyed because the referent table varies by role.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp at which the signer signed. Used by R-MCA-ORDER to verify statutory sign-order.
+        signatureMethod:
+          type: string
+          enum:
+          - wet-ink
+          - electronic
+          - mark-with-witness
+          - ''
+          description: 'How the signature was captured: wet-ink, electronic (post Powers of Attorney Act
+            2023), or mark-with-witness (donor unable to sign).'
+        signatureData:
+          type:
+          - string
+          - 'null'
+          format: byte
+          description: Raw signature bytes (SVG path, PNG, or PKCS#7 envelope) when signature_method =
+            electronic.
+        witnessName:
+          type: string
+          maxLength: 255
+          description: Name of the witness.
+        witnessAddress:
+          type: string
+          description: Postal address of the witness.
+        witnessSignedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp at which the witness signed.
+        witnessIsAttorney:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the witness is also a named attorney. Must be no (R-MCA-WIT-NOT-ATT).
+      required:
+      - lpaId
+      - signerRole
+      - signatureMethod
+      - witnessName
+      - witnessAddress
+      - witnessIsAttorney
+    LpaSignaturePatch:
+      type: object
+      description: Partial merge-patch fields for a LpaSignature (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        lpaId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent LPA.
+        signerRole:
+          type: string
+          enum:
+          - donor
+          - certificate-provider
+          - attorney
+          - replacement-attorney
+          - ''
+          description: 'Role of the signer: donor, certificate-provider, attorney, replacement-attorney.'
+        signerId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: UUID of the signer in the corresponding role table (donor, certificate_provider,
+            attorney, replacement_attorney). Not foreign-keyed because the referent table varies by role.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp at which the signer signed. Used by R-MCA-ORDER to verify statutory sign-order.
+        signatureMethod:
+          type: string
+          enum:
+          - wet-ink
+          - electronic
+          - mark-with-witness
+          - ''
+          description: 'How the signature was captured: wet-ink, electronic (post Powers of Attorney Act
+            2023), or mark-with-witness (donor unable to sign).'
+        signatureData:
+          type:
+          - string
+          - 'null'
+          format: byte
+          description: Raw signature bytes (SVG path, PNG, or PKCS#7 envelope) when signature_method =
+            electronic.
+        witnessName:
+          type: string
+          maxLength: 255
+          description: Name of the witness.
+        witnessAddress:
+          type: string
+          description: Postal address of the witness.
+        witnessSignedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp at which the witness signed.
+        witnessIsAttorney:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the witness is also a named attorney. Must be no (R-MCA-WIT-NOT-ATT).
     LpaValidity:
       type: object
       properties:
@@ -5678,6 +6995,145 @@ components:
       - description
       - suggestedAction
       description: Non-statutory ambiguity and risk flags surfaced alongside the validity result.
+    LpaValidityAdditionalFlagCreate:
+      type: object
+      description: Writable fields to create or replace a LpaValidityAdditionalFlag (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        lpaValidityId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent validity result.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-CAPACITY-CONCERN-001).
+        category:
+          type: string
+          enum:
+          - donor-capacity-concern
+          - coercion-concern
+          - adrt-conflict
+          - foreign-domicile
+          - solicitor-recommended
+          - replacement-trigger-ambiguous
+          - bilingual-donor
+          - attorney-bankrupt
+          - multiple-lpas-detected
+          - opg-historical-rejection
+          - other
+          - ''
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          description: Human-readable description of what the flag indicates.
+        suggestedAction:
+          type: string
+          description: Suggested next step (e.g. "request a capacity assessment under MCA s.2").
+      required:
+      - lpaValidityId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    LpaValidityAdditionalFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a LpaValidityAdditionalFlag (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        lpaValidityId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent validity result.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-CAPACITY-CONCERN-001).
+        category:
+          type: string
+          enum:
+          - donor-capacity-concern
+          - coercion-concern
+          - adrt-conflict
+          - foreign-domicile
+          - solicitor-recommended
+          - replacement-trigger-ambiguous
+          - bilingual-donor
+          - attorney-bankrupt
+          - multiple-lpas-detected
+          - opg-historical-rejection
+          - other
+          - ''
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          description: Human-readable description of what the flag indicates.
+        suggestedAction:
+          type: string
+          description: Suggested next step (e.g. "request a capacity assessment under MCA s.2").
+    LpaValidityCreate:
+      type: object
+      description: Writable fields to create or replace a LpaValidity (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        lpaId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent LPA (unique, 1:1).
+        validityStatus:
+          type: string
+          enum:
+          - ready-to-register
+          - needs-correction
+          - invalid
+          - ''
+          description: 'Overall status: ready-to-register, needs-correction, or invalid.'
+        completenessScore:
+          type: integer
+          format: int32
+          description: Percent of statutorily required fields populated, 0..100.
+        effectiveDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Earliest date the LPA could be submitted to the OPG after the last fatal rule clears.
+        computedAt:
+          type: string
+          format: date-time
+          description: Timestamp at which the engine last computed this result.
+        engineVersion:
+          type: string
+          maxLength: 20
+          description: Engine version used for the computation (semver). Lets a future result be recomputed
+            deterministically.
+        notes:
+          type: string
+          description: Human-readable engine notes.
+      required:
+      - lpaId
+      - validityStatus
+      - completenessScore
+      - computedAt
+      - engineVersion
+      - notes
     LpaValidityFiredRule:
       type: object
       properties:
@@ -5743,6 +7199,141 @@ components:
       - description
       - suggestedCorrection
       description: Audit trail of every statutory rule that fired during the most recent validity computation.
+    LpaValidityFiredRuleCreate:
+      type: object
+      description: Writable fields to create or replace a LpaValidityFiredRule (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        lpaValidityId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent validity result.
+        ruleId:
+          type: string
+          maxLength: 50
+          description: Stable rule identifier (e.g. R-MCA-S9-AGE, R-MCA-CP-FAM, R-MCA-LST-CHOICE).
+        severity:
+          type: string
+          enum:
+          - fatal
+          - high
+          - medium
+          - informational
+          - ''
+          description: 'Severity: fatal invalidates the LPA; high requires correction before registration;
+            medium and informational do not block.'
+        ruleFamily:
+          type: string
+          enum:
+          - donor
+          - attorney
+          - certificate-provider
+          - signature-order
+          - instruction
+          - registration
+          - ''
+          description: Engine rule family the rule belongs to.
+        sourceCitation:
+          type: string
+          maxLength: 255
+          description: Statute / regulation / OPG note that the rule encodes (e.g. "MCA 2005 s.9(2)(c)").
+        description:
+          type: string
+          description: Human-readable description of why the rule fired.
+        suggestedCorrection:
+          type: string
+          description: Hint to the user about how to fix the underlying field.
+      required:
+      - lpaValidityId
+      - ruleId
+      - severity
+      - ruleFamily
+      - sourceCitation
+      - description
+      - suggestedCorrection
+    LpaValidityFiredRulePatch:
+      type: object
+      description: Partial merge-patch fields for a LpaValidityFiredRule (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        lpaValidityId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent validity result.
+        ruleId:
+          type: string
+          maxLength: 50
+          description: Stable rule identifier (e.g. R-MCA-S9-AGE, R-MCA-CP-FAM, R-MCA-LST-CHOICE).
+        severity:
+          type: string
+          enum:
+          - fatal
+          - high
+          - medium
+          - informational
+          - ''
+          description: 'Severity: fatal invalidates the LPA; high requires correction before registration;
+            medium and informational do not block.'
+        ruleFamily:
+          type: string
+          enum:
+          - donor
+          - attorney
+          - certificate-provider
+          - signature-order
+          - instruction
+          - registration
+          - ''
+          description: Engine rule family the rule belongs to.
+        sourceCitation:
+          type: string
+          maxLength: 255
+          description: Statute / regulation / OPG note that the rule encodes (e.g. "MCA 2005 s.9(2)(c)").
+        description:
+          type: string
+          description: Human-readable description of why the rule fired.
+        suggestedCorrection:
+          type: string
+          description: Hint to the user about how to fix the underlying field.
+    LpaValidityPatch:
+      type: object
+      description: Partial merge-patch fields for a LpaValidity (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        lpaId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent LPA (unique, 1:1).
+        validityStatus:
+          type: string
+          enum:
+          - ready-to-register
+          - needs-correction
+          - invalid
+          - ''
+          description: 'Overall status: ready-to-register, needs-correction, or invalid.'
+        completenessScore:
+          type: integer
+          format: int32
+          description: Percent of statutorily required fields populated, 0..100.
+        effectiveDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Earliest date the LPA could be submitted to the OPG after the last fatal rule clears.
+        computedAt:
+          type: string
+          format: date-time
+          description: Timestamp at which the engine last computed this result.
+        engineVersion:
+          type: string
+          maxLength: 20
+          description: Engine version used for the computation (semver). Lets a future result be recomputed
+            deterministically.
+        notes:
+          type: string
+          description: Human-readable engine notes.
     PersonToNotify:
       type: object
       properties:
@@ -5812,6 +7403,108 @@ components:
       - postcode
       - relationshipToDonor
       description: Person to be notified when the LPA is being registered (LP1H s.6, max 5).
+    PersonToNotifyCreate:
+      type: object
+      description: Writable fields to create or replace a PersonToNotify (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        title:
+          type: string
+          maxLength: 20
+          description: Honorific title.
+        givenName:
+          type: string
+          maxLength: 255
+          description: Given names.
+        familyName:
+          type: string
+          maxLength: 255
+          description: Family name.
+        email:
+          type: string
+          description: Email address.
+        phone:
+          type: string
+          description: Phone number.
+        postalAddressAsFullText:
+          type: string
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type: string
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type: string
+          description: Postal code.
+        relationshipToDonor:
+          type: string
+          enum:
+          - spouse
+          - civil-partner
+          - child
+          - parent
+          - sibling
+          - friend
+          - professional
+          - other
+          - ''
+          description: Stated relationship to the donor.
+      required:
+      - title
+      - givenName
+      - familyName
+      - email
+      - phone
+      - postalAddressAsFullText
+      - countryAsIso31661Alpha2
+      - postcode
+      - relationshipToDonor
+    PersonToNotifyPatch:
+      type: object
+      description: Partial merge-patch fields for a PersonToNotify (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        title:
+          type: string
+          maxLength: 20
+          description: Honorific title.
+        givenName:
+          type: string
+          maxLength: 255
+          description: Given names.
+        familyName:
+          type: string
+          maxLength: 255
+          description: Family name.
+        email:
+          type: string
+          description: Email address.
+        phone:
+          type: string
+          description: Phone number.
+        postalAddressAsFullText:
+          type: string
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type: string
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type: string
+          description: Postal code.
+        relationshipToDonor:
+          type: string
+          enum:
+          - spouse
+          - civil-partner
+          - child
+          - parent
+          - sibling
+          - friend
+          - professional
+          - other
+          - ''
+          description: Stated relationship to the donor.
     Problem:
       type: object
       description: RFC 9457 problem details
@@ -5933,3 +7626,147 @@ components:
       - capacityDeclared
       description: 'Replacement attorney: steps in if a primary attorney cannot act. Same MCA 2005 s.10
         eligibility rules apply.'
+    ReplacementAttorneyCreate:
+      type: object
+      description: Writable fields to create or replace a ReplacementAttorney (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        title:
+          type: string
+          maxLength: 20
+          description: Honorific title.
+        givenName:
+          type: string
+          maxLength: 255
+          description: Given names.
+        familyName:
+          type: string
+          maxLength: 255
+          description: Family name.
+        birthDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of birth. Used to verify age ≥ 18.
+        email:
+          type: string
+          description: Email address.
+        phone:
+          type: string
+          description: Phone number.
+        postalAddressAsFullText:
+          type: string
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type: string
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type: string
+          description: Postal code.
+        relationshipToDonor:
+          type: string
+          enum:
+          - spouse
+          - civil-partner
+          - child
+          - parent
+          - sibling
+          - friend
+          - professional
+          - other
+          - ''
+          description: Stated relationship to the donor.
+        isBankrupt:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the replacement attorney is currently bankrupt.
+        capacityDeclared:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the replacement attorney has declared capacity to act.
+      required:
+      - title
+      - givenName
+      - familyName
+      - email
+      - phone
+      - postalAddressAsFullText
+      - countryAsIso31661Alpha2
+      - postcode
+      - relationshipToDonor
+      - isBankrupt
+      - capacityDeclared
+    ReplacementAttorneyPatch:
+      type: object
+      description: Partial merge-patch fields for a ReplacementAttorney (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        title:
+          type: string
+          maxLength: 20
+          description: Honorific title.
+        givenName:
+          type: string
+          maxLength: 255
+          description: Given names.
+        familyName:
+          type: string
+          maxLength: 255
+          description: Family name.
+        birthDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of birth. Used to verify age ≥ 18.
+        email:
+          type: string
+          description: Email address.
+        phone:
+          type: string
+          description: Phone number.
+        postalAddressAsFullText:
+          type: string
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type: string
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type: string
+          description: Postal code.
+        relationshipToDonor:
+          type: string
+          enum:
+          - spouse
+          - civil-partner
+          - child
+          - parent
+          - sibling
+          - friend
+          - professional
+          - other
+          - ''
+          description: Stated relationship to the donor.
+        isBankrupt:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the replacement attorney is currently bankrupt.
+        capacityDeclared:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the replacement attorney has declared capacity to act.

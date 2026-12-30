@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Manager"
+              $ref: "#/components/schemas/ManagerCreate"
       responses:
         "200":
           description: The newly created Manager
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Manager"
+              $ref: "#/components/schemas/ManagerPatch"
       responses:
         "200":
           description: The updated Manager
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Manager"
+              $ref: "#/components/schemas/ManagerCreate"
       responses:
         "200":
           description: The updated Manager
@@ -353,3 +353,86 @@ components:
         - job_title
         - department
       description: Approver (line manager, budget holder or finance contact) who reviews the expense claim.
+    ManagerCreate:
+      type: object
+      description: Writable fields to create or replace a Manager (server-managed id, created_at, and updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type: [string, 'null']
+          description: Email.
+        phone:
+          type: [string, 'null']
+          description: Phone.
+        postal_address_as_full_text:
+          type: [string, 'null']
+          description: Postal address as full text.
+        country_as_iso_3166_1_alpha_2:
+          type: [string, 'null']
+          maxLength: 2
+          description: Country as iso 3166 1 alpha 2.
+        postcode:
+          type: [string, 'null']
+          description: Postcode.
+        role:
+          type: string
+          enum:
+            - line-manager
+            - budget-holder
+            - finance
+            - senior-manager
+            - other
+            - ""
+          description: "Role. One of: line-manager, budget-holder, finance, senior-manager, other."
+        job_title:
+          type: string
+          description: Job title.
+        department:
+          type: string
+          description: Department.
+      required:
+        - name
+        - role
+        - job_title
+        - department
+    ManagerPatch:
+      type: object
+      description: Partial merge-patch fields for a Manager (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type: [string, 'null']
+          description: Email.
+        phone:
+          type: [string, 'null']
+          description: Phone.
+        postal_address_as_full_text:
+          type: [string, 'null']
+          description: Postal address as full text.
+        country_as_iso_3166_1_alpha_2:
+          type: [string, 'null']
+          maxLength: 2
+          description: Country as iso 3166 1 alpha 2.
+        postcode:
+          type: [string, 'null']
+          description: Postcode.
+        role:
+          type: string
+          enum:
+            - line-manager
+            - budget-holder
+            - finance
+            - senior-manager
+            - other
+            - ""
+          description: "Role. One of: line-manager, budget-holder, finance, senior-manager, other."
+        job_title:
+          type: string
+          description: Job title.
+        department:
+          type: string
+          description: Department.

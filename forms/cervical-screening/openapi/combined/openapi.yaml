@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CervicalScreeningGradeFlag'
+              $ref: '#/components/schemas/CervicalScreeningGradeFlagCreate'
       responses:
         '200':
           description: The newly created CervicalScreeningGradeFlag
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CervicalScreeningGradeFlag'
+              $ref: '#/components/schemas/CervicalScreeningGradeFlagPatch'
       responses:
         '200':
           description: The updated CervicalScreeningGradeFlag
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CervicalScreeningGradeFlag'
+              $ref: '#/components/schemas/CervicalScreeningGradeFlagCreate'
       responses:
         '200':
           description: The updated CervicalScreeningGradeFlag
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CervicalScreeningGradeRule'
+              $ref: '#/components/schemas/CervicalScreeningGradeRuleCreate'
       responses:
         '200':
           description: The newly created CervicalScreeningGradeRule
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CervicalScreeningGradeRule'
+              $ref: '#/components/schemas/CervicalScreeningGradeRulePatch'
       responses:
         '200':
           description: The updated CervicalScreeningGradeRule
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CervicalScreeningGradeRule'
+              $ref: '#/components/schemas/CervicalScreeningGradeRuleCreate'
       responses:
         '200':
           description: The updated CervicalScreeningGradeRule
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CervicalScreeningGrade'
+              $ref: '#/components/schemas/CervicalScreeningGradeCreate'
       responses:
         '200':
           description: The newly created CervicalScreeningGrade
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CervicalScreeningGrade'
+              $ref: '#/components/schemas/CervicalScreeningGradePatch'
       responses:
         '200':
           description: The updated CervicalScreeningGrade
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CervicalScreeningGrade'
+              $ref: '#/components/schemas/CervicalScreeningGradeCreate'
       responses:
         '200':
           description: The updated CervicalScreeningGrade
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CervicalScreening'
+              $ref: '#/components/schemas/CervicalScreeningCreate'
       responses:
         '200':
           description: The newly created CervicalScreening
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CervicalScreening'
+              $ref: '#/components/schemas/CervicalScreeningPatch'
       responses:
         '200':
           description: The updated CervicalScreening
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CervicalScreening'
+              $ref: '#/components/schemas/CervicalScreeningCreate'
       responses:
         '200':
           description: The updated CervicalScreening
@@ -1113,7 +1113,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -1197,7 +1197,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -1244,7 +1244,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -1755,6 +1755,166 @@ components:
         context, patient identification, eligibility, consent, symptoms, sample adequacy, the primary
         hrHPV result, and reflex cytology. Result classification, fired rules, and flags live in child
         tables.'
+    CervicalScreeningCreate:
+      type: object
+      description: Writable fields to create or replace a CervicalScreening (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient this screening documents (restrict delete).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the sample-taker clinician (restrict delete); optional.
+        careSetting:
+          type: string
+          enum:
+          - general-practice
+          - sexual-health
+          - other
+          - ''
+          description: 'Care setting where the sample was taken: general-practice, sexual-health, or other.'
+        sampleTakerRole:
+          type: string
+          enum:
+          - practice-nurse
+          - gp
+          - smear-taker
+          - other
+          - ''
+          description: 'Role of the person taking the sample: practice-nurse, gp, smear-taker, or other.'
+        sampleTakenAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the screening sample was taken.
+        patientIdentifier:
+          type: string
+          maxLength: 100
+          description: Local patient or encounter identifier as recorded on the record.
+        age:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Patient age in years; drives eligibility (25-64) and the recall interval.
+        recallInterval:
+          type: string
+          enum:
+          - three-yearly
+          - five-yearly
+          - not-applicable
+          - ''
+          description: 'Age-appropriate routine recall interval: three-yearly (25-49), five-yearly (50-64),
+            or not-applicable.'
+        screenDueDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the screen was due.
+        lastScreenDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of the most recent previous screening, when known.
+        overdue:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the screening is overdue (yes/no); drives the patient-overdue flag.
+        previouslyCeased:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the person has been formally ceased from screening (yes/no); yes classifies
+            as cease-not-eligible.
+        consentGiven:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether informed consent to sample and process was given (yes/no); anything other
+            than yes raises the missing-consent flag.
+        symptomatic:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient reports symptoms (abnormal bleeding, discharge, pain) (yes/no);
+            yes raises the symptomatic-refer-regardless flag.
+        symptomDetail:
+          type: string
+          description: Free-text description of reported symptoms.
+        sampleAdequacy:
+          type: string
+          enum:
+          - adequate
+          - inadequate
+          - ''
+          description: 'Cytological sample adequacy: adequate or inadequate; an inadequate sample is never
+            HPV-classified and is repeated.'
+        inadequateReason:
+          type: string
+          enum:
+          - insufficient-cells
+          - obscuring-blood
+          - inflammation
+          - labelling
+          - other
+          - ''
+          description: 'Reason a sample was inadequate: insufficient-cells, obscuring-blood, inflammation,
+            labelling, or other.'
+        hpvResult:
+          type: string
+          enum:
+          - negative
+          - positive
+          - not-tested
+          - ''
+          description: 'Primary high-risk HPV (hrHPV) result: negative, positive, or not-tested.'
+        cytologyGrade:
+          type: string
+          enum:
+          - negative
+          - borderline
+          - low-grade
+          - high-grade
+          - not-performed
+          - ''
+          description: 'Reflex cytology dyskaryosis grade (recorded only when hpv_result is positive):
+            negative, borderline, low-grade, high-grade, or not-performed.'
+        clinicalContext:
+          type: string
+          description: Optional free-text clinical context shown in the summary.
+      required:
+      - patientId
+      - careSetting
+      - sampleTakerRole
+      - patientIdentifier
+      - recallInterval
+      - overdue
+      - previouslyCeased
+      - consentGiven
+      - symptomatic
+      - symptomDetail
+      - sampleAdequacy
+      - inadequateReason
+      - hpvResult
+      - cytologyGrade
+      - clinicalContext
     CervicalScreeningGrade:
       type: object
       properties:
@@ -1826,6 +1986,63 @@ components:
       - gradedAt
       description: 'Computed result classification for a cervical-screening record: result class, recommended
         management action, and completeness status.'
+    CervicalScreeningGradeCreate:
+      type: object
+      description: Writable fields to create or replace a CervicalScreeningGrade (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        cervicalScreeningId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent cervical-screening record (unique, 1:1).
+        resultClass:
+          type: string
+          enum:
+          - inadequate
+          - hpv-negative
+          - hpv-positive-cytology-normal
+          - hpv-positive-cytology-abnormal-low
+          - hpv-positive-cytology-abnormal-high
+          - hpv-positive-cytology-pending
+          - cease-not-eligible
+          - pending
+          - ''
+          description: 'Result classification: inadequate, hpv-negative, hpv-positive-cytology-normal,
+            hpv-positive-cytology-abnormal-low, hpv-positive-cytology-abnormal-high, hpv-positive-cytology-pending,
+            cease-not-eligible, or pending.'
+        managementAction:
+          type: string
+          enum:
+          - routine-recall
+          - early-repeat-12-months
+          - colposcopy-referral
+          - urgent-colposcopy-referral
+          - repeat-sample-3-months
+          - cease-screening
+          - awaiting-cytology
+          - awaiting-result
+          - ''
+          description: 'Recommended management action: routine-recall, early-repeat-12-months, colposcopy-referral,
+            urgent-colposcopy-referral, repeat-sample-3-months, cease-screening, awaiting-cytology, or
+            awaiting-result.'
+        status:
+          type: string
+          enum:
+          - complete
+          - incomplete
+          - ''
+          description: 'Completeness status: complete when eligibility, consent, adequacy, and the required
+            result fields for the reached branch are all present; otherwise incomplete.'
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.
+      required:
+      - cervicalScreeningId
+      - resultClass
+      - managementAction
+      - status
+      - gradedAt
     CervicalScreeningGradeFlag:
       type: object
       properties:
@@ -1893,6 +2110,156 @@ components:
       - suggestedAction
       description: Safety flags that fire independently of the result class, with priority and a suggested
         action for the sample-taker or screening service.
+    CervicalScreeningGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a CervicalScreeningGradeFlag (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        cervicalScreeningGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-URGENT-COLPOSCOPY-001).
+        category:
+          type: string
+          enum:
+          - urgent-colposcopy
+          - symptomatic-refer-regardless
+          - missing-consent
+          - inadequate-sample
+          - patient-overdue
+          - age-outside-range
+          - incomplete
+          - cytology-outstanding
+          - other
+          - ''
+          description: 'Flag category: urgent-colposcopy, symptomatic-refer-regardless, missing-consent,
+            inadequate-sample, patient-overdue, age-outside-range, incomplete, cytology-outstanding, or
+            other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical or service action (e.g. "refer urgently for colposcopy", "record
+            informed consent").
+      required:
+      - cervicalScreeningGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    CervicalScreeningGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a CervicalScreeningGradeFlag (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        cervicalScreeningGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-URGENT-COLPOSCOPY-001).
+        category:
+          type: string
+          enum:
+          - urgent-colposcopy
+          - symptomatic-refer-regardless
+          - missing-consent
+          - inadequate-sample
+          - patient-overdue
+          - age-outside-range
+          - incomplete
+          - cytology-outstanding
+          - other
+          - ''
+          description: 'Flag category: urgent-colposcopy, symptomatic-refer-regardless, missing-consent,
+            inadequate-sample, patient-overdue, age-outside-range, incomplete, cytology-outstanding, or
+            other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical or service action (e.g. "refer urgently for colposcopy", "record
+            informed consent").
+    CervicalScreeningGradePatch:
+      type: object
+      description: Partial merge-patch fields for a CervicalScreeningGrade (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        cervicalScreeningId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent cervical-screening record (unique, 1:1).
+        resultClass:
+          type: string
+          enum:
+          - inadequate
+          - hpv-negative
+          - hpv-positive-cytology-normal
+          - hpv-positive-cytology-abnormal-low
+          - hpv-positive-cytology-abnormal-high
+          - hpv-positive-cytology-pending
+          - cease-not-eligible
+          - pending
+          - ''
+          description: 'Result classification: inadequate, hpv-negative, hpv-positive-cytology-normal,
+            hpv-positive-cytology-abnormal-low, hpv-positive-cytology-abnormal-high, hpv-positive-cytology-pending,
+            cease-not-eligible, or pending.'
+        managementAction:
+          type: string
+          enum:
+          - routine-recall
+          - early-repeat-12-months
+          - colposcopy-referral
+          - urgent-colposcopy-referral
+          - repeat-sample-3-months
+          - cease-screening
+          - awaiting-cytology
+          - awaiting-result
+          - ''
+          description: 'Recommended management action: routine-recall, early-repeat-12-months, colposcopy-referral,
+            urgent-colposcopy-referral, repeat-sample-3-months, cease-screening, awaiting-cytology, or
+            awaiting-result.'
+        status:
+          type: string
+          enum:
+          - complete
+          - incomplete
+          - ''
+          description: 'Completeness status: complete when eligibility, consent, adequacy, and the required
+            result fields for the reached branch are all present; otherwise incomplete.'
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.
     CervicalScreeningGradeRule:
       type: object
       properties:
@@ -1944,6 +2311,218 @@ components:
       - description
       description: 'Audit trail of every classification rule that fired during grading: pathway stage,
         category, and description.'
+    CervicalScreeningGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a CervicalScreeningGradeRule (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        cervicalScreeningGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-ELIGIBILITY-CEASE-01).
+        stage:
+          type: string
+          enum:
+          - eligibility
+          - adequacy
+          - hpv
+          - cytology
+          - completeness
+          - ''
+          description: 'Pathway stage the rule concerns: eligibility, adequacy, hpv, cytology, or completeness.'
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. gate, classification, conditional-requirement).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - cervicalScreeningGradeId
+      - ruleId
+      - stage
+      - category
+      - description
+    CervicalScreeningGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a CervicalScreeningGradeRule (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        cervicalScreeningGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-ELIGIBILITY-CEASE-01).
+        stage:
+          type: string
+          enum:
+          - eligibility
+          - adequacy
+          - hpv
+          - cytology
+          - completeness
+          - ''
+          description: 'Pathway stage the rule concerns: eligibility, adequacy, hpv, cytology, or completeness.'
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. gate, classification, conditional-requirement).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    CervicalScreeningPatch:
+      type: object
+      description: Partial merge-patch fields for a CervicalScreening (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient this screening documents (restrict delete).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the sample-taker clinician (restrict delete); optional.
+        careSetting:
+          type: string
+          enum:
+          - general-practice
+          - sexual-health
+          - other
+          - ''
+          description: 'Care setting where the sample was taken: general-practice, sexual-health, or other.'
+        sampleTakerRole:
+          type: string
+          enum:
+          - practice-nurse
+          - gp
+          - smear-taker
+          - other
+          - ''
+          description: 'Role of the person taking the sample: practice-nurse, gp, smear-taker, or other.'
+        sampleTakenAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the screening sample was taken.
+        patientIdentifier:
+          type: string
+          maxLength: 100
+          description: Local patient or encounter identifier as recorded on the record.
+        age:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Patient age in years; drives eligibility (25-64) and the recall interval.
+        recallInterval:
+          type: string
+          enum:
+          - three-yearly
+          - five-yearly
+          - not-applicable
+          - ''
+          description: 'Age-appropriate routine recall interval: three-yearly (25-49), five-yearly (50-64),
+            or not-applicable.'
+        screenDueDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the screen was due.
+        lastScreenDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of the most recent previous screening, when known.
+        overdue:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the screening is overdue (yes/no); drives the patient-overdue flag.
+        previouslyCeased:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the person has been formally ceased from screening (yes/no); yes classifies
+            as cease-not-eligible.
+        consentGiven:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether informed consent to sample and process was given (yes/no); anything other
+            than yes raises the missing-consent flag.
+        symptomatic:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient reports symptoms (abnormal bleeding, discharge, pain) (yes/no);
+            yes raises the symptomatic-refer-regardless flag.
+        symptomDetail:
+          type: string
+          description: Free-text description of reported symptoms.
+        sampleAdequacy:
+          type: string
+          enum:
+          - adequate
+          - inadequate
+          - ''
+          description: 'Cytological sample adequacy: adequate or inadequate; an inadequate sample is never
+            HPV-classified and is repeated.'
+        inadequateReason:
+          type: string
+          enum:
+          - insufficient-cells
+          - obscuring-blood
+          - inflammation
+          - labelling
+          - other
+          - ''
+          description: 'Reason a sample was inadequate: insufficient-cells, obscuring-blood, inflammation,
+            labelling, or other.'
+        hpvResult:
+          type: string
+          enum:
+          - negative
+          - positive
+          - not-tested
+          - ''
+          description: 'Primary high-risk HPV (hrHPV) result: negative, positive, or not-tested.'
+        cytologyGrade:
+          type: string
+          enum:
+          - negative
+          - borderline
+          - low-grade
+          - high-grade
+          - not-performed
+          - ''
+          description: 'Reflex cytology dyskaryosis grade (recorded only when hpv_result is positive):
+            negative, borderline, low-grade, high-grade, or not-performed.'
+        clinicalContext:
+          type: string
+          description: Optional free-text clinical context shown in the summary.
     Clinician:
       type: object
       properties:
@@ -2019,6 +2598,123 @@ components:
       - registrationNumber
       description: Clinician identifying information for the sample-taker who performed the cervical screening
         sample.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Sample-taker full name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - practice-nurse
+          - gp
+          - smear-taker
+          - other
+          - ''
+          description: 'Sample-taker role: practice-nurse, gp, smear-taker, or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Sample-taker full name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - practice-nurse
+          - gp
+          - smear-taker
+          - other
+          - ''
+          description: 'Sample-taker role: practice-nurse, gp, smear-taker, or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
     Patient:
       type: object
       properties:
@@ -2118,6 +2814,173 @@ components:
       - sex
       - allergiesSummary
       description: Patient demographic information used by the cervical-screening record.
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
+      required:
+      - name
+      - birthDate
+      - sex
+      - allergiesSummary
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
     Problem:
       type: object
       description: RFC 9457 problem details

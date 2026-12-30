@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/HospitalDailyMonitoringChecklist"
+              $ref: "#/components/schemas/HospitalDailyMonitoringChecklistCreate"
       responses:
         "200":
           description: The newly created HospitalDailyMonitoringChecklist
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/HospitalDailyMonitoringChecklist"
+              $ref: "#/components/schemas/HospitalDailyMonitoringChecklistPatch"
       responses:
         "200":
           description: The updated HospitalDailyMonitoringChecklist
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/HospitalDailyMonitoringChecklist"
+              $ref: "#/components/schemas/HospitalDailyMonitoringChecklistCreate"
       responses:
         "200":
           description: The updated HospitalDailyMonitoringChecklist
@@ -357,3 +357,91 @@ components:
         - action_plan
         - status
       description: "One daily-monitoring inspection round at one hospital site: who inspected, when, and the sign-off notes."
+    HospitalDailyMonitoringChecklistCreate:
+      type: object
+      description: Writable fields to create or replace a HospitalDailyMonitoringChecklist (server-managed id, created_at, and updated_at omitted).
+      properties:
+        hospital_name:
+          type: string
+          maxLength: 255
+          description: Name of the hospital or facility being inspected.
+        department_or_site:
+          type: string
+          maxLength: 255
+          description: Specific department, ward, or site visited during this round, if narrower than the whole hospital.
+        inspection_date:
+          type: [string, 'null']
+          format: date
+          description: Date the inspection round was carried out.
+        inspecting_officer_name:
+          type: string
+          maxLength: 255
+          description: Name of the inspecting officer (e.g. RMO, Medical Superintendent, hospital administrator).
+        inspecting_officer_designation:
+          type: string
+          maxLength: 255
+          description: Designation / job title of the inspecting officer.
+        overall_notes:
+          type: string
+          description: Free-text overall notes recorded at sign-off.
+        action_plan:
+          type: string
+          description: Free-text action plan recorded at sign-off, addressing needs-attention checkpoints.
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+          description: "Submission status: draft or submitted."
+        signed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp the inspecting officer signed off this round.
+      required:
+        - hospital_name
+        - department_or_site
+        - inspecting_officer_name
+        - inspecting_officer_designation
+        - overall_notes
+        - action_plan
+        - status
+    HospitalDailyMonitoringChecklistPatch:
+      type: object
+      description: Partial merge-patch fields for a HospitalDailyMonitoringChecklist (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        hospital_name:
+          type: string
+          maxLength: 255
+          description: Name of the hospital or facility being inspected.
+        department_or_site:
+          type: string
+          maxLength: 255
+          description: Specific department, ward, or site visited during this round, if narrower than the whole hospital.
+        inspection_date:
+          type: [string, 'null']
+          format: date
+          description: Date the inspection round was carried out.
+        inspecting_officer_name:
+          type: string
+          maxLength: 255
+          description: Name of the inspecting officer (e.g. RMO, Medical Superintendent, hospital administrator).
+        inspecting_officer_designation:
+          type: string
+          maxLength: 255
+          description: Designation / job title of the inspecting officer.
+        overall_notes:
+          type: string
+          description: Free-text overall notes recorded at sign-off.
+        action_plan:
+          type: string
+          description: Free-text action plan recorded at sign-off, addressing needs-attention checkpoints.
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+          description: "Submission status: draft or submitted."
+        signed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp the inspecting officer signed off this round.

@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/SmokingAlcohol"
+              $ref: "#/components/schemas/SmokingAlcoholCreate"
       responses:
         "200":
           description: The newly created SmokingAlcohol
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/SmokingAlcohol"
+              $ref: "#/components/schemas/SmokingAlcoholPatch"
       responses:
         "200":
           description: The updated SmokingAlcohol
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/SmokingAlcohol"
+              $ref: "#/components/schemas/SmokingAlcoholCreate"
       responses:
         "200":
           description: The updated SmokingAlcohol
@@ -353,3 +353,87 @@ components:
         - smoking_status
         - alcohol_frequency
       description: Tobacco and alcohol consumption data.
+    SmokingAlcoholCreate:
+      type: object
+      description: Writable fields to create or replace a SmokingAlcohol (server-managed id, created_at, and updated_at omitted).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        smoking_status:
+          type: string
+          enum:
+            - nonSmoker
+            - exSmoker
+            - lightSmoker
+            - moderateSmoker
+            - heavySmoker
+            - ""
+          description: "Smoking status: nonSmoker, exSmoker, lightSmoker, moderateSmoker, heavySmoker, or empty."
+        cigarettes_per_day:
+          type: [integer, 'null']
+          format: int32
+          description: Number of cigarettes smoked per day (current smokers only).
+        years_since_quit:
+          type: [integer, 'null']
+          format: int32
+          description: Years since quitting smoking (ex-smokers only).
+        alcohol_units_per_week:
+          type: [number, 'null']
+          format: double
+          description: Alcohol consumption in UK units per week.
+        alcohol_frequency:
+          type: string
+          enum:
+            - never
+            - monthly
+            - twoToFourPerMonth
+            - twoToThreePerWeek
+            - fourOrMorePerWeek
+            - ""
+          description: Frequency of alcohol consumption.
+      required:
+        - assessment_id
+        - smoking_status
+        - alcohol_frequency
+    SmokingAlcoholPatch:
+      type: object
+      description: Partial merge-patch fields for a SmokingAlcohol (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        smoking_status:
+          type: string
+          enum:
+            - nonSmoker
+            - exSmoker
+            - lightSmoker
+            - moderateSmoker
+            - heavySmoker
+            - ""
+          description: "Smoking status: nonSmoker, exSmoker, lightSmoker, moderateSmoker, heavySmoker, or empty."
+        cigarettes_per_day:
+          type: [integer, 'null']
+          format: int32
+          description: Number of cigarettes smoked per day (current smokers only).
+        years_since_quit:
+          type: [integer, 'null']
+          format: int32
+          description: Years since quitting smoking (ex-smokers only).
+        alcohol_units_per_week:
+          type: [number, 'null']
+          format: double
+          description: Alcohol consumption in UK units per week.
+        alcohol_frequency:
+          type: string
+          enum:
+            - never
+            - monthly
+            - twoToFourPerMonth
+            - twoToThreePerWeek
+            - fourOrMorePerWeek
+            - ""
+          description: Frequency of alcohol consumption.

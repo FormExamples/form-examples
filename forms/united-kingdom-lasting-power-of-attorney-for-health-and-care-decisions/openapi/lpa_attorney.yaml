@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/LpaAttorney"
+              $ref: "#/components/schemas/LpaAttorneyCreate"
       responses:
         "200":
           description: The newly created LpaAttorney
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/LpaAttorney"
+              $ref: "#/components/schemas/LpaAttorneyPatch"
       responses:
         "200":
           description: The updated LpaAttorney
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/LpaAttorney"
+              $ref: "#/components/schemas/LpaAttorneyCreate"
       responses:
         "200":
           description: The updated LpaAttorney
@@ -329,3 +329,39 @@ components:
         - attorney_id
         - order_position
       description: Join table linking an LPA to its 1-4 named attorneys, with their order on the form.
+    LpaAttorneyCreate:
+      type: object
+      description: Writable fields to create or replace a LpaAttorney (server-managed id, created_at, and updated_at omitted).
+      properties:
+        lpa_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent LPA.
+        attorney_id:
+          type: string
+          format: uuid
+          description: Foreign key to the attorney.
+        order_position:
+          type: integer
+          format: int32
+          description: Order position 1-4 in which this attorney appears on the LP1H form.
+      required:
+        - lpa_id
+        - attorney_id
+        - order_position
+    LpaAttorneyPatch:
+      type: object
+      description: Partial merge-patch fields for a LpaAttorney (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        lpa_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent LPA.
+        attorney_id:
+          type: string
+          format: uuid
+          description: Foreign key to the attorney.
+        order_position:
+          type: integer
+          format: int32
+          description: Order position 1-4 in which this attorney appears on the LP1H form.

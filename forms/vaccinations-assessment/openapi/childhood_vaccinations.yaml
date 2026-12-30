@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ChildhoodVaccinations"
+              $ref: "#/components/schemas/ChildhoodVaccinationsCreate"
       responses:
         "200":
           description: The newly created ChildhoodVaccinations
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ChildhoodVaccinations"
+              $ref: "#/components/schemas/ChildhoodVaccinationsPatch"
       responses:
         "200":
           description: The updated ChildhoodVaccinations
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ChildhoodVaccinations"
+              $ref: "#/components/schemas/ChildhoodVaccinationsCreate"
       responses:
         "200":
           description: The updated ChildhoodVaccinations
@@ -347,3 +347,77 @@ components:
         - updated_at
         - assessment_id
       description: Childhood vaccination status (0=Not Given, 1=Partial, 2=Complete). One-to-one child of assessment.
+    ChildhoodVaccinationsCreate:
+      type: object
+      description: Writable fields to create or replace a ChildhoodVaccinations (server-managed id, created_at, and updated_at omitted).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        dtap_ipv_hib_hepb:
+          type: [integer, 'null']
+          format: int32
+          description: Dtap ipv hib hepb.
+        pneumococcal:
+          type: [integer, 'null']
+          format: int32
+          description: Pneumococcal.
+        rotavirus:
+          type: [integer, 'null']
+          format: int32
+          description: Rotavirus.
+        meningitis_b:
+          type: [integer, 'null']
+          format: int32
+          description: Meningitis b.
+        mmr:
+          type: [integer, 'null']
+          format: int32
+          description: Mmr.
+        hib_menc:
+          type: [integer, 'null']
+          format: int32
+          description: Hib menc.
+        preschool_booster:
+          type: [integer, 'null']
+          format: int32
+          description: Preschool booster.
+      required:
+        - assessment_id
+    ChildhoodVaccinationsPatch:
+      type: object
+      description: Partial merge-patch fields for a ChildhoodVaccinations (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        dtap_ipv_hib_hepb:
+          type: [integer, 'null']
+          format: int32
+          description: Dtap ipv hib hepb.
+        pneumococcal:
+          type: [integer, 'null']
+          format: int32
+          description: Pneumococcal.
+        rotavirus:
+          type: [integer, 'null']
+          format: int32
+          description: Rotavirus.
+        meningitis_b:
+          type: [integer, 'null']
+          format: int32
+          description: Meningitis b.
+        mmr:
+          type: [integer, 'null']
+          format: int32
+          description: Mmr.
+        hib_menc:
+          type: [integer, 'null']
+          format: int32
+          description: Hib menc.
+        preschool_booster:
+          type: [integer, 'null']
+          format: int32
+          description: Preschool booster.

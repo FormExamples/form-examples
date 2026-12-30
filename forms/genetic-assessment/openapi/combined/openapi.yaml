@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AssessmentCancerHistory'
+              $ref: '#/components/schemas/AssessmentCancerHistoryCreate'
       responses:
         '200':
           description: The newly created AssessmentCancerHistory
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AssessmentCancerHistory'
+              $ref: '#/components/schemas/AssessmentCancerHistoryPatch'
       responses:
         '200':
           description: The updated AssessmentCancerHistory
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AssessmentCancerHistory'
+              $ref: '#/components/schemas/AssessmentCancerHistoryCreate'
       responses:
         '200':
           description: The updated AssessmentCancerHistory
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AssessmentCancerHistoryItem'
+              $ref: '#/components/schemas/AssessmentCancerHistoryItemCreate'
       responses:
         '200':
           description: The newly created AssessmentCancerHistoryItem
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AssessmentCancerHistoryItem'
+              $ref: '#/components/schemas/AssessmentCancerHistoryItemPatch'
       responses:
         '200':
           description: The updated AssessmentCancerHistoryItem
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AssessmentCancerHistoryItem'
+              $ref: '#/components/schemas/AssessmentCancerHistoryItemCreate'
       responses:
         '200':
           description: The updated AssessmentCancerHistoryItem
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AssessmentFamilyPedigreeMember'
+              $ref: '#/components/schemas/AssessmentFamilyPedigreeMemberCreate'
       responses:
         '200':
           description: The newly created AssessmentFamilyPedigreeMember
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AssessmentFamilyPedigreeMember'
+              $ref: '#/components/schemas/AssessmentFamilyPedigreeMemberPatch'
       responses:
         '200':
           description: The updated AssessmentFamilyPedigreeMember
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AssessmentFamilyPedigreeMember'
+              $ref: '#/components/schemas/AssessmentFamilyPedigreeMemberCreate'
       responses:
         '200':
           description: The updated AssessmentFamilyPedigreeMember
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AssessmentFamilyPedigree'
+              $ref: '#/components/schemas/AssessmentFamilyPedigreeCreate'
       responses:
         '200':
           description: The newly created AssessmentFamilyPedigree
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AssessmentFamilyPedigree'
+              $ref: '#/components/schemas/AssessmentFamilyPedigreePatch'
       responses:
         '200':
           description: The updated AssessmentFamilyPedigree
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AssessmentFamilyPedigree'
+              $ref: '#/components/schemas/AssessmentFamilyPedigreeCreate'
       responses:
         '200':
           description: The updated AssessmentFamilyPedigree
@@ -1113,7 +1113,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Assessment'
+              $ref: '#/components/schemas/AssessmentCreate'
       responses:
         '200':
           description: The newly created Assessment
@@ -1197,7 +1197,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Assessment'
+              $ref: '#/components/schemas/AssessmentPatch'
       responses:
         '200':
           description: The updated Assessment
@@ -1244,7 +1244,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Assessment'
+              $ref: '#/components/schemas/AssessmentCreate'
       responses:
         '200':
           description: The updated Assessment
@@ -1371,7 +1371,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -1455,7 +1455,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -1502,7 +1502,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -1629,7 +1629,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Grade'
+              $ref: '#/components/schemas/GradeCreate'
       responses:
         '200':
           description: The newly created Grade
@@ -1713,7 +1713,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Grade'
+              $ref: '#/components/schemas/GradePatch'
       responses:
         '200':
           description: The updated Grade
@@ -1760,7 +1760,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Grade'
+              $ref: '#/components/schemas/GradeCreate'
       responses:
         '200':
           description: The updated Grade
@@ -1887,7 +1887,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GradingAdditionalFlag'
+              $ref: '#/components/schemas/GradingAdditionalFlagCreate'
       responses:
         '200':
           description: The newly created GradingAdditionalFlag
@@ -1971,7 +1971,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GradingAdditionalFlag'
+              $ref: '#/components/schemas/GradingAdditionalFlagPatch'
       responses:
         '200':
           description: The updated GradingAdditionalFlag
@@ -2018,7 +2018,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GradingAdditionalFlag'
+              $ref: '#/components/schemas/GradingAdditionalFlagCreate'
       responses:
         '200':
           description: The updated GradingAdditionalFlag
@@ -2145,7 +2145,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GradingFiredRule'
+              $ref: '#/components/schemas/GradingFiredRuleCreate'
       responses:
         '200':
           description: The newly created GradingFiredRule
@@ -2229,7 +2229,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GradingFiredRule'
+              $ref: '#/components/schemas/GradingFiredRulePatch'
       responses:
         '200':
           description: The updated GradingFiredRule
@@ -2276,7 +2276,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GradingFiredRule'
+              $ref: '#/components/schemas/GradingFiredRuleCreate'
       responses:
         '200':
           description: The updated GradingFiredRule
@@ -2416,7 +2416,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -2500,7 +2500,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -2547,7 +2547,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -2734,6 +2734,82 @@ components:
       - cancerSyndromeDetails
       description: 'Cancer history section: family cancer patterns, early onset, bilateral cancers, and
         known syndromes. One-to-one child of assessment.'
+    AssessmentCancerHistoryCreate:
+      type: object
+      description: Writable fields to create or replace a AssessmentCancerHistory (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        assessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        familyCancerHistory:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether there is a family history of cancer: yes, no, or empty string.'
+        multipleFamilyCancers:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether multiple family members have had cancer: yes, no, or empty string.'
+        earlyOnsetCancer:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether any family member had cancer diagnosed before age 50: yes, no, or empty
+            string.'
+        bilateralCancer:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether any family member had bilateral cancer (both sides of a paired organ):
+            yes, no, or empty string.'
+        rareTumourTypes:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether any family member had a rare tumour type: yes, no, or empty string.'
+        rareTumourDetails:
+          type: string
+          description: Details of rare tumour types reported.
+        knownCancerSyndrome:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether a cancer predisposition syndrome is known in the family (e.g. BRCA, Lynch):
+            yes, no, or empty string.'
+        cancerSyndromeDetails:
+          type: string
+          description: Details of known cancer predisposition syndromes.
+        cancerRiskScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Computed cancer genetics risk sub-score, NULL if not yet scored.
+      required:
+      - assessmentId
+      - familyCancerHistory
+      - multipleFamilyCancers
+      - earlyOnsetCancer
+      - bilateralCancer
+      - rareTumourTypes
+      - rareTumourDetails
+      - knownCancerSyndrome
+      - cancerSyndromeDetails
     AssessmentCancerHistoryItem:
       type: object
       properties:
@@ -2788,6 +2864,168 @@ components:
       - outcome
       - sortOrder
       description: Individual family cancer entry with relative, cancer type, age at diagnosis, and outcome.
+    AssessmentCancerHistoryItemCreate:
+      type: object
+      description: Writable fields to create or replace a AssessmentCancerHistoryItem (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        cancerHistoryId:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment_cancer_history table.
+        relativeRelationship:
+          type: string
+          maxLength: 50
+          description: Relationship to the patient (e.g. mother, father, sister, maternal aunt).
+        cancerType:
+          type: string
+          maxLength: 255
+          description: Type of cancer diagnosed.
+        ageAtDiagnosis:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Age at cancer diagnosis in years, NULL if unknown.
+        outcome:
+          type: string
+          enum:
+          - alive
+          - deceased
+          - unknown
+          - ''
+          description: 'Outcome: alive, deceased, unknown, or empty string.'
+        sortOrder:
+          type: integer
+          format: int32
+          description: Display order within the list.
+      required:
+      - cancerHistoryId
+      - relativeRelationship
+      - cancerType
+      - outcome
+      - sortOrder
+    AssessmentCancerHistoryItemPatch:
+      type: object
+      description: Partial merge-patch fields for a AssessmentCancerHistoryItem (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        cancerHistoryId:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment_cancer_history table.
+        relativeRelationship:
+          type: string
+          maxLength: 50
+          description: Relationship to the patient (e.g. mother, father, sister, maternal aunt).
+        cancerType:
+          type: string
+          maxLength: 255
+          description: Type of cancer diagnosed.
+        ageAtDiagnosis:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Age at cancer diagnosis in years, NULL if unknown.
+        outcome:
+          type: string
+          enum:
+          - alive
+          - deceased
+          - unknown
+          - ''
+          description: 'Outcome: alive, deceased, unknown, or empty string.'
+        sortOrder:
+          type: integer
+          format: int32
+          description: Display order within the list.
+    AssessmentCancerHistoryPatch:
+      type: object
+      description: Partial merge-patch fields for a AssessmentCancerHistory (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        assessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        familyCancerHistory:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether there is a family history of cancer: yes, no, or empty string.'
+        multipleFamilyCancers:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether multiple family members have had cancer: yes, no, or empty string.'
+        earlyOnsetCancer:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether any family member had cancer diagnosed before age 50: yes, no, or empty
+            string.'
+        bilateralCancer:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether any family member had bilateral cancer (both sides of a paired organ):
+            yes, no, or empty string.'
+        rareTumourTypes:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether any family member had a rare tumour type: yes, no, or empty string.'
+        rareTumourDetails:
+          type: string
+          description: Details of rare tumour types reported.
+        knownCancerSyndrome:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether a cancer predisposition syndrome is known in the family (e.g. BRCA, Lynch):
+            yes, no, or empty string.'
+        cancerSyndromeDetails:
+          type: string
+          description: Details of known cancer predisposition syndromes.
+        cancerRiskScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Computed cancer genetics risk sub-score, NULL if not yet scored.
+    AssessmentCreate:
+      type: object
+      description: Writable fields to create or replace a Assessment (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient who owns this assessment.
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - reviewed
+          - urgent
+          description: 'Lifecycle status: draft, submitted, reviewed, or urgent.'
+      required:
+      - patientId
+      - status
     AssessmentFamilyPedigree:
       type: object
       properties:
@@ -2860,6 +3098,64 @@ components:
       - threeGenerationPedigreeDrawn
       description: 'Family pedigree section: family structure, consanguinity, and adoption status. One-to-one
         child of assessment.'
+    AssessmentFamilyPedigreeCreate:
+      type: object
+      description: Writable fields to create or replace a AssessmentFamilyPedigree (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        assessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        totalFirstDegreeRelatives:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of first-degree relatives (parents, siblings, children).
+        totalSecondDegreeRelatives:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of second-degree relatives (grandparents, aunts, uncles, nieces, nephews).
+        consanguinityInFamily:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether consanguinity (blood relatives marrying) exists in the family: yes, no,
+            or empty string.'
+        consanguinityDetails:
+          type: string
+          description: Details of consanguineous relationships.
+        adoptionStatus:
+          type: string
+          enum:
+          - not-adopted
+          - adopted-known-history
+          - adopted-unknown-history
+          - ''
+          description: 'Adoption status: not-adopted, adopted-known-history, adopted-unknown-history,
+            or empty string.'
+        pedigreeNotes:
+          type: string
+          description: Free-text notes about the family pedigree.
+        threeGenerationPedigreeDrawn:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether a three-generation pedigree has been drawn: yes, no, or empty string.'
+      required:
+      - assessmentId
+      - consanguinityInFamily
+      - consanguinityDetails
+      - adoptionStatus
+      - pedigreeNotes
+      - threeGenerationPedigreeDrawn
     AssessmentFamilyPedigreeMember:
       type: object
       properties:
@@ -2932,6 +3228,184 @@ components:
       - medicalConditions
       - sortOrder
       description: Individual family member within the pedigree.
+    AssessmentFamilyPedigreeMemberCreate:
+      type: object
+      description: Writable fields to create or replace a AssessmentFamilyPedigreeMember (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        familyPedigreeId:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment_family_pedigree table.
+        relationship:
+          type: string
+          maxLength: 50
+          description: Relationship to the patient (e.g. mother, paternal grandfather).
+        sex:
+          type: string
+          enum:
+          - male
+          - female
+          - other
+          - ''
+          description: 'Sex: male, female, other, or empty string.'
+        age:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Current age in years, NULL if unknown.
+        alive:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether the relative is alive: yes, no, or empty string.'
+        ageAtDeath:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Age at death in years, NULL if alive or unknown.
+        causeOfDeath:
+          type: string
+          maxLength: 255
+          description: Cause of death if deceased.
+        medicalConditions:
+          type: string
+          description: Free-text list of medical conditions relevant to genetics.
+        sortOrder:
+          type: integer
+          format: int32
+          description: Display order within the pedigree list.
+      required:
+      - familyPedigreeId
+      - relationship
+      - sex
+      - alive
+      - causeOfDeath
+      - medicalConditions
+      - sortOrder
+    AssessmentFamilyPedigreeMemberPatch:
+      type: object
+      description: Partial merge-patch fields for a AssessmentFamilyPedigreeMember (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        familyPedigreeId:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment_family_pedigree table.
+        relationship:
+          type: string
+          maxLength: 50
+          description: Relationship to the patient (e.g. mother, paternal grandfather).
+        sex:
+          type: string
+          enum:
+          - male
+          - female
+          - other
+          - ''
+          description: 'Sex: male, female, other, or empty string.'
+        age:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Current age in years, NULL if unknown.
+        alive:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether the relative is alive: yes, no, or empty string.'
+        ageAtDeath:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Age at death in years, NULL if alive or unknown.
+        causeOfDeath:
+          type: string
+          maxLength: 255
+          description: Cause of death if deceased.
+        medicalConditions:
+          type: string
+          description: Free-text list of medical conditions relevant to genetics.
+        sortOrder:
+          type: integer
+          format: int32
+          description: Display order within the pedigree list.
+    AssessmentFamilyPedigreePatch:
+      type: object
+      description: Partial merge-patch fields for a AssessmentFamilyPedigree (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        assessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        totalFirstDegreeRelatives:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of first-degree relatives (parents, siblings, children).
+        totalSecondDegreeRelatives:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of second-degree relatives (grandparents, aunts, uncles, nieces, nephews).
+        consanguinityInFamily:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether consanguinity (blood relatives marrying) exists in the family: yes, no,
+            or empty string.'
+        consanguinityDetails:
+          type: string
+          description: Details of consanguineous relationships.
+        adoptionStatus:
+          type: string
+          enum:
+          - not-adopted
+          - adopted-known-history
+          - adopted-unknown-history
+          - ''
+          description: 'Adoption status: not-adopted, adopted-known-history, adopted-unknown-history,
+            or empty string.'
+        pedigreeNotes:
+          type: string
+          description: Free-text notes about the family pedigree.
+        threeGenerationPedigreeDrawn:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether a three-generation pedigree has been drawn: yes, no, or empty string.'
+    AssessmentPatch:
+      type: object
+      description: Partial merge-patch fields for a Assessment (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient who owns this assessment.
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - reviewed
+          - urgent
+          description: 'Lifecycle status: draft, submitted, reviewed, or urgent.'
     Clinician:
       type: object
       properties:
@@ -3015,6 +3489,141 @@ components:
       - registrationBody
       - registrationNumber
       description: Clinician
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - anaesthetist
+          - surgeon
+          - preop-nurse
+          - perioperative-physician
+          - geriatrician
+          - pharmacist
+          - other
+          - ''
+          description: Clinician role.
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: Clinician registration body.
+        registrationNumber:
+          type: string
+          description: Clinician registration number.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - anaesthetist
+          - surgeon
+          - preop-nurse
+          - perioperative-physician
+          - geriatrician
+          - pharmacist
+          - other
+          - ''
+          description: Clinician role.
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: Clinician registration body.
+        registrationNumber:
+          type: string
+          description: Clinician registration number.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
     Grade:
       type: object
       properties:
@@ -3082,6 +3691,104 @@ components:
       - gradedAt
       description: Computed genetic risk stratification result. 0-2 = Low, 3-5 = Moderate, 6+ = High.
         One-to-one child of assessment.
+    GradeCreate:
+      type: object
+      description: Writable fields to create or replace a Grade (server-managed id, created_at, and updated_at
+        omitted).
+      properties:
+        assessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        riskLevel:
+          type: string
+          enum:
+          - Low
+          - Moderate
+          - High
+          - ''
+          description: 'Overall risk classification: Low, Moderate, or High. Empty while an answer it
+            needs is missing.'
+        totalRiskScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Total weighted risk score across all genetics domains (0-6+). Null while an answer
+            it needs is missing.
+        cancerGeneticsScore:
+          type: integer
+          format: int32
+          description: Risk sub-score for cancer genetics domain.
+        cardiovascularGeneticsScore:
+          type: integer
+          format: int32
+          description: Risk sub-score for cardiovascular genetics domain.
+        neurogeneticsScore:
+          type: integer
+          format: int32
+          description: Risk sub-score for neurogenetics domain.
+        reproductiveGeneticsScore:
+          type: integer
+          format: int32
+          description: Risk sub-score for reproductive genetics domain.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the grading was computed.
+      required:
+      - assessmentId
+      - riskLevel
+      - cancerGeneticsScore
+      - cardiovascularGeneticsScore
+      - neurogeneticsScore
+      - reproductiveGeneticsScore
+      - gradedAt
+    GradePatch:
+      type: object
+      description: Partial merge-patch fields for a Grade (omitted fields keep their stored values; explicit
+        null clears nullable fields).
+      properties:
+        assessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        riskLevel:
+          type: string
+          enum:
+          - Low
+          - Moderate
+          - High
+          - ''
+          description: 'Overall risk classification: Low, Moderate, or High. Empty while an answer it
+            needs is missing.'
+        totalRiskScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Total weighted risk score across all genetics domains (0-6+). Null while an answer
+            it needs is missing.
+        cancerGeneticsScore:
+          type: integer
+          format: int32
+          description: Risk sub-score for cancer genetics domain.
+        cardiovascularGeneticsScore:
+          type: integer
+          format: int32
+          description: Risk sub-score for cardiovascular genetics domain.
+        neurogeneticsScore:
+          type: integer
+          format: int32
+          description: Risk sub-score for neurogenetics domain.
+        reproductiveGeneticsScore:
+          type: integer
+          format: int32
+          description: Risk sub-score for reproductive genetics domain.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the grading was computed.
     GradingAdditionalFlag:
       type: object
       properties:
@@ -3129,6 +3836,66 @@ components:
       - priority
       description: Additional safety-critical flags detected during genetic assessment grading (e.g. urgent
         referral needed, pregnancy with known carrier status).
+    GradingAdditionalFlagCreate:
+      type: object
+      description: Writable fields to create or replace a GradingAdditionalFlag (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        gradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the grade table.
+        flagId:
+          type: string
+          maxLength: 30
+          description: Identifier of the flag (e.g. FLAG-PREG-001, FLAG-BRCA-001).
+        category:
+          type: string
+          maxLength: 100
+          description: Category of the flag (e.g. Cancer Genetics, Reproductive Genetics, Urgent Referral).
+        message:
+          type: string
+          description: Human-readable message describing the flagged concern.
+        priority:
+          type: string
+          enum:
+          - high
+          - medium
+          - low
+          description: 'Priority level: high, medium, or low.'
+      required:
+      - gradeId
+      - flagId
+      - category
+      - message
+      - priority
+    GradingAdditionalFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a GradingAdditionalFlag (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        gradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the grade table.
+        flagId:
+          type: string
+          maxLength: 30
+          description: Identifier of the flag (e.g. FLAG-PREG-001, FLAG-BRCA-001).
+        category:
+          type: string
+          maxLength: 100
+          description: Category of the flag (e.g. Cancer Genetics, Reproductive Genetics, Urgent Referral).
+        message:
+          type: string
+          description: Human-readable message describing the flagged concern.
+        priority:
+          type: string
+          enum:
+          - high
+          - medium
+          - low
+          description: 'Priority level: high, medium, or low.'
     GradingFiredRule:
       type: object
       properties:
@@ -3177,6 +3944,70 @@ components:
       - description
       - riskLevel
       description: Individual genetic risk rules that evaluated to true during grading.
+    GradingFiredRuleCreate:
+      type: object
+      description: Writable fields to create or replace a GradingFiredRule (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        gradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the grade table.
+        ruleId:
+          type: string
+          maxLength: 20
+          description: Identifier of the rule that fired (e.g. CG-001, CV-002, NG-003).
+        category:
+          type: string
+          maxLength: 100
+          description: Category of the rule (e.g. Cancer Genetics, Cardiovascular Genetics, Neurogenetics,
+            Reproductive Genetics).
+        description:
+          type: string
+          description: Human-readable description of the rule.
+        riskLevel:
+          type: string
+          enum:
+          - low
+          - moderate
+          - high
+          - ''
+          description: 'Risk level contributed by this rule: low, moderate, high, or empty string.'
+      required:
+      - gradeId
+      - ruleId
+      - category
+      - description
+      - riskLevel
+    GradingFiredRulePatch:
+      type: object
+      description: Partial merge-patch fields for a GradingFiredRule (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        gradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the grade table.
+        ruleId:
+          type: string
+          maxLength: 20
+          description: Identifier of the rule that fired (e.g. CG-001, CV-002, NG-003).
+        category:
+          type: string
+          maxLength: 100
+          description: Category of the rule (e.g. Cancer Genetics, Cardiovascular Genetics, Neurogenetics,
+            Reproductive Genetics).
+        description:
+          type: string
+          description: Human-readable description of the rule.
+        riskLevel:
+          type: string
+          enum:
+          - low
+          - moderate
+          - high
+          - ''
+          description: 'Risk level contributed by this rule: low, moderate, high, or empty string.'
     Patient:
       type: object
       properties:
@@ -3280,6 +4111,182 @@ components:
       - familyName
       - birthDate
       description: Patient
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        givenName:
+          type: string
+          maxLength: 255
+          description: Given name or names. Blank if not recorded, or if the person has only one name.
+        familyName:
+          type: string
+          maxLength: 255
+          description: Family name, or the whole name if the person has only one name.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        waistAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio
+            (WHR).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating waist-height ratio (WHR).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight as kg.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement.
+        waistHeightRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist-height ratio (WHR) measurement.
+        vo2Max:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: VO2 max measurement.
+      required:
+      - givenName
+      - familyName
+      - birthDate
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        givenName:
+          type: string
+          maxLength: 255
+          description: Given name or names. Blank if not recorded, or if the person has only one name.
+        familyName:
+          type: string
+          maxLength: 255
+          description: Family name, or the whole name if the person has only one name.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        waistAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio
+            (WHR).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating waist-height ratio (WHR).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight as kg.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement.
+        waistHeightRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist-height ratio (WHR) measurement.
+        vo2Max:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: VO2 max measurement.
     Problem:
       type: object
       description: RFC 9457 problem details

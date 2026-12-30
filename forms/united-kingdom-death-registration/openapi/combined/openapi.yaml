@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Informant'
+              $ref: '#/components/schemas/InformantCreate'
       responses:
         '200':
           description: The newly created Informant
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Informant'
+              $ref: '#/components/schemas/InformantPatch'
       responses:
         '200':
           description: The updated Informant
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Informant'
+              $ref: '#/components/schemas/InformantCreate'
       responses:
         '200':
           description: The updated Informant
@@ -352,7 +352,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -436,7 +436,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -483,7 +483,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -610,7 +610,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomDeathRegistrationGradeFlag'
+              $ref: '#/components/schemas/UnitedKingdomDeathRegistrationGradeFlagCreate'
       responses:
         '200':
           description: The newly created UnitedKingdomDeathRegistrationGradeFlag
@@ -694,7 +694,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomDeathRegistrationGradeFlag'
+              $ref: '#/components/schemas/UnitedKingdomDeathRegistrationGradeFlagPatch'
       responses:
         '200':
           description: The updated UnitedKingdomDeathRegistrationGradeFlag
@@ -741,7 +741,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomDeathRegistrationGradeFlag'
+              $ref: '#/components/schemas/UnitedKingdomDeathRegistrationGradeFlagCreate'
       responses:
         '200':
           description: The updated UnitedKingdomDeathRegistrationGradeFlag
@@ -868,7 +868,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomDeathRegistrationGradeRule'
+              $ref: '#/components/schemas/UnitedKingdomDeathRegistrationGradeRuleCreate'
       responses:
         '200':
           description: The newly created UnitedKingdomDeathRegistrationGradeRule
@@ -952,7 +952,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomDeathRegistrationGradeRule'
+              $ref: '#/components/schemas/UnitedKingdomDeathRegistrationGradeRulePatch'
       responses:
         '200':
           description: The updated UnitedKingdomDeathRegistrationGradeRule
@@ -999,7 +999,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomDeathRegistrationGradeRule'
+              $ref: '#/components/schemas/UnitedKingdomDeathRegistrationGradeRuleCreate'
       responses:
         '200':
           description: The updated UnitedKingdomDeathRegistrationGradeRule
@@ -1126,7 +1126,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomDeathRegistrationGrade'
+              $ref: '#/components/schemas/UnitedKingdomDeathRegistrationGradeCreate'
       responses:
         '200':
           description: The newly created UnitedKingdomDeathRegistrationGrade
@@ -1210,7 +1210,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomDeathRegistrationGrade'
+              $ref: '#/components/schemas/UnitedKingdomDeathRegistrationGradePatch'
       responses:
         '200':
           description: The updated UnitedKingdomDeathRegistrationGrade
@@ -1257,7 +1257,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomDeathRegistrationGrade'
+              $ref: '#/components/schemas/UnitedKingdomDeathRegistrationGradeCreate'
       responses:
         '200':
           description: The updated UnitedKingdomDeathRegistrationGrade
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomDeathRegistration'
+              $ref: '#/components/schemas/UnitedKingdomDeathRegistrationCreate'
       responses:
         '200':
           description: The newly created UnitedKingdomDeathRegistration
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomDeathRegistration'
+              $ref: '#/components/schemas/UnitedKingdomDeathRegistrationPatch'
       responses:
         '200':
           description: The updated UnitedKingdomDeathRegistration
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomDeathRegistration'
+              $ref: '#/components/schemas/UnitedKingdomDeathRegistrationCreate'
       responses:
         '200':
           description: The updated UnitedKingdomDeathRegistration
@@ -1642,6 +1642,103 @@ components:
       - name
       - relationship
       description: The informant who gives the particulars of the death to the registrar.
+    InformantCreate:
+      type: object
+      description: Writable fields to create or replace a Informant (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Full name of the informant.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        relationship:
+          type: string
+          enum:
+          - relative-present-at-death
+          - relative-in-attendance
+          - relative-in-district
+          - person-present-at-death
+          - occupier-of-premises
+          - person-arranging-funeral
+          - not-qualified
+          - ''
+          description: 'Basis on which the person is an informant: a qualified category under section
+            16 of the 1953 Act, or not-qualified.'
+      required:
+      - name
+      - relationship
+    InformantPatch:
+      type: object
+      description: Partial merge-patch fields for a Informant (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Full name of the informant.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        relationship:
+          type: string
+          enum:
+          - relative-present-at-death
+          - relative-in-attendance
+          - relative-in-district
+          - person-present-at-death
+          - occupier-of-premises
+          - person-arranging-funeral
+          - not-qualified
+          - ''
+          description: 'Basis on which the person is an informant: a qualified category under section
+            16 of the 1953 Act, or not-qualified.'
     Patient:
       type: object
       properties:
@@ -1704,6 +1801,101 @@ components:
       - name
       - sex
       description: The deceased person whose death is being registered in England and Wales.
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full name of the deceased as it will appear on the register entry.
+        birthDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of birth of the deceased; null when not known.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - other
+          - unknown
+          - ''
+          description: 'Sex recorded for the deceased: female, male, other, or unknown.'
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Usual address of the deceased as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code of the usual address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+      required:
+      - name
+      - sex
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full name of the deceased as it will appear on the register entry.
+        birthDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of birth of the deceased; null when not known.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - other
+          - unknown
+          - ''
+          description: 'Sex recorded for the deceased: female, male, other, or unknown.'
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Usual address of the deceased as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code of the usual address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
     Problem:
       type: object
       description: RFC 9457 problem details
@@ -1983,6 +2175,242 @@ components:
       - priorityService
       description: 'Main death-registration record: the registrar-side and family-side process in England
         and Wales after an MCCD. Classification, fired rules, and flags live in child tables.'
+    UnitedKingdomDeathRegistrationCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedKingdomDeathRegistration (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the deceased whose death is being registered (restrict delete).
+        informantId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the informant (restrict delete); optional.
+        deceasedName:
+          type: string
+          description: Name of the deceased as given for the register entry.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - other
+          - unknown
+          - ''
+          description: 'Sex of the deceased: female, male, other, or unknown.'
+        dateOfBirth:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of birth of the deceased; null when unknown.
+        dateOfDeath:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of death; null when not yet stated.
+        placeOfDeath:
+          type: string
+          description: Place where the death occurred.
+        deathJurisdiction:
+          type: string
+          enum:
+          - england-wales
+          - scotland
+          - northern-ireland
+          - abroad
+          - ''
+          description: Where the death occurred; this form covers england-wales only.
+        deceasedParticularsKnown:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the informant can give the deceased's full particulars (names, birth date
+            and place, address, occupation, marital status).
+        mccdReceived:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the register office has received the medical certificate of cause of death
+            (MCCD).
+        medicalExaminerStatus:
+          type: string
+          enum:
+          - confirmed
+          - pending
+          - ''
+          description: Whether the medical examiner's office has confirmed that the death can be registered.
+        medicalExaminerConfirmationDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the medical examiner's office confirmed; starts the 5-day clock. Null when
+            unconfirmed.
+        referredToCoroner:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the death has been reported to a coroner.
+        coronerStage:
+          type: string
+          enum:
+          - investigating
+          - post-mortem
+          - inquest-opened
+          - released-no-inquest
+          - inquest-concluded
+          - ''
+          description: Stage of the coroner's involvement.
+        coronerCertificateReceived:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the registrar has the coroner's certificate (form CN2, or the certificate
+            after inquest) needed to register.
+        informantName:
+          type: string
+          description: Name of the person who will register the death.
+        informantRelationship:
+          type: string
+          enum:
+          - relative-present-at-death
+          - relative-in-attendance
+          - relative-in-district
+          - person-present-at-death
+          - occupier-of-premises
+          - person-arranging-funeral
+          - not-qualified
+          - ''
+          description: Basis on which the informant qualifies under section 16 of the 1953 Act, or not-qualified.
+        informantAddress:
+          type: string
+          description: Address of the informant.
+        registerOffice:
+          type: string
+          description: Register office where the death is or will be registered.
+        appointmentBooked:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether an appointment with the registrar has been booked.
+        supportingDocumentsAvailable:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether supporting documents (birth or marriage certificate, passport, proof of
+            address) are to hand; helpful but not mandatory.
+        registrationDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the death was registered; null while unregistered.
+        asOfDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Assessment date used to count days since confirmation; supplied explicitly so grading
+            is deterministic.
+        disposalMethod:
+          type: string
+          enum:
+          - burial
+          - cremation
+          - other
+          - undecided
+          - ''
+          description: Intended method of disposal of the body.
+        disposalCertificateIssued:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the certificate for burial or cremation (the green form) has been issued.
+        tellUsOnceStatus:
+          type: string
+          enum:
+          - reference-received
+          - not-offered
+          - declined
+          - ''
+          description: Whether the Tell Us Once reference number was issued, not offered, or declined.
+        tellUsOnceReference:
+          type: string
+          description: Tell Us Once reference number given at registration; used to report the death to
+            government departments.
+        copiesRequested:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of certified copies of the death certificate requested; null when undecided.
+        copyOrderChannel:
+          type: string
+          enum:
+          - at-registration
+          - gro-online
+          - phone
+          - post
+          - local-register-office
+          - ''
+          description: How copies are ordered.
+        groIndexReference:
+          type: string
+          description: General Register Office index reference; avoids the GBP 3.50 search fee when ordering
+            online.
+        priorityService:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the GRO priority service (next-working-day dispatch) is requested; online
+            orders only.
+      required:
+      - patientId
+      - deceasedName
+      - sex
+      - placeOfDeath
+      - deathJurisdiction
+      - deceasedParticularsKnown
+      - mccdReceived
+      - medicalExaminerStatus
+      - referredToCoroner
+      - coronerStage
+      - coronerCertificateReceived
+      - informantName
+      - informantRelationship
+      - informantAddress
+      - registerOffice
+      - appointmentBooked
+      - supportingDocumentsAvailable
+      - disposalMethod
+      - disposalCertificateIssued
+      - tellUsOnceStatus
+      - tellUsOnceReference
+      - copyOrderChannel
+      - groIndexReference
+      - priorityService
     UnitedKingdomDeathRegistrationGrade:
       type: object
       properties:
@@ -2053,6 +2481,61 @@ components:
       description: 'Computed completeness classification for a death registration: registration class,
         5-day deadline status, days since medical examiner confirmation, and whether the informant is
         qualified.'
+    UnitedKingdomDeathRegistrationGradeCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedKingdomDeathRegistrationGrade (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        unitedKingdomDeathRegistrationId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent registration (unique, 1:1).
+        registrationClass:
+          type: string
+          enum:
+          - ready-to-register
+          - incomplete
+          - referred-to-coroner-pending
+          - registered
+          - ''
+          description: Registration class; referred-to-coroner-pending takes precedence, then incomplete,
+            then registered, else ready-to-register.
+        deadlineStatus:
+          type: string
+          enum:
+          - not-started
+          - paused-coroner
+          - on-track
+          - due-soon
+          - overdue
+          - registered
+          - registered-late
+          - ''
+          description: Status of the 5-day registration deadline counted from medical examiner confirmation.
+        daysSinceConfirmation:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Whole days from medical examiner confirmation to the registration date, or to the
+            assessment date while unregistered; null when unconfirmed.
+        informantQualified:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the informant is a qualified informant under section 16 of the 1953 Act.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.
+      required:
+      - unitedKingdomDeathRegistrationId
+      - registrationClass
+      - deadlineStatus
+      - informantQualified
+      - gradedAt
     UnitedKingdomDeathRegistrationGradeFlag:
       type: object
       properties:
@@ -2119,6 +2602,154 @@ components:
       - description
       - suggestedAction
       description: Flagged registration issues with priority and suggested action.
+    UnitedKingdomDeathRegistrationGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedKingdomDeathRegistrationGradeFlag (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        unitedKingdomDeathRegistrationGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade (cascade delete).
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier.
+        category:
+          type: string
+          enum:
+          - deadline
+          - jurisdiction
+          - medical-certificate
+          - medical-examiner
+          - coroner
+          - informant
+          - disposal-certificate
+          - tell-us-once
+          - appointment
+          - documents
+          - copies
+          - other
+          - ''
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Flag priority: low, medium, or high.'
+        description:
+          type: string
+          maxLength: 500
+          description: What the issue is.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Recommended next step.
+      required:
+      - unitedKingdomDeathRegistrationGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    UnitedKingdomDeathRegistrationGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedKingdomDeathRegistrationGradeFlag (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        unitedKingdomDeathRegistrationGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade (cascade delete).
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier.
+        category:
+          type: string
+          enum:
+          - deadline
+          - jurisdiction
+          - medical-certificate
+          - medical-examiner
+          - coroner
+          - informant
+          - disposal-certificate
+          - tell-us-once
+          - appointment
+          - documents
+          - copies
+          - other
+          - ''
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Flag priority: low, medium, or high.'
+        description:
+          type: string
+          maxLength: 500
+          description: What the issue is.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Recommended next step.
+    UnitedKingdomDeathRegistrationGradePatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedKingdomDeathRegistrationGrade (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        unitedKingdomDeathRegistrationId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent registration (unique, 1:1).
+        registrationClass:
+          type: string
+          enum:
+          - ready-to-register
+          - incomplete
+          - referred-to-coroner-pending
+          - registered
+          - ''
+          description: Registration class; referred-to-coroner-pending takes precedence, then incomplete,
+            then registered, else ready-to-register.
+        deadlineStatus:
+          type: string
+          enum:
+          - not-started
+          - paused-coroner
+          - on-track
+          - due-soon
+          - overdue
+          - registered
+          - registered-late
+          - ''
+          description: Status of the 5-day registration deadline counted from medical examiner confirmation.
+        daysSinceConfirmation:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Whole days from medical examiner confirmation to the registration date, or to the
+            assessment date while unregistered; null when unconfirmed.
+        informantQualified:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the informant is a qualified informant under section 16 of the 1953 Act.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.
     UnitedKingdomDeathRegistrationGradeRule:
       type: object
       properties:
@@ -2171,3 +2802,284 @@ components:
       - description
       description: 'Audit trail of every completeness rule that fired during classification: dimension,
         category, and description.'
+    UnitedKingdomDeathRegistrationGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedKingdomDeathRegistrationGradeRule (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        unitedKingdomDeathRegistrationGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade (cascade delete).
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier.
+        dimension:
+          type: string
+          enum:
+          - deceased
+          - medical
+          - coroner
+          - informant
+          - timing
+          - classification
+          - ''
+          description: Registration dimension the rule concerns.
+        category:
+          type: string
+          maxLength: 50
+          description: Rule category.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of the rule that fired.
+      required:
+      - unitedKingdomDeathRegistrationGradeId
+      - ruleId
+      - dimension
+      - category
+      - description
+    UnitedKingdomDeathRegistrationGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedKingdomDeathRegistrationGradeRule (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        unitedKingdomDeathRegistrationGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade (cascade delete).
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier.
+        dimension:
+          type: string
+          enum:
+          - deceased
+          - medical
+          - coroner
+          - informant
+          - timing
+          - classification
+          - ''
+          description: Registration dimension the rule concerns.
+        category:
+          type: string
+          maxLength: 50
+          description: Rule category.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of the rule that fired.
+    UnitedKingdomDeathRegistrationPatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedKingdomDeathRegistration (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the deceased whose death is being registered (restrict delete).
+        informantId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the informant (restrict delete); optional.
+        deceasedName:
+          type: string
+          description: Name of the deceased as given for the register entry.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - other
+          - unknown
+          - ''
+          description: 'Sex of the deceased: female, male, other, or unknown.'
+        dateOfBirth:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of birth of the deceased; null when unknown.
+        dateOfDeath:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of death; null when not yet stated.
+        placeOfDeath:
+          type: string
+          description: Place where the death occurred.
+        deathJurisdiction:
+          type: string
+          enum:
+          - england-wales
+          - scotland
+          - northern-ireland
+          - abroad
+          - ''
+          description: Where the death occurred; this form covers england-wales only.
+        deceasedParticularsKnown:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the informant can give the deceased's full particulars (names, birth date
+            and place, address, occupation, marital status).
+        mccdReceived:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the register office has received the medical certificate of cause of death
+            (MCCD).
+        medicalExaminerStatus:
+          type: string
+          enum:
+          - confirmed
+          - pending
+          - ''
+          description: Whether the medical examiner's office has confirmed that the death can be registered.
+        medicalExaminerConfirmationDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the medical examiner's office confirmed; starts the 5-day clock. Null when
+            unconfirmed.
+        referredToCoroner:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the death has been reported to a coroner.
+        coronerStage:
+          type: string
+          enum:
+          - investigating
+          - post-mortem
+          - inquest-opened
+          - released-no-inquest
+          - inquest-concluded
+          - ''
+          description: Stage of the coroner's involvement.
+        coronerCertificateReceived:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the registrar has the coroner's certificate (form CN2, or the certificate
+            after inquest) needed to register.
+        informantName:
+          type: string
+          description: Name of the person who will register the death.
+        informantRelationship:
+          type: string
+          enum:
+          - relative-present-at-death
+          - relative-in-attendance
+          - relative-in-district
+          - person-present-at-death
+          - occupier-of-premises
+          - person-arranging-funeral
+          - not-qualified
+          - ''
+          description: Basis on which the informant qualifies under section 16 of the 1953 Act, or not-qualified.
+        informantAddress:
+          type: string
+          description: Address of the informant.
+        registerOffice:
+          type: string
+          description: Register office where the death is or will be registered.
+        appointmentBooked:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether an appointment with the registrar has been booked.
+        supportingDocumentsAvailable:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether supporting documents (birth or marriage certificate, passport, proof of
+            address) are to hand; helpful but not mandatory.
+        registrationDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the death was registered; null while unregistered.
+        asOfDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Assessment date used to count days since confirmation; supplied explicitly so grading
+            is deterministic.
+        disposalMethod:
+          type: string
+          enum:
+          - burial
+          - cremation
+          - other
+          - undecided
+          - ''
+          description: Intended method of disposal of the body.
+        disposalCertificateIssued:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the certificate for burial or cremation (the green form) has been issued.
+        tellUsOnceStatus:
+          type: string
+          enum:
+          - reference-received
+          - not-offered
+          - declined
+          - ''
+          description: Whether the Tell Us Once reference number was issued, not offered, or declined.
+        tellUsOnceReference:
+          type: string
+          description: Tell Us Once reference number given at registration; used to report the death to
+            government departments.
+        copiesRequested:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of certified copies of the death certificate requested; null when undecided.
+        copyOrderChannel:
+          type: string
+          enum:
+          - at-registration
+          - gro-online
+          - phone
+          - post
+          - local-register-office
+          - ''
+          description: How copies are ordered.
+        groIndexReference:
+          type: string
+          description: General Register Office index reference; avoids the GBP 3.50 search fee when ordering
+            online.
+        priorityService:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the GRO priority service (next-working-day dispatch) is requested; online
+            orders only.

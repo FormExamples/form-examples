@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradeCreate"
       responses:
         "200":
           description: The newly created Grade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradePatch"
       responses:
         "200":
           description: The updated Grade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradeCreate"
       responses:
         "200":
           description: The updated Grade
@@ -338,3 +338,57 @@ components:
         - disability_category
         - graded_at
       description: Computed DASH grading result for the orthopedic assessment. One-to-one child of assessment.
+    GradeCreate:
+      type: object
+      description: Writable fields to create or replace a Grade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        dash_score:
+          type: [number, 'null']
+          format: double
+          description: "DASH score: 0 = no disability, 100 = most severe disability. Null while an answer it needs is missing."
+        disability_category:
+          type: string
+          enum:
+            - none
+            - mild
+            - moderate
+            - severe
+            - ""
+          description: "Disability category: none (0), mild (1-33), moderate (34-66), severe (67-100), or empty."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the DASH grading was computed.
+      required:
+        - assessment_id
+        - disability_category
+        - graded_at
+    GradePatch:
+      type: object
+      description: Partial merge-patch fields for a Grade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        dash_score:
+          type: [number, 'null']
+          format: double
+          description: "DASH score: 0 = no disability, 100 = most severe disability. Null while an answer it needs is missing."
+        disability_category:
+          type: string
+          enum:
+            - none
+            - mild
+            - moderate
+            - severe
+            - ""
+          description: "Disability category: none (0), mild (1-33), moderate (34-66), severe (67-100), or empty."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the DASH grading was computed.

@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/EyePrescriptionGrade"
+              $ref: "#/components/schemas/EyePrescriptionGradeCreate"
       responses:
         "200":
           description: The newly created EyePrescriptionGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/EyePrescriptionGrade"
+              $ref: "#/components/schemas/EyePrescriptionGradePatch"
       responses:
         "200":
           description: The updated EyePrescriptionGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/EyePrescriptionGrade"
+              $ref: "#/components/schemas/EyePrescriptionGradeCreate"
       responses:
         "200":
           description: The updated EyePrescriptionGrade
@@ -427,3 +427,225 @@ components:
         - prescriber_notes
         - graded_at
       description: Computed and signed-off grading result for the prescription. Captures per-eye refractive class, presbyopia, anisometropia, and overall complexity. Stores both computed and final complexity with an override reason.
+    EyePrescriptionGradeCreate:
+      type: object
+      description: Writable fields to create or replace a EyePrescriptionGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        eye_prescription_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent eye_prescription (unique, 1:1).
+        right_eye_sphere_class:
+          type: string
+          enum:
+            - emmetropia
+            - low-myopia
+            - moderate-myopia
+            - high-myopia
+            - low-hyperopia
+            - moderate-hyperopia
+            - high-hyperopia
+            - ""
+          description: Refractive class for the right eye sphere component.
+        right_eye_cylinder_class:
+          type: string
+          enum:
+            - none
+            - mild-astigmatism
+            - moderate-astigmatism
+            - high-astigmatism
+            - ""
+          description: Refractive class for the right eye cylinder component.
+        left_eye_sphere_class:
+          type: string
+          enum:
+            - emmetropia
+            - low-myopia
+            - moderate-myopia
+            - high-myopia
+            - low-hyperopia
+            - moderate-hyperopia
+            - high-hyperopia
+            - ""
+          description: Refractive class for the left eye sphere component.
+        left_eye_cylinder_class:
+          type: string
+          enum:
+            - none
+            - mild-astigmatism
+            - moderate-astigmatism
+            - high-astigmatism
+            - ""
+          description: Refractive class for the left eye cylinder component.
+        presbyopia_class:
+          type: string
+          enum:
+            - none
+            - early-presbyopia
+            - established-presbyopia
+            - advanced-presbyopia
+            - ""
+          description: Presbyopia class based on addition power.
+        anisometropia_diopters:
+          type: [number, 'null']
+          format: double
+          description: Absolute difference in sphere between right and left eye in dioptres.
+        anisometropia_significant:
+          type: boolean
+          description: Whether anisometropia exceeds the 2.00 D safety-flag threshold.
+        prism_present:
+          type: boolean
+          description: Whether any prism is prescribed (in either eye, either direction).
+        computed_complexity:
+          type: string
+          enum:
+            - simple
+            - moderate
+            - complex
+            - ""
+          description: "Complexity grade computed by the engine: simple, moderate, complex."
+        final_complexity:
+          type: string
+          enum:
+            - simple
+            - moderate
+            - complex
+            - ""
+          description: Complexity grade signed off by the prescriber (may equal or differ from computed).
+        override_reason:
+          type: string
+          maxLength: 500
+          description: Reason the prescriber set final differently from computed (mandatory when they differ).
+        follow_up_interval_months:
+          type: [integer, 'null']
+          format: int32
+          description: Recommended follow-up interval in months (typically 12 or 24).
+        prescriber_notes:
+          type: string
+          description: Free-text prescriber summary notes.
+        signed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp of prescriber electronic signature.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
+      required:
+        - eye_prescription_id
+        - right_eye_sphere_class
+        - right_eye_cylinder_class
+        - left_eye_sphere_class
+        - left_eye_cylinder_class
+        - presbyopia_class
+        - anisometropia_significant
+        - prism_present
+        - computed_complexity
+        - final_complexity
+        - override_reason
+        - prescriber_notes
+        - graded_at
+    EyePrescriptionGradePatch:
+      type: object
+      description: Partial merge-patch fields for a EyePrescriptionGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        eye_prescription_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent eye_prescription (unique, 1:1).
+        right_eye_sphere_class:
+          type: string
+          enum:
+            - emmetropia
+            - low-myopia
+            - moderate-myopia
+            - high-myopia
+            - low-hyperopia
+            - moderate-hyperopia
+            - high-hyperopia
+            - ""
+          description: Refractive class for the right eye sphere component.
+        right_eye_cylinder_class:
+          type: string
+          enum:
+            - none
+            - mild-astigmatism
+            - moderate-astigmatism
+            - high-astigmatism
+            - ""
+          description: Refractive class for the right eye cylinder component.
+        left_eye_sphere_class:
+          type: string
+          enum:
+            - emmetropia
+            - low-myopia
+            - moderate-myopia
+            - high-myopia
+            - low-hyperopia
+            - moderate-hyperopia
+            - high-hyperopia
+            - ""
+          description: Refractive class for the left eye sphere component.
+        left_eye_cylinder_class:
+          type: string
+          enum:
+            - none
+            - mild-astigmatism
+            - moderate-astigmatism
+            - high-astigmatism
+            - ""
+          description: Refractive class for the left eye cylinder component.
+        presbyopia_class:
+          type: string
+          enum:
+            - none
+            - early-presbyopia
+            - established-presbyopia
+            - advanced-presbyopia
+            - ""
+          description: Presbyopia class based on addition power.
+        anisometropia_diopters:
+          type: [number, 'null']
+          format: double
+          description: Absolute difference in sphere between right and left eye in dioptres.
+        anisometropia_significant:
+          type: boolean
+          description: Whether anisometropia exceeds the 2.00 D safety-flag threshold.
+        prism_present:
+          type: boolean
+          description: Whether any prism is prescribed (in either eye, either direction).
+        computed_complexity:
+          type: string
+          enum:
+            - simple
+            - moderate
+            - complex
+            - ""
+          description: "Complexity grade computed by the engine: simple, moderate, complex."
+        final_complexity:
+          type: string
+          enum:
+            - simple
+            - moderate
+            - complex
+            - ""
+          description: Complexity grade signed off by the prescriber (may equal or differ from computed).
+        override_reason:
+          type: string
+          maxLength: 500
+          description: Reason the prescriber set final differently from computed (mandatory when they differ).
+        follow_up_interval_months:
+          type: [integer, 'null']
+          format: int32
+          description: Recommended follow-up interval in months (typically 12 or 24).
+        prescriber_notes:
+          type: string
+          description: Free-text prescriber summary notes.
+        signed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp of prescriber electronic signature.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.

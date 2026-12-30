@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Practitioner"
+              $ref: "#/components/schemas/PractitionerCreate"
       responses:
         "200":
           description: The newly created Practitioner
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Practitioner"
+              $ref: "#/components/schemas/PractitionerPatch"
       responses:
         "200":
           description: The updated Practitioner
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Practitioner"
+              $ref: "#/components/schemas/PractitionerCreate"
       responses:
         "200":
           description: The updated Practitioner
@@ -373,3 +373,123 @@ components:
         - organisation_ods_code
         - site_name
       description: Practitioner who completes a oral and maxillofacial surgery waiting list card on behalf of the patient.
+    PractitionerCreate:
+      type: object
+      description: Writable fields to create or replace a Practitioner (server-managed id, created_at, and updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Name.
+        email:
+          type: [string, 'null']
+          description: Email address.
+        phone:
+          type: [string, 'null']
+          description: Phone number.
+        role:
+          type: string
+          enum:
+            - gp
+            - consultant
+            - specialist-nurse
+            - referral-coordinator
+            - booking-clerk
+            - rtt-validator
+            - other
+            - ""
+          description: "Practitioner role: gp, consultant, specialist-nurse, referral-coordinator, booking-clerk, rtt-validator, other."
+        registration_body:
+          type: string
+          enum:
+            - GMC
+            - NMC
+            - HCPC
+            - GPhC
+            - other
+            - ""
+          description: "Professional registration body: GMC, NMC, HCPC, GPhC, other."
+        registration_number:
+          type: string
+          maxLength: 50
+          description: Professional registration number.
+        organisation_name:
+          type: string
+          maxLength: 255
+          description: Employing organisation (e.g. NHS trust name, GP practice name).
+        organisation_ods_code:
+          type: string
+          maxLength: 20
+          description: NHS Organisation Data Service (ODS) code for the organisation.
+        site_name:
+          type: string
+          maxLength: 255
+          description: Site or clinic name within the organisation.
+        country_as_iso_3166_1_alpha_2:
+          type: [string, 'null']
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format.
+      required:
+        - name
+        - role
+        - registration_body
+        - registration_number
+        - organisation_name
+        - organisation_ods_code
+        - site_name
+    PractitionerPatch:
+      type: object
+      description: Partial merge-patch fields for a Practitioner (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Name.
+        email:
+          type: [string, 'null']
+          description: Email address.
+        phone:
+          type: [string, 'null']
+          description: Phone number.
+        role:
+          type: string
+          enum:
+            - gp
+            - consultant
+            - specialist-nurse
+            - referral-coordinator
+            - booking-clerk
+            - rtt-validator
+            - other
+            - ""
+          description: "Practitioner role: gp, consultant, specialist-nurse, referral-coordinator, booking-clerk, rtt-validator, other."
+        registration_body:
+          type: string
+          enum:
+            - GMC
+            - NMC
+            - HCPC
+            - GPhC
+            - other
+            - ""
+          description: "Professional registration body: GMC, NMC, HCPC, GPhC, other."
+        registration_number:
+          type: string
+          maxLength: 50
+          description: Professional registration number.
+        organisation_name:
+          type: string
+          maxLength: 255
+          description: Employing organisation (e.g. NHS trust name, GP practice name).
+        organisation_ods_code:
+          type: string
+          maxLength: 20
+          description: NHS Organisation Data Service (ODS) code for the organisation.
+        site_name:
+          type: string
+          maxLength: 255
+          description: Site or clinic name within the organisation.
+        country_as_iso_3166_1_alpha_2:
+          type: [string, 'null']
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format.

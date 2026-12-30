@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Assessor'
+              $ref: '#/components/schemas/AssessorCreate'
       responses:
         '200':
           description: The newly created Assessor
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Assessor'
+              $ref: '#/components/schemas/AssessorPatch'
       responses:
         '200':
           description: The updated Assessor
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Assessor'
+              $ref: '#/components/schemas/AssessorCreate'
       responses:
         '200':
           description: The updated Assessor
@@ -352,7 +352,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Product'
+              $ref: '#/components/schemas/ProductCreate'
       responses:
         '200':
           description: The newly created Product
@@ -436,7 +436,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Product'
+              $ref: '#/components/schemas/ProductPatch'
       responses:
         '200':
           description: The updated Product
@@ -483,7 +483,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Product'
+              $ref: '#/components/schemas/ProductCreate'
       responses:
         '200':
           description: The updated Product
@@ -610,7 +610,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Supplier'
+              $ref: '#/components/schemas/SupplierCreate'
       responses:
         '200':
           description: The newly created Supplier
@@ -694,7 +694,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Supplier'
+              $ref: '#/components/schemas/SupplierPatch'
       responses:
         '200':
           description: The updated Supplier
@@ -741,7 +741,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Supplier'
+              $ref: '#/components/schemas/SupplierCreate'
       responses:
         '200':
           description: The updated Supplier
@@ -868,7 +868,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UkNhsDigitalTechnologyAssessmentCriteria'
+              $ref: '#/components/schemas/UkNhsDigitalTechnologyAssessmentCriteriaCreate'
       responses:
         '200':
           description: The newly created UkNhsDigitalTechnologyAssessmentCriteria
@@ -952,7 +952,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UkNhsDigitalTechnologyAssessmentCriteria'
+              $ref: '#/components/schemas/UkNhsDigitalTechnologyAssessmentCriteriaPatch'
       responses:
         '200':
           description: The updated UkNhsDigitalTechnologyAssessmentCriteria
@@ -999,7 +999,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UkNhsDigitalTechnologyAssessmentCriteria'
+              $ref: '#/components/schemas/UkNhsDigitalTechnologyAssessmentCriteriaCreate'
       responses:
         '200':
           description: The updated UkNhsDigitalTechnologyAssessmentCriteria
@@ -1126,7 +1126,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UkNhsDigitalTechnologyAssessmentCriteriaGradeFlag'
+              $ref: '#/components/schemas/UkNhsDigitalTechnologyAssessmentCriteriaGradeFlagCreate'
       responses:
         '200':
           description: The newly created UkNhsDigitalTechnologyAssessmentCriteriaGradeFlag
@@ -1210,7 +1210,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UkNhsDigitalTechnologyAssessmentCriteriaGradeFlag'
+              $ref: '#/components/schemas/UkNhsDigitalTechnologyAssessmentCriteriaGradeFlagPatch'
       responses:
         '200':
           description: The updated UkNhsDigitalTechnologyAssessmentCriteriaGradeFlag
@@ -1257,7 +1257,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UkNhsDigitalTechnologyAssessmentCriteriaGradeFlag'
+              $ref: '#/components/schemas/UkNhsDigitalTechnologyAssessmentCriteriaGradeFlagCreate'
       responses:
         '200':
           description: The updated UkNhsDigitalTechnologyAssessmentCriteriaGradeFlag
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UkNhsDigitalTechnologyAssessmentCriteriaGradeRule'
+              $ref: '#/components/schemas/UkNhsDigitalTechnologyAssessmentCriteriaGradeRuleCreate'
       responses:
         '200':
           description: The newly created UkNhsDigitalTechnologyAssessmentCriteriaGradeRule
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UkNhsDigitalTechnologyAssessmentCriteriaGradeRule'
+              $ref: '#/components/schemas/UkNhsDigitalTechnologyAssessmentCriteriaGradeRulePatch'
       responses:
         '200':
           description: The updated UkNhsDigitalTechnologyAssessmentCriteriaGradeRule
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UkNhsDigitalTechnologyAssessmentCriteriaGradeRule'
+              $ref: '#/components/schemas/UkNhsDigitalTechnologyAssessmentCriteriaGradeRuleCreate'
       responses:
         '200':
           description: The updated UkNhsDigitalTechnologyAssessmentCriteriaGradeRule
@@ -1642,7 +1642,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UkNhsDigitalTechnologyAssessmentCriteriaGrade'
+              $ref: '#/components/schemas/UkNhsDigitalTechnologyAssessmentCriteriaGradeCreate'
       responses:
         '200':
           description: The newly created UkNhsDigitalTechnologyAssessmentCriteriaGrade
@@ -1726,7 +1726,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UkNhsDigitalTechnologyAssessmentCriteriaGrade'
+              $ref: '#/components/schemas/UkNhsDigitalTechnologyAssessmentCriteriaGradePatch'
       responses:
         '200':
           description: The updated UkNhsDigitalTechnologyAssessmentCriteriaGrade
@@ -1773,7 +1773,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UkNhsDigitalTechnologyAssessmentCriteriaGrade'
+              $ref: '#/components/schemas/UkNhsDigitalTechnologyAssessmentCriteriaGradeCreate'
       responses:
         '200':
           description: The updated UkNhsDigitalTechnologyAssessmentCriteriaGrade
@@ -1887,6 +1887,76 @@ components:
       - organisation
       - role
       description: Person carrying out the DTAC assessment on behalf of an NHS or care organisation.
+    AssessorCreate:
+      type: object
+      description: Writable fields to create or replace a Assessor (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Name of the assessor.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Telephone number.
+        organisation:
+          type: string
+          description: Commissioning or assuring organisation the assessor works for.
+        role:
+          type: string
+          enum:
+          - commissioner
+          - procurement-lead
+          - clinical-safety-officer
+          - information-governance-lead
+          - information-security-lead
+          - digital-lead
+          - other
+          - ''
+          description: Assessor role.
+      required:
+      - name
+      - organisation
+      - role
+    AssessorPatch:
+      type: object
+      description: Partial merge-patch fields for a Assessor (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Name of the assessor.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Telephone number.
+        organisation:
+          type: string
+          description: Commissioning or assuring organisation the assessor works for.
+        role:
+          type: string
+          enum:
+          - commissioner
+          - procurement-lead
+          - clinical-safety-officer
+          - information-governance-lead
+          - information-security-lead
+          - digital-lead
+          - other
+          - ''
+          description: Assessor role.
     Problem:
       type: object
       description: RFC 9457 problem details
@@ -1997,6 +2067,132 @@ components:
       - handlesPatientData
       - isPatientFacing
       description: Digital health technology product under assessment.
+    ProductCreate:
+      type: object
+      description: Writable fields to create or replace a Product (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        supplierId:
+          type: string
+          format: uuid
+          description: Foreign key to the supplier table.
+        name:
+          type: string
+          description: Product name.
+        version:
+          type: string
+          description: Product version or release assessed.
+        description:
+          type: string
+          description: Short description of the product.
+        intendedPurpose:
+          type: string
+          description: Intended purpose as stated by the supplier.
+        productType:
+          type: string
+          enum:
+          - app
+          - web-service
+          - software-as-a-service
+          - wearable-integrated
+          - clinical-decision-support
+          - remote-monitoring
+          - other
+          - ''
+          description: Kind of digital health technology.
+        medicalDeviceClass:
+          type: string
+          enum:
+          - not-a-medical-device
+          - class-i
+          - class-iia
+          - class-iib
+          - class-iii
+          - unknown
+          - ''
+          description: UK MDR 2002 medical device classification.
+        handlesPatientData:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the product processes patient-identifiable data.
+        isPatientFacing:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether patients or the public use the product directly.
+      required:
+      - supplierId
+      - name
+      - version
+      - description
+      - intendedPurpose
+      - productType
+      - medicalDeviceClass
+      - handlesPatientData
+      - isPatientFacing
+    ProductPatch:
+      type: object
+      description: Partial merge-patch fields for a Product (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        supplierId:
+          type: string
+          format: uuid
+          description: Foreign key to the supplier table.
+        name:
+          type: string
+          description: Product name.
+        version:
+          type: string
+          description: Product version or release assessed.
+        description:
+          type: string
+          description: Short description of the product.
+        intendedPurpose:
+          type: string
+          description: Intended purpose as stated by the supplier.
+        productType:
+          type: string
+          enum:
+          - app
+          - web-service
+          - software-as-a-service
+          - wearable-integrated
+          - clinical-decision-support
+          - remote-monitoring
+          - other
+          - ''
+          description: Kind of digital health technology.
+        medicalDeviceClass:
+          type: string
+          enum:
+          - not-a-medical-device
+          - class-i
+          - class-iia
+          - class-iib
+          - class-iii
+          - unknown
+          - ''
+          description: UK MDR 2002 medical device classification.
+        handlesPatientData:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the product processes patient-identifiable data.
+        isPatientFacing:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether patients or the public use the product directly.
     Supplier:
       type: object
       properties:
@@ -2066,6 +2262,111 @@ components:
       - website
       - contactName
       description: Supplier of the digital health technology being assessed.
+    SupplierCreate:
+      type: object
+      description: Writable fields to create or replace a Supplier (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Registered name of the supplier company.
+        tradingName:
+          type: string
+          description: Trading name, if different from the registered name.
+        companyRegistrationNumber:
+          type: string
+          description: Companies House (or equivalent) registration number.
+        countryOfRegistrationAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country of registration as an ISO 3166-1 alpha-2 code.
+        icoRegistrationNumber:
+          type: string
+          description: Information Commissioner's Office data protection fee registration number.
+        website:
+          type: string
+          description: Supplier website URL.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Registered postal address as free text.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postcode of the registered address.
+        contactName:
+          type: string
+          description: Named contact for the assessment.
+        contactEmail:
+          type:
+          - string
+          - 'null'
+          description: Contact email address.
+        contactPhone:
+          type:
+          - string
+          - 'null'
+          description: Contact telephone number.
+      required:
+      - name
+      - tradingName
+      - companyRegistrationNumber
+      - icoRegistrationNumber
+      - website
+      - contactName
+    SupplierPatch:
+      type: object
+      description: Partial merge-patch fields for a Supplier (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Registered name of the supplier company.
+        tradingName:
+          type: string
+          description: Trading name, if different from the registered name.
+        companyRegistrationNumber:
+          type: string
+          description: Companies House (or equivalent) registration number.
+        countryOfRegistrationAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country of registration as an ISO 3166-1 alpha-2 code.
+        icoRegistrationNumber:
+          type: string
+          description: Information Commissioner's Office data protection fee registration number.
+        website:
+          type: string
+          description: Supplier website URL.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Registered postal address as free text.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postcode of the registered address.
+        contactName:
+          type: string
+          description: Named contact for the assessment.
+        contactEmail:
+          type:
+          - string
+          - 'null'
+          description: Contact email address.
+        contactPhone:
+          type:
+          - string
+          - 'null'
+          description: Contact telephone number.
     UkNhsDigitalTechnologyAssessmentCriteria:
       type: object
       properties:
@@ -2674,6 +2975,601 @@ components:
       - sectionGNotes
       - assessorNotes
       description: A DTAC assessment of one digital health technology product by one assessor.
+    UkNhsDigitalTechnologyAssessmentCriteriaCreate:
+      type: object
+      description: Writable fields to create or replace a UkNhsDigitalTechnologyAssessmentCriteria (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        supplierId:
+          type: string
+          format: uuid
+          description: Foreign key to the supplier table.
+        productId:
+          type: string
+          format: uuid
+          description: Foreign key to the product table.
+        assessorId:
+          type: string
+          format: uuid
+          description: Foreign key to the assessor table.
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - reviewed
+          - approved
+          - rejected
+          description: Workflow status of the assessment.
+        assessmentDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the assessment was carried out.
+        reviewDueDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the assessment must next be reviewed.
+        dtacVersion:
+          type: string
+          maxLength: 50
+          description: Version of the NHS England DTAC the assessment was made against.
+        commissioningOrganisation:
+          type: string
+          maxLength: 255
+          description: Organisation commissioning or procuring the product.
+        a1CompanyRegisteredInUk:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion A1 (mandatory): The supplier is a registered company or legal entity
+            with a verifiable registration number.'
+        a2IcoRegistrationCurrent:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion A2 (mandatory): The supplier has a current ICO data protection fee registration
+            (or a documented exemption).'
+        a3SeniorResponsibleOwnerNamed:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion A3 (mandatory): A named senior individual is accountable for the product''s
+            compliance.'
+        a4IncidentContactPublished:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion A4 (advisory): A contact point for incident and safety reports is published
+            to commissioners and users.'
+        sectionANotes:
+          type: string
+          description: Assessor notes and evidence references for section A (Company information).
+        b1IntendedUseAndUsersDefined:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion B1 (mandatory): The intended purpose, target users and care setting
+            are clearly defined.'
+        b2EvidenceOfBenefit:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion B2 (mandatory): Evidence demonstrates the product''s benefit to patients,
+            staff or the system.'
+        b3OutcomeMeasuresDefined:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion B3 (advisory): Measurable outcomes and an evaluation plan are defined.'
+        b4CostEffectivenessEvidence:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion B4 (advisory): Evidence of cost-effectiveness or economic value is available.'
+        sectionBNotes:
+          type: string
+          description: Assessor notes and evidence references for section B (Value proposition).
+        c1ClinicalSafetyOfficerNamed:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion C1 (mandatory): A named Clinical Safety Officer (a registered clinician
+            with clinical risk management training) is appointed.'
+        c2ClinicalRiskManagementPlan:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion C2 (mandatory): A DCB0129 Clinical Risk Management Plan exists and is
+            current.'
+        c3HazardLogMaintained:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion C3 (mandatory): A DCB0129 Hazard Log is maintained and hazards are mitigated
+            to acceptable levels.'
+        c4ClinicalSafetyCaseReport:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion C4 (mandatory): A DCB0129 Clinical Safety Case Report is complete and
+            signed off by the Clinical Safety Officer.'
+        c5ClinicalSafetyOfficerRegistrationVerified:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion C5 (mandatory): The Clinical Safety Officer''s professional registration
+            has been verified.'
+        c6MedicalDeviceRegistrationIfApplicable:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion C6 (mandatory): If the product is a medical device, it is correctly
+            classified and has UKCA/CE marking and MHRA registration.'
+        c7PostMarketSurveillance:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion C7 (advisory): A process exists to monitor safety in live use and to
+            report incidents.'
+        sectionCNotes:
+          type: string
+          description: Assessor notes and evidence references for section C (Clinical safety).
+        d1DataProtectionOfficerOrLead:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion D1 (mandatory): A Data Protection Officer or named data protection lead
+            is appointed.'
+        d2DpiaCompleted:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion D2 (mandatory): A Data Protection Impact Assessment has been completed
+            and is kept under review.'
+        d3DsptStandardsMet:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion D3 (mandatory): The Data Security and Protection Toolkit assessment
+            meets or exceeds standards.'
+        d4LawfulBasisDocumented:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion D4 (mandatory): The lawful basis for each processing purpose (UK GDPR
+            Art. 6 and Art. 9) is documented.'
+        d5ControllerProcessorRolesDefined:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion D5 (mandatory): Controller, joint controller and processor roles are
+            defined in contracts.'
+        d6DataLocationAndTransfers:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion D6 (mandatory): Data is processed in the UK, or international transfers
+            have lawful safeguards.'
+        d7RetentionAndDeletionPolicy:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion D7 (mandatory): A retention and secure-deletion policy aligned with
+            NHS records guidance is in place.'
+        d8PrivacyNoticePublished:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion D8 (mandatory): A clear, accessible privacy notice is published to users.'
+        d9DataSubjectRightsSupported:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion D9 (advisory): Processes support data subject rights (access, rectification,
+            erasure, objection, portability).'
+        sectionDNotes:
+          type: string
+          description: Assessor notes and evidence references for section D (Data protection).
+        e1CyberEssentialsPlusOrIso27001:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion E1 (mandatory): The supplier holds Cyber Essentials Plus or ISO 27001
+            certification (or equivalent assured evidence).'
+        e2PenetrationTestWithin12Months:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion E2 (mandatory): An independent penetration test was completed within
+            the last 12 months and findings addressed.'
+        e3VulnerabilityManagement:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion E3 (mandatory): A vulnerability management and patching process is operated
+            with defined timescales.'
+        e4EncryptionInTransitAndAtRest:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion E4 (mandatory): Data is encrypted in transit and at rest using current
+            standards.'
+        e5AccessControlAndMfa:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion E5 (mandatory): Role-based access control with multi-factor authentication
+            for privileged and remote access.'
+        e6AuditLogging:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion E6 (mandatory): Security-relevant events and access to patient data
+            are logged and monitored.'
+        e7BusinessContinuityAndBackup:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion E7 (mandatory): Tested backup, disaster recovery and business continuity
+            arrangements exist.'
+        e8SecureDevelopmentLifecycle:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion E8 (advisory): A secure software development lifecycle, including dependency
+            and supply-chain controls, is followed.'
+        e9IncidentResponseAndBreachNotification:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion E9 (mandatory): A security incident response plan with breach notification
+            timescales exists.'
+        sectionENotes:
+          type: string
+          description: Assessor notes and evidence references for section E (Technical security).
+        f1OpenStandardsApis:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion F1 (mandatory): The product exposes documented APIs that use open standards.'
+        f2FhirOrNhsStandardApis:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion F2 (advisory): The product supports HL7 FHIR or other relevant NHS interoperability
+            standards.'
+        f3NhsNumberSupported:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion F3 (mandatory): The NHS Number is supported as the primary patient identifier
+            where patient data is held.'
+        f4ClinicalTerminologyStandards:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion F4 (advisory): SNOMED CT, dm+d or other mandated clinical terminologies
+            are used where relevant.'
+        f5NhsLoginIntegration:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion F5 (advisory): NHS login is supported for patient-facing authentication
+            where relevant.'
+        f6NhsSystemsIntegrationDocumented:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion F6 (advisory): Integration with NHS systems (for example NHS App, GP
+            Connect, national services) is documented.'
+        f7DataPortabilityExport:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion F7 (mandatory): Patient and organisational data can be exported in a
+            structured, machine-readable format.'
+        sectionFNotes:
+          type: string
+          description: Assessor notes and evidence references for section F (Interoperability).
+        g1UserResearchWithTargetUsers:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion G1 (mandatory): User research with the intended users has informed the
+            design.'
+        g2WcagAaConformance:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion G2 (mandatory): The product conforms to the WCAG level AA version specified
+            by DTAC.'
+        g3AccessibilityStatementPublished:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion G3 (mandatory): An accessibility statement meeting UK public-sector
+            requirements is published.'
+        g4NhsServiceManualFollowed:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion G4 (advisory): The NHS digital service manual design guidance is followed.'
+        g5AssistiveTechnologyTested:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion G5 (mandatory): The product has been tested with assistive technologies.'
+        g6DigitalInclusionConsidered:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion G6 (advisory): Digital inclusion and non-digital alternatives are considered.'
+        g7UserFeedbackMechanism:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion G7 (advisory): A mechanism exists for users to give feedback and report
+            accessibility problems.'
+        sectionGNotes:
+          type: string
+          description: Assessor notes and evidence references for section G (Usability and accessibility).
+        assessorNotes:
+          type: string
+          description: Overall assessor notes.
+      required:
+      - supplierId
+      - productId
+      - assessorId
+      - status
+      - dtacVersion
+      - commissioningOrganisation
+      - a1CompanyRegisteredInUk
+      - a2IcoRegistrationCurrent
+      - a3SeniorResponsibleOwnerNamed
+      - a4IncidentContactPublished
+      - sectionANotes
+      - b1IntendedUseAndUsersDefined
+      - b2EvidenceOfBenefit
+      - b3OutcomeMeasuresDefined
+      - b4CostEffectivenessEvidence
+      - sectionBNotes
+      - c1ClinicalSafetyOfficerNamed
+      - c2ClinicalRiskManagementPlan
+      - c3HazardLogMaintained
+      - c4ClinicalSafetyCaseReport
+      - c5ClinicalSafetyOfficerRegistrationVerified
+      - c6MedicalDeviceRegistrationIfApplicable
+      - c7PostMarketSurveillance
+      - sectionCNotes
+      - d1DataProtectionOfficerOrLead
+      - d2DpiaCompleted
+      - d3DsptStandardsMet
+      - d4LawfulBasisDocumented
+      - d5ControllerProcessorRolesDefined
+      - d6DataLocationAndTransfers
+      - d7RetentionAndDeletionPolicy
+      - d8PrivacyNoticePublished
+      - d9DataSubjectRightsSupported
+      - sectionDNotes
+      - e1CyberEssentialsPlusOrIso27001
+      - e2PenetrationTestWithin12Months
+      - e3VulnerabilityManagement
+      - e4EncryptionInTransitAndAtRest
+      - e5AccessControlAndMfa
+      - e6AuditLogging
+      - e7BusinessContinuityAndBackup
+      - e8SecureDevelopmentLifecycle
+      - e9IncidentResponseAndBreachNotification
+      - sectionENotes
+      - f1OpenStandardsApis
+      - f2FhirOrNhsStandardApis
+      - f3NhsNumberSupported
+      - f4ClinicalTerminologyStandards
+      - f5NhsLoginIntegration
+      - f6NhsSystemsIntegrationDocumented
+      - f7DataPortabilityExport
+      - sectionFNotes
+      - g1UserResearchWithTargetUsers
+      - g2WcagAaConformance
+      - g3AccessibilityStatementPublished
+      - g4NhsServiceManualFollowed
+      - g5AssistiveTechnologyTested
+      - g6DigitalInclusionConsidered
+      - g7UserFeedbackMechanism
+      - sectionGNotes
+      - assessorNotes
     UkNhsDigitalTechnologyAssessmentCriteriaGrade:
       type: object
       properties:
@@ -2824,6 +3720,143 @@ components:
       - finalOutcome
       - gradedAt
       description: Computed and signed-off DTAC outcome for an assessment.
+    UkNhsDigitalTechnologyAssessmentCriteriaGradeCreate:
+      type: object
+      description: Writable fields to create or replace a UkNhsDigitalTechnologyAssessmentCriteriaGrade
+        (server-managed id, created_at, and updated_at omitted).
+      properties:
+        ukNhsDigitalTechnologyAssessmentCriteriaId:
+          type: string
+          format: uuid
+          description: Foreign key to the uk_nhs_digital_technology_assessment_criteria table.
+        outcome:
+          type: string
+          enum:
+          - meets
+          - conditional
+          - does-not-meet
+          - incomplete
+          - ''
+          description: Overall DTAC outcome computed by the engine.
+        mandatoryTotal:
+          type: integer
+          format: int32
+          description: Number of mandatory criteria that apply (not-applicable excluded).
+        mandatoryMet:
+          type: integer
+          format: int32
+          description: Number of applicable mandatory criteria rated met.
+        advisoryTotal:
+          type: integer
+          format: int32
+          description: Number of advisory criteria that apply.
+        advisoryMet:
+          type: integer
+          format: int32
+          description: Number of applicable advisory criteria rated met.
+        sectionAResult:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - incomplete
+          - ''
+          description: Section A (Company information) result.
+        sectionBResult:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - incomplete
+          - ''
+          description: Section B (Value proposition) result.
+        sectionCResult:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - incomplete
+          - ''
+          description: Section C (Clinical safety) result.
+        sectionDResult:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - incomplete
+          - ''
+          description: Section D (Data protection) result.
+        sectionEResult:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - incomplete
+          - ''
+          description: Section E (Technical security) result.
+        sectionFResult:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - incomplete
+          - ''
+          description: Section F (Interoperability) result.
+        sectionGResult:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - incomplete
+          - ''
+          description: Section G (Usability and accessibility) result.
+        assessorOverrideReason:
+          type: string
+          maxLength: 500
+          description: Reason the assessor's final decision differs from the computed outcome.
+        finalOutcome:
+          type: string
+          enum:
+          - meets
+          - conditional
+          - does-not-meet
+          - incomplete
+          - ''
+          description: Outcome signed off by the assessor.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp when the assessor signed off.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the outcome was computed.
+      required:
+      - ukNhsDigitalTechnologyAssessmentCriteriaId
+      - outcome
+      - mandatoryTotal
+      - mandatoryMet
+      - advisoryTotal
+      - advisoryMet
+      - sectionAResult
+      - sectionBResult
+      - sectionCResult
+      - sectionDResult
+      - sectionEResult
+      - sectionFResult
+      - sectionGResult
+      - assessorOverrideReason
+      - finalOutcome
+      - gradedAt
     UkNhsDigitalTechnologyAssessmentCriteriaGradeFlag:
       type: object
       properties:
@@ -2881,6 +3914,208 @@ components:
       - severity
       - message
       description: Flagged issues raised for this assessment.
+    UkNhsDigitalTechnologyAssessmentCriteriaGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a UkNhsDigitalTechnologyAssessmentCriteriaGradeFlag
+        (server-managed id, created_at, and updated_at omitted).
+      properties:
+        ukNhsDigitalTechnologyAssessmentCriteriaGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the grade table.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Identifier of the flag.
+        category:
+          type: string
+          enum:
+          - company
+          - value-proposition
+          - clinical-safety
+          - data-protection
+          - technical-security
+          - interoperability
+          - accessibility
+          - completeness
+          - ''
+          description: Flag category.
+        severity:
+          type: string
+          enum:
+          - info
+          - warning
+          - critical
+          - ''
+          description: Flag severity.
+        message:
+          type: string
+          maxLength: 500
+          description: Human-readable flag message.
+      required:
+      - ukNhsDigitalTechnologyAssessmentCriteriaGradeId
+      - flagId
+      - category
+      - severity
+      - message
+    UkNhsDigitalTechnologyAssessmentCriteriaGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a UkNhsDigitalTechnologyAssessmentCriteriaGradeFlag
+        (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        ukNhsDigitalTechnologyAssessmentCriteriaGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the grade table.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Identifier of the flag.
+        category:
+          type: string
+          enum:
+          - company
+          - value-proposition
+          - clinical-safety
+          - data-protection
+          - technical-security
+          - interoperability
+          - accessibility
+          - completeness
+          - ''
+          description: Flag category.
+        severity:
+          type: string
+          enum:
+          - info
+          - warning
+          - critical
+          - ''
+          description: Flag severity.
+        message:
+          type: string
+          maxLength: 500
+          description: Human-readable flag message.
+    UkNhsDigitalTechnologyAssessmentCriteriaGradePatch:
+      type: object
+      description: Partial merge-patch fields for a UkNhsDigitalTechnologyAssessmentCriteriaGrade (omitted
+        fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        ukNhsDigitalTechnologyAssessmentCriteriaId:
+          type: string
+          format: uuid
+          description: Foreign key to the uk_nhs_digital_technology_assessment_criteria table.
+        outcome:
+          type: string
+          enum:
+          - meets
+          - conditional
+          - does-not-meet
+          - incomplete
+          - ''
+          description: Overall DTAC outcome computed by the engine.
+        mandatoryTotal:
+          type: integer
+          format: int32
+          description: Number of mandatory criteria that apply (not-applicable excluded).
+        mandatoryMet:
+          type: integer
+          format: int32
+          description: Number of applicable mandatory criteria rated met.
+        advisoryTotal:
+          type: integer
+          format: int32
+          description: Number of advisory criteria that apply.
+        advisoryMet:
+          type: integer
+          format: int32
+          description: Number of applicable advisory criteria rated met.
+        sectionAResult:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - incomplete
+          - ''
+          description: Section A (Company information) result.
+        sectionBResult:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - incomplete
+          - ''
+          description: Section B (Value proposition) result.
+        sectionCResult:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - incomplete
+          - ''
+          description: Section C (Clinical safety) result.
+        sectionDResult:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - incomplete
+          - ''
+          description: Section D (Data protection) result.
+        sectionEResult:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - incomplete
+          - ''
+          description: Section E (Technical security) result.
+        sectionFResult:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - incomplete
+          - ''
+          description: Section F (Interoperability) result.
+        sectionGResult:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - incomplete
+          - ''
+          description: Section G (Usability and accessibility) result.
+        assessorOverrideReason:
+          type: string
+          maxLength: 500
+          description: Reason the assessor's final decision differs from the computed outcome.
+        finalOutcome:
+          type: string
+          enum:
+          - meets
+          - conditional
+          - does-not-meet
+          - incomplete
+          - ''
+          description: Outcome signed off by the assessor.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp when the assessor signed off.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the outcome was computed.
     UkNhsDigitalTechnologyAssessmentCriteriaGradeRule:
       type: object
       properties:
@@ -2993,3 +4228,726 @@ components:
       - mandatory
       - description
       description: Audit trail of every criterion rule that fired for this assessment.
+    UkNhsDigitalTechnologyAssessmentCriteriaGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a UkNhsDigitalTechnologyAssessmentCriteriaGradeRule
+        (server-managed id, created_at, and updated_at omitted).
+      properties:
+        gradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the grade table.
+        ruleId:
+          type: string
+          maxLength: 30
+          description: Identifier of the rule that fired.
+        section:
+          type: string
+          enum:
+          - a
+          - b
+          - c
+          - d
+          - e
+          - f
+          - g
+          description: DTAC section letter.
+        criterionId:
+          type: string
+          enum:
+          - a1
+          - a2
+          - a3
+          - a4
+          - b1
+          - b2
+          - b3
+          - b4
+          - c1
+          - c2
+          - c3
+          - c4
+          - c5
+          - c6
+          - c7
+          - d1
+          - d2
+          - d3
+          - d4
+          - d5
+          - d6
+          - d7
+          - d8
+          - d9
+          - e1
+          - e2
+          - e3
+          - e4
+          - e5
+          - e6
+          - e7
+          - e8
+          - e9
+          - f1
+          - f2
+          - f3
+          - f4
+          - f5
+          - f6
+          - f7
+          - g1
+          - g2
+          - g3
+          - g4
+          - g5
+          - g6
+          - g7
+          description: Criterion identifier, for example c2.
+        status:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: Status of the criterion when the rule fired.
+        mandatory:
+          type: boolean
+          description: Whether the criterion is mandatory.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable rule description.
+      required:
+      - gradeId
+      - ruleId
+      - section
+      - criterionId
+      - status
+      - mandatory
+      - description
+    UkNhsDigitalTechnologyAssessmentCriteriaGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a UkNhsDigitalTechnologyAssessmentCriteriaGradeRule
+        (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        gradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the grade table.
+        ruleId:
+          type: string
+          maxLength: 30
+          description: Identifier of the rule that fired.
+        section:
+          type: string
+          enum:
+          - a
+          - b
+          - c
+          - d
+          - e
+          - f
+          - g
+          description: DTAC section letter.
+        criterionId:
+          type: string
+          enum:
+          - a1
+          - a2
+          - a3
+          - a4
+          - b1
+          - b2
+          - b3
+          - b4
+          - c1
+          - c2
+          - c3
+          - c4
+          - c5
+          - c6
+          - c7
+          - d1
+          - d2
+          - d3
+          - d4
+          - d5
+          - d6
+          - d7
+          - d8
+          - d9
+          - e1
+          - e2
+          - e3
+          - e4
+          - e5
+          - e6
+          - e7
+          - e8
+          - e9
+          - f1
+          - f2
+          - f3
+          - f4
+          - f5
+          - f6
+          - f7
+          - g1
+          - g2
+          - g3
+          - g4
+          - g5
+          - g6
+          - g7
+          description: Criterion identifier, for example c2.
+        status:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: Status of the criterion when the rule fired.
+        mandatory:
+          type: boolean
+          description: Whether the criterion is mandatory.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable rule description.
+    UkNhsDigitalTechnologyAssessmentCriteriaPatch:
+      type: object
+      description: Partial merge-patch fields for a UkNhsDigitalTechnologyAssessmentCriteria (omitted
+        fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        supplierId:
+          type: string
+          format: uuid
+          description: Foreign key to the supplier table.
+        productId:
+          type: string
+          format: uuid
+          description: Foreign key to the product table.
+        assessorId:
+          type: string
+          format: uuid
+          description: Foreign key to the assessor table.
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - reviewed
+          - approved
+          - rejected
+          description: Workflow status of the assessment.
+        assessmentDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the assessment was carried out.
+        reviewDueDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the assessment must next be reviewed.
+        dtacVersion:
+          type: string
+          maxLength: 50
+          description: Version of the NHS England DTAC the assessment was made against.
+        commissioningOrganisation:
+          type: string
+          maxLength: 255
+          description: Organisation commissioning or procuring the product.
+        a1CompanyRegisteredInUk:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion A1 (mandatory): The supplier is a registered company or legal entity
+            with a verifiable registration number.'
+        a2IcoRegistrationCurrent:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion A2 (mandatory): The supplier has a current ICO data protection fee registration
+            (or a documented exemption).'
+        a3SeniorResponsibleOwnerNamed:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion A3 (mandatory): A named senior individual is accountable for the product''s
+            compliance.'
+        a4IncidentContactPublished:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion A4 (advisory): A contact point for incident and safety reports is published
+            to commissioners and users.'
+        sectionANotes:
+          type: string
+          description: Assessor notes and evidence references for section A (Company information).
+        b1IntendedUseAndUsersDefined:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion B1 (mandatory): The intended purpose, target users and care setting
+            are clearly defined.'
+        b2EvidenceOfBenefit:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion B2 (mandatory): Evidence demonstrates the product''s benefit to patients,
+            staff or the system.'
+        b3OutcomeMeasuresDefined:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion B3 (advisory): Measurable outcomes and an evaluation plan are defined.'
+        b4CostEffectivenessEvidence:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion B4 (advisory): Evidence of cost-effectiveness or economic value is available.'
+        sectionBNotes:
+          type: string
+          description: Assessor notes and evidence references for section B (Value proposition).
+        c1ClinicalSafetyOfficerNamed:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion C1 (mandatory): A named Clinical Safety Officer (a registered clinician
+            with clinical risk management training) is appointed.'
+        c2ClinicalRiskManagementPlan:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion C2 (mandatory): A DCB0129 Clinical Risk Management Plan exists and is
+            current.'
+        c3HazardLogMaintained:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion C3 (mandatory): A DCB0129 Hazard Log is maintained and hazards are mitigated
+            to acceptable levels.'
+        c4ClinicalSafetyCaseReport:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion C4 (mandatory): A DCB0129 Clinical Safety Case Report is complete and
+            signed off by the Clinical Safety Officer.'
+        c5ClinicalSafetyOfficerRegistrationVerified:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion C5 (mandatory): The Clinical Safety Officer''s professional registration
+            has been verified.'
+        c6MedicalDeviceRegistrationIfApplicable:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion C6 (mandatory): If the product is a medical device, it is correctly
+            classified and has UKCA/CE marking and MHRA registration.'
+        c7PostMarketSurveillance:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion C7 (advisory): A process exists to monitor safety in live use and to
+            report incidents.'
+        sectionCNotes:
+          type: string
+          description: Assessor notes and evidence references for section C (Clinical safety).
+        d1DataProtectionOfficerOrLead:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion D1 (mandatory): A Data Protection Officer or named data protection lead
+            is appointed.'
+        d2DpiaCompleted:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion D2 (mandatory): A Data Protection Impact Assessment has been completed
+            and is kept under review.'
+        d3DsptStandardsMet:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion D3 (mandatory): The Data Security and Protection Toolkit assessment
+            meets or exceeds standards.'
+        d4LawfulBasisDocumented:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion D4 (mandatory): The lawful basis for each processing purpose (UK GDPR
+            Art. 6 and Art. 9) is documented.'
+        d5ControllerProcessorRolesDefined:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion D5 (mandatory): Controller, joint controller and processor roles are
+            defined in contracts.'
+        d6DataLocationAndTransfers:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion D6 (mandatory): Data is processed in the UK, or international transfers
+            have lawful safeguards.'
+        d7RetentionAndDeletionPolicy:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion D7 (mandatory): A retention and secure-deletion policy aligned with
+            NHS records guidance is in place.'
+        d8PrivacyNoticePublished:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion D8 (mandatory): A clear, accessible privacy notice is published to users.'
+        d9DataSubjectRightsSupported:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion D9 (advisory): Processes support data subject rights (access, rectification,
+            erasure, objection, portability).'
+        sectionDNotes:
+          type: string
+          description: Assessor notes and evidence references for section D (Data protection).
+        e1CyberEssentialsPlusOrIso27001:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion E1 (mandatory): The supplier holds Cyber Essentials Plus or ISO 27001
+            certification (or equivalent assured evidence).'
+        e2PenetrationTestWithin12Months:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion E2 (mandatory): An independent penetration test was completed within
+            the last 12 months and findings addressed.'
+        e3VulnerabilityManagement:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion E3 (mandatory): A vulnerability management and patching process is operated
+            with defined timescales.'
+        e4EncryptionInTransitAndAtRest:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion E4 (mandatory): Data is encrypted in transit and at rest using current
+            standards.'
+        e5AccessControlAndMfa:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion E5 (mandatory): Role-based access control with multi-factor authentication
+            for privileged and remote access.'
+        e6AuditLogging:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion E6 (mandatory): Security-relevant events and access to patient data
+            are logged and monitored.'
+        e7BusinessContinuityAndBackup:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion E7 (mandatory): Tested backup, disaster recovery and business continuity
+            arrangements exist.'
+        e8SecureDevelopmentLifecycle:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion E8 (advisory): A secure software development lifecycle, including dependency
+            and supply-chain controls, is followed.'
+        e9IncidentResponseAndBreachNotification:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion E9 (mandatory): A security incident response plan with breach notification
+            timescales exists.'
+        sectionENotes:
+          type: string
+          description: Assessor notes and evidence references for section E (Technical security).
+        f1OpenStandardsApis:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion F1 (mandatory): The product exposes documented APIs that use open standards.'
+        f2FhirOrNhsStandardApis:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion F2 (advisory): The product supports HL7 FHIR or other relevant NHS interoperability
+            standards.'
+        f3NhsNumberSupported:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion F3 (mandatory): The NHS Number is supported as the primary patient identifier
+            where patient data is held.'
+        f4ClinicalTerminologyStandards:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion F4 (advisory): SNOMED CT, dm+d or other mandated clinical terminologies
+            are used where relevant.'
+        f5NhsLoginIntegration:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion F5 (advisory): NHS login is supported for patient-facing authentication
+            where relevant.'
+        f6NhsSystemsIntegrationDocumented:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion F6 (advisory): Integration with NHS systems (for example NHS App, GP
+            Connect, national services) is documented.'
+        f7DataPortabilityExport:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion F7 (mandatory): Patient and organisational data can be exported in a
+            structured, machine-readable format.'
+        sectionFNotes:
+          type: string
+          description: Assessor notes and evidence references for section F (Interoperability).
+        g1UserResearchWithTargetUsers:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion G1 (mandatory): User research with the intended users has informed the
+            design.'
+        g2WcagAaConformance:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion G2 (mandatory): The product conforms to the WCAG level AA version specified
+            by DTAC.'
+        g3AccessibilityStatementPublished:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion G3 (mandatory): An accessibility statement meeting UK public-sector
+            requirements is published.'
+        g4NhsServiceManualFollowed:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion G4 (advisory): The NHS digital service manual design guidance is followed.'
+        g5AssistiveTechnologyTested:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion G5 (mandatory): The product has been tested with assistive technologies.'
+        g6DigitalInclusionConsidered:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion G6 (advisory): Digital inclusion and non-digital alternatives are considered.'
+        g7UserFeedbackMechanism:
+          type: string
+          enum:
+          - met
+          - partially-met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion G7 (advisory): A mechanism exists for users to give feedback and report
+            accessibility problems.'
+        sectionGNotes:
+          type: string
+          description: Assessor notes and evidence references for section G (Usability and accessibility).
+        assessorNotes:
+          type: string
+          description: Overall assessor notes.

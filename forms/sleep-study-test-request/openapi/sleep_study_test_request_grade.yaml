@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/SleepStudyTestRequestGrade"
+              $ref: "#/components/schemas/SleepStudyTestRequestGradeCreate"
       responses:
         "200":
           description: The newly created SleepStudyTestRequestGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/SleepStudyTestRequestGrade"
+              $ref: "#/components/schemas/SleepStudyTestRequestGradePatch"
       responses:
         "200":
           description: The updated SleepStudyTestRequestGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/SleepStudyTestRequestGrade"
+              $ref: "#/components/schemas/SleepStudyTestRequestGradeCreate"
       responses:
         "200":
           description: The updated SleepStudyTestRequestGrade
@@ -381,3 +381,138 @@ components:
         - clinician_notes
         - graded_at
       description: "Computed four-axis grading result: appropriateness (1-9, NICE NG202 / SIGN), clinical priority, request completeness, and triage."
+    SleepStudyTestRequestGradeCreate:
+      type: object
+      description: Writable fields to create or replace a SleepStudyTestRequestGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        sleep_study_test_request_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent request (unique, 1:1).
+        appropriateness_score:
+          type: [integer, 'null']
+          format: int32
+          description: Appropriateness score (1-9), from Epworth / STOP-BANG and indication match (NICE NG202 / SIGN).
+        appropriateness_band:
+          type: string
+          enum:
+            - usually-appropriate
+            - may-be-appropriate
+            - usually-not-appropriate
+            - ""
+          description: "Appropriateness band: usually-appropriate (7-9), may-be-appropriate (4-6), usually-not-appropriate (1-3)."
+        priority_band:
+          type: string
+          enum:
+            - low
+            - moderate
+            - high
+            - ""
+          description: "Clinical priority band: low, moderate, high (raised by occupational driving and severe sleepiness)."
+        completeness_percent:
+          type: [integer, 'null']
+          format: int32
+          description: Request completeness as a percentage of mandatory fields (0-100).
+        triage_tier:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - ""
+          description: "Assigned triage tier: routine, urgent."
+        target_timeframe:
+          type: string
+          maxLength: 50
+          description: Target timeframe for the study implied by the triage tier.
+        recommendation:
+          type: string
+          enum:
+            - accept
+            - query-referrer
+            - redirect
+            - reject
+            - ""
+          description: "Vetting recommendation: accept, query-referrer, redirect, reject."
+        clinician_notes:
+          type: string
+          description: Free-text vetting notes.
+        signed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp of vetting clinician electronic signature.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
+      required:
+        - sleep_study_test_request_id
+        - appropriateness_band
+        - priority_band
+        - triage_tier
+        - target_timeframe
+        - recommendation
+        - clinician_notes
+        - graded_at
+    SleepStudyTestRequestGradePatch:
+      type: object
+      description: Partial merge-patch fields for a SleepStudyTestRequestGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        sleep_study_test_request_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent request (unique, 1:1).
+        appropriateness_score:
+          type: [integer, 'null']
+          format: int32
+          description: Appropriateness score (1-9), from Epworth / STOP-BANG and indication match (NICE NG202 / SIGN).
+        appropriateness_band:
+          type: string
+          enum:
+            - usually-appropriate
+            - may-be-appropriate
+            - usually-not-appropriate
+            - ""
+          description: "Appropriateness band: usually-appropriate (7-9), may-be-appropriate (4-6), usually-not-appropriate (1-3)."
+        priority_band:
+          type: string
+          enum:
+            - low
+            - moderate
+            - high
+            - ""
+          description: "Clinical priority band: low, moderate, high (raised by occupational driving and severe sleepiness)."
+        completeness_percent:
+          type: [integer, 'null']
+          format: int32
+          description: Request completeness as a percentage of mandatory fields (0-100).
+        triage_tier:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - ""
+          description: "Assigned triage tier: routine, urgent."
+        target_timeframe:
+          type: string
+          maxLength: 50
+          description: Target timeframe for the study implied by the triage tier.
+        recommendation:
+          type: string
+          enum:
+            - accept
+            - query-referrer
+            - redirect
+            - reject
+            - ""
+          description: "Vetting recommendation: accept, query-referrer, redirect, reject."
+        clinician_notes:
+          type: string
+          description: Free-text vetting notes.
+        signed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp of vetting clinician electronic signature.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.

@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ApgarScore"
+              $ref: "#/components/schemas/ApgarScoreCreate"
       responses:
         "200":
           description: The newly created ApgarScore
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ApgarScore"
+              $ref: "#/components/schemas/ApgarScorePatch"
       responses:
         "200":
           description: The updated ApgarScore
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ApgarScore"
+              $ref: "#/components/schemas/ApgarScoreCreate"
       responses:
         "200":
           description: The updated ApgarScore
@@ -397,3 +397,169 @@ components:
         - resuscitation_measures
         - clinician_note
       description: "Parent Apgar-score assessment record: birth context, newborn identification, and resuscitation notes; the repeated five-sign scores are held in the apgar_score_timepoint child table."
+    ApgarScoreCreate:
+      type: object
+      description: Writable fields to create or replace a ApgarScore (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the newborn patient being assessed (delete restricted).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the attending clinician (optional; delete restricted).
+        clinician_name:
+          type: string
+          maxLength: 255
+          description: Name of the attending clinician as recorded on the assessment.
+        clinician_role:
+          type: string
+          enum:
+            - midwife
+            - obstetrician
+            - neonatologist
+            - neonatal-nurse
+            - paediatrician
+            - other
+            - ""
+          description: "Role of the attending clinician: midwife, obstetrician, neonatologist, neonatal-nurse, paediatrician, or other."
+        born_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time of birth.
+        care_setting:
+          type: string
+          enum:
+            - delivery-room
+            - theatre
+            - birth-centre
+            - home
+            - neonatal-unit
+            - other
+            - ""
+          description: "Care setting where the birth took place: delivery-room, theatre, birth-centre, home, neonatal-unit, or other."
+        gestational_age_weeks:
+          type: [number, 'null']
+          format: double
+          description: Gestational age at birth, in completed weeks.
+        mode_of_delivery:
+          type: string
+          enum:
+            - vaginal
+            - assisted
+            - caesarean
+            - other
+            - ""
+          description: "Mode of delivery: vaginal, assisted, caesarean, or other."
+        newborn_identifier:
+          type: string
+          maxLength: 100
+          description: Local identifier for the newborn as recorded on the assessment.
+        sex:
+          type: string
+          enum:
+            - female
+            - male
+            - intersex
+            - unknown
+            - ""
+          description: "Newborn sex: female, male, intersex, or unknown."
+        birth_order:
+          type: [integer, 'null']
+          format: int32
+          description: Birth order for multiple births (1 for a singleton).
+        resuscitation_measures:
+          type: string
+          description: Free-text description of resuscitation measures given (drying, stimulation, oxygen, IPPV, chest compressions, etc.).
+        clinician_note:
+          type: string
+          description: Free-text clinical note recorded with the assessment.
+      required:
+        - patient_id
+        - clinician_name
+        - clinician_role
+        - care_setting
+        - mode_of_delivery
+        - newborn_identifier
+        - sex
+        - resuscitation_measures
+        - clinician_note
+    ApgarScorePatch:
+      type: object
+      description: Partial merge-patch fields for a ApgarScore (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the newborn patient being assessed (delete restricted).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the attending clinician (optional; delete restricted).
+        clinician_name:
+          type: string
+          maxLength: 255
+          description: Name of the attending clinician as recorded on the assessment.
+        clinician_role:
+          type: string
+          enum:
+            - midwife
+            - obstetrician
+            - neonatologist
+            - neonatal-nurse
+            - paediatrician
+            - other
+            - ""
+          description: "Role of the attending clinician: midwife, obstetrician, neonatologist, neonatal-nurse, paediatrician, or other."
+        born_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time of birth.
+        care_setting:
+          type: string
+          enum:
+            - delivery-room
+            - theatre
+            - birth-centre
+            - home
+            - neonatal-unit
+            - other
+            - ""
+          description: "Care setting where the birth took place: delivery-room, theatre, birth-centre, home, neonatal-unit, or other."
+        gestational_age_weeks:
+          type: [number, 'null']
+          format: double
+          description: Gestational age at birth, in completed weeks.
+        mode_of_delivery:
+          type: string
+          enum:
+            - vaginal
+            - assisted
+            - caesarean
+            - other
+            - ""
+          description: "Mode of delivery: vaginal, assisted, caesarean, or other."
+        newborn_identifier:
+          type: string
+          maxLength: 100
+          description: Local identifier for the newborn as recorded on the assessment.
+        sex:
+          type: string
+          enum:
+            - female
+            - male
+            - intersex
+            - unknown
+            - ""
+          description: "Newborn sex: female, male, intersex, or unknown."
+        birth_order:
+          type: [integer, 'null']
+          format: int32
+          description: Birth order for multiple births (1 for a singleton).
+        resuscitation_measures:
+          type: string
+          description: Free-text description of resuscitation measures given (drying, stimulation, oxygen, IPPV, chest compressions, etc.).
+        clinician_note:
+          type: string
+          description: Free-text clinical note recorded with the assessment.

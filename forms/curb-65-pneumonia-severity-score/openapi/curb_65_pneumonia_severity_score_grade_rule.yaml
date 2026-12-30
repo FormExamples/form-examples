@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Curb65PneumoniaSeverityScoreGradeRule"
+              $ref: "#/components/schemas/Curb65PneumoniaSeverityScoreGradeRuleCreate"
       responses:
         "200":
           description: The newly created Curb65PneumoniaSeverityScoreGradeRule
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Curb65PneumoniaSeverityScoreGradeRule"
+              $ref: "#/components/schemas/Curb65PneumoniaSeverityScoreGradeRulePatch"
       responses:
         "200":
           description: The updated Curb65PneumoniaSeverityScoreGradeRule
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Curb65PneumoniaSeverityScoreGradeRule"
+              $ref: "#/components/schemas/Curb65PneumoniaSeverityScoreGradeRuleCreate"
       responses:
         "200":
           description: The updated Curb65PneumoniaSeverityScoreGradeRule
@@ -349,3 +349,77 @@ components:
         - category
         - description
       description: "Audit trail of every grading rule that fired during CURB-65 computation: criterion, points contributed, category, and description."
+    Curb65PneumoniaSeverityScoreGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a Curb65PneumoniaSeverityScoreGradeRule (server-managed id, created_at, and updated_at omitted).
+      properties:
+        curb_65_pneumonia_severity_score_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-CONFUSION-01).
+        criterion:
+          type: string
+          enum:
+            - confusion
+            - urea
+            - respiratory-rate
+            - blood-pressure
+            - age
+            - band
+          description: "Scored criterion the rule belongs to: confusion, urea, respiratory-rate, blood-pressure, age, or band."
+        points:
+          type: [integer, 'null']
+          format: int32
+          description: Points (0 or 1) contributed by this rule for its criterion.
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. threshold-band, band-classification).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+        - curb_65_pneumonia_severity_score_grade_id
+        - rule_id
+        - criterion
+        - category
+        - description
+    Curb65PneumoniaSeverityScoreGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a Curb65PneumoniaSeverityScoreGradeRule (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        curb_65_pneumonia_severity_score_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-CONFUSION-01).
+        criterion:
+          type: string
+          enum:
+            - confusion
+            - urea
+            - respiratory-rate
+            - blood-pressure
+            - age
+            - band
+          description: "Scored criterion the rule belongs to: confusion, urea, respiratory-rate, blood-pressure, age, or band."
+        points:
+          type: [integer, 'null']
+          format: int32
+          description: Points (0 or 1) contributed by this rule for its criterion.
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. threshold-band, band-classification).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.

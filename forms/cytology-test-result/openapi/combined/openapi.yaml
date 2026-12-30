@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CytologyTestResultGradeFlag'
+              $ref: '#/components/schemas/CytologyTestResultGradeFlagCreate'
       responses:
         '200':
           description: The newly created CytologyTestResultGradeFlag
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CytologyTestResultGradeFlag'
+              $ref: '#/components/schemas/CytologyTestResultGradeFlagPatch'
       responses:
         '200':
           description: The updated CytologyTestResultGradeFlag
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CytologyTestResultGradeFlag'
+              $ref: '#/components/schemas/CytologyTestResultGradeFlagCreate'
       responses:
         '200':
           description: The updated CytologyTestResultGradeFlag
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CytologyTestResultGradeRule'
+              $ref: '#/components/schemas/CytologyTestResultGradeRuleCreate'
       responses:
         '200':
           description: The newly created CytologyTestResultGradeRule
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CytologyTestResultGradeRule'
+              $ref: '#/components/schemas/CytologyTestResultGradeRulePatch'
       responses:
         '200':
           description: The updated CytologyTestResultGradeRule
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CytologyTestResultGradeRule'
+              $ref: '#/components/schemas/CytologyTestResultGradeRuleCreate'
       responses:
         '200':
           description: The updated CytologyTestResultGradeRule
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CytologyTestResultGrade'
+              $ref: '#/components/schemas/CytologyTestResultGradeCreate'
       responses:
         '200':
           description: The newly created CytologyTestResultGrade
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CytologyTestResultGrade'
+              $ref: '#/components/schemas/CytologyTestResultGradePatch'
       responses:
         '200':
           description: The updated CytologyTestResultGrade
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CytologyTestResultGrade'
+              $ref: '#/components/schemas/CytologyTestResultGradeCreate'
       responses:
         '200':
           description: The updated CytologyTestResultGrade
@@ -1113,7 +1113,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CytologyTestResult'
+              $ref: '#/components/schemas/CytologyTestResultCreate'
       responses:
         '200':
           description: The newly created CytologyTestResult
@@ -1197,7 +1197,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CytologyTestResult'
+              $ref: '#/components/schemas/CytologyTestResultPatch'
       responses:
         '200':
           description: The updated CytologyTestResult
@@ -1244,7 +1244,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CytologyTestResult'
+              $ref: '#/components/schemas/CytologyTestResultCreate'
       responses:
         '200':
           description: The updated CytologyTestResult
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -1659,6 +1659,133 @@ components:
       - registrationNumber
       description: Reporting clinician (consultant cytopathologist or biomedical scientist) who authors
         and signs the cytology test result report.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - consultant-cytopathologist
+          - biomedical-scientist
+          - specialist-registrar
+          - other
+          - ''
+          description: 'Reporting clinician role: consultant-cytopathologist, biomedical-scientist, specialist-registrar,
+            other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - HCPC
+          - other
+          - ''
+          description: 'Clinician registration body: GMC, HCPC, other.'
+        registrationNumber:
+          type: string
+          description: Clinician registration number.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - consultant-cytopathologist
+          - biomedical-scientist
+          - specialist-registrar
+          - other
+          - ''
+          description: 'Reporting clinician role: consultant-cytopathologist, biomedical-scientist, specialist-registrar,
+            other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - HCPC
+          - other
+          - ''
+          description: 'Clinician registration body: GMC, HCPC, other.'
+        registrationNumber:
+          type: string
+          description: Clinician registration number.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
     CytologyTestResult:
       type: object
       properties:
@@ -1818,6 +1945,148 @@ components:
         diagnosis, the impression and structured-reporting category, recommended follow-up, and critical-result
         communication. This is the source-of-truth record that the four-axis interpretation grade is computed
         from.
+    CytologyTestResultCreate:
+      type: object
+      description: Writable fields to create or replace a CytologyTestResult (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinicianId:
+          type: string
+          format: uuid
+          description: Foreign key to the reporting clinician (consultant cytopathologist / biomedical
+            scientist).
+        originatingRequestReference:
+          type: string
+          maxLength: 255
+          description: Free-text reference linking this report back to the originating cytology test request
+            (referral).
+        reportStatus:
+          type: string
+          enum:
+          - preliminary
+          - final
+          - amended
+          - cancelled
+          - ''
+          description: 'Report lifecycle status: preliminary, final, amended, cancelled.'
+        performedDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the cytology examination was performed / specimen received.
+        reportedDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the report was authored / signed.
+        specimenType:
+          type: string
+          enum:
+          - cervical-smear
+          - urine-cytology
+          - sputum-cytology
+          - fluid-pleural-ascitic
+          - fine-needle-aspiration-thyroid
+          - fine-needle-aspiration-breast
+          - csf-cytology
+          - other
+          - ''
+          description: 'Examined cytology specimen type: cervical-smear, urine-cytology, sputum-cytology,
+            fluid-pleural-ascitic, fine-needle-aspiration-thyroid, fine-needle-aspiration-breast, csf-cytology,
+            other.'
+        specimenAdequacy:
+          type: string
+          enum:
+          - satisfactory
+          - unsatisfactory
+          - ''
+          description: 'Specimen adequacy for cytological interpretation: satisfactory, unsatisfactory.'
+        clinicalHistory:
+          type: string
+          maxLength: 1000
+          description: Clinical history and the question the examination was performed to answer.
+        comparisonWithPrevious:
+          type: string
+          maxLength: 1000
+          description: Comparison with relevant previous cytology / histology results.
+        cytologyResultCategory:
+          type: string
+          maxLength: 500
+          description: 'Free-text cytology result category holding the relevant grading: e.g. cervical
+            (negative / borderline / low-grade-dyskaryosis / high-grade-dyskaryosis / glandular), thyroid
+            (Thy1-Thy5), breast (C1-C5), urine / serous-fluid system categories.'
+        hpvResult:
+          type: string
+          enum:
+          - positive
+          - negative
+          - not-tested
+          - not-applicable
+          - ''
+          description: 'HPV (human papillomavirus) test result where applicable: positive, negative, not-tested,
+            not-applicable.'
+        malignancyPresent:
+          type: boolean
+          description: Whether malignant cells are present in the specimen.
+        dysplasiaPresent:
+          type: boolean
+          description: Whether dysplasia / dyskaryosis (pre-malignant atypia) is present in the specimen.
+        microscopicDescription:
+          type: string
+          maxLength: 2000
+          description: Microscopic description of the cellular findings (the body of the report).
+        diagnosis:
+          type: string
+          maxLength: 2000
+          description: Cytological diagnosis / interpretation.
+        impression:
+          type: string
+          maxLength: 2000
+          description: Summary impression / conclusion answering the clinical question.
+        reportingCategory:
+          type: string
+          maxLength: 100
+          description: Structured-reporting grading category label (e.g. an NHS cervical-screening dyskaryosis
+            grade, RCPath Thy or breast C category).
+        recommendedFollowUp:
+          type: string
+          maxLength: 1000
+          description: 'Recommended follow-up: repeat cytology, colposcopy, biopsy, MDT referral, or routine
+            recall.'
+        criticalResultCommunicated:
+          type: boolean
+          description: Whether a critical or unexpected significant result was communicated directly to
+            the referrer.
+        reportedTo:
+          type: string
+          maxLength: 500
+          description: Who the critical / urgent result was communicated to, with date and time if applicable.
+      required:
+      - patientId
+      - clinicianId
+      - originatingRequestReference
+      - reportStatus
+      - specimenType
+      - specimenAdequacy
+      - clinicalHistory
+      - comparisonWithPrevious
+      - cytologyResultCategory
+      - hpvResult
+      - malignancyPresent
+      - dysplasiaPresent
+      - microscopicDescription
+      - diagnosis
+      - impression
+      - reportingCategory
+      - recommendedFollowUp
+      - criticalResultCommunicated
+      - reportedTo
     CytologyTestResultGrade:
       type: object
       properties:
@@ -1924,6 +2193,96 @@ components:
         / structured-reporting category, report completeness, and follow-up urgency. A critical result
         (e.g. high-grade dyskaryosis, malignant cells, Thy5, or breast C5) auto-escalates the follow-up
         urgency to critical-alert regardless of the other axes.'
+    CytologyTestResultGradeCreate:
+      type: object
+      description: Writable fields to create or replace a CytologyTestResultGrade (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        cytologyTestResultId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent result (unique, 1:1).
+        resultClassification:
+          type: string
+          enum:
+          - normal
+          - abnormal
+          - critical
+          - inconclusive
+          - ''
+          description: 'Axis A overall classification: normal, abnormal, critical, inconclusive.'
+        abnormalitySeverity:
+          type: string
+          enum:
+          - none
+          - minor
+          - moderate
+          - major
+          - ''
+          description: 'Axis B abnormality severity: none, minor, moderate, major.'
+        reportingCategory:
+          type: string
+          maxLength: 100
+          description: Axis B structured-reporting score / category label (e.g. an NHS cervical-screening
+            dyskaryosis grade, RCPath Thy or breast C category).
+        reportCompletenessPercent:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Axis C report completeness as a percentage of mandatory report sections (0-100).
+        followUpUrgency:
+          type: string
+          enum:
+          - routine
+          - recommended
+          - urgent
+          - critical-alert
+          - ''
+          description: 'Axis D follow-up urgency: routine, recommended, urgent, critical-alert.'
+        targetTimeframe:
+          type: string
+          maxLength: 50
+          description: Target timeframe for the recommended follow-up implied by the urgency.
+        recommendedAction:
+          type: string
+          maxLength: 500
+          description: Axis D concise recommended action derived from the urgency.
+        recommendation:
+          type: string
+          enum:
+          - no-action
+          - routine-follow-up
+          - further-imaging
+          - specialist-referral
+          - urgent-review
+          - ''
+          description: 'Overall recommendation: no-action, routine-follow-up, further-imaging, specialist-referral,
+            urgent-review.'
+        clinicianNotes:
+          type: string
+          description: Free-text interpretation / sign-off notes.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of the reporting clinician electronic signature.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
+      required:
+      - cytologyTestResultId
+      - resultClassification
+      - abnormalitySeverity
+      - reportingCategory
+      - followUpUrgency
+      - targetTimeframe
+      - recommendedAction
+      - recommendation
+      - clinicianNotes
+      - gradedAt
     CytologyTestResultGradeFlag:
       type: object
       properties:
@@ -1990,6 +2349,182 @@ components:
       - suggestedAction
       description: Safety-critical flags that fire independently of the four axes, with priority and a
         suggested action for the reporting / referring team.
+    CytologyTestResultGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a CytologyTestResultGradeFlag (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        cytologyTestResultGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-CRITICAL-RESULT-001).
+        category:
+          type: string
+          enum:
+          - critical-result-alert
+          - incidental-finding
+          - discrepancy-with-request
+          - abnormal-requiring-action
+          - urgent-referral
+          - inadequate-technique
+          - unexpected-finding
+          - missing-impression
+          - missing-measurement
+          - other
+          - ''
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "communicate critical result to referrer and document,
+            refer for urgent colposcopy / MDT").
+      required:
+      - cytologyTestResultGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    CytologyTestResultGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a CytologyTestResultGradeFlag (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        cytologyTestResultGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-CRITICAL-RESULT-001).
+        category:
+          type: string
+          enum:
+          - critical-result-alert
+          - incidental-finding
+          - discrepancy-with-request
+          - abnormal-requiring-action
+          - urgent-referral
+          - inadequate-technique
+          - unexpected-finding
+          - missing-impression
+          - missing-measurement
+          - other
+          - ''
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "communicate critical result to referrer and document,
+            refer for urgent colposcopy / MDT").
+    CytologyTestResultGradePatch:
+      type: object
+      description: Partial merge-patch fields for a CytologyTestResultGrade (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        cytologyTestResultId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent result (unique, 1:1).
+        resultClassification:
+          type: string
+          enum:
+          - normal
+          - abnormal
+          - critical
+          - inconclusive
+          - ''
+          description: 'Axis A overall classification: normal, abnormal, critical, inconclusive.'
+        abnormalitySeverity:
+          type: string
+          enum:
+          - none
+          - minor
+          - moderate
+          - major
+          - ''
+          description: 'Axis B abnormality severity: none, minor, moderate, major.'
+        reportingCategory:
+          type: string
+          maxLength: 100
+          description: Axis B structured-reporting score / category label (e.g. an NHS cervical-screening
+            dyskaryosis grade, RCPath Thy or breast C category).
+        reportCompletenessPercent:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Axis C report completeness as a percentage of mandatory report sections (0-100).
+        followUpUrgency:
+          type: string
+          enum:
+          - routine
+          - recommended
+          - urgent
+          - critical-alert
+          - ''
+          description: 'Axis D follow-up urgency: routine, recommended, urgent, critical-alert.'
+        targetTimeframe:
+          type: string
+          maxLength: 50
+          description: Target timeframe for the recommended follow-up implied by the urgency.
+        recommendedAction:
+          type: string
+          maxLength: 500
+          description: Axis D concise recommended action derived from the urgency.
+        recommendation:
+          type: string
+          enum:
+          - no-action
+          - routine-follow-up
+          - further-imaging
+          - specialist-referral
+          - urgent-review
+          - ''
+          description: 'Overall recommendation: no-action, routine-follow-up, further-imaging, specialist-referral,
+            urgent-review.'
+        clinicianNotes:
+          type: string
+          description: Free-text interpretation / sign-off notes.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of the reporting clinician electronic signature.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
     CytologyTestResultGradeRule:
       type: object
       properties:
@@ -2040,6 +2575,194 @@ components:
       - description
       description: Audit trail of every classification / severity / completeness / follow-up rule that
         fired for this result.
+    CytologyTestResultGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a CytologyTestResultGradeRule (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        cytologyTestResultGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-CLASS-CRITICAL-01).
+        axis:
+          type: string
+          enum:
+          - classification
+          - severity
+          - completeness
+          - follow-up
+          - ''
+          description: 'Scoring axis the rule belongs to: classification, severity, completeness, follow-up.'
+        category:
+          type: string
+          maxLength: 50
+          description: Category or finding the rule relates to.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - cytologyTestResultGradeId
+      - ruleId
+      - axis
+      - category
+      - description
+    CytologyTestResultGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a CytologyTestResultGradeRule (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        cytologyTestResultGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-CLASS-CRITICAL-01).
+        axis:
+          type: string
+          enum:
+          - classification
+          - severity
+          - completeness
+          - follow-up
+          - ''
+          description: 'Scoring axis the rule belongs to: classification, severity, completeness, follow-up.'
+        category:
+          type: string
+          maxLength: 50
+          description: Category or finding the rule relates to.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    CytologyTestResultPatch:
+      type: object
+      description: Partial merge-patch fields for a CytologyTestResult (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinicianId:
+          type: string
+          format: uuid
+          description: Foreign key to the reporting clinician (consultant cytopathologist / biomedical
+            scientist).
+        originatingRequestReference:
+          type: string
+          maxLength: 255
+          description: Free-text reference linking this report back to the originating cytology test request
+            (referral).
+        reportStatus:
+          type: string
+          enum:
+          - preliminary
+          - final
+          - amended
+          - cancelled
+          - ''
+          description: 'Report lifecycle status: preliminary, final, amended, cancelled.'
+        performedDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the cytology examination was performed / specimen received.
+        reportedDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the report was authored / signed.
+        specimenType:
+          type: string
+          enum:
+          - cervical-smear
+          - urine-cytology
+          - sputum-cytology
+          - fluid-pleural-ascitic
+          - fine-needle-aspiration-thyroid
+          - fine-needle-aspiration-breast
+          - csf-cytology
+          - other
+          - ''
+          description: 'Examined cytology specimen type: cervical-smear, urine-cytology, sputum-cytology,
+            fluid-pleural-ascitic, fine-needle-aspiration-thyroid, fine-needle-aspiration-breast, csf-cytology,
+            other.'
+        specimenAdequacy:
+          type: string
+          enum:
+          - satisfactory
+          - unsatisfactory
+          - ''
+          description: 'Specimen adequacy for cytological interpretation: satisfactory, unsatisfactory.'
+        clinicalHistory:
+          type: string
+          maxLength: 1000
+          description: Clinical history and the question the examination was performed to answer.
+        comparisonWithPrevious:
+          type: string
+          maxLength: 1000
+          description: Comparison with relevant previous cytology / histology results.
+        cytologyResultCategory:
+          type: string
+          maxLength: 500
+          description: 'Free-text cytology result category holding the relevant grading: e.g. cervical
+            (negative / borderline / low-grade-dyskaryosis / high-grade-dyskaryosis / glandular), thyroid
+            (Thy1-Thy5), breast (C1-C5), urine / serous-fluid system categories.'
+        hpvResult:
+          type: string
+          enum:
+          - positive
+          - negative
+          - not-tested
+          - not-applicable
+          - ''
+          description: 'HPV (human papillomavirus) test result where applicable: positive, negative, not-tested,
+            not-applicable.'
+        malignancyPresent:
+          type: boolean
+          description: Whether malignant cells are present in the specimen.
+        dysplasiaPresent:
+          type: boolean
+          description: Whether dysplasia / dyskaryosis (pre-malignant atypia) is present in the specimen.
+        microscopicDescription:
+          type: string
+          maxLength: 2000
+          description: Microscopic description of the cellular findings (the body of the report).
+        diagnosis:
+          type: string
+          maxLength: 2000
+          description: Cytological diagnosis / interpretation.
+        impression:
+          type: string
+          maxLength: 2000
+          description: Summary impression / conclusion answering the clinical question.
+        reportingCategory:
+          type: string
+          maxLength: 100
+          description: Structured-reporting grading category label (e.g. an NHS cervical-screening dyskaryosis
+            grade, RCPath Thy or breast C category).
+        recommendedFollowUp:
+          type: string
+          maxLength: 1000
+          description: 'Recommended follow-up: repeat cytology, colposcopy, biopsy, MDT referral, or routine
+            recall.'
+        criticalResultCommunicated:
+          type: boolean
+          description: Whether a critical or unexpected significant result was communicated directly to
+            the referrer.
+        reportedTo:
+          type: string
+          maxLength: 500
+          description: Who the critical / urgent result was communicated to, with date and time if applicable.
     Patient:
       type: object
       properties:
@@ -2138,6 +2861,173 @@ components:
       - name
       - birthDate
       description: Patient
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Name.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        waistAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio
+            (WHR).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating waist-height ratio (WHR).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight as kg.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement.
+        waistHeightRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist-height ratio (WHR) measurement.
+        vo2Max:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: VO2 max measurement.
+      required:
+      - name
+      - birthDate
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Name.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        waistAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio
+            (WHR).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating waist-height ratio (WHR).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight as kg.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement.
+        waistHeightRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist-height ratio (WHR) measurement.
+        vo2Max:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: VO2 max measurement.
     Problem:
       type: object
       description: RFC 9457 problem details

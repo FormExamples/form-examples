@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Patient"
+              $ref: "#/components/schemas/PatientCreate"
       responses:
         "200":
           description: The newly created Patient
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Patient"
+              $ref: "#/components/schemas/PatientPatch"
       responses:
         "200":
           description: The updated Patient
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Patient"
+              $ref: "#/components/schemas/PatientCreate"
       responses:
         "200":
           description: The updated Patient
@@ -357,3 +357,90 @@ components:
         - phone
         - email
       description: Patient identification fields for the HIPAA authorization form.
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Patient print name, as it appears on the signed authorization.
+        birth_date:
+          type: [string, 'null']
+          format: date
+          description: Date of birth. Required by 45 CFR § 164.508(c)(1)(vi) for identity-binding the signature.
+        social_security_number:
+          type: string
+          maxLength: 11
+          description: "Social Security Number, optional. State templates such as TN HS-2557 mark this as \"not required\". Format NNN-NN-NNNN."
+        street_address:
+          type: string
+          description: Street address line.
+        city:
+          type: string
+          maxLength: 120
+          description: City.
+        state:
+          type: string
+          maxLength: 2
+          description: US state two-letter abbreviation (e.g. TN, PA, CA).
+        zip_code:
+          type: string
+          maxLength: 10
+          description: US ZIP code (5 or 9 digit).
+        phone:
+          type: string
+          maxLength: 30
+          description: Phone number including area code.
+        email:
+          type: string
+          maxLength: 255
+          description: Email address, optional.
+      required:
+        - name
+        - social_security_number
+        - street_address
+        - city
+        - state
+        - zip_code
+        - phone
+        - email
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Patient print name, as it appears on the signed authorization.
+        birth_date:
+          type: [string, 'null']
+          format: date
+          description: Date of birth. Required by 45 CFR § 164.508(c)(1)(vi) for identity-binding the signature.
+        social_security_number:
+          type: string
+          maxLength: 11
+          description: "Social Security Number, optional. State templates such as TN HS-2557 mark this as \"not required\". Format NNN-NN-NNNN."
+        street_address:
+          type: string
+          description: Street address line.
+        city:
+          type: string
+          maxLength: 120
+          description: City.
+        state:
+          type: string
+          maxLength: 2
+          description: US state two-letter abbreviation (e.g. TN, PA, CA).
+        zip_code:
+          type: string
+          maxLength: 10
+          description: US ZIP code (5 or 9 digit).
+        phone:
+          type: string
+          maxLength: 30
+          description: Phone number including area code.
+        email:
+          type: string
+          maxLength: 255
+          description: Email address, optional.

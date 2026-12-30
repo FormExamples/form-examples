@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -352,7 +352,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -436,7 +436,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -483,7 +483,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -610,7 +610,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/SequentialOrganFailureAssessmentGradeFlag'
+              $ref: '#/components/schemas/SequentialOrganFailureAssessmentGradeFlagCreate'
       responses:
         '200':
           description: The newly created SequentialOrganFailureAssessmentGradeFlag
@@ -694,7 +694,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/SequentialOrganFailureAssessmentGradeFlag'
+              $ref: '#/components/schemas/SequentialOrganFailureAssessmentGradeFlagPatch'
       responses:
         '200':
           description: The updated SequentialOrganFailureAssessmentGradeFlag
@@ -741,7 +741,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/SequentialOrganFailureAssessmentGradeFlag'
+              $ref: '#/components/schemas/SequentialOrganFailureAssessmentGradeFlagCreate'
       responses:
         '200':
           description: The updated SequentialOrganFailureAssessmentGradeFlag
@@ -868,7 +868,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/SequentialOrganFailureAssessmentGradeRule'
+              $ref: '#/components/schemas/SequentialOrganFailureAssessmentGradeRuleCreate'
       responses:
         '200':
           description: The newly created SequentialOrganFailureAssessmentGradeRule
@@ -952,7 +952,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/SequentialOrganFailureAssessmentGradeRule'
+              $ref: '#/components/schemas/SequentialOrganFailureAssessmentGradeRulePatch'
       responses:
         '200':
           description: The updated SequentialOrganFailureAssessmentGradeRule
@@ -999,7 +999,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/SequentialOrganFailureAssessmentGradeRule'
+              $ref: '#/components/schemas/SequentialOrganFailureAssessmentGradeRuleCreate'
       responses:
         '200':
           description: The updated SequentialOrganFailureAssessmentGradeRule
@@ -1126,7 +1126,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/SequentialOrganFailureAssessmentGrade'
+              $ref: '#/components/schemas/SequentialOrganFailureAssessmentGradeCreate'
       responses:
         '200':
           description: The newly created SequentialOrganFailureAssessmentGrade
@@ -1210,7 +1210,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/SequentialOrganFailureAssessmentGrade'
+              $ref: '#/components/schemas/SequentialOrganFailureAssessmentGradePatch'
       responses:
         '200':
           description: The updated SequentialOrganFailureAssessmentGrade
@@ -1257,7 +1257,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/SequentialOrganFailureAssessmentGrade'
+              $ref: '#/components/schemas/SequentialOrganFailureAssessmentGradeCreate'
       responses:
         '200':
           description: The updated SequentialOrganFailureAssessmentGrade
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/SequentialOrganFailureAssessment'
+              $ref: '#/components/schemas/SequentialOrganFailureAssessmentCreate'
       responses:
         '200':
           description: The newly created SequentialOrganFailureAssessment
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/SequentialOrganFailureAssessment'
+              $ref: '#/components/schemas/SequentialOrganFailureAssessmentPatch'
       responses:
         '200':
           description: The updated SequentialOrganFailureAssessment
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/SequentialOrganFailureAssessment'
+              $ref: '#/components/schemas/SequentialOrganFailureAssessmentCreate'
       responses:
         '200':
           description: The updated SequentialOrganFailureAssessment
@@ -1657,6 +1657,131 @@ components:
       - registrationBody
       - registrationNumber
       description: Clinician identifying information for the assessing clinician.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Clinician full name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - intensivist
+          - critical-care-physician
+          - acute-physician
+          - resident
+          - nurse
+          - outreach-practitioner
+          - other
+          - ''
+          description: 'Primary clinical role: intensivist, critical-care-physician, acute-physician,
+            resident, nurse, outreach-practitioner, or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Clinician full name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - intensivist
+          - critical-care-physician
+          - acute-physician
+          - resident
+          - nurse
+          - outreach-practitioner
+          - other
+          - ''
+          description: 'Primary clinical role: intensivist, critical-care-physician, acute-physician,
+            resident, nurse, outreach-practitioner, or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
     Patient:
       type: object
       properties:
@@ -1757,6 +1882,173 @@ components:
       - allergiesSummary
       description: Patient demographic information used by the Sequential Organ Failure Assessment (SOFA)
         record.
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
+      required:
+      - name
+      - birthDate
+      - sex
+      - allergiesSummary
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
     Problem:
       type: object
       description: RFC 9457 problem details
@@ -2003,6 +2295,208 @@ components:
       description: 'Main Sequential Organ Failure Assessment (SOFA) record: assessment context, patient
         identification and baseline, and the raw inputs for the six scored organ systems (respiration,
         coagulation, liver, cardiovascular, central nervous system, renal).'
+    SequentialOrganFailureAssessmentCreate:
+      type: object
+      description: Writable fields to create or replace a SequentialOrganFailureAssessment (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being assessed (delete restricted).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the assessing clinician (optional; delete restricted).
+        assessorName:
+          type: string
+          maxLength: 255
+          description: Name of the assessing clinician as recorded on the assessment.
+        assessorRole:
+          type: string
+          enum:
+          - intensivist
+          - critical-care-physician
+          - acute-physician
+          - resident
+          - nurse
+          - outreach-practitioner
+          - other
+          - ''
+          description: 'Role of the assessing clinician: intensivist, critical-care-physician, acute-physician,
+            resident, nurse, outreach-practitioner, or other.'
+        assessorRegistrationNumber:
+          type: string
+          maxLength: 50
+          description: Professional registration number of the assessing clinician.
+        assessedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the assessment was performed.
+        careLocation:
+          type: string
+          enum:
+          - icu
+          - hdu
+          - critical-care-outreach
+          - acute-medical-unit
+          - emergency-department
+          - other
+          - ''
+          description: 'Care location: icu, hdu, critical-care-outreach, acute-medical-unit, emergency-department,
+            or other.'
+        hoursSinceAdmission:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Hours elapsed since ICU/critical-care admission (for serial scoring).
+        patientIdentifier:
+          type: string
+          maxLength: 100
+          description: Local patient identifier as recorded on the assessment.
+        ageYears:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Patient age in years at the time of assessment.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Patient sex recorded for the assessment: female, male, intersex, or unknown.'
+        admissionDiagnosis:
+          type: string
+          description: Free-text admission or working diagnosis.
+        suspectedInfection:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - unknown
+          - ''
+          description: 'Whether infection is suspected (drives the Sepsis-3 flag): yes, no, or unknown.'
+        baselineSofaTotal:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Prior (baseline) total SOFA score used to compute delta-SOFA; assumed 0 when no
+            pre-existing organ dysfunction is known.
+        pao2:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Respiration input — arterial partial pressure of oxygen (PaO2); SI units (kPa)
+            preferred, mmHg accepted.
+        fio2:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Respiration input — fraction of inspired oxygen (FiO2) as a decimal fraction (0.21-1.0).
+        pao2Fio2Ratio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Respiration input — directly entered PaO2/FiO2 ratio, used when PaO2 and FiO2 are
+            not entered separately.
+        respiratorySupport:
+          type: string
+          enum:
+          - ventilated
+          - cpap
+          - none
+          - ''
+          description: 'Respiration input — respiratory support: ventilated, cpap, or none; sub-scores
+            of 3-4 require support.'
+        platelets:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Coagulation input — platelet count in x10^9/L (equivalently x10^3/uL).
+        bilirubin:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Liver input — total bilirubin; SI units (umol/L) preferred, mg/dL accepted.
+        map:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Cardiovascular input — mean arterial pressure (MAP) in mmHg.
+        vasopressor:
+          type: string
+          enum:
+          - none
+          - dopamine
+          - dobutamine
+          - adrenaline
+          - noradrenaline
+          - other
+          - ''
+          description: 'Cardiovascular input — vasopressor/inotrope agent: none, dopamine, dobutamine,
+            adrenaline, noradrenaline, or other.'
+        vasopressorDose:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Cardiovascular input — vasopressor dose in ug/kg/min (administered for at least
+            one hour).
+        glasgowComaScale:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Central nervous system input — Glasgow Coma Scale (GCS) total, 3-15.
+        sedated:
+          type: boolean
+          description: Central nervous system input — whether the patient is sedated; use pre-sedation
+            GCS or best estimate.
+        creatinine:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Renal input — serum creatinine; SI units (umol/L) preferred, mg/dL accepted.
+        urineOutput:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Renal input — 24-hour urine output in mL/day.
+        clinicalNote:
+          type: string
+          description: Free-text clinical note recorded with the assessment.
+      required:
+      - patientId
+      - assessorName
+      - assessorRole
+      - assessorRegistrationNumber
+      - careLocation
+      - patientIdentifier
+      - sex
+      - admissionDiagnosis
+      - suspectedInfection
+      - respiratorySupport
+      - vasopressor
+      - sedated
+      - clinicalNote
     SequentialOrganFailureAssessmentGrade:
       type: object
       properties:
@@ -2102,6 +2596,91 @@ components:
       - gradedAt
       description: 'Computed SOFA grading result: per-system 0-4 sub-scores, summed total (0-24), delta-SOFA
         versus baseline, derived mortality band, and the Sepsis-3 flag.'
+    SequentialOrganFailureAssessmentGradeCreate:
+      type: object
+      description: Writable fields to create or replace a SequentialOrganFailureAssessmentGrade (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        sequentialOrganFailureAssessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        respirationScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Respiration organ-system sub-score (0-4); null when the input is incomplete.
+        coagulationScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Coagulation organ-system sub-score (0-4); null when the input is incomplete.
+        liverScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Liver organ-system sub-score (0-4); null when the input is incomplete.
+        cardiovascularScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Cardiovascular organ-system sub-score (0-4), max of MAP and vasopressor bands;
+            null when the input is incomplete.
+        cnsScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Central nervous system organ-system sub-score (0-4); null when the input is incomplete.
+        renalScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Renal organ-system sub-score (0-4), max of creatinine and urine-output bands; null
+            when the input is incomplete.
+        totalScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Summed total SOFA score across the six systems (0-24 when complete).
+        deltaSofa:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Change in total SOFA from baseline (total_score minus baseline_sofa_total); null
+            when no baseline is present.
+        mortalityBand:
+          type: string
+          enum:
+          - low
+          - moderate
+          - high
+          - veryHigh
+          - extreme
+          - ''
+          description: 'Derived mortality-risk band: low (0-6), moderate (7-9), high (10-12), veryHigh
+            (13-14), or extreme (15-24).'
+        sepsis3:
+          type:
+          - boolean
+          - 'null'
+          description: 'Sepsis-3 flag: true when infection is suspected and delta-SOFA is >= 2. Null while
+            an answer it needs is missing.'
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+      required:
+      - sequentialOrganFailureAssessmentId
+      - mortalityBand
+      - gradedAt
     SequentialOrganFailureAssessmentGradeFlag:
       type: object
       properties:
@@ -2165,6 +2744,178 @@ components:
       - suggestedAction
       description: Red-flag issues that fire independently of the total score, with priority and a suggested
         action for the clinical team.
+    SequentialOrganFailureAssessmentGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a SequentialOrganFailureAssessmentGradeFlag (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        sequentialOrganFailureAssessmentGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-MULTI-ORGAN-FAILURE-001).
+        category:
+          type: string
+          enum:
+          - severe-single-organ-failure
+          - multi-organ-failure
+          - rising-sofa
+          - marked-deterioration
+          - high-mortality-risk
+          - improving-trajectory
+          - incomplete-assessment
+          - other
+          - ''
+          description: Flag category (see CHECK constraint for enumeration).
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "commence sepsis six and escalate to critical care").
+      required:
+      - sequentialOrganFailureAssessmentGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    SequentialOrganFailureAssessmentGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a SequentialOrganFailureAssessmentGradeFlag (omitted
+        fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        sequentialOrganFailureAssessmentGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-MULTI-ORGAN-FAILURE-001).
+        category:
+          type: string
+          enum:
+          - severe-single-organ-failure
+          - multi-organ-failure
+          - rising-sofa
+          - marked-deterioration
+          - high-mortality-risk
+          - improving-trajectory
+          - incomplete-assessment
+          - other
+          - ''
+          description: Flag category (see CHECK constraint for enumeration).
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "commence sepsis six and escalate to critical care").
+    SequentialOrganFailureAssessmentGradePatch:
+      type: object
+      description: Partial merge-patch fields for a SequentialOrganFailureAssessmentGrade (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        sequentialOrganFailureAssessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        respirationScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Respiration organ-system sub-score (0-4); null when the input is incomplete.
+        coagulationScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Coagulation organ-system sub-score (0-4); null when the input is incomplete.
+        liverScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Liver organ-system sub-score (0-4); null when the input is incomplete.
+        cardiovascularScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Cardiovascular organ-system sub-score (0-4), max of MAP and vasopressor bands;
+            null when the input is incomplete.
+        cnsScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Central nervous system organ-system sub-score (0-4); null when the input is incomplete.
+        renalScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Renal organ-system sub-score (0-4), max of creatinine and urine-output bands; null
+            when the input is incomplete.
+        totalScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Summed total SOFA score across the six systems (0-24 when complete).
+        deltaSofa:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Change in total SOFA from baseline (total_score minus baseline_sofa_total); null
+            when no baseline is present.
+        mortalityBand:
+          type: string
+          enum:
+          - low
+          - moderate
+          - high
+          - veryHigh
+          - extreme
+          - ''
+          description: 'Derived mortality-risk band: low (0-6), moderate (7-9), high (10-12), veryHigh
+            (13-14), or extreme (15-24).'
+        sepsis3:
+          type:
+          - boolean
+          - 'null'
+          description: 'Sepsis-3 flag: true when infection is suspected and delta-SOFA is >= 2. Null while
+            an answer it needs is missing.'
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
     SequentialOrganFailureAssessmentGradeRule:
       type: object
       properties:
@@ -2227,3 +2978,281 @@ components:
       - description
       description: 'Audit trail of every grading rule that fired during SOFA computation: organ system
         or derivation, points contributed, category, and description.'
+    SequentialOrganFailureAssessmentGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a SequentialOrganFailureAssessmentGradeRule (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        sequentialOrganFailureAssessmentGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-RESPIRATION-3POINT-01).
+        parameter:
+          type: string
+          enum:
+          - respiration
+          - coagulation
+          - liver
+          - cardiovascular
+          - cns
+          - renal
+          - total
+          - delta
+          - band
+          - sepsis
+          description: 'Organ system or derivation the rule belongs to: respiration, coagulation, liver,
+            cardiovascular, cns, renal, total, delta, band, or sepsis.'
+        points:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points (0-4) contributed by this rule for its organ system.
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. threshold-band, mortality-band, sepsis-criterion).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - sequentialOrganFailureAssessmentGradeId
+      - ruleId
+      - parameter
+      - category
+      - description
+    SequentialOrganFailureAssessmentGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a SequentialOrganFailureAssessmentGradeRule (omitted
+        fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        sequentialOrganFailureAssessmentGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-RESPIRATION-3POINT-01).
+        parameter:
+          type: string
+          enum:
+          - respiration
+          - coagulation
+          - liver
+          - cardiovascular
+          - cns
+          - renal
+          - total
+          - delta
+          - band
+          - sepsis
+          description: 'Organ system or derivation the rule belongs to: respiration, coagulation, liver,
+            cardiovascular, cns, renal, total, delta, band, or sepsis.'
+        points:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points (0-4) contributed by this rule for its organ system.
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. threshold-band, mortality-band, sepsis-criterion).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    SequentialOrganFailureAssessmentPatch:
+      type: object
+      description: Partial merge-patch fields for a SequentialOrganFailureAssessment (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being assessed (delete restricted).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the assessing clinician (optional; delete restricted).
+        assessorName:
+          type: string
+          maxLength: 255
+          description: Name of the assessing clinician as recorded on the assessment.
+        assessorRole:
+          type: string
+          enum:
+          - intensivist
+          - critical-care-physician
+          - acute-physician
+          - resident
+          - nurse
+          - outreach-practitioner
+          - other
+          - ''
+          description: 'Role of the assessing clinician: intensivist, critical-care-physician, acute-physician,
+            resident, nurse, outreach-practitioner, or other.'
+        assessorRegistrationNumber:
+          type: string
+          maxLength: 50
+          description: Professional registration number of the assessing clinician.
+        assessedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the assessment was performed.
+        careLocation:
+          type: string
+          enum:
+          - icu
+          - hdu
+          - critical-care-outreach
+          - acute-medical-unit
+          - emergency-department
+          - other
+          - ''
+          description: 'Care location: icu, hdu, critical-care-outreach, acute-medical-unit, emergency-department,
+            or other.'
+        hoursSinceAdmission:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Hours elapsed since ICU/critical-care admission (for serial scoring).
+        patientIdentifier:
+          type: string
+          maxLength: 100
+          description: Local patient identifier as recorded on the assessment.
+        ageYears:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Patient age in years at the time of assessment.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Patient sex recorded for the assessment: female, male, intersex, or unknown.'
+        admissionDiagnosis:
+          type: string
+          description: Free-text admission or working diagnosis.
+        suspectedInfection:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - unknown
+          - ''
+          description: 'Whether infection is suspected (drives the Sepsis-3 flag): yes, no, or unknown.'
+        baselineSofaTotal:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Prior (baseline) total SOFA score used to compute delta-SOFA; assumed 0 when no
+            pre-existing organ dysfunction is known.
+        pao2:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Respiration input — arterial partial pressure of oxygen (PaO2); SI units (kPa)
+            preferred, mmHg accepted.
+        fio2:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Respiration input — fraction of inspired oxygen (FiO2) as a decimal fraction (0.21-1.0).
+        pao2Fio2Ratio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Respiration input — directly entered PaO2/FiO2 ratio, used when PaO2 and FiO2 are
+            not entered separately.
+        respiratorySupport:
+          type: string
+          enum:
+          - ventilated
+          - cpap
+          - none
+          - ''
+          description: 'Respiration input — respiratory support: ventilated, cpap, or none; sub-scores
+            of 3-4 require support.'
+        platelets:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Coagulation input — platelet count in x10^9/L (equivalently x10^3/uL).
+        bilirubin:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Liver input — total bilirubin; SI units (umol/L) preferred, mg/dL accepted.
+        map:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Cardiovascular input — mean arterial pressure (MAP) in mmHg.
+        vasopressor:
+          type: string
+          enum:
+          - none
+          - dopamine
+          - dobutamine
+          - adrenaline
+          - noradrenaline
+          - other
+          - ''
+          description: 'Cardiovascular input — vasopressor/inotrope agent: none, dopamine, dobutamine,
+            adrenaline, noradrenaline, or other.'
+        vasopressorDose:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Cardiovascular input — vasopressor dose in ug/kg/min (administered for at least
+            one hour).
+        glasgowComaScale:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Central nervous system input — Glasgow Coma Scale (GCS) total, 3-15.
+        sedated:
+          type: boolean
+          description: Central nervous system input — whether the patient is sedated; use pre-sedation
+            GCS or best estimate.
+        creatinine:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Renal input — serum creatinine; SI units (umol/L) preferred, mg/dL accepted.
+        urineOutput:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Renal input — 24-hour urine output in mL/day.
+        clinicalNote:
+          type: string
+          description: Free-text clinical note recorded with the assessment.

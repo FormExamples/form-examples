@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UrinalysisTestRequestGradeRule"
+              $ref: "#/components/schemas/UrinalysisTestRequestGradeRuleCreate"
       responses:
         "200":
           description: The newly created UrinalysisTestRequestGradeRule
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UrinalysisTestRequestGradeRule"
+              $ref: "#/components/schemas/UrinalysisTestRequestGradeRulePatch"
       responses:
         "200":
           description: The updated UrinalysisTestRequestGradeRule
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UrinalysisTestRequestGradeRule"
+              $ref: "#/components/schemas/UrinalysisTestRequestGradeRuleCreate"
       responses:
         "200":
           description: The updated UrinalysisTestRequestGradeRule
@@ -344,3 +344,67 @@ components:
         - category
         - description
       description: Audit trail of every appropriateness / preanalytical / completeness / triage rule that fired for this request.
+    UrinalysisTestRequestGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a UrinalysisTestRequestGradeRule (server-managed id, created_at, and updated_at omitted).
+      properties:
+        urinalysis_test_request_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-APPROP-UTI-01).
+        axis:
+          type: string
+          enum:
+            - appropriateness
+            - preanalytical
+            - completeness
+            - triage
+            - ""
+          description: "Scoring axis the rule belongs to: appropriateness, preanalytical, completeness, triage."
+        category:
+          type: string
+          maxLength: 50
+          description: Category or indication the rule relates to.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+        - urinalysis_test_request_grade_id
+        - rule_id
+        - axis
+        - category
+        - description
+    UrinalysisTestRequestGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a UrinalysisTestRequestGradeRule (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        urinalysis_test_request_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-APPROP-UTI-01).
+        axis:
+          type: string
+          enum:
+            - appropriateness
+            - preanalytical
+            - completeness
+            - triage
+            - ""
+          description: "Scoring axis the rule belongs to: appropriateness, preanalytical, completeness, triage."
+        category:
+          type: string
+          maxLength: 50
+          description: Category or indication the rule relates to.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.

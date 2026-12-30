@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PreOperativeAssessmentByClinician"
+              $ref: "#/components/schemas/PreOperativeAssessmentByClinicianCreate"
       responses:
         "200":
           description: The newly created PreOperativeAssessmentByClinician
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PreOperativeAssessmentByClinician"
+              $ref: "#/components/schemas/PreOperativeAssessmentByClinicianPatch"
       responses:
         "200":
           description: The updated PreOperativeAssessmentByClinician
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PreOperativeAssessmentByClinician"
+              $ref: "#/components/schemas/PreOperativeAssessmentByClinicianCreate"
       responses:
         "200":
           description: The updated PreOperativeAssessmentByClinician
@@ -2030,3 +2030,3267 @@ components:
         - discussion_risks_benefits
         - discussion_alternatives
       description: "Clinician-led pre-operative assessment: objective findings, scoring inputs (ASA, Mallampati, RCRI, STOP-BANG, Clinical Frailty Scale), planned anaesthesia strategy, and safety flags for adult elective and urgent surgery."
+    PreOperativeAssessmentByClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a PreOperativeAssessmentByClinician (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being assessed.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the clinician performing the assessment.
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - reviewed
+            - urgent
+          description: "Lifecycle status: draft, submitted, reviewed, or urgent."
+        site_name:
+          type: string
+          maxLength: 255
+          description: Site or hospital where the assessment is performed.
+        assessment_date:
+          type: [string, 'null']
+          format: date
+          description: Date the assessment was performed.
+        assessment_time:
+          type: [string, 'null']
+          format: time
+          description: Time of day the assessment was performed.
+        planned_procedure:
+          type: string
+          maxLength: 500
+          description: Description of the planned surgical procedure.
+        surgical_specialty:
+          type: string
+          maxLength: 100
+          description: Surgical specialty responsible for the procedure.
+        urgency:
+          type: string
+          enum:
+            - elective
+            - urgent
+            - emergency
+            - immediate
+            - ""
+          description: "Procedure urgency (NCEPOD): elective, urgent, emergency, or immediate."
+        laterality:
+          type: string
+          enum:
+            - left
+            - right
+            - bilateral
+            - midline
+            - na
+            - ""
+          description: "Side of the body: left, right, bilateral, midline, or na."
+        surgical_severity:
+          type: string
+          enum:
+            - minor
+            - intermediate
+            - major
+            - major-plus
+            - ""
+          description: "Surgical severity grade (NICE): minor, intermediate, major, or major-plus."
+        anticipated_blood_loss_ml:
+          type: [integer, 'null']
+          format: int32
+          description: Expected intraoperative blood loss in millilitres.
+        anticipated_duration_minutes:
+          type: [integer, 'null']
+          format: int32
+          description: Expected operative duration in minutes.
+        consultant_surgeon:
+          type: string
+          maxLength: 255
+          description: Name of the responsible consultant surgeon.
+        planned_date:
+          type: [string, 'null']
+          format: date
+          description: Planned date of the operation.
+        systolic_bp:
+          type: [integer, 'null']
+          format: int32
+          description: Resting systolic blood pressure in mmHg.
+        diastolic_bp:
+          type: [integer, 'null']
+          format: int32
+          description: Resting diastolic blood pressure in mmHg.
+        heart_rate:
+          type: [integer, 'null']
+          format: int32
+          description: Resting heart rate in beats per minute.
+        respiratory_rate:
+          type: [integer, 'null']
+          format: int32
+          description: Resting respiratory rate in breaths per minute.
+        spo2_percent:
+          type: [number, 'null']
+          format: double
+          description: Peripheral oxygen saturation as a percentage.
+        temperature_celsius:
+          type: [number, 'null']
+          format: double
+          description: Core body temperature in degrees Celsius.
+        capillary_refill_seconds:
+          type: [number, 'null']
+          format: double
+          description: Capillary refill time in seconds.
+        pain_score_0_10:
+          type: [integer, 'null']
+          format: int32
+          description: Patient-reported resting pain on a 0-10 numeric rating scale.
+        on_room_air:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether SpO2 was measured on room air (yes/no).
+        supplemental_oxygen_litres:
+          type: [number, 'null']
+          format: double
+          description: Supplemental oxygen flow rate in litres per minute, if given.
+        mallampati_class:
+          type: string
+          enum:
+            - I
+            - II
+            - III
+            - IV
+            - ""
+          description: Mallampati airway classification I-IV.
+        thyromental_distance_cm:
+          type: [number, 'null']
+          format: double
+          description: Thyromental distance in centimetres.
+        mouth_opening_cm:
+          type: [number, 'null']
+          format: double
+          description: Maximal mouth opening in centimetres.
+        inter_incisor_gap_cm:
+          type: [number, 'null']
+          format: double
+          description: Inter-incisor gap at maximal mouth opening in centimetres.
+        neck_rom:
+          type: string
+          enum:
+            - full
+            - reduced
+            - severely-limited
+            - ""
+          description: "Cervical range of motion for airway assessment: full, reduced, or severely-limited."
+        cervical_spine_stability:
+          type: string
+          enum:
+            - stable
+            - limited
+            - unstable
+            - ""
+          description: "Cervical spine stability: stable, limited, or unstable."
+        dentition:
+          type: string
+          enum:
+            - good
+            - loose-teeth
+            - caps-crowns
+            - edentulous
+            - dentures
+            - ""
+          description: "Dentition assessment: good, loose-teeth, caps-crowns, edentulous, or dentures."
+        beard:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Presence of a beard that may impede mask seal.
+        upper_lip_bite_test:
+          type: string
+          enum:
+            - I
+            - II
+            - III
+            - ""
+          description: Upper lip bite test grade I, II, or III.
+        prior_difficult_intubation:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Documented history of previous difficult intubation.
+        stopbang_snoring:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "STOP-BANG item: loud snoring."
+        stopbang_tired:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "STOP-BANG item: daytime tiredness or fatigue."
+        stopbang_observed_apnoea:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "STOP-BANG item: observed apnoea during sleep."
+        stopbang_pressure:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "STOP-BANG item: high blood pressure (treated or untreated)."
+        stopbang_bmi_gt35:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "STOP-BANG item: BMI greater than 35 kg/m2."
+        stopbang_age_gt50:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "STOP-BANG item: age greater than 50 years."
+        stopbang_neck_gt40:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "STOP-BANG item: neck circumference greater than 40 cm."
+        stopbang_male:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "STOP-BANG item: male sex."
+        airway_notes:
+          type: string
+          description: Free-text clinician notes on airway assessment.
+        heart_rhythm:
+          type: string
+          enum:
+            - sinus
+            - atrial-fibrillation
+            - flutter
+            - heart-block
+            - paced
+            - other
+            - ""
+          description: Observed cardiac rhythm on examination.
+        murmur_present:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Presence of a cardiac murmur on auscultation.
+        murmur_description:
+          type: string
+          maxLength: 255
+          description: Free-text description of any cardiac murmur.
+        peripheral_pulses:
+          type: string
+          enum:
+            - normal
+            - reduced
+            - absent
+            - ""
+          description: "Peripheral pulses: normal, reduced, or absent."
+        jvp_raised:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the jugular venous pressure is elevated.
+        peripheral_oedema:
+          type: string
+          enum:
+            - none
+            - mild
+            - moderate
+            - severe
+            - ""
+          description: "Severity of peripheral oedema: none, mild, moderate, or severe."
+        ecg_performed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether a 12-lead ECG was performed for this assessment.
+        ecg_rhythm:
+          type: string
+          maxLength: 50
+          description: Reported ECG rhythm.
+        ecg_rate_bpm:
+          type: [integer, 'null']
+          format: int32
+          description: ECG ventricular rate in beats per minute.
+        ecg_axis:
+          type: string
+          enum:
+            - normal
+            - left
+            - right
+            - extreme
+            - ""
+          description: "ECG electrical axis: normal, left, right, or extreme."
+        ecg_ischaemic_changes:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether ischaemic changes are present on the ECG.
+        ecg_notes:
+          type: string
+          description: Free-text ECG interpretation notes.
+        echo_performed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether a transthoracic echocardiogram was performed.
+        echo_ef_percent:
+          type: [integer, 'null']
+          format: int32
+          description: Left ventricular ejection fraction as a percentage.
+        echo_notes:
+          type: string
+          description: Free-text echocardiogram interpretation notes.
+        history_ihd:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: History of ischaemic heart disease (RCRI criterion).
+        history_chf:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: History of congestive heart failure (RCRI criterion).
+        history_stroke_tia:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: History of stroke or transient ischaemic attack (RCRI criterion).
+        recent_mi_within_3_months:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Myocardial infarction within the past three months.
+        pacemaker_or_icd:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Implanted pacemaker or implantable cardioverter-defibrillator present.
+        severe_valve_dysfunction:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Documented severe valvular dysfunction.
+        active_angina:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Active unstable anginal symptoms.
+        breath_sounds:
+          type: string
+          enum:
+            - normal
+            - reduced
+            - bronchial
+            - silent
+            - ""
+          description: "Auscultated breath sounds: normal, reduced, bronchial, or silent."
+        wheeze:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Audible wheeze on auscultation.
+        crackles:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Audible crackles on auscultation.
+        crepitations:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Audible crepitations on auscultation.
+        chest_wall_deformity:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Presence of chest wall deformity.
+        asthma:
+          type: string
+          enum:
+            - none
+            - controlled
+            - uncontrolled
+            - ""
+          description: "Asthma status: none, controlled, or uncontrolled."
+        copd:
+          type: string
+          enum:
+            - none
+            - mild
+            - moderate
+            - severe
+            - ""
+          description: "COPD severity: none, mild, moderate, or severe."
+        cxr_performed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether a chest X-ray was performed.
+        cxr_findings:
+          type: string
+          description: Free-text chest X-ray findings.
+        pft_performed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether pulmonary function tests were performed.
+        pft_fev1_percent_predicted:
+          type: [number, 'null']
+          format: double
+          description: FEV1 as a percentage of predicted.
+        pft_fev1_fvc_ratio:
+          type: [number, 'null']
+          format: double
+          description: FEV1/FVC ratio.
+        smoking_status:
+          type: string
+          enum:
+            - never
+            - ex
+            - current
+            - ""
+          description: "Smoking status: never, ex, or current."
+        pack_years:
+          type: [number, 'null']
+          format: double
+          description: Lifetime smoking exposure in pack-years.
+        covid_history:
+          type: string
+          enum:
+            - never
+            - recovered
+            - recent
+            - long-covid
+            - ""
+          description: "COVID-19 history category: never, recovered, recent, or long-covid."
+        days_since_covid:
+          type: [integer, 'null']
+          format: int32
+          description: Days since onset of acute COVID-19.
+        covid_unresolved_symptoms:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether post-COVID symptoms remain unresolved.
+        gcs_total:
+          type: [integer, 'null']
+          format: int32
+          description: Total Glasgow Coma Scale score, range 3-15.
+        gcs_eye:
+          type: [integer, 'null']
+          format: int32
+          description: GCS eye-opening component, range 1-4.
+        gcs_verbal:
+          type: [integer, 'null']
+          format: int32
+          description: GCS verbal component, range 1-5.
+        gcs_motor:
+          type: [integer, 'null']
+          format: int32
+          description: GCS motor component, range 1-6.
+        cognition_tool:
+          type: string
+          enum:
+            - AMT-4
+            - MOCA
+            - MMSE
+            - none
+            - ""
+          description: "Cognitive screening tool used: AMT-4, MOCA, MMSE, or none."
+        cognition_score:
+          type: [integer, 'null']
+          format: int32
+          description: Raw score reported by the cognitive screening tool.
+        cognitive_impairment:
+          type: string
+          enum:
+            - none
+            - mild
+            - moderate
+            - severe
+            - ""
+          description: "Clinical grade of cognitive impairment: none, mild, moderate, or severe."
+        capacity_concern:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Concern about the patient capacity to consent to the procedure.
+        cranial_nerves_notes:
+          type: string
+          description: Free-text notes on cranial nerve examination.
+        motor_power:
+          type: string
+          enum:
+            - normal
+            - reduced
+            - severely-reduced
+            - ""
+          description: "Global motor power grading: normal, reduced, or severely-reduced."
+        sensory_notes:
+          type: string
+          description: Free-text notes on sensory examination.
+        reflexes:
+          type: string
+          enum:
+            - normal
+            - hyperreflexic
+            - hyporeflexic
+            - absent
+            - ""
+          description: "Reflex findings: normal, hyperreflexic, hyporeflexic, or absent."
+        recent_stroke_tia:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Recent stroke or TIA relevant to perioperative risk.
+        days_since_stroke_tia:
+          type: [integer, 'null']
+          format: int32
+          description: Days since the most recent stroke or TIA.
+        seizure_disorder:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Active seizure disorder.
+        creatinine_umol_l:
+          type: [integer, 'null']
+          format: int32
+          description: Serum creatinine in micromoles per litre.
+        egfr_ml_min_1_73m2:
+          type: [integer, 'null']
+          format: int32
+          description: Estimated glomerular filtration rate in mL/min/1.73 m2.
+        urea_mmol_l:
+          type: [number, 'null']
+          format: double
+          description: Serum urea in millimoles per litre.
+        potassium_mmol_l:
+          type: [number, 'null']
+          format: double
+          description: Serum potassium in millimoles per litre.
+        sodium_mmol_l:
+          type: [number, 'null']
+          format: double
+          description: Serum sodium in millimoles per litre.
+        dialysis_status:
+          type: string
+          enum:
+            - none
+            - peritoneal
+            - haemodialysis
+            - haemofiltration
+            - ""
+          description: "Dialysis modality: none, peritoneal, haemodialysis, or haemofiltration."
+        ckd_stage:
+          type: string
+          enum:
+            - "1"
+            - "2"
+            - 3a
+            - 3b
+            - "4"
+            - "5"
+            - ""
+          description: Chronic kidney disease stage 1, 2, 3a, 3b, 4, or 5.
+        bilirubin_umol_l:
+          type: [integer, 'null']
+          format: int32
+          description: Serum bilirubin in micromoles per litre.
+        alt_u_l:
+          type: [integer, 'null']
+          format: int32
+          description: Alanine aminotransferase in units per litre.
+        ast_u_l:
+          type: [integer, 'null']
+          format: int32
+          description: Aspartate aminotransferase in units per litre.
+        alp_u_l:
+          type: [integer, 'null']
+          format: int32
+          description: Alkaline phosphatase in units per litre.
+        albumin_g_l:
+          type: [number, 'null']
+          format: double
+          description: Serum albumin in grams per litre.
+        chronic_liver_disease:
+          type: string
+          enum:
+            - none
+            - compensated
+            - decompensated
+            - ""
+          description: "Chronic liver disease status: none, compensated, or decompensated."
+        child_pugh_class:
+          type: string
+          enum:
+            - A
+            - B
+            - C
+            - ""
+          description: Child-Pugh class A, B, or C.
+        hb_g_l:
+          type: [integer, 'null']
+          format: int32
+          description: Haemoglobin in grams per litre.
+        wcc_10_9_l:
+          type: [number, 'null']
+          format: double
+          description: White cell count in 10^9/L.
+        platelets_10_9_l:
+          type: [integer, 'null']
+          format: int32
+          description: Platelet count in 10^9/L.
+        mcv_fl:
+          type: [number, 'null']
+          format: double
+          description: Mean corpuscular volume in femtolitres.
+        ferritin_ug_l:
+          type: [integer, 'null']
+          format: int32
+          description: Serum ferritin in micrograms per litre.
+        transferrin_saturation_percent:
+          type: [number, 'null']
+          format: double
+          description: Transferrin saturation as a percentage.
+        inr:
+          type: [number, 'null']
+          format: double
+          description: International normalised ratio.
+        aptt_seconds:
+          type: [number, 'null']
+          format: double
+          description: Activated partial thromboplastin time in seconds.
+        fibrinogen_g_l:
+          type: [number, 'null']
+          format: double
+          description: Fibrinogen concentration in grams per litre.
+        on_anticoagulant:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the patient is on an anticoagulant or antiplatelet agent.
+        anticoagulant_type:
+          type: string
+          enum:
+            - warfarin
+            - apixaban
+            - rivaroxaban
+            - edoxaban
+            - dabigatran
+            - lmwh
+            - heparin-iv
+            - aspirin
+            - clopidogrel
+            - ticagrelor
+            - none
+            - ""
+          description: Primary anticoagulant or antiplatelet agent in use.
+        anticoagulant_hold_plan:
+          type: string
+          maxLength: 255
+          description: Perioperative hold or bridging plan for the anticoagulant.
+        group_and_save:
+          type: string
+          enum:
+            - not-required
+            - ordered
+            - valid
+            - expired
+            - ""
+          description: "Group-and-save status: not-required, ordered, valid, or expired."
+        crossmatch_units:
+          type: [integer, 'null']
+          format: int32
+          description: Number of crossmatched red cell units requested.
+        last_transfusion_date:
+          type: [string, 'null']
+          format: date
+          description: Date of the most recent blood transfusion.
+        anaemia_severity:
+          type: string
+          enum:
+            - none
+            - mild
+            - moderate
+            - severe
+            - ""
+          description: "Anaemia severity: none, mild, moderate, or severe."
+        diabetes_type:
+          type: string
+          enum:
+            - none
+            - type-1
+            - type-2
+            - gestational
+            - other
+            - ""
+          description: "Diabetes classification: none, type-1, type-2, gestational, or other."
+        diabetes_on_insulin:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the patient uses insulin.
+        hba1c_mmol_mol:
+          type: [integer, 'null']
+          format: int32
+          description: HbA1c in mmol/mol.
+        fasting_glucose_mmol_l:
+          type: [number, 'null']
+          format: double
+          description: Fasting plasma glucose in millimoles per litre.
+        random_glucose_mmol_l:
+          type: [number, 'null']
+          format: double
+          description: Random plasma glucose in millimoles per litre.
+        diabetes_control:
+          type: string
+          enum:
+            - well-controlled
+            - suboptimal
+            - poor
+            - ""
+          description: "Clinical judgement of glycaemic control: well-controlled, suboptimal, or poor."
+        diabetes_complications:
+          type: string
+          maxLength: 255
+          description: Free-text list of diabetic complications.
+        thyroid_status:
+          type: string
+          enum:
+            - euthyroid
+            - hypothyroid
+            - hyperthyroid
+            - ""
+          description: "Thyroid functional status: euthyroid, hypothyroid, or hyperthyroid."
+        tsh_mu_l:
+          type: [number, 'null']
+          format: double
+          description: Thyroid-stimulating hormone in milli-units per litre.
+        adrenal_status:
+          type: string
+          enum:
+            - normal
+            - addisons
+            - cushings
+            - on-steroid-cover
+            - ""
+          description: "Adrenal functional status: normal, addisons, cushings, or on-steroid-cover."
+        on_long_term_steroids:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the patient takes long-term corticosteroids.
+        steroid_dose_mg:
+          type: [number, 'null']
+          format: double
+          description: Current steroid dose in milligrams prednisolone equivalent.
+        steroid_cover_plan:
+          type: string
+          maxLength: 255
+          description: Perioperative steroid cover plan.
+        abdominal_exam:
+          type: string
+          enum:
+            - normal
+            - distended
+            - tender
+            - organomegaly
+            - other
+            - ""
+          description: "Abdominal examination findings: normal, distended, tender, organomegaly, or other."
+        abdominal_notes:
+          type: string
+          description: Free-text abdominal examination notes.
+        reflux_symptoms:
+          type: string
+          enum:
+            - none
+            - occasional
+            - frequent
+            - severe
+            - ""
+          description: "Severity of gastro-oesophageal reflux symptoms: none, occasional, frequent, or severe."
+        hiatus_hernia:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Documented hiatus hernia.
+        previous_gastric_surgery:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: History of previous gastric surgery.
+        ng_tube:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Nasogastric tube currently in situ.
+        stoma:
+          type: string
+          enum:
+            - none
+            - colostomy
+            - ileostomy
+            - urostomy
+            - gastrostomy
+            - ""
+          description: "Stoma type, if any: colostomy, ileostomy, urostomy, gastrostomy, or none."
+        fasting_confirmed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether pre-operative fasting has been confirmed as adequate.
+        last_solid_food_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp of last solid food intake.
+        last_clear_fluid_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp of last clear fluid intake.
+        rapid_sequence_induction_needed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether rapid sequence induction is required because of aspiration risk.
+        spine_exam:
+          type: string
+          enum:
+            - normal
+            - scoliosis
+            - kyphosis
+            - previous-surgery
+            - ankylosing-spondylitis
+            - other
+            - ""
+          description: Spinal examination findings relevant to neuraxial access.
+        spine_notes:
+          type: string
+          description: Free-text spinal examination notes.
+        neuraxial_suitable:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - unsure
+            - ""
+          description: "Clinician judgement of suitability for neuraxial block: yes, no, or unsure."
+        joint_rom_hip:
+          type: string
+          enum:
+            - full
+            - reduced
+            - severely-limited
+            - ""
+          description: Hip range of motion for positioning planning.
+        joint_rom_shoulder:
+          type: string
+          enum:
+            - full
+            - reduced
+            - severely-limited
+            - ""
+          description: Shoulder range of motion for positioning planning.
+        joint_rom_neck:
+          type: string
+          enum:
+            - full
+            - reduced
+            - severely-limited
+            - ""
+          description: Cervical range of motion for positioning planning (distinct from airway-focused neck_rom).
+        skin_iv_access:
+          type: string
+          enum:
+            - good
+            - difficult
+            - very-difficult
+            - ""
+          description: "Ease of peripheral intravenous access: good, difficult, or very-difficult."
+        skin_block_site:
+          type: string
+          enum:
+            - intact
+            - infected
+            - tattooed
+            - scarred
+            - ""
+          description: "Condition of planned regional block skin site: intact, infected, tattooed, or scarred."
+        pressure_ulcer_risk:
+          type: string
+          enum:
+            - low
+            - moderate
+            - high
+            - very-high
+            - ""
+          description: "Pressure ulcer risk category: low, moderate, high, or very-high."
+        name:
+          type: string
+          maxLength: 255
+          description: Regular medication name (current medication review item).
+        dose:
+          type: string
+          maxLength: 100
+          description: Regular medication dose.
+        route:
+          type: string
+          enum:
+            - oral
+            - iv
+            - im
+            - sc
+            - inhaled
+            - topical
+            - pr
+            - other
+            - ""
+          description: Medication route of administration.
+        frequency:
+          type: string
+          maxLength: 100
+          description: Medication dosing frequency.
+        indication:
+          type: string
+          maxLength: 255
+          description: Clinical indication for the medication.
+        class:
+          type: string
+          enum:
+            - anticoagulant
+            - antiplatelet
+            - antihypertensive
+            - ace-inhibitor
+            - arb
+            - beta-blocker
+            - diuretic
+            - insulin
+            - oral-hypoglycaemic
+            - steroid
+            - opioid
+            - benzodiazepine
+            - ssri
+            - other
+            - ""
+          description: Medication class for perioperative decision-making.
+        perioperative_action:
+          type: string
+          enum:
+            - continue
+            - hold-on-day
+            - hold-n-days
+            - stop
+            - switch
+            - bridge
+            - ""
+          description: "Perioperative action for this medication: continue, hold-on-day, hold-n-days, stop, switch, or bridge."
+        perioperative_notes:
+          type: string
+          maxLength: 500
+          description: Perioperative instructions or caveats for this medication.
+        last_dose_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp of the most recent recorded dose.
+        on_glp1_receptor_agonist:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the patient is currently prescribed a GLP-1 receptor agonist (semaglutide, tirzepatide and related drugs), which delays gastric emptying and raises aspiration risk under anaesthesia.
+        glp1_agonist_name:
+          type: string
+          enum:
+            - semaglutide
+            - tirzepatide
+            - dulaglutide
+            - liraglutide
+            - exenatide
+            - other
+            - ""
+          description: Which GLP-1 receptor agonist the patient is prescribed.
+        glp1_formulation:
+          type: string
+          enum:
+            - daily
+            - weekly
+            - ""
+          description: "Dosing formulation: daily or weekly. Drives the hold window — hold daily formulations day-of, hold weekly formulations one week before surgery."
+        glp1_last_dose_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp of the most recent recorded GLP-1 receptor agonist dose.
+        glp1_held_per_guideline:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the GLP-1 receptor agonist was held per the agreed perioperative schedule (daily formulation held day-of; weekly formulation held one week prior).
+        glp1_extended_clear_fluids_confirmed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the patient instead followed the extended-fasting alternative: 24-hour solid fast plus 4-8 hour clear-liquid fast, when the medication could not be held."
+        glp1_gi_symptoms:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the patient reports active GLP-1-related gastrointestinal symptoms (nausea, vomiting, early satiety, reflux, bloating) at the time of assessment.
+        glp1_gi_symptoms_details:
+          type: string
+          maxLength: 500
+          description: Free-text description of the reported GLP-1-related gastrointestinal symptoms and their severity.
+        glp1_gastric_ultrasound_performed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether point-of-care gastric ultrasound was performed to assess residual gastric content.
+        glp1_gastric_ultrasound_findings:
+          type: string
+          enum:
+            - empty
+            - low-risk
+            - full-stomach
+            - ""
+          description: "Gastric ultrasound finding: empty, low-risk, or full-stomach."
+        glp1_full_stomach_precautions_planned:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether full-stomach precautions (rapid-sequence induction, regional anaesthesia preference, or delaying surgery) are planned because the medication was not held or the patient remains symptomatic.
+        glp1_notes:
+          type: string
+          maxLength: 1000
+          description: Free-text clinician notes on GLP-1 receptor agonist perioperative management.
+        allergen:
+          type: string
+          maxLength: 255
+          description: Known allergen or trigger.
+        category:
+          type: string
+          enum:
+            - drug
+            - latex
+            - food
+            - adhesive
+            - contrast
+            - environment
+            - other
+            - ""
+          description: "Allergy category: drug, latex, food, adhesive, contrast, environment, or other."
+        reaction_type:
+          type: string
+          enum:
+            - anaphylaxis
+            - rash
+            - urticaria
+            - angioedema
+            - gi-upset
+            - bronchospasm
+            - other
+            - ""
+          description: Type of reported allergic reaction.
+        reaction_severity:
+          type: string
+          enum:
+            - mild
+            - moderate
+            - severe
+            - life-threatening
+            - ""
+          description: "Allergic reaction severity: mild, moderate, severe, or life-threatening."
+        reaction_notes:
+          type: string
+          maxLength: 500
+          description: Free-text notes describing the allergic reaction.
+        verified:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the allergy history has been verified.
+        mets_estimate:
+          type: [number, 'null']
+          format: double
+          description: Estimated exercise capacity in metabolic equivalents (METs).
+        dasi_score:
+          type: [number, 'null']
+          format: double
+          description: Duke Activity Status Index (DASI) score.
+        ecog_performance_status:
+          type: [integer, 'null']
+          format: int32
+          description: ECOG performance status 0-4.
+        clinical_frailty_scale:
+          type: [integer, 'null']
+          format: int32
+          description: Rockwood Clinical Frailty Scale 1-9.
+        six_minute_walk_metres:
+          type: [integer, 'null']
+          format: int32
+          description: Six-minute walk test distance in metres.
+        sts_one_minute_reps:
+          type: [integer, 'null']
+          format: int32
+          description: One-minute sit-to-stand test repetitions.
+        tug_seconds:
+          type: [number, 'null']
+          format: double
+          description: Timed Up and Go test duration in seconds.
+        cpet_performed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether cardiopulmonary exercise testing was performed.
+        cpet_vo2_peak_ml_kg_min:
+          type: [number, 'null']
+          format: double
+          description: Peak VO2 on CPET in mL/kg/min.
+        cpet_anaerobic_threshold_ml_kg_min:
+          type: [number, 'null']
+          format: double
+          description: Anaerobic threshold on CPET in mL/kg/min.
+        cpet_notes:
+          type: string
+          description: Free-text CPET interpretation notes.
+        malnutrition_risk:
+          type: string
+          enum:
+            - none
+            - low
+            - medium
+            - high
+            - ""
+          description: "Malnutrition risk category: none, low, medium, or high."
+        unintentional_weight_loss_kg:
+          type: [number, 'null']
+          format: double
+          description: Recent unintentional weight loss in kilograms.
+        fried_weakness:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Fried Frailty Phenotype criterion: weakness, i.e. reduced grip strength for sex and BMI."
+        fried_slowness:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Fried Frailty Phenotype criterion: slowness, i.e. reduced walking speed for sex and height."
+        fried_low_physical_activity:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Fried Frailty Phenotype criterion: low physical activity level."
+        fried_exhaustion:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Fried Frailty Phenotype criterion: self-reported exhaustion."
+        fried_unintentional_weight_loss:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Fried Frailty Phenotype criterion: unintentional weight loss, distinct from the free-text kilogram figure recorded in unintentional_weight_loss_kg."
+        risk_analysis_index_score:
+          type: [integer, 'null']
+          format: int32
+          description: Risk Analysis Index (RAI) score; higher scores indicate greater frailty.
+        mini_cog_performed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the Mini-Cog cognitive screen was performed, indicated when the Clinical Frailty Scale is 5 or above.
+        mini_cog_score:
+          type: [integer, 'null']
+          format: int32
+          description: Mini-Cog total score 0-5 (three-item recall plus clock-draw test). A score of 0-2 suggests cognitive impairment.
+        prehabilitation_indicated:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether multimodal prehabilitation (nutrition, aerobic and resistance exercise) is indicated before surgery.
+        prehabilitation_type:
+          type: string
+          enum:
+            - nutrition
+            - aerobic
+            - resistance
+            - multimodal
+            - other
+            - ""
+          description: "Type of prehabilitation planned: nutrition, aerobic, resistance, multimodal, or other."
+        prehabilitation_start_date:
+          type: [string, 'null']
+          format: date
+          description: Date prehabilitation started or is planned to start, ideally 2-6 weeks before surgery.
+        protein_supplementation_recommended:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether protein supplementation is recommended, particularly for frail patients on a GLP-1 receptor agonist at risk of accelerated sarcopenia.
+        technique:
+          type: string
+          enum:
+            - ga
+            - regional
+            - neuraxial
+            - sedation
+            - mac
+            - local
+            - combined-ga-regional
+            - ""
+          description: Planned primary anaesthetic technique.
+        airway_plan:
+          type: string
+          enum:
+            - face-mask
+            - supraglottic
+            - ett
+            - awake-fibreoptic
+            - surgical-airway
+            - ""
+          description: Planned airway management strategy.
+        rsi_planned:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether rapid sequence induction is planned.
+        monitoring_level:
+          type: string
+          enum:
+            - standard
+            - invasive-arterial
+            - invasive-cvc
+            - cardiac-output
+            - ""
+          description: "Planned intraoperative monitoring level: standard, invasive-arterial, invasive-cvc, or cardiac-output."
+        analgesia_plan:
+          type: string
+          maxLength: 500
+          description: Planned postoperative analgesia strategy.
+        regional_block_planned:
+          type: string
+          maxLength: 100
+          description: Regional block planned, if any.
+        dvt_prophylaxis:
+          type: string
+          maxLength: 100
+          description: Planned venous thromboembolism prophylaxis.
+        antibiotic_prophylaxis:
+          type: string
+          maxLength: 100
+          description: Planned surgical antibiotic prophylaxis.
+        post_op_disposition:
+          type: string
+          enum:
+            - day-case
+            - ward
+            - enhanced-care
+            - hdu
+            - icu
+            - ""
+          description: "Planned postoperative destination: day-case, ward, enhanced-care, hdu, or icu."
+        anticipated_length_of_stay_days:
+          type: [integer, 'null']
+          format: int32
+          description: Anticipated length of hospital stay in days.
+        special_equipment:
+          type: string
+          maxLength: 500
+          description: Special equipment required for the procedure.
+        blood_products_required:
+          type: string
+          maxLength: 100
+          description: Blood products required for the procedure.
+        hospital_number:
+          type: string
+          description: Hospital number.
+        indication_for_surgery:
+          type: string
+          description: Indication for surgery.
+        anaesthetist_name:
+          type: string
+          description: Anaesthetist name.
+        previous_surgeries:
+          type: string
+          description: Previous surgeries.
+        previous_anaesthetic_issues:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Previous anaesthetic issues. One of: yes, no."
+        previous_anaesthetic_issues_details:
+          type: string
+          description: Previous anaesthetic issues details.
+        family_history_anaesthetic_complications:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Family history of anaesthetic complications. One of: yes, no."
+        family_history_anaesthetic_complications_details:
+          type: string
+          description: Family history of anaesthetic complications details.
+        urinalysis_findings:
+          type: string
+          description: Urinalysis findings.
+        living_situation:
+          type: string
+          enum:
+            - independent
+            - lives-with-family
+            - sheltered-housing
+            - residential-care
+            - nursing-home
+            - ""
+          description: "Living situation. One of: independent, lives-with-family, sheltered-housing, residential-care, nursing-home."
+        support_at_home:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Support at home. One of: yes, no."
+        mobility_status:
+          type: string
+          description: Mobility status.
+        falls_risk_within_year:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Falls risk within year. One of: yes, no."
+        vte_risk_level:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "VTE (venous thromboembolism) risk level. One of: low, medium, high."
+        covid_screening_result:
+          type: string
+          enum:
+            - not-tested
+            - negative
+            - positive
+            - pending
+            - ""
+          description: "COVID-19 screening result. One of: not-tested, negative, positive, pending."
+        discharge_destination:
+          type: string
+          enum:
+            - home
+            - home-with-support
+            - residential-care
+            - nursing-home
+            - rehabilitation
+            - other
+            - ""
+          description: "Discharge destination. One of: home, home-with-support, residential-care, nursing-home, rehabilitation, other."
+        follow_up_requirements:
+          type: string
+          description: Follow-up requirements.
+        social_services_involvement:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Social services involvement. One of: yes, no."
+        reablement_physiotherapy_needs:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Reablement / physiotherapy needs. One of: yes, no."
+        consent_status:
+          type: string
+          enum:
+            - obtained
+            - pending
+            - declined
+            - unable-to-consent
+            - ""
+          description: "Consent status. One of: obtained, pending, declined, unable-to-consent."
+        interpreter_required:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Interpreter required. One of: yes, no."
+        discussion_procedure:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Discussed the procedure with the patient. One of: yes, no."
+        discussion_anaesthetic:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Discussed the anaesthetic with the patient. One of: yes, no."
+        discussion_risks_benefits:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Discussed risks and benefits with the patient. One of: yes, no."
+        discussion_alternatives:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Discussed alternatives with the patient. One of: yes, no."
+      required:
+        - patient_id
+        - clinician_id
+        - status
+        - site_name
+        - planned_procedure
+        - surgical_specialty
+        - urgency
+        - laterality
+        - surgical_severity
+        - consultant_surgeon
+        - on_room_air
+        - mallampati_class
+        - neck_rom
+        - cervical_spine_stability
+        - dentition
+        - beard
+        - upper_lip_bite_test
+        - prior_difficult_intubation
+        - stopbang_snoring
+        - stopbang_tired
+        - stopbang_observed_apnoea
+        - stopbang_pressure
+        - stopbang_bmi_gt35
+        - stopbang_age_gt50
+        - stopbang_neck_gt40
+        - stopbang_male
+        - airway_notes
+        - heart_rhythm
+        - murmur_present
+        - murmur_description
+        - peripheral_pulses
+        - jvp_raised
+        - peripheral_oedema
+        - ecg_performed
+        - ecg_rhythm
+        - ecg_axis
+        - ecg_ischaemic_changes
+        - ecg_notes
+        - echo_performed
+        - echo_notes
+        - history_ihd
+        - history_chf
+        - history_stroke_tia
+        - recent_mi_within_3_months
+        - pacemaker_or_icd
+        - severe_valve_dysfunction
+        - active_angina
+        - breath_sounds
+        - wheeze
+        - crackles
+        - crepitations
+        - chest_wall_deformity
+        - asthma
+        - copd
+        - cxr_performed
+        - cxr_findings
+        - pft_performed
+        - smoking_status
+        - covid_history
+        - covid_unresolved_symptoms
+        - cognition_tool
+        - cognitive_impairment
+        - capacity_concern
+        - cranial_nerves_notes
+        - motor_power
+        - sensory_notes
+        - reflexes
+        - recent_stroke_tia
+        - seizure_disorder
+        - dialysis_status
+        - ckd_stage
+        - chronic_liver_disease
+        - child_pugh_class
+        - on_anticoagulant
+        - anticoagulant_type
+        - anticoagulant_hold_plan
+        - group_and_save
+        - anaemia_severity
+        - diabetes_type
+        - diabetes_on_insulin
+        - diabetes_control
+        - diabetes_complications
+        - thyroid_status
+        - adrenal_status
+        - on_long_term_steroids
+        - steroid_cover_plan
+        - abdominal_exam
+        - abdominal_notes
+        - reflux_symptoms
+        - hiatus_hernia
+        - previous_gastric_surgery
+        - ng_tube
+        - stoma
+        - fasting_confirmed
+        - rapid_sequence_induction_needed
+        - spine_exam
+        - spine_notes
+        - neuraxial_suitable
+        - joint_rom_hip
+        - joint_rom_shoulder
+        - joint_rom_neck
+        - skin_iv_access
+        - skin_block_site
+        - pressure_ulcer_risk
+        - name
+        - dose
+        - route
+        - frequency
+        - indication
+        - class
+        - perioperative_action
+        - perioperative_notes
+        - on_glp1_receptor_agonist
+        - glp1_agonist_name
+        - glp1_formulation
+        - glp1_held_per_guideline
+        - glp1_extended_clear_fluids_confirmed
+        - glp1_gi_symptoms
+        - glp1_gi_symptoms_details
+        - glp1_gastric_ultrasound_performed
+        - glp1_gastric_ultrasound_findings
+        - glp1_full_stomach_precautions_planned
+        - glp1_notes
+        - allergen
+        - category
+        - reaction_type
+        - reaction_severity
+        - reaction_notes
+        - verified
+        - cpet_performed
+        - cpet_notes
+        - malnutrition_risk
+        - fried_weakness
+        - fried_slowness
+        - fried_low_physical_activity
+        - fried_exhaustion
+        - fried_unintentional_weight_loss
+        - mini_cog_performed
+        - prehabilitation_indicated
+        - prehabilitation_type
+        - protein_supplementation_recommended
+        - technique
+        - airway_plan
+        - rsi_planned
+        - monitoring_level
+        - analgesia_plan
+        - regional_block_planned
+        - dvt_prophylaxis
+        - antibiotic_prophylaxis
+        - post_op_disposition
+        - special_equipment
+        - blood_products_required
+        - hospital_number
+        - indication_for_surgery
+        - anaesthetist_name
+        - previous_surgeries
+        - previous_anaesthetic_issues
+        - previous_anaesthetic_issues_details
+        - family_history_anaesthetic_complications
+        - family_history_anaesthetic_complications_details
+        - urinalysis_findings
+        - living_situation
+        - support_at_home
+        - mobility_status
+        - falls_risk_within_year
+        - vte_risk_level
+        - covid_screening_result
+        - discharge_destination
+        - follow_up_requirements
+        - social_services_involvement
+        - reablement_physiotherapy_needs
+        - consent_status
+        - interpreter_required
+        - discussion_procedure
+        - discussion_anaesthetic
+        - discussion_risks_benefits
+        - discussion_alternatives
+    PreOperativeAssessmentByClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a PreOperativeAssessmentByClinician (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being assessed.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the clinician performing the assessment.
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - reviewed
+            - urgent
+          description: "Lifecycle status: draft, submitted, reviewed, or urgent."
+        site_name:
+          type: string
+          maxLength: 255
+          description: Site or hospital where the assessment is performed.
+        assessment_date:
+          type: [string, 'null']
+          format: date
+          description: Date the assessment was performed.
+        assessment_time:
+          type: [string, 'null']
+          format: time
+          description: Time of day the assessment was performed.
+        planned_procedure:
+          type: string
+          maxLength: 500
+          description: Description of the planned surgical procedure.
+        surgical_specialty:
+          type: string
+          maxLength: 100
+          description: Surgical specialty responsible for the procedure.
+        urgency:
+          type: string
+          enum:
+            - elective
+            - urgent
+            - emergency
+            - immediate
+            - ""
+          description: "Procedure urgency (NCEPOD): elective, urgent, emergency, or immediate."
+        laterality:
+          type: string
+          enum:
+            - left
+            - right
+            - bilateral
+            - midline
+            - na
+            - ""
+          description: "Side of the body: left, right, bilateral, midline, or na."
+        surgical_severity:
+          type: string
+          enum:
+            - minor
+            - intermediate
+            - major
+            - major-plus
+            - ""
+          description: "Surgical severity grade (NICE): minor, intermediate, major, or major-plus."
+        anticipated_blood_loss_ml:
+          type: [integer, 'null']
+          format: int32
+          description: Expected intraoperative blood loss in millilitres.
+        anticipated_duration_minutes:
+          type: [integer, 'null']
+          format: int32
+          description: Expected operative duration in minutes.
+        consultant_surgeon:
+          type: string
+          maxLength: 255
+          description: Name of the responsible consultant surgeon.
+        planned_date:
+          type: [string, 'null']
+          format: date
+          description: Planned date of the operation.
+        systolic_bp:
+          type: [integer, 'null']
+          format: int32
+          description: Resting systolic blood pressure in mmHg.
+        diastolic_bp:
+          type: [integer, 'null']
+          format: int32
+          description: Resting diastolic blood pressure in mmHg.
+        heart_rate:
+          type: [integer, 'null']
+          format: int32
+          description: Resting heart rate in beats per minute.
+        respiratory_rate:
+          type: [integer, 'null']
+          format: int32
+          description: Resting respiratory rate in breaths per minute.
+        spo2_percent:
+          type: [number, 'null']
+          format: double
+          description: Peripheral oxygen saturation as a percentage.
+        temperature_celsius:
+          type: [number, 'null']
+          format: double
+          description: Core body temperature in degrees Celsius.
+        capillary_refill_seconds:
+          type: [number, 'null']
+          format: double
+          description: Capillary refill time in seconds.
+        pain_score_0_10:
+          type: [integer, 'null']
+          format: int32
+          description: Patient-reported resting pain on a 0-10 numeric rating scale.
+        on_room_air:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether SpO2 was measured on room air (yes/no).
+        supplemental_oxygen_litres:
+          type: [number, 'null']
+          format: double
+          description: Supplemental oxygen flow rate in litres per minute, if given.
+        mallampati_class:
+          type: string
+          enum:
+            - I
+            - II
+            - III
+            - IV
+            - ""
+          description: Mallampati airway classification I-IV.
+        thyromental_distance_cm:
+          type: [number, 'null']
+          format: double
+          description: Thyromental distance in centimetres.
+        mouth_opening_cm:
+          type: [number, 'null']
+          format: double
+          description: Maximal mouth opening in centimetres.
+        inter_incisor_gap_cm:
+          type: [number, 'null']
+          format: double
+          description: Inter-incisor gap at maximal mouth opening in centimetres.
+        neck_rom:
+          type: string
+          enum:
+            - full
+            - reduced
+            - severely-limited
+            - ""
+          description: "Cervical range of motion for airway assessment: full, reduced, or severely-limited."
+        cervical_spine_stability:
+          type: string
+          enum:
+            - stable
+            - limited
+            - unstable
+            - ""
+          description: "Cervical spine stability: stable, limited, or unstable."
+        dentition:
+          type: string
+          enum:
+            - good
+            - loose-teeth
+            - caps-crowns
+            - edentulous
+            - dentures
+            - ""
+          description: "Dentition assessment: good, loose-teeth, caps-crowns, edentulous, or dentures."
+        beard:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Presence of a beard that may impede mask seal.
+        upper_lip_bite_test:
+          type: string
+          enum:
+            - I
+            - II
+            - III
+            - ""
+          description: Upper lip bite test grade I, II, or III.
+        prior_difficult_intubation:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Documented history of previous difficult intubation.
+        stopbang_snoring:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "STOP-BANG item: loud snoring."
+        stopbang_tired:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "STOP-BANG item: daytime tiredness or fatigue."
+        stopbang_observed_apnoea:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "STOP-BANG item: observed apnoea during sleep."
+        stopbang_pressure:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "STOP-BANG item: high blood pressure (treated or untreated)."
+        stopbang_bmi_gt35:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "STOP-BANG item: BMI greater than 35 kg/m2."
+        stopbang_age_gt50:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "STOP-BANG item: age greater than 50 years."
+        stopbang_neck_gt40:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "STOP-BANG item: neck circumference greater than 40 cm."
+        stopbang_male:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "STOP-BANG item: male sex."
+        airway_notes:
+          type: string
+          description: Free-text clinician notes on airway assessment.
+        heart_rhythm:
+          type: string
+          enum:
+            - sinus
+            - atrial-fibrillation
+            - flutter
+            - heart-block
+            - paced
+            - other
+            - ""
+          description: Observed cardiac rhythm on examination.
+        murmur_present:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Presence of a cardiac murmur on auscultation.
+        murmur_description:
+          type: string
+          maxLength: 255
+          description: Free-text description of any cardiac murmur.
+        peripheral_pulses:
+          type: string
+          enum:
+            - normal
+            - reduced
+            - absent
+            - ""
+          description: "Peripheral pulses: normal, reduced, or absent."
+        jvp_raised:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the jugular venous pressure is elevated.
+        peripheral_oedema:
+          type: string
+          enum:
+            - none
+            - mild
+            - moderate
+            - severe
+            - ""
+          description: "Severity of peripheral oedema: none, mild, moderate, or severe."
+        ecg_performed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether a 12-lead ECG was performed for this assessment.
+        ecg_rhythm:
+          type: string
+          maxLength: 50
+          description: Reported ECG rhythm.
+        ecg_rate_bpm:
+          type: [integer, 'null']
+          format: int32
+          description: ECG ventricular rate in beats per minute.
+        ecg_axis:
+          type: string
+          enum:
+            - normal
+            - left
+            - right
+            - extreme
+            - ""
+          description: "ECG electrical axis: normal, left, right, or extreme."
+        ecg_ischaemic_changes:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether ischaemic changes are present on the ECG.
+        ecg_notes:
+          type: string
+          description: Free-text ECG interpretation notes.
+        echo_performed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether a transthoracic echocardiogram was performed.
+        echo_ef_percent:
+          type: [integer, 'null']
+          format: int32
+          description: Left ventricular ejection fraction as a percentage.
+        echo_notes:
+          type: string
+          description: Free-text echocardiogram interpretation notes.
+        history_ihd:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: History of ischaemic heart disease (RCRI criterion).
+        history_chf:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: History of congestive heart failure (RCRI criterion).
+        history_stroke_tia:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: History of stroke or transient ischaemic attack (RCRI criterion).
+        recent_mi_within_3_months:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Myocardial infarction within the past three months.
+        pacemaker_or_icd:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Implanted pacemaker or implantable cardioverter-defibrillator present.
+        severe_valve_dysfunction:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Documented severe valvular dysfunction.
+        active_angina:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Active unstable anginal symptoms.
+        breath_sounds:
+          type: string
+          enum:
+            - normal
+            - reduced
+            - bronchial
+            - silent
+            - ""
+          description: "Auscultated breath sounds: normal, reduced, bronchial, or silent."
+        wheeze:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Audible wheeze on auscultation.
+        crackles:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Audible crackles on auscultation.
+        crepitations:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Audible crepitations on auscultation.
+        chest_wall_deformity:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Presence of chest wall deformity.
+        asthma:
+          type: string
+          enum:
+            - none
+            - controlled
+            - uncontrolled
+            - ""
+          description: "Asthma status: none, controlled, or uncontrolled."
+        copd:
+          type: string
+          enum:
+            - none
+            - mild
+            - moderate
+            - severe
+            - ""
+          description: "COPD severity: none, mild, moderate, or severe."
+        cxr_performed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether a chest X-ray was performed.
+        cxr_findings:
+          type: string
+          description: Free-text chest X-ray findings.
+        pft_performed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether pulmonary function tests were performed.
+        pft_fev1_percent_predicted:
+          type: [number, 'null']
+          format: double
+          description: FEV1 as a percentage of predicted.
+        pft_fev1_fvc_ratio:
+          type: [number, 'null']
+          format: double
+          description: FEV1/FVC ratio.
+        smoking_status:
+          type: string
+          enum:
+            - never
+            - ex
+            - current
+            - ""
+          description: "Smoking status: never, ex, or current."
+        pack_years:
+          type: [number, 'null']
+          format: double
+          description: Lifetime smoking exposure in pack-years.
+        covid_history:
+          type: string
+          enum:
+            - never
+            - recovered
+            - recent
+            - long-covid
+            - ""
+          description: "COVID-19 history category: never, recovered, recent, or long-covid."
+        days_since_covid:
+          type: [integer, 'null']
+          format: int32
+          description: Days since onset of acute COVID-19.
+        covid_unresolved_symptoms:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether post-COVID symptoms remain unresolved.
+        gcs_total:
+          type: [integer, 'null']
+          format: int32
+          description: Total Glasgow Coma Scale score, range 3-15.
+        gcs_eye:
+          type: [integer, 'null']
+          format: int32
+          description: GCS eye-opening component, range 1-4.
+        gcs_verbal:
+          type: [integer, 'null']
+          format: int32
+          description: GCS verbal component, range 1-5.
+        gcs_motor:
+          type: [integer, 'null']
+          format: int32
+          description: GCS motor component, range 1-6.
+        cognition_tool:
+          type: string
+          enum:
+            - AMT-4
+            - MOCA
+            - MMSE
+            - none
+            - ""
+          description: "Cognitive screening tool used: AMT-4, MOCA, MMSE, or none."
+        cognition_score:
+          type: [integer, 'null']
+          format: int32
+          description: Raw score reported by the cognitive screening tool.
+        cognitive_impairment:
+          type: string
+          enum:
+            - none
+            - mild
+            - moderate
+            - severe
+            - ""
+          description: "Clinical grade of cognitive impairment: none, mild, moderate, or severe."
+        capacity_concern:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Concern about the patient capacity to consent to the procedure.
+        cranial_nerves_notes:
+          type: string
+          description: Free-text notes on cranial nerve examination.
+        motor_power:
+          type: string
+          enum:
+            - normal
+            - reduced
+            - severely-reduced
+            - ""
+          description: "Global motor power grading: normal, reduced, or severely-reduced."
+        sensory_notes:
+          type: string
+          description: Free-text notes on sensory examination.
+        reflexes:
+          type: string
+          enum:
+            - normal
+            - hyperreflexic
+            - hyporeflexic
+            - absent
+            - ""
+          description: "Reflex findings: normal, hyperreflexic, hyporeflexic, or absent."
+        recent_stroke_tia:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Recent stroke or TIA relevant to perioperative risk.
+        days_since_stroke_tia:
+          type: [integer, 'null']
+          format: int32
+          description: Days since the most recent stroke or TIA.
+        seizure_disorder:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Active seizure disorder.
+        creatinine_umol_l:
+          type: [integer, 'null']
+          format: int32
+          description: Serum creatinine in micromoles per litre.
+        egfr_ml_min_1_73m2:
+          type: [integer, 'null']
+          format: int32
+          description: Estimated glomerular filtration rate in mL/min/1.73 m2.
+        urea_mmol_l:
+          type: [number, 'null']
+          format: double
+          description: Serum urea in millimoles per litre.
+        potassium_mmol_l:
+          type: [number, 'null']
+          format: double
+          description: Serum potassium in millimoles per litre.
+        sodium_mmol_l:
+          type: [number, 'null']
+          format: double
+          description: Serum sodium in millimoles per litre.
+        dialysis_status:
+          type: string
+          enum:
+            - none
+            - peritoneal
+            - haemodialysis
+            - haemofiltration
+            - ""
+          description: "Dialysis modality: none, peritoneal, haemodialysis, or haemofiltration."
+        ckd_stage:
+          type: string
+          enum:
+            - "1"
+            - "2"
+            - 3a
+            - 3b
+            - "4"
+            - "5"
+            - ""
+          description: Chronic kidney disease stage 1, 2, 3a, 3b, 4, or 5.
+        bilirubin_umol_l:
+          type: [integer, 'null']
+          format: int32
+          description: Serum bilirubin in micromoles per litre.
+        alt_u_l:
+          type: [integer, 'null']
+          format: int32
+          description: Alanine aminotransferase in units per litre.
+        ast_u_l:
+          type: [integer, 'null']
+          format: int32
+          description: Aspartate aminotransferase in units per litre.
+        alp_u_l:
+          type: [integer, 'null']
+          format: int32
+          description: Alkaline phosphatase in units per litre.
+        albumin_g_l:
+          type: [number, 'null']
+          format: double
+          description: Serum albumin in grams per litre.
+        chronic_liver_disease:
+          type: string
+          enum:
+            - none
+            - compensated
+            - decompensated
+            - ""
+          description: "Chronic liver disease status: none, compensated, or decompensated."
+        child_pugh_class:
+          type: string
+          enum:
+            - A
+            - B
+            - C
+            - ""
+          description: Child-Pugh class A, B, or C.
+        hb_g_l:
+          type: [integer, 'null']
+          format: int32
+          description: Haemoglobin in grams per litre.
+        wcc_10_9_l:
+          type: [number, 'null']
+          format: double
+          description: White cell count in 10^9/L.
+        platelets_10_9_l:
+          type: [integer, 'null']
+          format: int32
+          description: Platelet count in 10^9/L.
+        mcv_fl:
+          type: [number, 'null']
+          format: double
+          description: Mean corpuscular volume in femtolitres.
+        ferritin_ug_l:
+          type: [integer, 'null']
+          format: int32
+          description: Serum ferritin in micrograms per litre.
+        transferrin_saturation_percent:
+          type: [number, 'null']
+          format: double
+          description: Transferrin saturation as a percentage.
+        inr:
+          type: [number, 'null']
+          format: double
+          description: International normalised ratio.
+        aptt_seconds:
+          type: [number, 'null']
+          format: double
+          description: Activated partial thromboplastin time in seconds.
+        fibrinogen_g_l:
+          type: [number, 'null']
+          format: double
+          description: Fibrinogen concentration in grams per litre.
+        on_anticoagulant:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the patient is on an anticoagulant or antiplatelet agent.
+        anticoagulant_type:
+          type: string
+          enum:
+            - warfarin
+            - apixaban
+            - rivaroxaban
+            - edoxaban
+            - dabigatran
+            - lmwh
+            - heparin-iv
+            - aspirin
+            - clopidogrel
+            - ticagrelor
+            - none
+            - ""
+          description: Primary anticoagulant or antiplatelet agent in use.
+        anticoagulant_hold_plan:
+          type: string
+          maxLength: 255
+          description: Perioperative hold or bridging plan for the anticoagulant.
+        group_and_save:
+          type: string
+          enum:
+            - not-required
+            - ordered
+            - valid
+            - expired
+            - ""
+          description: "Group-and-save status: not-required, ordered, valid, or expired."
+        crossmatch_units:
+          type: [integer, 'null']
+          format: int32
+          description: Number of crossmatched red cell units requested.
+        last_transfusion_date:
+          type: [string, 'null']
+          format: date
+          description: Date of the most recent blood transfusion.
+        anaemia_severity:
+          type: string
+          enum:
+            - none
+            - mild
+            - moderate
+            - severe
+            - ""
+          description: "Anaemia severity: none, mild, moderate, or severe."
+        diabetes_type:
+          type: string
+          enum:
+            - none
+            - type-1
+            - type-2
+            - gestational
+            - other
+            - ""
+          description: "Diabetes classification: none, type-1, type-2, gestational, or other."
+        diabetes_on_insulin:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the patient uses insulin.
+        hba1c_mmol_mol:
+          type: [integer, 'null']
+          format: int32
+          description: HbA1c in mmol/mol.
+        fasting_glucose_mmol_l:
+          type: [number, 'null']
+          format: double
+          description: Fasting plasma glucose in millimoles per litre.
+        random_glucose_mmol_l:
+          type: [number, 'null']
+          format: double
+          description: Random plasma glucose in millimoles per litre.
+        diabetes_control:
+          type: string
+          enum:
+            - well-controlled
+            - suboptimal
+            - poor
+            - ""
+          description: "Clinical judgement of glycaemic control: well-controlled, suboptimal, or poor."
+        diabetes_complications:
+          type: string
+          maxLength: 255
+          description: Free-text list of diabetic complications.
+        thyroid_status:
+          type: string
+          enum:
+            - euthyroid
+            - hypothyroid
+            - hyperthyroid
+            - ""
+          description: "Thyroid functional status: euthyroid, hypothyroid, or hyperthyroid."
+        tsh_mu_l:
+          type: [number, 'null']
+          format: double
+          description: Thyroid-stimulating hormone in milli-units per litre.
+        adrenal_status:
+          type: string
+          enum:
+            - normal
+            - addisons
+            - cushings
+            - on-steroid-cover
+            - ""
+          description: "Adrenal functional status: normal, addisons, cushings, or on-steroid-cover."
+        on_long_term_steroids:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the patient takes long-term corticosteroids.
+        steroid_dose_mg:
+          type: [number, 'null']
+          format: double
+          description: Current steroid dose in milligrams prednisolone equivalent.
+        steroid_cover_plan:
+          type: string
+          maxLength: 255
+          description: Perioperative steroid cover plan.
+        abdominal_exam:
+          type: string
+          enum:
+            - normal
+            - distended
+            - tender
+            - organomegaly
+            - other
+            - ""
+          description: "Abdominal examination findings: normal, distended, tender, organomegaly, or other."
+        abdominal_notes:
+          type: string
+          description: Free-text abdominal examination notes.
+        reflux_symptoms:
+          type: string
+          enum:
+            - none
+            - occasional
+            - frequent
+            - severe
+            - ""
+          description: "Severity of gastro-oesophageal reflux symptoms: none, occasional, frequent, or severe."
+        hiatus_hernia:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Documented hiatus hernia.
+        previous_gastric_surgery:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: History of previous gastric surgery.
+        ng_tube:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Nasogastric tube currently in situ.
+        stoma:
+          type: string
+          enum:
+            - none
+            - colostomy
+            - ileostomy
+            - urostomy
+            - gastrostomy
+            - ""
+          description: "Stoma type, if any: colostomy, ileostomy, urostomy, gastrostomy, or none."
+        fasting_confirmed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether pre-operative fasting has been confirmed as adequate.
+        last_solid_food_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp of last solid food intake.
+        last_clear_fluid_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp of last clear fluid intake.
+        rapid_sequence_induction_needed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether rapid sequence induction is required because of aspiration risk.
+        spine_exam:
+          type: string
+          enum:
+            - normal
+            - scoliosis
+            - kyphosis
+            - previous-surgery
+            - ankylosing-spondylitis
+            - other
+            - ""
+          description: Spinal examination findings relevant to neuraxial access.
+        spine_notes:
+          type: string
+          description: Free-text spinal examination notes.
+        neuraxial_suitable:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - unsure
+            - ""
+          description: "Clinician judgement of suitability for neuraxial block: yes, no, or unsure."
+        joint_rom_hip:
+          type: string
+          enum:
+            - full
+            - reduced
+            - severely-limited
+            - ""
+          description: Hip range of motion for positioning planning.
+        joint_rom_shoulder:
+          type: string
+          enum:
+            - full
+            - reduced
+            - severely-limited
+            - ""
+          description: Shoulder range of motion for positioning planning.
+        joint_rom_neck:
+          type: string
+          enum:
+            - full
+            - reduced
+            - severely-limited
+            - ""
+          description: Cervical range of motion for positioning planning (distinct from airway-focused neck_rom).
+        skin_iv_access:
+          type: string
+          enum:
+            - good
+            - difficult
+            - very-difficult
+            - ""
+          description: "Ease of peripheral intravenous access: good, difficult, or very-difficult."
+        skin_block_site:
+          type: string
+          enum:
+            - intact
+            - infected
+            - tattooed
+            - scarred
+            - ""
+          description: "Condition of planned regional block skin site: intact, infected, tattooed, or scarred."
+        pressure_ulcer_risk:
+          type: string
+          enum:
+            - low
+            - moderate
+            - high
+            - very-high
+            - ""
+          description: "Pressure ulcer risk category: low, moderate, high, or very-high."
+        name:
+          type: string
+          maxLength: 255
+          description: Regular medication name (current medication review item).
+        dose:
+          type: string
+          maxLength: 100
+          description: Regular medication dose.
+        route:
+          type: string
+          enum:
+            - oral
+            - iv
+            - im
+            - sc
+            - inhaled
+            - topical
+            - pr
+            - other
+            - ""
+          description: Medication route of administration.
+        frequency:
+          type: string
+          maxLength: 100
+          description: Medication dosing frequency.
+        indication:
+          type: string
+          maxLength: 255
+          description: Clinical indication for the medication.
+        class:
+          type: string
+          enum:
+            - anticoagulant
+            - antiplatelet
+            - antihypertensive
+            - ace-inhibitor
+            - arb
+            - beta-blocker
+            - diuretic
+            - insulin
+            - oral-hypoglycaemic
+            - steroid
+            - opioid
+            - benzodiazepine
+            - ssri
+            - other
+            - ""
+          description: Medication class for perioperative decision-making.
+        perioperative_action:
+          type: string
+          enum:
+            - continue
+            - hold-on-day
+            - hold-n-days
+            - stop
+            - switch
+            - bridge
+            - ""
+          description: "Perioperative action for this medication: continue, hold-on-day, hold-n-days, stop, switch, or bridge."
+        perioperative_notes:
+          type: string
+          maxLength: 500
+          description: Perioperative instructions or caveats for this medication.
+        last_dose_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp of the most recent recorded dose.
+        on_glp1_receptor_agonist:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the patient is currently prescribed a GLP-1 receptor agonist (semaglutide, tirzepatide and related drugs), which delays gastric emptying and raises aspiration risk under anaesthesia.
+        glp1_agonist_name:
+          type: string
+          enum:
+            - semaglutide
+            - tirzepatide
+            - dulaglutide
+            - liraglutide
+            - exenatide
+            - other
+            - ""
+          description: Which GLP-1 receptor agonist the patient is prescribed.
+        glp1_formulation:
+          type: string
+          enum:
+            - daily
+            - weekly
+            - ""
+          description: "Dosing formulation: daily or weekly. Drives the hold window — hold daily formulations day-of, hold weekly formulations one week before surgery."
+        glp1_last_dose_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp of the most recent recorded GLP-1 receptor agonist dose.
+        glp1_held_per_guideline:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the GLP-1 receptor agonist was held per the agreed perioperative schedule (daily formulation held day-of; weekly formulation held one week prior).
+        glp1_extended_clear_fluids_confirmed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the patient instead followed the extended-fasting alternative: 24-hour solid fast plus 4-8 hour clear-liquid fast, when the medication could not be held."
+        glp1_gi_symptoms:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the patient reports active GLP-1-related gastrointestinal symptoms (nausea, vomiting, early satiety, reflux, bloating) at the time of assessment.
+        glp1_gi_symptoms_details:
+          type: string
+          maxLength: 500
+          description: Free-text description of the reported GLP-1-related gastrointestinal symptoms and their severity.
+        glp1_gastric_ultrasound_performed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether point-of-care gastric ultrasound was performed to assess residual gastric content.
+        glp1_gastric_ultrasound_findings:
+          type: string
+          enum:
+            - empty
+            - low-risk
+            - full-stomach
+            - ""
+          description: "Gastric ultrasound finding: empty, low-risk, or full-stomach."
+        glp1_full_stomach_precautions_planned:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether full-stomach precautions (rapid-sequence induction, regional anaesthesia preference, or delaying surgery) are planned because the medication was not held or the patient remains symptomatic.
+        glp1_notes:
+          type: string
+          maxLength: 1000
+          description: Free-text clinician notes on GLP-1 receptor agonist perioperative management.
+        allergen:
+          type: string
+          maxLength: 255
+          description: Known allergen or trigger.
+        category:
+          type: string
+          enum:
+            - drug
+            - latex
+            - food
+            - adhesive
+            - contrast
+            - environment
+            - other
+            - ""
+          description: "Allergy category: drug, latex, food, adhesive, contrast, environment, or other."
+        reaction_type:
+          type: string
+          enum:
+            - anaphylaxis
+            - rash
+            - urticaria
+            - angioedema
+            - gi-upset
+            - bronchospasm
+            - other
+            - ""
+          description: Type of reported allergic reaction.
+        reaction_severity:
+          type: string
+          enum:
+            - mild
+            - moderate
+            - severe
+            - life-threatening
+            - ""
+          description: "Allergic reaction severity: mild, moderate, severe, or life-threatening."
+        reaction_notes:
+          type: string
+          maxLength: 500
+          description: Free-text notes describing the allergic reaction.
+        verified:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the allergy history has been verified.
+        mets_estimate:
+          type: [number, 'null']
+          format: double
+          description: Estimated exercise capacity in metabolic equivalents (METs).
+        dasi_score:
+          type: [number, 'null']
+          format: double
+          description: Duke Activity Status Index (DASI) score.
+        ecog_performance_status:
+          type: [integer, 'null']
+          format: int32
+          description: ECOG performance status 0-4.
+        clinical_frailty_scale:
+          type: [integer, 'null']
+          format: int32
+          description: Rockwood Clinical Frailty Scale 1-9.
+        six_minute_walk_metres:
+          type: [integer, 'null']
+          format: int32
+          description: Six-minute walk test distance in metres.
+        sts_one_minute_reps:
+          type: [integer, 'null']
+          format: int32
+          description: One-minute sit-to-stand test repetitions.
+        tug_seconds:
+          type: [number, 'null']
+          format: double
+          description: Timed Up and Go test duration in seconds.
+        cpet_performed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether cardiopulmonary exercise testing was performed.
+        cpet_vo2_peak_ml_kg_min:
+          type: [number, 'null']
+          format: double
+          description: Peak VO2 on CPET in mL/kg/min.
+        cpet_anaerobic_threshold_ml_kg_min:
+          type: [number, 'null']
+          format: double
+          description: Anaerobic threshold on CPET in mL/kg/min.
+        cpet_notes:
+          type: string
+          description: Free-text CPET interpretation notes.
+        malnutrition_risk:
+          type: string
+          enum:
+            - none
+            - low
+            - medium
+            - high
+            - ""
+          description: "Malnutrition risk category: none, low, medium, or high."
+        unintentional_weight_loss_kg:
+          type: [number, 'null']
+          format: double
+          description: Recent unintentional weight loss in kilograms.
+        fried_weakness:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Fried Frailty Phenotype criterion: weakness, i.e. reduced grip strength for sex and BMI."
+        fried_slowness:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Fried Frailty Phenotype criterion: slowness, i.e. reduced walking speed for sex and height."
+        fried_low_physical_activity:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Fried Frailty Phenotype criterion: low physical activity level."
+        fried_exhaustion:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Fried Frailty Phenotype criterion: self-reported exhaustion."
+        fried_unintentional_weight_loss:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Fried Frailty Phenotype criterion: unintentional weight loss, distinct from the free-text kilogram figure recorded in unintentional_weight_loss_kg."
+        risk_analysis_index_score:
+          type: [integer, 'null']
+          format: int32
+          description: Risk Analysis Index (RAI) score; higher scores indicate greater frailty.
+        mini_cog_performed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the Mini-Cog cognitive screen was performed, indicated when the Clinical Frailty Scale is 5 or above.
+        mini_cog_score:
+          type: [integer, 'null']
+          format: int32
+          description: Mini-Cog total score 0-5 (three-item recall plus clock-draw test). A score of 0-2 suggests cognitive impairment.
+        prehabilitation_indicated:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether multimodal prehabilitation (nutrition, aerobic and resistance exercise) is indicated before surgery.
+        prehabilitation_type:
+          type: string
+          enum:
+            - nutrition
+            - aerobic
+            - resistance
+            - multimodal
+            - other
+            - ""
+          description: "Type of prehabilitation planned: nutrition, aerobic, resistance, multimodal, or other."
+        prehabilitation_start_date:
+          type: [string, 'null']
+          format: date
+          description: Date prehabilitation started or is planned to start, ideally 2-6 weeks before surgery.
+        protein_supplementation_recommended:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether protein supplementation is recommended, particularly for frail patients on a GLP-1 receptor agonist at risk of accelerated sarcopenia.
+        technique:
+          type: string
+          enum:
+            - ga
+            - regional
+            - neuraxial
+            - sedation
+            - mac
+            - local
+            - combined-ga-regional
+            - ""
+          description: Planned primary anaesthetic technique.
+        airway_plan:
+          type: string
+          enum:
+            - face-mask
+            - supraglottic
+            - ett
+            - awake-fibreoptic
+            - surgical-airway
+            - ""
+          description: Planned airway management strategy.
+        rsi_planned:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether rapid sequence induction is planned.
+        monitoring_level:
+          type: string
+          enum:
+            - standard
+            - invasive-arterial
+            - invasive-cvc
+            - cardiac-output
+            - ""
+          description: "Planned intraoperative monitoring level: standard, invasive-arterial, invasive-cvc, or cardiac-output."
+        analgesia_plan:
+          type: string
+          maxLength: 500
+          description: Planned postoperative analgesia strategy.
+        regional_block_planned:
+          type: string
+          maxLength: 100
+          description: Regional block planned, if any.
+        dvt_prophylaxis:
+          type: string
+          maxLength: 100
+          description: Planned venous thromboembolism prophylaxis.
+        antibiotic_prophylaxis:
+          type: string
+          maxLength: 100
+          description: Planned surgical antibiotic prophylaxis.
+        post_op_disposition:
+          type: string
+          enum:
+            - day-case
+            - ward
+            - enhanced-care
+            - hdu
+            - icu
+            - ""
+          description: "Planned postoperative destination: day-case, ward, enhanced-care, hdu, or icu."
+        anticipated_length_of_stay_days:
+          type: [integer, 'null']
+          format: int32
+          description: Anticipated length of hospital stay in days.
+        special_equipment:
+          type: string
+          maxLength: 500
+          description: Special equipment required for the procedure.
+        blood_products_required:
+          type: string
+          maxLength: 100
+          description: Blood products required for the procedure.
+        hospital_number:
+          type: string
+          description: Hospital number.
+        indication_for_surgery:
+          type: string
+          description: Indication for surgery.
+        anaesthetist_name:
+          type: string
+          description: Anaesthetist name.
+        previous_surgeries:
+          type: string
+          description: Previous surgeries.
+        previous_anaesthetic_issues:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Previous anaesthetic issues. One of: yes, no."
+        previous_anaesthetic_issues_details:
+          type: string
+          description: Previous anaesthetic issues details.
+        family_history_anaesthetic_complications:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Family history of anaesthetic complications. One of: yes, no."
+        family_history_anaesthetic_complications_details:
+          type: string
+          description: Family history of anaesthetic complications details.
+        urinalysis_findings:
+          type: string
+          description: Urinalysis findings.
+        living_situation:
+          type: string
+          enum:
+            - independent
+            - lives-with-family
+            - sheltered-housing
+            - residential-care
+            - nursing-home
+            - ""
+          description: "Living situation. One of: independent, lives-with-family, sheltered-housing, residential-care, nursing-home."
+        support_at_home:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Support at home. One of: yes, no."
+        mobility_status:
+          type: string
+          description: Mobility status.
+        falls_risk_within_year:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Falls risk within year. One of: yes, no."
+        vte_risk_level:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "VTE (venous thromboembolism) risk level. One of: low, medium, high."
+        covid_screening_result:
+          type: string
+          enum:
+            - not-tested
+            - negative
+            - positive
+            - pending
+            - ""
+          description: "COVID-19 screening result. One of: not-tested, negative, positive, pending."
+        discharge_destination:
+          type: string
+          enum:
+            - home
+            - home-with-support
+            - residential-care
+            - nursing-home
+            - rehabilitation
+            - other
+            - ""
+          description: "Discharge destination. One of: home, home-with-support, residential-care, nursing-home, rehabilitation, other."
+        follow_up_requirements:
+          type: string
+          description: Follow-up requirements.
+        social_services_involvement:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Social services involvement. One of: yes, no."
+        reablement_physiotherapy_needs:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Reablement / physiotherapy needs. One of: yes, no."
+        consent_status:
+          type: string
+          enum:
+            - obtained
+            - pending
+            - declined
+            - unable-to-consent
+            - ""
+          description: "Consent status. One of: obtained, pending, declined, unable-to-consent."
+        interpreter_required:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Interpreter required. One of: yes, no."
+        discussion_procedure:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Discussed the procedure with the patient. One of: yes, no."
+        discussion_anaesthetic:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Discussed the anaesthetic with the patient. One of: yes, no."
+        discussion_risks_benefits:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Discussed risks and benefits with the patient. One of: yes, no."
+        discussion_alternatives:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Discussed alternatives with the patient. One of: yes, no."

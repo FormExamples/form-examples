@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicalCertificateOfCauseOfDeathGrade"
+              $ref: "#/components/schemas/MedicalCertificateOfCauseOfDeathGradeCreate"
       responses:
         "200":
           description: The newly created MedicalCertificateOfCauseOfDeathGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicalCertificateOfCauseOfDeathGrade"
+              $ref: "#/components/schemas/MedicalCertificateOfCauseOfDeathGradePatch"
       responses:
         "200":
           description: The updated MedicalCertificateOfCauseOfDeathGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicalCertificateOfCauseOfDeathGrade"
+              $ref: "#/components/schemas/MedicalCertificateOfCauseOfDeathGradeCreate"
       responses:
         "200":
           description: The updated MedicalCertificateOfCauseOfDeathGrade
@@ -345,3 +345,69 @@ components:
         - coroner_referral_indicated
         - graded_at
       description: "Computed completeness and validity-classification result for a Medical Certificate of Cause of Death: validity class (valid/incomplete/refer-to-coroner), derived underlying cause of death, and whether a coroner-referral criterion is indicated."
+    MedicalCertificateOfCauseOfDeathGradeCreate:
+      type: object
+      description: Writable fields to create or replace a MedicalCertificateOfCauseOfDeathGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        medical_certificate_of_cause_of_death_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent certificate (unique, 1:1).
+        validity_class:
+          type: string
+          enum:
+            - valid
+            - incomplete
+            - refer-to-coroner
+            - ""
+          description: "Validity classification: valid, incomplete, or refer-to-coroner (refer-to-coroner takes precedence)."
+        underlying_cause:
+          type: string
+          description: "Derived underlying cause of death: the lowest completed Part I line (I(c) else I(b) else I(a)); empty when Part I is empty."
+        coroner_referral_indicated:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether a coroner-referral criterion is indicated (yes/no).
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.
+      required:
+        - medical_certificate_of_cause_of_death_id
+        - validity_class
+        - underlying_cause
+        - coroner_referral_indicated
+        - graded_at
+    MedicalCertificateOfCauseOfDeathGradePatch:
+      type: object
+      description: Partial merge-patch fields for a MedicalCertificateOfCauseOfDeathGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        medical_certificate_of_cause_of_death_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent certificate (unique, 1:1).
+        validity_class:
+          type: string
+          enum:
+            - valid
+            - incomplete
+            - refer-to-coroner
+            - ""
+          description: "Validity classification: valid, incomplete, or refer-to-coroner (refer-to-coroner takes precedence)."
+        underlying_cause:
+          type: string
+          description: "Derived underlying cause of death: the lowest completed Part I line (I(c) else I(b) else I(a)); empty when Part I is empty."
+        coroner_referral_indicated:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether a coroner-referral criterion is indicated (yes/no).
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.

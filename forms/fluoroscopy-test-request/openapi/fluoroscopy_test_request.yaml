@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/FluoroscopyTestRequest"
+              $ref: "#/components/schemas/FluoroscopyTestRequestCreate"
       responses:
         "200":
           description: The newly created FluoroscopyTestRequest
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/FluoroscopyTestRequest"
+              $ref: "#/components/schemas/FluoroscopyTestRequestPatch"
       responses:
         "200":
           description: The updated FluoroscopyTestRequest
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/FluoroscopyTestRequest"
+              $ref: "#/components/schemas/FluoroscopyTestRequestCreate"
       responses:
         "200":
           description: The updated FluoroscopyTestRequest
@@ -456,3 +456,277 @@ components:
         - requester_contact
         - notes
       description: Fluoroscopy / contrast-study request (referral) for barium studies and related procedures. Captures the requested study, the clinical indication and question, relevant history, pregnancy and radiation-safety context, and triage urgency.
+    FluoroscopyTestRequestCreate:
+      type: object
+      description: Writable fields to create or replace a FluoroscopyTestRequest (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - vetted
+            - scheduled
+            - rejected
+            - ""
+          description: "Request lifecycle status: draft, submitted, vetted, scheduled, rejected."
+        site_name:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+            - outpatient
+            - inpatient
+            - community
+            - emergency
+            - ""
+          description: "Care setting: outpatient, inpatient, community, emergency."
+        referral_date:
+          type: [string, 'null']
+          format: date
+          description: Date the referral was made.
+        requested_by_date:
+          type: [string, 'null']
+          format: date
+          description: Date by which the study is requested to be performed.
+        study_type:
+          type: string
+          enum:
+            - barium-swallow
+            - barium-meal
+            - barium-follow-through
+            - barium-enema
+            - water-soluble-contrast-swallow
+            - defecating-proctogram
+            - hysterosalpingogram
+            - micturating-cystourethrogram
+            - arthrogram
+            - fluoroscopy-guided-procedure
+            - other
+            - ""
+          description: Requested fluoroscopy / contrast study type, used for appropriateness and radiation-dose banding.
+        primary_indication:
+          type: string
+          enum:
+            - dysphagia
+            - reflux
+            - suspected-obstruction
+            - suspected-perforation
+            - constipation
+            - infertility-tubal-patency
+            - vesicoureteric-reflux
+            - joint-assessment
+            - other
+            - ""
+          description: Primary clinical indication, used for appropriateness scoring and contrast-choice safety.
+        clinical_question:
+          type: string
+          maxLength: 1000
+          description: Specific clinical question the study should answer (highest-value field).
+        relevant_history:
+          type: string
+          maxLength: 1000
+          description: Relevant medical, surgical, and clinical history.
+        pregnancy_status:
+          type: string
+          enum:
+            - not-pregnant
+            - pregnant
+            - possible
+            - unknown
+            - not-applicable
+            - ""
+          description: "Pregnancy status for ionising-radiation safety: not-pregnant, pregnant, possible, unknown, not-applicable."
+        contrast_allergy:
+          type: boolean
+          description: Whether the patient has a known contrast-media allergy (safety factor).
+        aspiration_risk:
+          type: boolean
+          description: Whether the patient is at risk of aspiration (favours water-soluble contrast).
+        diabetes:
+          type: boolean
+          description: Whether the patient has diabetes.
+        screen_complete:
+          type: boolean
+          description: Every question behind the safety band was asked; unticked ones do not apply.
+        urgency:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - emergency
+            - ""
+          description: "Requested triage urgency: routine, urgent, emergency."
+        ir_me_r_justification:
+          type: string
+          maxLength: 1000
+          description: "IR(ME)R justification: clinical rationale for exposing the patient to ionising radiation."
+        supervising_consultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requester_contact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.
+      required:
+        - patient_id
+        - clinician_id
+        - status
+        - site_name
+        - setting
+        - study_type
+        - primary_indication
+        - clinical_question
+        - relevant_history
+        - pregnancy_status
+        - contrast_allergy
+        - aspiration_risk
+        - diabetes
+        - screen_complete
+        - urgency
+        - ir_me_r_justification
+        - supervising_consultant
+        - requester_contact
+        - notes
+    FluoroscopyTestRequestPatch:
+      type: object
+      description: Partial merge-patch fields for a FluoroscopyTestRequest (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - vetted
+            - scheduled
+            - rejected
+            - ""
+          description: "Request lifecycle status: draft, submitted, vetted, scheduled, rejected."
+        site_name:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+            - outpatient
+            - inpatient
+            - community
+            - emergency
+            - ""
+          description: "Care setting: outpatient, inpatient, community, emergency."
+        referral_date:
+          type: [string, 'null']
+          format: date
+          description: Date the referral was made.
+        requested_by_date:
+          type: [string, 'null']
+          format: date
+          description: Date by which the study is requested to be performed.
+        study_type:
+          type: string
+          enum:
+            - barium-swallow
+            - barium-meal
+            - barium-follow-through
+            - barium-enema
+            - water-soluble-contrast-swallow
+            - defecating-proctogram
+            - hysterosalpingogram
+            - micturating-cystourethrogram
+            - arthrogram
+            - fluoroscopy-guided-procedure
+            - other
+            - ""
+          description: Requested fluoroscopy / contrast study type, used for appropriateness and radiation-dose banding.
+        primary_indication:
+          type: string
+          enum:
+            - dysphagia
+            - reflux
+            - suspected-obstruction
+            - suspected-perforation
+            - constipation
+            - infertility-tubal-patency
+            - vesicoureteric-reflux
+            - joint-assessment
+            - other
+            - ""
+          description: Primary clinical indication, used for appropriateness scoring and contrast-choice safety.
+        clinical_question:
+          type: string
+          maxLength: 1000
+          description: Specific clinical question the study should answer (highest-value field).
+        relevant_history:
+          type: string
+          maxLength: 1000
+          description: Relevant medical, surgical, and clinical history.
+        pregnancy_status:
+          type: string
+          enum:
+            - not-pregnant
+            - pregnant
+            - possible
+            - unknown
+            - not-applicable
+            - ""
+          description: "Pregnancy status for ionising-radiation safety: not-pregnant, pregnant, possible, unknown, not-applicable."
+        contrast_allergy:
+          type: boolean
+          description: Whether the patient has a known contrast-media allergy (safety factor).
+        aspiration_risk:
+          type: boolean
+          description: Whether the patient is at risk of aspiration (favours water-soluble contrast).
+        diabetes:
+          type: boolean
+          description: Whether the patient has diabetes.
+        screen_complete:
+          type: boolean
+          description: Every question behind the safety band was asked; unticked ones do not apply.
+        urgency:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - emergency
+            - ""
+          description: "Requested triage urgency: routine, urgent, emergency."
+        ir_me_r_justification:
+          type: string
+          maxLength: 1000
+          description: "IR(ME)R justification: clinical rationale for exposing the patient to ionising radiation."
+        supervising_consultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requester_contact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.

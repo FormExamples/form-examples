@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/HospitalDailyMonitoringChecklistItem"
+              $ref: "#/components/schemas/HospitalDailyMonitoringChecklistItemCreate"
       responses:
         "200":
           description: The newly created HospitalDailyMonitoringChecklistItem
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/HospitalDailyMonitoringChecklistItem"
+              $ref: "#/components/schemas/HospitalDailyMonitoringChecklistItemPatch"
       responses:
         "200":
           description: The updated HospitalDailyMonitoringChecklistItem
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/HospitalDailyMonitoringChecklistItem"
+              $ref: "#/components/schemas/HospitalDailyMonitoringChecklistItemCreate"
       responses:
         "200":
           description: The updated HospitalDailyMonitoringChecklistItem
@@ -351,3 +351,79 @@ components:
         - status
         - remarks
       description: One answered checkpoint (of 97) within a daily-monitoring inspection round.
+    HospitalDailyMonitoringChecklistItemCreate:
+      type: object
+      description: Writable fields to create or replace a HospitalDailyMonitoringChecklistItem (server-managed id, created_at, and updated_at omitted).
+      properties:
+        hospital_daily_monitoring_checklist_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent inspection round.
+        item_code:
+          type: string
+          maxLength: 10
+          description: Stable dotted checkpoint identifier from spec/index.md, e.g. 1.1, 6.1.1, 20.10, or a bare section number such as 15.
+        section_number:
+          type: integer
+          format: int32
+          description: Top-level area number (1-22) this checkpoint belongs to.
+        section_title:
+          type: string
+          maxLength: 255
+          description: Top-level area title (e.g. OPD, Causality, Diagnostic Facility) mirrored from the catalogue for reporting convenience.
+        item_text:
+          type: string
+          description: Full checkpoint text mirrored from the catalogue for reporting convenience.
+        status:
+          type: string
+          enum:
+            - satisfactory
+            - needs-attention
+            - not-applicable
+            - ""
+          description: "Checkpoint status: satisfactory, needs-attention, not-applicable, or unanswered."
+        remarks:
+          type: string
+          description: Optional free-text remark, most useful when status is needs-attention.
+      required:
+        - hospital_daily_monitoring_checklist_id
+        - item_code
+        - section_number
+        - section_title
+        - item_text
+        - status
+        - remarks
+    HospitalDailyMonitoringChecklistItemPatch:
+      type: object
+      description: Partial merge-patch fields for a HospitalDailyMonitoringChecklistItem (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        hospital_daily_monitoring_checklist_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent inspection round.
+        item_code:
+          type: string
+          maxLength: 10
+          description: Stable dotted checkpoint identifier from spec/index.md, e.g. 1.1, 6.1.1, 20.10, or a bare section number such as 15.
+        section_number:
+          type: integer
+          format: int32
+          description: Top-level area number (1-22) this checkpoint belongs to.
+        section_title:
+          type: string
+          maxLength: 255
+          description: Top-level area title (e.g. OPD, Causality, Diagnostic Facility) mirrored from the catalogue for reporting convenience.
+        item_text:
+          type: string
+          description: Full checkpoint text mirrored from the catalogue for reporting convenience.
+        status:
+          type: string
+          enum:
+            - satisfactory
+            - needs-attention
+            - not-applicable
+            - ""
+          description: "Checkpoint status: satisfactory, needs-attention, not-applicable, or unanswered."
+        remarks:
+          type: string
+          description: Optional free-text remark, most useful when status is needs-attention.

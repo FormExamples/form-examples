@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedStatesVehicleBillOfSaleGrade"
+              $ref: "#/components/schemas/UnitedStatesVehicleBillOfSaleGradeCreate"
       responses:
         "200":
           description: The newly created UnitedStatesVehicleBillOfSaleGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedStatesVehicleBillOfSaleGrade"
+              $ref: "#/components/schemas/UnitedStatesVehicleBillOfSaleGradePatch"
       responses:
         "200":
           description: The updated UnitedStatesVehicleBillOfSaleGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedStatesVehicleBillOfSaleGrade"
+              $ref: "#/components/schemas/UnitedStatesVehicleBillOfSaleGradeCreate"
       responses:
         "200":
           description: The updated UnitedStatesVehicleBillOfSaleGrade
@@ -349,3 +349,77 @@ components:
         - state_rule_known
         - graded_at
       description: "Computed completeness and risk classification for a vehicle bill of sale: complete, incomplete, or risk-flagged; whether the federal odometer disclosure is exempt; and whether the state rule was in the engine table."
+    UnitedStatesVehicleBillOfSaleGradeCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedStatesVehicleBillOfSaleGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        united_states_vehicle_bill_of_sale_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent bill of sale (unique, 1:1).
+        completeness_class:
+          type: string
+          enum:
+            - complete
+            - incomplete
+            - risk-flagged
+            - ""
+          description: "Classification: complete, incomplete, or risk-flagged (risk-flagged takes precedence over incomplete)."
+        odometer_disclosure_exempt:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the federal odometer disclosure is exempt under 49 CFR 580.17 (yes/no).
+        state_rule_known:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the state rule was found in the engine STATE_RULES table (yes) or the uniform default was used (no).
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.
+      required:
+        - united_states_vehicle_bill_of_sale_id
+        - completeness_class
+        - odometer_disclosure_exempt
+        - state_rule_known
+        - graded_at
+    UnitedStatesVehicleBillOfSaleGradePatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedStatesVehicleBillOfSaleGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        united_states_vehicle_bill_of_sale_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent bill of sale (unique, 1:1).
+        completeness_class:
+          type: string
+          enum:
+            - complete
+            - incomplete
+            - risk-flagged
+            - ""
+          description: "Classification: complete, incomplete, or risk-flagged (risk-flagged takes precedence over incomplete)."
+        odometer_disclosure_exempt:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the federal odometer disclosure is exempt under 49 CFR 580.17 (yes/no).
+        state_rule_known:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the state rule was found in the engine STATE_RULES table (yes) or the uniform default was used (no).
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.

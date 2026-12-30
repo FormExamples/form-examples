@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedKingdomVehicleBillOfSaleGrade"
+              $ref: "#/components/schemas/UnitedKingdomVehicleBillOfSaleGradeCreate"
       responses:
         "200":
           description: The newly created UnitedKingdomVehicleBillOfSaleGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedKingdomVehicleBillOfSaleGrade"
+              $ref: "#/components/schemas/UnitedKingdomVehicleBillOfSaleGradePatch"
       responses:
         "200":
           description: The updated UnitedKingdomVehicleBillOfSaleGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedKingdomVehicleBillOfSaleGrade"
+              $ref: "#/components/schemas/UnitedKingdomVehicleBillOfSaleGradeCreate"
       responses:
         "200":
           description: The updated UnitedKingdomVehicleBillOfSaleGrade
@@ -341,3 +341,63 @@ components:
         - classification
         - graded_at
       description: "Computed completeness classification for a vehicle bill of sale: classification (complete/incomplete/risk-flagged), missing item count, and risk flag count."
+    UnitedKingdomVehicleBillOfSaleGradeCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedKingdomVehicleBillOfSaleGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        united_kingdom_vehicle_bill_of_sale_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent bill of sale (unique, 1:1).
+        classification:
+          type: string
+          enum:
+            - complete
+            - incomplete
+            - risk-flagged
+            - ""
+          description: "Classification: complete, incomplete, or risk-flagged (risk-flagged takes precedence)."
+        missing_item_count:
+          type: [integer, 'null']
+          format: int32
+          description: Number of required items still missing.
+        risk_flag_count:
+          type: [integer, 'null']
+          format: int32
+          description: Number of risk conditions that hold.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.
+      required:
+        - united_kingdom_vehicle_bill_of_sale_id
+        - classification
+        - graded_at
+    UnitedKingdomVehicleBillOfSaleGradePatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedKingdomVehicleBillOfSaleGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        united_kingdom_vehicle_bill_of_sale_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent bill of sale (unique, 1:1).
+        classification:
+          type: string
+          enum:
+            - complete
+            - incomplete
+            - risk-flagged
+            - ""
+          description: "Classification: complete, incomplete, or risk-flagged (risk-flagged takes precedence)."
+        missing_item_count:
+          type: [integer, 'null']
+          format: int32
+          description: Number of required items still missing.
+        risk_flag_count:
+          type: [integer, 'null']
+          format: int32
+          description: Number of risk conditions that hold.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.

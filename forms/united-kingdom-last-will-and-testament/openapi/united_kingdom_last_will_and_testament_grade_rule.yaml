@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedKingdomLastWillAndTestamentGradeRule"
+              $ref: "#/components/schemas/UnitedKingdomLastWillAndTestamentGradeRuleCreate"
       responses:
         "200":
           description: The newly created UnitedKingdomLastWillAndTestamentGradeRule
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedKingdomLastWillAndTestamentGradeRule"
+              $ref: "#/components/schemas/UnitedKingdomLastWillAndTestamentGradeRulePatch"
       responses:
         "200":
           description: The updated UnitedKingdomLastWillAndTestamentGradeRule
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedKingdomLastWillAndTestamentGradeRule"
+              $ref: "#/components/schemas/UnitedKingdomLastWillAndTestamentGradeRuleCreate"
       responses:
         "200":
           description: The updated UnitedKingdomLastWillAndTestamentGradeRule
@@ -346,3 +346,71 @@ components:
         - category
         - description
       description: "Audit trail of every validity rule that fired during classification: will dimension, category, and description."
+    UnitedKingdomLastWillAndTestamentGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedKingdomLastWillAndTestamentGradeRule (server-managed id, created_at, and updated_at omitted).
+      properties:
+        united_kingdom_last_will_and_testament_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-NO-EXECUTOR-01).
+        dimension:
+          type: string
+          enum:
+            - testator
+            - estate
+            - executors
+            - beneficiaries
+            - execution
+            - classification
+            - ""
+          description: "Will dimension the rule concerns: testator, estate, executors, beneficiaries, execution, or classification."
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. no-executor, shares-not-100, witness-formality).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+        - united_kingdom_last_will_and_testament_grade_id
+        - rule_id
+        - dimension
+        - category
+        - description
+    UnitedKingdomLastWillAndTestamentGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedKingdomLastWillAndTestamentGradeRule (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        united_kingdom_last_will_and_testament_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-NO-EXECUTOR-01).
+        dimension:
+          type: string
+          enum:
+            - testator
+            - estate
+            - executors
+            - beneficiaries
+            - execution
+            - classification
+            - ""
+          description: "Will dimension the rule concerns: testator, estate, executors, beneficiaries, execution, or classification."
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. no-executor, shares-not-100, witness-formality).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.

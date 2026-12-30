@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/EyePrescriptionOcularHealthFinding"
+              $ref: "#/components/schemas/EyePrescriptionOcularHealthFindingCreate"
       responses:
         "200":
           description: The newly created EyePrescriptionOcularHealthFinding
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/EyePrescriptionOcularHealthFinding"
+              $ref: "#/components/schemas/EyePrescriptionOcularHealthFindingPatch"
       responses:
         "200":
           description: The updated EyePrescriptionOcularHealthFinding
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/EyePrescriptionOcularHealthFinding"
+              $ref: "#/components/schemas/EyePrescriptionOcularHealthFindingCreate"
       responses:
         "200":
           description: The updated EyePrescriptionOcularHealthFinding
@@ -379,3 +379,130 @@ components:
         - refer_ophthalmology
         - referral_reason
       description: "Optional ocular health findings recorded during the sight test: slit-lamp, fundus, intraocular pressure, OCT, visual fields, pathology flag."
+    EyePrescriptionOcularHealthFindingCreate:
+      type: object
+      description: Writable fields to create or replace a EyePrescriptionOcularHealthFinding (server-managed id, created_at, and updated_at omitted).
+      properties:
+        eye_prescription_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent eye_prescription (unique, 1:1).
+        slit_lamp_right:
+          type: string
+          description: Slit-lamp biomicroscopy findings, right eye.
+        slit_lamp_left:
+          type: string
+          description: Slit-lamp biomicroscopy findings, left eye.
+        fundus_right:
+          type: string
+          description: Fundus examination findings, right eye.
+        fundus_left:
+          type: string
+          description: Fundus examination findings, left eye.
+        intraocular_pressure_right_mmhg:
+          type: [number, 'null']
+          format: double
+          description: Intraocular pressure, right eye, in mmHg.
+        intraocular_pressure_left_mmhg:
+          type: [number, 'null']
+          format: double
+          description: Intraocular pressure, left eye, in mmHg.
+        cup_to_disc_ratio_right:
+          type: [number, 'null']
+          format: double
+          description: Optic nerve head cup-to-disc ratio, right eye (0.00 to 1.00).
+        cup_to_disc_ratio_left:
+          type: [number, 'null']
+          format: double
+          description: Optic nerve head cup-to-disc ratio, left eye (0.00 to 1.00).
+        oct_performed:
+          type: boolean
+          description: Whether an OCT scan was performed at this sight test.
+        oct_findings:
+          type: string
+          description: OCT (optical coherence tomography) findings.
+        fields_performed:
+          type: boolean
+          description: Whether a visual fields test was performed at this sight test.
+        fields_findings:
+          type: string
+          description: Visual fields findings.
+        pathology_flag:
+          type: boolean
+          description: Whether any ocular pathology was identified (drives the ocular-pathology safety flag).
+        refer_ophthalmology:
+          type: boolean
+          description: Whether the prescriber recommends referral to ophthalmology.
+        referral_reason:
+          type: string
+          description: Reason for ophthalmology referral, if any.
+      required:
+        - eye_prescription_id
+        - slit_lamp_right
+        - slit_lamp_left
+        - fundus_right
+        - fundus_left
+        - oct_performed
+        - oct_findings
+        - fields_performed
+        - fields_findings
+        - pathology_flag
+        - refer_ophthalmology
+        - referral_reason
+    EyePrescriptionOcularHealthFindingPatch:
+      type: object
+      description: Partial merge-patch fields for a EyePrescriptionOcularHealthFinding (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        eye_prescription_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent eye_prescription (unique, 1:1).
+        slit_lamp_right:
+          type: string
+          description: Slit-lamp biomicroscopy findings, right eye.
+        slit_lamp_left:
+          type: string
+          description: Slit-lamp biomicroscopy findings, left eye.
+        fundus_right:
+          type: string
+          description: Fundus examination findings, right eye.
+        fundus_left:
+          type: string
+          description: Fundus examination findings, left eye.
+        intraocular_pressure_right_mmhg:
+          type: [number, 'null']
+          format: double
+          description: Intraocular pressure, right eye, in mmHg.
+        intraocular_pressure_left_mmhg:
+          type: [number, 'null']
+          format: double
+          description: Intraocular pressure, left eye, in mmHg.
+        cup_to_disc_ratio_right:
+          type: [number, 'null']
+          format: double
+          description: Optic nerve head cup-to-disc ratio, right eye (0.00 to 1.00).
+        cup_to_disc_ratio_left:
+          type: [number, 'null']
+          format: double
+          description: Optic nerve head cup-to-disc ratio, left eye (0.00 to 1.00).
+        oct_performed:
+          type: boolean
+          description: Whether an OCT scan was performed at this sight test.
+        oct_findings:
+          type: string
+          description: OCT (optical coherence tomography) findings.
+        fields_performed:
+          type: boolean
+          description: Whether a visual fields test was performed at this sight test.
+        fields_findings:
+          type: string
+          description: Visual fields findings.
+        pathology_flag:
+          type: boolean
+          description: Whether any ocular pathology was identified (drives the ocular-pathology safety flag).
+        refer_ophthalmology:
+          type: boolean
+          description: Whether the prescriber recommends referral to ophthalmology.
+        referral_reason:
+          type: string
+          description: Reason for ophthalmology referral, if any.

@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Patient"
+              $ref: "#/components/schemas/PatientCreate"
       responses:
         "200":
           description: The newly created Patient
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Patient"
+              $ref: "#/components/schemas/PatientPatch"
       responses:
         "200":
           description: The updated Patient
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Patient"
+              $ref: "#/components/schemas/PatientCreate"
       responses:
         "200":
           description: The updated Patient
@@ -368,3 +368,118 @@ components:
         - name
         - birth_date
       description: Patient
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Name.
+        birth_date:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type: [string, 'null']
+          description: Email address.
+        phone:
+          type: [string, 'null']
+          description: Phone number.
+        postal_address_as_full_text:
+          type: [string, 'null']
+          description: Postal address as full text.
+        country_as_iso_3166_1_alpha_2:
+          type: [string, 'null']
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type: [string, 'null']
+          description: Postal code, such as for validating the postal address.
+        united_kingdom_nhs_number:
+          type: [string, 'null']
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        waist_as_cm:
+          type: [number, 'null']
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio (WHR).
+        height_as_cm:
+          type: [number, 'null']
+          format: double
+          description: Height measurement in cm, such as for calculating waist-height ratio (WHR).
+        weight_as_kg:
+          type: [number, 'null']
+          format: double
+          description: Weight as kg.
+        body_mass_index:
+          type: [number, 'null']
+          format: double
+          description: Body mass index (BMI) measurement.
+        waist_height_ratio:
+          type: [number, 'null']
+          format: double
+          description: Waist-height ratio (WHR) measurement.
+        vo2_max:
+          type: [number, 'null']
+          format: double
+          description: VO2 max measurement.
+      required:
+        - name
+        - birth_date
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Name.
+        birth_date:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type: [string, 'null']
+          description: Email address.
+        phone:
+          type: [string, 'null']
+          description: Phone number.
+        postal_address_as_full_text:
+          type: [string, 'null']
+          description: Postal address as full text.
+        country_as_iso_3166_1_alpha_2:
+          type: [string, 'null']
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type: [string, 'null']
+          description: Postal code, such as for validating the postal address.
+        united_kingdom_nhs_number:
+          type: [string, 'null']
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        waist_as_cm:
+          type: [number, 'null']
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio (WHR).
+        height_as_cm:
+          type: [number, 'null']
+          format: double
+          description: Height measurement in cm, such as for calculating waist-height ratio (WHR).
+        weight_as_kg:
+          type: [number, 'null']
+          format: double
+          description: Weight as kg.
+        body_mass_index:
+          type: [number, 'null']
+          format: double
+          description: Body mass index (BMI) measurement.
+        waist_height_ratio:
+          type: [number, 'null']
+          format: double
+          description: Waist-height ratio (WHR) measurement.
+        vo2_max:
+          type: [number, 'null']
+          format: double
+          description: VO2 max measurement.

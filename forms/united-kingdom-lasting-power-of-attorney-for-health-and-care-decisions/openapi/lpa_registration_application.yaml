@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/LpaRegistrationApplication"
+              $ref: "#/components/schemas/LpaRegistrationApplicationCreate"
       responses:
         "200":
           description: The newly created LpaRegistrationApplication
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/LpaRegistrationApplication"
+              $ref: "#/components/schemas/LpaRegistrationApplicationPatch"
       responses:
         "200":
           description: The updated LpaRegistrationApplication
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/LpaRegistrationApplication"
+              $ref: "#/components/schemas/LpaRegistrationApplicationCreate"
       responses:
         "200":
           description: The updated LpaRegistrationApplication
@@ -374,3 +374,126 @@ components:
         - fee_remission_reason
         - submission_channel
       description: OPG registration application (LP1H Part C). 1:1 with lpa.
+    LpaRegistrationApplicationCreate:
+      type: object
+      description: Writable fields to create or replace a LpaRegistrationApplication (server-managed id, created_at, and updated_at omitted).
+      properties:
+        lpa_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent LPA (unique, 1:1).
+        applicant_role:
+          type: string
+          enum:
+            - donor
+            - attorney
+            - attorneys-jointly
+            - ""
+          description: "Who is applying to register: donor, attorney (one), or attorneys-jointly (all)."
+        applicant_signed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp at which the applicant signed Part C.
+        fee_amount_pounds:
+          type: number
+          format: double
+          description: Application fee in GBP. Standard £82 (2026); zero when full exemption applies.
+        fee_remission:
+          type: string
+          enum:
+            - none
+            - half
+            - full-exempt
+            - ""
+          description: "Remission level: none, half (50% off), or full-exempt."
+        fee_remission_reason:
+          type: string
+          enum:
+            - low-income
+            - universal-credit
+            - income-support
+            - pension-credit-guarantee
+            - housing-benefit
+            - employment-and-support-allowance
+            - jobseekers-allowance
+            - working-tax-credit
+            - other
+            - ""
+          description: Statutory basis for the remission or exemption claim.
+        submitted_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp at which the application was submitted to the OPG.
+        submission_channel:
+          type: string
+          enum:
+            - post
+            - opg-digital
+            - solicitor-portal
+            - ""
+          description: "Channel: post, opg-digital (Powers of Attorney Act 2023), or solicitor-portal."
+      required:
+        - lpa_id
+        - applicant_role
+        - fee_amount_pounds
+        - fee_remission
+        - fee_remission_reason
+        - submission_channel
+    LpaRegistrationApplicationPatch:
+      type: object
+      description: Partial merge-patch fields for a LpaRegistrationApplication (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        lpa_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent LPA (unique, 1:1).
+        applicant_role:
+          type: string
+          enum:
+            - donor
+            - attorney
+            - attorneys-jointly
+            - ""
+          description: "Who is applying to register: donor, attorney (one), or attorneys-jointly (all)."
+        applicant_signed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp at which the applicant signed Part C.
+        fee_amount_pounds:
+          type: number
+          format: double
+          description: Application fee in GBP. Standard £82 (2026); zero when full exemption applies.
+        fee_remission:
+          type: string
+          enum:
+            - none
+            - half
+            - full-exempt
+            - ""
+          description: "Remission level: none, half (50% off), or full-exempt."
+        fee_remission_reason:
+          type: string
+          enum:
+            - low-income
+            - universal-credit
+            - income-support
+            - pension-credit-guarantee
+            - housing-benefit
+            - employment-and-support-allowance
+            - jobseekers-allowance
+            - working-tax-credit
+            - other
+            - ""
+          description: Statutory basis for the remission or exemption claim.
+        submitted_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp at which the application was submitted to the OPG.
+        submission_channel:
+          type: string
+          enum:
+            - post
+            - opg-digital
+            - solicitor-portal
+            - ""
+          description: "Channel: post, opg-digital (Powers of Attorney Act 2023), or solicitor-portal."

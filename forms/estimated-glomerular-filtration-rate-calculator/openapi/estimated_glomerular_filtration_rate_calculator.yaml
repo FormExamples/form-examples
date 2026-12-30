@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/EstimatedGlomerularFiltrationRateCalculator"
+              $ref: "#/components/schemas/EstimatedGlomerularFiltrationRateCalculatorCreate"
       responses:
         "200":
           description: The newly created EstimatedGlomerularFiltrationRateCalculator
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/EstimatedGlomerularFiltrationRateCalculator"
+              $ref: "#/components/schemas/EstimatedGlomerularFiltrationRateCalculatorPatch"
       responses:
         "200":
           description: The updated EstimatedGlomerularFiltrationRateCalculator
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/EstimatedGlomerularFiltrationRateCalculator"
+              $ref: "#/components/schemas/EstimatedGlomerularFiltrationRateCalculatorCreate"
       responses:
         "200":
           description: The updated EstimatedGlomerularFiltrationRateCalculator
@@ -396,3 +396,168 @@ components:
         - sex
         - steady_state
       description: "Main eGFR calculation record: context and identification, plus the serum creatinine, age, sex, specimen date, and steady-state inputs and the chosen estimating equation."
+    EstimatedGlomerularFiltrationRateCalculatorCreate:
+      type: object
+      description: Writable fields to create or replace a EstimatedGlomerularFiltrationRateCalculator (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient this calculation is for (restricted delete).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the clinician who recorded the calculation (optional, restricted delete).
+        clinician_name:
+          type: string
+          maxLength: 255
+          description: Requesting or interpreting clinician name as recorded on the form.
+        clinician_role:
+          type: string
+          enum:
+            - doctor
+            - nurse
+            - pharmacist
+            - laboratory
+            - other
+            - ""
+          description: "Clinician role: doctor, nurse, pharmacist, laboratory, or other."
+        assessed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time the calculation was assessed.
+        care_setting:
+          type: string
+          enum:
+            - primary-care
+            - secondary-care
+            - laboratory
+            - pharmacy
+            - other
+            - ""
+          description: "Care setting: primary-care, secondary-care, laboratory, pharmacy, or other."
+        equation:
+          type: string
+          enum:
+            - ckd-epi-2021-creatinine
+            - ckd-epi-2021-cystatin-c
+            - mdrd
+            - ""
+          description: "Estimating equation: ckd-epi-2021-creatinine (default), ckd-epi-2021-cystatin-c, or mdrd. The engine computes the CKD-EPI 2021 creatinine equation; the others are named for context."
+        patient_identifier:
+          type: string
+          maxLength: 100
+          description: Local patient identifier as recorded on the form.
+        serum_creatinine_umol_l:
+          type: [number, 'null']
+          format: double
+          description: Standardised (IDMS-traceable) serum creatinine in micromoles per litre (null when unanswered).
+        age_years:
+          type: [integer, 'null']
+          format: int32
+          description: Patient age in whole years (null when unanswered).
+        sex:
+          type: string
+          enum:
+            - female
+            - male
+            - ""
+          description: "Patient sex driving the equation parameters (kappa, alpha, female multiplier): female or male."
+        specimen_date:
+          type: [string, 'null']
+          format: date
+          description: Date the serum creatinine specimen was taken (null when unanswered).
+        steady_state:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether renal function is at steady state: yes or no."
+      required:
+        - patient_id
+        - clinician_name
+        - clinician_role
+        - care_setting
+        - equation
+        - patient_identifier
+        - sex
+        - steady_state
+    EstimatedGlomerularFiltrationRateCalculatorPatch:
+      type: object
+      description: Partial merge-patch fields for a EstimatedGlomerularFiltrationRateCalculator (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient this calculation is for (restricted delete).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the clinician who recorded the calculation (optional, restricted delete).
+        clinician_name:
+          type: string
+          maxLength: 255
+          description: Requesting or interpreting clinician name as recorded on the form.
+        clinician_role:
+          type: string
+          enum:
+            - doctor
+            - nurse
+            - pharmacist
+            - laboratory
+            - other
+            - ""
+          description: "Clinician role: doctor, nurse, pharmacist, laboratory, or other."
+        assessed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time the calculation was assessed.
+        care_setting:
+          type: string
+          enum:
+            - primary-care
+            - secondary-care
+            - laboratory
+            - pharmacy
+            - other
+            - ""
+          description: "Care setting: primary-care, secondary-care, laboratory, pharmacy, or other."
+        equation:
+          type: string
+          enum:
+            - ckd-epi-2021-creatinine
+            - ckd-epi-2021-cystatin-c
+            - mdrd
+            - ""
+          description: "Estimating equation: ckd-epi-2021-creatinine (default), ckd-epi-2021-cystatin-c, or mdrd. The engine computes the CKD-EPI 2021 creatinine equation; the others are named for context."
+        patient_identifier:
+          type: string
+          maxLength: 100
+          description: Local patient identifier as recorded on the form.
+        serum_creatinine_umol_l:
+          type: [number, 'null']
+          format: double
+          description: Standardised (IDMS-traceable) serum creatinine in micromoles per litre (null when unanswered).
+        age_years:
+          type: [integer, 'null']
+          format: int32
+          description: Patient age in whole years (null when unanswered).
+        sex:
+          type: string
+          enum:
+            - female
+            - male
+            - ""
+          description: "Patient sex driving the equation parameters (kappa, alpha, female multiplier): female or male."
+        specimen_date:
+          type: [string, 'null']
+          format: date
+          description: Date the serum creatinine specimen was taken (null when unanswered).
+        steady_state:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether renal function is at steady state: yes or no."

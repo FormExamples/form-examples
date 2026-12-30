@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/TravelVaccinations"
+              $ref: "#/components/schemas/TravelVaccinationsCreate"
       responses:
         "200":
           description: The newly created TravelVaccinations
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/TravelVaccinations"
+              $ref: "#/components/schemas/TravelVaccinationsPatch"
       responses:
         "200":
           description: The updated TravelVaccinations
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/TravelVaccinations"
+              $ref: "#/components/schemas/TravelVaccinationsCreate"
       responses:
         "200":
           description: The updated TravelVaccinations
@@ -356,3 +356,93 @@ components:
         - travel_planned
         - travel_destination
       description: Travel vaccination status and destination information. One-to-one child of assessment.
+    TravelVaccinationsCreate:
+      type: object
+      description: Writable fields to create or replace a TravelVaccinations (server-managed id, created_at, and updated_at omitted).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        travel_planned:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Travel planned. One of: yes, no."
+        travel_destination:
+          type: string
+          maxLength: 255
+          description: Travel destination.
+        hepatitis_a:
+          type: [integer, 'null']
+          format: int32
+          description: Hepatitis a.
+        hepatitis_b:
+          type: [integer, 'null']
+          format: int32
+          description: Hepatitis b.
+        typhoid:
+          type: [integer, 'null']
+          format: int32
+          description: Typhoid.
+        yellow_fever:
+          type: [integer, 'null']
+          format: int32
+          description: Yellow fever.
+        rabies:
+          type: [integer, 'null']
+          format: int32
+          description: Rabies.
+        japanese_encephalitis:
+          type: [integer, 'null']
+          format: int32
+          description: Japanese encephalitis.
+      required:
+        - assessment_id
+        - travel_planned
+        - travel_destination
+    TravelVaccinationsPatch:
+      type: object
+      description: Partial merge-patch fields for a TravelVaccinations (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        travel_planned:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Travel planned. One of: yes, no."
+        travel_destination:
+          type: string
+          maxLength: 255
+          description: Travel destination.
+        hepatitis_a:
+          type: [integer, 'null']
+          format: int32
+          description: Hepatitis a.
+        hepatitis_b:
+          type: [integer, 'null']
+          format: int32
+          description: Hepatitis b.
+        typhoid:
+          type: [integer, 'null']
+          format: int32
+          description: Typhoid.
+        yellow_fever:
+          type: [integer, 'null']
+          format: int32
+          description: Yellow fever.
+        rabies:
+          type: [integer, 'null']
+          format: int32
+          description: Rabies.
+        japanese_encephalitis:
+          type: [integer, 'null']
+          format: int32
+          description: Japanese encephalitis.

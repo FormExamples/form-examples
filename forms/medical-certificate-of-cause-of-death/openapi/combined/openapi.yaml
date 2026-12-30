@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalCertificateOfCauseOfDeathGradeFlag'
+              $ref: '#/components/schemas/MedicalCertificateOfCauseOfDeathGradeFlagCreate'
       responses:
         '200':
           description: The newly created MedicalCertificateOfCauseOfDeathGradeFlag
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalCertificateOfCauseOfDeathGradeFlag'
+              $ref: '#/components/schemas/MedicalCertificateOfCauseOfDeathGradeFlagPatch'
       responses:
         '200':
           description: The updated MedicalCertificateOfCauseOfDeathGradeFlag
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalCertificateOfCauseOfDeathGradeFlag'
+              $ref: '#/components/schemas/MedicalCertificateOfCauseOfDeathGradeFlagCreate'
       responses:
         '200':
           description: The updated MedicalCertificateOfCauseOfDeathGradeFlag
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalCertificateOfCauseOfDeathGradeRule'
+              $ref: '#/components/schemas/MedicalCertificateOfCauseOfDeathGradeRuleCreate'
       responses:
         '200':
           description: The newly created MedicalCertificateOfCauseOfDeathGradeRule
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalCertificateOfCauseOfDeathGradeRule'
+              $ref: '#/components/schemas/MedicalCertificateOfCauseOfDeathGradeRulePatch'
       responses:
         '200':
           description: The updated MedicalCertificateOfCauseOfDeathGradeRule
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalCertificateOfCauseOfDeathGradeRule'
+              $ref: '#/components/schemas/MedicalCertificateOfCauseOfDeathGradeRuleCreate'
       responses:
         '200':
           description: The updated MedicalCertificateOfCauseOfDeathGradeRule
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalCertificateOfCauseOfDeathGrade'
+              $ref: '#/components/schemas/MedicalCertificateOfCauseOfDeathGradeCreate'
       responses:
         '200':
           description: The newly created MedicalCertificateOfCauseOfDeathGrade
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalCertificateOfCauseOfDeathGrade'
+              $ref: '#/components/schemas/MedicalCertificateOfCauseOfDeathGradePatch'
       responses:
         '200':
           description: The updated MedicalCertificateOfCauseOfDeathGrade
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalCertificateOfCauseOfDeathGrade'
+              $ref: '#/components/schemas/MedicalCertificateOfCauseOfDeathGradeCreate'
       responses:
         '200':
           description: The updated MedicalCertificateOfCauseOfDeathGrade
@@ -1113,7 +1113,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalCertificateOfCauseOfDeath'
+              $ref: '#/components/schemas/MedicalCertificateOfCauseOfDeathCreate'
       responses:
         '200':
           description: The newly created MedicalCertificateOfCauseOfDeath
@@ -1197,7 +1197,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalCertificateOfCauseOfDeath'
+              $ref: '#/components/schemas/MedicalCertificateOfCauseOfDeathPatch'
       responses:
         '200':
           description: The updated MedicalCertificateOfCauseOfDeath
@@ -1244,7 +1244,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalCertificateOfCauseOfDeath'
+              $ref: '#/components/schemas/MedicalCertificateOfCauseOfDeathCreate'
       responses:
         '200':
           description: The updated MedicalCertificateOfCauseOfDeath
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -1657,6 +1657,129 @@ components:
       - registrationNumber
       description: Clinician information for the certifying doctor who completes the Medical Certificate
         of Cause of Death.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Certifying doctor full name as registered with the GMC.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - consultant
+          - sas
+          - registrar
+          - foundation
+          - gp
+          - other
+          - ''
+          description: 'Grade of the certifying doctor: consultant, sas, registrar, foundation, gp, or
+            other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number (typically the GMC reference).
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Certifying doctor full name as registered with the GMC.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - consultant
+          - sas
+          - registrar
+          - foundation
+          - gp
+          - other
+          - ''
+          description: 'Grade of the certifying doctor: consultant, sas, registrar, foundation, gp, or
+            other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number (typically the GMC reference).
     MedicalCertificateOfCauseOfDeath:
       type: object
       properties:
@@ -1934,6 +2057,267 @@ components:
         death details, the Part I direct causal sequence (I(a) -> I(b) -> I(c)) with onset-to-death intervals,
         the Part II contributory conditions, and the coroner / medical-examiner referral status. Validity
         classification, fired rules, and flags live in child tables.'
+    MedicalCertificateOfCauseOfDeathCreate:
+      type: object
+      description: Writable fields to create or replace a MedicalCertificateOfCauseOfDeath (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the deceased this certificate documents (restrict delete).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the certifying doctor (restrict delete); optional.
+        certifyingDoctorName:
+          type: string
+          description: Name of the attending practitioner certifying the cause of death.
+        certifyingDoctorGrade:
+          type: string
+          enum:
+          - consultant
+          - sas
+          - registrar
+          - foundation
+          - gp
+          - other
+          - ''
+          description: 'Grade of the certifying doctor: consultant, sas, registrar, foundation, gp, or
+            other.'
+        gmcReference:
+          type: string
+          maxLength: 50
+          description: GMC registration number of the certifying doctor.
+        placeOfCertification:
+          type: string
+          description: 'Place where the certificate is completed: hospital, practice, or other.'
+        certificationDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the certificate was completed.
+        attendedDeceased:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the certifier attended the deceased during the last illness (yes/no).
+        lastSeenAliveDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the certifier last saw the deceased alive.
+        qualifications:
+          type: string
+          description: Certifier primary medical qualifications, stated alongside the signature in the
+            declaration.
+        attendanceMode:
+          type: string
+          enum:
+          - in-person
+          - video
+          - telephone
+          - none
+          - ''
+          description: 'How the certifier attended the deceased during life: in-person, video, telephone,
+            or none. Telephone alone does not qualify.'
+        deceasedName:
+          type: string
+          description: Full name of the deceased as recorded on the certificate.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - other
+          - unknown
+          - ''
+          description: 'Sex of the deceased: female, male, other, or unknown.'
+        dateOfBirth:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of birth of the deceased.
+        ageYears:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Age of the deceased at death, in whole years.
+        patientIdentifier:
+          type: string
+          maxLength: 100
+          description: NHS number or local identifier of the deceased as recorded on the certificate.
+        ethnicity:
+          type: string
+          description: Self-declared ethnicity copied from the medical record; unknown if not documented.
+            Never guessed or asked of the family.
+        pregnancyStatus:
+          type: string
+          enum:
+          - not-applicable
+          - not-pregnant
+          - pregnant-at-death
+          - pregnant-within-12-months
+          - unknown
+          - ''
+          description: 'Pregnancy status: not-applicable, not-pregnant, pregnant-at-death, pregnant-within-12-months,
+            or unknown.'
+        dateOfDeath:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of death.
+        timeOfDeath:
+          type:
+          - string
+          - 'null'
+          format: time
+          description: Time of death.
+        placeOfDeath:
+          type: string
+          description: 'Place of death: ward, home, hospice, or other.'
+        seenAfterDeathBy:
+          type: string
+          enum:
+          - certifier
+          - another-practitioner
+          - not-seen
+          - ''
+          description: 'Who saw the body after death: certifier, another-practitioner, or not-seen.'
+        implantedDeviceStatus:
+          type: string
+          enum:
+          - none
+          - present
+          - unknown
+          - ''
+          description: 'Whether hazardous implantable devices are present, checked in the records and
+            on the body for cremation safety: none, present, or unknown.'
+        implantedDevices:
+          type: string
+          description: Description of hazardous implantable devices, for example pacemaker, ICD, neurostimulator,
+            or radioactive implant.
+        causeIaCondition:
+          type: string
+          description: 'Part I(a): the disease or condition directly leading to death (required).'
+        causeIaInterval:
+          type: string
+          description: 'Part I(a): approximate interval between onset and death.'
+        causeIbCondition:
+          type: string
+          description: 'Part I(b): the antecedent condition giving rise to I(a).'
+        causeIbInterval:
+          type: string
+          description: 'Part I(b): approximate interval between onset and death.'
+        causeIcCondition:
+          type: string
+          description: 'Part I(c): the underlying condition giving rise to I(b).'
+        causeIcInterval:
+          type: string
+          description: 'Part I(c): approximate interval between onset and death.'
+        causeIdCondition:
+          type: string
+          description: 'Part I(d): the underlying condition giving rise to I(c), when the sequence has
+            four steps.'
+        causeIdInterval:
+          type: string
+          description: 'Part I(d): approximate interval between onset and death.'
+        partIiConditions:
+          type: string
+          description: 'Part II: other significant conditions contributing to death but not part of the
+            Part I sequence.'
+        partIiInterval:
+          type: string
+          description: 'Part II: approximate interval between onset and death (optional).'
+        referredToCoroner:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the death has been referred to the coroner (yes/no).
+        coronerReason:
+          type: string
+          enum:
+          - unnatural
+          - violent
+          - suspicious
+          - unknown-cause
+          - industrial-disease
+          - medical-procedure
+          - custody
+          - no-attending-practitioner
+          - neglect
+          - self-harm
+          - poisoning
+          - other
+          - none
+          - ''
+          description: 'Coroner-referral criterion, if any: unnatural, violent, suspicious, unknown-cause,
+            industrial-disease, medical-procedure, custody, no-attending-practitioner, neglect, self-harm,
+            poisoning, other, or none.'
+        medicalExaminerStatus:
+          type: string
+          enum:
+          - scrutinised
+          - discussed
+          - pending
+          - not-required
+          - ''
+          description: 'Medical-examiner scrutiny status: scrutinised, discussed, pending, or not-required.'
+        bereavedFamilyDiscussed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the medical examiner has discussed the cause of death with the bereaved
+            family (yes/no).
+        certifierNote:
+          type: string
+          description: Free-text note from the certifying doctor.
+      required:
+      - patientId
+      - certifyingDoctorName
+      - certifyingDoctorGrade
+      - gmcReference
+      - placeOfCertification
+      - attendedDeceased
+      - qualifications
+      - attendanceMode
+      - deceasedName
+      - sex
+      - patientIdentifier
+      - ethnicity
+      - pregnancyStatus
+      - placeOfDeath
+      - seenAfterDeathBy
+      - implantedDeviceStatus
+      - implantedDevices
+      - causeIaCondition
+      - causeIaInterval
+      - causeIbCondition
+      - causeIbInterval
+      - causeIcCondition
+      - causeIcInterval
+      - causeIdCondition
+      - causeIdInterval
+      - partIiConditions
+      - partIiInterval
+      - referredToCoroner
+      - coronerReason
+      - medicalExaminerStatus
+      - bereavedFamilyDiscussed
+      - certifierNote
     MedicalCertificateOfCauseOfDeathGrade:
       type: object
       properties:
@@ -1988,6 +2372,45 @@ components:
       description: 'Computed completeness and validity-classification result for a Medical Certificate
         of Cause of Death: validity class (valid/incomplete/refer-to-coroner), derived underlying cause
         of death, and whether a coroner-referral criterion is indicated.'
+    MedicalCertificateOfCauseOfDeathGradeCreate:
+      type: object
+      description: Writable fields to create or replace a MedicalCertificateOfCauseOfDeathGrade (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        medicalCertificateOfCauseOfDeathId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent certificate (unique, 1:1).
+        validityClass:
+          type: string
+          enum:
+          - valid
+          - incomplete
+          - refer-to-coroner
+          - ''
+          description: 'Validity classification: valid, incomplete, or refer-to-coroner (refer-to-coroner
+            takes precedence).'
+        underlyingCause:
+          type: string
+          description: 'Derived underlying cause of death: the lowest completed Part I line (I(c) else
+            I(b) else I(a)); empty when Part I is empty.'
+        coronerReferralIndicated:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a coroner-referral criterion is indicated (yes/no).
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.
+      required:
+      - medicalCertificateOfCauseOfDeathId
+      - validityClass
+      - underlyingCause
+      - coronerReferralIndicated
+      - gradedAt
     MedicalCertificateOfCauseOfDeathGradeFlag:
       type: object
       properties:
@@ -2063,6 +2486,154 @@ components:
       - suggestedAction
       description: Flagged issues that fire independently of the validity class, with priority and a suggested
         action for the certifying doctor, coroner, or medical examiner.
+    MedicalCertificateOfCauseOfDeathGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a MedicalCertificateOfCauseOfDeathGradeFlag (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        medicalCertificateOfCauseOfDeathGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-CORONER-REFERRAL-REQUIRED-001).
+        category:
+          type: string
+          enum:
+          - coroner-referral-required
+          - unacceptable-sole-cause
+          - missing-part-i
+          - illogical-sequence
+          - medical-examiner-scrutiny
+          - missing-interval
+          - incomplete-certifier
+          - certifier-not-attending
+          - trauma-in-cause
+          - prohibited-abbreviation
+          - insufficient-specificity
+          - implanted-device-present
+          - implanted-device-not-recorded
+          - ethnicity-not-recorded
+          - pregnancy-status-not-recorded
+          - other
+          - ''
+          description: 'Flag category: coroner-referral-required, unacceptable-sole-cause, missing-part-i,
+            illogical-sequence, medical-examiner-scrutiny, missing-interval, incomplete-certifier, certifier-not-attending,
+            trauma-in-cause, prohibited-abbreviation, insufficient-specificity, implanted-device-present,
+            implanted-device-not-recorded, ethnicity-not-recorded, pregnancy-status-not-recorded, or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical or statutory action (e.g. "refer to the coroner before issuing
+            the MCCD", "state the underlying disease, not the mode of death").
+      required:
+      - medicalCertificateOfCauseOfDeathGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    MedicalCertificateOfCauseOfDeathGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a MedicalCertificateOfCauseOfDeathGradeFlag (omitted
+        fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        medicalCertificateOfCauseOfDeathGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-CORONER-REFERRAL-REQUIRED-001).
+        category:
+          type: string
+          enum:
+          - coroner-referral-required
+          - unacceptable-sole-cause
+          - missing-part-i
+          - illogical-sequence
+          - medical-examiner-scrutiny
+          - missing-interval
+          - incomplete-certifier
+          - certifier-not-attending
+          - trauma-in-cause
+          - prohibited-abbreviation
+          - insufficient-specificity
+          - implanted-device-present
+          - implanted-device-not-recorded
+          - ethnicity-not-recorded
+          - pregnancy-status-not-recorded
+          - other
+          - ''
+          description: 'Flag category: coroner-referral-required, unacceptable-sole-cause, missing-part-i,
+            illogical-sequence, medical-examiner-scrutiny, missing-interval, incomplete-certifier, certifier-not-attending,
+            trauma-in-cause, prohibited-abbreviation, insufficient-specificity, implanted-device-present,
+            implanted-device-not-recorded, ethnicity-not-recorded, pregnancy-status-not-recorded, or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical or statutory action (e.g. "refer to the coroner before issuing
+            the MCCD", "state the underlying disease, not the mode of death").
+    MedicalCertificateOfCauseOfDeathGradePatch:
+      type: object
+      description: Partial merge-patch fields for a MedicalCertificateOfCauseOfDeathGrade (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        medicalCertificateOfCauseOfDeathId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent certificate (unique, 1:1).
+        validityClass:
+          type: string
+          enum:
+          - valid
+          - incomplete
+          - refer-to-coroner
+          - ''
+          description: 'Validity classification: valid, incomplete, or refer-to-coroner (refer-to-coroner
+            takes precedence).'
+        underlyingCause:
+          type: string
+          description: 'Derived underlying cause of death: the lowest completed Part I line (I(c) else
+            I(b) else I(a)); empty when Part I is empty.'
+        coronerReferralIndicated:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a coroner-referral criterion is indicated (yes/no).
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.
     MedicalCertificateOfCauseOfDeathGradeRule:
       type: object
       properties:
@@ -2116,6 +2687,306 @@ components:
       - description
       description: 'Audit trail of every validity rule that fired during classification: certificate dimension,
         category, and description.'
+    MedicalCertificateOfCauseOfDeathGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a MedicalCertificateOfCauseOfDeathGradeRule (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        medicalCertificateOfCauseOfDeathGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-MISSING-PART-IA-01).
+        dimension:
+          type: string
+          enum:
+          - part-i
+          - part-ii
+          - referral
+          - scrutiny
+          - certifier
+          - classification
+          - ''
+          description: 'Certificate dimension the rule concerns: part-i, part-ii, referral, scrutiny,
+            certifier, or classification.'
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. required-component, illogical-sequence, coroner-referral).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - medicalCertificateOfCauseOfDeathGradeId
+      - ruleId
+      - dimension
+      - category
+      - description
+    MedicalCertificateOfCauseOfDeathGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a MedicalCertificateOfCauseOfDeathGradeRule (omitted
+        fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        medicalCertificateOfCauseOfDeathGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-MISSING-PART-IA-01).
+        dimension:
+          type: string
+          enum:
+          - part-i
+          - part-ii
+          - referral
+          - scrutiny
+          - certifier
+          - classification
+          - ''
+          description: 'Certificate dimension the rule concerns: part-i, part-ii, referral, scrutiny,
+            certifier, or classification.'
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. required-component, illogical-sequence, coroner-referral).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    MedicalCertificateOfCauseOfDeathPatch:
+      type: object
+      description: Partial merge-patch fields for a MedicalCertificateOfCauseOfDeath (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the deceased this certificate documents (restrict delete).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the certifying doctor (restrict delete); optional.
+        certifyingDoctorName:
+          type: string
+          description: Name of the attending practitioner certifying the cause of death.
+        certifyingDoctorGrade:
+          type: string
+          enum:
+          - consultant
+          - sas
+          - registrar
+          - foundation
+          - gp
+          - other
+          - ''
+          description: 'Grade of the certifying doctor: consultant, sas, registrar, foundation, gp, or
+            other.'
+        gmcReference:
+          type: string
+          maxLength: 50
+          description: GMC registration number of the certifying doctor.
+        placeOfCertification:
+          type: string
+          description: 'Place where the certificate is completed: hospital, practice, or other.'
+        certificationDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the certificate was completed.
+        attendedDeceased:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the certifier attended the deceased during the last illness (yes/no).
+        lastSeenAliveDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the certifier last saw the deceased alive.
+        qualifications:
+          type: string
+          description: Certifier primary medical qualifications, stated alongside the signature in the
+            declaration.
+        attendanceMode:
+          type: string
+          enum:
+          - in-person
+          - video
+          - telephone
+          - none
+          - ''
+          description: 'How the certifier attended the deceased during life: in-person, video, telephone,
+            or none. Telephone alone does not qualify.'
+        deceasedName:
+          type: string
+          description: Full name of the deceased as recorded on the certificate.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - other
+          - unknown
+          - ''
+          description: 'Sex of the deceased: female, male, other, or unknown.'
+        dateOfBirth:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of birth of the deceased.
+        ageYears:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Age of the deceased at death, in whole years.
+        patientIdentifier:
+          type: string
+          maxLength: 100
+          description: NHS number or local identifier of the deceased as recorded on the certificate.
+        ethnicity:
+          type: string
+          description: Self-declared ethnicity copied from the medical record; unknown if not documented.
+            Never guessed or asked of the family.
+        pregnancyStatus:
+          type: string
+          enum:
+          - not-applicable
+          - not-pregnant
+          - pregnant-at-death
+          - pregnant-within-12-months
+          - unknown
+          - ''
+          description: 'Pregnancy status: not-applicable, not-pregnant, pregnant-at-death, pregnant-within-12-months,
+            or unknown.'
+        dateOfDeath:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of death.
+        timeOfDeath:
+          type:
+          - string
+          - 'null'
+          format: time
+          description: Time of death.
+        placeOfDeath:
+          type: string
+          description: 'Place of death: ward, home, hospice, or other.'
+        seenAfterDeathBy:
+          type: string
+          enum:
+          - certifier
+          - another-practitioner
+          - not-seen
+          - ''
+          description: 'Who saw the body after death: certifier, another-practitioner, or not-seen.'
+        implantedDeviceStatus:
+          type: string
+          enum:
+          - none
+          - present
+          - unknown
+          - ''
+          description: 'Whether hazardous implantable devices are present, checked in the records and
+            on the body for cremation safety: none, present, or unknown.'
+        implantedDevices:
+          type: string
+          description: Description of hazardous implantable devices, for example pacemaker, ICD, neurostimulator,
+            or radioactive implant.
+        causeIaCondition:
+          type: string
+          description: 'Part I(a): the disease or condition directly leading to death (required).'
+        causeIaInterval:
+          type: string
+          description: 'Part I(a): approximate interval between onset and death.'
+        causeIbCondition:
+          type: string
+          description: 'Part I(b): the antecedent condition giving rise to I(a).'
+        causeIbInterval:
+          type: string
+          description: 'Part I(b): approximate interval between onset and death.'
+        causeIcCondition:
+          type: string
+          description: 'Part I(c): the underlying condition giving rise to I(b).'
+        causeIcInterval:
+          type: string
+          description: 'Part I(c): approximate interval between onset and death.'
+        causeIdCondition:
+          type: string
+          description: 'Part I(d): the underlying condition giving rise to I(c), when the sequence has
+            four steps.'
+        causeIdInterval:
+          type: string
+          description: 'Part I(d): approximate interval between onset and death.'
+        partIiConditions:
+          type: string
+          description: 'Part II: other significant conditions contributing to death but not part of the
+            Part I sequence.'
+        partIiInterval:
+          type: string
+          description: 'Part II: approximate interval between onset and death (optional).'
+        referredToCoroner:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the death has been referred to the coroner (yes/no).
+        coronerReason:
+          type: string
+          enum:
+          - unnatural
+          - violent
+          - suspicious
+          - unknown-cause
+          - industrial-disease
+          - medical-procedure
+          - custody
+          - no-attending-practitioner
+          - neglect
+          - self-harm
+          - poisoning
+          - other
+          - none
+          - ''
+          description: 'Coroner-referral criterion, if any: unnatural, violent, suspicious, unknown-cause,
+            industrial-disease, medical-procedure, custody, no-attending-practitioner, neglect, self-harm,
+            poisoning, other, or none.'
+        medicalExaminerStatus:
+          type: string
+          enum:
+          - scrutinised
+          - discussed
+          - pending
+          - not-required
+          - ''
+          description: 'Medical-examiner scrutiny status: scrutinised, discussed, pending, or not-required.'
+        bereavedFamilyDiscussed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the medical examiner has discussed the cause of death with the bereaved
+            family (yes/no).
+        certifierNote:
+          type: string
+          description: Free-text note from the certifying doctor.
     Patient:
       type: object
       properties:
@@ -2216,6 +3087,173 @@ components:
       - allergiesSummary
       description: Patient demographic information for the deceased whose cause of death this certificate
         records.
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full name of the deceased.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth of the deceased.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - other
+          - unknown
+          - ''
+          description: 'Sex recorded for the deceased: female, male, other, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
+      required:
+      - name
+      - birthDate
+      - sex
+      - allergiesSummary
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full name of the deceased.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth of the deceased.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - other
+          - unknown
+          - ''
+          description: 'Sex recorded for the deceased: female, male, other, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
     Problem:
       type: object
       description: RFC 9457 problem details

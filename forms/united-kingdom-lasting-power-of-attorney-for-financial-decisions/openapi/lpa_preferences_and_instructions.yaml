@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/LpaPreferencesAndInstructions"
+              $ref: "#/components/schemas/LpaPreferencesAndInstructionsCreate"
       responses:
         "200":
           description: The newly created LpaPreferencesAndInstructions
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/LpaPreferencesAndInstructions"
+              $ref: "#/components/schemas/LpaPreferencesAndInstructionsPatch"
       responses:
         "200":
           description: The updated LpaPreferencesAndInstructions
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/LpaPreferencesAndInstructions"
+              $ref: "#/components/schemas/LpaPreferencesAndInstructionsCreate"
       responses:
         "200":
           description: The updated LpaPreferencesAndInstructions
@@ -335,3 +335,49 @@ components:
         - decisions_jointly_overflow_text
         - replacement_step_in_overflow_text
       description: LPA preferences and instructions — overflow text for LP1F sections 3, 4, 7 when the donor's text exceeds the on-form box (continued on LPC sheet 2).
+    LpaPreferencesAndInstructionsCreate:
+      type: object
+      description: Writable fields to create or replace a LpaPreferencesAndInstructions (server-managed id, created_at, and updated_at omitted).
+      properties:
+        lpa_id:
+          type: string
+          format: uuid
+          description: Foreign key to the lasting_power_of_attorney table; UNIQUE so only one overflow row per LPA; cascades on delete.
+        preferences_overflow_text:
+          type: string
+          description: "Continuation of LP1F section 7 \"preferences\" text when the section-7 box overflows."
+        instructions_overflow_text:
+          type: string
+          description: "Continuation of LP1F section 7 \"instructions\" text when the section-7 box overflows."
+        decisions_jointly_overflow_text:
+          type: string
+          description: "Continuation of the LP1F section 3 \"mixed\" decision-mode description when the on-form box overflows."
+        replacement_step_in_overflow_text:
+          type: string
+          description: "Continuation of the LP1F section 4 \"when and how\" replacement-step-in description when the on-form box overflows."
+      required:
+        - lpa_id
+        - preferences_overflow_text
+        - instructions_overflow_text
+        - decisions_jointly_overflow_text
+        - replacement_step_in_overflow_text
+    LpaPreferencesAndInstructionsPatch:
+      type: object
+      description: Partial merge-patch fields for a LpaPreferencesAndInstructions (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        lpa_id:
+          type: string
+          format: uuid
+          description: Foreign key to the lasting_power_of_attorney table; UNIQUE so only one overflow row per LPA; cascades on delete.
+        preferences_overflow_text:
+          type: string
+          description: "Continuation of LP1F section 7 \"preferences\" text when the section-7 box overflows."
+        instructions_overflow_text:
+          type: string
+          description: "Continuation of LP1F section 7 \"instructions\" text when the section-7 box overflows."
+        decisions_jointly_overflow_text:
+          type: string
+          description: "Continuation of the LP1F section 3 \"mixed\" decision-mode description when the on-form box overflows."
+        replacement_step_in_overflow_text:
+          type: string
+          description: "Continuation of the LP1F section 4 \"when and how\" replacement-step-in description when the on-form box overflows."

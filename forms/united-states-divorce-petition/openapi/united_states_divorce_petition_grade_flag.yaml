@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedStatesDivorcePetitionGradeFlag"
+              $ref: "#/components/schemas/UnitedStatesDivorcePetitionGradeFlagCreate"
       responses:
         "200":
           description: The newly created UnitedStatesDivorcePetitionGradeFlag
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedStatesDivorcePetitionGradeFlag"
+              $ref: "#/components/schemas/UnitedStatesDivorcePetitionGradeFlagPatch"
       responses:
         "200":
           description: The updated UnitedStatesDivorcePetitionGradeFlag
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedStatesDivorcePetitionGradeFlag"
+              $ref: "#/components/schemas/UnitedStatesDivorcePetitionGradeFlagCreate"
       responses:
         "200":
           description: The updated UnitedStatesDivorcePetitionGradeFlag
@@ -369,3 +369,116 @@ components:
         - description
         - suggested_action
       description: Flagged issues that fire independently of the readiness class, with priority and suggested action.
+    UnitedStatesDivorcePetitionGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedStatesDivorcePetitionGradeFlag (server-managed id, created_at, and updated_at omitted).
+      properties:
+        united_states_divorce_petition_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flag_id:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (for example F-DIV-RESIDENCY-001).
+        category:
+          type: string
+          enum:
+            - state-residency
+            - county-residency
+            - unknown-state-rule
+            - missing-core-details
+            - ground-not-available
+            - separation-period
+            - custody-plan-missing
+            - child-support-missing
+            - home-state-jurisdiction
+            - property-approach-mismatch
+            - financial-disclosure-missing
+            - service-incomplete
+            - service-by-publication
+            - uncontested-without-agreement
+            - military-respondent
+            - decree-before-waiting-period
+            - waiting-period-pending
+            - name-restoration-incomplete
+            - certificate-not-requested
+            - other
+            - ""
+          description: "Flag category: state-residency, county-residency, unknown-state-rule, missing-core-details, ground-not-available, separation-period, custody-plan-missing, child-support-missing, home-state-jurisdiction, property-approach-mismatch, financial-disclosure-missing, service-incomplete, service-by-publication, uncontested-without-agreement, military-respondent, decree-before-waiting-period, waiting-period-pending, name-restoration-incomplete, certificate-not-requested, other."
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Priority: low, medium, high."
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: Suggested action for the petitioner or preparer.
+      required:
+        - united_states_divorce_petition_grade_id
+        - flag_id
+        - category
+        - priority
+        - description
+        - suggested_action
+    UnitedStatesDivorcePetitionGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedStatesDivorcePetitionGradeFlag (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        united_states_divorce_petition_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flag_id:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (for example F-DIV-RESIDENCY-001).
+        category:
+          type: string
+          enum:
+            - state-residency
+            - county-residency
+            - unknown-state-rule
+            - missing-core-details
+            - ground-not-available
+            - separation-period
+            - custody-plan-missing
+            - child-support-missing
+            - home-state-jurisdiction
+            - property-approach-mismatch
+            - financial-disclosure-missing
+            - service-incomplete
+            - service-by-publication
+            - uncontested-without-agreement
+            - military-respondent
+            - decree-before-waiting-period
+            - waiting-period-pending
+            - name-restoration-incomplete
+            - certificate-not-requested
+            - other
+            - ""
+          description: "Flag category: state-residency, county-residency, unknown-state-rule, missing-core-details, ground-not-available, separation-period, custody-plan-missing, child-support-missing, home-state-jurisdiction, property-approach-mismatch, financial-disclosure-missing, service-incomplete, service-by-publication, uncontested-without-agreement, military-respondent, decree-before-waiting-period, waiting-period-pending, name-restoration-incomplete, certificate-not-requested, other."
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Priority: low, medium, high."
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: Suggested action for the petitioner or preparer.

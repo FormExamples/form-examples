@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentCurrentMedications"
+              $ref: "#/components/schemas/AssessmentCurrentMedicationsCreate"
       responses:
         "200":
           description: The newly created AssessmentCurrentMedications
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentCurrentMedications"
+              $ref: "#/components/schemas/AssessmentCurrentMedicationsPatch"
       responses:
         "200":
           description: The updated AssessmentCurrentMedications
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentCurrentMedications"
+              $ref: "#/components/schemas/AssessmentCurrentMedicationsCreate"
       responses:
         "200":
           description: The updated AssessmentCurrentMedications
@@ -380,3 +380,133 @@ components:
         - adverse_drug_reactions
         - additional_notes
       description: Current medications section header. One-to-one child of assessment.
+    AssessmentCurrentMedicationsCreate:
+      type: object
+      description: Writable fields to create or replace a AssessmentCurrentMedications (server-managed id, created_at, and updated_at omitted).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        takes_psychiatric_medications:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the patient takes psychiatric medications.
+        takes_other_medications:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the patient takes non-psychiatric medications.
+        medication_adherence:
+          type: string
+          enum:
+            - good
+            - fair
+            - poor
+            - ""
+          description: "Medication adherence: good, fair, poor, or empty."
+        adherence_barriers:
+          type: string
+          description: Free-text description of barriers to medication adherence.
+        side_effects:
+          type: string
+          description: Free-text description of medication side effects experienced.
+        clozapine_registered:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the patient is registered on a clozapine monitoring programme.
+        depot_injection:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the patient receives depot (long-acting injectable) medication.
+        depot_details:
+          type: string
+          description: Depot details.
+        adverse_drug_reactions:
+          type: string
+          description: Adverse drug reactions.
+        additional_notes:
+          type: string
+          description: Additional notes.
+      required:
+        - assessment_id
+        - takes_psychiatric_medications
+        - takes_other_medications
+        - medication_adherence
+        - adherence_barriers
+        - side_effects
+        - clozapine_registered
+        - depot_injection
+        - depot_details
+        - adverse_drug_reactions
+        - additional_notes
+    AssessmentCurrentMedicationsPatch:
+      type: object
+      description: Partial merge-patch fields for a AssessmentCurrentMedications (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        takes_psychiatric_medications:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the patient takes psychiatric medications.
+        takes_other_medications:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the patient takes non-psychiatric medications.
+        medication_adherence:
+          type: string
+          enum:
+            - good
+            - fair
+            - poor
+            - ""
+          description: "Medication adherence: good, fair, poor, or empty."
+        adherence_barriers:
+          type: string
+          description: Free-text description of barriers to medication adherence.
+        side_effects:
+          type: string
+          description: Free-text description of medication side effects experienced.
+        clozapine_registered:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the patient is registered on a clozapine monitoring programme.
+        depot_injection:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the patient receives depot (long-acting injectable) medication.
+        depot_details:
+          type: string
+          description: Depot details.
+        adverse_drug_reactions:
+          type: string
+          description: Adverse drug reactions.
+        additional_notes:
+          type: string
+          description: Additional notes.

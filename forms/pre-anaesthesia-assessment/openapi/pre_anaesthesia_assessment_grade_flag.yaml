@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PreAnaesthesiaAssessmentGradeFlag"
+              $ref: "#/components/schemas/PreAnaesthesiaAssessmentGradeFlagCreate"
       responses:
         "200":
           description: The newly created PreAnaesthesiaAssessmentGradeFlag
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PreAnaesthesiaAssessmentGradeFlag"
+              $ref: "#/components/schemas/PreAnaesthesiaAssessmentGradeFlagPatch"
       responses:
         "200":
           description: The updated PreAnaesthesiaAssessmentGradeFlag
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PreAnaesthesiaAssessmentGradeFlag"
+              $ref: "#/components/schemas/PreAnaesthesiaAssessmentGradeFlagCreate"
       responses:
         "200":
           description: The updated PreAnaesthesiaAssessmentGradeFlag
@@ -372,3 +372,122 @@ components:
         - description
         - suggested_action
       description: Safety-critical flags that fire independently of the ASA grade, with priority and a suggested action for the perioperative team.
+    PreAnaesthesiaAssessmentGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a PreAnaesthesiaAssessmentGradeFlag (server-managed id, created_at, and updated_at omitted).
+      properties:
+        pre_anaesthesia_assessment_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the pre_anaesthesia_assessment_grade table.
+        flag_id:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-DIFFICULT-AIRWAY-001).
+        category:
+          type: string
+          enum:
+            - difficult-airway
+            - severe-cardiac
+            - severe-respiratory
+            - severe-renal
+            - severe-hepatic
+            - severe-anaemia
+            - coagulopathy
+            - uncontrolled-diabetes
+            - severe-frailty
+            - recent-covid-19
+            - fasting-violation
+            - missing-crossmatch
+            - high-risk-medication
+            - capacity-concern
+            - paediatric
+            - pregnancy
+            - safeguarding
+            - malignant-hyperthermia
+            - latex-allergy
+            - sux-apnoea
+            - pseudocholinesterase-deficiency
+            - malnutrition-risk
+            - other
+            - ""
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Priority: low, medium, high."
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: "Suggested clinical action (e.g. \"prepare difficult-airway trolley\")."
+      required:
+        - pre_anaesthesia_assessment_grade_id
+        - flag_id
+        - category
+        - priority
+        - description
+        - suggested_action
+    PreAnaesthesiaAssessmentGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a PreAnaesthesiaAssessmentGradeFlag (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        pre_anaesthesia_assessment_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the pre_anaesthesia_assessment_grade table.
+        flag_id:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-DIFFICULT-AIRWAY-001).
+        category:
+          type: string
+          enum:
+            - difficult-airway
+            - severe-cardiac
+            - severe-respiratory
+            - severe-renal
+            - severe-hepatic
+            - severe-anaemia
+            - coagulopathy
+            - uncontrolled-diabetes
+            - severe-frailty
+            - recent-covid-19
+            - fasting-violation
+            - missing-crossmatch
+            - high-risk-medication
+            - capacity-concern
+            - paediatric
+            - pregnancy
+            - safeguarding
+            - malignant-hyperthermia
+            - latex-allergy
+            - sux-apnoea
+            - pseudocholinesterase-deficiency
+            - malnutrition-risk
+            - other
+            - ""
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Priority: low, medium, high."
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: "Suggested clinical action (e.g. \"prepare difficult-airway trolley\")."

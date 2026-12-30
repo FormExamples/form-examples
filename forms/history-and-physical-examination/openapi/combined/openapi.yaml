@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HistoryAndPhysicalExaminationGradeFlag'
+              $ref: '#/components/schemas/HistoryAndPhysicalExaminationGradeFlagCreate'
       responses:
         '200':
           description: The newly created HistoryAndPhysicalExaminationGradeFlag
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HistoryAndPhysicalExaminationGradeFlag'
+              $ref: '#/components/schemas/HistoryAndPhysicalExaminationGradeFlagPatch'
       responses:
         '200':
           description: The updated HistoryAndPhysicalExaminationGradeFlag
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HistoryAndPhysicalExaminationGradeFlag'
+              $ref: '#/components/schemas/HistoryAndPhysicalExaminationGradeFlagCreate'
       responses:
         '200':
           description: The updated HistoryAndPhysicalExaminationGradeFlag
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HistoryAndPhysicalExaminationGradeRule'
+              $ref: '#/components/schemas/HistoryAndPhysicalExaminationGradeRuleCreate'
       responses:
         '200':
           description: The newly created HistoryAndPhysicalExaminationGradeRule
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HistoryAndPhysicalExaminationGradeRule'
+              $ref: '#/components/schemas/HistoryAndPhysicalExaminationGradeRulePatch'
       responses:
         '200':
           description: The updated HistoryAndPhysicalExaminationGradeRule
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HistoryAndPhysicalExaminationGradeRule'
+              $ref: '#/components/schemas/HistoryAndPhysicalExaminationGradeRuleCreate'
       responses:
         '200':
           description: The updated HistoryAndPhysicalExaminationGradeRule
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HistoryAndPhysicalExaminationGrade'
+              $ref: '#/components/schemas/HistoryAndPhysicalExaminationGradeCreate'
       responses:
         '200':
           description: The newly created HistoryAndPhysicalExaminationGrade
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HistoryAndPhysicalExaminationGrade'
+              $ref: '#/components/schemas/HistoryAndPhysicalExaminationGradePatch'
       responses:
         '200':
           description: The updated HistoryAndPhysicalExaminationGrade
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HistoryAndPhysicalExaminationGrade'
+              $ref: '#/components/schemas/HistoryAndPhysicalExaminationGradeCreate'
       responses:
         '200':
           description: The updated HistoryAndPhysicalExaminationGrade
@@ -1113,7 +1113,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HistoryAndPhysicalExamination'
+              $ref: '#/components/schemas/HistoryAndPhysicalExaminationCreate'
       responses:
         '200':
           description: The newly created HistoryAndPhysicalExamination
@@ -1197,7 +1197,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HistoryAndPhysicalExamination'
+              $ref: '#/components/schemas/HistoryAndPhysicalExaminationPatch'
       responses:
         '200':
           description: The updated HistoryAndPhysicalExamination
@@ -1244,7 +1244,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HistoryAndPhysicalExamination'
+              $ref: '#/components/schemas/HistoryAndPhysicalExaminationCreate'
       responses:
         '200':
           description: The updated HistoryAndPhysicalExamination
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -1655,6 +1655,125 @@ components:
       - registrationNumber
       description: Clinician identifying information for the clerking clinician who authored a history-and-physical-examination
         record.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Clinician full name as recorded in the rota.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - doctor
+          - acp
+          - physician-associate
+          - other
+          - ''
+          description: 'Primary clinical role: doctor, acp (advanced clinical practitioner), physician-associate,
+            or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Clinician full name as recorded in the rota.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - doctor
+          - acp
+          - physician-associate
+          - other
+          - ''
+          description: 'Primary clinical role: doctor, acp (advanced clinical practitioner), physician-associate,
+            or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
     HistoryAndPhysicalExamination:
       type: object
       properties:
@@ -1883,6 +2002,218 @@ components:
         clinician identification, the full history, vital signs, examination by body system, investigations,
         impression, and management plan as free text. Completeness grade, fired rules, and flags live
         in child tables.'
+    HistoryAndPhysicalExaminationCreate:
+      type: object
+      description: Writable fields to create or replace a HistoryAndPhysicalExamination (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient this clerking documents (restrict delete).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the clerking clinician (restrict delete); optional.
+        clerkedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time of clerking.
+        clinicianRole:
+          type: string
+          enum:
+          - doctor
+          - acp
+          - physician-associate
+          - other
+          - ''
+          description: 'Clerking clinician role: doctor, acp, physician-associate, or other.'
+        registrationNumber:
+          type: string
+          maxLength: 50
+          description: Clerking clinician professional registration number (GMC / NMC / HCPC).
+        careSetting:
+          type: string
+          enum:
+          - emergency-department
+          - acute-medical-unit
+          - ward
+          - other
+          - ''
+          description: 'Care setting: emergency-department, acute-medical-unit, ward, or other.'
+        admissionSource:
+          type: string
+          enum:
+          - self
+          - gp
+          - ambulance
+          - transfer
+          - other
+          - ''
+          description: 'Admission source: self, gp, ambulance, transfer, or other.'
+        patientIdentifier:
+          type: string
+          maxLength: 100
+          description: Local patient or encounter identifier as recorded on the clerking.
+        ageBand:
+          type: string
+          enum:
+          - 18-39
+          - 40-64
+          - 65-79
+          - 80-plus
+          - ''
+          description: 'Adult age band: 18-39, 40-64, 65-79, or 80-plus.'
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Patient sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        presentingComplaint:
+          type: string
+          description: 'History: the presenting complaint (required component).'
+        historyOfPresentingComplaint:
+          type: string
+          description: 'History: the history of the presenting complaint (required component).'
+        pastMedicalSurgicalHistory:
+          type: string
+          description: 'History: past medical and surgical history, or an explicit "nil" (required component).'
+        drugHistory:
+          type: string
+          description: 'History: current medications / drug history (required component).'
+        allergyStatus:
+          type: string
+          enum:
+          - none-known
+          - has-allergies
+          - not-documented
+          - ''
+          description: 'Allergy status: none-known, has-allergies, or not-documented; not-documented (or
+            empty) is a blocking flag.'
+        allergyDetail:
+          type: string
+          description: 'Allergy detail: reactions recorded when allergy_status is has-allergies.'
+        familyHistory:
+          type: string
+          description: 'History: family history, or an explicit "nil" (optional component).'
+        socialHistory:
+          type: string
+          description: 'History: social history — smoking, alcohol, occupation, living situation (required
+            component).'
+        systemsReview:
+          type: string
+          description: 'History: systems review narrative or structured findings (required component).'
+        temperature:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: 'Vital sign: temperature in degrees Celsius; normal range 36.1-38.0. Null when
+            not measured.'
+        heartRate:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Vital sign: heart rate in beats per minute; normal range 51-90. Null when not
+            measured.'
+        respiratoryRate:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Vital sign: respiratory rate in breaths per minute; normal range 12-20. Null when
+            not measured.'
+        systolicBloodPressure:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Vital sign: systolic blood pressure in mmHg; normal range 111-219. Null when not
+            measured.'
+        oxygenSaturation:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Vital sign: oxygen saturation as a percentage; normal >= 96. Null when not measured.'
+        consciousnessLevel:
+          type: string
+          enum:
+          - alert
+          - voice
+          - pain
+          - unresponsive
+          - ''
+          description: 'Vital sign: consciousness level (AVPU) — alert, voice, pain, or unresponsive;
+            anything other than alert is flagged.'
+        examCardiovascular:
+          type: string
+          description: 'Examination: cardiovascular system findings, or explicit "deferred" (core system).'
+        examRespiratory:
+          type: string
+          description: 'Examination: respiratory system findings, or explicit "deferred" (core system).'
+        examAbdominal:
+          type: string
+          description: 'Examination: abdominal system findings, or explicit "deferred" (core system).'
+        examNeurological:
+          type: string
+          description: 'Examination: neurological system findings, or explicit "deferred" (core system).'
+        examOther:
+          type: string
+          description: 'Examination: other systems / general inspection findings (optional).'
+        investigations:
+          type: string
+          description: 'Investigations: bedside, laboratory, and imaging results (optional).'
+        impression:
+          type: string
+          description: Working impression / problem list (required component).
+        redFlagFindings:
+          type: string
+          description: Red-flag examination or history findings; drives the red-flag-no-plan flag.
+        managementPlan:
+          type: string
+          description: 'Management plan: treatment, referrals, escalation, disposition (required component).'
+        clinicalNote:
+          type: string
+          description: Optional free-text narrative shown in the summary.
+      required:
+      - patientId
+      - clinicianRole
+      - registrationNumber
+      - careSetting
+      - admissionSource
+      - patientIdentifier
+      - ageBand
+      - sex
+      - presentingComplaint
+      - historyOfPresentingComplaint
+      - pastMedicalSurgicalHistory
+      - drugHistory
+      - allergyStatus
+      - allergyDetail
+      - familyHistory
+      - socialHistory
+      - systemsReview
+      - consciousnessLevel
+      - examCardiovascular
+      - examRespiratory
+      - examAbdominal
+      - examNeurological
+      - examOther
+      - investigations
+      - impression
+      - redFlagFindings
+      - managementPlan
+      - clinicalNote
     HistoryAndPhysicalExaminationGrade:
       type: object
       properties:
@@ -1929,6 +2260,38 @@ components:
       - gradedAt
       description: 'Computed documentation-completeness grading result for an H&P clerking record: status
         (complete/partial/incomplete) and completeness percentage over the ten required components.'
+    HistoryAndPhysicalExaminationGradeCreate:
+      type: object
+      description: Writable fields to create or replace a HistoryAndPhysicalExaminationGrade (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        historyAndPhysicalExaminationId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent H&P clerking record (unique, 1:1).
+        status:
+          type: string
+          enum:
+          - complete
+          - partial
+          - incomplete
+          - ''
+          description: 'Completeness status: complete, partial, or incomplete.'
+        completenessPercent:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Completeness percentage (0..100): satisfied required components / ten total x
+            100.'
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+      required:
+      - historyAndPhysicalExaminationId
+      - status
+      - gradedAt
     HistoryAndPhysicalExaminationGradeFlag:
       type: object
       properties:
@@ -1994,6 +2357,127 @@ components:
       description: Safety flags that fire independently of the completeness status, with priority and
         a suggested action. The allergies-not-documented and no-impression-or-plan categories are blocking
         (they force an incomplete status).
+    HistoryAndPhysicalExaminationGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a HistoryAndPhysicalExaminationGradeFlag (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        historyAndPhysicalExaminationGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-ALLERGIES-NOT-DOCUMENTED-001).
+        category:
+          type: string
+          enum:
+          - allergies-not-documented
+          - no-impression-or-plan
+          - red-flag-no-plan
+          - abnormal-vitals
+          - incomplete-systems-exam
+          - incomplete-history
+          - other
+          - ''
+          description: 'Flag category: allergies-not-documented, no-impression-or-plan, red-flag-no-plan,
+            abnormal-vitals, incomplete-systems-exam, incomplete-history, or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical or governance action (e.g. "document allergy status", "record
+            an impression and management plan").
+      required:
+      - historyAndPhysicalExaminationGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    HistoryAndPhysicalExaminationGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a HistoryAndPhysicalExaminationGradeFlag (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        historyAndPhysicalExaminationGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-ALLERGIES-NOT-DOCUMENTED-001).
+        category:
+          type: string
+          enum:
+          - allergies-not-documented
+          - no-impression-or-plan
+          - red-flag-no-plan
+          - abnormal-vitals
+          - incomplete-systems-exam
+          - incomplete-history
+          - other
+          - ''
+          description: 'Flag category: allergies-not-documented, no-impression-or-plan, red-flag-no-plan,
+            abnormal-vitals, incomplete-systems-exam, incomplete-history, or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical or governance action (e.g. "document allergy status", "record
+            an impression and management plan").
+    HistoryAndPhysicalExaminationGradePatch:
+      type: object
+      description: Partial merge-patch fields for a HistoryAndPhysicalExaminationGrade (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        historyAndPhysicalExaminationId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent H&P clerking record (unique, 1:1).
+        status:
+          type: string
+          enum:
+          - complete
+          - partial
+          - incomplete
+          - ''
+          description: 'Completeness status: complete, partial, or incomplete.'
+        completenessPercent:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Completeness percentage (0..100): satisfied required components / ten total x
+            100.'
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
     HistoryAndPhysicalExaminationGradeRule:
       type: object
       properties:
@@ -2047,6 +2531,261 @@ components:
       - description
       description: 'Audit trail of every completeness rule that fired during grading: section, category,
         and description.'
+    HistoryAndPhysicalExaminationGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a HistoryAndPhysicalExaminationGradeRule (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        historyAndPhysicalExaminationGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 80
+          description: Stable rule identifier (e.g. R-HISTORY-PRESENT-01).
+        section:
+          type: string
+          enum:
+          - history
+          - examination
+          - vitals
+          - impression
+          - plan
+          - completeness
+          - ''
+          description: 'Clerking section the rule concerns: history, examination, vitals, impression,
+            plan, or completeness.'
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. required-component, blocking-flag).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - historyAndPhysicalExaminationGradeId
+      - ruleId
+      - section
+      - category
+      - description
+    HistoryAndPhysicalExaminationGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a HistoryAndPhysicalExaminationGradeRule (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        historyAndPhysicalExaminationGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 80
+          description: Stable rule identifier (e.g. R-HISTORY-PRESENT-01).
+        section:
+          type: string
+          enum:
+          - history
+          - examination
+          - vitals
+          - impression
+          - plan
+          - completeness
+          - ''
+          description: 'Clerking section the rule concerns: history, examination, vitals, impression,
+            plan, or completeness.'
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. required-component, blocking-flag).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    HistoryAndPhysicalExaminationPatch:
+      type: object
+      description: Partial merge-patch fields for a HistoryAndPhysicalExamination (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient this clerking documents (restrict delete).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the clerking clinician (restrict delete); optional.
+        clerkedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time of clerking.
+        clinicianRole:
+          type: string
+          enum:
+          - doctor
+          - acp
+          - physician-associate
+          - other
+          - ''
+          description: 'Clerking clinician role: doctor, acp, physician-associate, or other.'
+        registrationNumber:
+          type: string
+          maxLength: 50
+          description: Clerking clinician professional registration number (GMC / NMC / HCPC).
+        careSetting:
+          type: string
+          enum:
+          - emergency-department
+          - acute-medical-unit
+          - ward
+          - other
+          - ''
+          description: 'Care setting: emergency-department, acute-medical-unit, ward, or other.'
+        admissionSource:
+          type: string
+          enum:
+          - self
+          - gp
+          - ambulance
+          - transfer
+          - other
+          - ''
+          description: 'Admission source: self, gp, ambulance, transfer, or other.'
+        patientIdentifier:
+          type: string
+          maxLength: 100
+          description: Local patient or encounter identifier as recorded on the clerking.
+        ageBand:
+          type: string
+          enum:
+          - 18-39
+          - 40-64
+          - 65-79
+          - 80-plus
+          - ''
+          description: 'Adult age band: 18-39, 40-64, 65-79, or 80-plus.'
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Patient sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        presentingComplaint:
+          type: string
+          description: 'History: the presenting complaint (required component).'
+        historyOfPresentingComplaint:
+          type: string
+          description: 'History: the history of the presenting complaint (required component).'
+        pastMedicalSurgicalHistory:
+          type: string
+          description: 'History: past medical and surgical history, or an explicit "nil" (required component).'
+        drugHistory:
+          type: string
+          description: 'History: current medications / drug history (required component).'
+        allergyStatus:
+          type: string
+          enum:
+          - none-known
+          - has-allergies
+          - not-documented
+          - ''
+          description: 'Allergy status: none-known, has-allergies, or not-documented; not-documented (or
+            empty) is a blocking flag.'
+        allergyDetail:
+          type: string
+          description: 'Allergy detail: reactions recorded when allergy_status is has-allergies.'
+        familyHistory:
+          type: string
+          description: 'History: family history, or an explicit "nil" (optional component).'
+        socialHistory:
+          type: string
+          description: 'History: social history — smoking, alcohol, occupation, living situation (required
+            component).'
+        systemsReview:
+          type: string
+          description: 'History: systems review narrative or structured findings (required component).'
+        temperature:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: 'Vital sign: temperature in degrees Celsius; normal range 36.1-38.0. Null when
+            not measured.'
+        heartRate:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Vital sign: heart rate in beats per minute; normal range 51-90. Null when not
+            measured.'
+        respiratoryRate:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Vital sign: respiratory rate in breaths per minute; normal range 12-20. Null when
+            not measured.'
+        systolicBloodPressure:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Vital sign: systolic blood pressure in mmHg; normal range 111-219. Null when not
+            measured.'
+        oxygenSaturation:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Vital sign: oxygen saturation as a percentage; normal >= 96. Null when not measured.'
+        consciousnessLevel:
+          type: string
+          enum:
+          - alert
+          - voice
+          - pain
+          - unresponsive
+          - ''
+          description: 'Vital sign: consciousness level (AVPU) — alert, voice, pain, or unresponsive;
+            anything other than alert is flagged.'
+        examCardiovascular:
+          type: string
+          description: 'Examination: cardiovascular system findings, or explicit "deferred" (core system).'
+        examRespiratory:
+          type: string
+          description: 'Examination: respiratory system findings, or explicit "deferred" (core system).'
+        examAbdominal:
+          type: string
+          description: 'Examination: abdominal system findings, or explicit "deferred" (core system).'
+        examNeurological:
+          type: string
+          description: 'Examination: neurological system findings, or explicit "deferred" (core system).'
+        examOther:
+          type: string
+          description: 'Examination: other systems / general inspection findings (optional).'
+        investigations:
+          type: string
+          description: 'Investigations: bedside, laboratory, and imaging results (optional).'
+        impression:
+          type: string
+          description: Working impression / problem list (required component).
+        redFlagFindings:
+          type: string
+          description: Red-flag examination or history findings; drives the red-flag-no-plan flag.
+        managementPlan:
+          type: string
+          description: 'Management plan: treatment, referrals, escalation, disposition (required component).'
+        clinicalNote:
+          type: string
+          description: Optional free-text narrative shown in the summary.
     Patient:
       type: object
       properties:
@@ -2147,6 +2886,173 @@ components:
       - allergiesSummary
       description: Patient demographic information used by the history-and-physical-examination clerking
         record.
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
+      required:
+      - name
+      - birthDate
+      - sex
+      - allergiesSummary
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
     Problem:
       type: object
       description: RFC 9457 problem details

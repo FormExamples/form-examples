@@ -67,8 +67,16 @@ resource:
   - `PUT    /api/<slug>/<plural>/{id}`   — replace
   - `PATCH  /api/<slug>/<plural>/{id}`   — update
   - `DELETE /api/<slug>/<plural>/{id}`   — soft-delete
-- `components.schemas.<Resource>` — the single object schema describing
-  every column in the source SQL table.
+- `components.schemas.<Resource>`, `<Resource>Create`, `<Resource>Patch` —
+  separate response, create/replace, and partial-update schemas:
+  - `<Resource>` describes the full stored row returned by `GET`, `POST`,
+    `PUT`, and `PATCH` responses (including server-managed `id`, `created_at`,
+    and `updated_at`).
+  - `<Resource>Create` omits server-managed columns (`id`, `created_at`,
+    `updated_at`) and is referenced by `POST` and `PUT` request bodies.
+  - `<Resource>Patch` omits server-managed columns and makes every writable
+    field optional for JSON Merge Patch (`PATCH`: omitted keeps the stored
+    value; explicit `null` clears a nullable field).
 
 ## Conventions
 
@@ -95,8 +103,9 @@ resource:
   `assessment_<section>` table.
 - SQL `COMMENT ON COLUMN <table>.<column>` text is carried into each
   property's `description` field.
-- `required` lists every `NOT NULL` column except `id` (server-assigned
-  UUID default) and timestamps with `DEFAULT now()`.
+- `required` on `<Resource>` lists every `NOT NULL` column; `required` on
+  `<Resource>Create` lists every writable `NOT NULL` column (omitting `id`,
+  `created_at`, and `updated_at`); `<Resource>Patch` has no `required` list.
 - Foreign-key columns (e.g. `patient_id UUID REFERENCES patient(id)`)
   are emitted as plain `string` properties with `format: uuid`, not as
   `$ref` to a sibling resource. This keeps each YAML self-contained.

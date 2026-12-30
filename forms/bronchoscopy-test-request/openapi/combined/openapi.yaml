@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BronchoscopyTestRequestGradeFlag'
+              $ref: '#/components/schemas/BronchoscopyTestRequestGradeFlagCreate'
       responses:
         '200':
           description: The newly created BronchoscopyTestRequestGradeFlag
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BronchoscopyTestRequestGradeFlag'
+              $ref: '#/components/schemas/BronchoscopyTestRequestGradeFlagPatch'
       responses:
         '200':
           description: The updated BronchoscopyTestRequestGradeFlag
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BronchoscopyTestRequestGradeFlag'
+              $ref: '#/components/schemas/BronchoscopyTestRequestGradeFlagCreate'
       responses:
         '200':
           description: The updated BronchoscopyTestRequestGradeFlag
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BronchoscopyTestRequestGradeRule'
+              $ref: '#/components/schemas/BronchoscopyTestRequestGradeRuleCreate'
       responses:
         '200':
           description: The newly created BronchoscopyTestRequestGradeRule
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BronchoscopyTestRequestGradeRule'
+              $ref: '#/components/schemas/BronchoscopyTestRequestGradeRulePatch'
       responses:
         '200':
           description: The updated BronchoscopyTestRequestGradeRule
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BronchoscopyTestRequestGradeRule'
+              $ref: '#/components/schemas/BronchoscopyTestRequestGradeRuleCreate'
       responses:
         '200':
           description: The updated BronchoscopyTestRequestGradeRule
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BronchoscopyTestRequestGrade'
+              $ref: '#/components/schemas/BronchoscopyTestRequestGradeCreate'
       responses:
         '200':
           description: The newly created BronchoscopyTestRequestGrade
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BronchoscopyTestRequestGrade'
+              $ref: '#/components/schemas/BronchoscopyTestRequestGradePatch'
       responses:
         '200':
           description: The updated BronchoscopyTestRequestGrade
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BronchoscopyTestRequestGrade'
+              $ref: '#/components/schemas/BronchoscopyTestRequestGradeCreate'
       responses:
         '200':
           description: The updated BronchoscopyTestRequestGrade
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BronchoscopyTestRequest'
+              $ref: '#/components/schemas/BronchoscopyTestRequestCreate'
       responses:
         '200':
           description: The newly created BronchoscopyTestRequest
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BronchoscopyTestRequest'
+              $ref: '#/components/schemas/BronchoscopyTestRequestPatch'
       responses:
         '200':
           description: The updated BronchoscopyTestRequest
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BronchoscopyTestRequest'
+              $ref: '#/components/schemas/BronchoscopyTestRequestCreate'
       responses:
         '200':
           description: The updated BronchoscopyTestRequest
@@ -1113,7 +1113,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -1197,7 +1197,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -1244,7 +1244,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -1788,6 +1788,200 @@ components:
       description: Bronchoscopy (airway endoscopy) request (referral). Captures the requested procedure,
         the clinical indication and question, symptoms, imaging findings, bleeding / anticoagulation risk,
         procedural risk, and triage urgency.
+    BronchoscopyTestRequestCreate:
+      type: object
+      description: Writable fields to create or replace a BronchoscopyTestRequest (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinicianId:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - vetted
+          - scheduled
+          - rejected
+          - ''
+          description: 'Request lifecycle status: draft, submitted, vetted, scheduled, rejected.'
+        siteName:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+          - outpatient
+          - inpatient
+          - community
+          - emergency
+          - ''
+          description: 'Care setting: outpatient, inpatient, community, emergency.'
+        referralDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the referral was made.
+        requestedByDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date by which the procedure is requested to be performed.
+        procedure:
+          type: string
+          enum:
+          - flexible-bronchoscopy
+          - ebus
+          - rigid-bronchoscopy
+          - bronchoalveolar-lavage
+          - other
+          - ''
+          description: 'Requested procedure: flexible-bronchoscopy, ebus, rigid-bronchoscopy, bronchoalveolar-lavage,
+            other.'
+        primaryIndication:
+          type: string
+          enum:
+          - suspected-lung-cancer
+          - haemoptysis
+          - persistent-cough
+          - lung-mass-on-imaging
+          - mediastinal-lymphadenopathy
+          - infection-sampling
+          - foreign-body
+          - stridor
+          - other
+          - ''
+          description: Primary clinical indication, used for appropriateness scoring.
+        clinicalQuestion:
+          type: string
+          maxLength: 1000
+          description: Specific clinical question the procedure should answer (highest-value field).
+        relevantHistory:
+          type: string
+          maxLength: 1000
+          description: Relevant medical, surgical, and respiratory history.
+        symptomHaemoptysis:
+          type: boolean
+          description: Whether the patient reports coughing up blood (haemoptysis).
+        symptomCough:
+          type: boolean
+          description: Whether the patient reports a persistent cough.
+        symptomBreathlessness:
+          type: boolean
+          description: Whether the patient reports breathlessness (dyspnoea).
+        symptomWeightLoss:
+          type: boolean
+          description: Whether the patient reports unexplained weight loss.
+        imagingFindings:
+          type: string
+          maxLength: 1000
+          description: Summary of relevant imaging findings (chest x-ray, CT) supporting the request.
+        takingAnticoagulant:
+          type: boolean
+          description: Whether the patient is taking an anticoagulant (bleeding risk).
+        anticoagulantAgent:
+          type: string
+          maxLength: 255
+          description: Name of the anticoagulant agent, if any (e.g. warfarin, apixaban).
+        takingAntiplatelet:
+          type: boolean
+          description: Whether the patient is taking an antiplatelet agent (bleeding risk).
+        antiplateletAgent:
+          type: string
+          maxLength: 255
+          description: Name of the antiplatelet agent, if any (e.g. clopidogrel, aspirin).
+        plateletCount:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Platelet count (x10^9/L), affecting bleeding risk for biopsy.
+        oxygenDependent:
+          type: boolean
+          description: Whether the patient is oxygen-dependent (hypoxia / procedural risk).
+        asaGrade:
+          type: string
+          enum:
+          - I
+          - II
+          - III
+          - IV
+          - V
+          - ''
+          description: 'American Society of Anesthesiologists physical status grade: I, II, III, IV, V.'
+        sedation:
+          type: string
+          enum:
+          - conscious
+          - deep
+          - general
+          - ''
+          description: 'Planned sedation level: conscious, deep, general.'
+        haemodynamicallyUnstable:
+          type: boolean
+          description: Whether the patient is haemodynamically unstable.
+        screenComplete:
+          type: boolean
+          description: Every question behind the pre-procedure risk band was asked; unticked ones do not
+            apply.
+        urgency:
+          type: string
+          enum:
+          - routine
+          - urgent
+          - two-week-wait
+          - emergency
+          - ''
+          description: 'Requested triage urgency: routine, urgent, two-week-wait, emergency.'
+        supervisingConsultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requesterContact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.
+      required:
+      - patientId
+      - clinicianId
+      - status
+      - siteName
+      - setting
+      - procedure
+      - primaryIndication
+      - clinicalQuestion
+      - relevantHistory
+      - symptomHaemoptysis
+      - symptomCough
+      - symptomBreathlessness
+      - symptomWeightLoss
+      - imagingFindings
+      - takingAnticoagulant
+      - anticoagulantAgent
+      - takingAntiplatelet
+      - antiplateletAgent
+      - oxygenDependent
+      - asaGrade
+      - sedation
+      - haemodynamicallyUnstable
+      - screenComplete
+      - urgency
+      - supervisingConsultant
+      - requesterContact
+      - notes
     BronchoscopyTestRequestGrade:
       type: object
       properties:
@@ -1894,6 +2088,98 @@ components:
       - gradedAt
       description: 'Computed four-axis grading result: appropriateness (BTS 1-9), cancer-pathway urgency
         (NICE NG12 two-week-wait), request completeness, and pre-procedure bleeding / hypoxia risk.'
+    BronchoscopyTestRequestGradeCreate:
+      type: object
+      description: Writable fields to create or replace a BronchoscopyTestRequestGrade (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        bronchoscopyTestRequestId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent request (unique, 1:1).
+        appropriatenessScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Appropriateness score (1-9) from BTS bronchoscopy guidance and indication match.
+        appropriatenessBand:
+          type: string
+          enum:
+          - usually-appropriate
+          - may-be-appropriate
+          - usually-not-appropriate
+          - ''
+          description: 'Appropriateness band: usually-appropriate (7-9), may-be-appropriate (4-6), usually-not-appropriate
+            (1-3).'
+        triageTier:
+          type: string
+          enum:
+          - routine
+          - urgent
+          - two-week-wait
+          - emergency
+          - ''
+          description: 'Assigned cancer-pathway triage tier: routine, urgent, two-week-wait, emergency.'
+        targetTimeframe:
+          type: string
+          maxLength: 50
+          description: Target timeframe for the procedure implied by the triage tier.
+        twoWeekWaitEligible:
+          type: boolean
+          description: Whether the request meets NICE NG12 two-week-wait suspected-cancer criteria.
+        completenessPercent:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Request completeness as a percentage of mandatory fields (0-100).
+        riskBand:
+          type: string
+          enum:
+          - low
+          - moderate
+          - high
+          - ''
+          description: 'Pre-procedure risk band: low, moderate, high (anticoagulation, platelets, hypoxia,
+            ASA).'
+        anticoagulantAction:
+          type: string
+          maxLength: 500
+          description: Recommended anticoagulant / antiplatelet management action before the procedure.
+        recommendation:
+          type: string
+          enum:
+          - accept
+          - query-referrer
+          - redirect
+          - reject
+          - ''
+          description: 'Vetting recommendation: accept, query-referrer, redirect, reject.'
+        clinicianNotes:
+          type: string
+          description: Free-text vetting notes.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of vetting clinician electronic signature.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
+      required:
+      - bronchoscopyTestRequestId
+      - appropriatenessBand
+      - triageTier
+      - targetTimeframe
+      - twoWeekWaitEligible
+      - riskBand
+      - anticoagulantAction
+      - recommendation
+      - clinicianNotes
+      - gradedAt
     BronchoscopyTestRequestGradeFlag:
       type: object
       properties:
@@ -1957,6 +2243,178 @@ components:
       - suggestedAction
       description: Safety-critical flags that fire independently of the four axes, with priority and a
         suggested action for the bronchoscopy team.
+    BronchoscopyTestRequestGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a BronchoscopyTestRequestGradeFlag (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        bronchoscopyTestRequestGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-SUSPECTED-CANCER-2WW-001).
+        category:
+          type: string
+          enum:
+          - suspected-cancer-2ww
+          - massive-haemoptysis-emergency
+          - high-bleeding-risk-anticoag
+          - hypoxia
+          - asa-iv
+          - missing-indication
+          - missing-clinical-question
+          - other
+          - ''
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "expedite onto the two-week-wait lung cancer pathway").
+      required:
+      - bronchoscopyTestRequestGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    BronchoscopyTestRequestGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a BronchoscopyTestRequestGradeFlag (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        bronchoscopyTestRequestGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-SUSPECTED-CANCER-2WW-001).
+        category:
+          type: string
+          enum:
+          - suspected-cancer-2ww
+          - massive-haemoptysis-emergency
+          - high-bleeding-risk-anticoag
+          - hypoxia
+          - asa-iv
+          - missing-indication
+          - missing-clinical-question
+          - other
+          - ''
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "expedite onto the two-week-wait lung cancer pathway").
+    BronchoscopyTestRequestGradePatch:
+      type: object
+      description: Partial merge-patch fields for a BronchoscopyTestRequestGrade (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        bronchoscopyTestRequestId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent request (unique, 1:1).
+        appropriatenessScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Appropriateness score (1-9) from BTS bronchoscopy guidance and indication match.
+        appropriatenessBand:
+          type: string
+          enum:
+          - usually-appropriate
+          - may-be-appropriate
+          - usually-not-appropriate
+          - ''
+          description: 'Appropriateness band: usually-appropriate (7-9), may-be-appropriate (4-6), usually-not-appropriate
+            (1-3).'
+        triageTier:
+          type: string
+          enum:
+          - routine
+          - urgent
+          - two-week-wait
+          - emergency
+          - ''
+          description: 'Assigned cancer-pathway triage tier: routine, urgent, two-week-wait, emergency.'
+        targetTimeframe:
+          type: string
+          maxLength: 50
+          description: Target timeframe for the procedure implied by the triage tier.
+        twoWeekWaitEligible:
+          type: boolean
+          description: Whether the request meets NICE NG12 two-week-wait suspected-cancer criteria.
+        completenessPercent:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Request completeness as a percentage of mandatory fields (0-100).
+        riskBand:
+          type: string
+          enum:
+          - low
+          - moderate
+          - high
+          - ''
+          description: 'Pre-procedure risk band: low, moderate, high (anticoagulation, platelets, hypoxia,
+            ASA).'
+        anticoagulantAction:
+          type: string
+          maxLength: 500
+          description: Recommended anticoagulant / antiplatelet management action before the procedure.
+        recommendation:
+          type: string
+          enum:
+          - accept
+          - query-referrer
+          - redirect
+          - reject
+          - ''
+          description: 'Vetting recommendation: accept, query-referrer, redirect, reject.'
+        clinicianNotes:
+          type: string
+          description: Free-text vetting notes.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of vetting clinician electronic signature.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
     BronchoscopyTestRequestGradeRule:
       type: object
       properties:
@@ -2007,6 +2465,238 @@ components:
       - description
       description: Audit trail of every appropriateness / urgency / completeness / risk rule that fired
         for this request.
+    BronchoscopyTestRequestGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a BronchoscopyTestRequestGradeRule (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        bronchoscopyTestRequestGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 80
+          description: Stable rule identifier (e.g. R-APPROP-CANCER-01).
+        axis:
+          type: string
+          enum:
+          - appropriateness
+          - urgency
+          - completeness
+          - risk
+          - ''
+          description: 'Scoring axis the rule belongs to: appropriateness, urgency, completeness, risk.'
+        category:
+          type: string
+          maxLength: 50
+          description: Category or indication the rule relates to.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - bronchoscopyTestRequestGradeId
+      - ruleId
+      - axis
+      - category
+      - description
+    BronchoscopyTestRequestGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a BronchoscopyTestRequestGradeRule (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        bronchoscopyTestRequestGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 80
+          description: Stable rule identifier (e.g. R-APPROP-CANCER-01).
+        axis:
+          type: string
+          enum:
+          - appropriateness
+          - urgency
+          - completeness
+          - risk
+          - ''
+          description: 'Scoring axis the rule belongs to: appropriateness, urgency, completeness, risk.'
+        category:
+          type: string
+          maxLength: 50
+          description: Category or indication the rule relates to.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    BronchoscopyTestRequestPatch:
+      type: object
+      description: Partial merge-patch fields for a BronchoscopyTestRequest (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinicianId:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - vetted
+          - scheduled
+          - rejected
+          - ''
+          description: 'Request lifecycle status: draft, submitted, vetted, scheduled, rejected.'
+        siteName:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+          - outpatient
+          - inpatient
+          - community
+          - emergency
+          - ''
+          description: 'Care setting: outpatient, inpatient, community, emergency.'
+        referralDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the referral was made.
+        requestedByDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date by which the procedure is requested to be performed.
+        procedure:
+          type: string
+          enum:
+          - flexible-bronchoscopy
+          - ebus
+          - rigid-bronchoscopy
+          - bronchoalveolar-lavage
+          - other
+          - ''
+          description: 'Requested procedure: flexible-bronchoscopy, ebus, rigid-bronchoscopy, bronchoalveolar-lavage,
+            other.'
+        primaryIndication:
+          type: string
+          enum:
+          - suspected-lung-cancer
+          - haemoptysis
+          - persistent-cough
+          - lung-mass-on-imaging
+          - mediastinal-lymphadenopathy
+          - infection-sampling
+          - foreign-body
+          - stridor
+          - other
+          - ''
+          description: Primary clinical indication, used for appropriateness scoring.
+        clinicalQuestion:
+          type: string
+          maxLength: 1000
+          description: Specific clinical question the procedure should answer (highest-value field).
+        relevantHistory:
+          type: string
+          maxLength: 1000
+          description: Relevant medical, surgical, and respiratory history.
+        symptomHaemoptysis:
+          type: boolean
+          description: Whether the patient reports coughing up blood (haemoptysis).
+        symptomCough:
+          type: boolean
+          description: Whether the patient reports a persistent cough.
+        symptomBreathlessness:
+          type: boolean
+          description: Whether the patient reports breathlessness (dyspnoea).
+        symptomWeightLoss:
+          type: boolean
+          description: Whether the patient reports unexplained weight loss.
+        imagingFindings:
+          type: string
+          maxLength: 1000
+          description: Summary of relevant imaging findings (chest x-ray, CT) supporting the request.
+        takingAnticoagulant:
+          type: boolean
+          description: Whether the patient is taking an anticoagulant (bleeding risk).
+        anticoagulantAgent:
+          type: string
+          maxLength: 255
+          description: Name of the anticoagulant agent, if any (e.g. warfarin, apixaban).
+        takingAntiplatelet:
+          type: boolean
+          description: Whether the patient is taking an antiplatelet agent (bleeding risk).
+        antiplateletAgent:
+          type: string
+          maxLength: 255
+          description: Name of the antiplatelet agent, if any (e.g. clopidogrel, aspirin).
+        plateletCount:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Platelet count (x10^9/L), affecting bleeding risk for biopsy.
+        oxygenDependent:
+          type: boolean
+          description: Whether the patient is oxygen-dependent (hypoxia / procedural risk).
+        asaGrade:
+          type: string
+          enum:
+          - I
+          - II
+          - III
+          - IV
+          - V
+          - ''
+          description: 'American Society of Anesthesiologists physical status grade: I, II, III, IV, V.'
+        sedation:
+          type: string
+          enum:
+          - conscious
+          - deep
+          - general
+          - ''
+          description: 'Planned sedation level: conscious, deep, general.'
+        haemodynamicallyUnstable:
+          type: boolean
+          description: Whether the patient is haemodynamically unstable.
+        screenComplete:
+          type: boolean
+          description: Every question behind the pre-procedure risk band was asked; unticked ones do not
+            apply.
+        urgency:
+          type: string
+          enum:
+          - routine
+          - urgent
+          - two-week-wait
+          - emergency
+          - ''
+          description: 'Requested triage urgency: routine, urgent, two-week-wait, emergency.'
+        supervisingConsultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requesterContact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.
     Clinician:
       type: object
       properties:
@@ -2087,6 +2777,135 @@ components:
       - registrationBody
       - registrationNumber
       description: Requesting clinician (referrer) who completes the bronchoscopy request.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - respiratory-physician
+          - thoracic-surgeon
+          - gp
+          - oncologist
+          - other
+          - ''
+          description: 'Clinician role: respiratory-physician, thoracic-surgeon, gp, oncologist, other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - other
+          - ''
+          description: 'Clinician registration body: GMC, NMC, HCPC, other.'
+        registrationNumber:
+          type: string
+          description: Clinician registration number.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - respiratory-physician
+          - thoracic-surgeon
+          - gp
+          - oncologist
+          - other
+          - ''
+          description: 'Clinician role: respiratory-physician, thoracic-surgeon, gp, oncologist, other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - other
+          - ''
+          description: 'Clinician registration body: GMC, NMC, HCPC, other.'
+        registrationNumber:
+          type: string
+          description: Clinician registration number.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
     Patient:
       type: object
       properties:
@@ -2190,6 +3009,182 @@ components:
       - familyName
       - birthDate
       description: Patient
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        givenName:
+          type: string
+          maxLength: 255
+          description: Given name or names. Blank if not recorded, or if the person has only one name.
+        familyName:
+          type: string
+          maxLength: 255
+          description: Family name, or the whole name if the person has only one name.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        waistAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio
+            (WHR).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating waist-height ratio (WHR).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight as kg.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement.
+        waistHeightRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist-height ratio (WHR) measurement.
+        vo2Max:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: VO2 max measurement.
+      required:
+      - givenName
+      - familyName
+      - birthDate
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        givenName:
+          type: string
+          maxLength: 255
+          description: Given name or names. Blank if not recorded, or if the person has only one name.
+        familyName:
+          type: string
+          maxLength: 255
+          description: Family name, or the whole name if the person has only one name.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        waistAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio
+            (WHR).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating waist-height ratio (WHR).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight as kg.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement.
+        waistHeightRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist-height ratio (WHR) measurement.
+        vo2Max:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: VO2 max measurement.
     Problem:
       type: object
       description: RFC 9457 problem details

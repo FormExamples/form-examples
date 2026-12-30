@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MeetingOutcome"
+              $ref: "#/components/schemas/MeetingOutcomeCreate"
       responses:
         "200":
           description: The newly created MeetingOutcome
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MeetingOutcome"
+              $ref: "#/components/schemas/MeetingOutcomePatch"
       responses:
         "200":
           description: The updated MeetingOutcome
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MeetingOutcome"
+              $ref: "#/components/schemas/MeetingOutcomeCreate"
       responses:
         "200":
           description: The updated MeetingOutcome
@@ -363,3 +363,104 @@ components:
         - description
         - impact
       description: "The impact or change resulting from the meeting: goal reached, risk identified, alignment achieved, decision recorded. Distinct from meeting_output: outputs are things, outcomes are changes."
+    MeetingOutcomeCreate:
+      type: object
+      description: Writable fields to create or replace a MeetingOutcome (server-managed id, created_at, and updated_at omitted).
+      properties:
+        meeting_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent meeting.
+        position:
+          type: integer
+          format: int32
+          description: Zero-based ordinal of the outcome in the list.
+        title:
+          type: string
+          maxLength: 255
+          description: Short title summarising the outcome.
+        category:
+          type: string
+          enum:
+            - goal-reached
+            - risk-identified
+            - risk-mitigated
+            - alignment-achieved
+            - decision
+            - blocker-cleared
+            - blocker-raised
+            - commitment
+            - no-outcome
+            - other
+            - ""
+          description: "Outcome category: goal-reached, risk-identified, risk-mitigated, alignment-achieved, decision, blocker-cleared, blocker-raised, commitment, no-outcome, other."
+        description:
+          type: string
+          description: Free-text description of the outcome.
+        impact:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - strategic
+            - ""
+          description: "Subjective impact rating: low, medium, high, strategic."
+        related_action_item_id:
+          type: [string, 'null']
+          format: uuid
+          description: Optional foreign key to an action_item that captures the follow-up needed for this outcome.
+      required:
+        - meeting_id
+        - position
+        - title
+        - category
+        - description
+        - impact
+    MeetingOutcomePatch:
+      type: object
+      description: Partial merge-patch fields for a MeetingOutcome (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        meeting_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent meeting.
+        position:
+          type: integer
+          format: int32
+          description: Zero-based ordinal of the outcome in the list.
+        title:
+          type: string
+          maxLength: 255
+          description: Short title summarising the outcome.
+        category:
+          type: string
+          enum:
+            - goal-reached
+            - risk-identified
+            - risk-mitigated
+            - alignment-achieved
+            - decision
+            - blocker-cleared
+            - blocker-raised
+            - commitment
+            - no-outcome
+            - other
+            - ""
+          description: "Outcome category: goal-reached, risk-identified, risk-mitigated, alignment-achieved, decision, blocker-cleared, blocker-raised, commitment, no-outcome, other."
+        description:
+          type: string
+          description: Free-text description of the outcome.
+        impact:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - strategic
+            - ""
+          description: "Subjective impact rating: low, medium, high, strategic."
+        related_action_item_id:
+          type: [string, 'null']
+          format: uuid
+          description: Optional foreign key to an action_item that captures the follow-up needed for this outcome.

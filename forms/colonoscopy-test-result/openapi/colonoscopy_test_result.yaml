@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ColonoscopyTestResult"
+              $ref: "#/components/schemas/ColonoscopyTestResultCreate"
       responses:
         "200":
           description: The newly created ColonoscopyTestResult
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ColonoscopyTestResult"
+              $ref: "#/components/schemas/ColonoscopyTestResultPatch"
       responses:
         "200":
           description: The updated ColonoscopyTestResult
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ColonoscopyTestResult"
+              $ref: "#/components/schemas/ColonoscopyTestResultCreate"
       responses:
         "200":
           description: The updated ColonoscopyTestResult
@@ -472,3 +472,303 @@ components:
         - critical_result_communicated
         - reported_to
       description: Colonoscopy procedure result (report). Captures the performed procedure, extent reached, bowel-preparation quality and sedation, clinical history, the narrative and structured findings, polyp count and size, biopsy / polypectomy and any complication, the impression and structured-reporting label, recommended follow-up, and critical-result communication. This is the source-of-truth record that the four-axis interpretation grade is computed from.
+    ColonoscopyTestResultCreate:
+      type: object
+      description: Writable fields to create or replace a ColonoscopyTestResult (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the reporting clinician (endoscopist).
+        originating_request_reference:
+          type: string
+          maxLength: 255
+          description: Free-text reference linking this report back to the originating colonoscopy request (referral).
+        report_status:
+          type: string
+          enum:
+            - preliminary
+            - final
+            - amended
+            - cancelled
+            - ""
+          description: "Report lifecycle status: preliminary, final, amended, cancelled."
+        performed_date:
+          type: [string, 'null']
+          format: date
+          description: Date the colonoscopy procedure was performed.
+        reported_date:
+          type: [string, 'null']
+          format: date
+          description: Date the report was authored / signed.
+        procedure:
+          type: string
+          enum:
+            - colonoscopy
+            - flexible-sigmoidoscopy
+            - ct-colonography
+            - other
+            - ""
+          description: "Performed procedure: colonoscopy, flexible-sigmoidoscopy, ct-colonography, other."
+        extent_reached:
+          type: string
+          enum:
+            - caecum
+            - terminal-ileum
+            - hepatic-flexure
+            - splenic-flexure
+            - descending-colon
+            - rectum-sigmoid
+            - incomplete
+            - ""
+          description: "Most proximal extent reached: caecum, terminal-ileum, hepatic-flexure, splenic-flexure, descending-colon, rectum-sigmoid, incomplete. Caecal / terminal-ileal intubation is the completeness key performance indicator (BSG / JAG target rate 90%)."
+        bowel_preparation_quality:
+          type: string
+          enum:
+            - excellent
+            - good
+            - adequate
+            - poor
+            - ""
+          description: "Bowel-preparation quality (e.g. mapped from a Boston Bowel Preparation Scale assessment): excellent, good, adequate, poor."
+        sedation_used:
+          type: boolean
+          description: Whether sedation / analgesia was administered for the procedure.
+        clinical_history:
+          type: string
+          maxLength: 1000
+          description: Clinical history and the question the procedure was performed to answer.
+        polyps_found:
+          type: boolean
+          description: Whether one or more polyps were found.
+        mass_lesion:
+          type: boolean
+          description: Whether a mass lesion (suspicious for malignancy) was found.
+        diverticulosis:
+          type: boolean
+          description: Whether diverticulosis is present.
+        inflammation_ibd:
+          type: boolean
+          description: Whether mucosal inflammation suggestive of inflammatory bowel disease (IBD) is present.
+        angiodysplasia:
+          type: boolean
+          description: Whether angiodysplasia (vascular ectasia) is present.
+        bleeding_source_identified:
+          type: boolean
+          description: Whether a source of lower-GI bleeding was identified.
+        normal_examination:
+          type: boolean
+          description: Whether the examination was normal (no significant abnormality detected).
+        polyp_count:
+          type: [integer, 'null']
+          format: int32
+          description: Number of polyps detected, for surveillance interval determination.
+        largest_polyp_mm:
+          type: [number, 'null']
+          format: double
+          description: Largest polyp size in millimetres, for surveillance and categorisation (BSG / ACPGBI / PHE polyp surveillance).
+        biopsy_taken:
+          type: boolean
+          description: Whether one or more biopsies were taken for histopathology.
+        polypectomy_performed:
+          type: boolean
+          description: Whether a polypectomy was performed.
+        complication:
+          type: string
+          enum:
+            - none
+            - bleeding
+            - perforation
+            - other
+            - ""
+          description: "Procedural complication: none, bleeding, perforation, other."
+        findings_narrative:
+          type: string
+          maxLength: 2000
+          description: Narrative description of the procedure findings (the body of the report).
+        impression:
+          type: string
+          maxLength: 2000
+          description: Summary impression / conclusion answering the clinical question.
+        reporting_category:
+          type: string
+          maxLength: 50
+          description: Free-text structured-reporting category label (e.g. a BSG / ACPGBI / PHE polyp-surveillance risk band, a Paris morphology class, or a histology pending note).
+        recommended_follow_up:
+          type: string
+          maxLength: 1000
+          description: Recommended follow-up surveillance interval, repeat procedure, referral, or management.
+        critical_result_communicated:
+          type: boolean
+          description: Whether a critical or unexpected significant result was communicated directly to the referrer / responsible team.
+        reported_to:
+          type: string
+          maxLength: 500
+          description: Who the critical / urgent result was communicated to, with date and time if applicable.
+      required:
+        - patient_id
+        - clinician_id
+        - originating_request_reference
+        - report_status
+        - procedure
+        - extent_reached
+        - bowel_preparation_quality
+        - sedation_used
+        - clinical_history
+        - polyps_found
+        - mass_lesion
+        - diverticulosis
+        - inflammation_ibd
+        - angiodysplasia
+        - bleeding_source_identified
+        - normal_examination
+        - biopsy_taken
+        - polypectomy_performed
+        - complication
+        - findings_narrative
+        - impression
+        - reporting_category
+        - recommended_follow_up
+        - critical_result_communicated
+        - reported_to
+    ColonoscopyTestResultPatch:
+      type: object
+      description: Partial merge-patch fields for a ColonoscopyTestResult (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the reporting clinician (endoscopist).
+        originating_request_reference:
+          type: string
+          maxLength: 255
+          description: Free-text reference linking this report back to the originating colonoscopy request (referral).
+        report_status:
+          type: string
+          enum:
+            - preliminary
+            - final
+            - amended
+            - cancelled
+            - ""
+          description: "Report lifecycle status: preliminary, final, amended, cancelled."
+        performed_date:
+          type: [string, 'null']
+          format: date
+          description: Date the colonoscopy procedure was performed.
+        reported_date:
+          type: [string, 'null']
+          format: date
+          description: Date the report was authored / signed.
+        procedure:
+          type: string
+          enum:
+            - colonoscopy
+            - flexible-sigmoidoscopy
+            - ct-colonography
+            - other
+            - ""
+          description: "Performed procedure: colonoscopy, flexible-sigmoidoscopy, ct-colonography, other."
+        extent_reached:
+          type: string
+          enum:
+            - caecum
+            - terminal-ileum
+            - hepatic-flexure
+            - splenic-flexure
+            - descending-colon
+            - rectum-sigmoid
+            - incomplete
+            - ""
+          description: "Most proximal extent reached: caecum, terminal-ileum, hepatic-flexure, splenic-flexure, descending-colon, rectum-sigmoid, incomplete. Caecal / terminal-ileal intubation is the completeness key performance indicator (BSG / JAG target rate 90%)."
+        bowel_preparation_quality:
+          type: string
+          enum:
+            - excellent
+            - good
+            - adequate
+            - poor
+            - ""
+          description: "Bowel-preparation quality (e.g. mapped from a Boston Bowel Preparation Scale assessment): excellent, good, adequate, poor."
+        sedation_used:
+          type: boolean
+          description: Whether sedation / analgesia was administered for the procedure.
+        clinical_history:
+          type: string
+          maxLength: 1000
+          description: Clinical history and the question the procedure was performed to answer.
+        polyps_found:
+          type: boolean
+          description: Whether one or more polyps were found.
+        mass_lesion:
+          type: boolean
+          description: Whether a mass lesion (suspicious for malignancy) was found.
+        diverticulosis:
+          type: boolean
+          description: Whether diverticulosis is present.
+        inflammation_ibd:
+          type: boolean
+          description: Whether mucosal inflammation suggestive of inflammatory bowel disease (IBD) is present.
+        angiodysplasia:
+          type: boolean
+          description: Whether angiodysplasia (vascular ectasia) is present.
+        bleeding_source_identified:
+          type: boolean
+          description: Whether a source of lower-GI bleeding was identified.
+        normal_examination:
+          type: boolean
+          description: Whether the examination was normal (no significant abnormality detected).
+        polyp_count:
+          type: [integer, 'null']
+          format: int32
+          description: Number of polyps detected, for surveillance interval determination.
+        largest_polyp_mm:
+          type: [number, 'null']
+          format: double
+          description: Largest polyp size in millimetres, for surveillance and categorisation (BSG / ACPGBI / PHE polyp surveillance).
+        biopsy_taken:
+          type: boolean
+          description: Whether one or more biopsies were taken for histopathology.
+        polypectomy_performed:
+          type: boolean
+          description: Whether a polypectomy was performed.
+        complication:
+          type: string
+          enum:
+            - none
+            - bleeding
+            - perforation
+            - other
+            - ""
+          description: "Procedural complication: none, bleeding, perforation, other."
+        findings_narrative:
+          type: string
+          maxLength: 2000
+          description: Narrative description of the procedure findings (the body of the report).
+        impression:
+          type: string
+          maxLength: 2000
+          description: Summary impression / conclusion answering the clinical question.
+        reporting_category:
+          type: string
+          maxLength: 50
+          description: Free-text structured-reporting category label (e.g. a BSG / ACPGBI / PHE polyp-surveillance risk band, a Paris morphology class, or a histology pending note).
+        recommended_follow_up:
+          type: string
+          maxLength: 1000
+          description: Recommended follow-up surveillance interval, repeat procedure, referral, or management.
+        critical_result_communicated:
+          type: boolean
+          description: Whether a critical or unexpected significant result was communicated directly to the referrer / responsible team.
+        reported_to:
+          type: string
+          maxLength: 500
+          description: Who the critical / urgent result was communicated to, with date and time if applicable.

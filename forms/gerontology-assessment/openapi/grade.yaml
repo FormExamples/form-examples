@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradeCreate"
       responses:
         "200":
           description: The newly created Grade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradePatch"
       responses:
         "200":
           description: The updated Grade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradeCreate"
       responses:
         "200":
           description: The updated Grade
@@ -363,3 +363,107 @@ components:
         - cfs_category
         - graded_at
       description: Computed Clinical Frailty Scale result. CFS 1 = Very fit, 4 = Vulnerable, 7 = Severely frail, 9 = Terminally ill. One-to-one child of assessment.
+    GradeCreate:
+      type: object
+      description: Writable fields to create or replace a Grade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        cfs_score:
+          type: [integer, 'null']
+          format: int32
+          description: Clinical Frailty Scale score (1-9). Null while an answer it needs is missing.
+        cfs_category:
+          type: string
+          enum:
+            - very-fit
+            - fit
+            - managing-well
+            - living-with-very-mild-frailty
+            - living-with-mild-frailty
+            - living-with-moderate-frailty
+            - living-with-severe-frailty
+            - living-with-very-severe-frailty
+            - terminally-ill
+            - ""
+          description: "CFS category, as named in version 2.0 of the scale: very-fit, fit, managing-well, living-with-very-mild-frailty, living-with-mild-frailty, living-with-moderate-frailty, living-with-severe-frailty, living-with-very-severe-frailty, terminally-ill, or empty string."
+        functional_domain_score:
+          type: [integer, 'null']
+          format: int32
+          description: Sub-score for the functional assessment domain, NULL if not yet scored.
+        cognitive_domain_score:
+          type: [integer, 'null']
+          format: int32
+          description: Sub-score for the cognitive screening domain, NULL if not yet scored.
+        mobility_domain_score:
+          type: [integer, 'null']
+          format: int32
+          description: Sub-score for the mobility and falls domain, NULL if not yet scored.
+        nutrition_domain_score:
+          type: [integer, 'null']
+          format: int32
+          description: Sub-score for the nutrition domain, NULL if not yet scored.
+        polypharmacy_domain_score:
+          type: [integer, 'null']
+          format: int32
+          description: Sub-score for the polypharmacy review domain, NULL if not yet scored.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the grading was computed.
+      required:
+        - assessment_id
+        - cfs_category
+        - graded_at
+    GradePatch:
+      type: object
+      description: Partial merge-patch fields for a Grade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        cfs_score:
+          type: [integer, 'null']
+          format: int32
+          description: Clinical Frailty Scale score (1-9). Null while an answer it needs is missing.
+        cfs_category:
+          type: string
+          enum:
+            - very-fit
+            - fit
+            - managing-well
+            - living-with-very-mild-frailty
+            - living-with-mild-frailty
+            - living-with-moderate-frailty
+            - living-with-severe-frailty
+            - living-with-very-severe-frailty
+            - terminally-ill
+            - ""
+          description: "CFS category, as named in version 2.0 of the scale: very-fit, fit, managing-well, living-with-very-mild-frailty, living-with-mild-frailty, living-with-moderate-frailty, living-with-severe-frailty, living-with-very-severe-frailty, terminally-ill, or empty string."
+        functional_domain_score:
+          type: [integer, 'null']
+          format: int32
+          description: Sub-score for the functional assessment domain, NULL if not yet scored.
+        cognitive_domain_score:
+          type: [integer, 'null']
+          format: int32
+          description: Sub-score for the cognitive screening domain, NULL if not yet scored.
+        mobility_domain_score:
+          type: [integer, 'null']
+          format: int32
+          description: Sub-score for the mobility and falls domain, NULL if not yet scored.
+        nutrition_domain_score:
+          type: [integer, 'null']
+          format: int32
+          description: Sub-score for the nutrition domain, NULL if not yet scored.
+        polypharmacy_domain_score:
+          type: [integer, 'null']
+          format: int32
+          description: Sub-score for the polypharmacy review domain, NULL if not yet scored.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the grading was computed.

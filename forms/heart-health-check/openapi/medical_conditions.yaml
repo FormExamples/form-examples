@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicalConditions"
+              $ref: "#/components/schemas/MedicalConditionsCreate"
       responses:
         "200":
           description: The newly created MedicalConditions
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicalConditions"
+              $ref: "#/components/schemas/MedicalConditionsPatch"
       responses:
         "200":
           description: The updated MedicalConditions
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicalConditions"
+              $ref: "#/components/schemas/MedicalConditionsCreate"
       responses:
         "200":
           description: The updated MedicalConditions
@@ -392,3 +392,158 @@ components:
         - on_atypical_antipsychotic
         - on_corticosteroids
       description: Pre-existing medical conditions and medications relevant to cardiovascular risk.
+    MedicalConditionsCreate:
+      type: object
+      description: Writable fields to create or replace a MedicalConditions (server-managed id, created_at, and updated_at omitted).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        has_diabetes:
+          type: string
+          enum:
+            - "no"
+            - type1
+            - type2
+            - ""
+          description: "Diabetes status: no, type1, type2, or empty string."
+        has_atrial_fibrillation:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether patient has atrial fibrillation.
+        has_rheumatoid_arthritis:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Has rheumatoid arthritis. One of: yes, no."
+        has_chronic_kidney_disease:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether patient has CKD stage 3+.
+        has_migraine:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Has migraine. One of: yes, no."
+        has_severe_mental_illness:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Has severe mental illness. One of: yes, no."
+        has_erectile_dysfunction:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether patient has erectile dysfunction (male only).
+        on_atypical_antipsychotic:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether patient is on atypical antipsychotic medication.
+        on_corticosteroids:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether patient is on regular corticosteroids.
+      required:
+        - assessment_id
+        - has_diabetes
+        - has_atrial_fibrillation
+        - has_rheumatoid_arthritis
+        - has_chronic_kidney_disease
+        - has_migraine
+        - has_severe_mental_illness
+        - has_erectile_dysfunction
+        - on_atypical_antipsychotic
+        - on_corticosteroids
+    MedicalConditionsPatch:
+      type: object
+      description: Partial merge-patch fields for a MedicalConditions (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        has_diabetes:
+          type: string
+          enum:
+            - "no"
+            - type1
+            - type2
+            - ""
+          description: "Diabetes status: no, type1, type2, or empty string."
+        has_atrial_fibrillation:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether patient has atrial fibrillation.
+        has_rheumatoid_arthritis:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Has rheumatoid arthritis. One of: yes, no."
+        has_chronic_kidney_disease:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether patient has CKD stage 3+.
+        has_migraine:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Has migraine. One of: yes, no."
+        has_severe_mental_illness:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Has severe mental illness. One of: yes, no."
+        has_erectile_dysfunction:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether patient has erectile dysfunction (male only).
+        on_atypical_antipsychotic:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether patient is on atypical antipsychotic medication.
+        on_corticosteroids:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether patient is on regular corticosteroids.

@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CasualtyCardPrimarySurvey"
+              $ref: "#/components/schemas/CasualtyCardPrimarySurveyCreate"
       responses:
         "200":
           description: The newly created CasualtyCardPrimarySurvey
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CasualtyCardPrimarySurvey"
+              $ref: "#/components/schemas/CasualtyCardPrimarySurveyPatch"
       responses:
         "200":
           description: The updated CasualtyCardPrimarySurvey
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CasualtyCardPrimarySurvey"
+              $ref: "#/components/schemas/CasualtyCardPrimarySurveyCreate"
       responses:
         "200":
           description: The updated CasualtyCardPrimarySurvey
@@ -426,3 +426,216 @@ components:
         - injuries_identified
         - log_roll_findings
       description: 1:1 with casualty_card. ABCDE primary survey assessment with GCS scoring.
+    CasualtyCardPrimarySurveyCreate:
+      type: object
+      description: Writable fields to create or replace a CasualtyCardPrimarySurvey (server-managed id, created_at, and updated_at omitted).
+      properties:
+        casualty_card_id:
+          type: string
+          format: uuid
+          description: FK to casualty_card (UNIQUE = 1:1 relationship).
+        airway_status:
+          type: string
+          enum:
+            - patent
+            - compromised
+            - obstructed
+            - ""
+          description: "Airway status: patent, compromised, obstructed, or empty string if unanswered."
+        airway_adjuncts:
+          type: string
+          description: Airway adjuncts in use (e.g. oropharyngeal, nasopharyngeal, LMA, ETT).
+        c_spine_immobilised:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether cervical spine immobilisation is in place: yes, no, or empty string if unanswered."
+        breathing_effort:
+          type: string
+          enum:
+            - normal
+            - laboured
+            - shallow
+            - absent
+            - ""
+          description: "Breathing effort: normal, laboured, shallow, absent, or empty string if unanswered."
+        chest_movement:
+          type: string
+          description: Description of chest wall movement (e.g. equal bilateral, asymmetric).
+        breath_sounds:
+          type: string
+          description: Auscultation findings (e.g. clear bilateral, wheeze, crackles, absent).
+        trachea_position:
+          type: string
+          description: Trachea position (e.g. central, deviated left, deviated right).
+        pulse_character:
+          type: string
+          description: Pulse character (e.g. regular, irregular, bounding, thready, absent).
+        skin_colour:
+          type: string
+          description: Skin colour (e.g. normal, pale, cyanosed, flushed, mottled).
+        skin_temperature:
+          type: string
+          description: Skin temperature on palpation (e.g. warm, cool, cold, clammy).
+        capillary_refill:
+          type: string
+          description: Capillary refill time assessment.
+        haemorrhage:
+          type: string
+          description: Description of any active haemorrhage and control measures.
+        iv_access:
+          type: string
+          description: IV access details (e.g. 18G left ACF, none).
+        gcs_eye:
+          type: [integer, 'null']
+          format: int32
+          description: Glasgow Coma Scale eye opening component (1-4). NULL if not assessed.
+        gcs_verbal:
+          type: [integer, 'null']
+          format: int32
+          description: Glasgow Coma Scale verbal response component (1-5). NULL if not assessed.
+        gcs_motor:
+          type: [integer, 'null']
+          format: int32
+          description: Glasgow Coma Scale motor response component (1-6). NULL if not assessed.
+        gcs_total:
+          type: [integer, 'null']
+          format: int32
+          description: Glasgow Coma Scale total (3-15), auto-calculated from eye + verbal + motor. NULL if components not complete.
+        pupils:
+          type: string
+          description: Pupil assessment findings.
+        blood_glucose_disability:
+          type: string
+          description: Blood glucose level recorded during disability assessment.
+        limb_movements:
+          type: string
+          description: Limb movement assessment (e.g. all limbs moving spontaneously).
+        skin_examination:
+          type: string
+          description: Skin examination findings on exposure (e.g. rashes, wounds, bruising).
+        injuries_identified:
+          type: string
+          description: Injuries identified on full exposure examination.
+        log_roll_findings:
+          type: string
+          description: Findings from log roll examination (e.g. spinal tenderness, sacral oedema).
+      required:
+        - casualty_card_id
+        - airway_status
+        - airway_adjuncts
+        - c_spine_immobilised
+        - breathing_effort
+        - chest_movement
+        - breath_sounds
+        - trachea_position
+        - pulse_character
+        - skin_colour
+        - skin_temperature
+        - capillary_refill
+        - haemorrhage
+        - iv_access
+        - pupils
+        - blood_glucose_disability
+        - limb_movements
+        - skin_examination
+        - injuries_identified
+        - log_roll_findings
+    CasualtyCardPrimarySurveyPatch:
+      type: object
+      description: Partial merge-patch fields for a CasualtyCardPrimarySurvey (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        casualty_card_id:
+          type: string
+          format: uuid
+          description: FK to casualty_card (UNIQUE = 1:1 relationship).
+        airway_status:
+          type: string
+          enum:
+            - patent
+            - compromised
+            - obstructed
+            - ""
+          description: "Airway status: patent, compromised, obstructed, or empty string if unanswered."
+        airway_adjuncts:
+          type: string
+          description: Airway adjuncts in use (e.g. oropharyngeal, nasopharyngeal, LMA, ETT).
+        c_spine_immobilised:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether cervical spine immobilisation is in place: yes, no, or empty string if unanswered."
+        breathing_effort:
+          type: string
+          enum:
+            - normal
+            - laboured
+            - shallow
+            - absent
+            - ""
+          description: "Breathing effort: normal, laboured, shallow, absent, or empty string if unanswered."
+        chest_movement:
+          type: string
+          description: Description of chest wall movement (e.g. equal bilateral, asymmetric).
+        breath_sounds:
+          type: string
+          description: Auscultation findings (e.g. clear bilateral, wheeze, crackles, absent).
+        trachea_position:
+          type: string
+          description: Trachea position (e.g. central, deviated left, deviated right).
+        pulse_character:
+          type: string
+          description: Pulse character (e.g. regular, irregular, bounding, thready, absent).
+        skin_colour:
+          type: string
+          description: Skin colour (e.g. normal, pale, cyanosed, flushed, mottled).
+        skin_temperature:
+          type: string
+          description: Skin temperature on palpation (e.g. warm, cool, cold, clammy).
+        capillary_refill:
+          type: string
+          description: Capillary refill time assessment.
+        haemorrhage:
+          type: string
+          description: Description of any active haemorrhage and control measures.
+        iv_access:
+          type: string
+          description: IV access details (e.g. 18G left ACF, none).
+        gcs_eye:
+          type: [integer, 'null']
+          format: int32
+          description: Glasgow Coma Scale eye opening component (1-4). NULL if not assessed.
+        gcs_verbal:
+          type: [integer, 'null']
+          format: int32
+          description: Glasgow Coma Scale verbal response component (1-5). NULL if not assessed.
+        gcs_motor:
+          type: [integer, 'null']
+          format: int32
+          description: Glasgow Coma Scale motor response component (1-6). NULL if not assessed.
+        gcs_total:
+          type: [integer, 'null']
+          format: int32
+          description: Glasgow Coma Scale total (3-15), auto-calculated from eye + verbal + motor. NULL if components not complete.
+        pupils:
+          type: string
+          description: Pupil assessment findings.
+        blood_glucose_disability:
+          type: string
+          description: Blood glucose level recorded during disability assessment.
+        limb_movements:
+          type: string
+          description: Limb movement assessment (e.g. all limbs moving spontaneously).
+        skin_examination:
+          type: string
+          description: Skin examination findings on exposure (e.g. rashes, wounds, bruising).
+        injuries_identified:
+          type: string
+          description: Injuries identified on full exposure examination.
+        log_roll_findings:
+          type: string
+          description: Findings from log roll examination (e.g. spinal tenderness, sacral oedema).

@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ParklandFormulaForBurnsGradeRule"
+              $ref: "#/components/schemas/ParklandFormulaForBurnsGradeRuleCreate"
       responses:
         "200":
           description: The newly created ParklandFormulaForBurnsGradeRule
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ParklandFormulaForBurnsGradeRule"
+              $ref: "#/components/schemas/ParklandFormulaForBurnsGradeRulePatch"
       responses:
         "200":
           description: The updated ParklandFormulaForBurnsGradeRule
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ParklandFormulaForBurnsGradeRule"
+              $ref: "#/components/schemas/ParklandFormulaForBurnsGradeRuleCreate"
       responses:
         "200":
           description: The updated ParklandFormulaForBurnsGradeRule
@@ -344,3 +344,67 @@ components:
         - category
         - description
       description: "Audit trail of every rule that fired during the Parkland-formula computation: instrument, category, and description."
+    ParklandFormulaForBurnsGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a ParklandFormulaForBurnsGradeRule (server-managed id, created_at, and updated_at omitted).
+      properties:
+        parkland_formula_for_burns_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-VOLUME-PARKLAND-01).
+        instrument:
+          type: string
+          enum:
+            - volume
+            - phase-split
+            - rate
+            - urine-output
+            - composite
+          description: "Instrument the rule belongs to: volume, phase-split, rate, urine-output, or composite."
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. base-formula, time-offset, overdue, missing-input).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+        - parkland_formula_for_burns_grade_id
+        - rule_id
+        - instrument
+        - category
+        - description
+    ParklandFormulaForBurnsGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a ParklandFormulaForBurnsGradeRule (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        parkland_formula_for_burns_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-VOLUME-PARKLAND-01).
+        instrument:
+          type: string
+          enum:
+            - volume
+            - phase-split
+            - rate
+            - urine-output
+            - composite
+          description: "Instrument the rule belongs to: volume, phase-split, rate, urine-output, or composite."
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. base-formula, time-offset, overdue, missing-input).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.

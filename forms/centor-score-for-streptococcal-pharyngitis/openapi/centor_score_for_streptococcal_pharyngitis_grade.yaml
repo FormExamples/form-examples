@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CentorScoreForStreptococcalPharyngitisGrade"
+              $ref: "#/components/schemas/CentorScoreForStreptococcalPharyngitisGradeCreate"
       responses:
         "200":
           description: The newly created CentorScoreForStreptococcalPharyngitisGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CentorScoreForStreptococcalPharyngitisGrade"
+              $ref: "#/components/schemas/CentorScoreForStreptococcalPharyngitisGradePatch"
       responses:
         "200":
           description: The updated CentorScoreForStreptococcalPharyngitisGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CentorScoreForStreptococcalPharyngitisGrade"
+              $ref: "#/components/schemas/CentorScoreForStreptococcalPharyngitisGradeCreate"
       responses:
         "200":
           description: The updated CentorScoreForStreptococcalPharyngitisGrade
@@ -349,3 +349,78 @@ components:
         - management
         - graded_at
       description: "Computed Centor / McIsaac grading result: raw Centor total (0-4), age modifier (-1..+1), modified McIsaac score (-1..5), derived risk band, and management guidance."
+    CentorScoreForStreptococcalPharyngitisGradeCreate:
+      type: object
+      description: Writable fields to create or replace a CentorScoreForStreptococcalPharyngitisGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        centor_score_for_streptococcal_pharyngitis_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        centor_score:
+          type: [integer, 'null']
+          format: int32
+          description: Raw Centor total across the four criteria (0-4 when complete).
+        age_modifier:
+          type: [integer, 'null']
+          format: int32
+          description: "McIsaac age modifier: +1 for ages 3-14, 0 for ages 15-44, -1 for ages 45+."
+        mcisaac_score:
+          type: [integer, 'null']
+          format: int32
+          description: "Modified McIsaac score: Centor total plus age modifier (-1..5)."
+        risk_band:
+          type: string
+          enum:
+            - low
+            - moderate
+            - high
+            - ""
+          description: "Derived risk band from the McIsaac score: low (<=1), moderate (2-3), or high (4-5)."
+        management:
+          type: string
+          description: Free-text testing / antibiotic management guidance for the derived band.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+      required:
+        - centor_score_for_streptococcal_pharyngitis_id
+        - risk_band
+        - management
+        - graded_at
+    CentorScoreForStreptococcalPharyngitisGradePatch:
+      type: object
+      description: Partial merge-patch fields for a CentorScoreForStreptococcalPharyngitisGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        centor_score_for_streptococcal_pharyngitis_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        centor_score:
+          type: [integer, 'null']
+          format: int32
+          description: Raw Centor total across the four criteria (0-4 when complete).
+        age_modifier:
+          type: [integer, 'null']
+          format: int32
+          description: "McIsaac age modifier: +1 for ages 3-14, 0 for ages 15-44, -1 for ages 45+."
+        mcisaac_score:
+          type: [integer, 'null']
+          format: int32
+          description: "Modified McIsaac score: Centor total plus age modifier (-1..5)."
+        risk_band:
+          type: string
+          enum:
+            - low
+            - moderate
+            - high
+            - ""
+          description: "Derived risk band from the McIsaac score: low (<=1), moderate (2-3), or high (4-5)."
+        management:
+          type: string
+          description: Free-text testing / antibiotic management guidance for the derived band.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.

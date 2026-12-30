@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentStrengthTestItem"
+              $ref: "#/components/schemas/AssessmentStrengthTestItemCreate"
       responses:
         "200":
           description: The newly created AssessmentStrengthTestItem
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentStrengthTestItem"
+              $ref: "#/components/schemas/AssessmentStrengthTestItemPatch"
       responses:
         "200":
           description: The updated AssessmentStrengthTestItem
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentStrengthTestItem"
+              $ref: "#/components/schemas/AssessmentStrengthTestItemCreate"
       responses:
         "200":
           description: The updated AssessmentStrengthTestItem
@@ -346,3 +346,71 @@ components:
         - pain_on_testing
         - sort_order
       description: Individual manual muscle testing result using MRC scale (0-5).
+    AssessmentStrengthTestItemCreate:
+      type: object
+      description: Writable fields to create or replace a AssessmentStrengthTestItem (server-managed id, created_at, and updated_at omitted).
+      properties:
+        strength_testing_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment_strength_testing table.
+        muscle_group:
+          type: string
+          maxLength: 100
+          description: Muscle group tested (e.g. deltoid, biceps, quadriceps).
+        movement:
+          type: string
+          maxLength: 100
+          description: Movement tested (e.g. shoulder abduction, elbow flexion).
+        mrc_grade:
+          type: [integer, 'null']
+          format: int32
+          description: "MRC muscle strength grade: 0 = no contraction, 1 = flicker, 2 = movement with gravity eliminated, 3 = movement against gravity, 4 = movement against resistance, 5 = normal."
+        pain_on_testing:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether pain occurred during strength testing: yes, no, or empty."
+        sort_order:
+          type: integer
+          format: int32
+          description: Display order of the item within the list.
+      required:
+        - strength_testing_id
+        - muscle_group
+        - movement
+        - pain_on_testing
+        - sort_order
+    AssessmentStrengthTestItemPatch:
+      type: object
+      description: Partial merge-patch fields for a AssessmentStrengthTestItem (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        strength_testing_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment_strength_testing table.
+        muscle_group:
+          type: string
+          maxLength: 100
+          description: Muscle group tested (e.g. deltoid, biceps, quadriceps).
+        movement:
+          type: string
+          maxLength: 100
+          description: Movement tested (e.g. shoulder abduction, elbow flexion).
+        mrc_grade:
+          type: [integer, 'null']
+          format: int32
+          description: "MRC muscle strength grade: 0 = no contraction, 1 = flicker, 2 = movement with gravity eliminated, 3 = movement against gravity, 4 = movement against resistance, 5 = normal."
+        pain_on_testing:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether pain occurred during strength testing: yes, no, or empty."
+        sort_order:
+          type: integer
+          format: int32
+          description: Display order of the item within the list.

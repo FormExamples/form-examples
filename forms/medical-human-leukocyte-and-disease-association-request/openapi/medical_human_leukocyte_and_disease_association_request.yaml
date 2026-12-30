@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicalHumanLeukocyteAndDiseaseAssociationRequest"
+              $ref: "#/components/schemas/MedicalHumanLeukocyteAndDiseaseAssociationRequestCreate"
       responses:
         "200":
           description: The newly created MedicalHumanLeukocyteAndDiseaseAssociationRequest
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicalHumanLeukocyteAndDiseaseAssociationRequest"
+              $ref: "#/components/schemas/MedicalHumanLeukocyteAndDiseaseAssociationRequestPatch"
       responses:
         "200":
           description: The updated MedicalHumanLeukocyteAndDiseaseAssociationRequest
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicalHumanLeukocyteAndDiseaseAssociationRequest"
+              $ref: "#/components/schemas/MedicalHumanLeukocyteAndDiseaseAssociationRequestCreate"
       responses:
         "200":
           description: The updated MedicalHumanLeukocyteAndDiseaseAssociationRequest
@@ -458,3 +458,279 @@ components:
         - laboratory_sample_number
         - laboratory_identifiers_checked_by
       description: "HLA and disease association request: the HLA types requested, the clinical details (indication), report destination, high-risk sample status, requester and sample-collection details, and laboratory-use fields. Requested tests are in the child table."
+    MedicalHumanLeukocyteAndDiseaseAssociationRequestCreate:
+      type: object
+      description: Writable fields to create or replace a MedicalHumanLeukocyteAndDiseaseAssociationRequest (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting consultant or general practitioner.
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - received
+            - vetted
+            - rejected
+            - ""
+          description: "Request lifecycle status: draft, submitted, received, vetted, rejected."
+        request_date:
+          type: [string, 'null']
+          format: date
+          description: Date the request was made.
+        referrer_department:
+          type: string
+          maxLength: 255
+          description: Department or practice of the requesting clinician.
+        referrer_organization:
+          type: string
+          maxLength: 255
+          description: Hospital or organization of the requesting clinician.
+        copy_of_report_to:
+          type: string
+          maxLength: 255
+          description: Name or address for a copy of the report, if any.
+        report_email:
+          type: [string, 'null']
+          description: "Preferred email address for the report. Health data: use an authorized secure address only."
+        clinical_details:
+          type: string
+          maxLength: 1000
+          description: Clinical details and suspected condition (the indication); the main input to the appropriateness axis.
+        indication_category:
+          type: string
+          enum:
+            - suspected-disease
+            - pre-treatment-drug-hypersensitivity
+            - treatment-response
+            - family-screening
+            - exclusion-of-disease
+            - other
+            - ""
+          description: "Structured indication category (added; the source form has only a free-text box): suspected-disease, pre-treatment-drug-hypersensitivity, treatment-response, family-screening, exclusion-of-disease, other."
+        ethnicity:
+          type: string
+          maxLength: 100
+          description: Self-described ethnicity; allele frequencies differ by population.
+        previous_hla_typing_known:
+          type: boolean
+          description: Whether the patient has been HLA typed before (a result is lifelong, so repeat testing is usually unnecessary).
+        planned_drug:
+          type: string
+          maxLength: 100
+          description: Drug whose prescribing depends on the result (for example abacavir or an anti-TNF agent), if any.
+        urgent_testing:
+          type: boolean
+          description: Whether the sample requires urgent testing.
+        urgent_testing_reason:
+          type: string
+          maxLength: 500
+          description: Reason urgent testing is needed.
+        high_risk_sample:
+          type: boolean
+          description: Whether the sample is high risk (for example infectious) and has been labelled and packaged accordingly.
+        high_risk_description:
+          type: string
+          maxLength: 255
+          description: Nature of the risk, if any.
+        requested_by_signed_at:
+          type: [string, 'null']
+          format: date-time
+          description: When the requester signed the request.
+        consent_and_identity_confirmed:
+          type: boolean
+          description: Requester confirms informed consent was obtained (including for genetic testing) and identity verified.
+        sample_collector_name:
+          type: string
+          maxLength: 255
+          description: Name of the person who collected the sample.
+        sample_collected_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time the sample was collected.
+        identifiers_on_sample_count:
+          type: [integer, 'null']
+          format: int32
+          description: Number of patient identifiers on the sample label (minimum 3 required).
+        identifiers_on_form_count:
+          type: [integer, 'null']
+          format: int32
+          description: Number of patient identifiers on the request form (minimum 3 required).
+        sample_and_form_details_match:
+          type: boolean
+          description: Whether the details on the sample and the form match.
+        sample_volume_ml:
+          type: [integer, 'null']
+          format: int32
+          description: Volume of EDTA blood sent in mL (5-10 mL expected).
+        samples_other_description:
+          type: string
+          maxLength: 255
+          description: Other sample types sent, if any.
+        laboratory_sample_number:
+          type: string
+          maxLength: 100
+          description: "Laboratory use: sample number."
+        laboratory_sample_received_at:
+          type: [string, 'null']
+          format: date-time
+          description: "Laboratory use: date and time the sample was received."
+        laboratory_identifiers_checked_by:
+          type: string
+          maxLength: 255
+          description: "Laboratory use: name of the person who checked the sample identifiers."
+      required:
+        - patient_id
+        - clinician_id
+        - status
+        - referrer_department
+        - referrer_organization
+        - copy_of_report_to
+        - clinical_details
+        - indication_category
+        - ethnicity
+        - previous_hla_typing_known
+        - planned_drug
+        - urgent_testing
+        - urgent_testing_reason
+        - high_risk_sample
+        - high_risk_description
+        - consent_and_identity_confirmed
+        - sample_collector_name
+        - sample_and_form_details_match
+        - samples_other_description
+        - laboratory_sample_number
+        - laboratory_identifiers_checked_by
+    MedicalHumanLeukocyteAndDiseaseAssociationRequestPatch:
+      type: object
+      description: Partial merge-patch fields for a MedicalHumanLeukocyteAndDiseaseAssociationRequest (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting consultant or general practitioner.
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - received
+            - vetted
+            - rejected
+            - ""
+          description: "Request lifecycle status: draft, submitted, received, vetted, rejected."
+        request_date:
+          type: [string, 'null']
+          format: date
+          description: Date the request was made.
+        referrer_department:
+          type: string
+          maxLength: 255
+          description: Department or practice of the requesting clinician.
+        referrer_organization:
+          type: string
+          maxLength: 255
+          description: Hospital or organization of the requesting clinician.
+        copy_of_report_to:
+          type: string
+          maxLength: 255
+          description: Name or address for a copy of the report, if any.
+        report_email:
+          type: [string, 'null']
+          description: "Preferred email address for the report. Health data: use an authorized secure address only."
+        clinical_details:
+          type: string
+          maxLength: 1000
+          description: Clinical details and suspected condition (the indication); the main input to the appropriateness axis.
+        indication_category:
+          type: string
+          enum:
+            - suspected-disease
+            - pre-treatment-drug-hypersensitivity
+            - treatment-response
+            - family-screening
+            - exclusion-of-disease
+            - other
+            - ""
+          description: "Structured indication category (added; the source form has only a free-text box): suspected-disease, pre-treatment-drug-hypersensitivity, treatment-response, family-screening, exclusion-of-disease, other."
+        ethnicity:
+          type: string
+          maxLength: 100
+          description: Self-described ethnicity; allele frequencies differ by population.
+        previous_hla_typing_known:
+          type: boolean
+          description: Whether the patient has been HLA typed before (a result is lifelong, so repeat testing is usually unnecessary).
+        planned_drug:
+          type: string
+          maxLength: 100
+          description: Drug whose prescribing depends on the result (for example abacavir or an anti-TNF agent), if any.
+        urgent_testing:
+          type: boolean
+          description: Whether the sample requires urgent testing.
+        urgent_testing_reason:
+          type: string
+          maxLength: 500
+          description: Reason urgent testing is needed.
+        high_risk_sample:
+          type: boolean
+          description: Whether the sample is high risk (for example infectious) and has been labelled and packaged accordingly.
+        high_risk_description:
+          type: string
+          maxLength: 255
+          description: Nature of the risk, if any.
+        requested_by_signed_at:
+          type: [string, 'null']
+          format: date-time
+          description: When the requester signed the request.
+        consent_and_identity_confirmed:
+          type: boolean
+          description: Requester confirms informed consent was obtained (including for genetic testing) and identity verified.
+        sample_collector_name:
+          type: string
+          maxLength: 255
+          description: Name of the person who collected the sample.
+        sample_collected_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time the sample was collected.
+        identifiers_on_sample_count:
+          type: [integer, 'null']
+          format: int32
+          description: Number of patient identifiers on the sample label (minimum 3 required).
+        identifiers_on_form_count:
+          type: [integer, 'null']
+          format: int32
+          description: Number of patient identifiers on the request form (minimum 3 required).
+        sample_and_form_details_match:
+          type: boolean
+          description: Whether the details on the sample and the form match.
+        sample_volume_ml:
+          type: [integer, 'null']
+          format: int32
+          description: Volume of EDTA blood sent in mL (5-10 mL expected).
+        samples_other_description:
+          type: string
+          maxLength: 255
+          description: Other sample types sent, if any.
+        laboratory_sample_number:
+          type: string
+          maxLength: 100
+          description: "Laboratory use: sample number."
+        laboratory_sample_received_at:
+          type: [string, 'null']
+          format: date-time
+          description: "Laboratory use: date and time the sample was received."
+        laboratory_identifiers_checked_by:
+          type: string
+          maxLength: 255
+          description: "Laboratory use: name of the person who checked the sample identifiers."

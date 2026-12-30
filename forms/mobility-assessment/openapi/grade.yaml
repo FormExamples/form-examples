@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradeCreate"
       responses:
         "200":
           description: The newly created Grade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradePatch"
       responses:
         "200":
           description: The updated Grade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradeCreate"
       responses:
         "200":
           description: The updated Grade
@@ -358,3 +358,96 @@ components:
         - tug_risk_category
         - graded_at
       description: Computed Tinetti grading result for the mobility assessment. One-to-one child of assessment.
+    GradeCreate:
+      type: object
+      description: Writable fields to create or replace a Grade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        balance_score:
+          type: [integer, 'null']
+          format: int32
+          description: Tinetti Balance sub-score (0-16). Null while an answer it needs is missing.
+        gait_score:
+          type: [integer, 'null']
+          format: int32
+          description: Tinetti Gait sub-score (0-12). Null while an answer it needs is missing.
+        total_tinetti_score:
+          type: [integer, 'null']
+          format: int32
+          description: Total Tinetti score (balance + gait, 0-28). <19 = high risk, 19-24 = moderate, 25-28 = low. Null while an answer it needs is missing.
+        fall_risk_category:
+          type: string
+          enum:
+            - high_fall_risk
+            - moderate_risk
+            - low_risk
+            - ""
+          description: "Fall risk category: high_fall_risk (<19), moderate_risk (19-24), low_risk (25-28)."
+        tug_time_seconds:
+          type: [number, 'null']
+          format: double
+          description: Timed Up and Go test result in seconds.
+        tug_risk_category:
+          type: string
+          enum:
+            - normal
+            - moderate_risk
+            - high_risk
+            - ""
+          description: "TUG risk category: normal (<12s), moderate_risk (12-20s), high_risk (>20s)."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the grading was computed.
+      required:
+        - assessment_id
+        - fall_risk_category
+        - tug_risk_category
+        - graded_at
+    GradePatch:
+      type: object
+      description: Partial merge-patch fields for a Grade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        balance_score:
+          type: [integer, 'null']
+          format: int32
+          description: Tinetti Balance sub-score (0-16). Null while an answer it needs is missing.
+        gait_score:
+          type: [integer, 'null']
+          format: int32
+          description: Tinetti Gait sub-score (0-12). Null while an answer it needs is missing.
+        total_tinetti_score:
+          type: [integer, 'null']
+          format: int32
+          description: Total Tinetti score (balance + gait, 0-28). <19 = high risk, 19-24 = moderate, 25-28 = low. Null while an answer it needs is missing.
+        fall_risk_category:
+          type: string
+          enum:
+            - high_fall_risk
+            - moderate_risk
+            - low_risk
+            - ""
+          description: "Fall risk category: high_fall_risk (<19), moderate_risk (19-24), low_risk (25-28)."
+        tug_time_seconds:
+          type: [number, 'null']
+          format: double
+          description: Timed Up and Go test result in seconds.
+        tug_risk_category:
+          type: string
+          enum:
+            - normal
+            - moderate_risk
+            - high_risk
+            - ""
+          description: "TUG risk category: normal (<12s), moderate_risk (12-20s), high_risk (>20s)."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the grading was computed.

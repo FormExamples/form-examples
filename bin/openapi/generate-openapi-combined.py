@@ -192,7 +192,11 @@ def keep_stored(schema: dict, columns: set[str]) -> dict:
     if isinstance(schema.get("properties"), dict):
         schema["properties"] = {k: v for k, v in schema["properties"].items() if k in columns}
     if isinstance(schema.get("required"), list):
-        schema["required"] = [k for k in schema["required"] if k in columns]
+        kept = [k for k in schema["required"] if k in columns]
+        if kept:
+            schema["required"] = kept
+        else:
+            schema.pop("required", None)
     return schema
 
 

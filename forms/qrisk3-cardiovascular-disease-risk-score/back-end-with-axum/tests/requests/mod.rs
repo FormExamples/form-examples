@@ -1,5 +1,6 @@
 mod db_commands;
 mod pagination;
+mod patch;
 mod problem;
 mod readiness;
 

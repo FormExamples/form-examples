@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradeCreate"
       responses:
         "200":
           description: The newly created Grade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradePatch"
       responses:
         "200":
           description: The updated Grade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradeCreate"
       responses:
         "200":
           description: The updated Grade
@@ -394,3 +394,163 @@ components:
         - overall_risk_level
         - graded_at
       description: Computed UK MEC grading result. MEC categories 1-4 per contraceptive method. One-to-one child of assessment.
+    GradeCreate:
+      type: object
+      description: Writable fields to create or replace a Grade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        mec_category_coc:
+          type: string
+          enum:
+            - "1"
+            - "2"
+            - "3"
+            - "4"
+            - ""
+          description: "UK MEC category for combined oral contraception: 1, 2, 3, 4, or empty."
+        mec_category_pop:
+          type: string
+          enum:
+            - "1"
+            - "2"
+            - "3"
+            - "4"
+            - ""
+          description: "UK MEC category for progestogen-only pill: 1, 2, 3, 4, or empty."
+        mec_category_implant:
+          type: string
+          enum:
+            - "1"
+            - "2"
+            - "3"
+            - "4"
+            - ""
+          description: "UK MEC category for contraceptive implant: 1, 2, 3, 4, or empty."
+        mec_category_injection:
+          type: string
+          enum:
+            - "1"
+            - "2"
+            - "3"
+            - "4"
+            - ""
+          description: "UK MEC category for injectable contraception: 1, 2, 3, 4, or empty."
+        mec_category_iud:
+          type: string
+          enum:
+            - "1"
+            - "2"
+            - "3"
+            - "4"
+            - ""
+          description: "UK MEC category for copper IUD: 1, 2, 3, 4, or empty."
+        mec_category_ius:
+          type: string
+          enum:
+            - "1"
+            - "2"
+            - "3"
+            - "4"
+            - ""
+          description: "UK MEC category for hormonal IUS: 1, 2, 3, 4, or empty."
+        overall_risk_level:
+          type: string
+          enum:
+            - low
+            - moderate
+            - high
+            - critical
+            - ""
+          description: "Overall risk level based on worst MEC category: low, moderate, high, critical, or empty."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the grading was computed.
+      required:
+        - assessment_id
+        - mec_category_coc
+        - mec_category_pop
+        - mec_category_implant
+        - mec_category_injection
+        - mec_category_iud
+        - mec_category_ius
+        - overall_risk_level
+        - graded_at
+    GradePatch:
+      type: object
+      description: Partial merge-patch fields for a Grade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        mec_category_coc:
+          type: string
+          enum:
+            - "1"
+            - "2"
+            - "3"
+            - "4"
+            - ""
+          description: "UK MEC category for combined oral contraception: 1, 2, 3, 4, or empty."
+        mec_category_pop:
+          type: string
+          enum:
+            - "1"
+            - "2"
+            - "3"
+            - "4"
+            - ""
+          description: "UK MEC category for progestogen-only pill: 1, 2, 3, 4, or empty."
+        mec_category_implant:
+          type: string
+          enum:
+            - "1"
+            - "2"
+            - "3"
+            - "4"
+            - ""
+          description: "UK MEC category for contraceptive implant: 1, 2, 3, 4, or empty."
+        mec_category_injection:
+          type: string
+          enum:
+            - "1"
+            - "2"
+            - "3"
+            - "4"
+            - ""
+          description: "UK MEC category for injectable contraception: 1, 2, 3, 4, or empty."
+        mec_category_iud:
+          type: string
+          enum:
+            - "1"
+            - "2"
+            - "3"
+            - "4"
+            - ""
+          description: "UK MEC category for copper IUD: 1, 2, 3, 4, or empty."
+        mec_category_ius:
+          type: string
+          enum:
+            - "1"
+            - "2"
+            - "3"
+            - "4"
+            - ""
+          description: "UK MEC category for hormonal IUS: 1, 2, 3, 4, or empty."
+        overall_risk_level:
+          type: string
+          enum:
+            - low
+            - moderate
+            - high
+            - critical
+            - ""
+          description: "Overall risk level based on worst MEC category: low, moderate, high, critical, or empty."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the grading was computed.

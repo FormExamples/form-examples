@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AgilePrinciplesAssessmentGradeFlag"
+              $ref: "#/components/schemas/AgilePrinciplesAssessmentGradeFlagCreate"
       responses:
         "200":
           description: The newly created AgilePrinciplesAssessmentGradeFlag
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AgilePrinciplesAssessmentGradeFlag"
+              $ref: "#/components/schemas/AgilePrinciplesAssessmentGradeFlagPatch"
       responses:
         "200":
           description: The updated AgilePrinciplesAssessmentGradeFlag
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AgilePrinciplesAssessmentGradeFlag"
+              $ref: "#/components/schemas/AgilePrinciplesAssessmentGradeFlagCreate"
       responses:
         "200":
           description: The updated AgilePrinciplesAssessmentGradeFlag
@@ -367,3 +367,112 @@ components:
         - description
         - suggested_action
       description: Operational flags raised by the maturity engine independently of the composite maturity level.
+    AgilePrinciplesAssessmentGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a AgilePrinciplesAssessmentGradeFlag (server-managed id, created_at, and updated_at omitted).
+      properties:
+        agile_principles_assessment_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade row.
+        flag_id:
+          type: string
+          maxLength: 40
+          description: Stable flag identifier (e.g. F-BURNOUT-RISK).
+        category:
+          type: string
+          enum:
+            - customer-disconnect
+            - change-resistance
+            - slow-delivery
+            - silo-collaboration
+            - morale-risk
+            - communication-gap
+            - output-not-outcome
+            - burnout-risk
+            - technical-debt
+            - over-engineering
+            - command-and-control
+            - no-retrospective
+            - critical-principle-gap
+            - insufficient-data
+            - other
+            - ""
+          description: "Flag category: customer-disconnect, change-resistance, burnout-risk, technical-debt, etc."
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+          description: "Operational priority: low, medium, or high."
+        principle_number:
+          type: [integer, 'null']
+          format: int32
+          description: Ordinal 1-12 of the principle that triggered this flag, NULL when the flag is cross-cutting.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of the operational concern.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: Suggested coaching action to address the flag.
+      required:
+        - agile_principles_assessment_grade_id
+        - flag_id
+        - category
+        - priority
+        - description
+        - suggested_action
+    AgilePrinciplesAssessmentGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a AgilePrinciplesAssessmentGradeFlag (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        agile_principles_assessment_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade row.
+        flag_id:
+          type: string
+          maxLength: 40
+          description: Stable flag identifier (e.g. F-BURNOUT-RISK).
+        category:
+          type: string
+          enum:
+            - customer-disconnect
+            - change-resistance
+            - slow-delivery
+            - silo-collaboration
+            - morale-risk
+            - communication-gap
+            - output-not-outcome
+            - burnout-risk
+            - technical-debt
+            - over-engineering
+            - command-and-control
+            - no-retrospective
+            - critical-principle-gap
+            - insufficient-data
+            - other
+            - ""
+          description: "Flag category: customer-disconnect, change-resistance, burnout-risk, technical-debt, etc."
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+          description: "Operational priority: low, medium, or high."
+        principle_number:
+          type: [integer, 'null']
+          format: int32
+          description: Ordinal 1-12 of the principle that triggered this flag, NULL when the flag is cross-cutting.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of the operational concern.
+        suggested_action:
+          type: string
+          maxLength: 500
+          description: Suggested coaching action to address the flag.

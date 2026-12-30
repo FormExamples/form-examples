@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentAnaphylaxisHistory"
+              $ref: "#/components/schemas/AssessmentAnaphylaxisHistoryCreate"
       responses:
         "200":
           description: The newly created AssessmentAnaphylaxisHistory
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentAnaphylaxisHistory"
+              $ref: "#/components/schemas/AssessmentAnaphylaxisHistoryPatch"
       responses:
         "200":
           description: The updated AssessmentAnaphylaxisHistory
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentAnaphylaxisHistory"
+              $ref: "#/components/schemas/AssessmentAnaphylaxisHistoryCreate"
       responses:
         "200":
           description: The updated AssessmentAnaphylaxisHistory
@@ -347,3 +347,74 @@ components:
         - adrenaline_auto_injector_prescribed
         - action_plan_in_place
       description: Anaphylaxis history section including auto-injector and action plan status. One-to-one child of assessment.
+    AssessmentAnaphylaxisHistoryCreate:
+      type: object
+      description: Writable fields to create or replace a AssessmentAnaphylaxisHistory (server-managed id, created_at, and updated_at omitted).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        has_anaphylaxis_history:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Has anaphylaxis history. One of: yes, no."
+        number_of_episodes:
+          type: [integer, 'null']
+          format: int32
+          description: Number of episodes.
+        adrenaline_auto_injector_prescribed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Adrenaline auto injector prescribed. One of: yes, no."
+        action_plan_in_place:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Action plan in place. One of: yes, no."
+      required:
+        - assessment_id
+        - has_anaphylaxis_history
+        - adrenaline_auto_injector_prescribed
+        - action_plan_in_place
+    AssessmentAnaphylaxisHistoryPatch:
+      type: object
+      description: Partial merge-patch fields for a AssessmentAnaphylaxisHistory (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        has_anaphylaxis_history:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Has anaphylaxis history. One of: yes, no."
+        number_of_episodes:
+          type: [integer, 'null']
+          format: int32
+          description: Number of episodes.
+        adrenaline_auto_injector_prescribed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Adrenaline auto injector prescribed. One of: yes, no."
+        action_plan_in_place:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Action plan in place. One of: yes, no."

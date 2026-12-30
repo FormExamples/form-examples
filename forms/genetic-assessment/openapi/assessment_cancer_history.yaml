@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentCancerHistory"
+              $ref: "#/components/schemas/AssessmentCancerHistoryCreate"
       responses:
         "200":
           description: The newly created AssessmentCancerHistory
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentCancerHistory"
+              $ref: "#/components/schemas/AssessmentCancerHistoryPatch"
       responses:
         "200":
           description: The updated AssessmentCancerHistory
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentCancerHistory"
+              $ref: "#/components/schemas/AssessmentCancerHistoryCreate"
       responses:
         "200":
           description: The updated AssessmentCancerHistory
@@ -379,3 +379,133 @@ components:
         - known_cancer_syndrome
         - cancer_syndrome_details
       description: "Cancer history section: family cancer patterns, early onset, bilateral cancers, and known syndromes. One-to-one child of assessment."
+    AssessmentCancerHistoryCreate:
+      type: object
+      description: Writable fields to create or replace a AssessmentCancerHistory (server-managed id, created_at, and updated_at omitted).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        family_cancer_history:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether there is a family history of cancer: yes, no, or empty string."
+        multiple_family_cancers:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether multiple family members have had cancer: yes, no, or empty string."
+        early_onset_cancer:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether any family member had cancer diagnosed before age 50: yes, no, or empty string."
+        bilateral_cancer:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether any family member had bilateral cancer (both sides of a paired organ): yes, no, or empty string."
+        rare_tumour_types:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether any family member had a rare tumour type: yes, no, or empty string."
+        rare_tumour_details:
+          type: string
+          description: Details of rare tumour types reported.
+        known_cancer_syndrome:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether a cancer predisposition syndrome is known in the family (e.g. BRCA, Lynch): yes, no, or empty string."
+        cancer_syndrome_details:
+          type: string
+          description: Details of known cancer predisposition syndromes.
+        cancer_risk_score:
+          type: [integer, 'null']
+          format: int32
+          description: Computed cancer genetics risk sub-score, NULL if not yet scored.
+      required:
+        - assessment_id
+        - family_cancer_history
+        - multiple_family_cancers
+        - early_onset_cancer
+        - bilateral_cancer
+        - rare_tumour_types
+        - rare_tumour_details
+        - known_cancer_syndrome
+        - cancer_syndrome_details
+    AssessmentCancerHistoryPatch:
+      type: object
+      description: Partial merge-patch fields for a AssessmentCancerHistory (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        family_cancer_history:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether there is a family history of cancer: yes, no, or empty string."
+        multiple_family_cancers:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether multiple family members have had cancer: yes, no, or empty string."
+        early_onset_cancer:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether any family member had cancer diagnosed before age 50: yes, no, or empty string."
+        bilateral_cancer:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether any family member had bilateral cancer (both sides of a paired organ): yes, no, or empty string."
+        rare_tumour_types:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether any family member had a rare tumour type: yes, no, or empty string."
+        rare_tumour_details:
+          type: string
+          description: Details of rare tumour types reported.
+        known_cancer_syndrome:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether a cancer predisposition syndrome is known in the family (e.g. BRCA, Lynch): yes, no, or empty string."
+        cancer_syndrome_details:
+          type: string
+          description: Details of known cancer predisposition syndromes.
+        cancer_risk_score:
+          type: [integer, 'null']
+          format: int32
+          description: Computed cancer genetics risk sub-score, NULL if not yet scored.

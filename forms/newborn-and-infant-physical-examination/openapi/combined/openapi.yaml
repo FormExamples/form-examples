@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/NewbornAndInfantPhysicalExaminationGradeFlag'
+              $ref: '#/components/schemas/NewbornAndInfantPhysicalExaminationGradeFlagCreate'
       responses:
         '200':
           description: The newly created NewbornAndInfantPhysicalExaminationGradeFlag
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/NewbornAndInfantPhysicalExaminationGradeFlag'
+              $ref: '#/components/schemas/NewbornAndInfantPhysicalExaminationGradeFlagPatch'
       responses:
         '200':
           description: The updated NewbornAndInfantPhysicalExaminationGradeFlag
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/NewbornAndInfantPhysicalExaminationGradeFlag'
+              $ref: '#/components/schemas/NewbornAndInfantPhysicalExaminationGradeFlagCreate'
       responses:
         '200':
           description: The updated NewbornAndInfantPhysicalExaminationGradeFlag
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/NewbornAndInfantPhysicalExaminationGradeRule'
+              $ref: '#/components/schemas/NewbornAndInfantPhysicalExaminationGradeRuleCreate'
       responses:
         '200':
           description: The newly created NewbornAndInfantPhysicalExaminationGradeRule
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/NewbornAndInfantPhysicalExaminationGradeRule'
+              $ref: '#/components/schemas/NewbornAndInfantPhysicalExaminationGradeRulePatch'
       responses:
         '200':
           description: The updated NewbornAndInfantPhysicalExaminationGradeRule
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/NewbornAndInfantPhysicalExaminationGradeRule'
+              $ref: '#/components/schemas/NewbornAndInfantPhysicalExaminationGradeRuleCreate'
       responses:
         '200':
           description: The updated NewbornAndInfantPhysicalExaminationGradeRule
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/NewbornAndInfantPhysicalExaminationGrade'
+              $ref: '#/components/schemas/NewbornAndInfantPhysicalExaminationGradeCreate'
       responses:
         '200':
           description: The newly created NewbornAndInfantPhysicalExaminationGrade
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/NewbornAndInfantPhysicalExaminationGrade'
+              $ref: '#/components/schemas/NewbornAndInfantPhysicalExaminationGradePatch'
       responses:
         '200':
           description: The updated NewbornAndInfantPhysicalExaminationGrade
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/NewbornAndInfantPhysicalExaminationGrade'
+              $ref: '#/components/schemas/NewbornAndInfantPhysicalExaminationGradeCreate'
       responses:
         '200':
           description: The updated NewbornAndInfantPhysicalExaminationGrade
@@ -1113,7 +1113,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/NewbornAndInfantPhysicalExamination'
+              $ref: '#/components/schemas/NewbornAndInfantPhysicalExaminationCreate'
       responses:
         '200':
           description: The newly created NewbornAndInfantPhysicalExamination
@@ -1197,7 +1197,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/NewbornAndInfantPhysicalExamination'
+              $ref: '#/components/schemas/NewbornAndInfantPhysicalExaminationPatch'
       responses:
         '200':
           description: The updated NewbornAndInfantPhysicalExamination
@@ -1244,7 +1244,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/NewbornAndInfantPhysicalExamination'
+              $ref: '#/components/schemas/NewbornAndInfantPhysicalExaminationCreate'
       responses:
         '200':
           description: The updated NewbornAndInfantPhysicalExamination
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -1657,6 +1657,129 @@ components:
       - registrationNumber
       description: Clinician identifying information for the practitioner who performed the NIPE screening
         examination.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Practitioner full name as recorded in the rota.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - midwife
+          - neonatal-nurse
+          - paediatrician
+          - gp
+          - nurse-practitioner
+          - other
+          - ''
+          description: 'Examining practitioner role: midwife, neonatal-nurse, paediatrician, gp, nurse-practitioner,
+            or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Practitioner full name as recorded in the rota.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - midwife
+          - neonatal-nurse
+          - paediatrician
+          - gp
+          - nurse-practitioner
+          - other
+          - ''
+          description: 'Examining practitioner role: midwife, neonatal-nurse, paediatrician, gp, nurse-practitioner,
+            or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
     NewbornAndInfantPhysicalExamination:
       type: object
       properties:
@@ -2089,6 +2212,422 @@ components:
         and baby identification, hip risk factors, the observation fields for the four key screening components
         (eyes, heart, hips, testes), the head-to-toe systematic-examination fields, and optional practitioner-recorded
         per-component results. Classification, fired rules, and referral flags live in child tables.'
+    NewbornAndInfantPhysicalExaminationCreate:
+      type: object
+      description: Writable fields to create or replace a NewbornAndInfantPhysicalExamination (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the infant this examination documents (restrict delete).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the examining practitioner (restrict delete); optional.
+        practitionerName:
+          type: string
+          description: Name of the examining practitioner.
+        practitionerRole:
+          type: string
+          enum:
+          - midwife
+          - neonatal-nurse
+          - paediatrician
+          - gp
+          - nurse-practitioner
+          - other
+          - ''
+          description: 'Examining practitioner role: midwife, neonatal-nurse, paediatrician, gp, nurse-practitioner,
+            or other.'
+        examinedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time of the examination.
+        examinationContext:
+          type: string
+          enum:
+          - newborn-72h
+          - infant-6-8-week
+          - ''
+          description: 'Screening context: newborn-72h (within 72 hours of birth) or infant-6-8-week (6-8
+            week infant review).'
+        careSetting:
+          type: string
+          enum:
+          - maternity-ward
+          - neonatal-unit
+          - community
+          - gp-surgery
+          - home
+          - other
+          - ''
+          description: 'Care setting: maternity-ward, neonatal-unit, community, gp-surgery, home, or other.'
+        babyIdentifier:
+          type: string
+          maxLength: 100
+          description: NHS number or local identifier for the baby.
+        babyName:
+          type: string
+          maxLength: 255
+          description: Name of the baby as recorded on the note.
+        dateOfBirth:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of birth of the baby.
+        sex:
+          type: string
+          enum:
+          - male
+          - female
+          - indeterminate
+          - ''
+          description: 'Sex of the baby: male, female, or indeterminate; drives whether the testes component
+            is applicable.'
+        gestationalAgeWeeks:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Completed gestational age in weeks at birth.
+        birthWeightGrams:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Birth weight in grams.
+        breechPresentation:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the baby was breech at or after 36 weeks or at birth (yes/no); a hip risk
+            factor.
+        familyHistoryHipProblems:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether there is a first-degree family history of hip problems (yes/no); a hip
+            risk factor.
+        antenatalConcerns:
+          type: string
+          description: Free-text relevant antenatal findings or concerns.
+        eyesRedReflexRight:
+          type: string
+          enum:
+          - present
+          - absent
+          - not-examined
+          - ''
+          description: 'Eyes: right red reflex (present, absent, or not-examined).'
+        eyesRedReflexLeft:
+          type: string
+          enum:
+          - present
+          - absent
+          - not-examined
+          - ''
+          description: 'Eyes: left red reflex (present, absent, or not-examined).'
+        eyesAppearance:
+          type: string
+          enum:
+          - normal
+          - abnormal
+          - not-examined
+          - ''
+          description: 'Eyes: overall appearance (normal, abnormal, or not-examined).'
+        heartMurmur:
+          type: string
+          enum:
+          - none
+          - present
+          - not-examined
+          - ''
+          description: 'Heart: murmur (none, present, or not-examined).'
+        femoralPulsesRight:
+          type: string
+          enum:
+          - present
+          - weak
+          - absent
+          - not-examined
+          - ''
+          description: 'Heart: right femoral pulse (present, weak, absent, or not-examined).'
+        femoralPulsesLeft:
+          type: string
+          enum:
+          - present
+          - weak
+          - absent
+          - not-examined
+          - ''
+          description: 'Heart: left femoral pulse (present, weak, absent, or not-examined).'
+        centralCyanosis:
+          type: string
+          enum:
+          - absent
+          - present
+          - not-examined
+          - ''
+          description: 'Heart: central cyanosis (absent, present, or not-examined).'
+        oxygenSaturationPreductal:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: 'Heart: pre-ductal oxygen saturation as a percentage.'
+        oxygenSaturationPostductal:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: 'Heart: post-ductal oxygen saturation as a percentage.'
+        barlowTest:
+          type: string
+          enum:
+          - negative
+          - positive
+          - not-examined
+          - ''
+          description: 'Hips: Barlow test result (negative, positive, or not-examined).'
+        ortolaniTest:
+          type: string
+          enum:
+          - negative
+          - positive
+          - not-examined
+          - ''
+          description: 'Hips: Ortolani test result (negative, positive, or not-examined).'
+        hipAbduction:
+          type: string
+          enum:
+          - normal
+          - limited
+          - not-examined
+          - ''
+          description: 'Hips: hip abduction (normal, limited, or not-examined).'
+        testisRight:
+          type: string
+          enum:
+          - descended
+          - undescended
+          - not-palpable
+          - not-examined
+          - ''
+          description: 'Testes: right testis (descended, undescended, not-palpable, or not-examined).'
+        testisLeft:
+          type: string
+          enum:
+          - descended
+          - undescended
+          - not-palpable
+          - not-examined
+          - ''
+          description: 'Testes: left testis (descended, undescended, not-palpable, or not-examined).'
+        generalAppearance:
+          type: string
+          enum:
+          - normal
+          - abnormal
+          - not-examined
+          - ''
+          description: 'Head-to-toe: general appearance (normal, abnormal, or not-examined).'
+        skin:
+          type: string
+          enum:
+          - normal
+          - abnormal
+          - not-examined
+          - ''
+          description: 'Head-to-toe: skin (normal, abnormal, or not-examined).'
+        headAndFontanelles:
+          type: string
+          enum:
+          - normal
+          - abnormal
+          - not-examined
+          - ''
+          description: 'Head-to-toe: head and fontanelles (normal, abnormal, or not-examined).'
+        faceAndPalate:
+          type: string
+          enum:
+          - normal
+          - abnormal
+          - not-examined
+          - ''
+          description: 'Head-to-toe: face and palate (normal, abnormal, or not-examined).'
+        neckAndClavicles:
+          type: string
+          enum:
+          - normal
+          - abnormal
+          - not-examined
+          - ''
+          description: 'Head-to-toe: neck and clavicles (normal, abnormal, or not-examined).'
+        chestAndLungs:
+          type: string
+          enum:
+          - normal
+          - abnormal
+          - not-examined
+          - ''
+          description: 'Head-to-toe: chest and lungs (normal, abnormal, or not-examined).'
+        abdomen:
+          type: string
+          enum:
+          - normal
+          - abnormal
+          - not-examined
+          - ''
+          description: 'Head-to-toe: abdomen (normal, abnormal, or not-examined).'
+        genitalia:
+          type: string
+          enum:
+          - normal
+          - abnormal
+          - not-examined
+          - ''
+          description: 'Head-to-toe: genitalia (normal, abnormal, or not-examined).'
+        anusAndSpine:
+          type: string
+          enum:
+          - normal
+          - abnormal
+          - not-examined
+          - ''
+          description: 'Head-to-toe: anus and spine (normal, abnormal, or not-examined).'
+        limbsAndDigits:
+          type: string
+          enum:
+          - normal
+          - abnormal
+          - not-examined
+          - ''
+          description: 'Head-to-toe: limbs and digits (normal, abnormal, or not-examined).'
+        feet:
+          type: string
+          enum:
+          - normal
+          - abnormal
+          - not-examined
+          - ''
+          description: 'Head-to-toe: feet (normal, abnormal, or not-examined).'
+        toneAndMovement:
+          type: string
+          enum:
+          - normal
+          - abnormal
+          - not-examined
+          - ''
+          description: 'Head-to-toe: tone and movement (normal, abnormal, or not-examined).'
+        weightGrams:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Measured weight in grams at the examination.
+        headCircumferenceCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Measured head circumference in centimetres.
+        lengthCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Measured length in centimetres.
+        eyesResultRecorded:
+          type: string
+          enum:
+          - satisfactory
+          - refer
+          - not-examined
+          - ''
+          description: Optional practitioner-recorded eyes component result (satisfactory, refer, or not-examined);
+            cross-checked against the engine.
+        heartResultRecorded:
+          type: string
+          enum:
+          - satisfactory
+          - refer
+          - not-examined
+          - ''
+          description: Optional practitioner-recorded heart component result (satisfactory, refer, or
+            not-examined); cross-checked against the engine.
+        hipsResultRecorded:
+          type: string
+          enum:
+          - satisfactory
+          - refer
+          - not-examined
+          - ''
+          description: Optional practitioner-recorded hips component result (satisfactory, refer, or not-examined);
+            cross-checked against the engine.
+        testesResultRecorded:
+          type: string
+          enum:
+          - satisfactory
+          - refer
+          - not-examined
+          - not-applicable
+          - ''
+          description: Optional practitioner-recorded testes component result (satisfactory, refer, not-examined,
+            or not-applicable); cross-checked against the engine.
+        clinicalNote:
+          type: string
+          description: Optional free-text clinical narrative shown in the summary.
+      required:
+      - patientId
+      - practitionerName
+      - practitionerRole
+      - examinationContext
+      - careSetting
+      - babyIdentifier
+      - babyName
+      - sex
+      - breechPresentation
+      - familyHistoryHipProblems
+      - antenatalConcerns
+      - eyesRedReflexRight
+      - eyesRedReflexLeft
+      - eyesAppearance
+      - heartMurmur
+      - femoralPulsesRight
+      - femoralPulsesLeft
+      - centralCyanosis
+      - barlowTest
+      - ortolaniTest
+      - hipAbduction
+      - testisRight
+      - testisLeft
+      - generalAppearance
+      - skin
+      - headAndFontanelles
+      - faceAndPalate
+      - neckAndClavicles
+      - chestAndLungs
+      - abdomen
+      - genitalia
+      - anusAndSpine
+      - limbsAndDigits
+      - feet
+      - toneAndMovement
+      - eyesResultRecorded
+      - heartResultRecorded
+      - hipsResultRecorded
+      - testesResultRecorded
+      - clinicalNote
     NewbornAndInfantPhysicalExaminationGrade:
       type: object
       properties:
@@ -2185,6 +2724,86 @@ components:
         (eyes, heart, hips, testes), overall outcome (satisfactory/refer/incomplete), completeness status,
         and completeness percentage. A screening classification records whether onward referral is indicated;
         it is not a diagnosis.'
+    NewbornAndInfantPhysicalExaminationGradeCreate:
+      type: object
+      description: Writable fields to create or replace a NewbornAndInfantPhysicalExaminationGrade (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        newbornAndInfantPhysicalExaminationId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent examination (unique, 1:1).
+        eyesResult:
+          type: string
+          enum:
+          - satisfactory
+          - refer
+          - not-examined
+          - ''
+          description: 'Eyes key-component result: satisfactory, refer, or not-examined.'
+        heartResult:
+          type: string
+          enum:
+          - satisfactory
+          - refer
+          - not-examined
+          - ''
+          description: 'Heart key-component result: satisfactory, refer, or not-examined.'
+        hipsResult:
+          type: string
+          enum:
+          - satisfactory
+          - refer
+          - not-examined
+          - ''
+          description: 'Hips key-component result: satisfactory, refer, or not-examined.'
+        testesResult:
+          type: string
+          enum:
+          - satisfactory
+          - refer
+          - not-examined
+          - not-applicable
+          - ''
+          description: 'Testes key-component result: satisfactory, refer, not-examined, or not-applicable
+            (for girls).'
+        overallOutcome:
+          type: string
+          enum:
+          - satisfactory
+          - refer
+          - incomplete
+          - ''
+          description: 'Overall screening outcome rolled up over the applicable key components: refer
+            (any component refer), incomplete (any applicable component not-examined), or satisfactory.'
+        completeness:
+          type: string
+          enum:
+          - complete
+          - incomplete
+          - ''
+          description: 'Completeness status: complete when every applicable key component was examined,
+            otherwise incomplete.'
+        completenessPercent:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Completeness percentage (0..100): applicable key components examined / total applicable
+            key components x 100.'
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.
+      required:
+      - newbornAndInfantPhysicalExaminationId
+      - eyesResult
+      - heartResult
+      - hipsResult
+      - testesResult
+      - overallOutcome
+      - completeness
+      - gradedAt
     NewbornAndInfantPhysicalExaminationGradeFlag:
       type: object
       properties:
@@ -2249,6 +2868,168 @@ components:
       description: Referral flags that fire independently of the outcome roll-up, with priority and a
         suggested action pointing to the appropriate onward referral pathway for the practitioner or screening
         team.
+    NewbornAndInfantPhysicalExaminationGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a NewbornAndInfantPhysicalExaminationGradeFlag
+        (server-managed id, created_at, and updated_at omitted).
+      properties:
+        newbornAndInfantPhysicalExaminationGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-ABSENT-RED-REFLEX-001).
+        category:
+          type: string
+          enum:
+          - urgent-ophthalmology
+          - cardiac-referral
+          - hip-ultrasound
+          - undescended-testes-review
+          - component-not-examined
+          - other
+          - ''
+          description: 'Flag category: urgent-ophthalmology, cardiac-referral, hip-ultrasound, undescended-testes-review,
+            component-not-examined, or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested onward-referral action (e.g. "refer to ophthalmology within 2 weeks",
+            "arrange hip ultrasound by 6 weeks").
+      required:
+      - newbornAndInfantPhysicalExaminationGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    NewbornAndInfantPhysicalExaminationGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a NewbornAndInfantPhysicalExaminationGradeFlag (omitted
+        fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        newbornAndInfantPhysicalExaminationGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-ABSENT-RED-REFLEX-001).
+        category:
+          type: string
+          enum:
+          - urgent-ophthalmology
+          - cardiac-referral
+          - hip-ultrasound
+          - undescended-testes-review
+          - component-not-examined
+          - other
+          - ''
+          description: 'Flag category: urgent-ophthalmology, cardiac-referral, hip-ultrasound, undescended-testes-review,
+            component-not-examined, or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested onward-referral action (e.g. "refer to ophthalmology within 2 weeks",
+            "arrange hip ultrasound by 6 weeks").
+    NewbornAndInfantPhysicalExaminationGradePatch:
+      type: object
+      description: Partial merge-patch fields for a NewbornAndInfantPhysicalExaminationGrade (omitted
+        fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        newbornAndInfantPhysicalExaminationId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent examination (unique, 1:1).
+        eyesResult:
+          type: string
+          enum:
+          - satisfactory
+          - refer
+          - not-examined
+          - ''
+          description: 'Eyes key-component result: satisfactory, refer, or not-examined.'
+        heartResult:
+          type: string
+          enum:
+          - satisfactory
+          - refer
+          - not-examined
+          - ''
+          description: 'Heart key-component result: satisfactory, refer, or not-examined.'
+        hipsResult:
+          type: string
+          enum:
+          - satisfactory
+          - refer
+          - not-examined
+          - ''
+          description: 'Hips key-component result: satisfactory, refer, or not-examined.'
+        testesResult:
+          type: string
+          enum:
+          - satisfactory
+          - refer
+          - not-examined
+          - not-applicable
+          - ''
+          description: 'Testes key-component result: satisfactory, refer, not-examined, or not-applicable
+            (for girls).'
+        overallOutcome:
+          type: string
+          enum:
+          - satisfactory
+          - refer
+          - incomplete
+          - ''
+          description: 'Overall screening outcome rolled up over the applicable key components: refer
+            (any component refer), incomplete (any applicable component not-examined), or satisfactory.'
+        completeness:
+          type: string
+          enum:
+          - complete
+          - incomplete
+          - ''
+          description: 'Completeness status: complete when every applicable key component was examined,
+            otherwise incomplete.'
+        completenessPercent:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Completeness percentage (0..100): applicable key components examined / total applicable
+            key components x 100.'
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.
     NewbornAndInfantPhysicalExaminationGradeRule:
       type: object
       properties:
@@ -2300,6 +3081,449 @@ components:
       - description
       description: 'Audit trail of every classification rule that fired during grading: the key component,
         category, and description.'
+    NewbornAndInfantPhysicalExaminationGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a NewbornAndInfantPhysicalExaminationGradeRule
+        (server-managed id, created_at, and updated_at omitted).
+      properties:
+        newbornAndInfantPhysicalExaminationGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-HIPS-REFER-01).
+        component:
+          type: string
+          enum:
+          - eyes
+          - heart
+          - hips
+          - testes
+          - overall
+          - ''
+          description: 'Key component the rule concerns: eyes, heart, hips, testes, or overall.'
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. component-result, outcome-rollup).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - newbornAndInfantPhysicalExaminationGradeId
+      - ruleId
+      - component
+      - category
+      - description
+    NewbornAndInfantPhysicalExaminationGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a NewbornAndInfantPhysicalExaminationGradeRule (omitted
+        fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        newbornAndInfantPhysicalExaminationGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-HIPS-REFER-01).
+        component:
+          type: string
+          enum:
+          - eyes
+          - heart
+          - hips
+          - testes
+          - overall
+          - ''
+          description: 'Key component the rule concerns: eyes, heart, hips, testes, or overall.'
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. component-result, outcome-rollup).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    NewbornAndInfantPhysicalExaminationPatch:
+      type: object
+      description: Partial merge-patch fields for a NewbornAndInfantPhysicalExamination (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the infant this examination documents (restrict delete).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the examining practitioner (restrict delete); optional.
+        practitionerName:
+          type: string
+          description: Name of the examining practitioner.
+        practitionerRole:
+          type: string
+          enum:
+          - midwife
+          - neonatal-nurse
+          - paediatrician
+          - gp
+          - nurse-practitioner
+          - other
+          - ''
+          description: 'Examining practitioner role: midwife, neonatal-nurse, paediatrician, gp, nurse-practitioner,
+            or other.'
+        examinedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time of the examination.
+        examinationContext:
+          type: string
+          enum:
+          - newborn-72h
+          - infant-6-8-week
+          - ''
+          description: 'Screening context: newborn-72h (within 72 hours of birth) or infant-6-8-week (6-8
+            week infant review).'
+        careSetting:
+          type: string
+          enum:
+          - maternity-ward
+          - neonatal-unit
+          - community
+          - gp-surgery
+          - home
+          - other
+          - ''
+          description: 'Care setting: maternity-ward, neonatal-unit, community, gp-surgery, home, or other.'
+        babyIdentifier:
+          type: string
+          maxLength: 100
+          description: NHS number or local identifier for the baby.
+        babyName:
+          type: string
+          maxLength: 255
+          description: Name of the baby as recorded on the note.
+        dateOfBirth:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of birth of the baby.
+        sex:
+          type: string
+          enum:
+          - male
+          - female
+          - indeterminate
+          - ''
+          description: 'Sex of the baby: male, female, or indeterminate; drives whether the testes component
+            is applicable.'
+        gestationalAgeWeeks:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Completed gestational age in weeks at birth.
+        birthWeightGrams:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Birth weight in grams.
+        breechPresentation:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the baby was breech at or after 36 weeks or at birth (yes/no); a hip risk
+            factor.
+        familyHistoryHipProblems:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether there is a first-degree family history of hip problems (yes/no); a hip
+            risk factor.
+        antenatalConcerns:
+          type: string
+          description: Free-text relevant antenatal findings or concerns.
+        eyesRedReflexRight:
+          type: string
+          enum:
+          - present
+          - absent
+          - not-examined
+          - ''
+          description: 'Eyes: right red reflex (present, absent, or not-examined).'
+        eyesRedReflexLeft:
+          type: string
+          enum:
+          - present
+          - absent
+          - not-examined
+          - ''
+          description: 'Eyes: left red reflex (present, absent, or not-examined).'
+        eyesAppearance:
+          type: string
+          enum:
+          - normal
+          - abnormal
+          - not-examined
+          - ''
+          description: 'Eyes: overall appearance (normal, abnormal, or not-examined).'
+        heartMurmur:
+          type: string
+          enum:
+          - none
+          - present
+          - not-examined
+          - ''
+          description: 'Heart: murmur (none, present, or not-examined).'
+        femoralPulsesRight:
+          type: string
+          enum:
+          - present
+          - weak
+          - absent
+          - not-examined
+          - ''
+          description: 'Heart: right femoral pulse (present, weak, absent, or not-examined).'
+        femoralPulsesLeft:
+          type: string
+          enum:
+          - present
+          - weak
+          - absent
+          - not-examined
+          - ''
+          description: 'Heart: left femoral pulse (present, weak, absent, or not-examined).'
+        centralCyanosis:
+          type: string
+          enum:
+          - absent
+          - present
+          - not-examined
+          - ''
+          description: 'Heart: central cyanosis (absent, present, or not-examined).'
+        oxygenSaturationPreductal:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: 'Heart: pre-ductal oxygen saturation as a percentage.'
+        oxygenSaturationPostductal:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: 'Heart: post-ductal oxygen saturation as a percentage.'
+        barlowTest:
+          type: string
+          enum:
+          - negative
+          - positive
+          - not-examined
+          - ''
+          description: 'Hips: Barlow test result (negative, positive, or not-examined).'
+        ortolaniTest:
+          type: string
+          enum:
+          - negative
+          - positive
+          - not-examined
+          - ''
+          description: 'Hips: Ortolani test result (negative, positive, or not-examined).'
+        hipAbduction:
+          type: string
+          enum:
+          - normal
+          - limited
+          - not-examined
+          - ''
+          description: 'Hips: hip abduction (normal, limited, or not-examined).'
+        testisRight:
+          type: string
+          enum:
+          - descended
+          - undescended
+          - not-palpable
+          - not-examined
+          - ''
+          description: 'Testes: right testis (descended, undescended, not-palpable, or not-examined).'
+        testisLeft:
+          type: string
+          enum:
+          - descended
+          - undescended
+          - not-palpable
+          - not-examined
+          - ''
+          description: 'Testes: left testis (descended, undescended, not-palpable, or not-examined).'
+        generalAppearance:
+          type: string
+          enum:
+          - normal
+          - abnormal
+          - not-examined
+          - ''
+          description: 'Head-to-toe: general appearance (normal, abnormal, or not-examined).'
+        skin:
+          type: string
+          enum:
+          - normal
+          - abnormal
+          - not-examined
+          - ''
+          description: 'Head-to-toe: skin (normal, abnormal, or not-examined).'
+        headAndFontanelles:
+          type: string
+          enum:
+          - normal
+          - abnormal
+          - not-examined
+          - ''
+          description: 'Head-to-toe: head and fontanelles (normal, abnormal, or not-examined).'
+        faceAndPalate:
+          type: string
+          enum:
+          - normal
+          - abnormal
+          - not-examined
+          - ''
+          description: 'Head-to-toe: face and palate (normal, abnormal, or not-examined).'
+        neckAndClavicles:
+          type: string
+          enum:
+          - normal
+          - abnormal
+          - not-examined
+          - ''
+          description: 'Head-to-toe: neck and clavicles (normal, abnormal, or not-examined).'
+        chestAndLungs:
+          type: string
+          enum:
+          - normal
+          - abnormal
+          - not-examined
+          - ''
+          description: 'Head-to-toe: chest and lungs (normal, abnormal, or not-examined).'
+        abdomen:
+          type: string
+          enum:
+          - normal
+          - abnormal
+          - not-examined
+          - ''
+          description: 'Head-to-toe: abdomen (normal, abnormal, or not-examined).'
+        genitalia:
+          type: string
+          enum:
+          - normal
+          - abnormal
+          - not-examined
+          - ''
+          description: 'Head-to-toe: genitalia (normal, abnormal, or not-examined).'
+        anusAndSpine:
+          type: string
+          enum:
+          - normal
+          - abnormal
+          - not-examined
+          - ''
+          description: 'Head-to-toe: anus and spine (normal, abnormal, or not-examined).'
+        limbsAndDigits:
+          type: string
+          enum:
+          - normal
+          - abnormal
+          - not-examined
+          - ''
+          description: 'Head-to-toe: limbs and digits (normal, abnormal, or not-examined).'
+        feet:
+          type: string
+          enum:
+          - normal
+          - abnormal
+          - not-examined
+          - ''
+          description: 'Head-to-toe: feet (normal, abnormal, or not-examined).'
+        toneAndMovement:
+          type: string
+          enum:
+          - normal
+          - abnormal
+          - not-examined
+          - ''
+          description: 'Head-to-toe: tone and movement (normal, abnormal, or not-examined).'
+        weightGrams:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Measured weight in grams at the examination.
+        headCircumferenceCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Measured head circumference in centimetres.
+        lengthCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Measured length in centimetres.
+        eyesResultRecorded:
+          type: string
+          enum:
+          - satisfactory
+          - refer
+          - not-examined
+          - ''
+          description: Optional practitioner-recorded eyes component result (satisfactory, refer, or not-examined);
+            cross-checked against the engine.
+        heartResultRecorded:
+          type: string
+          enum:
+          - satisfactory
+          - refer
+          - not-examined
+          - ''
+          description: Optional practitioner-recorded heart component result (satisfactory, refer, or
+            not-examined); cross-checked against the engine.
+        hipsResultRecorded:
+          type: string
+          enum:
+          - satisfactory
+          - refer
+          - not-examined
+          - ''
+          description: Optional practitioner-recorded hips component result (satisfactory, refer, or not-examined);
+            cross-checked against the engine.
+        testesResultRecorded:
+          type: string
+          enum:
+          - satisfactory
+          - refer
+          - not-examined
+          - not-applicable
+          - ''
+          description: Optional practitioner-recorded testes component result (satisfactory, refer, not-examined,
+            or not-applicable); cross-checked against the engine.
+        clinicalNote:
+          type: string
+          description: Optional free-text clinical narrative shown in the summary.
     Patient:
       type: object
       properties:
@@ -2399,6 +3623,173 @@ components:
       - sex
       - allergiesSummary
       description: Patient demographic information for the infant examined by the NIPE screening record.
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full name of the infant as recorded on the wristband.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address (of the parent or guardian).
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number (of the parent or guardian).
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height or length in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
+      required:
+      - name
+      - birthDate
+      - sex
+      - allergiesSummary
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full name of the infant as recorded on the wristband.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address (of the parent or guardian).
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number (of the parent or guardian).
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height or length in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
     Problem:
       type: object
       description: RFC 9457 problem details

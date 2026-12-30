@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Principal"
+              $ref: "#/components/schemas/PrincipalCreate"
       responses:
         "200":
           description: The newly created Principal
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Principal"
+              $ref: "#/components/schemas/PrincipalPatch"
       responses:
         "200":
           description: The updated Principal
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Principal"
+              $ref: "#/components/schemas/PrincipalCreate"
       responses:
         "200":
           description: The updated Principal
@@ -340,3 +340,62 @@ components:
         - name
         - birth_date
       description: "Principal: the person making the health care power of attorney."
+    PrincipalCreate:
+      type: object
+      description: Writable fields to create or replace a Principal (server-managed id, created_at, and updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full legal name of the principal.
+        birth_date:
+          type: string
+          format: date
+          description: Date of birth of the principal; used to check the principal was an adult when signing.
+        email:
+          type: [string, 'null']
+          description: Email address.
+        phone:
+          type: [string, 'null']
+          description: Phone number.
+        postal_address_as_full_text:
+          type: [string, 'null']
+          description: Postal address as a single text block.
+        state_as_iso_3166_2_us:
+          type: [string, 'null']
+          maxLength: 2
+          description: State of residence as a two-letter USPS code; selects the state rule table.
+        postcode:
+          type: [string, 'null']
+          description: ZIP code.
+      required:
+        - name
+        - birth_date
+    PrincipalPatch:
+      type: object
+      description: Partial merge-patch fields for a Principal (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full legal name of the principal.
+        birth_date:
+          type: string
+          format: date
+          description: Date of birth of the principal; used to check the principal was an adult when signing.
+        email:
+          type: [string, 'null']
+          description: Email address.
+        phone:
+          type: [string, 'null']
+          description: Phone number.
+        postal_address_as_full_text:
+          type: [string, 'null']
+          description: Postal address as a single text block.
+        state_as_iso_3166_2_us:
+          type: [string, 'null']
+          maxLength: 2
+          description: State of residence as a two-letter USPS code; selects the state rule table.
+        postcode:
+          type: [string, 'null']
+          description: ZIP code.

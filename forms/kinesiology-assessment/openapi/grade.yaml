@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradeCreate"
       responses:
         "200":
           description: The newly created Grade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradePatch"
       responses:
         "200":
           description: The updated Grade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradeCreate"
       responses:
         "200":
           description: The updated Grade
@@ -347,3 +347,73 @@ components:
         - pain_count
         - graded_at
       description: Computed FMS grading result for the kinesiology assessment. One-to-one child of assessment.
+    GradeCreate:
+      type: object
+      description: Writable fields to create or replace a Grade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        total_fms_score:
+          type: [integer, 'null']
+          format: int32
+          description: Total Functional Movement Screen score (0-21, sum of 7 movement test final scores). Null while an answer it needs is missing.
+        risk_category:
+          type: string
+          enum:
+            - low-risk
+            - moderate-risk
+            - at-risk
+            - ""
+          description: "FMS injury-risk category: low-risk (18-21), moderate-risk (15-17), or at-risk (0-14). Empty while an answer it needs is missing."
+        asymmetry_count:
+          type: integer
+          format: int32
+          description: Number of bilateral tests showing left-right score asymmetry.
+        pain_count:
+          type: integer
+          format: int32
+          description: Number of movement tests where pain was noted or clearing tests were positive.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the grading was computed.
+      required:
+        - assessment_id
+        - risk_category
+        - asymmetry_count
+        - pain_count
+        - graded_at
+    GradePatch:
+      type: object
+      description: Partial merge-patch fields for a Grade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        total_fms_score:
+          type: [integer, 'null']
+          format: int32
+          description: Total Functional Movement Screen score (0-21, sum of 7 movement test final scores). Null while an answer it needs is missing.
+        risk_category:
+          type: string
+          enum:
+            - low-risk
+            - moderate-risk
+            - at-risk
+            - ""
+          description: "FMS injury-risk category: low-risk (18-21), moderate-risk (15-17), or at-risk (0-14). Empty while an answer it needs is missing."
+        asymmetry_count:
+          type: integer
+          format: int32
+          description: Number of bilateral tests showing left-right score asymmetry.
+        pain_count:
+          type: integer
+          format: int32
+          description: Number of movement tests where pain was noted or clearing tests were positive.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the grading was computed.

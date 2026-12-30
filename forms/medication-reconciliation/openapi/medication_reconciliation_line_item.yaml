@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicationReconciliationLineItem"
+              $ref: "#/components/schemas/MedicationReconciliationLineItemCreate"
       responses:
         "200":
           description: The newly created MedicationReconciliationLineItem
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicationReconciliationLineItem"
+              $ref: "#/components/schemas/MedicationReconciliationLineItemPatch"
       responses:
         "200":
           description: The updated MedicationReconciliationLineItem
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicationReconciliationLineItem"
+              $ref: "#/components/schemas/MedicationReconciliationLineItemCreate"
       responses:
         "200":
           description: The updated MedicationReconciliationLineItem
@@ -406,3 +406,184 @@ components:
         - source_type
         - status
       description: Medication line items on either list (BPMH or inpatient), discriminated by list_source, cascading from the parent reconciliation.
+    MedicationReconciliationLineItemCreate:
+      type: object
+      description: Writable fields to create or replace a MedicationReconciliationLineItem (server-managed id, created_at, and updated_at omitted).
+      properties:
+        medication_reconciliation_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent medication reconciliation.
+        list_source:
+          type: string
+          enum:
+            - bpmh
+            - inpatient
+            - ""
+          description: "Which list this line belongs to: bpmh (best-possible medication history) or inpatient."
+        drug_name:
+          type: string
+          description: Generic (preferred) or brand name of the medicine.
+        form:
+          type: string
+          description: Pharmaceutical form, e.g. tablet, capsule, injection, patch.
+        dose:
+          type: string
+          description: "Dose as free text to preserve units, e.g. \"5 mg\"."
+        route:
+          type: string
+          enum:
+            - oral
+            - iv
+            - im
+            - subcutaneous
+            - topical
+            - inhaled
+            - other
+            - ""
+          description: "Route of administration: oral, iv, im, subcutaneous, topical, inhaled, or other."
+        frequency:
+          type: string
+          description: "Dosing frequency as free text, e.g. \"once daily\", \"BD\", \"PRN\"."
+        indication:
+          type: string
+          description: Reason the medicine is prescribed.
+        high_risk_class:
+          type: string
+          enum:
+            - none
+            - anticoagulant
+            - insulin
+            - opioid
+            - other
+            - ""
+          description: "High-risk medicine class: none, anticoagulant, insulin, opioid, or other."
+        adherence:
+          type: string
+          enum:
+            - taking
+            - not-taking
+            - intermittent
+            - unknown
+            - ""
+          description: "Patient adherence: taking, not-taking, intermittent, or unknown."
+        source_type:
+          type: string
+          enum:
+            - patient-interview
+            - carer-interview
+            - gp-record
+            - repeat-prescription
+            - community-pharmacy
+            - dispensing-history
+            - previous-discharge-summary
+            - own-drugs-bag
+            - care-home-mar
+            - ""
+          description: "Information source this line came from: patient-interview, carer-interview, gp-record, repeat-prescription, community-pharmacy, dispensing-history, previous-discharge-summary, own-drugs-bag, or care-home-mar."
+        status:
+          type: string
+          enum:
+            - active
+            - held
+            - stopped
+            - suspended
+            - ""
+          description: "Prescribing status for inpatient rows: active, held, stopped, or suspended."
+      required:
+        - medication_reconciliation_id
+        - list_source
+        - drug_name
+        - form
+        - dose
+        - route
+        - frequency
+        - indication
+        - high_risk_class
+        - adherence
+        - source_type
+        - status
+    MedicationReconciliationLineItemPatch:
+      type: object
+      description: Partial merge-patch fields for a MedicationReconciliationLineItem (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        medication_reconciliation_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent medication reconciliation.
+        list_source:
+          type: string
+          enum:
+            - bpmh
+            - inpatient
+            - ""
+          description: "Which list this line belongs to: bpmh (best-possible medication history) or inpatient."
+        drug_name:
+          type: string
+          description: Generic (preferred) or brand name of the medicine.
+        form:
+          type: string
+          description: Pharmaceutical form, e.g. tablet, capsule, injection, patch.
+        dose:
+          type: string
+          description: "Dose as free text to preserve units, e.g. \"5 mg\"."
+        route:
+          type: string
+          enum:
+            - oral
+            - iv
+            - im
+            - subcutaneous
+            - topical
+            - inhaled
+            - other
+            - ""
+          description: "Route of administration: oral, iv, im, subcutaneous, topical, inhaled, or other."
+        frequency:
+          type: string
+          description: "Dosing frequency as free text, e.g. \"once daily\", \"BD\", \"PRN\"."
+        indication:
+          type: string
+          description: Reason the medicine is prescribed.
+        high_risk_class:
+          type: string
+          enum:
+            - none
+            - anticoagulant
+            - insulin
+            - opioid
+            - other
+            - ""
+          description: "High-risk medicine class: none, anticoagulant, insulin, opioid, or other."
+        adherence:
+          type: string
+          enum:
+            - taking
+            - not-taking
+            - intermittent
+            - unknown
+            - ""
+          description: "Patient adherence: taking, not-taking, intermittent, or unknown."
+        source_type:
+          type: string
+          enum:
+            - patient-interview
+            - carer-interview
+            - gp-record
+            - repeat-prescription
+            - community-pharmacy
+            - dispensing-history
+            - previous-discharge-summary
+            - own-drugs-bag
+            - care-home-mar
+            - ""
+          description: "Information source this line came from: patient-interview, carer-interview, gp-record, repeat-prescription, community-pharmacy, dispensing-history, previous-discharge-summary, own-drugs-bag, or care-home-mar."
+        status:
+          type: string
+          enum:
+            - active
+            - held
+            - stopped
+            - suspended
+            - ""
+          description: "Prescribing status for inpatient rows: active, held, stopped, or suspended."

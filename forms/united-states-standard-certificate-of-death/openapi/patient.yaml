@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Patient"
+              $ref: "#/components/schemas/PatientCreate"
       responses:
         "200":
           description: The newly created Patient
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Patient"
+              $ref: "#/components/schemas/PatientPatch"
       responses:
         "200":
           description: The updated Patient
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Patient"
+              $ref: "#/components/schemas/PatientCreate"
       responses:
         "200":
           description: The updated Patient
@@ -353,3 +353,87 @@ components:
         - birth_date
         - sex
       description: Patient demographic information for the deceased whose cause of death this death certificate records.
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full name of the deceased.
+        birth_date:
+          type: string
+          format: date
+          description: Date of birth of the deceased.
+        sex:
+          type: string
+          enum:
+            - female
+            - male
+            - unknown
+            - ""
+          description: "Sex recorded for the deceased: female, male, other, or unknown."
+        email:
+          type: [string, 'null']
+          description: Email address.
+        phone:
+          type: [string, 'null']
+          description: Phone number.
+        postal_address_as_full_text:
+          type: [string, 'null']
+          description: Postal address as a single text block.
+        country_as_iso_3166_1_alpha_2:
+          type: [string, 'null']
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type: [string, 'null']
+          description: Postal code.
+        hospital_mrn:
+          type: [string, 'null']
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+      required:
+        - name
+        - birth_date
+        - sex
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full name of the deceased.
+        birth_date:
+          type: string
+          format: date
+          description: Date of birth of the deceased.
+        sex:
+          type: string
+          enum:
+            - female
+            - male
+            - unknown
+            - ""
+          description: "Sex recorded for the deceased: female, male, other, or unknown."
+        email:
+          type: [string, 'null']
+          description: Email address.
+        phone:
+          type: [string, 'null']
+          description: Phone number.
+        postal_address_as_full_text:
+          type: [string, 'null']
+          description: Postal address as a single text block.
+        country_as_iso_3166_1_alpha_2:
+          type: [string, 'null']
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type: [string, 'null']
+          description: Postal code.
+        hospital_mrn:
+          type: [string, 'null']
+          maxLength: 50
+          description: Local hospital medical record number (MRN).

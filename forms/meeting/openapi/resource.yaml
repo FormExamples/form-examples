@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Resource"
+              $ref: "#/components/schemas/ResourceCreate"
       responses:
         "200":
           description: The newly created Resource
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Resource"
+              $ref: "#/components/schemas/ResourcePatch"
       responses:
         "200":
           description: The updated Resource
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Resource"
+              $ref: "#/components/schemas/ResourceCreate"
       responses:
         "200":
           description: The updated Resource
@@ -382,3 +382,139 @@ components:
         - status
         - notes
       description: "A resource required for the meeting: room, equipment, document, link, budget line, catering, interpreter, transport. Tracks quantity, cost, reservation status."
+    ResourceCreate:
+      type: object
+      description: Writable fields to create or replace a Resource (server-managed id, created_at, and updated_at omitted).
+      properties:
+        meeting_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent meeting.
+        position:
+          type: integer
+          format: int32
+          description: Zero-based ordinal of the resource in the list.
+        resource_type:
+          type: string
+          enum:
+            - room
+            - equipment
+            - document
+            - link
+            - budget
+            - catering
+            - interpreter
+            - transport
+            - other
+            - ""
+          description: "Type of resource: room, equipment, document, link, budget, catering, interpreter, transport, other."
+        name:
+          type: string
+          maxLength: 255
+          description: Name or short identifier of the resource.
+        quantity:
+          type: [integer, 'null']
+          format: int32
+          description: Quantity required (e.g. 12 chairs, 1 projector).
+        unit:
+          type: string
+          maxLength: 40
+          description: Unit of quantity (e.g. seats, licences, GBP, USD).
+        url:
+          type: string
+          maxLength: 500
+          description: URL of the resource (document link, room booking page, equipment record).
+        cost_amount:
+          type: [number, 'null']
+          format: double
+          description: Cost amount in the cost_currency.
+        cost_currency:
+          type: string
+          maxLength: 3
+          description: ISO 4217 currency code (e.g. GBP, USD, EUR).
+        status:
+          type: string
+          enum:
+            - requested
+            - reserved
+            - confirmed
+            - unavailable
+            - cancelled
+            - ""
+          description: "Reservation status: requested, reserved, confirmed, unavailable, cancelled."
+        notes:
+          type: string
+          description: Free-text notes — e.g. supplier, vendor, point of contact.
+      required:
+        - meeting_id
+        - position
+        - resource_type
+        - name
+        - unit
+        - url
+        - cost_currency
+        - status
+        - notes
+    ResourcePatch:
+      type: object
+      description: Partial merge-patch fields for a Resource (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        meeting_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent meeting.
+        position:
+          type: integer
+          format: int32
+          description: Zero-based ordinal of the resource in the list.
+        resource_type:
+          type: string
+          enum:
+            - room
+            - equipment
+            - document
+            - link
+            - budget
+            - catering
+            - interpreter
+            - transport
+            - other
+            - ""
+          description: "Type of resource: room, equipment, document, link, budget, catering, interpreter, transport, other."
+        name:
+          type: string
+          maxLength: 255
+          description: Name or short identifier of the resource.
+        quantity:
+          type: [integer, 'null']
+          format: int32
+          description: Quantity required (e.g. 12 chairs, 1 projector).
+        unit:
+          type: string
+          maxLength: 40
+          description: Unit of quantity (e.g. seats, licences, GBP, USD).
+        url:
+          type: string
+          maxLength: 500
+          description: URL of the resource (document link, room booking page, equipment record).
+        cost_amount:
+          type: [number, 'null']
+          format: double
+          description: Cost amount in the cost_currency.
+        cost_currency:
+          type: string
+          maxLength: 3
+          description: ISO 4217 currency code (e.g. GBP, USD, EUR).
+        status:
+          type: string
+          enum:
+            - requested
+            - reserved
+            - confirmed
+            - unavailable
+            - cancelled
+            - ""
+          description: "Reservation status: requested, reserved, confirmed, unavailable, cancelled."
+        notes:
+          type: string
+          description: Free-text notes — e.g. supplier, vendor, point of contact.

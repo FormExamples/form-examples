@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ExpenseReimbursementGradeRule"
+              $ref: "#/components/schemas/ExpenseReimbursementGradeRuleCreate"
       responses:
         "200":
           description: The newly created ExpenseReimbursementGradeRule
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ExpenseReimbursementGradeRule"
+              $ref: "#/components/schemas/ExpenseReimbursementGradeRulePatch"
       responses:
         "200":
           description: The updated ExpenseReimbursementGradeRule
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ExpenseReimbursementGradeRule"
+              $ref: "#/components/schemas/ExpenseReimbursementGradeRuleCreate"
       responses:
         "200":
           description: The updated ExpenseReimbursementGradeRule
@@ -343,3 +343,65 @@ components:
         - category
         - description
       description: Audit trail of every compliance / completeness / approval rule that fired for this claim.
+    ExpenseReimbursementGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a ExpenseReimbursementGradeRule (server-managed id, created_at, and updated_at omitted).
+      properties:
+        expense_reimbursement_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the expense_reimbursement_grade table.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Rule ID.
+        axis:
+          type: string
+          enum:
+            - compliance
+            - completeness
+            - approval
+            - ""
+          description: "Axis. One of: compliance, completeness, approval."
+        category:
+          type: string
+          maxLength: 50
+          description: Category.
+        description:
+          type: string
+          maxLength: 500
+          description: Description.
+      required:
+        - expense_reimbursement_grade_id
+        - rule_id
+        - axis
+        - category
+        - description
+    ExpenseReimbursementGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a ExpenseReimbursementGradeRule (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        expense_reimbursement_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the expense_reimbursement_grade table.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Rule ID.
+        axis:
+          type: string
+          enum:
+            - compliance
+            - completeness
+            - approval
+            - ""
+          description: "Axis. One of: compliance, completeness, approval."
+        category:
+          type: string
+          maxLength: 50
+          description: Category.
+        description:
+          type: string
+          maxLength: 500
+          description: Description.

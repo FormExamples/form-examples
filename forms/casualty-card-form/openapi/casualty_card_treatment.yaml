@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CasualtyCardTreatment"
+              $ref: "#/components/schemas/CasualtyCardTreatmentCreate"
       responses:
         "200":
           description: The newly created CasualtyCardTreatment
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CasualtyCardTreatment"
+              $ref: "#/components/schemas/CasualtyCardTreatmentPatch"
       responses:
         "200":
           description: The updated CasualtyCardTreatment
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CasualtyCardTreatment"
+              $ref: "#/components/schemas/CasualtyCardTreatmentCreate"
       responses:
         "200":
           description: The updated CasualtyCardTreatment
@@ -336,3 +336,52 @@ components:
         - oxygen_therapy_flow_rate
         - tetanus_prophylaxis
       description: 1:1 with casualty_card. Oxygen therapy and tetanus prophylaxis. Medications, fluids, and procedures are separate tables.
+    CasualtyCardTreatmentCreate:
+      type: object
+      description: Writable fields to create or replace a CasualtyCardTreatment (server-managed id, created_at, and updated_at omitted).
+      properties:
+        casualty_card_id:
+          type: string
+          format: uuid
+          description: FK to casualty_card (UNIQUE = 1:1 relationship).
+        oxygen_therapy_device:
+          type: string
+          description: Oxygen delivery device (e.g. nasal cannula, simple face mask, non-rebreather mask).
+        oxygen_therapy_flow_rate:
+          type: string
+          description: Oxygen flow rate (e.g. 2L/min, 15L/min).
+        tetanus_prophylaxis:
+          type: string
+          enum:
+            - given
+            - not-indicated
+            - status-checked
+            - ""
+          description: "Tetanus prophylaxis status: given, not-indicated, status-checked, or empty string if unanswered."
+      required:
+        - casualty_card_id
+        - oxygen_therapy_device
+        - oxygen_therapy_flow_rate
+        - tetanus_prophylaxis
+    CasualtyCardTreatmentPatch:
+      type: object
+      description: Partial merge-patch fields for a CasualtyCardTreatment (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        casualty_card_id:
+          type: string
+          format: uuid
+          description: FK to casualty_card (UNIQUE = 1:1 relationship).
+        oxygen_therapy_device:
+          type: string
+          description: Oxygen delivery device (e.g. nasal cannula, simple face mask, non-rebreather mask).
+        oxygen_therapy_flow_rate:
+          type: string
+          description: Oxygen flow rate (e.g. 2L/min, 15L/min).
+        tetanus_prophylaxis:
+          type: string
+          enum:
+            - given
+            - not-indicated
+            - status-checked
+            - ""
+          description: "Tetanus prophylaxis status: given, not-indicated, status-checked, or empty string if unanswered."

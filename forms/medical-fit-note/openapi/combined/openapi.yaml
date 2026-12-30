@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Employee'
+              $ref: '#/components/schemas/EmployeeCreate'
       responses:
         '200':
           description: The newly created Employee
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Employee'
+              $ref: '#/components/schemas/EmployeePatch'
       responses:
         '200':
           description: The updated Employee
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Employee'
+              $ref: '#/components/schemas/EmployeeCreate'
       responses:
         '200':
           description: The updated Employee
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalFitNoteGradeFlag'
+              $ref: '#/components/schemas/MedicalFitNoteGradeFlagCreate'
       responses:
         '200':
           description: The newly created MedicalFitNoteGradeFlag
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalFitNoteGradeFlag'
+              $ref: '#/components/schemas/MedicalFitNoteGradeFlagPatch'
       responses:
         '200':
           description: The updated MedicalFitNoteGradeFlag
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalFitNoteGradeFlag'
+              $ref: '#/components/schemas/MedicalFitNoteGradeFlagCreate'
       responses:
         '200':
           description: The updated MedicalFitNoteGradeFlag
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalFitNoteGradeRule'
+              $ref: '#/components/schemas/MedicalFitNoteGradeRuleCreate'
       responses:
         '200':
           description: The newly created MedicalFitNoteGradeRule
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalFitNoteGradeRule'
+              $ref: '#/components/schemas/MedicalFitNoteGradeRulePatch'
       responses:
         '200':
           description: The updated MedicalFitNoteGradeRule
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalFitNoteGradeRule'
+              $ref: '#/components/schemas/MedicalFitNoteGradeRuleCreate'
       responses:
         '200':
           description: The updated MedicalFitNoteGradeRule
@@ -1113,7 +1113,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalFitNoteGrade'
+              $ref: '#/components/schemas/MedicalFitNoteGradeCreate'
       responses:
         '200':
           description: The newly created MedicalFitNoteGrade
@@ -1197,7 +1197,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalFitNoteGrade'
+              $ref: '#/components/schemas/MedicalFitNoteGradePatch'
       responses:
         '200':
           description: The updated MedicalFitNoteGrade
@@ -1244,7 +1244,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalFitNoteGrade'
+              $ref: '#/components/schemas/MedicalFitNoteGradeCreate'
       responses:
         '200':
           description: The updated MedicalFitNoteGrade
@@ -1371,7 +1371,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalFitNote'
+              $ref: '#/components/schemas/MedicalFitNoteCreate'
       responses:
         '200':
           description: The newly created MedicalFitNote
@@ -1455,7 +1455,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalFitNote'
+              $ref: '#/components/schemas/MedicalFitNotePatch'
       responses:
         '200':
           description: The updated MedicalFitNote
@@ -1502,7 +1502,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalFitNote'
+              $ref: '#/components/schemas/MedicalFitNoteCreate'
       responses:
         '200':
           description: The updated MedicalFitNote
@@ -1645,6 +1645,106 @@ components:
       - registrationNumber
       - practiceName
       description: Clinician.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone.
+        role:
+          type: string
+          enum:
+          - gp
+          - hospital-doctor
+          - nurse
+          - occupational-therapist
+          - pharmacist
+          - physiotherapist
+          - other
+          - ''
+          description: 'Role. One of: gp, hospital-doctor, nurse, occupational-therapist, pharmacist,
+            physiotherapist, other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Registration body. One of: GMC, NMC, HCPC, GPhC, other.'
+        registrationNumber:
+          type: string
+          description: Registration number.
+        practiceName:
+          type: string
+          description: Practice name.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+      - practiceName
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone.
+        role:
+          type: string
+          enum:
+          - gp
+          - hospital-doctor
+          - nurse
+          - occupational-therapist
+          - pharmacist
+          - physiotherapist
+          - other
+          - ''
+          description: 'Role. One of: gp, hospital-doctor, nurse, occupational-therapist, pharmacist,
+            physiotherapist, other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Registration body. One of: GMC, NMC, HCPC, GPhC, other.'
+        registrationNumber:
+          type: string
+          description: Registration number.
+        practiceName:
+          type: string
+          description: Practice name.
     Employee:
       type: object
       properties:
@@ -1714,6 +1814,113 @@ components:
       - employerName
       - jobTitle
       description: Employee.
+    EmployeeCreate:
+      type: object
+      description: Writable fields to create or replace a Employee (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Name.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as iso 3166 1 alpha 2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postcode.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United kingdom NHS number.
+        employerName:
+          type: string
+          description: Employer name.
+        jobTitle:
+          type: string
+          description: Job title.
+      required:
+      - name
+      - birthDate
+      - employerName
+      - jobTitle
+    EmployeePatch:
+      type: object
+      description: Partial merge-patch fields for a Employee (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Name.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as iso 3166 1 alpha 2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postcode.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United kingdom NHS number.
+        employerName:
+          type: string
+          description: Employer name.
+        jobTitle:
+          type: string
+          description: Job title.
     MedicalFitNote:
       type: object
       properties:
@@ -1874,6 +2081,153 @@ components:
       - employeeConsentToShare
       - clinicianDeclaration
       description: Medical fit note.
+    MedicalFitNoteCreate:
+      type: object
+      description: Writable fields to create or replace a MedicalFitNote (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        employeeId:
+          type: string
+          format: uuid
+          description: Foreign key to the employee table.
+        clinicianId:
+          type: string
+          format: uuid
+          description: Foreign key to the clinician table.
+        status:
+          type: string
+          enum:
+          - draft
+          - signed
+          - issued
+          - cancelled
+          description: Lifecycle status of this row.
+        assessmentDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Assessment date.
+        assessmentMethod:
+          type: string
+          enum:
+          - face-to-face
+          - video
+          - telephone
+          - records-review
+          - ''
+          description: 'Assessment method. One of: face-to-face, video, telephone, records-review.'
+        diagnosisPrimary:
+          type: string
+          maxLength: 255
+          description: Diagnosis primary.
+        diagnosisAdditional:
+          type: string
+          maxLength: 500
+          description: Diagnosis additional.
+        fitnessAdvice:
+          type: string
+          enum:
+          - not-fit-for-work
+          - may-be-fit-for-work
+          - ''
+          description: 'Fitness advice. One of: not-fit-for-work, may-be-fit-for-work.'
+        periodFrom:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Period from.
+        periodTo:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Period to.
+        periodDurationDays:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Period duration days.
+        reassessmentRequired:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Reassessment required. One of: yes, no.'
+        adjustmentPhasedReturn:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Adjustment phased return. One of: yes, no.'
+        adjustmentAlteredHours:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Adjustment altered hours. One of: yes, no.'
+        adjustmentAmendedDuties:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Adjustment amended duties. One of: yes, no.'
+        adjustmentWorkplaceAdaptations:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Adjustment workplace adaptations. One of: yes, no.'
+        functionalEffects:
+          type: string
+          description: Functional effects.
+        comments:
+          type: string
+          description: Comments.
+        employeeConsentToShare:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Employee consent to share. One of: yes, no.'
+        clinicianDeclaration:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Clinician declaration. One of: yes, no.'
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Signed at.
+      required:
+      - employeeId
+      - clinicianId
+      - status
+      - assessmentMethod
+      - diagnosisPrimary
+      - diagnosisAdditional
+      - fitnessAdvice
+      - reassessmentRequired
+      - adjustmentPhasedReturn
+      - adjustmentAlteredHours
+      - adjustmentAmendedDuties
+      - adjustmentWorkplaceAdaptations
+      - functionalEffects
+      - comments
+      - employeeConsentToShare
+      - clinicianDeclaration
     MedicalFitNoteGrade:
       type: object
       properties:
@@ -1932,6 +2286,51 @@ components:
       - approvalStatus
       - gradedAt
       description: Medical fit note grade.
+    MedicalFitNoteGradeCreate:
+      type: object
+      description: Writable fields to create or replace a MedicalFitNoteGrade (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        medicalFitNoteId:
+          type: string
+          format: uuid
+          description: Foreign key to the medical_fit_note table.
+        outcome:
+          type: string
+          enum:
+          - not-fit-for-work
+          - may-be-fit-for-work
+          - ''
+          description: 'Outcome. One of: not-fit-for-work, may-be-fit-for-work.'
+        approvalStatus:
+          type: string
+          enum:
+          - approved
+          - needs-completion
+          - blocked
+          - ''
+          description: 'Approval status. One of: approved, needs-completion, blocked.'
+        durationDays:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Duration days.
+        adjustmentCount:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Adjustment count.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Graded at.
+      required:
+      - medicalFitNoteId
+      - outcome
+      - approvalStatus
+      - gradedAt
     MedicalFitNoteGradeFlag:
       type: object
       properties:
@@ -1997,6 +2396,143 @@ components:
       - description
       - suggestedAction
       description: Medical fit note grade flag.
+    MedicalFitNoteGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a MedicalFitNoteGradeFlag (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        medicalFitNoteGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the medical_fit_note_grade table.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Flag ID.
+        category:
+          type: string
+          enum:
+          - missing-diagnosis
+          - missing-assessment
+          - invalid-period
+          - long-period-without-review
+          - missing-adjustments
+          - missing-consent
+          - missing-declaration
+          - unregistered-clinician
+          - backdated
+          - other
+          - ''
+          description: 'Category. One of: missing-diagnosis, missing-assessment, invalid-period, long-period-without-review,
+            missing-adjustments, missing-consent, missing-declaration, unregistered-clinician, ….'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority. One of: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Description.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested action.
+      required:
+      - medicalFitNoteGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    MedicalFitNoteGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a MedicalFitNoteGradeFlag (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        medicalFitNoteGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the medical_fit_note_grade table.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Flag ID.
+        category:
+          type: string
+          enum:
+          - missing-diagnosis
+          - missing-assessment
+          - invalid-period
+          - long-period-without-review
+          - missing-adjustments
+          - missing-consent
+          - missing-declaration
+          - unregistered-clinician
+          - backdated
+          - other
+          - ''
+          description: 'Category. One of: missing-diagnosis, missing-assessment, invalid-period, long-period-without-review,
+            missing-adjustments, missing-consent, missing-declaration, unregistered-clinician, ….'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority. One of: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Description.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested action.
+    MedicalFitNoteGradePatch:
+      type: object
+      description: Partial merge-patch fields for a MedicalFitNoteGrade (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        medicalFitNoteId:
+          type: string
+          format: uuid
+          description: Foreign key to the medical_fit_note table.
+        outcome:
+          type: string
+          enum:
+          - not-fit-for-work
+          - may-be-fit-for-work
+          - ''
+          description: 'Outcome. One of: not-fit-for-work, may-be-fit-for-work.'
+        approvalStatus:
+          type: string
+          enum:
+          - approved
+          - needs-completion
+          - blocked
+          - ''
+          description: 'Approval status. One of: approved, needs-completion, blocked.'
+        durationDays:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Duration days.
+        adjustmentCount:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Adjustment count.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Graded at.
     MedicalFitNoteGradeRule:
       type: object
       properties:
@@ -2036,6 +2572,183 @@ components:
       - category
       - description
       description: Medical fit note grade rule.
+    MedicalFitNoteGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a MedicalFitNoteGradeRule (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        gradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the medical_fit_note_grade table.
+        ruleId:
+          type: string
+          maxLength: 30
+          description: Rule ID.
+        category:
+          type: string
+          maxLength: 50
+          description: Category.
+        description:
+          type: string
+          maxLength: 500
+          description: Description.
+      required:
+      - gradeId
+      - ruleId
+      - category
+      - description
+    MedicalFitNoteGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a MedicalFitNoteGradeRule (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        gradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the medical_fit_note_grade table.
+        ruleId:
+          type: string
+          maxLength: 30
+          description: Rule ID.
+        category:
+          type: string
+          maxLength: 50
+          description: Category.
+        description:
+          type: string
+          maxLength: 500
+          description: Description.
+    MedicalFitNotePatch:
+      type: object
+      description: Partial merge-patch fields for a MedicalFitNote (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        employeeId:
+          type: string
+          format: uuid
+          description: Foreign key to the employee table.
+        clinicianId:
+          type: string
+          format: uuid
+          description: Foreign key to the clinician table.
+        status:
+          type: string
+          enum:
+          - draft
+          - signed
+          - issued
+          - cancelled
+          description: Lifecycle status of this row.
+        assessmentDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Assessment date.
+        assessmentMethod:
+          type: string
+          enum:
+          - face-to-face
+          - video
+          - telephone
+          - records-review
+          - ''
+          description: 'Assessment method. One of: face-to-face, video, telephone, records-review.'
+        diagnosisPrimary:
+          type: string
+          maxLength: 255
+          description: Diagnosis primary.
+        diagnosisAdditional:
+          type: string
+          maxLength: 500
+          description: Diagnosis additional.
+        fitnessAdvice:
+          type: string
+          enum:
+          - not-fit-for-work
+          - may-be-fit-for-work
+          - ''
+          description: 'Fitness advice. One of: not-fit-for-work, may-be-fit-for-work.'
+        periodFrom:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Period from.
+        periodTo:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Period to.
+        periodDurationDays:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Period duration days.
+        reassessmentRequired:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Reassessment required. One of: yes, no.'
+        adjustmentPhasedReturn:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Adjustment phased return. One of: yes, no.'
+        adjustmentAlteredHours:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Adjustment altered hours. One of: yes, no.'
+        adjustmentAmendedDuties:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Adjustment amended duties. One of: yes, no.'
+        adjustmentWorkplaceAdaptations:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Adjustment workplace adaptations. One of: yes, no.'
+        functionalEffects:
+          type: string
+          description: Functional effects.
+        comments:
+          type: string
+          description: Comments.
+        employeeConsentToShare:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Employee consent to share. One of: yes, no.'
+        clinicianDeclaration:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Clinician declaration. One of: yes, no.'
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Signed at.
     Problem:
       type: object
       description: RFC 9457 problem details

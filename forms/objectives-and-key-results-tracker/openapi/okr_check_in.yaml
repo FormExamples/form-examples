@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/OkrCheckIn"
+              $ref: "#/components/schemas/OkrCheckInCreate"
       responses:
         "200":
           description: The newly created OkrCheckIn
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/OkrCheckIn"
+              $ref: "#/components/schemas/OkrCheckInPatch"
       responses:
         "200":
           description: The updated OkrCheckIn
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/OkrCheckIn"
+              $ref: "#/components/schemas/OkrCheckInCreate"
       responses:
         "200":
           description: The updated OkrCheckIn
@@ -344,3 +344,66 @@ components:
         - blockers
         - asks
       description: Periodic progress check-in narrative for an objective. Many rows per okr_objective.
+    OkrCheckInCreate:
+      type: object
+      description: Writable fields to create or replace a OkrCheckIn (server-managed id, created_at, and updated_at omitted).
+      properties:
+        okr_objective_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent okr_objective.
+        checked_in_at:
+          type: string
+          format: date-time
+          description: When this check-in was made.
+        narrative:
+          type: string
+          description: Free-text update narrative.
+        since_last_changes:
+          type: string
+          description: Summary of what changed since the previous check-in.
+        blockers:
+          type: string
+          description: Current blockers as of this check-in.
+        asks:
+          type: string
+          description: Asks for help / decisions / resources at this check-in.
+        confidence_decile_at_check_in:
+          type: [integer, 'null']
+          format: int32
+          description: Confidence decile snapshot 1-10 at this check-in; used by the confidence-collapse flag.
+      required:
+        - okr_objective_id
+        - checked_in_at
+        - narrative
+        - since_last_changes
+        - blockers
+        - asks
+    OkrCheckInPatch:
+      type: object
+      description: Partial merge-patch fields for a OkrCheckIn (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        okr_objective_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent okr_objective.
+        checked_in_at:
+          type: string
+          format: date-time
+          description: When this check-in was made.
+        narrative:
+          type: string
+          description: Free-text update narrative.
+        since_last_changes:
+          type: string
+          description: Summary of what changed since the previous check-in.
+        blockers:
+          type: string
+          description: Current blockers as of this check-in.
+        asks:
+          type: string
+          description: Asks for help / decisions / resources at this check-in.
+        confidence_decile_at_check_in:
+          type: [integer, 'null']
+          format: int32
+          description: Confidence decile snapshot 1-10 at this check-in; used by the confidence-collapse flag.

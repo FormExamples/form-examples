@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Applicant'
+              $ref: '#/components/schemas/ApplicantCreate'
       responses:
         '200':
           description: The newly created Applicant
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Applicant'
+              $ref: '#/components/schemas/ApplicantPatch'
       responses:
         '200':
           description: The updated Applicant
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Applicant'
+              $ref: '#/components/schemas/ApplicantCreate'
       responses:
         '200':
           description: The updated Applicant
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BillingAuthority'
+              $ref: '#/components/schemas/BillingAuthorityCreate'
       responses:
         '200':
           description: The newly created BillingAuthority
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BillingAuthority'
+              $ref: '#/components/schemas/BillingAuthorityPatch'
       responses:
         '200':
           description: The updated BillingAuthority
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BillingAuthority'
+              $ref: '#/components/schemas/BillingAuthorityCreate'
       responses:
         '200':
           description: The updated BillingAuthority
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Occupant'
+              $ref: '#/components/schemas/OccupantCreate'
       responses:
         '200':
           description: The newly created Occupant
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Occupant'
+              $ref: '#/components/schemas/OccupantPatch'
       responses:
         '200':
           description: The updated Occupant
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Occupant'
+              $ref: '#/components/schemas/OccupantCreate'
       responses:
         '200':
           description: The updated Occupant
@@ -869,7 +869,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomCouncilTaxDiscountApplicationGradeFlag'
+              $ref: '#/components/schemas/UnitedKingdomCouncilTaxDiscountApplicationGradeFlagCreate'
       responses:
         '200':
           description: The newly created UnitedKingdomCouncilTaxDiscountApplicationGradeFlag
@@ -953,7 +953,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomCouncilTaxDiscountApplicationGradeFlag'
+              $ref: '#/components/schemas/UnitedKingdomCouncilTaxDiscountApplicationGradeFlagPatch'
       responses:
         '200':
           description: The updated UnitedKingdomCouncilTaxDiscountApplicationGradeFlag
@@ -1000,7 +1000,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomCouncilTaxDiscountApplicationGradeFlag'
+              $ref: '#/components/schemas/UnitedKingdomCouncilTaxDiscountApplicationGradeFlagCreate'
       responses:
         '200':
           description: The updated UnitedKingdomCouncilTaxDiscountApplicationGradeFlag
@@ -1128,7 +1128,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomCouncilTaxDiscountApplicationGradeRule'
+              $ref: '#/components/schemas/UnitedKingdomCouncilTaxDiscountApplicationGradeRuleCreate'
       responses:
         '200':
           description: The newly created UnitedKingdomCouncilTaxDiscountApplicationGradeRule
@@ -1212,7 +1212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomCouncilTaxDiscountApplicationGradeRule'
+              $ref: '#/components/schemas/UnitedKingdomCouncilTaxDiscountApplicationGradeRulePatch'
       responses:
         '200':
           description: The updated UnitedKingdomCouncilTaxDiscountApplicationGradeRule
@@ -1259,7 +1259,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomCouncilTaxDiscountApplicationGradeRule'
+              $ref: '#/components/schemas/UnitedKingdomCouncilTaxDiscountApplicationGradeRuleCreate'
       responses:
         '200':
           description: The updated UnitedKingdomCouncilTaxDiscountApplicationGradeRule
@@ -1386,7 +1386,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomCouncilTaxDiscountApplicationGrade'
+              $ref: '#/components/schemas/UnitedKingdomCouncilTaxDiscountApplicationGradeCreate'
       responses:
         '200':
           description: The newly created UnitedKingdomCouncilTaxDiscountApplicationGrade
@@ -1470,7 +1470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomCouncilTaxDiscountApplicationGrade'
+              $ref: '#/components/schemas/UnitedKingdomCouncilTaxDiscountApplicationGradePatch'
       responses:
         '200':
           description: The updated UnitedKingdomCouncilTaxDiscountApplicationGrade
@@ -1517,7 +1517,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomCouncilTaxDiscountApplicationGrade'
+              $ref: '#/components/schemas/UnitedKingdomCouncilTaxDiscountApplicationGradeCreate'
       responses:
         '200':
           description: The updated UnitedKingdomCouncilTaxDiscountApplicationGrade
@@ -1644,7 +1644,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomCouncilTaxDiscountApplication'
+              $ref: '#/components/schemas/UnitedKingdomCouncilTaxDiscountApplicationCreate'
       responses:
         '200':
           description: The newly created UnitedKingdomCouncilTaxDiscountApplication
@@ -1728,7 +1728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomCouncilTaxDiscountApplication'
+              $ref: '#/components/schemas/UnitedKingdomCouncilTaxDiscountApplicationPatch'
       responses:
         '200':
           description: The updated UnitedKingdomCouncilTaxDiscountApplication
@@ -1775,7 +1775,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomCouncilTaxDiscountApplication'
+              $ref: '#/components/schemas/UnitedKingdomCouncilTaxDiscountApplicationCreate'
       responses:
         '200':
           description: The updated UnitedKingdomCouncilTaxDiscountApplication
@@ -1895,6 +1895,87 @@ components:
       - birthDate
       description: 'The liable person applying for the Council Tax discount: name, birth date and contact
         details.'
+    ApplicantCreate:
+      type: object
+      description: Writable fields to create or replace a Applicant (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full name of the applicant (the liable person).
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth of the applicant.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+      required:
+      - name
+      - birthDate
+    ApplicantPatch:
+      type: object
+      description: Partial merge-patch fields for a Applicant (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full name of the applicant (the liable person).
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth of the applicant.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
     BillingAuthority:
       type: object
       properties:
@@ -1940,6 +2021,66 @@ components:
       - name
       description: The billing authority (local council in England) that receives the application and
         decides eligibility.
+    BillingAuthorityCreate:
+      type: object
+      description: Writable fields to create or replace a BillingAuthority (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Name of the billing authority.
+        gssCode:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: Office for National Statistics GSS code of the authority.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Council Tax team email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Council Tax team phone number.
+        websiteUrl:
+          type:
+          - string
+          - 'null'
+          description: Council Tax web page of the authority.
+      required:
+      - name
+    BillingAuthorityPatch:
+      type: object
+      description: Partial merge-patch fields for a BillingAuthority (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Name of the billing authority.
+        gssCode:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: Office for National Statistics GSS code of the authority.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Council Tax team email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Council Tax team phone number.
+        websiteUrl:
+          type:
+          - string
+          - 'null'
+          description: Council Tax web page of the authority.
     Occupant:
       type: object
       properties:
@@ -1999,6 +2140,91 @@ components:
       - evidenceHeld
       description: One person on the occupant roster of a Council Tax discount application, other than
         the applicant, with their status and whether evidence is held.
+    OccupantCreate:
+      type: object
+      description: Writable fields to create or replace a Occupant (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        unitedKingdomCouncilTaxDiscountApplicationId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent application.
+        name:
+          type: string
+          maxLength: 255
+          description: Full name of the occupant.
+        birthDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of birth of the occupant.
+        status:
+          type: string
+          enum:
+          - counted-adult
+          - full-time-student
+          - severely-mentally-impaired
+          - under-18
+          - apprentice
+          - education-18-19
+          - live-in-carer
+          - care-leaver
+          - other-disregarded
+          - ''
+          description: 'Status of the occupant: counted-adult or a disregarded status.'
+        evidenceHeld:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether evidence of the occupant's status is held (yes/no).
+      required:
+      - unitedKingdomCouncilTaxDiscountApplicationId
+      - name
+      - status
+      - evidenceHeld
+    OccupantPatch:
+      type: object
+      description: Partial merge-patch fields for a Occupant (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        unitedKingdomCouncilTaxDiscountApplicationId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent application.
+        name:
+          type: string
+          maxLength: 255
+          description: Full name of the occupant.
+        birthDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of birth of the occupant.
+        status:
+          type: string
+          enum:
+          - counted-adult
+          - full-time-student
+          - severely-mentally-impaired
+          - under-18
+          - apprentice
+          - education-18-19
+          - live-in-carer
+          - care-leaver
+          - other-disregarded
+          - ''
+          description: 'Status of the occupant: counted-adult or a disregarded status.'
+        evidenceHeld:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether evidence of the occupant's status is held (yes/no).
     Problem:
       type: object
       description: RFC 9457 problem details
@@ -2279,6 +2505,239 @@ components:
         table. The completeness and eligibility classification, the audit trail of fired rules and the
         flagged issues live in dedicated child tables. Eligibility is decided by the billing authority,
         not by this record.'
+    UnitedKingdomCouncilTaxDiscountApplicationCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedKingdomCouncilTaxDiscountApplication (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        applicantId:
+          type: string
+          format: uuid
+          description: Foreign key to the applicant (liable person).
+        billingAuthorityId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the billing authority the application is made to.
+        claimType:
+          type: string
+          enum:
+          - single-person-discount
+          - all-disregarded-discount
+          - student-exemption
+          - severe-mental-impairment
+          - disabled-band-reduction
+          - care-leaver-relief
+          - council-tax-reduction
+          - ''
+          description: 'Claim type: single-person-discount, all-disregarded-discount, student-exemption,
+            severe-mental-impairment, disabled-band-reduction, care-leaver-relief or council-tax-reduction.'
+        accountReference:
+          type: string
+          maxLength: 50
+          description: Council Tax account reference, if known.
+        applicationDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the application is made.
+        effectiveDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the discount should take effect from; earlier than the application date means
+            backdating.
+        applicantStatus:
+          type: string
+          enum:
+          - counted-adult
+          - full-time-student
+          - severely-mentally-impaired
+          - under-18
+          - apprentice
+          - education-18-19
+          - live-in-carer
+          - care-leaver
+          - other-disregarded
+          - ''
+          description: 'The applicant''s own status on the occupant roster: counted-adult or a disregarded
+            status.'
+        propertyAddressAsFullText:
+          type: string
+          description: Address of the property the Council Tax bill is for.
+        propertyPostcode:
+          type: string
+          maxLength: 10
+          description: Postcode of the property.
+        councilTaxBand:
+          type: string
+          enum:
+          - A
+          - B
+          - C
+          - D
+          - E
+          - F
+          - G
+          - H
+          - ''
+          description: Council Tax valuation band of the property, A to H.
+        mainResidence:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the property is the applicant's main home (yes/no).
+        liableRole:
+          type: string
+          enum:
+          - owner-occupier
+          - tenant
+          - landlord
+          - other
+          - ''
+          description: 'Role of the applicant in paying the Council Tax: owner-occupier, tenant, landlord
+            or other.'
+        otherOccupants:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether anyone other than the applicant lives in the property (yes/no); the occupant
+            table holds them.
+        smiCertificate:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a registered medical practitioner's certificate of severe mental impairment
+            is held (yes/no).
+        qualifyingBenefit:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the severely mentally impaired person receives a qualifying benefit (yes/no).
+        studentCertificate:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a course-provider student certificate is held (yes/no).
+        studentCourseMonths:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Length of the student course in months.
+        studentHoursPerWeek:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Weekly hours of study on the student course.
+        disabilityAdaptation:
+          type: string
+          enum:
+          - extra-bathroom
+          - extra-kitchen
+          - extra-room
+          - wheelchair-space
+          - none
+          - ''
+          description: 'Adaptation qualifying for the disabled band reduction: extra-bathroom, extra-kitchen,
+            extra-room, wheelchair-space or none.'
+        disabledPersonMainHome:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the property is the main home of a disabled person (yes/no).
+        apprenticeDeclaration:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the employer's apprentice declaration is held (yes/no).
+        careLeaverProof:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether proof from the looking-after local authority is held (yes/no).
+        careLeaverAgeYears:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Age of the care leaver in years.
+        evidenceNotes:
+          type: string
+          description: Free-text list of supporting documents.
+        declaredTrue:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Declaration that the information is true and complete (yes/no).
+        agreesToReportChanges:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Agreement to report a change in circumstances within 21 days (yes/no).
+        fraudWarningAcknowledged:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Acknowledgement of the penalty and prosecution warning for false information (yes/no).
+        declarantName:
+          type: string
+          description: Name of the person making the declaration.
+        declarationDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of the declaration.
+      required:
+      - applicantId
+      - claimType
+      - accountReference
+      - applicantStatus
+      - propertyAddressAsFullText
+      - propertyPostcode
+      - councilTaxBand
+      - mainResidence
+      - liableRole
+      - otherOccupants
+      - smiCertificate
+      - qualifyingBenefit
+      - studentCertificate
+      - disabilityAdaptation
+      - disabledPersonMainHome
+      - apprenticeDeclaration
+      - careLeaverProof
+      - evidenceNotes
+      - declaredTrue
+      - agreesToReportChanges
+      - fraudWarningAcknowledged
+      - declarantName
     UnitedKingdomCouncilTaxDiscountApplicationGrade:
       type: object
       properties:
@@ -2343,6 +2802,54 @@ components:
         The engine classifies the application as likely-eligible, incomplete or likely-ineligible, counts
         the adults and states the indicative outcome. It is not a decision: eligibility is decided by
         the billing authority.'
+    UnitedKingdomCouncilTaxDiscountApplicationGradeCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedKingdomCouncilTaxDiscountApplicationGrade
+        (server-managed id, created_at, and updated_at omitted).
+      properties:
+        unitedKingdomCouncilTaxDiscountApplicationId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent application (unique, 1:1).
+        eligibilityClass:
+          type: string
+          enum:
+          - likely-eligible
+          - incomplete
+          - likely-ineligible
+          - ''
+          description: 'Eligibility classification: likely-eligible, incomplete or likely-ineligible (likely-ineligible
+            takes precedence).'
+        countedAdults:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Number of counted adults: the applicant and occupants who are not disregarded.'
+        indicativeOutcome:
+          type: string
+          enum:
+          - 25-percent-discount
+          - 50-percent-discount
+          - full-exemption
+          - smi-disregard
+          - band-reduction
+          - care-leaver-relief
+          - means-tested-reduction
+          - none
+          - ''
+          description: 'Indicative outcome if the authority agrees: 25-percent-discount, 50-percent-discount,
+            full-exemption, smi-disregard, band-reduction, care-leaver-relief, means-tested-reduction
+            or none.'
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.
+      required:
+      - unitedKingdomCouncilTaxDiscountApplicationId
+      - eligibilityClass
+      - indicativeOutcome
+      - gradedAt
     UnitedKingdomCouncilTaxDiscountApplicationGradeFlag:
       type: object
       properties:
@@ -2413,6 +2920,154 @@ components:
       - suggestedAction
       description: Flagged issues that fire independently of the eligibility class, with a priority and
         a suggested action for the applicant or the billing authority.
+    UnitedKingdomCouncilTaxDiscountApplicationGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedKingdomCouncilTaxDiscountApplicationGradeFlag
+        (server-managed id, created_at, and updated_at omitted).
+      properties:
+        unitedKingdomCouncilTaxDiscountApplicationGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable identifier of the flag.
+        category:
+          type: string
+          enum:
+          - adult-count-mismatch
+          - not-main-residence
+          - student-evidence
+          - smi-evidence
+          - disability-adaptation
+          - disregard-evidence
+          - age-status-mismatch
+          - backdating
+          - care-leaver-age
+          - duty-to-report-changes
+          - fraud-warning
+          - band-a-percentage
+          - means-tested
+          - incomplete-application
+          - other
+          - ''
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Flag priority: low, medium or high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of the flagged issue.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested action to resolve the flag.
+      required:
+      - unitedKingdomCouncilTaxDiscountApplicationGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    UnitedKingdomCouncilTaxDiscountApplicationGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedKingdomCouncilTaxDiscountApplicationGradeFlag
+        (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        unitedKingdomCouncilTaxDiscountApplicationGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable identifier of the flag.
+        category:
+          type: string
+          enum:
+          - adult-count-mismatch
+          - not-main-residence
+          - student-evidence
+          - smi-evidence
+          - disability-adaptation
+          - disregard-evidence
+          - age-status-mismatch
+          - backdating
+          - care-leaver-age
+          - duty-to-report-changes
+          - fraud-warning
+          - band-a-percentage
+          - means-tested
+          - incomplete-application
+          - other
+          - ''
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Flag priority: low, medium or high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of the flagged issue.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested action to resolve the flag.
+    UnitedKingdomCouncilTaxDiscountApplicationGradePatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedKingdomCouncilTaxDiscountApplicationGrade (omitted
+        fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        unitedKingdomCouncilTaxDiscountApplicationId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent application (unique, 1:1).
+        eligibilityClass:
+          type: string
+          enum:
+          - likely-eligible
+          - incomplete
+          - likely-ineligible
+          - ''
+          description: 'Eligibility classification: likely-eligible, incomplete or likely-ineligible (likely-ineligible
+            takes precedence).'
+        countedAdults:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Number of counted adults: the applicant and occupants who are not disregarded.'
+        indicativeOutcome:
+          type: string
+          enum:
+          - 25-percent-discount
+          - 50-percent-discount
+          - full-exemption
+          - smi-disregard
+          - band-reduction
+          - care-leaver-relief
+          - means-tested-reduction
+          - none
+          - ''
+          description: 'Indicative outcome if the authority agrees: 25-percent-discount, 50-percent-discount,
+            full-exemption, smi-disregard, band-reduction, care-leaver-relief, means-tested-reduction
+            or none.'
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.
     UnitedKingdomCouncilTaxDiscountApplicationGradeRule:
       type: object
       properties:
@@ -2465,3 +3120,283 @@ components:
       - description
       description: Audit trail of every eligibility rule that fired during classification, with the application
         dimension it concerns, the category and a description.
+    UnitedKingdomCouncilTaxDiscountApplicationGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedKingdomCouncilTaxDiscountApplicationGradeRule
+        (server-managed id, created_at, and updated_at omitted).
+      properties:
+        unitedKingdomCouncilTaxDiscountApplicationGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable identifier of the rule that fired.
+        dimension:
+          type: string
+          enum:
+          - claim
+          - household
+          - evidence
+          - property
+          - declaration
+          - classification
+          - ''
+          description: Application dimension the rule concerns.
+        category:
+          type: string
+          maxLength: 50
+          description: Rule category.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of the rule that fired.
+      required:
+      - unitedKingdomCouncilTaxDiscountApplicationGradeId
+      - ruleId
+      - dimension
+      - category
+      - description
+    UnitedKingdomCouncilTaxDiscountApplicationGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedKingdomCouncilTaxDiscountApplicationGradeRule
+        (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        unitedKingdomCouncilTaxDiscountApplicationGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable identifier of the rule that fired.
+        dimension:
+          type: string
+          enum:
+          - claim
+          - household
+          - evidence
+          - property
+          - declaration
+          - classification
+          - ''
+          description: Application dimension the rule concerns.
+        category:
+          type: string
+          maxLength: 50
+          description: Rule category.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of the rule that fired.
+    UnitedKingdomCouncilTaxDiscountApplicationPatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedKingdomCouncilTaxDiscountApplication (omitted
+        fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        applicantId:
+          type: string
+          format: uuid
+          description: Foreign key to the applicant (liable person).
+        billingAuthorityId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the billing authority the application is made to.
+        claimType:
+          type: string
+          enum:
+          - single-person-discount
+          - all-disregarded-discount
+          - student-exemption
+          - severe-mental-impairment
+          - disabled-band-reduction
+          - care-leaver-relief
+          - council-tax-reduction
+          - ''
+          description: 'Claim type: single-person-discount, all-disregarded-discount, student-exemption,
+            severe-mental-impairment, disabled-band-reduction, care-leaver-relief or council-tax-reduction.'
+        accountReference:
+          type: string
+          maxLength: 50
+          description: Council Tax account reference, if known.
+        applicationDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the application is made.
+        effectiveDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the discount should take effect from; earlier than the application date means
+            backdating.
+        applicantStatus:
+          type: string
+          enum:
+          - counted-adult
+          - full-time-student
+          - severely-mentally-impaired
+          - under-18
+          - apprentice
+          - education-18-19
+          - live-in-carer
+          - care-leaver
+          - other-disregarded
+          - ''
+          description: 'The applicant''s own status on the occupant roster: counted-adult or a disregarded
+            status.'
+        propertyAddressAsFullText:
+          type: string
+          description: Address of the property the Council Tax bill is for.
+        propertyPostcode:
+          type: string
+          maxLength: 10
+          description: Postcode of the property.
+        councilTaxBand:
+          type: string
+          enum:
+          - A
+          - B
+          - C
+          - D
+          - E
+          - F
+          - G
+          - H
+          - ''
+          description: Council Tax valuation band of the property, A to H.
+        mainResidence:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the property is the applicant's main home (yes/no).
+        liableRole:
+          type: string
+          enum:
+          - owner-occupier
+          - tenant
+          - landlord
+          - other
+          - ''
+          description: 'Role of the applicant in paying the Council Tax: owner-occupier, tenant, landlord
+            or other.'
+        otherOccupants:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether anyone other than the applicant lives in the property (yes/no); the occupant
+            table holds them.
+        smiCertificate:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a registered medical practitioner's certificate of severe mental impairment
+            is held (yes/no).
+        qualifyingBenefit:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the severely mentally impaired person receives a qualifying benefit (yes/no).
+        studentCertificate:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a course-provider student certificate is held (yes/no).
+        studentCourseMonths:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Length of the student course in months.
+        studentHoursPerWeek:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Weekly hours of study on the student course.
+        disabilityAdaptation:
+          type: string
+          enum:
+          - extra-bathroom
+          - extra-kitchen
+          - extra-room
+          - wheelchair-space
+          - none
+          - ''
+          description: 'Adaptation qualifying for the disabled band reduction: extra-bathroom, extra-kitchen,
+            extra-room, wheelchair-space or none.'
+        disabledPersonMainHome:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the property is the main home of a disabled person (yes/no).
+        apprenticeDeclaration:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the employer's apprentice declaration is held (yes/no).
+        careLeaverProof:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether proof from the looking-after local authority is held (yes/no).
+        careLeaverAgeYears:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Age of the care leaver in years.
+        evidenceNotes:
+          type: string
+          description: Free-text list of supporting documents.
+        declaredTrue:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Declaration that the information is true and complete (yes/no).
+        agreesToReportChanges:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Agreement to report a change in circumstances within 21 days (yes/no).
+        fraudWarningAcknowledged:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Acknowledgement of the penalty and prosecution warning for false information (yes/no).
+        declarantName:
+          type: string
+          description: Name of the person making the declaration.
+        declarationDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of the declaration.

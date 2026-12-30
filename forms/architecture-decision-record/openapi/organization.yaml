@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Organization"
+              $ref: "#/components/schemas/OrganizationCreate"
       responses:
         "200":
           description: The newly created Organization
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Organization"
+              $ref: "#/components/schemas/OrganizationPatch"
       responses:
         "200":
           description: The updated Organization
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Organization"
+              $ref: "#/components/schemas/OrganizationCreate"
       responses:
         "200":
           description: The updated Organization
@@ -338,3 +338,55 @@ components:
         - domain
         - description
       description: Organization context (company, team, or program) under which an ADR is written.
+    OrganizationCreate:
+      type: object
+      description: Writable fields to create or replace a Organization (server-managed id, created_at, and updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Organization display name.
+        legal_name:
+          type: string
+          description: Organization legal name, if different from display name.
+        industry:
+          type: string
+          description: Industry such as healthcare, fintech, retail, public-sector.
+        domain:
+          type: string
+          description: Primary internet domain such as example.com.
+        country_as_iso_3166_1_alpha_2:
+          type: [string, 'null']
+          maxLength: 2
+          description: Country of registration as ISO 3166-1 alpha-2 code.
+        description:
+          type: string
+          description: Free-text description of the organization, e.g. mission or scope.
+      required:
+        - name
+        - legal_name
+        - industry
+        - domain
+        - description
+    OrganizationPatch:
+      type: object
+      description: Partial merge-patch fields for a Organization (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Organization display name.
+        legal_name:
+          type: string
+          description: Organization legal name, if different from display name.
+        industry:
+          type: string
+          description: Industry such as healthcare, fintech, retail, public-sector.
+        domain:
+          type: string
+          description: Primary internet domain such as example.com.
+        country_as_iso_3166_1_alpha_2:
+          type: [string, 'null']
+          maxLength: 2
+          description: Country of registration as ISO 3166-1 alpha-2 code.
+        description:
+          type: string
+          description: Free-text description of the organization, e.g. mission or scope.

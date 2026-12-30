@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentRangeOfMotion"
+              $ref: "#/components/schemas/AssessmentRangeOfMotionCreate"
       responses:
         "200":
           description: The newly created AssessmentRangeOfMotion
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentRangeOfMotion"
+              $ref: "#/components/schemas/AssessmentRangeOfMotionPatch"
       responses:
         "200":
           description: The updated AssessmentRangeOfMotion
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentRangeOfMotion"
+              $ref: "#/components/schemas/AssessmentRangeOfMotionCreate"
       responses:
         "200":
           description: The updated AssessmentRangeOfMotion
@@ -358,3 +358,95 @@ components:
         - overall_rom_status
         - range_of_motion_notes
       description: "Range of motion section header: joint, side, and overall status. One-to-one child of assessment."
+    AssessmentRangeOfMotionCreate:
+      type: object
+      description: Writable fields to create or replace a AssessmentRangeOfMotion (server-managed id, created_at, and updated_at omitted).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        joint_assessed:
+          type: string
+          enum:
+            - shoulder
+            - elbow
+            - wrist
+            - hand
+            - hip
+            - knee
+            - ankle
+            - spine-cervical
+            - spine-lumbar
+            - other
+            - ""
+          description: Primary joint being assessed for range of motion.
+        side_assessed:
+          type: string
+          enum:
+            - left
+            - right
+            - bilateral
+            - ""
+          description: "Side assessed: left, right, bilateral, or empty."
+        overall_rom_status:
+          type: string
+          enum:
+            - full
+            - mildly-restricted
+            - moderately-restricted
+            - severely-restricted
+            - ""
+          description: "Overall range of motion status: full, mildly-restricted, moderately-restricted, severely-restricted, or empty."
+        range_of_motion_notes:
+          type: string
+          description: Additional notes on range of motion assessment.
+      required:
+        - assessment_id
+        - joint_assessed
+        - side_assessed
+        - overall_rom_status
+        - range_of_motion_notes
+    AssessmentRangeOfMotionPatch:
+      type: object
+      description: Partial merge-patch fields for a AssessmentRangeOfMotion (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        joint_assessed:
+          type: string
+          enum:
+            - shoulder
+            - elbow
+            - wrist
+            - hand
+            - hip
+            - knee
+            - ankle
+            - spine-cervical
+            - spine-lumbar
+            - other
+            - ""
+          description: Primary joint being assessed for range of motion.
+        side_assessed:
+          type: string
+          enum:
+            - left
+            - right
+            - bilateral
+            - ""
+          description: "Side assessed: left, right, bilateral, or empty."
+        overall_rom_status:
+          type: string
+          enum:
+            - full
+            - mildly-restricted
+            - moderately-restricted
+            - severely-restricted
+            - ""
+          description: "Overall range of motion status: full, mildly-restricted, moderately-restricted, severely-restricted, or empty."
+        range_of_motion_notes:
+          type: string
+          description: Additional notes on range of motion assessment.

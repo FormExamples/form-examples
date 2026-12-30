@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicalRenalLivingDonorRequestTest"
+              $ref: "#/components/schemas/MedicalRenalLivingDonorRequestTestCreate"
       responses:
         "200":
           description: The newly created MedicalRenalLivingDonorRequestTest
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicalRenalLivingDonorRequestTest"
+              $ref: "#/components/schemas/MedicalRenalLivingDonorRequestTestPatch"
       responses:
         "200":
           description: The updated MedicalRenalLivingDonorRequestTest
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicalRenalLivingDonorRequestTest"
+              $ref: "#/components/schemas/MedicalRenalLivingDonorRequestTestCreate"
       responses:
         "200":
           description: The updated MedicalRenalLivingDonorRequestTest
@@ -336,3 +336,53 @@ components:
         - test_code
         - test_detail
       description: "One requested test of a living-donor request: full, virtual or match-grade testing, altruistic donor, day-of-transplant samples, ABO titres or red-cell antibody follow-up."
+    MedicalRenalLivingDonorRequestTestCreate:
+      type: object
+      description: Writable fields to create or replace a MedicalRenalLivingDonorRequestTest (server-managed id, created_at, and updated_at omitted).
+      properties:
+        request_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent request.
+        test_code:
+          type: string
+          enum:
+            - living-donor-full-crossmatch
+            - living-donor-virtual-crossmatch
+            - living-donor-match-grade
+            - altruistic-donor
+            - day-of-transplant-samples
+            - abo-titres-only
+            - red-cell-antibody-follow-up
+          description: Requested test code.
+        test_detail:
+          type: string
+          maxLength: 255
+          description: "Free-text detail, for example the antigen when \"other\" is chosen."
+      required:
+        - request_id
+        - test_code
+        - test_detail
+    MedicalRenalLivingDonorRequestTestPatch:
+      type: object
+      description: Partial merge-patch fields for a MedicalRenalLivingDonorRequestTest (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        request_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent request.
+        test_code:
+          type: string
+          enum:
+            - living-donor-full-crossmatch
+            - living-donor-virtual-crossmatch
+            - living-donor-match-grade
+            - altruistic-donor
+            - day-of-transplant-samples
+            - abo-titres-only
+            - red-cell-antibody-follow-up
+          description: Requested test code.
+        test_detail:
+          type: string
+          maxLength: 255
+          description: "Free-text detail, for example the antigen when \"other\" is chosen."

@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Address'
+              $ref: '#/components/schemas/AddressCreate'
       responses:
         '200':
           description: The newly created Address
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Address'
+              $ref: '#/components/schemas/AddressPatch'
       responses:
         '200':
           description: The updated Address
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Address'
+              $ref: '#/components/schemas/AddressCreate'
       responses:
         '200':
           description: The updated Address
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LastingPowerOfAttorney'
+              $ref: '#/components/schemas/LastingPowerOfAttorneyCreate'
       responses:
         '200':
           description: The newly created LastingPowerOfAttorney
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LastingPowerOfAttorney'
+              $ref: '#/components/schemas/LastingPowerOfAttorneyPatch'
       responses:
         '200':
           description: The updated LastingPowerOfAttorney
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LastingPowerOfAttorney'
+              $ref: '#/components/schemas/LastingPowerOfAttorneyCreate'
       responses:
         '200':
           description: The updated LastingPowerOfAttorney
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LpaAttorney'
+              $ref: '#/components/schemas/LpaAttorneyCreate'
       responses:
         '200':
           description: The newly created LpaAttorney
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LpaAttorney'
+              $ref: '#/components/schemas/LpaAttorneyPatch'
       responses:
         '200':
           description: The updated LpaAttorney
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LpaAttorney'
+              $ref: '#/components/schemas/LpaAttorneyCreate'
       responses:
         '200':
           description: The updated LpaAttorney
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LpaCertificateProvider'
+              $ref: '#/components/schemas/LpaCertificateProviderCreate'
       responses:
         '200':
           description: The newly created LpaCertificateProvider
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LpaCertificateProvider'
+              $ref: '#/components/schemas/LpaCertificateProviderPatch'
       responses:
         '200':
           description: The updated LpaCertificateProvider
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LpaCertificateProvider'
+              $ref: '#/components/schemas/LpaCertificateProviderCreate'
       responses:
         '200':
           description: The updated LpaCertificateProvider
@@ -1113,7 +1113,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LpaContinuationSheet'
+              $ref: '#/components/schemas/LpaContinuationSheetCreate'
       responses:
         '200':
           description: The newly created LpaContinuationSheet
@@ -1197,7 +1197,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LpaContinuationSheet'
+              $ref: '#/components/schemas/LpaContinuationSheetPatch'
       responses:
         '200':
           description: The updated LpaContinuationSheet
@@ -1244,7 +1244,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LpaContinuationSheet'
+              $ref: '#/components/schemas/LpaContinuationSheetCreate'
       responses:
         '200':
           description: The updated LpaContinuationSheet
@@ -1371,7 +1371,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LpaPersonToNotify'
+              $ref: '#/components/schemas/LpaPersonToNotifyCreate'
       responses:
         '200':
           description: The newly created LpaPersonToNotify
@@ -1455,7 +1455,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LpaPersonToNotify'
+              $ref: '#/components/schemas/LpaPersonToNotifyPatch'
       responses:
         '200':
           description: The updated LpaPersonToNotify
@@ -1502,7 +1502,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LpaPersonToNotify'
+              $ref: '#/components/schemas/LpaPersonToNotifyCreate'
       responses:
         '200':
           description: The updated LpaPersonToNotify
@@ -1629,7 +1629,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LpaPreferencesAndInstructions'
+              $ref: '#/components/schemas/LpaPreferencesAndInstructionsCreate'
       responses:
         '200':
           description: The newly created LpaPreferencesAndInstructions
@@ -1713,7 +1713,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LpaPreferencesAndInstructions'
+              $ref: '#/components/schemas/LpaPreferencesAndInstructionsPatch'
       responses:
         '200':
           description: The updated LpaPreferencesAndInstructions
@@ -1760,7 +1760,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LpaPreferencesAndInstructions'
+              $ref: '#/components/schemas/LpaPreferencesAndInstructionsCreate'
       responses:
         '200':
           description: The updated LpaPreferencesAndInstructions
@@ -1887,7 +1887,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LpaRegistrationApplication'
+              $ref: '#/components/schemas/LpaRegistrationApplicationCreate'
       responses:
         '200':
           description: The newly created LpaRegistrationApplication
@@ -1971,7 +1971,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LpaRegistrationApplication'
+              $ref: '#/components/schemas/LpaRegistrationApplicationPatch'
       responses:
         '200':
           description: The updated LpaRegistrationApplication
@@ -2018,7 +2018,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LpaRegistrationApplication'
+              $ref: '#/components/schemas/LpaRegistrationApplicationCreate'
       responses:
         '200':
           description: The updated LpaRegistrationApplication
@@ -2145,7 +2145,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LpaRegistrationRecipient'
+              $ref: '#/components/schemas/LpaRegistrationRecipientCreate'
       responses:
         '200':
           description: The newly created LpaRegistrationRecipient
@@ -2229,7 +2229,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LpaRegistrationRecipient'
+              $ref: '#/components/schemas/LpaRegistrationRecipientPatch'
       responses:
         '200':
           description: The updated LpaRegistrationRecipient
@@ -2276,7 +2276,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LpaRegistrationRecipient'
+              $ref: '#/components/schemas/LpaRegistrationRecipientCreate'
       responses:
         '200':
           description: The updated LpaRegistrationRecipient
@@ -2403,7 +2403,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LpaReplacementAttorney'
+              $ref: '#/components/schemas/LpaReplacementAttorneyCreate'
       responses:
         '200':
           description: The newly created LpaReplacementAttorney
@@ -2487,7 +2487,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LpaReplacementAttorney'
+              $ref: '#/components/schemas/LpaReplacementAttorneyPatch'
       responses:
         '200':
           description: The updated LpaReplacementAttorney
@@ -2534,7 +2534,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LpaReplacementAttorney'
+              $ref: '#/components/schemas/LpaReplacementAttorneyCreate'
       responses:
         '200':
           description: The updated LpaReplacementAttorney
@@ -2661,7 +2661,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LpaSignature'
+              $ref: '#/components/schemas/LpaSignatureCreate'
       responses:
         '200':
           description: The newly created LpaSignature
@@ -2745,7 +2745,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LpaSignature'
+              $ref: '#/components/schemas/LpaSignaturePatch'
       responses:
         '200':
           description: The updated LpaSignature
@@ -2792,7 +2792,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LpaSignature'
+              $ref: '#/components/schemas/LpaSignatureCreate'
       responses:
         '200':
           description: The updated LpaSignature
@@ -2919,7 +2919,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LpaValidationFlag'
+              $ref: '#/components/schemas/LpaValidationFlagCreate'
       responses:
         '200':
           description: The newly created LpaValidationFlag
@@ -3003,7 +3003,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LpaValidationFlag'
+              $ref: '#/components/schemas/LpaValidationFlagPatch'
       responses:
         '200':
           description: The updated LpaValidationFlag
@@ -3050,7 +3050,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LpaValidationFlag'
+              $ref: '#/components/schemas/LpaValidationFlagCreate'
       responses:
         '200':
           description: The updated LpaValidationFlag
@@ -3177,7 +3177,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LpaValidationResult'
+              $ref: '#/components/schemas/LpaValidationResultCreate'
       responses:
         '200':
           description: The newly created LpaValidationResult
@@ -3261,7 +3261,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LpaValidationResult'
+              $ref: '#/components/schemas/LpaValidationResultPatch'
       responses:
         '200':
           description: The updated LpaValidationResult
@@ -3308,7 +3308,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LpaValidationResult'
+              $ref: '#/components/schemas/LpaValidationResultCreate'
       responses:
         '200':
           description: The updated LpaValidationResult
@@ -3435,7 +3435,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LpaValidationRule'
+              $ref: '#/components/schemas/LpaValidationRuleCreate'
       responses:
         '200':
           description: The newly created LpaValidationRule
@@ -3519,7 +3519,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LpaValidationRule'
+              $ref: '#/components/schemas/LpaValidationRulePatch'
       responses:
         '200':
           description: The updated LpaValidationRule
@@ -3566,7 +3566,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LpaValidationRule'
+              $ref: '#/components/schemas/LpaValidationRuleCreate'
       responses:
         '200':
           description: The updated LpaValidationRule
@@ -3693,7 +3693,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LpaWitness'
+              $ref: '#/components/schemas/LpaWitnessCreate'
       responses:
         '200':
           description: The newly created LpaWitness
@@ -3777,7 +3777,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LpaWitness'
+              $ref: '#/components/schemas/LpaWitnessPatch'
       responses:
         '200':
           description: The updated LpaWitness
@@ -3824,7 +3824,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/LpaWitness'
+              $ref: '#/components/schemas/LpaWitnessCreate'
       responses:
         '200':
           description: The updated LpaWitness
@@ -3964,7 +3964,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Person'
+              $ref: '#/components/schemas/PersonCreate'
       responses:
         '200':
           description: The newly created Person
@@ -4048,7 +4048,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Person'
+              $ref: '#/components/schemas/PersonPatch'
       responses:
         '200':
           description: The updated Person
@@ -4095,7 +4095,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Person'
+              $ref: '#/components/schemas/PersonCreate'
       responses:
         '200':
           description: The updated Person
@@ -4198,6 +4198,52 @@ components:
       - postcode
       - countryAsIso31661Alpha2
       description: Address — postal address used by an LPA, normalised across persons and roles.
+    AddressCreate:
+      type: object
+      description: Writable fields to create or replace a Address (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        addressLine1:
+          type: string
+          description: First line of the postal address, typically house number or name and street.
+        addressLine2:
+          type: string
+          description: Second line of the postal address, typically locality or village.
+        addressLine3:
+          type: string
+          description: Third line of the postal address, typically town or city.
+        postcode:
+          type: string
+          description: Postal code (UK postcode for GB addresses).
+        countryAsIso31661Alpha2:
+          type: string
+          description: Country as ISO 3166-1 alpha-2 code; defaults to GB because LP1F is a UK instrument.
+      required:
+      - addressLine1
+      - addressLine2
+      - addressLine3
+      - postcode
+      - countryAsIso31661Alpha2
+    AddressPatch:
+      type: object
+      description: Partial merge-patch fields for a Address (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        addressLine1:
+          type: string
+          description: First line of the postal address, typically house number or name and street.
+        addressLine2:
+          type: string
+          description: Second line of the postal address, typically locality or village.
+        addressLine3:
+          type: string
+          description: Third line of the postal address, typically town or city.
+        postcode:
+          type: string
+          description: Postal code (UK postcode for GB addresses).
+        countryAsIso31661Alpha2:
+          type: string
+          description: Country as ISO 3166-1 alpha-2 code; defaults to GB because LP1F is a UK instrument.
     LastingPowerOfAttorney:
       type: object
       properties:
@@ -4287,6 +4333,146 @@ components:
       - status
       description: Lasting power of attorney — the top-level LP1F deed (one row per LPA), under the Mental
         Capacity Act 2005.
+    LastingPowerOfAttorneyCreate:
+      type: object
+      description: Writable fields to create or replace a LastingPowerOfAttorney (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        donorPersonId:
+          type: string
+          format: uuid
+          description: Foreign key to the person table — the donor making the LPA (LP1F section 1).
+        decisionMode:
+          type: string
+          enum:
+          - single_attorney
+          - jointly_and_severally
+          - jointly
+          - mixed
+          - ''
+          description: 'How the attorneys make decisions (LP1F section 3). One of: single_attorney, jointly_and_severally,
+            jointly, mixed.'
+        decisionModeMixedText:
+          type: string
+          description: 'When decision_mode is "mixed": free-text listing which decisions are joint and
+            which are joint-and-several (continued on LPC sheet 2 if long).'
+        whenAttorneysCanAct:
+          type: string
+          enum:
+          - as_soon_as_registered
+          - only_when_no_capacity
+          - ''
+          description: 'When the attorneys may begin acting (LP1F section 5). One of: as_soon_as_registered,
+            only_when_no_capacity.'
+        preferencesText:
+          type: string
+          description: Donor preferences for the attorneys to consider (LP1F section 7); non-binding guidance.
+        instructionsText:
+          type: string
+          description: Donor instructions the attorneys must follow (LP1F section 7); legally binding
+            on the attorneys.
+        legalRightsAcknowledged:
+          type: boolean
+          description: TRUE when the donor has read and acknowledged the legal-rights statement in LP1F
+            section 8.
+        opgReferenceNumber:
+          type: string
+          description: Office of the Public Guardian reference number issued on registration.
+        opgRegistrationDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the OPG registered the LPA (the date the LPA becomes legally usable).
+        status:
+          type: string
+          enum:
+          - draft
+          - ready_for_signing
+          - partially_signed
+          - fully_signed
+          - ready_for_registration
+          - submitted
+          - registered
+          - rejected
+          - ''
+          description: 'Lifecycle status. One of: draft, ready_for_signing, partially_signed, fully_signed,
+            ready_for_registration, submitted, registered, rejected.'
+      required:
+      - donorPersonId
+      - decisionMode
+      - decisionModeMixedText
+      - whenAttorneysCanAct
+      - preferencesText
+      - instructionsText
+      - legalRightsAcknowledged
+      - opgReferenceNumber
+      - status
+    LastingPowerOfAttorneyPatch:
+      type: object
+      description: Partial merge-patch fields for a LastingPowerOfAttorney (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        donorPersonId:
+          type: string
+          format: uuid
+          description: Foreign key to the person table — the donor making the LPA (LP1F section 1).
+        decisionMode:
+          type: string
+          enum:
+          - single_attorney
+          - jointly_and_severally
+          - jointly
+          - mixed
+          - ''
+          description: 'How the attorneys make decisions (LP1F section 3). One of: single_attorney, jointly_and_severally,
+            jointly, mixed.'
+        decisionModeMixedText:
+          type: string
+          description: 'When decision_mode is "mixed": free-text listing which decisions are joint and
+            which are joint-and-several (continued on LPC sheet 2 if long).'
+        whenAttorneysCanAct:
+          type: string
+          enum:
+          - as_soon_as_registered
+          - only_when_no_capacity
+          - ''
+          description: 'When the attorneys may begin acting (LP1F section 5). One of: as_soon_as_registered,
+            only_when_no_capacity.'
+        preferencesText:
+          type: string
+          description: Donor preferences for the attorneys to consider (LP1F section 7); non-binding guidance.
+        instructionsText:
+          type: string
+          description: Donor instructions the attorneys must follow (LP1F section 7); legally binding
+            on the attorneys.
+        legalRightsAcknowledged:
+          type: boolean
+          description: TRUE when the donor has read and acknowledged the legal-rights statement in LP1F
+            section 8.
+        opgReferenceNumber:
+          type: string
+          description: Office of the Public Guardian reference number issued on registration.
+        opgRegistrationDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the OPG registered the LPA (the date the LPA becomes legally usable).
+        status:
+          type: string
+          enum:
+          - draft
+          - ready_for_signing
+          - partially_signed
+          - fully_signed
+          - ready_for_registration
+          - submitted
+          - registered
+          - rejected
+          - ''
+          description: 'Lifecycle status. One of: draft, ready_for_signing, partially_signed, fully_signed,
+            ready_for_registration, submitted, registered, rejected.'
     LpaAttorney:
       type: object
       properties:
@@ -4323,6 +4509,46 @@ components:
       - ordinal
       description: LPA attorney — join table linking persons appointed as original attorneys to an LPA
         (LP1F section 2).
+    LpaAttorneyCreate:
+      type: object
+      description: Writable fields to create or replace a LpaAttorney (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        lpaId:
+          type: string
+          format: uuid
+          description: Foreign key to the lasting_power_of_attorney table; cascades on delete.
+        personId:
+          type: string
+          format: uuid
+          description: Foreign key to the person table — the appointed attorney.
+        ordinal:
+          type: integer
+          format: int32
+          description: Listing order on the LP1F deed (1, 2, 3, ...) so attorneys round-trip in the same
+            order as they appear on the printed form.
+      required:
+      - lpaId
+      - personId
+      - ordinal
+    LpaAttorneyPatch:
+      type: object
+      description: Partial merge-patch fields for a LpaAttorney (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        lpaId:
+          type: string
+          format: uuid
+          description: Foreign key to the lasting_power_of_attorney table; cascades on delete.
+        personId:
+          type: string
+          format: uuid
+          description: Foreign key to the person table — the appointed attorney.
+        ordinal:
+          type: integer
+          format: int32
+          description: Listing order on the LP1F deed (1, 2, 3, ...) so attorneys round-trip in the same
+            order as they appear on the printed form.
     LpaCertificateProvider:
       type: object
       properties:
@@ -4383,6 +4609,91 @@ components:
       - noRestrictionsOnActing
       description: LPA certificate provider — the single person who certifies the donor's capacity and
         lack of undue pressure (LP1F section 10).
+    LpaCertificateProviderCreate:
+      type: object
+      description: Writable fields to create or replace a LpaCertificateProvider (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        lpaId:
+          type: string
+          format: uuid
+          description: Foreign key to the lasting_power_of_attorney table; UNIQUE so only one certificate
+            provider per LPA; cascades on delete.
+        personId:
+          type: string
+          format: uuid
+          description: Foreign key to the person table — the certificate provider.
+        knowsDonorAs:
+          type: string
+          enum:
+          - friend
+          - professional
+          - ''
+          description: 'How the certificate provider knows the donor. One of: friend (known personally
+            for 2+ years), professional (relevant professional skill such as GP, solicitor).'
+        isOverEighteen:
+          type: boolean
+          description: TRUE when the certificate provider confirms they are aged 18 or over.
+        readLpa:
+          type: boolean
+          description: TRUE when the certificate provider confirms they have read the LPA.
+        noRestrictionsOnActing:
+          type: boolean
+          description: TRUE when the certificate provider confirms no statutory disqualification applies
+            (not an attorney, not related, not a care-home owner — LPA Regulations 2007 reg. 8).
+        eligibilityConfirmationAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp when the certificate provider completed the eligibility confirmation
+            checklist.
+      required:
+      - lpaId
+      - personId
+      - knowsDonorAs
+      - isOverEighteen
+      - readLpa
+      - noRestrictionsOnActing
+    LpaCertificateProviderPatch:
+      type: object
+      description: Partial merge-patch fields for a LpaCertificateProvider (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        lpaId:
+          type: string
+          format: uuid
+          description: Foreign key to the lasting_power_of_attorney table; UNIQUE so only one certificate
+            provider per LPA; cascades on delete.
+        personId:
+          type: string
+          format: uuid
+          description: Foreign key to the person table — the certificate provider.
+        knowsDonorAs:
+          type: string
+          enum:
+          - friend
+          - professional
+          - ''
+          description: 'How the certificate provider knows the donor. One of: friend (known personally
+            for 2+ years), professional (relevant professional skill such as GP, solicitor).'
+        isOverEighteen:
+          type: boolean
+          description: TRUE when the certificate provider confirms they are aged 18 or over.
+        readLpa:
+          type: boolean
+          description: TRUE when the certificate provider confirms they have read the LPA.
+        noRestrictionsOnActing:
+          type: boolean
+          description: TRUE when the certificate provider confirms no statutory disqualification applies
+            (not an attorney, not related, not a care-home owner — LPA Regulations 2007 reg. 8).
+        eligibilityConfirmationAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp when the certificate provider completed the eligibility confirmation
+            checklist.
     LpaContinuationSheet:
       type: object
       properties:
@@ -4437,6 +4748,81 @@ components:
       - ordinal
       description: LPA continuation sheet — one row per LPC continuation sheet (LPC sheets 1, 2, 3, 4)
         attached to the LP1F deed.
+    LpaContinuationSheetCreate:
+      type: object
+      description: Writable fields to create or replace a LpaContinuationSheet (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        lpaId:
+          type: string
+          format: uuid
+          description: Foreign key to the lasting_power_of_attorney table; cascades on delete.
+        kind:
+          type: string
+          enum:
+          - 1_additional_people
+          - 2_additional_information
+          - 3_donor_cannot_sign
+          - 4_trust_corporation
+          description: 'Which LPC sheet this is. One of: 1_additional_people (5+ attorneys / replacements
+            / people-to-notify), 2_additional_information (overflow text for sections 3, 4, 7), 3_donor_cannot_sign,
+            4_trust_corporation.'
+        bodyText:
+          type: string
+          description: Free-text body of the continuation sheet (the OPG validates that text on a continuation
+            sheet round-trips to the deed).
+        signedOn:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the continuation sheet was signed (LPC sheets 3 and 4 require their own signature
+            dates).
+        ordinal:
+          type: integer
+          format: int32
+          description: Position when an LPA carries more than one continuation sheet of the same kind
+            (e.g. multiple sheet-2 overflow pages).
+      required:
+      - lpaId
+      - kind
+      - bodyText
+      - ordinal
+    LpaContinuationSheetPatch:
+      type: object
+      description: Partial merge-patch fields for a LpaContinuationSheet (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        lpaId:
+          type: string
+          format: uuid
+          description: Foreign key to the lasting_power_of_attorney table; cascades on delete.
+        kind:
+          type: string
+          enum:
+          - 1_additional_people
+          - 2_additional_information
+          - 3_donor_cannot_sign
+          - 4_trust_corporation
+          description: 'Which LPC sheet this is. One of: 1_additional_people (5+ attorneys / replacements
+            / people-to-notify), 2_additional_information (overflow text for sections 3, 4, 7), 3_donor_cannot_sign,
+            4_trust_corporation.'
+        bodyText:
+          type: string
+          description: Free-text body of the continuation sheet (the OPG validates that text on a continuation
+            sheet round-trips to the deed).
+        signedOn:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the continuation sheet was signed (LPC sheets 3 and 4 require their own signature
+            dates).
+        ordinal:
+          type: integer
+          format: int32
+          description: Position when an LPA carries more than one continuation sheet of the same kind
+            (e.g. multiple sheet-2 overflow pages).
     LpaPersonToNotify:
       type: object
       properties:
@@ -4473,6 +4859,46 @@ components:
       - ordinal
       description: LPA person to notify — up to five persons who receive an LP3 notice on registration
         (LP1F section 6).
+    LpaPersonToNotifyCreate:
+      type: object
+      description: Writable fields to create or replace a LpaPersonToNotify (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        lpaId:
+          type: string
+          format: uuid
+          description: Foreign key to the lasting_power_of_attorney table; cascades on delete.
+        personId:
+          type: string
+          format: uuid
+          description: Foreign key to the person table — the person who will be notified.
+        ordinal:
+          type: integer
+          format: int32
+          description: Position on the LP1F deed, from 1 to 5; the statutory maximum is five (LP1F section
+            6).
+      required:
+      - lpaId
+      - personId
+      - ordinal
+    LpaPersonToNotifyPatch:
+      type: object
+      description: Partial merge-patch fields for a LpaPersonToNotify (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        lpaId:
+          type: string
+          format: uuid
+          description: Foreign key to the lasting_power_of_attorney table; cascades on delete.
+        personId:
+          type: string
+          format: uuid
+          description: Foreign key to the person table — the person who will be notified.
+        ordinal:
+          type: integer
+          format: int32
+          description: Position on the LP1F deed, from 1 to 5; the statutory maximum is five (LP1F section
+            6).
     LpaPreferencesAndInstructions:
       type: object
       properties:
@@ -4517,6 +4943,60 @@ components:
       - replacementStepInOverflowText
       description: LPA preferences and instructions — overflow text for LP1F sections 3, 4, 7 when the
         donor's text exceeds the on-form box (continued on LPC sheet 2).
+    LpaPreferencesAndInstructionsCreate:
+      type: object
+      description: Writable fields to create or replace a LpaPreferencesAndInstructions (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        lpaId:
+          type: string
+          format: uuid
+          description: Foreign key to the lasting_power_of_attorney table; UNIQUE so only one overflow
+            row per LPA; cascades on delete.
+        preferencesOverflowText:
+          type: string
+          description: Continuation of LP1F section 7 "preferences" text when the section-7 box overflows.
+        instructionsOverflowText:
+          type: string
+          description: Continuation of LP1F section 7 "instructions" text when the section-7 box overflows.
+        decisionsJointlyOverflowText:
+          type: string
+          description: Continuation of the LP1F section 3 "mixed" decision-mode description when the on-form
+            box overflows.
+        replacementStepInOverflowText:
+          type: string
+          description: Continuation of the LP1F section 4 "when and how" replacement-step-in description
+            when the on-form box overflows.
+      required:
+      - lpaId
+      - preferencesOverflowText
+      - instructionsOverflowText
+      - decisionsJointlyOverflowText
+      - replacementStepInOverflowText
+    LpaPreferencesAndInstructionsPatch:
+      type: object
+      description: Partial merge-patch fields for a LpaPreferencesAndInstructions (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        lpaId:
+          type: string
+          format: uuid
+          description: Foreign key to the lasting_power_of_attorney table; UNIQUE so only one overflow
+            row per LPA; cascades on delete.
+        preferencesOverflowText:
+          type: string
+          description: Continuation of LP1F section 7 "preferences" text when the section-7 box overflows.
+        instructionsOverflowText:
+          type: string
+          description: Continuation of LP1F section 7 "instructions" text when the section-7 box overflows.
+        decisionsJointlyOverflowText:
+          type: string
+          description: Continuation of the LP1F section 3 "mixed" decision-mode description when the on-form
+            box overflows.
+        replacementStepInOverflowText:
+          type: string
+          description: Continuation of the LP1F section 4 "when and how" replacement-step-in description
+            when the on-form box overflows.
     LpaRegistrationApplication:
       type: object
       properties:
@@ -4599,6 +5079,132 @@ components:
       - paymentReference
       description: LPA registration application — the registration block of LP1F (sections 12 and 14)
         submitted to the OPG.
+    LpaRegistrationApplicationCreate:
+      type: object
+      description: Writable fields to create or replace a LpaRegistrationApplication (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        lpaId:
+          type: string
+          format: uuid
+          description: Foreign key to the lasting_power_of_attorney table; UNIQUE so only one registration
+            block per LPA; cascades on delete.
+        applicantKind:
+          type: string
+          enum:
+          - donor
+          - attorneys
+          - ''
+          description: 'Who is applying to register the LPA. One of: donor, attorneys.'
+        paymentMethod:
+          type: string
+          enum:
+          - card
+          - cheque
+          - ''
+          description: 'How the OPG fee is paid. One of: card, cheque.'
+        cardPaymentPhone:
+          type: string
+          description: Phone number on which the OPG should contact the applicant to take a card payment
+            (LP1F section 14).
+        reducedFeeRequested:
+          type: boolean
+          description: TRUE if the applicant is asking for a reduced or remitted fee (requires LPA120A
+            and supporting evidence).
+        hasLpa120aEvidence:
+          type: boolean
+          description: TRUE if the LPA120A evidence is attached when a reduced fee is requested.
+        isRepeatApplication:
+          type: boolean
+          description: TRUE if this is a repeat application after a previous OPG rejection (entitles the
+            applicant to a discounted second-attempt fee).
+        repeatCaseNumber:
+          type: string
+          description: OPG case number of the previous (rejected) application when is_repeat_application
+            is TRUE.
+        paymentReference:
+          type: string
+          description: Reference number of the fee payment (card receipt or cheque number).
+        paymentDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the fee was paid.
+        paymentAmount:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Amount of the fee paid, in GBP (numeric to two decimal places).
+      required:
+      - lpaId
+      - applicantKind
+      - paymentMethod
+      - cardPaymentPhone
+      - reducedFeeRequested
+      - hasLpa120aEvidence
+      - isRepeatApplication
+      - repeatCaseNumber
+      - paymentReference
+    LpaRegistrationApplicationPatch:
+      type: object
+      description: Partial merge-patch fields for a LpaRegistrationApplication (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        lpaId:
+          type: string
+          format: uuid
+          description: Foreign key to the lasting_power_of_attorney table; UNIQUE so only one registration
+            block per LPA; cascades on delete.
+        applicantKind:
+          type: string
+          enum:
+          - donor
+          - attorneys
+          - ''
+          description: 'Who is applying to register the LPA. One of: donor, attorneys.'
+        paymentMethod:
+          type: string
+          enum:
+          - card
+          - cheque
+          - ''
+          description: 'How the OPG fee is paid. One of: card, cheque.'
+        cardPaymentPhone:
+          type: string
+          description: Phone number on which the OPG should contact the applicant to take a card payment
+            (LP1F section 14).
+        reducedFeeRequested:
+          type: boolean
+          description: TRUE if the applicant is asking for a reduced or remitted fee (requires LPA120A
+            and supporting evidence).
+        hasLpa120aEvidence:
+          type: boolean
+          description: TRUE if the LPA120A evidence is attached when a reduced fee is requested.
+        isRepeatApplication:
+          type: boolean
+          description: TRUE if this is a repeat application after a previous OPG rejection (entitles the
+            applicant to a discounted second-attempt fee).
+        repeatCaseNumber:
+          type: string
+          description: OPG case number of the previous (rejected) application when is_repeat_application
+            is TRUE.
+        paymentReference:
+          type: string
+          description: Reference number of the fee payment (card receipt or cheque number).
+        paymentDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the fee was paid.
+        paymentAmount:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Amount of the fee paid, in GBP (numeric to two decimal places).
     LpaRegistrationRecipient:
       type: object
       properties:
@@ -4695,6 +5301,154 @@ components:
       - otherPostcode
       description: LPA registration recipient — who receives the registered LPA and how (LP1F section
         13).
+    LpaRegistrationRecipientCreate:
+      type: object
+      description: Writable fields to create or replace a LpaRegistrationRecipient (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        lpaId:
+          type: string
+          format: uuid
+          description: Foreign key to the lasting_power_of_attorney table; UNIQUE so only one recipient
+            block per LPA; cascades on delete.
+        recipientKind:
+          type: string
+          enum:
+          - donor
+          - attorney
+          - other
+          - ''
+          description: 'Who receives the registered LPA. One of: donor, attorney, other.'
+        recipientPersonId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the person table — the recipient when recipient_kind is donor, attorney,
+            or a named other individual; nullable when the recipient is a company.
+        companyName:
+          type: string
+          description: Company or organisation name when the recipient is not a natural person (e.g. solicitors'
+            firm acting for the donor).
+        prefersPost:
+          type: boolean
+          description: TRUE if the recipient prefers correspondence by post.
+        prefersPhone:
+          type: boolean
+          description: TRUE if the recipient prefers correspondence by phone.
+        prefersEmail:
+          type: boolean
+          description: TRUE if the recipient prefers correspondence by email.
+        prefersWelsh:
+          type: boolean
+          description: TRUE if the recipient prefers correspondence in Welsh (Welsh Language Act 1993).
+        contactPhone:
+          type: string
+          description: Contact phone number used by the OPG to reach the recipient.
+        contactEmail:
+          type: string
+          description: Contact email address used by the OPG to reach the recipient.
+        otherGivenName:
+          type: string
+          description: First names of the "other" recipient when recipient_kind is "other" and the recipient
+            is not represented by a person row (e.g. a one-off named contact at a solicitors' firm).
+        otherFamilyName:
+          type: string
+          description: Last name of the "other" recipient when recipient_kind is "other".
+        otherAddressLine1:
+          type: string
+          description: Address line 1 of the "other" recipient when recipient_kind is "other".
+        otherAddressLine2:
+          type: string
+          description: Address line 2 of the "other" recipient when recipient_kind is "other".
+        otherAddressLine3:
+          type: string
+          description: Address line 3 of the "other" recipient when recipient_kind is "other".
+        otherPostcode:
+          type: string
+          description: Postcode of the "other" recipient when recipient_kind is "other".
+      required:
+      - lpaId
+      - recipientKind
+      - companyName
+      - prefersPost
+      - prefersPhone
+      - prefersEmail
+      - prefersWelsh
+      - contactPhone
+      - contactEmail
+      - otherGivenName
+      - otherFamilyName
+      - otherAddressLine1
+      - otherAddressLine2
+      - otherAddressLine3
+      - otherPostcode
+    LpaRegistrationRecipientPatch:
+      type: object
+      description: Partial merge-patch fields for a LpaRegistrationRecipient (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        lpaId:
+          type: string
+          format: uuid
+          description: Foreign key to the lasting_power_of_attorney table; UNIQUE so only one recipient
+            block per LPA; cascades on delete.
+        recipientKind:
+          type: string
+          enum:
+          - donor
+          - attorney
+          - other
+          - ''
+          description: 'Who receives the registered LPA. One of: donor, attorney, other.'
+        recipientPersonId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the person table — the recipient when recipient_kind is donor, attorney,
+            or a named other individual; nullable when the recipient is a company.
+        companyName:
+          type: string
+          description: Company or organisation name when the recipient is not a natural person (e.g. solicitors'
+            firm acting for the donor).
+        prefersPost:
+          type: boolean
+          description: TRUE if the recipient prefers correspondence by post.
+        prefersPhone:
+          type: boolean
+          description: TRUE if the recipient prefers correspondence by phone.
+        prefersEmail:
+          type: boolean
+          description: TRUE if the recipient prefers correspondence by email.
+        prefersWelsh:
+          type: boolean
+          description: TRUE if the recipient prefers correspondence in Welsh (Welsh Language Act 1993).
+        contactPhone:
+          type: string
+          description: Contact phone number used by the OPG to reach the recipient.
+        contactEmail:
+          type: string
+          description: Contact email address used by the OPG to reach the recipient.
+        otherGivenName:
+          type: string
+          description: First names of the "other" recipient when recipient_kind is "other" and the recipient
+            is not represented by a person row (e.g. a one-off named contact at a solicitors' firm).
+        otherFamilyName:
+          type: string
+          description: Last name of the "other" recipient when recipient_kind is "other".
+        otherAddressLine1:
+          type: string
+          description: Address line 1 of the "other" recipient when recipient_kind is "other".
+        otherAddressLine2:
+          type: string
+          description: Address line 2 of the "other" recipient when recipient_kind is "other".
+        otherAddressLine3:
+          type: string
+          description: Address line 3 of the "other" recipient when recipient_kind is "other".
+        otherPostcode:
+          type: string
+          description: Postcode of the "other" recipient when recipient_kind is "other".
     LpaReplacementAttorney:
       type: object
       properties:
@@ -4735,6 +5489,53 @@ components:
       - replacementStepInCondition
       description: LPA replacement attorney — join table linking persons appointed as replacement attorneys
         to an LPA (LP1F section 4).
+    LpaReplacementAttorneyCreate:
+      type: object
+      description: Writable fields to create or replace a LpaReplacementAttorney (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        lpaId:
+          type: string
+          format: uuid
+          description: Foreign key to the lasting_power_of_attorney table; cascades on delete.
+        personId:
+          type: string
+          format: uuid
+          description: Foreign key to the person table — the appointed replacement attorney.
+        ordinal:
+          type: integer
+          format: int32
+          description: Listing order on the LP1F deed.
+        replacementStepInCondition:
+          type: string
+          description: Optional override of when and how this replacement attorney steps in (LP1F section
+            4 "when and how"); continued on LPC sheet 2 if long.
+      required:
+      - lpaId
+      - personId
+      - ordinal
+      - replacementStepInCondition
+    LpaReplacementAttorneyPatch:
+      type: object
+      description: Partial merge-patch fields for a LpaReplacementAttorney (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        lpaId:
+          type: string
+          format: uuid
+          description: Foreign key to the lasting_power_of_attorney table; cascades on delete.
+        personId:
+          type: string
+          format: uuid
+          description: Foreign key to the person table — the appointed replacement attorney.
+        ordinal:
+          type: integer
+          format: int32
+          description: Listing order on the LP1F deed.
+        replacementStepInCondition:
+          type: string
+          description: Optional override of when and how this replacement attorney steps in (LP1F section
+            4 "when and how"); continued on LPC sheet 2 if long.
     LpaSignature:
       type: object
       properties:
@@ -4805,6 +5606,110 @@ components:
       - isWitnessed
       description: LPA signature — one row per signing event on the LP1F deed or registration application;
         the audit trail for sections 9, 10, 11 and 15.
+    LpaSignatureCreate:
+      type: object
+      description: Writable fields to create or replace a LpaSignature (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        lpaId:
+          type: string
+          format: uuid
+          description: Foreign key to the lasting_power_of_attorney table; cascades on delete.
+        signatoryPersonId:
+          type: string
+          format: uuid
+          description: Foreign key to the person table — the person who signed.
+        role:
+          type: string
+          enum:
+          - donor
+          - certificate_provider
+          - attorney
+          - replacement_attorney
+          - applicant
+          - signing_on_behalf_of_donor
+          - trust_corporation_authorised_person
+          description: 'Role under which this signature was given. One of: donor, certificate_provider,
+            attorney, replacement_attorney, applicant, signing_on_behalf_of_donor, trust_corporation_authorised_person.'
+        lp1fSection:
+          type: integer
+          format: int32
+          description: 'LP1F section in which this signature appears. One of: 9 (donor), 10 (certificate
+            provider), 11 (attorneys and replacements), 15 (registration applicant).'
+        signatureBlobPath:
+          type: string
+          description: Server-side file reference to the stored signature image / blob.
+        signedOn:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date on which the signature was given; used to enforce the LPA Regulations 2007
+            reg. 9(6) signing order.
+        signedOnBehalfFullName:
+          type: string
+          description: Full name of the person who physically signed when role = signing_on_behalf_of_donor
+            (donor cannot sign — requires LPC sheet 3).
+        isWitnessed:
+          type: boolean
+          description: TRUE if this signature requires and has a corresponding lpa_witness row; FALSE
+            for the certificate-provider signature which is not witnessed.
+      required:
+      - lpaId
+      - signatoryPersonId
+      - role
+      - lp1fSection
+      - signatureBlobPath
+      - signedOnBehalfFullName
+      - isWitnessed
+    LpaSignaturePatch:
+      type: object
+      description: Partial merge-patch fields for a LpaSignature (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        lpaId:
+          type: string
+          format: uuid
+          description: Foreign key to the lasting_power_of_attorney table; cascades on delete.
+        signatoryPersonId:
+          type: string
+          format: uuid
+          description: Foreign key to the person table — the person who signed.
+        role:
+          type: string
+          enum:
+          - donor
+          - certificate_provider
+          - attorney
+          - replacement_attorney
+          - applicant
+          - signing_on_behalf_of_donor
+          - trust_corporation_authorised_person
+          description: 'Role under which this signature was given. One of: donor, certificate_provider,
+            attorney, replacement_attorney, applicant, signing_on_behalf_of_donor, trust_corporation_authorised_person.'
+        lp1fSection:
+          type: integer
+          format: int32
+          description: 'LP1F section in which this signature appears. One of: 9 (donor), 10 (certificate
+            provider), 11 (attorneys and replacements), 15 (registration applicant).'
+        signatureBlobPath:
+          type: string
+          description: Server-side file reference to the stored signature image / blob.
+        signedOn:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date on which the signature was given; used to enforce the LPA Regulations 2007
+            reg. 9(6) signing order.
+        signedOnBehalfFullName:
+          type: string
+          description: Full name of the person who physically signed when role = signing_on_behalf_of_donor
+            (donor cannot sign — requires LPC sheet 3).
+        isWitnessed:
+          type: boolean
+          description: TRUE if this signature requires and has a corresponding lpa_witness row; FALSE
+            for the certificate-provider signature which is not witnessed.
     LpaValidationFlag:
       type: object
       properties:
@@ -4857,6 +5762,75 @@ components:
       - firedAt
       description: LPA validation flag — non-blocking warning flags that fired during validation (e.g.
         SingleAttorneyNoReplacement, OnlyWhenNoCapacitySelected).
+    LpaValidationFlagCreate:
+      type: object
+      description: Writable fields to create or replace a LpaValidationFlag (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        lpaId:
+          type: string
+          format: uuid
+          description: Foreign key to the lasting_power_of_attorney table; cascades on delete.
+        flagName:
+          type: string
+          description: Programmatic name of the fired flag (e.g. SingleAttorneyNoReplacement, ReducedFeeWithoutLPA120A).
+        priority:
+          type: string
+          enum:
+          - low
+          - moderate
+          - high
+          description: 'Severity priority of the flag. One of: low, moderate, high (flags never reach
+            critical).'
+        category:
+          type: string
+          description: Free-text category grouping the flag belongs to (e.g. fee, witnesses, attorneys,
+            instructions).
+        remediationHint:
+          type: string
+          description: User-facing hint explaining how to clear the flag.
+        firedAt:
+          type: string
+          format: date-time
+          description: Timestamp when this flag fired during validation.
+      required:
+      - lpaId
+      - flagName
+      - priority
+      - category
+      - remediationHint
+      - firedAt
+    LpaValidationFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a LpaValidationFlag (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        lpaId:
+          type: string
+          format: uuid
+          description: Foreign key to the lasting_power_of_attorney table; cascades on delete.
+        flagName:
+          type: string
+          description: Programmatic name of the fired flag (e.g. SingleAttorneyNoReplacement, ReducedFeeWithoutLPA120A).
+        priority:
+          type: string
+          enum:
+          - low
+          - moderate
+          - high
+          description: 'Severity priority of the flag. One of: low, moderate, high (flags never reach
+            critical).'
+        category:
+          type: string
+          description: Free-text category grouping the flag belongs to (e.g. fee, witnesses, attorneys,
+            instructions).
+        remediationHint:
+          type: string
+          description: User-facing hint explaining how to clear the flag.
+        firedAt:
+          type: string
+          format: date-time
+          description: Timestamp when this flag fired during validation.
     LpaValidationResult:
       type: object
       properties:
@@ -4912,6 +5886,83 @@ components:
       - computedAt
       description: 'LPA validation result — the LPA validator output: registration-readiness band and
         composite-risk grade.'
+    LpaValidationResultCreate:
+      type: object
+      description: Writable fields to create or replace a LpaValidationResult (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        lpaId:
+          type: string
+          format: uuid
+          description: Foreign key to the lasting_power_of_attorney table; UNIQUE so only one validation
+            result per LPA; cascades on delete.
+        validityBand:
+          type: string
+          enum:
+          - draft
+          - ready_for_signing
+          - partially_signed
+          - fully_signed
+          - ready_for_registration
+          - submitted
+          - registered
+          - rejected
+          description: 'Lifecycle band for registration readiness. One of: draft, ready_for_signing, partially_signed,
+            fully_signed, ready_for_registration, submitted, registered, rejected.'
+        compositeRisk:
+          type: string
+          enum:
+          - low
+          - moderate
+          - high
+          - critical
+          description: 'Overall risk grade computed by max-grade aggregation across fired rules and flags.
+            One of: low, moderate, high, critical.'
+        computedAt:
+          type: string
+          format: date-time
+          description: Timestamp when this validation result was computed.
+      required:
+      - lpaId
+      - validityBand
+      - compositeRisk
+      - computedAt
+    LpaValidationResultPatch:
+      type: object
+      description: Partial merge-patch fields for a LpaValidationResult (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        lpaId:
+          type: string
+          format: uuid
+          description: Foreign key to the lasting_power_of_attorney table; UNIQUE so only one validation
+            result per LPA; cascades on delete.
+        validityBand:
+          type: string
+          enum:
+          - draft
+          - ready_for_signing
+          - partially_signed
+          - fully_signed
+          - ready_for_registration
+          - submitted
+          - registered
+          - rejected
+          description: 'Lifecycle band for registration readiness. One of: draft, ready_for_signing, partially_signed,
+            fully_signed, ready_for_registration, submitted, registered, rejected.'
+        compositeRisk:
+          type: string
+          enum:
+          - low
+          - moderate
+          - high
+          - critical
+          description: 'Overall risk grade computed by max-grade aggregation across fired rules and flags.
+            One of: low, moderate, high, critical.'
+        computedAt:
+          type: string
+          format: date-time
+          description: Timestamp when this validation result was computed.
     LpaValidationRule:
       type: object
       properties:
@@ -4964,6 +6015,75 @@ components:
       - firedAt
       description: LPA validation rule — statutory blocker rules that fired during validation (e.g. DonorUnderEighteen,
         NoAttorneyAppointed).
+    LpaValidationRuleCreate:
+      type: object
+      description: Writable fields to create or replace a LpaValidationRule (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        lpaId:
+          type: string
+          format: uuid
+          description: Foreign key to the lasting_power_of_attorney table; cascades on delete.
+        ruleName:
+          type: string
+          description: Programmatic name of the fired rule (e.g. DonorUnderEighteen, AttorneyBankruptOrDRO).
+        priority:
+          type: string
+          enum:
+          - low
+          - moderate
+          - high
+          - critical
+          description: 'Severity priority of the rule. One of: low, moderate, high, critical (statutory
+            blockers are always critical).'
+        statutoryCitation:
+          type: string
+          description: Statutory citation for the rule (e.g. "MCA 2005 s. 9(2)(a)" for DonorUnderEighteen).
+        remediationHint:
+          type: string
+          description: User-facing hint explaining how to fix the LPA so this rule no longer fires.
+        firedAt:
+          type: string
+          format: date-time
+          description: Timestamp when this rule fired during validation.
+      required:
+      - lpaId
+      - ruleName
+      - priority
+      - statutoryCitation
+      - remediationHint
+      - firedAt
+    LpaValidationRulePatch:
+      type: object
+      description: Partial merge-patch fields for a LpaValidationRule (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        lpaId:
+          type: string
+          format: uuid
+          description: Foreign key to the lasting_power_of_attorney table; cascades on delete.
+        ruleName:
+          type: string
+          description: Programmatic name of the fired rule (e.g. DonorUnderEighteen, AttorneyBankruptOrDRO).
+        priority:
+          type: string
+          enum:
+          - low
+          - moderate
+          - high
+          - critical
+          description: 'Severity priority of the rule. One of: low, moderate, high, critical (statutory
+            blockers are always critical).'
+        statutoryCitation:
+          type: string
+          description: Statutory citation for the rule (e.g. "MCA 2005 s. 9(2)(a)" for DonorUnderEighteen).
+        remediationHint:
+          type: string
+          description: User-facing hint explaining how to fix the LPA so this rule no longer fires.
+        firedAt:
+          type: string
+          format: date-time
+          description: Timestamp when this rule fired during validation.
     LpaWitness:
       type: object
       properties:
@@ -5006,6 +6126,58 @@ components:
       - witnessSignatureBlobPath
       description: LPA witness — captures the witness for a donor or attorney signature (LPA Regulations
         2007 reg. 9(2)).
+    LpaWitnessCreate:
+      type: object
+      description: Writable fields to create or replace a LpaWitness (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        signatureId:
+          type: string
+          format: uuid
+          description: Foreign key to the lpa_signature table; UNIQUE so each signature has at most one
+            witness row; cascades on delete.
+        witnessPersonId:
+          type: string
+          format: uuid
+          description: Foreign key to the person table — the witness. Must not be the donor or an attorney
+            (LPA Regs 2007 reg. 9(2)).
+        witnessSignatureBlobPath:
+          type: string
+          description: Server-side file reference to the stored witness signature image / blob.
+        witnessedOn:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date on which the witness signed.
+      required:
+      - signatureId
+      - witnessPersonId
+      - witnessSignatureBlobPath
+    LpaWitnessPatch:
+      type: object
+      description: Partial merge-patch fields for a LpaWitness (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        signatureId:
+          type: string
+          format: uuid
+          description: Foreign key to the lpa_signature table; UNIQUE so each signature has at most one
+            witness row; cascades on delete.
+        witnessPersonId:
+          type: string
+          format: uuid
+          description: Foreign key to the person table — the witness. Must not be the donor or an attorney
+            (LPA Regs 2007 reg. 9(2)).
+        witnessSignatureBlobPath:
+          type: string
+          description: Server-side file reference to the stored witness signature image / blob.
+        witnessedOn:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date on which the witness signed.
     Person:
       type: object
       properties:
@@ -5084,6 +6256,123 @@ components:
       - hasDebtReliefOrder
       description: Person — every named individual involved in an LPA (donor, attorney, replacement attorney,
         certificate provider, person to notify, witness, applicant, recipient).
+    PersonCreate:
+      type: object
+      description: Writable fields to create or replace a Person (server-managed id, created_at, and updated_at
+        omitted).
+      properties:
+        title:
+          type: string
+          description: Honorific title such as Mr, Mrs, Ms, Mx, Dr.
+        givenName:
+          type: string
+          description: First name(s) including any middle names, as written on the LP1F deed.
+        familyName:
+          type: string
+          description: Last name (surname / family name) as written on the LP1F deed.
+        otherNames:
+          type: string
+          description: Other names the person is or has been known by, such as a maiden name.
+        dateOfBirth:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of birth — used to compute age for the donor (must be 18+) and attorneys (must
+            be 18+).
+        email:
+          type: string
+          description: Email address.
+        phone:
+          type: string
+          description: Phone number.
+        addressId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the address table; nullable because some persons (witnesses captured
+            only by name and signature) may not have a recorded address.
+        isTrustCorporation:
+          type: boolean
+          description: TRUE if this "person" is a trust corporation appointed as a corporate attorney
+            (LP1F section 2); requires LPC continuation sheet 4.
+        trustCorporationNumber:
+          type: string
+          description: Companies House registration number or other corporate identifier of the trust
+            corporation; empty if not a trust corporation.
+        isBankrupt:
+          type: boolean
+          description: TRUE if the person is currently bankrupt — a bankrupt person cannot be appointed
+            as a financial attorney (MCA 2005 s. 10(2)).
+        hasDebtReliefOrder:
+          type: boolean
+          description: TRUE if the person is currently subject to a debt relief order — same statutory
+            disqualification as bankruptcy for financial attorneys (MCA 2005 s. 13(8)).
+      required:
+      - title
+      - givenName
+      - familyName
+      - otherNames
+      - email
+      - phone
+      - isTrustCorporation
+      - trustCorporationNumber
+      - isBankrupt
+      - hasDebtReliefOrder
+    PersonPatch:
+      type: object
+      description: Partial merge-patch fields for a Person (omitted fields keep their stored values; explicit
+        null clears nullable fields).
+      properties:
+        title:
+          type: string
+          description: Honorific title such as Mr, Mrs, Ms, Mx, Dr.
+        givenName:
+          type: string
+          description: First name(s) including any middle names, as written on the LP1F deed.
+        familyName:
+          type: string
+          description: Last name (surname / family name) as written on the LP1F deed.
+        otherNames:
+          type: string
+          description: Other names the person is or has been known by, such as a maiden name.
+        dateOfBirth:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of birth — used to compute age for the donor (must be 18+) and attorneys (must
+            be 18+).
+        email:
+          type: string
+          description: Email address.
+        phone:
+          type: string
+          description: Phone number.
+        addressId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the address table; nullable because some persons (witnesses captured
+            only by name and signature) may not have a recorded address.
+        isTrustCorporation:
+          type: boolean
+          description: TRUE if this "person" is a trust corporation appointed as a corporate attorney
+            (LP1F section 2); requires LPC continuation sheet 4.
+        trustCorporationNumber:
+          type: string
+          description: Companies House registration number or other corporate identifier of the trust
+            corporation; empty if not a trust corporation.
+        isBankrupt:
+          type: boolean
+          description: TRUE if the person is currently bankrupt — a bankrupt person cannot be appointed
+            as a financial attorney (MCA 2005 s. 10(2)).
+        hasDebtReliefOrder:
+          type: boolean
+          description: TRUE if the person is currently subject to a debt relief order — same statutory
+            disqualification as bankruptcy for financial attorneys (MCA 2005 s. 13(8)).
     Problem:
       type: object
       description: RFC 9457 problem details

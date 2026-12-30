@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/RespectGrade"
+              $ref: "#/components/schemas/RespectGradeCreate"
       responses:
         "200":
           description: The newly created RespectGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/RespectGrade"
+              $ref: "#/components/schemas/RespectGradePatch"
       responses:
         "200":
           description: The updated RespectGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/RespectGrade"
+              $ref: "#/components/schemas/RespectGradeCreate"
       responses:
         "200":
           description: The updated RespectGrade
@@ -336,3 +336,53 @@ components:
         - status
         - graded_at
       description: "Computed documentation-completeness result for a ReSPECT plan: status (complete when all eight mandatory rules are satisfied, otherwise incomplete) and completeness percentage."
+    RespectGradeCreate:
+      type: object
+      description: Writable fields to create or replace a RespectGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        respect_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent ReSPECT plan (unique, 1:1).
+        status:
+          type: string
+          enum:
+            - complete
+            - incomplete
+            - ""
+          description: "Completeness status: complete (all mandatory rules satisfied) or incomplete."
+        completeness_percent:
+          type: [integer, 'null']
+          format: int32
+          description: "Completeness percentage (0..100): populated mandatory fields / total mandatory fields x 100, reported for both statuses."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+      required:
+        - respect_id
+        - status
+        - graded_at
+    RespectGradePatch:
+      type: object
+      description: Partial merge-patch fields for a RespectGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        respect_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent ReSPECT plan (unique, 1:1).
+        status:
+          type: string
+          enum:
+            - complete
+            - incomplete
+            - ""
+          description: "Completeness status: complete (all mandatory rules satisfied) or incomplete."
+        completeness_percent:
+          type: [integer, 'null']
+          format: int32
+          description: "Completeness percentage (0..100): populated mandatory fields / total mandatory fields x 100, reported for both statuses."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.

@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PersonToNotify"
+              $ref: "#/components/schemas/PersonToNotifyCreate"
       responses:
         "200":
           description: The newly created PersonToNotify
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PersonToNotify"
+              $ref: "#/components/schemas/PersonToNotifyPatch"
       responses:
         "200":
           description: The updated PersonToNotify
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PersonToNotify"
+              $ref: "#/components/schemas/PersonToNotifyCreate"
       responses:
         "200":
           description: The updated PersonToNotify
@@ -364,3 +364,103 @@ components:
         - postcode
         - relationship_to_donor
       description: Person to be notified when the LPA is being registered (LP1H s.6, max 5).
+    PersonToNotifyCreate:
+      type: object
+      description: Writable fields to create or replace a PersonToNotify (server-managed id, created_at, and updated_at omitted).
+      properties:
+        title:
+          type: string
+          maxLength: 20
+          description: Honorific title.
+        given_name:
+          type: string
+          maxLength: 255
+          description: Given names.
+        family_name:
+          type: string
+          maxLength: 255
+          description: Family name.
+        email:
+          type: string
+          description: Email address.
+        phone:
+          type: string
+          description: Phone number.
+        postal_address_as_full_text:
+          type: string
+          description: Postal address as full text.
+        country_as_iso_3166_1_alpha_2:
+          type: string
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type: string
+          description: Postal code.
+        relationship_to_donor:
+          type: string
+          enum:
+            - spouse
+            - civil-partner
+            - child
+            - parent
+            - sibling
+            - friend
+            - professional
+            - other
+            - ""
+          description: Stated relationship to the donor.
+      required:
+        - title
+        - given_name
+        - family_name
+        - email
+        - phone
+        - postal_address_as_full_text
+        - country_as_iso_3166_1_alpha_2
+        - postcode
+        - relationship_to_donor
+    PersonToNotifyPatch:
+      type: object
+      description: Partial merge-patch fields for a PersonToNotify (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        title:
+          type: string
+          maxLength: 20
+          description: Honorific title.
+        given_name:
+          type: string
+          maxLength: 255
+          description: Given names.
+        family_name:
+          type: string
+          maxLength: 255
+          description: Family name.
+        email:
+          type: string
+          description: Email address.
+        phone:
+          type: string
+          description: Phone number.
+        postal_address_as_full_text:
+          type: string
+          description: Postal address as full text.
+        country_as_iso_3166_1_alpha_2:
+          type: string
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type: string
+          description: Postal code.
+        relationship_to_donor:
+          type: string
+          enum:
+            - spouse
+            - civil-partner
+            - child
+            - parent
+            - sibling
+            - friend
+            - professional
+            - other
+            - ""
+          description: Stated relationship to the donor.

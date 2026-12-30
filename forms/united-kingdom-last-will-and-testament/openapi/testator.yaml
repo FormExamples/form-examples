@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Testator"
+              $ref: "#/components/schemas/TestatorCreate"
       responses:
         "200":
           description: The newly created Testator
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Testator"
+              $ref: "#/components/schemas/TestatorPatch"
       responses:
         "200":
           description: The updated Testator
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Testator"
+              $ref: "#/components/schemas/TestatorCreate"
       responses:
         "200":
           description: The updated Testator
@@ -340,3 +340,62 @@ components:
         - name
         - birth_date
       description: "Testator: the person making the will, with contact details."
+    TestatorCreate:
+      type: object
+      description: Writable fields to create or replace a Testator (server-managed id, created_at, and updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full legal name of the testator.
+        birth_date:
+          type: string
+          format: date
+          description: Date of birth of the testator; a testator must be 18 or over.
+        email:
+          type: [string, 'null']
+          description: Email address.
+        phone:
+          type: [string, 'null']
+          description: Phone number.
+        postal_address_as_full_text:
+          type: [string, 'null']
+          description: Postal address as a single text block.
+        country_as_iso_3166_1_alpha_2:
+          type: [string, 'null']
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type: [string, 'null']
+          description: Postal code.
+      required:
+        - name
+        - birth_date
+    TestatorPatch:
+      type: object
+      description: Partial merge-patch fields for a Testator (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full legal name of the testator.
+        birth_date:
+          type: string
+          format: date
+          description: Date of birth of the testator; a testator must be 18 or over.
+        email:
+          type: [string, 'null']
+          description: Email address.
+        phone:
+          type: [string, 'null']
+          description: Phone number.
+        postal_address_as_full_text:
+          type: [string, 'null']
+          description: Postal address as a single text block.
+        country_as_iso_3166_1_alpha_2:
+          type: [string, 'null']
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type: [string, 'null']
+          description: Postal code.

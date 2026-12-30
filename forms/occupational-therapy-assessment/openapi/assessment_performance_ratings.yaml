@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentPerformanceRatings"
+              $ref: "#/components/schemas/AssessmentPerformanceRatingsCreate"
       responses:
         "200":
           description: The newly created AssessmentPerformanceRatings
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentPerformanceRatings"
+              $ref: "#/components/schemas/AssessmentPerformanceRatingsPatch"
       responses:
         "200":
           description: The updated AssessmentPerformanceRatings
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentPerformanceRatings"
+              $ref: "#/components/schemas/AssessmentPerformanceRatingsCreate"
       responses:
         "200":
           description: The updated AssessmentPerformanceRatings
@@ -339,3 +339,60 @@ components:
         - assessment_id
         - performance_notes
       description: "COPM performance ratings section: patient-rated performance scores (1-10) across occupational domains. One-to-one child of assessment."
+    AssessmentPerformanceRatingsCreate:
+      type: object
+      description: Writable fields to create or replace a AssessmentPerformanceRatings (server-managed id, created_at, and updated_at omitted).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        overall_performance_score:
+          type: [number, 'null']
+          format: double
+          description: Overall COPM performance score (1-10), averaged across domains.
+        self_care_performance_score:
+          type: [number, 'null']
+          format: double
+          description: COPM performance score for self-care activities (1 = not able, 10 = able to do extremely well).
+        productivity_performance_score:
+          type: [number, 'null']
+          format: double
+          description: COPM performance score for productivity activities (1 = not able, 10 = able to do extremely well).
+        leisure_performance_score:
+          type: [number, 'null']
+          format: double
+          description: COPM performance score for leisure activities (1 = not able, 10 = able to do extremely well).
+        performance_notes:
+          type: string
+          description: Additional notes on performance ratings and observations.
+      required:
+        - assessment_id
+        - performance_notes
+    AssessmentPerformanceRatingsPatch:
+      type: object
+      description: Partial merge-patch fields for a AssessmentPerformanceRatings (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        overall_performance_score:
+          type: [number, 'null']
+          format: double
+          description: Overall COPM performance score (1-10), averaged across domains.
+        self_care_performance_score:
+          type: [number, 'null']
+          format: double
+          description: COPM performance score for self-care activities (1 = not able, 10 = able to do extremely well).
+        productivity_performance_score:
+          type: [number, 'null']
+          format: double
+          description: COPM performance score for productivity activities (1 = not able, 10 = able to do extremely well).
+        leisure_performance_score:
+          type: [number, 'null']
+          format: double
+          description: COPM performance score for leisure activities (1 = not able, 10 = able to do extremely well).
+        performance_notes:
+          type: string
+          description: Additional notes on performance ratings and observations.

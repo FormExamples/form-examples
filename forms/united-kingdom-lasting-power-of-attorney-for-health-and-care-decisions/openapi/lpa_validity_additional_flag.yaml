@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/LpaValidityAdditionalFlag"
+              $ref: "#/components/schemas/LpaValidityAdditionalFlagCreate"
       responses:
         "200":
           description: The newly created LpaValidityAdditionalFlag
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/LpaValidityAdditionalFlag"
+              $ref: "#/components/schemas/LpaValidityAdditionalFlagPatch"
       responses:
         "200":
           description: The updated LpaValidityAdditionalFlag
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/LpaValidityAdditionalFlag"
+              $ref: "#/components/schemas/LpaValidityAdditionalFlagCreate"
       responses:
         "200":
           description: The updated LpaValidityAdditionalFlag
@@ -358,3 +358,94 @@ components:
         - description
         - suggested_action
       description: Non-statutory ambiguity and risk flags surfaced alongside the validity result.
+    LpaValidityAdditionalFlagCreate:
+      type: object
+      description: Writable fields to create or replace a LpaValidityAdditionalFlag (server-managed id, created_at, and updated_at omitted).
+      properties:
+        lpa_validity_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent validity result.
+        flag_id:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-CAPACITY-CONCERN-001).
+        category:
+          type: string
+          enum:
+            - donor-capacity-concern
+            - coercion-concern
+            - adrt-conflict
+            - foreign-domicile
+            - solicitor-recommended
+            - replacement-trigger-ambiguous
+            - bilingual-donor
+            - attorney-bankrupt
+            - multiple-lpas-detected
+            - opg-historical-rejection
+            - other
+            - ""
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Priority: low, medium, high."
+        description:
+          type: string
+          description: Human-readable description of what the flag indicates.
+        suggested_action:
+          type: string
+          description: "Suggested next step (e.g. \"request a capacity assessment under MCA s.2\")."
+      required:
+        - lpa_validity_id
+        - flag_id
+        - category
+        - priority
+        - description
+        - suggested_action
+    LpaValidityAdditionalFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a LpaValidityAdditionalFlag (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        lpa_validity_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent validity result.
+        flag_id:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-CAPACITY-CONCERN-001).
+        category:
+          type: string
+          enum:
+            - donor-capacity-concern
+            - coercion-concern
+            - adrt-conflict
+            - foreign-domicile
+            - solicitor-recommended
+            - replacement-trigger-ambiguous
+            - bilingual-donor
+            - attorney-bankrupt
+            - multiple-lpas-detected
+            - opg-historical-rejection
+            - other
+            - ""
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Priority: low, medium, high."
+        description:
+          type: string
+          description: Human-readable description of what the flag indicates.
+        suggested_action:
+          type: string
+          description: "Suggested next step (e.g. \"request a capacity assessment under MCA s.2\")."

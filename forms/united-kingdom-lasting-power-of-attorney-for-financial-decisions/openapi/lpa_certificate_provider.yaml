@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/LpaCertificateProvider"
+              $ref: "#/components/schemas/LpaCertificateProviderCreate"
       responses:
         "200":
           description: The newly created LpaCertificateProvider
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/LpaCertificateProvider"
+              $ref: "#/components/schemas/LpaCertificateProviderPatch"
       responses:
         "200":
           description: The updated LpaCertificateProvider
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/LpaCertificateProvider"
+              $ref: "#/components/schemas/LpaCertificateProviderCreate"
       responses:
         "200":
           description: The updated LpaCertificateProvider
@@ -348,3 +348,74 @@ components:
         - read_lpa
         - no_restrictions_on_acting
       description: LPA certificate provider — the single person who certifies the donor's capacity and lack of undue pressure (LP1F section 10).
+    LpaCertificateProviderCreate:
+      type: object
+      description: Writable fields to create or replace a LpaCertificateProvider (server-managed id, created_at, and updated_at omitted).
+      properties:
+        lpa_id:
+          type: string
+          format: uuid
+          description: Foreign key to the lasting_power_of_attorney table; UNIQUE so only one certificate provider per LPA; cascades on delete.
+        person_id:
+          type: string
+          format: uuid
+          description: Foreign key to the person table — the certificate provider.
+        knows_donor_as:
+          type: string
+          enum:
+            - friend
+            - professional
+            - ""
+          description: "How the certificate provider knows the donor. One of: friend (known personally for 2+ years), professional (relevant professional skill such as GP, solicitor)."
+        is_over_eighteen:
+          type: boolean
+          description: TRUE when the certificate provider confirms they are aged 18 or over.
+        read_lpa:
+          type: boolean
+          description: TRUE when the certificate provider confirms they have read the LPA.
+        no_restrictions_on_acting:
+          type: boolean
+          description: TRUE when the certificate provider confirms no statutory disqualification applies (not an attorney, not related, not a care-home owner — LPA Regulations 2007 reg. 8).
+        eligibility_confirmation_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp when the certificate provider completed the eligibility confirmation checklist.
+      required:
+        - lpa_id
+        - person_id
+        - knows_donor_as
+        - is_over_eighteen
+        - read_lpa
+        - no_restrictions_on_acting
+    LpaCertificateProviderPatch:
+      type: object
+      description: Partial merge-patch fields for a LpaCertificateProvider (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        lpa_id:
+          type: string
+          format: uuid
+          description: Foreign key to the lasting_power_of_attorney table; UNIQUE so only one certificate provider per LPA; cascades on delete.
+        person_id:
+          type: string
+          format: uuid
+          description: Foreign key to the person table — the certificate provider.
+        knows_donor_as:
+          type: string
+          enum:
+            - friend
+            - professional
+            - ""
+          description: "How the certificate provider knows the donor. One of: friend (known personally for 2+ years), professional (relevant professional skill such as GP, solicitor)."
+        is_over_eighteen:
+          type: boolean
+          description: TRUE when the certificate provider confirms they are aged 18 or over.
+        read_lpa:
+          type: boolean
+          description: TRUE when the certificate provider confirms they have read the LPA.
+        no_restrictions_on_acting:
+          type: boolean
+          description: TRUE when the certificate provider confirms no statutory disqualification applies (not an attorney, not related, not a care-home owner — LPA Regulations 2007 reg. 8).
+        eligibility_confirmation_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp when the certificate provider completed the eligibility confirmation checklist.

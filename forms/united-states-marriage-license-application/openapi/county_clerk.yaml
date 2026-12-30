@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CountyClerk"
+              $ref: "#/components/schemas/CountyClerkCreate"
       responses:
         "200":
           description: The newly created CountyClerk
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CountyClerk"
+              $ref: "#/components/schemas/CountyClerkPatch"
       responses:
         "200":
           description: The updated CountyClerk
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CountyClerk"
+              $ref: "#/components/schemas/CountyClerkCreate"
       responses:
         "200":
           description: The updated CountyClerk
@@ -347,3 +347,75 @@ components:
         - state
         - county
       description: The county clerk, recorder, or registrar office that issues the marriage license and records the certificate.
+    CountyClerkCreate:
+      type: object
+      description: Writable fields to create or replace a CountyClerk (server-managed id, created_at, and updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Name of the county clerk or recorder office that issues marriage licenses.
+        state:
+          type: string
+          maxLength: 2
+          description: Two-letter USPS code of the state the office serves.
+        county:
+          type: string
+          description: County the office serves.
+        email:
+          type: [string, 'null']
+          description: Email address.
+        phone:
+          type: [string, 'null']
+          description: Phone number.
+        postal_address_as_full_text:
+          type: [string, 'null']
+          description: Postal address as a single text block.
+        country_as_iso_3166_1_alpha_2:
+          type: [string, 'null']
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type: [string, 'null']
+          description: ZIP or postal code.
+        website:
+          type: [string, 'null']
+          description: Website with the office fee schedule and appointment rules.
+      required:
+        - name
+        - state
+        - county
+    CountyClerkPatch:
+      type: object
+      description: Partial merge-patch fields for a CountyClerk (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Name of the county clerk or recorder office that issues marriage licenses.
+        state:
+          type: string
+          maxLength: 2
+          description: Two-letter USPS code of the state the office serves.
+        county:
+          type: string
+          description: County the office serves.
+        email:
+          type: [string, 'null']
+          description: Email address.
+        phone:
+          type: [string, 'null']
+          description: Phone number.
+        postal_address_as_full_text:
+          type: [string, 'null']
+          description: Postal address as a single text block.
+        country_as_iso_3166_1_alpha_2:
+          type: [string, 'null']
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type: [string, 'null']
+          description: ZIP or postal code.
+        website:
+          type: [string, 'null']
+          description: Website with the office fee schedule and appointment rules.

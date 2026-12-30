@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ExpenseReimbursementItem"
+              $ref: "#/components/schemas/ExpenseReimbursementItemCreate"
       responses:
         "200":
           description: The newly created ExpenseReimbursementItem
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ExpenseReimbursementItem"
+              $ref: "#/components/schemas/ExpenseReimbursementItemPatch"
       responses:
         "200":
           description: The updated ExpenseReimbursementItem
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ExpenseReimbursementItem"
+              $ref: "#/components/schemas/ExpenseReimbursementItemCreate"
       responses:
         "200":
           description: The updated ExpenseReimbursementItem
@@ -408,3 +408,189 @@ components:
         - receipt_missing_reason
         - prior_approval_obtained
       description: One line item (a single receipt or purchase) within an expense reimbursement claim.
+    ExpenseReimbursementItemCreate:
+      type: object
+      description: Writable fields to create or replace a ExpenseReimbursementItem (server-managed id, created_at, and updated_at omitted).
+      properties:
+        expense_reimbursement_id:
+          type: string
+          format: uuid
+          description: Foreign key to the expense_reimbursement table.
+        line_number:
+          type: integer
+          format: int32
+          description: Line number.
+        expense_date:
+          type: [string, 'null']
+          format: date
+          description: Expense date.
+        category:
+          type: string
+          enum:
+            - travel
+            - mileage
+            - accommodation
+            - meals
+            - equipment
+            - clothing-uniform
+            - training-course
+            - professional-fees
+            - registration-and-licensing
+            - books-and-subscriptions
+            - telephone-and-internet
+            - postage
+            - parking-and-tolls
+            - client-hospitality
+            - other
+            - ""
+          description: "Category. One of: travel, mileage, accommodation, meals, equipment, clothing-uniform, training-course, professional-fees, …."
+        description:
+          type: string
+          maxLength: 500
+          description: Description.
+        merchant:
+          type: string
+          maxLength: 255
+          description: Merchant.
+        currency_as_iso_4217:
+          type: string
+          maxLength: 3
+          description: Currency as iso 4217.
+        amount:
+          type: [number, 'null']
+          format: double
+          description: Amount.
+        vat_amount:
+          type: [number, 'null']
+          format: double
+          description: Vat amount.
+        exchange_rate_to_claim_currency:
+          type: [number, 'null']
+          format: double
+          description: Exchange rate to claim currency.
+        payment_method:
+          type: string
+          enum:
+            - personal-credit-card
+            - personal-debit-card
+            - cash
+            - other
+            - ""
+          description: "Payment method. One of: personal-credit-card, personal-debit-card, cash, other."
+        mileage_distance_miles:
+          type: [number, 'null']
+          format: double
+          description: Mileage distance miles.
+        receipt_attached:
+          type: boolean
+          description: Receipt attached.
+        receipt_reference:
+          type: string
+          maxLength: 255
+          description: Receipt reference.
+        receipt_missing_reason:
+          type: string
+          maxLength: 500
+          description: Receipt missing reason.
+        prior_approval_obtained:
+          type: boolean
+          description: Prior approval obtained.
+      required:
+        - expense_reimbursement_id
+        - line_number
+        - category
+        - description
+        - merchant
+        - currency_as_iso_4217
+        - payment_method
+        - receipt_attached
+        - receipt_reference
+        - receipt_missing_reason
+        - prior_approval_obtained
+    ExpenseReimbursementItemPatch:
+      type: object
+      description: Partial merge-patch fields for a ExpenseReimbursementItem (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        expense_reimbursement_id:
+          type: string
+          format: uuid
+          description: Foreign key to the expense_reimbursement table.
+        line_number:
+          type: integer
+          format: int32
+          description: Line number.
+        expense_date:
+          type: [string, 'null']
+          format: date
+          description: Expense date.
+        category:
+          type: string
+          enum:
+            - travel
+            - mileage
+            - accommodation
+            - meals
+            - equipment
+            - clothing-uniform
+            - training-course
+            - professional-fees
+            - registration-and-licensing
+            - books-and-subscriptions
+            - telephone-and-internet
+            - postage
+            - parking-and-tolls
+            - client-hospitality
+            - other
+            - ""
+          description: "Category. One of: travel, mileage, accommodation, meals, equipment, clothing-uniform, training-course, professional-fees, …."
+        description:
+          type: string
+          maxLength: 500
+          description: Description.
+        merchant:
+          type: string
+          maxLength: 255
+          description: Merchant.
+        currency_as_iso_4217:
+          type: string
+          maxLength: 3
+          description: Currency as iso 4217.
+        amount:
+          type: [number, 'null']
+          format: double
+          description: Amount.
+        vat_amount:
+          type: [number, 'null']
+          format: double
+          description: Vat amount.
+        exchange_rate_to_claim_currency:
+          type: [number, 'null']
+          format: double
+          description: Exchange rate to claim currency.
+        payment_method:
+          type: string
+          enum:
+            - personal-credit-card
+            - personal-debit-card
+            - cash
+            - other
+            - ""
+          description: "Payment method. One of: personal-credit-card, personal-debit-card, cash, other."
+        mileage_distance_miles:
+          type: [number, 'null']
+          format: double
+          description: Mileage distance miles.
+        receipt_attached:
+          type: boolean
+          description: Receipt attached.
+        receipt_reference:
+          type: string
+          maxLength: 255
+          description: Receipt reference.
+        receipt_missing_reason:
+          type: string
+          maxLength: 500
+          description: Receipt missing reason.
+        prior_approval_obtained:
+          type: boolean
+          description: Prior approval obtained.

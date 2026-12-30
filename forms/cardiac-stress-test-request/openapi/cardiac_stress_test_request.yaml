@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CardiacStressTestRequest"
+              $ref: "#/components/schemas/CardiacStressTestRequestCreate"
       responses:
         "200":
           description: The newly created CardiacStressTestRequest
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CardiacStressTestRequest"
+              $ref: "#/components/schemas/CardiacStressTestRequestPatch"
       responses:
         "200":
           description: The updated CardiacStressTestRequest
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CardiacStressTestRequest"
+              $ref: "#/components/schemas/CardiacStressTestRequestCreate"
       responses:
         "200":
           description: The updated CardiacStressTestRequest
@@ -470,3 +470,300 @@ components:
         - requester_contact
         - notes
       description: Cardiac stress / exercise test request (referral). Captures the requested test type, the clinical indication and question, relevant history, presenting symptoms, ability to exercise, and the cardiac risk / safety factors (known CAD, recent ACS, aortic stenosis, uncontrolled hypertension, beta-blocker), plus triage urgency.
+    CardiacStressTestRequestCreate:
+      type: object
+      description: Writable fields to create or replace a CardiacStressTestRequest (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - vetted
+            - scheduled
+            - rejected
+            - ""
+          description: "Request lifecycle status: draft, submitted, vetted, scheduled, rejected."
+        site_name:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+            - outpatient
+            - inpatient
+            - community
+            - emergency
+            - ""
+          description: "Care setting: outpatient, inpatient, community, emergency."
+        referral_date:
+          type: [string, 'null']
+          format: date
+          description: Date the referral was made.
+        requested_by_date:
+          type: [string, 'null']
+          format: date
+          description: Date by which the test is requested to be performed.
+        test_type:
+          type: string
+          enum:
+            - exercise-treadmill-ecg
+            - stress-echo
+            - dobutamine-stress-echo
+            - myocardial-perfusion-spect
+            - stress-cardiac-mri
+            - other
+            - ""
+          description: "Requested stress-test modality: exercise-treadmill-ecg, stress-echo, dobutamine-stress-echo, myocardial-perfusion-spect, stress-cardiac-mri, other."
+        primary_indication:
+          type: string
+          enum:
+            - suspected-angina
+            - known-cad-assessment
+            - risk-stratification-post-mi
+            - pre-operative-cardiac
+            - exercise-tolerance
+            - arrhythmia-evaluation
+            - valve-disease
+            - other
+            - ""
+          description: Primary clinical indication, used for appropriateness scoring.
+        clinical_question:
+          type: string
+          maxLength: 1000
+          description: Specific clinical question the test should answer (highest-value field).
+        relevant_history:
+          type: string
+          maxLength: 1000
+          description: Relevant cardiac, medical, and surgical history.
+        symptom_chest_pain:
+          type: boolean
+          description: Whether the patient reports chest pain.
+        symptom_breathlessness:
+          type: boolean
+          description: Whether the patient reports breathlessness (dyspnoea).
+        symptom_palpitations:
+          type: boolean
+          description: Whether the patient reports palpitations.
+        able_to_exercise:
+          type: boolean
+          description: Whether the patient is able to exercise (determines exercise vs pharmacological stress).
+        resting_ecg_findings:
+          type: string
+          maxLength: 1000
+          description: Relevant resting ECG findings (e.g. LBBB, paced, ST changes) affecting test selection.
+        known_coronary_artery_disease:
+          type: boolean
+          description: Whether the patient has known coronary artery disease.
+        recent_acute_coronary_syndrome:
+          type: boolean
+          description: Whether the patient has had a recent acute coronary syndrome (safety contraindication if very recent).
+        aortic_stenosis:
+          type: string
+          enum:
+            - none
+            - mild
+            - moderate
+            - severe
+            - unknown
+            - ""
+          description: "Aortic stenosis severity: none, mild, moderate, severe, unknown (severe symptomatic AS contraindicates exercise testing)."
+        uncontrolled_hypertension:
+          type: boolean
+          description: Whether the patient has uncontrolled hypertension (relative contraindication).
+        beta_blocker:
+          type: boolean
+          description: Whether the patient is taking a beta-blocker (may blunt heart-rate response on exercise testing).
+        screen_complete:
+          type: boolean
+          description: Every question behind the contraindication band was asked; unticked ones do not apply.
+        urgency:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - emergency
+            - ""
+          description: "Requested triage urgency: routine, urgent, emergency."
+        supervising_consultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requester_contact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.
+      required:
+        - patient_id
+        - clinician_id
+        - status
+        - site_name
+        - setting
+        - test_type
+        - primary_indication
+        - clinical_question
+        - relevant_history
+        - symptom_chest_pain
+        - symptom_breathlessness
+        - symptom_palpitations
+        - able_to_exercise
+        - resting_ecg_findings
+        - known_coronary_artery_disease
+        - recent_acute_coronary_syndrome
+        - aortic_stenosis
+        - uncontrolled_hypertension
+        - beta_blocker
+        - screen_complete
+        - urgency
+        - supervising_consultant
+        - requester_contact
+        - notes
+    CardiacStressTestRequestPatch:
+      type: object
+      description: Partial merge-patch fields for a CardiacStressTestRequest (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - vetted
+            - scheduled
+            - rejected
+            - ""
+          description: "Request lifecycle status: draft, submitted, vetted, scheduled, rejected."
+        site_name:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+            - outpatient
+            - inpatient
+            - community
+            - emergency
+            - ""
+          description: "Care setting: outpatient, inpatient, community, emergency."
+        referral_date:
+          type: [string, 'null']
+          format: date
+          description: Date the referral was made.
+        requested_by_date:
+          type: [string, 'null']
+          format: date
+          description: Date by which the test is requested to be performed.
+        test_type:
+          type: string
+          enum:
+            - exercise-treadmill-ecg
+            - stress-echo
+            - dobutamine-stress-echo
+            - myocardial-perfusion-spect
+            - stress-cardiac-mri
+            - other
+            - ""
+          description: "Requested stress-test modality: exercise-treadmill-ecg, stress-echo, dobutamine-stress-echo, myocardial-perfusion-spect, stress-cardiac-mri, other."
+        primary_indication:
+          type: string
+          enum:
+            - suspected-angina
+            - known-cad-assessment
+            - risk-stratification-post-mi
+            - pre-operative-cardiac
+            - exercise-tolerance
+            - arrhythmia-evaluation
+            - valve-disease
+            - other
+            - ""
+          description: Primary clinical indication, used for appropriateness scoring.
+        clinical_question:
+          type: string
+          maxLength: 1000
+          description: Specific clinical question the test should answer (highest-value field).
+        relevant_history:
+          type: string
+          maxLength: 1000
+          description: Relevant cardiac, medical, and surgical history.
+        symptom_chest_pain:
+          type: boolean
+          description: Whether the patient reports chest pain.
+        symptom_breathlessness:
+          type: boolean
+          description: Whether the patient reports breathlessness (dyspnoea).
+        symptom_palpitations:
+          type: boolean
+          description: Whether the patient reports palpitations.
+        able_to_exercise:
+          type: boolean
+          description: Whether the patient is able to exercise (determines exercise vs pharmacological stress).
+        resting_ecg_findings:
+          type: string
+          maxLength: 1000
+          description: Relevant resting ECG findings (e.g. LBBB, paced, ST changes) affecting test selection.
+        known_coronary_artery_disease:
+          type: boolean
+          description: Whether the patient has known coronary artery disease.
+        recent_acute_coronary_syndrome:
+          type: boolean
+          description: Whether the patient has had a recent acute coronary syndrome (safety contraindication if very recent).
+        aortic_stenosis:
+          type: string
+          enum:
+            - none
+            - mild
+            - moderate
+            - severe
+            - unknown
+            - ""
+          description: "Aortic stenosis severity: none, mild, moderate, severe, unknown (severe symptomatic AS contraindicates exercise testing)."
+        uncontrolled_hypertension:
+          type: boolean
+          description: Whether the patient has uncontrolled hypertension (relative contraindication).
+        beta_blocker:
+          type: boolean
+          description: Whether the patient is taking a beta-blocker (may blunt heart-rate response on exercise testing).
+        screen_complete:
+          type: boolean
+          description: Every question behind the contraindication band was asked; unticked ones do not apply.
+        urgency:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - emergency
+            - ""
+          description: "Requested triage urgency: routine, urgent, emergency."
+        supervising_consultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requester_contact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.

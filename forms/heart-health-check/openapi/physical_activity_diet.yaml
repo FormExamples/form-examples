@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PhysicalActivityDiet"
+              $ref: "#/components/schemas/PhysicalActivityDietCreate"
       responses:
         "200":
           description: The newly created PhysicalActivityDiet
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PhysicalActivityDiet"
+              $ref: "#/components/schemas/PhysicalActivityDietPatch"
       responses:
         "200":
           description: The updated PhysicalActivityDiet
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PhysicalActivityDiet"
+              $ref: "#/components/schemas/PhysicalActivityDietCreate"
       responses:
         "200":
           description: The updated PhysicalActivityDiet
@@ -355,3 +355,90 @@ components:
         - diet_quality
         - salt_intake
       description: Physical activity and dietary habit data.
+    PhysicalActivityDietCreate:
+      type: object
+      description: Writable fields to create or replace a PhysicalActivityDiet (server-managed id, created_at, and updated_at omitted).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        physical_activity_minutes_per_week:
+          type: [integer, 'null']
+          format: int32
+          description: Total minutes of physical activity per week.
+        activity_intensity:
+          type: string
+          enum:
+            - light
+            - moderate
+            - vigorous
+            - ""
+          description: "Typical exercise intensity: light, moderate, vigorous, or empty."
+        fruit_veg_portions_per_day:
+          type: [integer, 'null']
+          format: int32
+          description: Number of fruit and vegetable portions consumed per day.
+        diet_quality:
+          type: string
+          enum:
+            - poor
+            - fair
+            - good
+            - excellent
+            - ""
+          description: Self-reported overall diet quality.
+        salt_intake:
+          type: string
+          enum:
+            - low
+            - moderate
+            - high
+            - ""
+          description: Self-reported salt intake level.
+      required:
+        - assessment_id
+        - activity_intensity
+        - diet_quality
+        - salt_intake
+    PhysicalActivityDietPatch:
+      type: object
+      description: Partial merge-patch fields for a PhysicalActivityDiet (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        physical_activity_minutes_per_week:
+          type: [integer, 'null']
+          format: int32
+          description: Total minutes of physical activity per week.
+        activity_intensity:
+          type: string
+          enum:
+            - light
+            - moderate
+            - vigorous
+            - ""
+          description: "Typical exercise intensity: light, moderate, vigorous, or empty."
+        fruit_veg_portions_per_day:
+          type: [integer, 'null']
+          format: int32
+          description: Number of fruit and vegetable portions consumed per day.
+        diet_quality:
+          type: string
+          enum:
+            - poor
+            - fair
+            - good
+            - excellent
+            - ""
+          description: Self-reported overall diet quality.
+        salt_intake:
+          type: string
+          enum:
+            - low
+            - moderate
+            - high
+            - ""
+          description: Self-reported salt intake level.

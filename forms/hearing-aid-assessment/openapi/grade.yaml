@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradeCreate"
       responses:
         "200":
           description: The newly created Grade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradePatch"
       responses:
         "200":
           description: The updated Grade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradeCreate"
       responses:
         "200":
           description: The updated Grade
@@ -366,3 +366,110 @@ components:
         - right_ear_recommendation
         - graded_at
       description: Computed HHIE-S grading result. 0-8 = No handicap, 10-24 = Mild-moderate, 26-40 = Significant. One-to-one child of assessment.
+    GradeCreate:
+      type: object
+      description: Writable fields to create or replace a Grade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        handicap_level:
+          type: string
+          enum:
+            - no-handicap
+            - mild-moderate
+            - significant
+            - ""
+          description: "Hearing handicap classification: no-handicap, mild-moderate, or significant. Empty while an answer it needs is missing."
+        hhies_total_score:
+          type: [integer, 'null']
+          format: int32
+          description: Total HHIE-S score (0-40). Null while an answer it needs is missing.
+        hearing_aid_candidacy:
+          type: string
+          enum:
+            - recommended
+            - consider
+            - not-indicated
+            - ""
+          description: "Overall hearing aid candidacy: recommended, consider, not-indicated, or empty string."
+        left_ear_recommendation:
+          type: string
+          enum:
+            - hearing-aid
+            - medical-referral
+            - monitoring
+            - no-action
+            - ""
+          description: "Left ear recommendation: hearing-aid, medical-referral, monitoring, no-action, or empty string."
+        right_ear_recommendation:
+          type: string
+          enum:
+            - hearing-aid
+            - medical-referral
+            - monitoring
+            - no-action
+            - ""
+          description: "Right ear recommendation: hearing-aid, medical-referral, monitoring, no-action, or empty string."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the grading was computed.
+      required:
+        - assessment_id
+        - handicap_level
+        - hearing_aid_candidacy
+        - left_ear_recommendation
+        - right_ear_recommendation
+        - graded_at
+    GradePatch:
+      type: object
+      description: Partial merge-patch fields for a Grade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        handicap_level:
+          type: string
+          enum:
+            - no-handicap
+            - mild-moderate
+            - significant
+            - ""
+          description: "Hearing handicap classification: no-handicap, mild-moderate, or significant. Empty while an answer it needs is missing."
+        hhies_total_score:
+          type: [integer, 'null']
+          format: int32
+          description: Total HHIE-S score (0-40). Null while an answer it needs is missing.
+        hearing_aid_candidacy:
+          type: string
+          enum:
+            - recommended
+            - consider
+            - not-indicated
+            - ""
+          description: "Overall hearing aid candidacy: recommended, consider, not-indicated, or empty string."
+        left_ear_recommendation:
+          type: string
+          enum:
+            - hearing-aid
+            - medical-referral
+            - monitoring
+            - no-action
+            - ""
+          description: "Left ear recommendation: hearing-aid, medical-referral, monitoring, no-action, or empty string."
+        right_ear_recommendation:
+          type: string
+          enum:
+            - hearing-aid
+            - medical-referral
+            - monitoring
+            - no-action
+            - ""
+          description: "Right ear recommendation: hearing-aid, medical-referral, monitoring, no-action, or empty string."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the grading was computed.

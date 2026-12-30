@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentMedicationItem"
+              $ref: "#/components/schemas/AssessmentMedicationItemCreate"
       responses:
         "200":
           description: The newly created AssessmentMedicationItem
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentMedicationItem"
+              $ref: "#/components/schemas/AssessmentMedicationItemPatch"
       responses:
         "200":
           description: The updated AssessmentMedicationItem
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentMedicationItem"
+              $ref: "#/components/schemas/AssessmentMedicationItemCreate"
       responses:
         "200":
           description: The updated AssessmentMedicationItem
@@ -366,3 +366,108 @@ components:
         - indication
         - sort_order
       description: Individual medication entry with name, dose, frequency, route, and target eye.
+    AssessmentMedicationItemCreate:
+      type: object
+      description: Writable fields to create or replace a AssessmentMedicationItem (server-managed id, created_at, and updated_at omitted).
+      properties:
+        current_medications_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment_current_medications table.
+        medication_name:
+          type: string
+          maxLength: 255
+          description: Name of the medication.
+        dose:
+          type: string
+          maxLength: 100
+          description: Dose of the medication.
+        frequency:
+          type: string
+          maxLength: 100
+          description: Frequency of administration.
+        route:
+          type: string
+          enum:
+            - topical
+            - oral
+            - intravitreal
+            - periocular
+            - iv
+            - other
+            - ""
+          description: "Route of administration: topical, oral, intravitreal, periocular, iv, other, or empty."
+        eye:
+          type: string
+          enum:
+            - right
+            - left
+            - both
+            - systemic
+            - ""
+          description: "Target eye: right, left, both, systemic, or empty."
+        indication:
+          type: string
+          maxLength: 255
+          description: Indication for the medication.
+        sort_order:
+          type: integer
+          format: int32
+          description: Display order of the item within the list.
+      required:
+        - current_medications_id
+        - medication_name
+        - dose
+        - frequency
+        - route
+        - eye
+        - indication
+        - sort_order
+    AssessmentMedicationItemPatch:
+      type: object
+      description: Partial merge-patch fields for a AssessmentMedicationItem (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        current_medications_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment_current_medications table.
+        medication_name:
+          type: string
+          maxLength: 255
+          description: Name of the medication.
+        dose:
+          type: string
+          maxLength: 100
+          description: Dose of the medication.
+        frequency:
+          type: string
+          maxLength: 100
+          description: Frequency of administration.
+        route:
+          type: string
+          enum:
+            - topical
+            - oral
+            - intravitreal
+            - periocular
+            - iv
+            - other
+            - ""
+          description: "Route of administration: topical, oral, intravitreal, periocular, iv, other, or empty."
+        eye:
+          type: string
+          enum:
+            - right
+            - left
+            - both
+            - systemic
+            - ""
+          description: "Target eye: right, left, both, systemic, or empty."
+        indication:
+          type: string
+          maxLength: 255
+          description: Indication for the medication.
+        sort_order:
+          type: integer
+          format: int32
+          description: Display order of the item within the list.

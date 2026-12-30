@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedKingdomMarriageCertificateApplication"
+              $ref: "#/components/schemas/UnitedKingdomMarriageCertificateApplicationCreate"
       responses:
         "200":
           description: The newly created UnitedKingdomMarriageCertificateApplication
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedKingdomMarriageCertificateApplication"
+              $ref: "#/components/schemas/UnitedKingdomMarriageCertificateApplicationPatch"
       responses:
         "200":
           description: The updated UnitedKingdomMarriageCertificateApplication
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedKingdomMarriageCertificateApplication"
+              $ref: "#/components/schemas/UnitedKingdomMarriageCertificateApplicationCreate"
       responses:
         "200":
           description: The updated UnitedKingdomMarriageCertificateApplication
@@ -539,3 +539,437 @@ components:
         - gro_index_reference
         - applicant_note
       description: "Main United Kingdom marriage certificate application record: notice of marriage or civil partnership in England and Wales, planned ceremony, both parties' residence, identity, prior-relationship and immigration evidence, witnesses, and the GRO certificate order. Classification, fired rules, and flags live in child tables."
+    UnitedKingdomMarriageCertificateApplicationCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedKingdomMarriageCertificateApplication (server-managed id, created_at, and updated_at omitted).
+      properties:
+        applicant_id:
+          type: string
+          format: uuid
+          description: Foreign key to the applicant who submits this application (restrict delete).
+        registrar_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the registrar handling the notice (restrict delete); optional.
+        notice_type:
+          type: string
+          enum:
+            - marriage
+            - civil-partnership
+            - ""
+          description: Whether notice is for a marriage or a civil partnership.
+        notice_date:
+          type: [string, 'null']
+          format: date
+          description: Date notice is (or will be) given at the register office.
+        registration_district:
+          type: string
+          description: Registration district where notice is given.
+        notice_given_together:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether both parties give notice together at one designated register office (yes/no).
+        ceremony_type:
+          type: string
+          enum:
+            - civil-register-office
+            - civil-approved-premises
+            - religious-registered-building
+            - anglican
+            - ""
+          description: Kind of ceremony planned.
+        ceremony_date:
+          type: [string, 'null']
+          format: date
+          description: Planned ceremony date; at least 29 days after notice and within 12 months of it.
+        venue_name:
+          type: string
+          description: Name and address of the final ceremony venue.
+        venue_confirmed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the final venue is confirmed and can be shown at the notice appointment (yes/no).
+        closely_related:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the parties are within the prohibited degrees of relationship (yes/no).
+        witness_count:
+          type: [integer, 'null']
+          format: int32
+          description: Number of witnesses arranged; at least two are required.
+        party_one_name:
+          type: string
+          description: Full name of the first party as it will appear on the notice and certificate.
+        party_one_date_of_birth:
+          type: [string, 'null']
+          format: date
+          description: Date of birth of the first party; both parties must be 18 or over on the ceremony date.
+        party_one_days_resident_in_district:
+          type: [integer, 'null']
+          format: int32
+          description: Whole days the first party has lived in the registration district where notice is given; at least 7 are required.
+        party_one_nationality_status:
+          type: string
+          enum:
+            - british-or-irish
+            - eu-settlement-scheme
+            - other
+            - ""
+          description: "Immigration route of the first party: british-or-irish, eu-settlement-scheme (settled or pre-settled), or other (needs immigration evidence and joint notice)."
+        party_one_marital_status:
+          type: string
+          enum:
+            - never-married
+            - divorced
+            - widowed
+            - dissolved-civil-partnership
+            - annulled
+            - currently-married-or-civil-partnered
+            - ""
+          description: Marital or civil partnership status of the first party; currently-married-or-civil-partnered bars a new marriage.
+        party_one_identity_provided:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether original photographic identity documents are available for the first party (yes/no).
+        party_one_address_proof_provided:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether original proof of home address is available for the first party (yes/no).
+        party_one_prior_end_evidence_provided:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - not-applicable
+            - ""
+          description: Whether the decree absolute, final order, annulment or death certificate ending the first party's previous marriage or civil partnership is available (yes/no/not-applicable).
+        party_one_immigration_evidence_provided:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - not-applicable
+            - ""
+          description: Whether acceptable immigration evidence (passport, visa, eVisa share code, EU Settlement Scheme share code) is available for the first party (yes/no/not-applicable).
+        party_two_name:
+          type: string
+          description: Full name of the second party as it will appear on the notice and certificate.
+        party_two_date_of_birth:
+          type: [string, 'null']
+          format: date
+          description: Date of birth of the second party; both parties must be 18 or over on the ceremony date.
+        party_two_days_resident_in_district:
+          type: [integer, 'null']
+          format: int32
+          description: Whole days the second party has lived in the registration district where notice is given; at least 7 are required.
+        party_two_nationality_status:
+          type: string
+          enum:
+            - british-or-irish
+            - eu-settlement-scheme
+            - other
+            - ""
+          description: "Immigration route of the second party: british-or-irish, eu-settlement-scheme (settled or pre-settled), or other (needs immigration evidence and joint notice)."
+        party_two_marital_status:
+          type: string
+          enum:
+            - never-married
+            - divorced
+            - widowed
+            - dissolved-civil-partnership
+            - annulled
+            - currently-married-or-civil-partnered
+            - ""
+          description: Marital or civil partnership status of the second party; currently-married-or-civil-partnered bars a new marriage.
+        party_two_identity_provided:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether original photographic identity documents are available for the second party (yes/no).
+        party_two_address_proof_provided:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether original proof of home address is available for the second party (yes/no).
+        party_two_prior_end_evidence_provided:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - not-applicable
+            - ""
+          description: Whether the decree absolute, final order, annulment or death certificate ending the second party's previous marriage or civil partnership is available (yes/no/not-applicable).
+        party_two_immigration_evidence_provided:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - not-applicable
+            - ""
+          description: Whether acceptable immigration evidence (passport, visa, eVisa share code, EU Settlement Scheme share code) is available for the second party (yes/no/not-applicable).
+        certificate_copies:
+          type: [integer, 'null']
+          format: int32
+          description: Number of marriage certificate copies to order from the General Register Office (GRO) after the ceremony.
+        certificate_service:
+          type: string
+          enum:
+            - standard
+            - priority
+            - ""
+          description: "GRO certificate service: standard or priority (next working day if ordered by 4pm)."
+        gro_index_reference:
+          type: string
+          description: GRO index reference number, if known, which makes a standard order faster and cheaper.
+        applicant_note:
+          type: string
+          description: Free-text note from the applicant.
+      required:
+        - applicant_id
+        - notice_type
+        - registration_district
+        - notice_given_together
+        - ceremony_type
+        - venue_name
+        - venue_confirmed
+        - closely_related
+        - party_one_name
+        - party_one_nationality_status
+        - party_one_marital_status
+        - party_one_identity_provided
+        - party_one_address_proof_provided
+        - party_one_prior_end_evidence_provided
+        - party_one_immigration_evidence_provided
+        - party_two_name
+        - party_two_nationality_status
+        - party_two_marital_status
+        - party_two_identity_provided
+        - party_two_address_proof_provided
+        - party_two_prior_end_evidence_provided
+        - party_two_immigration_evidence_provided
+        - certificate_service
+        - gro_index_reference
+        - applicant_note
+    UnitedKingdomMarriageCertificateApplicationPatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedKingdomMarriageCertificateApplication (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        applicant_id:
+          type: string
+          format: uuid
+          description: Foreign key to the applicant who submits this application (restrict delete).
+        registrar_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the registrar handling the notice (restrict delete); optional.
+        notice_type:
+          type: string
+          enum:
+            - marriage
+            - civil-partnership
+            - ""
+          description: Whether notice is for a marriage or a civil partnership.
+        notice_date:
+          type: [string, 'null']
+          format: date
+          description: Date notice is (or will be) given at the register office.
+        registration_district:
+          type: string
+          description: Registration district where notice is given.
+        notice_given_together:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether both parties give notice together at one designated register office (yes/no).
+        ceremony_type:
+          type: string
+          enum:
+            - civil-register-office
+            - civil-approved-premises
+            - religious-registered-building
+            - anglican
+            - ""
+          description: Kind of ceremony planned.
+        ceremony_date:
+          type: [string, 'null']
+          format: date
+          description: Planned ceremony date; at least 29 days after notice and within 12 months of it.
+        venue_name:
+          type: string
+          description: Name and address of the final ceremony venue.
+        venue_confirmed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the final venue is confirmed and can be shown at the notice appointment (yes/no).
+        closely_related:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the parties are within the prohibited degrees of relationship (yes/no).
+        witness_count:
+          type: [integer, 'null']
+          format: int32
+          description: Number of witnesses arranged; at least two are required.
+        party_one_name:
+          type: string
+          description: Full name of the first party as it will appear on the notice and certificate.
+        party_one_date_of_birth:
+          type: [string, 'null']
+          format: date
+          description: Date of birth of the first party; both parties must be 18 or over on the ceremony date.
+        party_one_days_resident_in_district:
+          type: [integer, 'null']
+          format: int32
+          description: Whole days the first party has lived in the registration district where notice is given; at least 7 are required.
+        party_one_nationality_status:
+          type: string
+          enum:
+            - british-or-irish
+            - eu-settlement-scheme
+            - other
+            - ""
+          description: "Immigration route of the first party: british-or-irish, eu-settlement-scheme (settled or pre-settled), or other (needs immigration evidence and joint notice)."
+        party_one_marital_status:
+          type: string
+          enum:
+            - never-married
+            - divorced
+            - widowed
+            - dissolved-civil-partnership
+            - annulled
+            - currently-married-or-civil-partnered
+            - ""
+          description: Marital or civil partnership status of the first party; currently-married-or-civil-partnered bars a new marriage.
+        party_one_identity_provided:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether original photographic identity documents are available for the first party (yes/no).
+        party_one_address_proof_provided:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether original proof of home address is available for the first party (yes/no).
+        party_one_prior_end_evidence_provided:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - not-applicable
+            - ""
+          description: Whether the decree absolute, final order, annulment or death certificate ending the first party's previous marriage or civil partnership is available (yes/no/not-applicable).
+        party_one_immigration_evidence_provided:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - not-applicable
+            - ""
+          description: Whether acceptable immigration evidence (passport, visa, eVisa share code, EU Settlement Scheme share code) is available for the first party (yes/no/not-applicable).
+        party_two_name:
+          type: string
+          description: Full name of the second party as it will appear on the notice and certificate.
+        party_two_date_of_birth:
+          type: [string, 'null']
+          format: date
+          description: Date of birth of the second party; both parties must be 18 or over on the ceremony date.
+        party_two_days_resident_in_district:
+          type: [integer, 'null']
+          format: int32
+          description: Whole days the second party has lived in the registration district where notice is given; at least 7 are required.
+        party_two_nationality_status:
+          type: string
+          enum:
+            - british-or-irish
+            - eu-settlement-scheme
+            - other
+            - ""
+          description: "Immigration route of the second party: british-or-irish, eu-settlement-scheme (settled or pre-settled), or other (needs immigration evidence and joint notice)."
+        party_two_marital_status:
+          type: string
+          enum:
+            - never-married
+            - divorced
+            - widowed
+            - dissolved-civil-partnership
+            - annulled
+            - currently-married-or-civil-partnered
+            - ""
+          description: Marital or civil partnership status of the second party; currently-married-or-civil-partnered bars a new marriage.
+        party_two_identity_provided:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether original photographic identity documents are available for the second party (yes/no).
+        party_two_address_proof_provided:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether original proof of home address is available for the second party (yes/no).
+        party_two_prior_end_evidence_provided:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - not-applicable
+            - ""
+          description: Whether the decree absolute, final order, annulment or death certificate ending the second party's previous marriage or civil partnership is available (yes/no/not-applicable).
+        party_two_immigration_evidence_provided:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - not-applicable
+            - ""
+          description: Whether acceptable immigration evidence (passport, visa, eVisa share code, EU Settlement Scheme share code) is available for the second party (yes/no/not-applicable).
+        certificate_copies:
+          type: [integer, 'null']
+          format: int32
+          description: Number of marriage certificate copies to order from the General Register Office (GRO) after the ceremony.
+        certificate_service:
+          type: string
+          enum:
+            - standard
+            - priority
+            - ""
+          description: "GRO certificate service: standard or priority (next working day if ordered by 4pm)."
+        gro_index_reference:
+          type: string
+          description: GRO index reference number, if known, which makes a standard order faster and cheaper.
+        applicant_note:
+          type: string
+          description: Free-text note from the applicant.

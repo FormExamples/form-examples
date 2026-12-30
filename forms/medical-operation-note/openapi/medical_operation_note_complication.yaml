@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicalOperationNoteComplication"
+              $ref: "#/components/schemas/MedicalOperationNoteComplicationCreate"
       responses:
         "200":
           description: The newly created MedicalOperationNoteComplication
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicalOperationNoteComplication"
+              $ref: "#/components/schemas/MedicalOperationNoteComplicationPatch"
       responses:
         "200":
           description: The updated MedicalOperationNoteComplication
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicalOperationNoteComplication"
+              $ref: "#/components/schemas/MedicalOperationNoteComplicationCreate"
       responses:
         "200":
           description: The updated MedicalOperationNoteComplication
@@ -380,3 +380,137 @@ components:
         - resolved_in_theatre
         - reported_to_governance
       description: Intra-operative complications classified by Clavien-Dindo with description, action taken, and governance reporting status.
+    MedicalOperationNoteComplicationCreate:
+      type: object
+      description: Writable fields to create or replace a MedicalOperationNoteComplication (server-managed id, created_at, and updated_at omitted).
+      properties:
+        medical_operation_note_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent operation note.
+        category:
+          type: string
+          enum:
+            - haemorrhage
+            - visceral-injury
+            - vascular-injury
+            - nerve-injury
+            - cardiac-arrhythmia
+            - cardiac-arrest
+            - respiratory-arrest
+            - anaesthetic
+            - positioning-pressure
+            - infection-suspected
+            - equipment-failure
+            - medication-error
+            - other
+            - ""
+          description: "Complication category: haemorrhage, visceral-injury, vascular-injury, nerve-injury, cardiac-arrhythmia, cardiac-arrest, respiratory-arrest, anaesthetic, positioning-pressure, infection-suspected, equipment-failure, medication-error, or other."
+        description:
+          type: string
+          description: Free-text description of the complication.
+        clavien_dindo_grade:
+          type: string
+          enum:
+            - "0"
+            - I
+            - II
+            - IIIa
+            - IIIb
+            - IVa
+            - IVb
+            - V
+            - ""
+          description: "Clavien-Dindo classification grade: 0, I, II, IIIa, IIIb, IVa, IVb, or V."
+        onset_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp the complication was identified.
+        action_taken:
+          type: string
+          description: Action taken to manage the complication.
+        resolved_in_theatre:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the complication was resolved before the patient left theatre.
+        reported_to_governance:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the complication has been entered into the clinical governance / Datix system.
+      required:
+        - medical_operation_note_id
+        - category
+        - description
+        - clavien_dindo_grade
+        - action_taken
+        - resolved_in_theatre
+        - reported_to_governance
+    MedicalOperationNoteComplicationPatch:
+      type: object
+      description: Partial merge-patch fields for a MedicalOperationNoteComplication (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        medical_operation_note_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent operation note.
+        category:
+          type: string
+          enum:
+            - haemorrhage
+            - visceral-injury
+            - vascular-injury
+            - nerve-injury
+            - cardiac-arrhythmia
+            - cardiac-arrest
+            - respiratory-arrest
+            - anaesthetic
+            - positioning-pressure
+            - infection-suspected
+            - equipment-failure
+            - medication-error
+            - other
+            - ""
+          description: "Complication category: haemorrhage, visceral-injury, vascular-injury, nerve-injury, cardiac-arrhythmia, cardiac-arrest, respiratory-arrest, anaesthetic, positioning-pressure, infection-suspected, equipment-failure, medication-error, or other."
+        description:
+          type: string
+          description: Free-text description of the complication.
+        clavien_dindo_grade:
+          type: string
+          enum:
+            - "0"
+            - I
+            - II
+            - IIIa
+            - IIIb
+            - IVa
+            - IVb
+            - V
+            - ""
+          description: "Clavien-Dindo classification grade: 0, I, II, IIIa, IIIb, IVa, IVb, or V."
+        onset_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp the complication was identified.
+        action_taken:
+          type: string
+          description: Action taken to manage the complication.
+        resolved_in_theatre:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the complication was resolved before the patient left theatre.
+        reported_to_governance:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the complication has been entered into the clinical governance / Datix system.

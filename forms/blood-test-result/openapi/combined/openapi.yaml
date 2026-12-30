@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BloodTestResultGradeFlag'
+              $ref: '#/components/schemas/BloodTestResultGradeFlagCreate'
       responses:
         '200':
           description: The newly created BloodTestResultGradeFlag
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BloodTestResultGradeFlag'
+              $ref: '#/components/schemas/BloodTestResultGradeFlagPatch'
       responses:
         '200':
           description: The updated BloodTestResultGradeFlag
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BloodTestResultGradeFlag'
+              $ref: '#/components/schemas/BloodTestResultGradeFlagCreate'
       responses:
         '200':
           description: The updated BloodTestResultGradeFlag
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BloodTestResultGradeRule'
+              $ref: '#/components/schemas/BloodTestResultGradeRuleCreate'
       responses:
         '200':
           description: The newly created BloodTestResultGradeRule
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BloodTestResultGradeRule'
+              $ref: '#/components/schemas/BloodTestResultGradeRulePatch'
       responses:
         '200':
           description: The updated BloodTestResultGradeRule
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BloodTestResultGradeRule'
+              $ref: '#/components/schemas/BloodTestResultGradeRuleCreate'
       responses:
         '200':
           description: The updated BloodTestResultGradeRule
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BloodTestResultGrade'
+              $ref: '#/components/schemas/BloodTestResultGradeCreate'
       responses:
         '200':
           description: The newly created BloodTestResultGrade
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BloodTestResultGrade'
+              $ref: '#/components/schemas/BloodTestResultGradePatch'
       responses:
         '200':
           description: The updated BloodTestResultGrade
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BloodTestResultGrade'
+              $ref: '#/components/schemas/BloodTestResultGradeCreate'
       responses:
         '200':
           description: The updated BloodTestResultGrade
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BloodTestResult'
+              $ref: '#/components/schemas/BloodTestResultCreate'
       responses:
         '200':
           description: The newly created BloodTestResult
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BloodTestResult'
+              $ref: '#/components/schemas/BloodTestResultPatch'
       responses:
         '200':
           description: The updated BloodTestResult
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BloodTestResult'
+              $ref: '#/components/schemas/BloodTestResultCreate'
       responses:
         '200':
           description: The updated BloodTestResult
@@ -1113,7 +1113,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -1197,7 +1197,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -1244,7 +1244,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -1845,6 +1845,254 @@ components:
         summary with abnormal- and critical-value flags, the narrative and impression, recommended follow-up,
         and critical-result communication. This is the source-of-truth record that the four-axis interpretation
         grade is computed from.
+    BloodTestResultCreate:
+      type: object
+      description: Writable fields to create or replace a BloodTestResult (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinicianId:
+          type: string
+          format: uuid
+          description: Foreign key to the reporting clinician (pathologist / reporting biomedical or clinical
+            scientist / authorising clinician).
+        originatingRequestReference:
+          type: string
+          maxLength: 255
+          description: Free-text reference linking this report back to the originating blood-test request
+            (referral / test order).
+        reportStatus:
+          type: string
+          enum:
+          - preliminary
+          - final
+          - amended
+          - cancelled
+          - ''
+          description: 'Report lifecycle status: preliminary, final, amended, cancelled.'
+        performedDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the specimen was collected / the test was performed.
+        reportedDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the report was authored / authorised.
+        specimenType:
+          type: string
+          enum:
+          - serum
+          - plasma
+          - whole-blood
+          - ''
+          description: 'Specimen type analysed: serum, plasma, whole-blood.'
+        specimenCondition:
+          type: string
+          enum:
+          - satisfactory
+          - haemolysed
+          - lipaemic
+          - clotted
+          - insufficient
+          - ''
+          description: 'Specimen condition / quality: satisfactory, haemolysed, lipaemic, clotted, insufficient.'
+        clinicalHistory:
+          type: string
+          maxLength: 1000
+          description: Clinical history and the question the test was performed to answer.
+        haemoglobinGL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Haemoglobin concentration in g/L (FBC). Adult reference approx. 130-180 (male)
+            / 115-160 (female) g/L.
+        whiteCellCount:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Total white cell count in x10^9/L (FBC). Adult reference approx. 4.0-11.0.
+        platelets:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Platelet count in x10^9/L (FBC). Adult reference approx. 150-400.
+        neutrophils:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Absolute neutrophil count in x10^9/L (FBC). Adult reference approx. 2.0-7.5.
+        sodiumMmolL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Serum / plasma sodium in mmol/L (U&E). Adult reference approx. 133-146.
+        potassiumMmolL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Serum / plasma potassium in mmol/L (U&E). Adult reference approx. 3.5-5.3.
+        ureaMmolL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Serum / plasma urea in mmol/L (U&E). Adult reference approx. 2.5-7.8.
+        creatinineUmolL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Serum / plasma creatinine in umol/L (renal). Adult reference approx. 60-110.
+        egfr:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Estimated glomerular filtration rate in mL/min/1.73m^2 (renal). >=90 normal; <60
+            indicates reduced function.
+        altUL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Alanine aminotransferase in U/L (LFT). Adult reference approx. <=40-50.
+        alkalinePhosphatase:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Alkaline phosphatase in U/L (LFT). Adult reference approx. 30-130.
+        bilirubinUmolL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Total bilirubin in umol/L (LFT). Adult reference approx. <=21.
+        albuminGL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Serum albumin in g/L (LFT). Adult reference approx. 35-50.
+        cReactiveProtein:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: C-reactive protein in mg/L (inflammation). Adult reference approx. <5.
+        hba1cMmolMol:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Glycated haemoglobin (HbA1c) in mmol/mol (IFCC). <42 normal; 42-47 prediabetes;
+            >=48 diabetes range.
+        glucoseMmolL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Plasma glucose in mmol/L. Fasting reference approx. 3.9-5.5.
+        tsh:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Thyroid-stimulating hormone in mU/L (endocrine). Adult reference approx. 0.3-4.2.
+        ferritin:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Serum ferritin in ug/L (haematinics). Adult reference approx. 15-300 (varies by
+            sex).
+        inr:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: International normalised ratio (coagulation). Reference approx. 0.8-1.2 when not
+            anticoagulated.
+        overallResultStatus:
+          type: string
+          enum:
+          - normal
+          - abnormal
+          - critical
+          - ''
+          description: 'Overall result status summarised by the reporter: normal, abnormal, critical.'
+        abnormalResultsPresent:
+          type: boolean
+          description: Whether one or more analyte results fall outside their reference range.
+        criticalValuePresent:
+          type: boolean
+          description: Whether one or more analyte results breach a critical (panic) value requiring urgent
+            communication.
+        criticalValueDetail:
+          type: string
+          maxLength: 1000
+          description: Free-text detail of which critical (panic) value(s) were breached.
+        findingsNarrative:
+          type: string
+          maxLength: 2000
+          description: Narrative description of the result findings (the body of the report).
+        comparisonWithPrevious:
+          type: string
+          maxLength: 1000
+          description: Comparison with relevant previous results (trend / delta).
+        impression:
+          type: string
+          maxLength: 2000
+          description: Summary impression / conclusion answering the clinical question.
+        reportingCategory:
+          type: string
+          maxLength: 50
+          description: Structured-reporting category label (e.g. an eGFR CKD stage or a diabetes glycaemic
+            band).
+        recommendedFollowUp:
+          type: string
+          maxLength: 1000
+          description: Recommended follow-up testing, referral, or management.
+        criticalResultCommunicated:
+          type: boolean
+          description: Whether a critical / urgent / unexpected significant result was communicated directly
+            to the requester.
+        reportedTo:
+          type: string
+          maxLength: 500
+          description: Who the critical / urgent result was communicated to, with date and time if applicable.
+      required:
+      - patientId
+      - clinicianId
+      - originatingRequestReference
+      - reportStatus
+      - specimenType
+      - specimenCondition
+      - clinicalHistory
+      - overallResultStatus
+      - abnormalResultsPresent
+      - criticalValuePresent
+      - criticalValueDetail
+      - findingsNarrative
+      - comparisonWithPrevious
+      - impression
+      - reportingCategory
+      - recommendedFollowUp
+      - criticalResultCommunicated
+      - reportedTo
     BloodTestResultGrade:
       type: object
       properties:
@@ -1950,6 +2198,96 @@ components:
       description: 'Computed four-axis interpretation grade: result classification, abnormality severity
         / structured-reporting category, report completeness, and follow-up urgency. A critical (panic)
         value auto-escalates the follow-up urgency to critical-alert regardless of the other axes.'
+    BloodTestResultGradeCreate:
+      type: object
+      description: Writable fields to create or replace a BloodTestResultGrade (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        bloodTestResultId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent result (unique, 1:1).
+        resultClassification:
+          type: string
+          enum:
+          - normal
+          - abnormal
+          - critical
+          - inconclusive
+          - ''
+          description: 'Axis A overall classification: normal, abnormal, critical, inconclusive.'
+        abnormalitySeverity:
+          type: string
+          enum:
+          - none
+          - minor
+          - moderate
+          - major
+          - ''
+          description: 'Axis B abnormality severity: none, minor, moderate, major.'
+        reportingCategory:
+          type: string
+          maxLength: 50
+          description: Axis B structured-reporting score / category label (e.g. an eGFR CKD stage or glycaemic
+            band).
+        reportCompletenessPercent:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Axis C report completeness as a percentage of mandatory report sections (0-100).
+        followUpUrgency:
+          type: string
+          enum:
+          - routine
+          - recommended
+          - urgent
+          - critical-alert
+          - ''
+          description: 'Axis D follow-up urgency: routine, recommended, urgent, critical-alert.'
+        targetTimeframe:
+          type: string
+          maxLength: 50
+          description: Target timeframe for the recommended follow-up implied by the urgency.
+        recommendedAction:
+          type: string
+          maxLength: 500
+          description: Axis D concise recommended action derived from the urgency.
+        recommendation:
+          type: string
+          enum:
+          - no-action
+          - routine-follow-up
+          - repeat-test
+          - specialist-referral
+          - urgent-review
+          - ''
+          description: 'Overall recommendation: no-action, routine-follow-up, repeat-test, specialist-referral,
+            urgent-review.'
+        clinicianNotes:
+          type: string
+          description: Free-text interpretation / sign-off notes.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of the reporting clinician electronic signature.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
+      required:
+      - bloodTestResultId
+      - resultClassification
+      - abnormalitySeverity
+      - reportingCategory
+      - followUpUrgency
+      - targetTimeframe
+      - recommendedAction
+      - recommendation
+      - clinicianNotes
+      - gradedAt
     BloodTestResultGradeFlag:
       type: object
       properties:
@@ -2015,6 +2353,180 @@ components:
       - suggestedAction
       description: Safety-critical flags that fire independently of the four axes, with priority and a
         suggested action for the reporting / requesting team.
+    BloodTestResultGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a BloodTestResultGradeFlag (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        bloodTestResultGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-CRITICAL-RESULT-001).
+        category:
+          type: string
+          enum:
+          - critical-result-alert
+          - incidental-finding
+          - discrepancy-with-request
+          - abnormal-requiring-action
+          - urgent-referral
+          - inadequate-specimen
+          - unexpected-finding
+          - missing-impression
+          - missing-result-value
+          - other
+          - ''
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "communicate critical result to requester and document").
+      required:
+      - bloodTestResultGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    BloodTestResultGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a BloodTestResultGradeFlag (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        bloodTestResultGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-CRITICAL-RESULT-001).
+        category:
+          type: string
+          enum:
+          - critical-result-alert
+          - incidental-finding
+          - discrepancy-with-request
+          - abnormal-requiring-action
+          - urgent-referral
+          - inadequate-specimen
+          - unexpected-finding
+          - missing-impression
+          - missing-result-value
+          - other
+          - ''
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "communicate critical result to requester and document").
+    BloodTestResultGradePatch:
+      type: object
+      description: Partial merge-patch fields for a BloodTestResultGrade (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        bloodTestResultId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent result (unique, 1:1).
+        resultClassification:
+          type: string
+          enum:
+          - normal
+          - abnormal
+          - critical
+          - inconclusive
+          - ''
+          description: 'Axis A overall classification: normal, abnormal, critical, inconclusive.'
+        abnormalitySeverity:
+          type: string
+          enum:
+          - none
+          - minor
+          - moderate
+          - major
+          - ''
+          description: 'Axis B abnormality severity: none, minor, moderate, major.'
+        reportingCategory:
+          type: string
+          maxLength: 50
+          description: Axis B structured-reporting score / category label (e.g. an eGFR CKD stage or glycaemic
+            band).
+        reportCompletenessPercent:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Axis C report completeness as a percentage of mandatory report sections (0-100).
+        followUpUrgency:
+          type: string
+          enum:
+          - routine
+          - recommended
+          - urgent
+          - critical-alert
+          - ''
+          description: 'Axis D follow-up urgency: routine, recommended, urgent, critical-alert.'
+        targetTimeframe:
+          type: string
+          maxLength: 50
+          description: Target timeframe for the recommended follow-up implied by the urgency.
+        recommendedAction:
+          type: string
+          maxLength: 500
+          description: Axis D concise recommended action derived from the urgency.
+        recommendation:
+          type: string
+          enum:
+          - no-action
+          - routine-follow-up
+          - repeat-test
+          - specialist-referral
+          - urgent-review
+          - ''
+          description: 'Overall recommendation: no-action, routine-follow-up, repeat-test, specialist-referral,
+            urgent-review.'
+        clinicianNotes:
+          type: string
+          description: Free-text interpretation / sign-off notes.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of the reporting clinician electronic signature.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
     BloodTestResultGradeRule:
       type: object
       properties:
@@ -2065,6 +2577,301 @@ components:
       - description
       description: Audit trail of every classification / severity / completeness / follow-up rule that
         fired for this result.
+    BloodTestResultGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a BloodTestResultGradeRule (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        bloodTestResultGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-CLASS-CRITICAL-01).
+        axis:
+          type: string
+          enum:
+          - classification
+          - severity
+          - completeness
+          - follow-up
+          - ''
+          description: 'Scoring axis the rule belongs to: classification, severity, completeness, follow-up.'
+        category:
+          type: string
+          maxLength: 50
+          description: Category or finding the rule relates to.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - bloodTestResultGradeId
+      - ruleId
+      - axis
+      - category
+      - description
+    BloodTestResultGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a BloodTestResultGradeRule (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        bloodTestResultGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-CLASS-CRITICAL-01).
+        axis:
+          type: string
+          enum:
+          - classification
+          - severity
+          - completeness
+          - follow-up
+          - ''
+          description: 'Scoring axis the rule belongs to: classification, severity, completeness, follow-up.'
+        category:
+          type: string
+          maxLength: 50
+          description: Category or finding the rule relates to.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    BloodTestResultPatch:
+      type: object
+      description: Partial merge-patch fields for a BloodTestResult (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinicianId:
+          type: string
+          format: uuid
+          description: Foreign key to the reporting clinician (pathologist / reporting biomedical or clinical
+            scientist / authorising clinician).
+        originatingRequestReference:
+          type: string
+          maxLength: 255
+          description: Free-text reference linking this report back to the originating blood-test request
+            (referral / test order).
+        reportStatus:
+          type: string
+          enum:
+          - preliminary
+          - final
+          - amended
+          - cancelled
+          - ''
+          description: 'Report lifecycle status: preliminary, final, amended, cancelled.'
+        performedDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the specimen was collected / the test was performed.
+        reportedDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the report was authored / authorised.
+        specimenType:
+          type: string
+          enum:
+          - serum
+          - plasma
+          - whole-blood
+          - ''
+          description: 'Specimen type analysed: serum, plasma, whole-blood.'
+        specimenCondition:
+          type: string
+          enum:
+          - satisfactory
+          - haemolysed
+          - lipaemic
+          - clotted
+          - insufficient
+          - ''
+          description: 'Specimen condition / quality: satisfactory, haemolysed, lipaemic, clotted, insufficient.'
+        clinicalHistory:
+          type: string
+          maxLength: 1000
+          description: Clinical history and the question the test was performed to answer.
+        haemoglobinGL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Haemoglobin concentration in g/L (FBC). Adult reference approx. 130-180 (male)
+            / 115-160 (female) g/L.
+        whiteCellCount:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Total white cell count in x10^9/L (FBC). Adult reference approx. 4.0-11.0.
+        platelets:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Platelet count in x10^9/L (FBC). Adult reference approx. 150-400.
+        neutrophils:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Absolute neutrophil count in x10^9/L (FBC). Adult reference approx. 2.0-7.5.
+        sodiumMmolL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Serum / plasma sodium in mmol/L (U&E). Adult reference approx. 133-146.
+        potassiumMmolL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Serum / plasma potassium in mmol/L (U&E). Adult reference approx. 3.5-5.3.
+        ureaMmolL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Serum / plasma urea in mmol/L (U&E). Adult reference approx. 2.5-7.8.
+        creatinineUmolL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Serum / plasma creatinine in umol/L (renal). Adult reference approx. 60-110.
+        egfr:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Estimated glomerular filtration rate in mL/min/1.73m^2 (renal). >=90 normal; <60
+            indicates reduced function.
+        altUL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Alanine aminotransferase in U/L (LFT). Adult reference approx. <=40-50.
+        alkalinePhosphatase:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Alkaline phosphatase in U/L (LFT). Adult reference approx. 30-130.
+        bilirubinUmolL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Total bilirubin in umol/L (LFT). Adult reference approx. <=21.
+        albuminGL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Serum albumin in g/L (LFT). Adult reference approx. 35-50.
+        cReactiveProtein:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: C-reactive protein in mg/L (inflammation). Adult reference approx. <5.
+        hba1cMmolMol:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Glycated haemoglobin (HbA1c) in mmol/mol (IFCC). <42 normal; 42-47 prediabetes;
+            >=48 diabetes range.
+        glucoseMmolL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Plasma glucose in mmol/L. Fasting reference approx. 3.9-5.5.
+        tsh:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Thyroid-stimulating hormone in mU/L (endocrine). Adult reference approx. 0.3-4.2.
+        ferritin:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Serum ferritin in ug/L (haematinics). Adult reference approx. 15-300 (varies by
+            sex).
+        inr:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: International normalised ratio (coagulation). Reference approx. 0.8-1.2 when not
+            anticoagulated.
+        overallResultStatus:
+          type: string
+          enum:
+          - normal
+          - abnormal
+          - critical
+          - ''
+          description: 'Overall result status summarised by the reporter: normal, abnormal, critical.'
+        abnormalResultsPresent:
+          type: boolean
+          description: Whether one or more analyte results fall outside their reference range.
+        criticalValuePresent:
+          type: boolean
+          description: Whether one or more analyte results breach a critical (panic) value requiring urgent
+            communication.
+        criticalValueDetail:
+          type: string
+          maxLength: 1000
+          description: Free-text detail of which critical (panic) value(s) were breached.
+        findingsNarrative:
+          type: string
+          maxLength: 2000
+          description: Narrative description of the result findings (the body of the report).
+        comparisonWithPrevious:
+          type: string
+          maxLength: 1000
+          description: Comparison with relevant previous results (trend / delta).
+        impression:
+          type: string
+          maxLength: 2000
+          description: Summary impression / conclusion answering the clinical question.
+        reportingCategory:
+          type: string
+          maxLength: 50
+          description: Structured-reporting category label (e.g. an eGFR CKD stage or a diabetes glycaemic
+            band).
+        recommendedFollowUp:
+          type: string
+          maxLength: 1000
+          description: Recommended follow-up testing, referral, or management.
+        criticalResultCommunicated:
+          type: boolean
+          description: Whether a critical / urgent / unexpected significant result was communicated directly
+            to the requester.
+        reportedTo:
+          type: string
+          maxLength: 500
+          description: Who the critical / urgent result was communicated to, with date and time if applicable.
     Clinician:
       type: object
       properties:
@@ -2147,6 +2954,137 @@ components:
       - registrationNumber
       description: Reporting clinician (consultant haematologist, clinical biochemist, biomedical scientist,
         or reporting clinician) who authors and signs the blood-test result report.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - consultant-haematologist
+          - clinical-biochemist
+          - biomedical-scientist
+          - reporting-clinician
+          - gp
+          - other
+          - ''
+          description: 'Reporting clinician role: consultant-haematologist, clinical-biochemist, biomedical-scientist,
+            reporting-clinician, gp, other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - HCPC
+          - other
+          - ''
+          description: 'Clinician registration body: GMC, HCPC, other.'
+        registrationNumber:
+          type: string
+          description: Clinician registration number.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - consultant-haematologist
+          - clinical-biochemist
+          - biomedical-scientist
+          - reporting-clinician
+          - gp
+          - other
+          - ''
+          description: 'Reporting clinician role: consultant-haematologist, clinical-biochemist, biomedical-scientist,
+            reporting-clinician, gp, other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - HCPC
+          - other
+          - ''
+          description: 'Clinician registration body: GMC, HCPC, other.'
+        registrationNumber:
+          type: string
+          description: Clinician registration number.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
     Patient:
       type: object
       properties:
@@ -2245,6 +3183,173 @@ components:
       - name
       - birthDate
       description: Patient
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Name.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        waistAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio
+            (WHR).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating waist-height ratio (WHR).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight as kg.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement.
+        waistHeightRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist-height ratio (WHR) measurement.
+        vo2Max:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: VO2 max measurement.
+      required:
+      - name
+      - birthDate
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Name.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        waistAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio
+            (WHR).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating waist-height ratio (WHR).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight as kg.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement.
+        waistHeightRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist-height ratio (WHR) measurement.
+        vo2Max:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: VO2 max measurement.
     Problem:
       type: object
       description: RFC 9457 problem details

@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CapriniVenousThromboembolismRiskAssessmentGrade"
+              $ref: "#/components/schemas/CapriniVenousThromboembolismRiskAssessmentGradeCreate"
       responses:
         "200":
           description: The newly created CapriniVenousThromboembolismRiskAssessmentGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CapriniVenousThromboembolismRiskAssessmentGrade"
+              $ref: "#/components/schemas/CapriniVenousThromboembolismRiskAssessmentGradePatch"
       responses:
         "200":
           description: The updated CapriniVenousThromboembolismRiskAssessmentGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CapriniVenousThromboembolismRiskAssessmentGrade"
+              $ref: "#/components/schemas/CapriniVenousThromboembolismRiskAssessmentGradeCreate"
       responses:
         "200":
           description: The updated CapriniVenousThromboembolismRiskAssessmentGrade
@@ -342,3 +342,64 @@ components:
         - prophylaxis_recommendation
         - graded_at
       description: "Computed Caprini grading result: summed total score, derived risk band (very-low / low / moderate / high), and the recommended prophylaxis strategy."
+    CapriniVenousThromboembolismRiskAssessmentGradeCreate:
+      type: object
+      description: Writable fields to create or replace a CapriniVenousThromboembolismRiskAssessmentGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        caprini_venous_thromboembolism_risk_assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        total_score:
+          type: [integer, 'null']
+          format: int32
+          description: "Summed Caprini score: age-band weight plus the fixed weight of every fired factor (0..40+)."
+        risk_band:
+          type: string
+          enum:
+            - very-low
+            - low
+            - moderate
+            - high
+            - ""
+          description: "Derived risk band: very-low (0), low (1-2), moderate (3-4), or high (>= 5). Empty while an answer it needs is missing."
+        prophylaxis_recommendation:
+          type: string
+          description: "Recommended prophylaxis strategy: early-ambulation, mechanical, pharmacological-or-mechanical, or pharmacological-plus-mechanical (downgraded to mechanical when the bleeding risk is high)."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+      required:
+        - caprini_venous_thromboembolism_risk_assessment_id
+        - risk_band
+        - prophylaxis_recommendation
+        - graded_at
+    CapriniVenousThromboembolismRiskAssessmentGradePatch:
+      type: object
+      description: Partial merge-patch fields for a CapriniVenousThromboembolismRiskAssessmentGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        caprini_venous_thromboembolism_risk_assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        total_score:
+          type: [integer, 'null']
+          format: int32
+          description: "Summed Caprini score: age-band weight plus the fixed weight of every fired factor (0..40+)."
+        risk_band:
+          type: string
+          enum:
+            - very-low
+            - low
+            - moderate
+            - high
+            - ""
+          description: "Derived risk band: very-low (0), low (1-2), moderate (3-4), or high (>= 5). Empty while an answer it needs is missing."
+        prophylaxis_recommendation:
+          type: string
+          description: "Recommended prophylaxis strategy: early-ambulation, mechanical, pharmacological-or-mechanical, or pharmacological-plus-mechanical (downgraded to mechanical when the bleeding risk is high)."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.

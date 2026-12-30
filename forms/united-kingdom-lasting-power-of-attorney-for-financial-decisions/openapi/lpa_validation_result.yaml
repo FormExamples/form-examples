@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/LpaValidationResult"
+              $ref: "#/components/schemas/LpaValidationResultCreate"
       responses:
         "200":
           description: The newly created LpaValidationResult
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/LpaValidationResult"
+              $ref: "#/components/schemas/LpaValidationResultPatch"
       responses:
         "200":
           description: The updated LpaValidationResult
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/LpaValidationResult"
+              $ref: "#/components/schemas/LpaValidationResultCreate"
       responses:
         "200":
           description: The updated LpaValidationResult
@@ -346,3 +346,72 @@ components:
         - composite_risk
         - computed_at
       description: "LPA validation result — the LPA validator output: registration-readiness band and composite-risk grade."
+    LpaValidationResultCreate:
+      type: object
+      description: Writable fields to create or replace a LpaValidationResult (server-managed id, created_at, and updated_at omitted).
+      properties:
+        lpa_id:
+          type: string
+          format: uuid
+          description: Foreign key to the lasting_power_of_attorney table; UNIQUE so only one validation result per LPA; cascades on delete.
+        validity_band:
+          type: string
+          enum:
+            - draft
+            - ready_for_signing
+            - partially_signed
+            - fully_signed
+            - ready_for_registration
+            - submitted
+            - registered
+            - rejected
+          description: "Lifecycle band for registration readiness. One of: draft, ready_for_signing, partially_signed, fully_signed, ready_for_registration, submitted, registered, rejected."
+        composite_risk:
+          type: string
+          enum:
+            - low
+            - moderate
+            - high
+            - critical
+          description: "Overall risk grade computed by max-grade aggregation across fired rules and flags. One of: low, moderate, high, critical."
+        computed_at:
+          type: string
+          format: date-time
+          description: Timestamp when this validation result was computed.
+      required:
+        - lpa_id
+        - validity_band
+        - composite_risk
+        - computed_at
+    LpaValidationResultPatch:
+      type: object
+      description: Partial merge-patch fields for a LpaValidationResult (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        lpa_id:
+          type: string
+          format: uuid
+          description: Foreign key to the lasting_power_of_attorney table; UNIQUE so only one validation result per LPA; cascades on delete.
+        validity_band:
+          type: string
+          enum:
+            - draft
+            - ready_for_signing
+            - partially_signed
+            - fully_signed
+            - ready_for_registration
+            - submitted
+            - registered
+            - rejected
+          description: "Lifecycle band for registration readiness. One of: draft, ready_for_signing, partially_signed, fully_signed, ready_for_registration, submitted, registered, rejected."
+        composite_risk:
+          type: string
+          enum:
+            - low
+            - moderate
+            - high
+            - critical
+          description: "Overall risk grade computed by max-grade aggregation across fired rules and flags. One of: low, moderate, high, critical."
+        computed_at:
+          type: string
+          format: date-time
+          description: Timestamp when this validation result was computed.

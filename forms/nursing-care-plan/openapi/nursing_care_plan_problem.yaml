@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/NursingCarePlanProblem"
+              $ref: "#/components/schemas/NursingCarePlanProblemCreate"
       responses:
         "200":
           description: The newly created NursingCarePlanProblem
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/NursingCarePlanProblem"
+              $ref: "#/components/schemas/NursingCarePlanProblemPatch"
       responses:
         "200":
           description: The updated NursingCarePlanProblem
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/NursingCarePlanProblem"
+              $ref: "#/components/schemas/NursingCarePlanProblemCreate"
       responses:
         "200":
           description: The updated NursingCarePlanProblem
@@ -383,3 +383,142 @@ components:
         - evaluation_note
         - goal_met
       description: "Nursing problems / needs identified for a care plan: RLT activity category, actual/potential, assessment data, linked risk, and inline evaluation."
+    NursingCarePlanProblemCreate:
+      type: object
+      description: Writable fields to create or replace a NursingCarePlanProblem (server-managed id, created_at, and updated_at omitted).
+      properties:
+        nursing_care_plan_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent nursing care plan.
+        problem_statement:
+          type: string
+          description: The identified nursing problem or need.
+        adl_category:
+          type: string
+          enum:
+            - safe-environment
+            - communication
+            - breathing
+            - eating-drinking
+            - elimination
+            - personal-cleansing-dressing
+            - body-temperature
+            - mobilising
+            - working-playing
+            - expressing-sexuality
+            - sleeping
+            - dying
+            - other
+            - ""
+          description: Roper-Logan-Tierney activity of living the problem relates to (e.g. breathing, eating-drinking, mobilising, elimination).
+        actual_or_potential:
+          type: string
+          enum:
+            - actual
+            - potential
+            - ""
+          description: Whether the problem is actual (present) or potential (at risk).
+        assessment_data:
+          type: string
+          description: Supporting observation or assessment data for the problem.
+        linked_risk:
+          type: string
+          enum:
+            - none
+            - falls
+            - pressure-ulcer
+            - vte
+            - nutrition
+            - ""
+          description: "Referenced risk assessment linked to this problem: none, falls, pressure-ulcer, vte, or nutrition."
+        evaluation_note:
+          type: string
+          description: Inline evaluation note (the E of ADPIE).
+        goal_met:
+          type: string
+          enum:
+            - met
+            - partially-met
+            - not-met
+            - not-evaluated
+            - ""
+          description: "Overall evaluation of whether the problem goal was met: met, partially-met, not-met, or not-evaluated."
+        next_review_date:
+          type: [string, 'null']
+          format: date
+          description: Date this problem is next due for review.
+      required:
+        - nursing_care_plan_id
+        - problem_statement
+        - adl_category
+        - actual_or_potential
+        - assessment_data
+        - linked_risk
+        - evaluation_note
+        - goal_met
+    NursingCarePlanProblemPatch:
+      type: object
+      description: Partial merge-patch fields for a NursingCarePlanProblem (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        nursing_care_plan_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent nursing care plan.
+        problem_statement:
+          type: string
+          description: The identified nursing problem or need.
+        adl_category:
+          type: string
+          enum:
+            - safe-environment
+            - communication
+            - breathing
+            - eating-drinking
+            - elimination
+            - personal-cleansing-dressing
+            - body-temperature
+            - mobilising
+            - working-playing
+            - expressing-sexuality
+            - sleeping
+            - dying
+            - other
+            - ""
+          description: Roper-Logan-Tierney activity of living the problem relates to (e.g. breathing, eating-drinking, mobilising, elimination).
+        actual_or_potential:
+          type: string
+          enum:
+            - actual
+            - potential
+            - ""
+          description: Whether the problem is actual (present) or potential (at risk).
+        assessment_data:
+          type: string
+          description: Supporting observation or assessment data for the problem.
+        linked_risk:
+          type: string
+          enum:
+            - none
+            - falls
+            - pressure-ulcer
+            - vte
+            - nutrition
+            - ""
+          description: "Referenced risk assessment linked to this problem: none, falls, pressure-ulcer, vte, or nutrition."
+        evaluation_note:
+          type: string
+          description: Inline evaluation note (the E of ADPIE).
+        goal_met:
+          type: string
+          enum:
+            - met
+            - partially-met
+            - not-met
+            - not-evaluated
+            - ""
+          description: "Overall evaluation of whether the problem goal was met: met, partially-met, not-met, or not-evaluated."
+        next_review_date:
+          type: [string, 'null']
+          format: date
+          description: Date this problem is next due for review.

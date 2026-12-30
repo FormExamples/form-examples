@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicationReconciliationGrade"
+              $ref: "#/components/schemas/MedicationReconciliationGradeCreate"
       responses:
         "200":
           description: The newly created MedicationReconciliationGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicationReconciliationGrade"
+              $ref: "#/components/schemas/MedicationReconciliationGradePatch"
       responses:
         "200":
           description: The updated MedicationReconciliationGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/MedicationReconciliationGrade"
+              $ref: "#/components/schemas/MedicationReconciliationGradeCreate"
       responses:
         "200":
           description: The updated MedicationReconciliationGrade
@@ -348,3 +348,74 @@ components:
         - high_risk_unintentional_count
         - graded_at
       description: "Computed reconciliation grading result: overall status and the derived source / unintentional / high-risk-unintentional counts."
+    MedicationReconciliationGradeCreate:
+      type: object
+      description: Writable fields to create or replace a MedicationReconciliationGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        medication_reconciliation_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent medication reconciliation (unique, 1:1).
+        status:
+          type: string
+          enum:
+            - complete
+            - discrepancies-outstanding
+            - incomplete
+            - ""
+          description: "Overall reconciliation status: complete, discrepancies-outstanding, or incomplete."
+        source_count:
+          type: integer
+          format: int32
+          description: Number of independent information sources used to build the BPMH.
+        unintentional_count:
+          type: integer
+          format: int32
+          description: Number of unintentional (unexplained) discrepancies outstanding.
+        high_risk_unintentional_count:
+          type: integer
+          format: int32
+          description: Number of unintentional discrepancies on a high-risk medicine (anticoagulant, insulin, or opioid).
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+      required:
+        - medication_reconciliation_id
+        - status
+        - source_count
+        - unintentional_count
+        - high_risk_unintentional_count
+        - graded_at
+    MedicationReconciliationGradePatch:
+      type: object
+      description: Partial merge-patch fields for a MedicationReconciliationGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        medication_reconciliation_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent medication reconciliation (unique, 1:1).
+        status:
+          type: string
+          enum:
+            - complete
+            - discrepancies-outstanding
+            - incomplete
+            - ""
+          description: "Overall reconciliation status: complete, discrepancies-outstanding, or incomplete."
+        source_count:
+          type: integer
+          format: int32
+          description: Number of independent information sources used to build the BPMH.
+        unintentional_count:
+          type: integer
+          format: int32
+          description: Number of unintentional (unexplained) discrepancies outstanding.
+        high_risk_unintentional_count:
+          type: integer
+          format: int32
+          description: Number of unintentional discrepancies on a high-risk medicine (anticoagulant, insulin, or opioid).
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.

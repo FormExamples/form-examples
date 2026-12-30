@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Reporter"
+              $ref: "#/components/schemas/ReporterCreate"
       responses:
         "200":
           description: The newly created Reporter
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Reporter"
+              $ref: "#/components/schemas/ReporterPatch"
       responses:
         "200":
           description: The updated Reporter
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Reporter"
+              $ref: "#/components/schemas/ReporterCreate"
       responses:
         "200":
           description: The updated Reporter
@@ -379,3 +379,133 @@ components:
         - timezone
         - preferred_contact
       description: Person who reported an issue. Records identity, role, and preferred contact channel.
+    ReporterCreate:
+      type: object
+      description: Writable fields to create or replace a Reporter (server-managed id, created_at, and updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Reporter full name.
+        email:
+          type: string
+          description: Reporter email address for follow-up.
+        phone:
+          type: string
+          description: Reporter phone number for follow-up.
+        role:
+          type: string
+          enum:
+            - engineer
+            - sre
+            - on-call
+            - product-manager
+            - project-manager
+            - customer-success
+            - safety-officer
+            - compliance-officer
+            - clinician
+            - patient
+            - employee
+            - contractor
+            - visitor
+            - customer
+            - partner
+            - other
+            - ""
+          description: "Reporter role: engineer, sre, product-manager, customer-success, etc."
+        organisation:
+          type: string
+          maxLength: 255
+          description: Organisation, company, or hospital trust the reporter belongs to.
+        team:
+          type: string
+          maxLength: 255
+          description: Team or department within the organisation.
+        location:
+          type: string
+          maxLength: 255
+          description: Physical or virtual location of the reporter at the time of report.
+        timezone:
+          type: string
+          maxLength: 64
+          description: IANA timezone identifier (e.g. Europe/London).
+        preferred_contact:
+          type: string
+          enum:
+            - email
+            - phone
+            - chat
+            - in-person
+            - ""
+          description: "Preferred follow-up channel: email, phone, chat, or in-person."
+      required:
+        - name
+        - email
+        - phone
+        - role
+        - organisation
+        - team
+        - location
+        - timezone
+        - preferred_contact
+    ReporterPatch:
+      type: object
+      description: Partial merge-patch fields for a Reporter (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Reporter full name.
+        email:
+          type: string
+          description: Reporter email address for follow-up.
+        phone:
+          type: string
+          description: Reporter phone number for follow-up.
+        role:
+          type: string
+          enum:
+            - engineer
+            - sre
+            - on-call
+            - product-manager
+            - project-manager
+            - customer-success
+            - safety-officer
+            - compliance-officer
+            - clinician
+            - patient
+            - employee
+            - contractor
+            - visitor
+            - customer
+            - partner
+            - other
+            - ""
+          description: "Reporter role: engineer, sre, product-manager, customer-success, etc."
+        organisation:
+          type: string
+          maxLength: 255
+          description: Organisation, company, or hospital trust the reporter belongs to.
+        team:
+          type: string
+          maxLength: 255
+          description: Team or department within the organisation.
+        location:
+          type: string
+          maxLength: 255
+          description: Physical or virtual location of the reporter at the time of report.
+        timezone:
+          type: string
+          maxLength: 64
+          description: IANA timezone identifier (e.g. Europe/London).
+        preferred_contact:
+          type: string
+          enum:
+            - email
+            - phone
+            - chat
+            - in-person
+            - ""
+          description: "Preferred follow-up channel: email, phone, chat, or in-person."

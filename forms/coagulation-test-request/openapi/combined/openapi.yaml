@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CoagulationTestRequestGradeFlag'
+              $ref: '#/components/schemas/CoagulationTestRequestGradeFlagCreate'
       responses:
         '200':
           description: The newly created CoagulationTestRequestGradeFlag
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CoagulationTestRequestGradeFlag'
+              $ref: '#/components/schemas/CoagulationTestRequestGradeFlagPatch'
       responses:
         '200':
           description: The updated CoagulationTestRequestGradeFlag
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CoagulationTestRequestGradeFlag'
+              $ref: '#/components/schemas/CoagulationTestRequestGradeFlagCreate'
       responses:
         '200':
           description: The updated CoagulationTestRequestGradeFlag
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CoagulationTestRequestGradeRule'
+              $ref: '#/components/schemas/CoagulationTestRequestGradeRuleCreate'
       responses:
         '200':
           description: The newly created CoagulationTestRequestGradeRule
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CoagulationTestRequestGradeRule'
+              $ref: '#/components/schemas/CoagulationTestRequestGradeRulePatch'
       responses:
         '200':
           description: The updated CoagulationTestRequestGradeRule
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CoagulationTestRequestGradeRule'
+              $ref: '#/components/schemas/CoagulationTestRequestGradeRuleCreate'
       responses:
         '200':
           description: The updated CoagulationTestRequestGradeRule
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CoagulationTestRequestGrade'
+              $ref: '#/components/schemas/CoagulationTestRequestGradeCreate'
       responses:
         '200':
           description: The newly created CoagulationTestRequestGrade
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CoagulationTestRequestGrade'
+              $ref: '#/components/schemas/CoagulationTestRequestGradePatch'
       responses:
         '200':
           description: The updated CoagulationTestRequestGrade
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CoagulationTestRequestGrade'
+              $ref: '#/components/schemas/CoagulationTestRequestGradeCreate'
       responses:
         '200':
           description: The updated CoagulationTestRequestGrade
@@ -1113,7 +1113,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CoagulationTestRequest'
+              $ref: '#/components/schemas/CoagulationTestRequestCreate'
       responses:
         '200':
           description: The newly created CoagulationTestRequest
@@ -1197,7 +1197,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CoagulationTestRequest'
+              $ref: '#/components/schemas/CoagulationTestRequestPatch'
       responses:
         '200':
           description: The updated CoagulationTestRequest
@@ -1244,7 +1244,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CoagulationTestRequest'
+              $ref: '#/components/schemas/CoagulationTestRequestCreate'
       responses:
         '200':
           description: The updated CoagulationTestRequest
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -1659,6 +1659,135 @@ components:
       - registrationBody
       - registrationNumber
       description: Requesting clinician (referrer) who completes the coagulation test request.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - gp
+          - hospital-doctor
+          - haematologist
+          - nurse
+          - other
+          - ''
+          description: 'Clinician role: gp, hospital-doctor, haematologist, nurse, other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - other
+          - ''
+          description: 'Clinician registration body: GMC, NMC, HCPC, other.'
+        registrationNumber:
+          type: string
+          description: Clinician registration number.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - gp
+          - hospital-doctor
+          - haematologist
+          - nurse
+          - other
+          - ''
+          description: 'Clinician role: gp, hospital-doctor, haematologist, nurse, other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - other
+          - ''
+          description: 'Clinician registration body: GMC, NMC, HCPC, other.'
+        registrationNumber:
+          type: string
+          description: Clinician registration number.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
     CoagulationTestRequest:
       type: object
       properties:
@@ -1839,6 +1968,171 @@ components:
       description: Coagulation / haemostasis blood-test order (request). Captures the requested coagulation
         tests (booleans), the clinical indication and details, anticoagulant and bleeding / thrombosis
         history, pre-analytical / specimen handling (citrate tube fill, ratio, timing), and triage urgency.
+    CoagulationTestRequestCreate:
+      type: object
+      description: Writable fields to create or replace a CoagulationTestRequest (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinicianId:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - vetted
+          - collected
+          - rejected
+          - ''
+          description: 'Request lifecycle status: draft, submitted, vetted, collected, rejected.'
+        siteName:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+          - outpatient
+          - inpatient
+          - community
+          - emergency
+          - ''
+          description: 'Care setting: outpatient, inpatient, community, emergency.'
+        referralDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the referral was made.
+        requestedByDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date by which the tests are requested to be performed.
+        prothrombinTimeInr:
+          type: boolean
+          description: Whether prothrombin time / INR is requested.
+        activatedPartialThromboplastinTime:
+          type: boolean
+          description: Whether activated partial thromboplastin time (APTT) is requested.
+        fibrinogen:
+          type: boolean
+          description: Whether a fibrinogen (Clauss) assay is requested.
+        dDimer:
+          type: boolean
+          description: Whether a D-dimer assay is requested.
+        thrombophiliaScreen:
+          type: boolean
+          description: Whether a thrombophilia screen is requested.
+        factorAssays:
+          type: boolean
+          description: Whether specific coagulation factor assays are requested.
+        antiXaAssay:
+          type: boolean
+          description: Whether an anti-Xa assay (e.g. for LMWH / DOAC level) is requested.
+        mixingStudies:
+          type: boolean
+          description: Whether mixing studies (to investigate a prolonged clotting time) are requested.
+        vonWillebrandScreen:
+          type: boolean
+          description: Whether a von Willebrand screen is requested.
+        primaryIndication:
+          type: string
+          enum:
+          - anticoagulation-monitoring
+          - bleeding-disorder
+          - suspected-dvt-pe
+          - pre-operative
+          - thrombophilia-investigation
+          - liver-disease
+          - disseminated-intravascular-coagulation
+          - abnormal-bleeding
+          - other
+          - ''
+          description: Primary clinical indication, used for appropriateness scoring.
+        clinicalDetails:
+          type: string
+          maxLength: 1000
+          description: Free-text clinical details supporting the request (highest-value field).
+        onAnticoagulant:
+          type: boolean
+          description: Whether the patient is currently on an anticoagulant.
+        anticoagulantAgent:
+          type: string
+          maxLength: 255
+          description: Name of the anticoagulant agent, if any (e.g. warfarin, apixaban, LMWH).
+        bleedingHistory:
+          type: boolean
+          description: Whether the patient has a personal or family bleeding history.
+        thrombosisHistory:
+          type: boolean
+          description: Whether the patient has a personal or family thrombosis history.
+        specimenCollected:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether the specimen has been collected: yes, no.'
+        collectionDatetime:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp the specimen was collected (citrate-sample analysis timing matters).
+        urgency:
+          type: string
+          enum:
+          - routine
+          - urgent
+          - stat
+          - ''
+          description: 'Requested triage urgency: routine, urgent, stat.'
+        supervisingConsultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requesterContact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.
+      required:
+      - patientId
+      - clinicianId
+      - status
+      - siteName
+      - setting
+      - prothrombinTimeInr
+      - activatedPartialThromboplastinTime
+      - fibrinogen
+      - dDimer
+      - thrombophiliaScreen
+      - factorAssays
+      - antiXaAssay
+      - mixingStudies
+      - vonWillebrandScreen
+      - primaryIndication
+      - clinicalDetails
+      - onAnticoagulant
+      - anticoagulantAgent
+      - bleedingHistory
+      - thrombosisHistory
+      - specimenCollected
+      - urgency
+      - supervisingConsultant
+      - requesterContact
+      - notes
     CoagulationTestRequestGrade:
       type: object
       properties:
@@ -1938,6 +2232,90 @@ components:
       description: 'Computed four-axis grading result: appropriateness (1-9 anchored on BSH indication
         / retest-interval match), pre-analytical / specimen safety (citrate tube fill / ratio / timing),
         request completeness, and triage priority.'
+    CoagulationTestRequestGradeCreate:
+      type: object
+      description: Writable fields to create or replace a CoagulationTestRequestGrade (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        coagulationTestRequestId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent request (unique, 1:1).
+        appropriatenessScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Appropriateness score (1-9), anchored on BSH indication and retest-interval match;
+            there is no single published 1-9 coagulation-ordering score.
+        appropriatenessBand:
+          type: string
+          enum:
+          - usually-appropriate
+          - may-be-appropriate
+          - usually-not-appropriate
+          - ''
+          description: 'Appropriateness band: usually-appropriate (7-9), may-be-appropriate (4-6), usually-not-appropriate
+            (1-3).'
+        preanalyticalBand:
+          type: string
+          enum:
+          - ok
+          - caution
+          - reject-risk
+          - ''
+          description: 'Pre-analytical / specimen safety band: ok, caution, reject-risk (citrate tube
+            fill / ratio correct? specimen collected? analysed in time?).'
+        completenessPercent:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Request completeness as a percentage of mandatory fields (0-100).
+        triageTier:
+          type: string
+          enum:
+          - routine
+          - urgent
+          - stat
+          - ''
+          description: 'Assigned triage tier: routine, urgent, stat.'
+        targetTimeframe:
+          type: string
+          maxLength: 50
+          description: Target timeframe for the tests implied by the triage tier (e.g. active bleeding
+            / DIC -> stat).
+        recommendation:
+          type: string
+          enum:
+          - accept
+          - query-referrer
+          - redirect
+          - reject
+          - ''
+          description: 'Vetting recommendation: accept, query-referrer, redirect, reject.'
+        clinicianNotes:
+          type: string
+          description: Free-text vetting notes.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of vetting clinician electronic signature.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
+      required:
+      - coagulationTestRequestId
+      - appropriatenessBand
+      - preanalyticalBand
+      - triageTier
+      - targetTimeframe
+      - recommendation
+      - clinicianNotes
+      - gradedAt
     CoagulationTestRequestGradeFlag:
       type: object
       properties:
@@ -2001,6 +2379,172 @@ components:
       - suggestedAction
       description: Safety-critical flags that fire independently of the four axes, with priority and a
         suggested action for the laboratory / haematology team.
+    CoagulationTestRequestGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a CoagulationTestRequestGradeFlag (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        coagulationTestRequestGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-ACTIVE-BLEEDING-001).
+        category:
+          type: string
+          enum:
+          - active-bleeding-stat
+          - suspected-dic
+          - d-dimer-low-pretest-caution
+          - specimen-underfilled-risk
+          - missing-clinical-details
+          - no-test-selected
+          - other
+          - ''
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "discuss with on-call haematologist, process as
+            STAT").
+      required:
+      - coagulationTestRequestGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    CoagulationTestRequestGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a CoagulationTestRequestGradeFlag (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        coagulationTestRequestGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-ACTIVE-BLEEDING-001).
+        category:
+          type: string
+          enum:
+          - active-bleeding-stat
+          - suspected-dic
+          - d-dimer-low-pretest-caution
+          - specimen-underfilled-risk
+          - missing-clinical-details
+          - no-test-selected
+          - other
+          - ''
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "discuss with on-call haematologist, process as
+            STAT").
+    CoagulationTestRequestGradePatch:
+      type: object
+      description: Partial merge-patch fields for a CoagulationTestRequestGrade (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        coagulationTestRequestId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent request (unique, 1:1).
+        appropriatenessScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Appropriateness score (1-9), anchored on BSH indication and retest-interval match;
+            there is no single published 1-9 coagulation-ordering score.
+        appropriatenessBand:
+          type: string
+          enum:
+          - usually-appropriate
+          - may-be-appropriate
+          - usually-not-appropriate
+          - ''
+          description: 'Appropriateness band: usually-appropriate (7-9), may-be-appropriate (4-6), usually-not-appropriate
+            (1-3).'
+        preanalyticalBand:
+          type: string
+          enum:
+          - ok
+          - caution
+          - reject-risk
+          - ''
+          description: 'Pre-analytical / specimen safety band: ok, caution, reject-risk (citrate tube
+            fill / ratio correct? specimen collected? analysed in time?).'
+        completenessPercent:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Request completeness as a percentage of mandatory fields (0-100).
+        triageTier:
+          type: string
+          enum:
+          - routine
+          - urgent
+          - stat
+          - ''
+          description: 'Assigned triage tier: routine, urgent, stat.'
+        targetTimeframe:
+          type: string
+          maxLength: 50
+          description: Target timeframe for the tests implied by the triage tier (e.g. active bleeding
+            / DIC -> stat).
+        recommendation:
+          type: string
+          enum:
+          - accept
+          - query-referrer
+          - redirect
+          - reject
+          - ''
+          description: 'Vetting recommendation: accept, query-referrer, redirect, reject.'
+        clinicianNotes:
+          type: string
+          description: Free-text vetting notes.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of vetting clinician electronic signature.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
     CoagulationTestRequestGradeRule:
       type: object
       properties:
@@ -2052,6 +2596,213 @@ components:
       - description
       description: Audit trail of every appropriateness / preanalytical / completeness / triage rule that
         fired for this request.
+    CoagulationTestRequestGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a CoagulationTestRequestGradeRule (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        coagulationTestRequestGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 80
+          description: Stable rule identifier (e.g. R-APPROP-DVT-01).
+        axis:
+          type: string
+          enum:
+          - appropriateness
+          - preanalytical
+          - completeness
+          - triage
+          - ''
+          description: 'Scoring axis the rule belongs to: appropriateness, preanalytical, completeness,
+            triage.'
+        category:
+          type: string
+          maxLength: 50
+          description: Category or indication the rule relates to.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - coagulationTestRequestGradeId
+      - ruleId
+      - axis
+      - category
+      - description
+    CoagulationTestRequestGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a CoagulationTestRequestGradeRule (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        coagulationTestRequestGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 80
+          description: Stable rule identifier (e.g. R-APPROP-DVT-01).
+        axis:
+          type: string
+          enum:
+          - appropriateness
+          - preanalytical
+          - completeness
+          - triage
+          - ''
+          description: 'Scoring axis the rule belongs to: appropriateness, preanalytical, completeness,
+            triage.'
+        category:
+          type: string
+          maxLength: 50
+          description: Category or indication the rule relates to.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    CoagulationTestRequestPatch:
+      type: object
+      description: Partial merge-patch fields for a CoagulationTestRequest (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinicianId:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - vetted
+          - collected
+          - rejected
+          - ''
+          description: 'Request lifecycle status: draft, submitted, vetted, collected, rejected.'
+        siteName:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+          - outpatient
+          - inpatient
+          - community
+          - emergency
+          - ''
+          description: 'Care setting: outpatient, inpatient, community, emergency.'
+        referralDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the referral was made.
+        requestedByDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date by which the tests are requested to be performed.
+        prothrombinTimeInr:
+          type: boolean
+          description: Whether prothrombin time / INR is requested.
+        activatedPartialThromboplastinTime:
+          type: boolean
+          description: Whether activated partial thromboplastin time (APTT) is requested.
+        fibrinogen:
+          type: boolean
+          description: Whether a fibrinogen (Clauss) assay is requested.
+        dDimer:
+          type: boolean
+          description: Whether a D-dimer assay is requested.
+        thrombophiliaScreen:
+          type: boolean
+          description: Whether a thrombophilia screen is requested.
+        factorAssays:
+          type: boolean
+          description: Whether specific coagulation factor assays are requested.
+        antiXaAssay:
+          type: boolean
+          description: Whether an anti-Xa assay (e.g. for LMWH / DOAC level) is requested.
+        mixingStudies:
+          type: boolean
+          description: Whether mixing studies (to investigate a prolonged clotting time) are requested.
+        vonWillebrandScreen:
+          type: boolean
+          description: Whether a von Willebrand screen is requested.
+        primaryIndication:
+          type: string
+          enum:
+          - anticoagulation-monitoring
+          - bleeding-disorder
+          - suspected-dvt-pe
+          - pre-operative
+          - thrombophilia-investigation
+          - liver-disease
+          - disseminated-intravascular-coagulation
+          - abnormal-bleeding
+          - other
+          - ''
+          description: Primary clinical indication, used for appropriateness scoring.
+        clinicalDetails:
+          type: string
+          maxLength: 1000
+          description: Free-text clinical details supporting the request (highest-value field).
+        onAnticoagulant:
+          type: boolean
+          description: Whether the patient is currently on an anticoagulant.
+        anticoagulantAgent:
+          type: string
+          maxLength: 255
+          description: Name of the anticoagulant agent, if any (e.g. warfarin, apixaban, LMWH).
+        bleedingHistory:
+          type: boolean
+          description: Whether the patient has a personal or family bleeding history.
+        thrombosisHistory:
+          type: boolean
+          description: Whether the patient has a personal or family thrombosis history.
+        specimenCollected:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether the specimen has been collected: yes, no.'
+        collectionDatetime:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp the specimen was collected (citrate-sample analysis timing matters).
+        urgency:
+          type: string
+          enum:
+          - routine
+          - urgent
+          - stat
+          - ''
+          description: 'Requested triage urgency: routine, urgent, stat.'
+        supervisingConsultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requesterContact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.
     Patient:
       type: object
       properties:
@@ -2155,6 +2906,182 @@ components:
       - familyName
       - birthDate
       description: Patient
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        givenName:
+          type: string
+          maxLength: 255
+          description: Given name or names. Blank if not recorded, or if the person has only one name.
+        familyName:
+          type: string
+          maxLength: 255
+          description: Family name, or the whole name if the person has only one name.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        waistAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio
+            (WHR).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating waist-height ratio (WHR).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight as kg.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement.
+        waistHeightRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist-height ratio (WHR) measurement.
+        vo2Max:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: VO2 max measurement.
+      required:
+      - givenName
+      - familyName
+      - birthDate
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        givenName:
+          type: string
+          maxLength: 255
+          description: Given name or names. Blank if not recorded, or if the person has only one name.
+        familyName:
+          type: string
+          maxLength: 255
+          description: Family name, or the whole name if the person has only one name.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        waistAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio
+            (WHR).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating waist-height ratio (WHR).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight as kg.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement.
+        waistHeightRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist-height ratio (WHR) measurement.
+        vo2Max:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: VO2 max measurement.
     Problem:
       type: object
       description: RFC 9457 problem details

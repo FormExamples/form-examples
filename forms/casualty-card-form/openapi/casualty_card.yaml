@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CasualtyCard"
+              $ref: "#/components/schemas/CasualtyCardCreate"
       responses:
         "200":
           description: The newly created CasualtyCard
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CasualtyCard"
+              $ref: "#/components/schemas/CasualtyCardPatch"
       responses:
         "200":
           description: The updated CasualtyCard
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CasualtyCard"
+              $ref: "#/components/schemas/CasualtyCardCreate"
       responses:
         "200":
           description: The updated CasualtyCard
@@ -336,3 +336,54 @@ components:
         - patient_id
         - status
       description: A single ED or MIU attendance record. Child tables hold section-specific clinical data.
+    CasualtyCardCreate:
+      type: object
+      description: Writable fields to create or replace a CasualtyCard (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: FK to patient. One patient may have many casualty cards.
+        status:
+          type: string
+          enum:
+            - in_progress
+            - completed
+            - reviewed
+            - ""
+          description: "Workflow status: in_progress, completed, reviewed, or empty string if unanswered."
+        attendance_date:
+          type: [string, 'null']
+          format: date
+          description: Date of ED attendance. NULL if not recorded.
+        arrival_time:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp of patient arrival at the department. NULL if not recorded.
+      required:
+        - patient_id
+        - status
+    CasualtyCardPatch:
+      type: object
+      description: Partial merge-patch fields for a CasualtyCard (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: FK to patient. One patient may have many casualty cards.
+        status:
+          type: string
+          enum:
+            - in_progress
+            - completed
+            - reviewed
+            - ""
+          description: "Workflow status: in_progress, completed, reviewed, or empty string if unanswered."
+        attendance_date:
+          type: [string, 'null']
+          format: date
+          description: Date of ED attendance. NULL if not recorded.
+        arrival_time:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp of patient arrival at the department. NULL if not recorded.

@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ChronicObstructivePulmonaryDiseaseReview"
+              $ref: "#/components/schemas/ChronicObstructivePulmonaryDiseaseReviewCreate"
       responses:
         "200":
           description: The newly created ChronicObstructivePulmonaryDiseaseReview
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ChronicObstructivePulmonaryDiseaseReview"
+              $ref: "#/components/schemas/ChronicObstructivePulmonaryDiseaseReviewPatch"
       responses:
         "200":
           description: The updated ChronicObstructivePulmonaryDiseaseReview
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ChronicObstructivePulmonaryDiseaseReview"
+              $ref: "#/components/schemas/ChronicObstructivePulmonaryDiseaseReviewCreate"
       responses:
         "200":
           description: The updated ChronicObstructivePulmonaryDiseaseReview
@@ -572,3 +572,502 @@ components:
         - next_review_interval
         - clinician_note
       description: "Main COPD annual-review record (NICE NG115, GOLD 2023+): patient and clinician identification, review context, diagnosis and exposure history, post-bronchodilator spirometry, symptom burden (MRC / mMRC / CAT), exacerbation history, smoking and cessation, inhaler therapy, technique and adherence, vaccinations, pulmonary rehabilitation, oxygen, comorbidities, and self-management plan. The computed GOLD airflow grade, ABE group, review-completeness grade, fired rules, and flags live in child tables."
+    ChronicObstructivePulmonaryDiseaseReviewCreate:
+      type: object
+      description: Writable fields to create or replace a ChronicObstructivePulmonaryDiseaseReview (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient this review documents (restrict delete).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the reviewing clinician (restrict delete); optional.
+        clinician_name:
+          type: string
+          description: Name of the reviewing clinician as recorded on the review.
+        clinician_role:
+          type: string
+          enum:
+            - gp
+            - practice-nurse
+            - respiratory-nurse
+            - pharmacist
+            - other
+            - ""
+          description: "Reviewing clinician role: gp, practice-nurse, respiratory-nurse, pharmacist, or other."
+        reviewed_at:
+          type: [string, 'null']
+          format: date
+          description: Date the annual review was conducted.
+        review_type:
+          type: string
+          enum:
+            - routine-annual
+            - post-exacerbation
+            - opportunistic
+            - ""
+          description: "Type of review: routine-annual, post-exacerbation, or opportunistic."
+        patient_identifier:
+          type: string
+          maxLength: 100
+          description: NHS number or local patient identifier as recorded on the review.
+        age_band:
+          type: string
+          enum:
+            - 18-39
+            - 40-59
+            - 60-79
+            - ">=80"
+            - ""
+          description: "Adult age band: 18-39, 40-59, 60-79, or >=80."
+        sex:
+          type: string
+          enum:
+            - female
+            - male
+            - intersex
+            - unknown
+            - ""
+          description: "Patient sex: female, male, intersex, or unknown."
+        diagnosis_year:
+          type: [integer, 'null']
+          format: int32
+          description: Year the COPD diagnosis was made.
+        spirometry_confirmed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the COPD diagnosis was confirmed on spirometry (yes/no).
+        exposure_notes:
+          type: string
+          description: Free-text record of occupational or environmental exposures.
+        fev1_litres:
+          type: [number, 'null']
+          format: double
+          description: Post-bronchodilator FEV1 in litres.
+        fev1_percent_predicted:
+          type: [number, 'null']
+          format: double
+          description: Post-bronchodilator FEV1 as a percentage of predicted; drives the GOLD airflow-limitation grade.
+        fvc_litres:
+          type: [number, 'null']
+          format: double
+          description: Forced vital capacity (FVC) in litres.
+        fev1_fvc_ratio:
+          type: [number, 'null']
+          format: double
+          description: FEV1/FVC ratio; airflow obstruction is confirmed when < 0.70.
+        spirometry_date:
+          type: [string, 'null']
+          format: date
+          description: Date the spirometry was performed.
+        mrc_grade:
+          type: [integer, 'null']
+          format: int32
+          description: MRC dyspnoea grade (1-5); >= 3 is a pulmonary-rehabilitation trigger.
+        mmrc_grade:
+          type: [integer, 'null']
+          format: int32
+          description: mMRC dyspnoea grade (0-4); >= 2 drives the high symptom axis.
+        cat_score:
+          type: [integer, 'null']
+          format: int32
+          description: COPD Assessment Test (CAT) total (0-40); >= 10 drives the high symptom axis.
+        exacerbations_last_12m:
+          type: [integer, 'null']
+          format: int32
+          description: Count of moderate exacerbations in the past 12 months; >= 2 drives high exacerbation risk.
+        hospitalisations_last_12m:
+          type: [integer, 'null']
+          format: int32
+          description: Count of exacerbations needing hospital admission in the past 12 months; >= 1 drives high exacerbation risk.
+        last_exacerbation_date:
+          type: [string, 'null']
+          format: date
+          description: Date of the most recent exacerbation.
+        rescue_pack_courses:
+          type: [integer, 'null']
+          format: int32
+          description: Count of rescue-pack courses used in the past 12 months.
+        smoking_status:
+          type: string
+          enum:
+            - current
+            - ex
+            - never
+            - ""
+          description: "Smoking status: current, ex, or never."
+        pack_years:
+          type: [number, 'null']
+          format: double
+          description: Cumulative smoking exposure in pack-years.
+        cessation_support_offered:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether brief advice or a stop-smoking referral was offered (yes/no).
+        inhaled_therapy:
+          type: string
+          description: Free-text record of the current SABA/LABA/LAMA/ICS inhaled regimen.
+        device_type:
+          type: string
+          description: Free-text record of the inhaler device(s) in use.
+        inhaler_technique_checked:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether inhaler technique was checked this review (yes/no).
+        inhaler_technique_adequate:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether inhaler technique was assessed as adequate (yes/no).
+        adherence:
+          type: string
+          enum:
+            - good
+            - partial
+            - poor
+            - ""
+          description: "Self-reported medication adherence: good, partial, or poor."
+        influenza_vaccine:
+          type: string
+          enum:
+            - up-to-date
+            - due
+            - declined
+            - ""
+          description: "Influenza vaccination status: up-to-date, due, or declined."
+        pneumococcal_vaccine:
+          type: string
+          enum:
+            - up-to-date
+            - due
+            - declined
+            - ""
+          description: "Pneumococcal vaccination status: up-to-date, due, or declined."
+        covid_vaccine:
+          type: string
+          enum:
+            - up-to-date
+            - due
+            - declined
+            - ""
+          description: "COVID-19 vaccination status: up-to-date, due, or declined."
+        pulmonary_rehab_status:
+          type: string
+          enum:
+            - completed
+            - referred
+            - eligible-not-referred
+            - not-indicated
+            - ""
+          description: "Pulmonary-rehabilitation status: completed, referred, eligible-not-referred, or not-indicated."
+        oxygen_use:
+          type: string
+          enum:
+            - none
+            - long-term
+            - ambulatory
+            - ""
+          description: "Home-oxygen use: none, long-term, or ambulatory."
+        resting_spo2:
+          type: [integer, 'null']
+          format: int32
+          description: Resting oxygen saturation (SpO2) on room air, as a percentage.
+        comorbidities:
+          type: string
+          description: Free-text record of recorded comorbidities.
+        self_management_plan:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether a personalised self-management plan is in place (yes/no).
+        rescue_pack_supplied:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether a rescue pack was supplied (yes/no).
+        next_review_interval:
+          type: string
+          description: Free-text interval (months) to the next scheduled review.
+        clinician_note:
+          type: string
+          description: Free-text clinician summary shown in the report.
+      required:
+        - patient_id
+        - clinician_name
+        - clinician_role
+        - review_type
+        - patient_identifier
+        - age_band
+        - sex
+        - spirometry_confirmed
+        - exposure_notes
+        - smoking_status
+        - cessation_support_offered
+        - inhaled_therapy
+        - device_type
+        - inhaler_technique_checked
+        - inhaler_technique_adequate
+        - adherence
+        - influenza_vaccine
+        - pneumococcal_vaccine
+        - covid_vaccine
+        - pulmonary_rehab_status
+        - oxygen_use
+        - comorbidities
+        - self_management_plan
+        - rescue_pack_supplied
+        - next_review_interval
+        - clinician_note
+    ChronicObstructivePulmonaryDiseaseReviewPatch:
+      type: object
+      description: Partial merge-patch fields for a ChronicObstructivePulmonaryDiseaseReview (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient this review documents (restrict delete).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the reviewing clinician (restrict delete); optional.
+        clinician_name:
+          type: string
+          description: Name of the reviewing clinician as recorded on the review.
+        clinician_role:
+          type: string
+          enum:
+            - gp
+            - practice-nurse
+            - respiratory-nurse
+            - pharmacist
+            - other
+            - ""
+          description: "Reviewing clinician role: gp, practice-nurse, respiratory-nurse, pharmacist, or other."
+        reviewed_at:
+          type: [string, 'null']
+          format: date
+          description: Date the annual review was conducted.
+        review_type:
+          type: string
+          enum:
+            - routine-annual
+            - post-exacerbation
+            - opportunistic
+            - ""
+          description: "Type of review: routine-annual, post-exacerbation, or opportunistic."
+        patient_identifier:
+          type: string
+          maxLength: 100
+          description: NHS number or local patient identifier as recorded on the review.
+        age_band:
+          type: string
+          enum:
+            - 18-39
+            - 40-59
+            - 60-79
+            - ">=80"
+            - ""
+          description: "Adult age band: 18-39, 40-59, 60-79, or >=80."
+        sex:
+          type: string
+          enum:
+            - female
+            - male
+            - intersex
+            - unknown
+            - ""
+          description: "Patient sex: female, male, intersex, or unknown."
+        diagnosis_year:
+          type: [integer, 'null']
+          format: int32
+          description: Year the COPD diagnosis was made.
+        spirometry_confirmed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the COPD diagnosis was confirmed on spirometry (yes/no).
+        exposure_notes:
+          type: string
+          description: Free-text record of occupational or environmental exposures.
+        fev1_litres:
+          type: [number, 'null']
+          format: double
+          description: Post-bronchodilator FEV1 in litres.
+        fev1_percent_predicted:
+          type: [number, 'null']
+          format: double
+          description: Post-bronchodilator FEV1 as a percentage of predicted; drives the GOLD airflow-limitation grade.
+        fvc_litres:
+          type: [number, 'null']
+          format: double
+          description: Forced vital capacity (FVC) in litres.
+        fev1_fvc_ratio:
+          type: [number, 'null']
+          format: double
+          description: FEV1/FVC ratio; airflow obstruction is confirmed when < 0.70.
+        spirometry_date:
+          type: [string, 'null']
+          format: date
+          description: Date the spirometry was performed.
+        mrc_grade:
+          type: [integer, 'null']
+          format: int32
+          description: MRC dyspnoea grade (1-5); >= 3 is a pulmonary-rehabilitation trigger.
+        mmrc_grade:
+          type: [integer, 'null']
+          format: int32
+          description: mMRC dyspnoea grade (0-4); >= 2 drives the high symptom axis.
+        cat_score:
+          type: [integer, 'null']
+          format: int32
+          description: COPD Assessment Test (CAT) total (0-40); >= 10 drives the high symptom axis.
+        exacerbations_last_12m:
+          type: [integer, 'null']
+          format: int32
+          description: Count of moderate exacerbations in the past 12 months; >= 2 drives high exacerbation risk.
+        hospitalisations_last_12m:
+          type: [integer, 'null']
+          format: int32
+          description: Count of exacerbations needing hospital admission in the past 12 months; >= 1 drives high exacerbation risk.
+        last_exacerbation_date:
+          type: [string, 'null']
+          format: date
+          description: Date of the most recent exacerbation.
+        rescue_pack_courses:
+          type: [integer, 'null']
+          format: int32
+          description: Count of rescue-pack courses used in the past 12 months.
+        smoking_status:
+          type: string
+          enum:
+            - current
+            - ex
+            - never
+            - ""
+          description: "Smoking status: current, ex, or never."
+        pack_years:
+          type: [number, 'null']
+          format: double
+          description: Cumulative smoking exposure in pack-years.
+        cessation_support_offered:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether brief advice or a stop-smoking referral was offered (yes/no).
+        inhaled_therapy:
+          type: string
+          description: Free-text record of the current SABA/LABA/LAMA/ICS inhaled regimen.
+        device_type:
+          type: string
+          description: Free-text record of the inhaler device(s) in use.
+        inhaler_technique_checked:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether inhaler technique was checked this review (yes/no).
+        inhaler_technique_adequate:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether inhaler technique was assessed as adequate (yes/no).
+        adherence:
+          type: string
+          enum:
+            - good
+            - partial
+            - poor
+            - ""
+          description: "Self-reported medication adherence: good, partial, or poor."
+        influenza_vaccine:
+          type: string
+          enum:
+            - up-to-date
+            - due
+            - declined
+            - ""
+          description: "Influenza vaccination status: up-to-date, due, or declined."
+        pneumococcal_vaccine:
+          type: string
+          enum:
+            - up-to-date
+            - due
+            - declined
+            - ""
+          description: "Pneumococcal vaccination status: up-to-date, due, or declined."
+        covid_vaccine:
+          type: string
+          enum:
+            - up-to-date
+            - due
+            - declined
+            - ""
+          description: "COVID-19 vaccination status: up-to-date, due, or declined."
+        pulmonary_rehab_status:
+          type: string
+          enum:
+            - completed
+            - referred
+            - eligible-not-referred
+            - not-indicated
+            - ""
+          description: "Pulmonary-rehabilitation status: completed, referred, eligible-not-referred, or not-indicated."
+        oxygen_use:
+          type: string
+          enum:
+            - none
+            - long-term
+            - ambulatory
+            - ""
+          description: "Home-oxygen use: none, long-term, or ambulatory."
+        resting_spo2:
+          type: [integer, 'null']
+          format: int32
+          description: Resting oxygen saturation (SpO2) on room air, as a percentage.
+        comorbidities:
+          type: string
+          description: Free-text record of recorded comorbidities.
+        self_management_plan:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether a personalised self-management plan is in place (yes/no).
+        rescue_pack_supplied:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether a rescue pack was supplied (yes/no).
+        next_review_interval:
+          type: string
+          description: Free-text interval (months) to the next scheduled review.
+        clinician_note:
+          type: string
+          description: Free-text clinician summary shown in the report.

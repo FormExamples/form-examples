@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ColonoscopyTestRequest"
+              $ref: "#/components/schemas/ColonoscopyTestRequestCreate"
       responses:
         "200":
           description: The newly created ColonoscopyTestRequest
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ColonoscopyTestRequest"
+              $ref: "#/components/schemas/ColonoscopyTestRequestPatch"
       responses:
         "200":
           description: The updated ColonoscopyTestRequest
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ColonoscopyTestRequest"
+              $ref: "#/components/schemas/ColonoscopyTestRequestCreate"
       responses:
         "200":
           description: The updated ColonoscopyTestRequest
@@ -500,3 +500,358 @@ components:
         - requester_contact
         - notes
       description: Lower-GI endoscopy (colonoscopy) request (referral). Captures the requested procedure, the clinical indication and question, lower-GI red flags, FIT and haemoglobin results, anticoagulant / antiplatelet medication, bowel-preparation fitness, renal function, ASA grade, and triage urgency.
+    ColonoscopyTestRequestCreate:
+      type: object
+      description: Writable fields to create or replace a ColonoscopyTestRequest (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - vetted
+            - scheduled
+            - rejected
+            - ""
+          description: "Request lifecycle status: draft, submitted, vetted, scheduled, rejected."
+        site_name:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+            - outpatient
+            - inpatient
+            - community
+            - emergency
+            - ""
+          description: "Care setting: outpatient, inpatient, community, emergency."
+        referral_date:
+          type: [string, 'null']
+          format: date
+          description: Date the referral was made.
+        requested_by_date:
+          type: [string, 'null']
+          format: date
+          description: Date by which the procedure is requested to be performed.
+        procedure:
+          type: string
+          enum:
+            - colonoscopy
+            - flexible-sigmoidoscopy
+            - ct-colonography
+            - other
+            - ""
+          description: "Requested procedure: colonoscopy, flexible-sigmoidoscopy, ct-colonography, other."
+        primary_indication:
+          type: string
+          enum:
+            - rectal-bleeding
+            - change-in-bowel-habit
+            - iron-deficiency-anaemia
+            - positive-fit
+            - abdominal-mass
+            - ibd-diagnosis
+            - ibd-surveillance
+            - polyp-surveillance
+            - crc-screening
+            - abnormal-imaging
+            - chronic-diarrhoea
+            - other
+            - ""
+          description: Primary clinical indication, used for appropriateness scoring and cancer-pathway triage.
+        clinical_question:
+          type: string
+          maxLength: 1000
+          description: Specific clinical question the procedure should answer (highest-value field).
+        relevant_history:
+          type: string
+          maxLength: 1000
+          description: Relevant medical, surgical, and GI history.
+        red_flag_weight_loss:
+          type: boolean
+          description: Whether the patient reports unexplained weight loss (lower-GI red flag).
+        red_flag_anaemia:
+          type: boolean
+          description: Whether the patient has iron-deficiency anaemia (lower-GI red flag).
+        red_flag_abdominal_mass:
+          type: boolean
+          description: Whether the patient has a palpable abdominal or rectal mass (lower-GI red flag).
+        red_flag_rectal_bleeding:
+          type: boolean
+          description: Whether the patient reports unexplained rectal bleeding (lower-GI red flag).
+        fit_result_ug_g:
+          type: [number, 'null']
+          format: double
+          description: Quantitative faecal immunochemical test (FIT) result in micrograms of haemoglobin per gram of faeces; >= 10 triggers the suspected-cancer pathway (NICE DG56).
+        haemoglobin_g_l:
+          type: [number, 'null']
+          format: double
+          description: Haemoglobin concentration in g/L, used for anaemia assessment.
+        taking_anticoagulant:
+          type: boolean
+          description: Whether the patient is taking an anticoagulant (e.g. warfarin, DOAC).
+        anticoagulant_agent:
+          type: string
+          maxLength: 100
+          description: Name of the anticoagulant agent, if any.
+        taking_antiplatelet:
+          type: boolean
+          description: Whether the patient is taking an antiplatelet agent (e.g. clopidogrel, aspirin).
+        antiplatelet_agent:
+          type: string
+          maxLength: 100
+          description: Name of the antiplatelet agent, if any.
+        diabetes_medication:
+          type: string
+          enum:
+            - none
+            - oral
+            - insulin
+            - ""
+          description: "Diabetes medication category affecting bowel-prep planning: none, oral, insulin."
+        fit_for_bowel_prep:
+          type: boolean
+          description: Whether the patient is assessed as fit to take bowel preparation.
+        bowel_prep_agent:
+          type: string
+          maxLength: 100
+          description: Planned bowel-preparation agent, if any.
+        chronic_kidney_disease:
+          type: boolean
+          description: Whether the patient has chronic kidney disease, affecting bowel-prep choice.
+        egfr_ml_min:
+          type: [number, 'null']
+          format: double
+          description: Estimated glomerular filtration rate (eGFR) in mL/min/1.73m2, affecting bowel-prep choice.
+        asa_grade:
+          type: string
+          enum:
+            - I
+            - II
+            - III
+            - IV
+            - V
+            - ""
+          description: ASA physical-status classification (I-V).
+        urgency:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - two-week-wait
+            - emergency
+            - ""
+          description: "Requested triage urgency: routine, urgent, two-week-wait, emergency."
+        supervising_consultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requester_contact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.
+      required:
+        - patient_id
+        - clinician_id
+        - status
+        - site_name
+        - setting
+        - procedure
+        - primary_indication
+        - clinical_question
+        - relevant_history
+        - red_flag_weight_loss
+        - red_flag_anaemia
+        - red_flag_abdominal_mass
+        - red_flag_rectal_bleeding
+        - taking_anticoagulant
+        - anticoagulant_agent
+        - taking_antiplatelet
+        - antiplatelet_agent
+        - diabetes_medication
+        - fit_for_bowel_prep
+        - bowel_prep_agent
+        - chronic_kidney_disease
+        - asa_grade
+        - urgency
+        - supervising_consultant
+        - requester_contact
+        - notes
+    ColonoscopyTestRequestPatch:
+      type: object
+      description: Partial merge-patch fields for a ColonoscopyTestRequest (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - vetted
+            - scheduled
+            - rejected
+            - ""
+          description: "Request lifecycle status: draft, submitted, vetted, scheduled, rejected."
+        site_name:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+            - outpatient
+            - inpatient
+            - community
+            - emergency
+            - ""
+          description: "Care setting: outpatient, inpatient, community, emergency."
+        referral_date:
+          type: [string, 'null']
+          format: date
+          description: Date the referral was made.
+        requested_by_date:
+          type: [string, 'null']
+          format: date
+          description: Date by which the procedure is requested to be performed.
+        procedure:
+          type: string
+          enum:
+            - colonoscopy
+            - flexible-sigmoidoscopy
+            - ct-colonography
+            - other
+            - ""
+          description: "Requested procedure: colonoscopy, flexible-sigmoidoscopy, ct-colonography, other."
+        primary_indication:
+          type: string
+          enum:
+            - rectal-bleeding
+            - change-in-bowel-habit
+            - iron-deficiency-anaemia
+            - positive-fit
+            - abdominal-mass
+            - ibd-diagnosis
+            - ibd-surveillance
+            - polyp-surveillance
+            - crc-screening
+            - abnormal-imaging
+            - chronic-diarrhoea
+            - other
+            - ""
+          description: Primary clinical indication, used for appropriateness scoring and cancer-pathway triage.
+        clinical_question:
+          type: string
+          maxLength: 1000
+          description: Specific clinical question the procedure should answer (highest-value field).
+        relevant_history:
+          type: string
+          maxLength: 1000
+          description: Relevant medical, surgical, and GI history.
+        red_flag_weight_loss:
+          type: boolean
+          description: Whether the patient reports unexplained weight loss (lower-GI red flag).
+        red_flag_anaemia:
+          type: boolean
+          description: Whether the patient has iron-deficiency anaemia (lower-GI red flag).
+        red_flag_abdominal_mass:
+          type: boolean
+          description: Whether the patient has a palpable abdominal or rectal mass (lower-GI red flag).
+        red_flag_rectal_bleeding:
+          type: boolean
+          description: Whether the patient reports unexplained rectal bleeding (lower-GI red flag).
+        fit_result_ug_g:
+          type: [number, 'null']
+          format: double
+          description: Quantitative faecal immunochemical test (FIT) result in micrograms of haemoglobin per gram of faeces; >= 10 triggers the suspected-cancer pathway (NICE DG56).
+        haemoglobin_g_l:
+          type: [number, 'null']
+          format: double
+          description: Haemoglobin concentration in g/L, used for anaemia assessment.
+        taking_anticoagulant:
+          type: boolean
+          description: Whether the patient is taking an anticoagulant (e.g. warfarin, DOAC).
+        anticoagulant_agent:
+          type: string
+          maxLength: 100
+          description: Name of the anticoagulant agent, if any.
+        taking_antiplatelet:
+          type: boolean
+          description: Whether the patient is taking an antiplatelet agent (e.g. clopidogrel, aspirin).
+        antiplatelet_agent:
+          type: string
+          maxLength: 100
+          description: Name of the antiplatelet agent, if any.
+        diabetes_medication:
+          type: string
+          enum:
+            - none
+            - oral
+            - insulin
+            - ""
+          description: "Diabetes medication category affecting bowel-prep planning: none, oral, insulin."
+        fit_for_bowel_prep:
+          type: boolean
+          description: Whether the patient is assessed as fit to take bowel preparation.
+        bowel_prep_agent:
+          type: string
+          maxLength: 100
+          description: Planned bowel-preparation agent, if any.
+        chronic_kidney_disease:
+          type: boolean
+          description: Whether the patient has chronic kidney disease, affecting bowel-prep choice.
+        egfr_ml_min:
+          type: [number, 'null']
+          format: double
+          description: Estimated glomerular filtration rate (eGFR) in mL/min/1.73m2, affecting bowel-prep choice.
+        asa_grade:
+          type: string
+          enum:
+            - I
+            - II
+            - III
+            - IV
+            - V
+            - ""
+          description: ASA physical-status classification (I-V).
+        urgency:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - two-week-wait
+            - emergency
+            - ""
+          description: "Requested triage urgency: routine, urgent, two-week-wait, emergency."
+        supervising_consultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requester_contact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.

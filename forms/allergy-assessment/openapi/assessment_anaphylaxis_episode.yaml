@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentAnaphylaxisEpisode"
+              $ref: "#/components/schemas/AssessmentAnaphylaxisEpisodeCreate"
       responses:
         "200":
           description: The newly created AssessmentAnaphylaxisEpisode
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentAnaphylaxisEpisode"
+              $ref: "#/components/schemas/AssessmentAnaphylaxisEpisodePatch"
       responses:
         "200":
           description: The updated AssessmentAnaphylaxisEpisode
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentAnaphylaxisEpisode"
+              $ref: "#/components/schemas/AssessmentAnaphylaxisEpisodeCreate"
       responses:
         "200":
           description: The updated AssessmentAnaphylaxisEpisode
@@ -336,3 +336,51 @@ components:
         - treatment_required
         - sort_order
       description: Individual anaphylaxis episode with trigger, symptoms, and treatment details.
+    AssessmentAnaphylaxisEpisodeCreate:
+      type: object
+      description: Writable fields to create or replace a AssessmentAnaphylaxisEpisode (server-managed id, created_at, and updated_at omitted).
+      properties:
+        anaphylaxis_history_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment_anaphylaxis_history table.
+        trigger_description:
+          type: string
+          description: Trigger description.
+        symptoms:
+          type: string
+          description: Symptoms.
+        treatment_required:
+          type: string
+          description: Treatment required.
+        sort_order:
+          type: integer
+          format: int32
+          description: Sort order.
+      required:
+        - anaphylaxis_history_id
+        - trigger_description
+        - symptoms
+        - treatment_required
+        - sort_order
+    AssessmentAnaphylaxisEpisodePatch:
+      type: object
+      description: Partial merge-patch fields for a AssessmentAnaphylaxisEpisode (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        anaphylaxis_history_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment_anaphylaxis_history table.
+        trigger_description:
+          type: string
+          description: Trigger description.
+        symptoms:
+          type: string
+          description: Symptoms.
+        treatment_required:
+          type: string
+          description: Treatment required.
+        sort_order:
+          type: integer
+          format: int32
+          description: Sort order.

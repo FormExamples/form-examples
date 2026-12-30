@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Participant"
+              $ref: "#/components/schemas/ParticipantCreate"
       responses:
         "200":
           description: The newly created Participant
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Participant"
+              $ref: "#/components/schemas/ParticipantPatch"
       responses:
         "200":
           description: The updated Participant
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Participant"
+              $ref: "#/components/schemas/ParticipantCreate"
       responses:
         "200":
           description: The updated Participant
@@ -366,3 +366,109 @@ components:
         - team
         - notify_on
       description: A person involved with an issue. Multiple roles per person allowed via duplicate rows.
+    ParticipantCreate:
+      type: object
+      description: Writable fields to create or replace a Participant (server-managed id, created_at, and updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Participant full name.
+        email:
+          type: string
+          description: Participant email address for notifications.
+        phone:
+          type: string
+          description: Participant phone number for notifications.
+        role:
+          type: string
+          enum:
+            - discoverer
+            - affected-user
+            - assignee
+            - reviewer
+            - stakeholder
+            - subject-matter-expert
+            - manager
+            - on-call
+            - observer
+            - witness
+            - other
+            - ""
+          description: "Participant role on this issue: discoverer, affected-user, assignee, etc."
+        organisation:
+          type: string
+          maxLength: 255
+          description: Organisation the participant belongs to.
+        team:
+          type: string
+          maxLength: 255
+          description: Team or department within the organisation.
+        notify_on:
+          type: string
+          enum:
+            - all-changes
+            - priority-change
+            - flag-fired
+            - resolution
+            - sign-off
+            - never
+            - ""
+          description: "Notification preference: all-changes, priority-change, flag-fired, resolution, sign-off, or never."
+      required:
+        - name
+        - email
+        - phone
+        - role
+        - organisation
+        - team
+        - notify_on
+    ParticipantPatch:
+      type: object
+      description: Partial merge-patch fields for a Participant (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Participant full name.
+        email:
+          type: string
+          description: Participant email address for notifications.
+        phone:
+          type: string
+          description: Participant phone number for notifications.
+        role:
+          type: string
+          enum:
+            - discoverer
+            - affected-user
+            - assignee
+            - reviewer
+            - stakeholder
+            - subject-matter-expert
+            - manager
+            - on-call
+            - observer
+            - witness
+            - other
+            - ""
+          description: "Participant role on this issue: discoverer, affected-user, assignee, etc."
+        organisation:
+          type: string
+          maxLength: 255
+          description: Organisation the participant belongs to.
+        team:
+          type: string
+          maxLength: 255
+          description: Team or department within the organisation.
+        notify_on:
+          type: string
+          enum:
+            - all-changes
+            - priority-change
+            - flag-fired
+            - resolution
+            - sign-off
+            - never
+            - ""
+          description: "Notification preference: all-changes, priority-change, flag-fired, resolution, sign-off, or never."

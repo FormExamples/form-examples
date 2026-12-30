@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Agent"
+              $ref: "#/components/schemas/AgentCreate"
       responses:
         "200":
           description: The newly created Agent
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Agent"
+              $ref: "#/components/schemas/AgentPatch"
       responses:
         "200":
           description: The updated Agent
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Agent"
+              $ref: "#/components/schemas/AgentCreate"
       responses:
         "200":
           description: The updated Agent
@@ -339,3 +339,60 @@ components:
         - name
         - relationship
       description: The agent (attorney-in-fact) named in a durable financial power of attorney.
+    AgentCreate:
+      type: object
+      description: Writable fields to create or replace a Agent (server-managed id, created_at, and updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Full name of the agent.
+        email:
+          type: [string, 'null']
+          description: Email address.
+        phone:
+          type: [string, 'null']
+          description: Phone number.
+        postal_address_as_full_text:
+          type: [string, 'null']
+          description: Postal address as a single text block.
+        relationship:
+          type: string
+          enum:
+            - spouse
+            - child
+            - other-family
+            - friend
+            - professional
+            - financial-institution
+            - ""
+          description: "Relationship to the principal: spouse, child, other-family, friend, professional, or financial-institution."
+      required:
+        - name
+        - relationship
+    AgentPatch:
+      type: object
+      description: Partial merge-patch fields for a Agent (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Full name of the agent.
+        email:
+          type: [string, 'null']
+          description: Email address.
+        phone:
+          type: [string, 'null']
+          description: Phone number.
+        postal_address_as_full_text:
+          type: [string, 'null']
+          description: Postal address as a single text block.
+        relationship:
+          type: string
+          enum:
+            - spouse
+            - child
+            - other-family
+            - friend
+            - professional
+            - financial-institution
+            - ""
+          description: "Relationship to the principal: spouse, child, other-family, friend, professional, or financial-institution."

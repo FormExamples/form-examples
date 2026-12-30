@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedKingdomLastWillAndTestamentGrade"
+              $ref: "#/components/schemas/UnitedKingdomLastWillAndTestamentGradeCreate"
       responses:
         "200":
           description: The newly created UnitedKingdomLastWillAndTestamentGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedKingdomLastWillAndTestamentGrade"
+              $ref: "#/components/schemas/UnitedKingdomLastWillAndTestamentGradePatch"
       responses:
         "200":
           description: The updated UnitedKingdomLastWillAndTestamentGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedKingdomLastWillAndTestamentGrade"
+              $ref: "#/components/schemas/UnitedKingdomLastWillAndTestamentGradeCreate"
       responses:
         "200":
           description: The updated UnitedKingdomLastWillAndTestamentGrade
@@ -349,3 +349,78 @@ components:
         - formality_risk
         - graded_at
       description: "Computed completeness and validity-classification result for a United Kingdom Last Will and Testament: validity class (valid/incomplete/formality-risk), total of beneficiary shares, count of named witnesses, and whether a formality risk is indicated."
+    UnitedKingdomLastWillAndTestamentGradeCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedKingdomLastWillAndTestamentGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        united_kingdom_last_will_and_testament_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent will (unique, 1:1).
+        validity_class:
+          type: string
+          enum:
+            - valid
+            - incomplete
+            - formality-risk
+            - ""
+          description: "Validity classification: valid, incomplete, or formality-risk (formality-risk takes precedence over incomplete)."
+        shares_total_percent:
+          type: [number, 'null']
+          format: double
+          description: Sum of the beneficiary percentage shares; 100 when the residuary estate is fully allocated.
+        witness_count:
+          type: [integer, 'null']
+          format: int32
+          description: Number of witnesses named in the execution section.
+        formality_risk:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether a Wills Act 1837 formality risk is indicated (yes/no).
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.
+      required:
+        - united_kingdom_last_will_and_testament_id
+        - validity_class
+        - formality_risk
+        - graded_at
+    UnitedKingdomLastWillAndTestamentGradePatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedKingdomLastWillAndTestamentGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        united_kingdom_last_will_and_testament_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent will (unique, 1:1).
+        validity_class:
+          type: string
+          enum:
+            - valid
+            - incomplete
+            - formality-risk
+            - ""
+          description: "Validity classification: valid, incomplete, or formality-risk (formality-risk takes precedence over incomplete)."
+        shares_total_percent:
+          type: [number, 'null']
+          format: double
+          description: Sum of the beneficiary percentage shares; 100 when the residuary estate is fully allocated.
+        witness_count:
+          type: [integer, 'null']
+          format: int32
+          description: Number of witnesses named in the execution section.
+        formality_risk:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether a Wills Act 1837 formality risk is indicated (yes/no).
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.

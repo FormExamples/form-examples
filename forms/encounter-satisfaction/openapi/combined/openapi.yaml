@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AccessScheduling'
+              $ref: '#/components/schemas/AccessSchedulingCreate'
       responses:
         '200':
           description: The newly created AccessScheduling
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AccessScheduling'
+              $ref: '#/components/schemas/AccessSchedulingPatch'
       responses:
         '200':
           description: The updated AccessScheduling
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AccessScheduling'
+              $ref: '#/components/schemas/AccessSchedulingCreate'
       responses:
         '200':
           description: The updated AccessScheduling
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CareQuality'
+              $ref: '#/components/schemas/CareQualityCreate'
       responses:
         '200':
           description: The newly created CareQuality
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CareQuality'
+              $ref: '#/components/schemas/CareQualityPatch'
       responses:
         '200':
           description: The updated CareQuality
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CareQuality'
+              $ref: '#/components/schemas/CareQualityCreate'
       responses:
         '200':
           description: The updated CareQuality
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Communication'
+              $ref: '#/components/schemas/CommunicationCreate'
       responses:
         '200':
           description: The newly created Communication
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Communication'
+              $ref: '#/components/schemas/CommunicationPatch'
       responses:
         '200':
           description: The updated Communication
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Communication'
+              $ref: '#/components/schemas/CommunicationCreate'
       responses:
         '200':
           description: The updated Communication
@@ -1113,7 +1113,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EncounterSatisfaction'
+              $ref: '#/components/schemas/EncounterSatisfactionCreate'
       responses:
         '200':
           description: The newly created EncounterSatisfaction
@@ -1197,7 +1197,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EncounterSatisfaction'
+              $ref: '#/components/schemas/EncounterSatisfactionPatch'
       responses:
         '200':
           description: The updated EncounterSatisfaction
@@ -1244,7 +1244,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EncounterSatisfaction'
+              $ref: '#/components/schemas/EncounterSatisfactionCreate'
       responses:
         '200':
           description: The updated EncounterSatisfaction
@@ -1371,7 +1371,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Environment'
+              $ref: '#/components/schemas/EnvironmentCreate'
       responses:
         '200':
           description: The newly created Environment
@@ -1455,7 +1455,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Environment'
+              $ref: '#/components/schemas/EnvironmentPatch'
       responses:
         '200':
           description: The updated Environment
@@ -1502,7 +1502,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Environment'
+              $ref: '#/components/schemas/EnvironmentCreate'
       responses:
         '200':
           description: The updated Environment
@@ -1629,7 +1629,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/FlaggedIssue'
+              $ref: '#/components/schemas/FlaggedIssueCreate'
       responses:
         '200':
           description: The newly created FlaggedIssue
@@ -1713,7 +1713,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/FlaggedIssue'
+              $ref: '#/components/schemas/FlaggedIssuePatch'
       responses:
         '200':
           description: The updated FlaggedIssue
@@ -1760,7 +1760,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/FlaggedIssue'
+              $ref: '#/components/schemas/FlaggedIssueCreate'
       responses:
         '200':
           description: The updated FlaggedIssue
@@ -1900,7 +1900,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/OverallSatisfaction'
+              $ref: '#/components/schemas/OverallSatisfactionCreate'
       responses:
         '200':
           description: The newly created OverallSatisfaction
@@ -1984,7 +1984,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/OverallSatisfaction'
+              $ref: '#/components/schemas/OverallSatisfactionPatch'
       responses:
         '200':
           description: The updated OverallSatisfaction
@@ -2031,7 +2031,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/OverallSatisfaction'
+              $ref: '#/components/schemas/OverallSatisfactionCreate'
       responses:
         '200':
           description: The updated OverallSatisfaction
@@ -2158,7 +2158,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -2242,7 +2242,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -2289,7 +2289,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -2416,7 +2416,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/SatisfactionResult'
+              $ref: '#/components/schemas/SatisfactionResultCreate'
       responses:
         '200':
           description: The newly created SatisfactionResult
@@ -2500,7 +2500,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/SatisfactionResult'
+              $ref: '#/components/schemas/SatisfactionResultPatch'
       responses:
         '200':
           description: The updated SatisfactionResult
@@ -2547,7 +2547,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/SatisfactionResult'
+              $ref: '#/components/schemas/SatisfactionResultCreate'
       responses:
         '200':
           description: The updated SatisfactionResult
@@ -2674,7 +2674,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/StaffProfessionalism'
+              $ref: '#/components/schemas/StaffProfessionalismCreate'
       responses:
         '200':
           description: The newly created StaffProfessionalism
@@ -2758,7 +2758,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/StaffProfessionalism'
+              $ref: '#/components/schemas/StaffProfessionalismPatch'
       responses:
         '200':
           description: The updated StaffProfessionalism
@@ -2805,7 +2805,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/StaffProfessionalism'
+              $ref: '#/components/schemas/StaffProfessionalismCreate'
       responses:
         '200':
           description: The updated StaffProfessionalism
@@ -2932,7 +2932,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/VisitInformation'
+              $ref: '#/components/schemas/VisitInformationCreate'
       responses:
         '200':
           description: The newly created VisitInformation
@@ -3016,7 +3016,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/VisitInformation'
+              $ref: '#/components/schemas/VisitInformationPatch'
       responses:
         '200':
           description: The updated VisitInformation
@@ -3063,7 +3063,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/VisitInformation'
+              $ref: '#/components/schemas/VisitInformationCreate'
       responses:
         '200':
           description: The updated VisitInformation
@@ -3170,6 +3170,62 @@ components:
       - encounterSatisfactionId
       description: '1:1 with encounter_satisfaction. Access & Scheduling domain: 3 Likert-scale satisfaction
         questions.'
+    AccessSchedulingCreate:
+      type: object
+      description: Writable fields to create or replace a AccessScheduling (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        encounterSatisfactionId:
+          type: string
+          format: uuid
+          description: FK to encounter_satisfaction (UNIQUE = 1:1 relationship).
+        easeOfScheduling:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Satisfaction with ease of scheduling (1-5 Likert). NULL if unanswered.
+        waitForAppointment:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Satisfaction with wait time for appointment (1-5 Likert). NULL if unanswered.
+        waitInWaitingRoom:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Satisfaction with wait time in waiting room (1-5 Likert). NULL if unanswered.
+      required:
+      - encounterSatisfactionId
+    AccessSchedulingPatch:
+      type: object
+      description: Partial merge-patch fields for a AccessScheduling (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        encounterSatisfactionId:
+          type: string
+          format: uuid
+          description: FK to encounter_satisfaction (UNIQUE = 1:1 relationship).
+        easeOfScheduling:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Satisfaction with ease of scheduling (1-5 Likert). NULL if unanswered.
+        waitForAppointment:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Satisfaction with wait time for appointment (1-5 Likert). NULL if unanswered.
+        waitInWaitingRoom:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Satisfaction with wait time in waiting room (1-5 Likert). NULL if unanswered.
     CareQuality:
       type: object
       properties:
@@ -3213,6 +3269,62 @@ components:
       - encounterSatisfactionId
       description: '1:1 with encounter_satisfaction. Care Quality domain: 3 Likert-scale satisfaction
         questions.'
+    CareQualityCreate:
+      type: object
+      description: Writable fields to create or replace a CareQuality (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        encounterSatisfactionId:
+          type: string
+          format: uuid
+          description: FK to encounter_satisfaction (UNIQUE = 1:1 relationship).
+        involvementInDecisions:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Satisfaction with involvement in care decisions (1-5 Likert). NULL if unanswered.
+        treatmentPlanExplanation:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Satisfaction with treatment plan explanation (1-5 Likert). NULL if unanswered.
+        confidenceInCare:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Confidence in the care received (1-5 Likert). NULL if unanswered.
+      required:
+      - encounterSatisfactionId
+    CareQualityPatch:
+      type: object
+      description: Partial merge-patch fields for a CareQuality (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        encounterSatisfactionId:
+          type: string
+          format: uuid
+          description: FK to encounter_satisfaction (UNIQUE = 1:1 relationship).
+        involvementInDecisions:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Satisfaction with involvement in care decisions (1-5 Likert). NULL if unanswered.
+        treatmentPlanExplanation:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Satisfaction with treatment plan explanation (1-5 Likert). NULL if unanswered.
+        confidenceInCare:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Confidence in the care received (1-5 Likert). NULL if unanswered.
     Clinician:
       type: object
       properties:
@@ -3296,6 +3408,141 @@ components:
       - registrationBody
       - registrationNumber
       description: Clinician
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - anaesthetist
+          - surgeon
+          - preop-nurse
+          - perioperative-physician
+          - geriatrician
+          - pharmacist
+          - other
+          - ''
+          description: Clinician role.
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: Clinician registration body.
+        registrationNumber:
+          type: string
+          description: Clinician registration number.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - anaesthetist
+          - surgeon
+          - preop-nurse
+          - perioperative-physician
+          - geriatrician
+          - pharmacist
+          - other
+          - ''
+          description: Clinician role.
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: Clinician registration body.
+        registrationNumber:
+          type: string
+          description: Clinician registration number.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
     Communication:
       type: object
       properties:
@@ -3347,6 +3594,78 @@ components:
       - encounterSatisfactionId
       description: '1:1 with encounter_satisfaction. Communication domain: 4 Likert-scale satisfaction
         questions.'
+    CommunicationCreate:
+      type: object
+      description: Writable fields to create or replace a Communication (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        encounterSatisfactionId:
+          type: string
+          format: uuid
+          description: FK to encounter_satisfaction (UNIQUE = 1:1 relationship).
+        listening:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Satisfaction with how well the provider listened (1-5 Likert). NULL if unanswered.
+        explainingCondition:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Satisfaction with how clearly the condition was explained (1-5 Likert). NULL if
+            unanswered.
+        answeringQuestions:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Satisfaction with how thoroughly questions were answered (1-5 Likert). NULL if
+            unanswered.
+        timeSpent:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Satisfaction with time the provider spent with patient (1-5 Likert). NULL if unanswered.
+      required:
+      - encounterSatisfactionId
+    CommunicationPatch:
+      type: object
+      description: Partial merge-patch fields for a Communication (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        encounterSatisfactionId:
+          type: string
+          format: uuid
+          description: FK to encounter_satisfaction (UNIQUE = 1:1 relationship).
+        listening:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Satisfaction with how well the provider listened (1-5 Likert). NULL if unanswered.
+        explainingCondition:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Satisfaction with how clearly the condition was explained (1-5 Likert). NULL if
+            unanswered.
+        answeringQuestions:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Satisfaction with how thoroughly questions were answered (1-5 Likert). NULL if
+            unanswered.
+        timeSpent:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Satisfaction with time the provider spent with patient (1-5 Likert). NULL if unanswered.
     EncounterSatisfaction:
       type: object
       properties:
@@ -3380,6 +3699,43 @@ components:
       - patientId
       - status
       description: A single encounter satisfaction survey record. Child tables hold section-specific data.
+    EncounterSatisfactionCreate:
+      type: object
+      description: Writable fields to create or replace a EncounterSatisfaction (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: FK to patient. One patient may have many surveys.
+        status:
+          type: string
+          enum:
+          - in_progress
+          - completed
+          - reviewed
+          - ''
+          description: 'Workflow status: in_progress, completed, reviewed, or empty string if unanswered.'
+      required:
+      - patientId
+      - status
+    EncounterSatisfactionPatch:
+      type: object
+      description: Partial merge-patch fields for a EncounterSatisfaction (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: FK to patient. One patient may have many surveys.
+        status:
+          type: string
+          enum:
+          - in_progress
+          - completed
+          - reviewed
+          - ''
+          description: 'Workflow status: in_progress, completed, reviewed, or empty string if unanswered.'
     Environment:
       type: object
       properties:
@@ -3422,6 +3778,62 @@ components:
       - updatedAt
       - encounterSatisfactionId
       description: '1:1 with encounter_satisfaction. Environment domain: 3 Likert-scale satisfaction questions.'
+    EnvironmentCreate:
+      type: object
+      description: Writable fields to create or replace a Environment (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        encounterSatisfactionId:
+          type: string
+          format: uuid
+          description: FK to encounter_satisfaction (UNIQUE = 1:1 relationship).
+        cleanliness:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Satisfaction with facility cleanliness (1-5 Likert). NULL if unanswered.
+        waitingAreaComfort:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Satisfaction with waiting area comfort (1-5 Likert). NULL if unanswered.
+        privacy:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Satisfaction with privacy during visit (1-5 Likert). NULL if unanswered.
+      required:
+      - encounterSatisfactionId
+    EnvironmentPatch:
+      type: object
+      description: Partial merge-patch fields for a Environment (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        encounterSatisfactionId:
+          type: string
+          format: uuid
+          description: FK to encounter_satisfaction (UNIQUE = 1:1 relationship).
+        cleanliness:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Satisfaction with facility cleanliness (1-5 Likert). NULL if unanswered.
+        waitingAreaComfort:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Satisfaction with waiting area comfort (1-5 Likert). NULL if unanswered.
+        privacy:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Satisfaction with privacy during visit (1-5 Likert). NULL if unanswered.
     FlaggedIssue:
       type: object
       properties:
@@ -3467,6 +3879,64 @@ components:
       - message
       - priority
       description: Many-to-one with satisfaction_result. Alerts detected by the flagged issues engine.
+    FlaggedIssueCreate:
+      type: object
+      description: Writable fields to create or replace a FlaggedIssue (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        satisfactionResultId:
+          type: string
+          format: uuid
+          description: FK to satisfaction_result. One result may have many flagged issues.
+        flagId:
+          type: string
+          description: Application-side flag identifier (e.g. FLAG-VDIS-listening, FLAG-COMM-timeSpent).
+        category:
+          type: string
+          description: Flag category (e.g. Very Dissatisfied Response, Communication Concern, Poor Overall
+            Satisfaction).
+        message:
+          type: string
+          description: Human-readable alert message for the clinician.
+        priority:
+          type: string
+          enum:
+          - high
+          - medium
+          - low
+          description: 'Alert priority: high, medium, or low.'
+      required:
+      - satisfactionResultId
+      - flagId
+      - category
+      - message
+      - priority
+    FlaggedIssuePatch:
+      type: object
+      description: Partial merge-patch fields for a FlaggedIssue (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        satisfactionResultId:
+          type: string
+          format: uuid
+          description: FK to satisfaction_result. One result may have many flagged issues.
+        flagId:
+          type: string
+          description: Application-side flag identifier (e.g. FLAG-VDIS-listening, FLAG-COMM-timeSpent).
+        category:
+          type: string
+          description: Flag category (e.g. Very Dissatisfied Response, Communication Concern, Poor Overall
+            Satisfaction).
+        message:
+          type: string
+          description: Human-readable alert message for the clinician.
+        priority:
+          type: string
+          enum:
+          - high
+          - medium
+          - low
+          description: 'Alert priority: high, medium, or low.'
     OverallSatisfaction:
       type: object
       properties:
@@ -3514,6 +3984,69 @@ components:
       - comments
       description: '1:1 with encounter_satisfaction. Overall Satisfaction domain: 3 Likert-scale questions
         plus free-text comments.'
+    OverallSatisfactionCreate:
+      type: object
+      description: Writable fields to create or replace a OverallSatisfaction (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        encounterSatisfactionId:
+          type: string
+          format: uuid
+          description: FK to encounter_satisfaction (UNIQUE = 1:1 relationship).
+        overallRating:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Overall satisfaction rating (1-5 Likert). NULL if unanswered.
+        likelyToRecommend:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Likelihood of recommending the provider (1-5 Likert). NULL if unanswered.
+        likelyToReturn:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Likelihood of returning for future care (1-5 Likert). NULL if unanswered.
+        comments:
+          type: string
+          description: Free-text additional comments from the patient.
+      required:
+      - encounterSatisfactionId
+      - comments
+    OverallSatisfactionPatch:
+      type: object
+      description: Partial merge-patch fields for a OverallSatisfaction (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        encounterSatisfactionId:
+          type: string
+          format: uuid
+          description: FK to encounter_satisfaction (UNIQUE = 1:1 relationship).
+        overallRating:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Overall satisfaction rating (1-5 Likert). NULL if unanswered.
+        likelyToRecommend:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Likelihood of recommending the provider (1-5 Likert). NULL if unanswered.
+        likelyToReturn:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Likelihood of returning for future care (1-5 Likert). NULL if unanswered.
+        comments:
+          type: string
+          description: Free-text additional comments from the patient.
     Patient:
       type: object
       properties:
@@ -3617,6 +4150,182 @@ components:
       - familyName
       - birthDate
       description: Patient
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        givenName:
+          type: string
+          maxLength: 255
+          description: Given name or names. Blank if not recorded, or if the person has only one name.
+        familyName:
+          type: string
+          maxLength: 255
+          description: Family name, or the whole name if the person has only one name.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        waistAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio
+            (WHR).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating waist-height ratio (WHR).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight as kg.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement.
+        waistHeightRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist-height ratio (WHR) measurement.
+        vo2Max:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: VO2 max measurement.
+      required:
+      - givenName
+      - familyName
+      - birthDate
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        givenName:
+          type: string
+          maxLength: 255
+          description: Given name or names. Blank if not recorded, or if the person has only one name.
+        familyName:
+          type: string
+          maxLength: 255
+          description: Family name, or the whole name if the person has only one name.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        waistAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio
+            (WHR).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating waist-height ratio (WHR).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight as kg.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement.
+        waistHeightRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist-height ratio (WHR) measurement.
+        vo2Max:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: VO2 max measurement.
     Problem:
       type: object
       description: RFC 9457 problem details
@@ -3703,6 +4412,87 @@ components:
       - domainScores
       - scoredAt
       description: 1:1 with encounter_satisfaction. Computed ESS score with category and per-domain breakdown.
+    SatisfactionResultCreate:
+      type: object
+      description: Writable fields to create or replace a SatisfactionResult (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        encounterSatisfactionId:
+          type: string
+          format: uuid
+          description: FK to encounter_satisfaction (UNIQUE = 1:1 relationship).
+        compositeScore:
+          type: number
+          format: double
+          description: ESS composite score (1.0-5.0). Mean of all answered Likert questions. 0 if no responses.
+        category:
+          type: string
+          enum:
+          - Excellent
+          - Good
+          - Fair
+          - Poor
+          - Very Poor
+          - No responses
+          - ''
+          description: 'Satisfaction category: Excellent (4.5-5.0), Good (3.5-4.4), Fair (2.5-3.4), Poor
+            (1.5-2.4), Very Poor (1.0-1.4), No responses.'
+        answeredCount:
+          type: integer
+          format: int32
+          description: Number of Likert questions answered out of 19 total.
+        domainScores:
+          type: array
+          description: JSONB array of per-domain score objects. Each object has domain, mean, count, and
+            questions array.
+        scoredAt:
+          type: string
+          format: date-time
+          description: Timestamp when the ESS scoring engine produced this result.
+      required:
+      - encounterSatisfactionId
+      - compositeScore
+      - category
+      - answeredCount
+      - domainScores
+      - scoredAt
+    SatisfactionResultPatch:
+      type: object
+      description: Partial merge-patch fields for a SatisfactionResult (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        encounterSatisfactionId:
+          type: string
+          format: uuid
+          description: FK to encounter_satisfaction (UNIQUE = 1:1 relationship).
+        compositeScore:
+          type: number
+          format: double
+          description: ESS composite score (1.0-5.0). Mean of all answered Likert questions. 0 if no responses.
+        category:
+          type: string
+          enum:
+          - Excellent
+          - Good
+          - Fair
+          - Poor
+          - Very Poor
+          - No responses
+          - ''
+          description: 'Satisfaction category: Excellent (4.5-5.0), Good (3.5-4.4), Fair (2.5-3.4), Poor
+            (1.5-2.4), Very Poor (1.0-1.4), No responses.'
+        answeredCount:
+          type: integer
+          format: int32
+          description: Number of Likert questions answered out of 19 total.
+        domainScores:
+          type: array
+          description: JSONB array of per-domain score objects. Each object has domain, mean, count, and
+            questions array.
+        scoredAt:
+          type: string
+          format: date-time
+          description: Timestamp when the ESS scoring engine produced this result.
     StaffProfessionalism:
       type: object
       properties:
@@ -3746,6 +4536,62 @@ components:
       - encounterSatisfactionId
       description: '1:1 with encounter_satisfaction. Staff & Professionalism domain: 3 Likert-scale satisfaction
         questions.'
+    StaffProfessionalismCreate:
+      type: object
+      description: Writable fields to create or replace a StaffProfessionalism (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        encounterSatisfactionId:
+          type: string
+          format: uuid
+          description: FK to encounter_satisfaction (UNIQUE = 1:1 relationship).
+        receptionCourtesy:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Satisfaction with reception staff courtesy (1-5 Likert). NULL if unanswered.
+        nursingCourtesy:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Satisfaction with nursing staff courtesy (1-5 Likert). NULL if unanswered.
+        respectShown:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Satisfaction with respect shown during visit (1-5 Likert). NULL if unanswered.
+      required:
+      - encounterSatisfactionId
+    StaffProfessionalismPatch:
+      type: object
+      description: Partial merge-patch fields for a StaffProfessionalism (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        encounterSatisfactionId:
+          type: string
+          format: uuid
+          description: FK to encounter_satisfaction (UNIQUE = 1:1 relationship).
+        receptionCourtesy:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Satisfaction with reception staff courtesy (1-5 Likert). NULL if unanswered.
+        nursingCourtesy:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Satisfaction with nursing staff courtesy (1-5 Likert). NULL if unanswered.
+        respectShown:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Satisfaction with respect shown during visit (1-5 Likert). NULL if unanswered.
     VisitInformation:
       type: object
       properties:
@@ -3810,3 +4656,98 @@ components:
       - reasonForVisit
       - firstVisit
       description: 1:1 with encounter_satisfaction. Details about the healthcare visit being rated.
+    VisitInformationCreate:
+      type: object
+      description: Writable fields to create or replace a VisitInformation (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        encounterSatisfactionId:
+          type: string
+          format: uuid
+          description: FK to encounter_satisfaction (UNIQUE = 1:1 relationship).
+        visitDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of the healthcare visit. NULL if not recorded.
+        department:
+          type: string
+          description: Department or clinic name.
+        providerName:
+          type: string
+          description: Name of the healthcare provider.
+        visitType:
+          type: string
+          enum:
+          - routine-checkup
+          - follow-up
+          - urgent-care
+          - specialist-referral
+          - procedure
+          - other
+          - ''
+          description: 'Type of visit: routine-checkup, follow-up, urgent-care, specialist-referral, procedure,
+            other, or empty string.'
+        reasonForVisit:
+          type: string
+          description: Free-text description of the reason for the visit.
+        firstVisit:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether this was the patients first visit to this provider: yes, no, or empty
+            string.'
+      required:
+      - encounterSatisfactionId
+      - department
+      - providerName
+      - visitType
+      - reasonForVisit
+      - firstVisit
+    VisitInformationPatch:
+      type: object
+      description: Partial merge-patch fields for a VisitInformation (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        encounterSatisfactionId:
+          type: string
+          format: uuid
+          description: FK to encounter_satisfaction (UNIQUE = 1:1 relationship).
+        visitDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of the healthcare visit. NULL if not recorded.
+        department:
+          type: string
+          description: Department or clinic name.
+        providerName:
+          type: string
+          description: Name of the healthcare provider.
+        visitType:
+          type: string
+          enum:
+          - routine-checkup
+          - follow-up
+          - urgent-care
+          - specialist-referral
+          - procedure
+          - other
+          - ''
+          description: 'Type of visit: routine-checkup, follow-up, urgent-care, specialist-referral, procedure,
+            other, or empty string.'
+        reasonForVisit:
+          type: string
+          description: Free-text description of the reason for the visit.
+        firstVisit:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether this was the patients first visit to this provider: yes, no, or empty
+            string.'

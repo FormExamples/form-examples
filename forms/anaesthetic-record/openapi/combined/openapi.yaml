@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AnaestheticRecordDrugAdministration'
+              $ref: '#/components/schemas/AnaestheticRecordDrugAdministrationCreate'
       responses:
         '200':
           description: The newly created AnaestheticRecordDrugAdministration
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AnaestheticRecordDrugAdministration'
+              $ref: '#/components/schemas/AnaestheticRecordDrugAdministrationPatch'
       responses:
         '200':
           description: The updated AnaestheticRecordDrugAdministration
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AnaestheticRecordDrugAdministration'
+              $ref: '#/components/schemas/AnaestheticRecordDrugAdministrationCreate'
       responses:
         '200':
           description: The updated AnaestheticRecordDrugAdministration
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AnaestheticRecordGradeFlag'
+              $ref: '#/components/schemas/AnaestheticRecordGradeFlagCreate'
       responses:
         '200':
           description: The newly created AnaestheticRecordGradeFlag
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AnaestheticRecordGradeFlag'
+              $ref: '#/components/schemas/AnaestheticRecordGradeFlagPatch'
       responses:
         '200':
           description: The updated AnaestheticRecordGradeFlag
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AnaestheticRecordGradeFlag'
+              $ref: '#/components/schemas/AnaestheticRecordGradeFlagCreate'
       responses:
         '200':
           description: The updated AnaestheticRecordGradeFlag
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AnaestheticRecordGradeRule'
+              $ref: '#/components/schemas/AnaestheticRecordGradeRuleCreate'
       responses:
         '200':
           description: The newly created AnaestheticRecordGradeRule
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AnaestheticRecordGradeRule'
+              $ref: '#/components/schemas/AnaestheticRecordGradeRulePatch'
       responses:
         '200':
           description: The updated AnaestheticRecordGradeRule
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AnaestheticRecordGradeRule'
+              $ref: '#/components/schemas/AnaestheticRecordGradeRuleCreate'
       responses:
         '200':
           description: The updated AnaestheticRecordGradeRule
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AnaestheticRecordGrade'
+              $ref: '#/components/schemas/AnaestheticRecordGradeCreate'
       responses:
         '200':
           description: The newly created AnaestheticRecordGrade
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AnaestheticRecordGrade'
+              $ref: '#/components/schemas/AnaestheticRecordGradePatch'
       responses:
         '200':
           description: The updated AnaestheticRecordGrade
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AnaestheticRecordGrade'
+              $ref: '#/components/schemas/AnaestheticRecordGradeCreate'
       responses:
         '200':
           description: The updated AnaestheticRecordGrade
@@ -1113,7 +1113,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AnaestheticRecordIntraOperativeEvent'
+              $ref: '#/components/schemas/AnaestheticRecordIntraOperativeEventCreate'
       responses:
         '200':
           description: The newly created AnaestheticRecordIntraOperativeEvent
@@ -1197,7 +1197,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AnaestheticRecordIntraOperativeEvent'
+              $ref: '#/components/schemas/AnaestheticRecordIntraOperativeEventPatch'
       responses:
         '200':
           description: The updated AnaestheticRecordIntraOperativeEvent
@@ -1244,7 +1244,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AnaestheticRecordIntraOperativeEvent'
+              $ref: '#/components/schemas/AnaestheticRecordIntraOperativeEventCreate'
       responses:
         '200':
           description: The updated AnaestheticRecordIntraOperativeEvent
@@ -1371,7 +1371,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AnaestheticRecordTimedObservation'
+              $ref: '#/components/schemas/AnaestheticRecordTimedObservationCreate'
       responses:
         '200':
           description: The newly created AnaestheticRecordTimedObservation
@@ -1455,7 +1455,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AnaestheticRecordTimedObservation'
+              $ref: '#/components/schemas/AnaestheticRecordTimedObservationPatch'
       responses:
         '200':
           description: The updated AnaestheticRecordTimedObservation
@@ -1502,7 +1502,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AnaestheticRecordTimedObservation'
+              $ref: '#/components/schemas/AnaestheticRecordTimedObservationCreate'
       responses:
         '200':
           description: The updated AnaestheticRecordTimedObservation
@@ -1629,7 +1629,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AnaestheticRecord'
+              $ref: '#/components/schemas/AnaestheticRecordCreate'
       responses:
         '200':
           description: The newly created AnaestheticRecord
@@ -1713,7 +1713,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AnaestheticRecord'
+              $ref: '#/components/schemas/AnaestheticRecordPatch'
       responses:
         '200':
           description: The updated AnaestheticRecord
@@ -1760,7 +1760,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AnaestheticRecord'
+              $ref: '#/components/schemas/AnaestheticRecordCreate'
       responses:
         '200':
           description: The updated AnaestheticRecord
@@ -1887,7 +1887,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -1971,7 +1971,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -2018,7 +2018,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -2158,7 +2158,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -2242,7 +2242,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -2289,7 +2289,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -2729,6 +2729,367 @@ components:
       description: 'Contemporaneous intra-operative anaesthesia chart: case identification, pre-induction
         checks, ASA and airway assessment, airway management, monitoring, technique, fluids, regional
         technique, recovery handover, and sign-off.'
+    AnaestheticRecordCreate:
+      type: object
+      description: Writable fields to create or replace a AnaestheticRecord (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient who received the anaesthetic.
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the responsible anaesthetist (primary author of the record).
+        theatre:
+          type: string
+          maxLength: 100
+          description: Theatre or location where the anaesthetic was delivered.
+        operationDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of the anaesthetic.
+        anaesthetistName:
+          type: string
+          maxLength: 255
+          description: Name of the responsible anaesthetist as recorded on the chart.
+        assistantName:
+          type: string
+          maxLength: 255
+          description: Name of the ODP or anaesthetic assistant.
+        surgeonName:
+          type: string
+          maxLength: 255
+          description: Name of the operating surgeon.
+        plannedProcedure:
+          type: string
+          description: Planned operation or procedure.
+        urgency:
+          type: string
+          enum:
+          - elective
+          - urgent
+          - emergency
+          - immediate
+          - ''
+          description: 'Case urgency: elective, urgent, emergency, or immediate.'
+        machineChecked:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether the anaesthetic machine check was performed: yes or no.'
+        whoSignIn:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether the WHO Sign In was performed: yes or no.'
+        whoTimeOut:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether the WHO Time Out was performed: yes or no.'
+        consentConfirmed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether consent was confirmed: yes or no.'
+        fastingConfirmed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether fasting status was confirmed: yes or no.'
+        ivAccess:
+          type: string
+          description: Intravenous access sites established.
+        allergyBandChecked:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether the allergy band was checked: yes or no.'
+        documentedAllergies:
+          type: string
+          description: Documented allergies used for the drug allergy-conflict safety check.
+        asaStatus:
+          type: string
+          enum:
+          - I
+          - II
+          - III
+          - IV
+          - V
+          - VI
+          - ''
+          description: 'ASA Physical Status classification: I, II, III, IV, V, or VI.'
+        asaEmergencyModifier:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether the ASA E (emergency) modifier applies: yes or no.'
+        mallampatiClass:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Modified Mallampati class (1-4).
+        mouthOpeningCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Inter-incisor gap (mouth opening) in centimetres.
+        thyromentalDistanceCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Thyromental distance in centimetres.
+        dentition:
+          type: string
+          description: Dentition notes, including loose or capped teeth.
+        anticipatedDifficultAirway:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether a difficult airway was anticipated: yes or no.'
+        priorDifficultIntubation:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether there is a history of prior difficult intubation: yes or no.'
+        airwayTechnique:
+          type: string
+          enum:
+          - facemask
+          - supraglottic
+          - tracheal-tube
+          - tracheostomy
+          - awake-foi
+          - ''
+          description: 'Airway technique used: facemask, supraglottic, tracheal-tube, tracheostomy, or
+            awake-foi.'
+        deviceSize:
+          type: string
+          maxLength: 60
+          description: Airway device or tube size.
+        tubeDepthCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Tracheal tube depth at the teeth in centimetres.
+        cuffed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether the airway device was cuffed: yes or no.'
+        cormackLehaneGrade:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Cormack-Lehane grade of the laryngoscopic view (1-4).
+        intubationAttempts:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of intubation attempts.
+        capnographyConfirmed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether airway placement was confirmed by capnography: yes or no.'
+        monitoringModalities:
+          type: string
+          description: Monitoring modalities in use as a space-separated token list (e.g. ecg nibp spo2
+            capnography temperature neuromuscular depth-of-anaesthesia arterial-line cvp urine-output).
+        anaestheticTechnique:
+          type: string
+          enum:
+          - general
+          - regional
+          - sedation
+          - mac
+          - combined
+          - ''
+          description: 'Primary anaesthetic technique: general, regional, sedation, mac, or combined.'
+        crystalloidMl:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Crystalloid volume administered in millilitres.
+        colloidMl:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Colloid volume administered in millilitres.
+        bloodProductsMl:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Blood products volume administered in millilitres.
+        estimatedBloodLossMl:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Estimated blood loss in millilitres.
+        urineOutputMl:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Urine output in millilitres.
+        cellSalvageMl:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Cell-salvaged blood returned to the patient in millilitres.
+        regionalTechnique:
+          type: string
+          enum:
+          - none
+          - spinal
+          - epidural
+          - cse
+          - peripheral-block
+          - ''
+          description: 'Regional / neuraxial technique: none, spinal, epidural, cse, or peripheral-block.'
+        regionalLevel:
+          type: string
+          maxLength: 100
+          description: Interspace or anatomical target of the regional technique.
+        regionalDrug:
+          type: string
+          maxLength: 255
+          description: Local anaesthetic agent used for the regional technique.
+        regionalDoseMg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Regional local anaesthetic dose in milligrams.
+        blockHeight:
+          type: string
+          maxLength: 100
+          description: Achieved block height or clinical effect.
+        regionalComplications:
+          type: string
+          description: Complications of the regional technique.
+        recoveryDestination:
+          type: string
+          enum:
+          - recovery
+          - hdu
+          - icu
+          - ward
+          - ''
+          description: 'Post-anaesthetic destination: recovery, hdu, icu, or ward.'
+        handoverAirwayStatus:
+          type: string
+          description: Airway status at handover to the recovery team.
+        analgesiaPlan:
+          type: string
+          description: Post-operative analgesia plan.
+        antiemeticPlan:
+          type: string
+          description: Post-operative antiemetic plan.
+        oxygenPlan:
+          type: string
+          description: Post-operative oxygen therapy plan.
+        outstandingTasks:
+          type: string
+          description: Outstanding tasks handed over to the recovery team.
+        handoverAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of handover to the recovery team.
+        receivingPractitioner:
+          type: string
+          maxLength: 255
+          description: Name of the practitioner receiving the patient at handover.
+        anaesthetistSignature:
+          type: string
+          description: Electronic signature of the anaesthetist at sign-off.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp when the record was signed.
+      required:
+      - patientId
+      - theatre
+      - anaesthetistName
+      - assistantName
+      - surgeonName
+      - plannedProcedure
+      - urgency
+      - machineChecked
+      - whoSignIn
+      - whoTimeOut
+      - consentConfirmed
+      - fastingConfirmed
+      - ivAccess
+      - allergyBandChecked
+      - documentedAllergies
+      - asaStatus
+      - asaEmergencyModifier
+      - dentition
+      - anticipatedDifficultAirway
+      - priorDifficultIntubation
+      - airwayTechnique
+      - deviceSize
+      - cuffed
+      - capnographyConfirmed
+      - monitoringModalities
+      - anaestheticTechnique
+      - regionalTechnique
+      - regionalLevel
+      - regionalDrug
+      - blockHeight
+      - regionalComplications
+      - recoveryDestination
+      - handoverAirwayStatus
+      - analgesiaPlan
+      - antiemeticPlan
+      - oxygenPlan
+      - outstandingTasks
+      - receivingPractitioner
+      - anaesthetistSignature
     AnaestheticRecordDrugAdministration:
       type: object
       properties:
@@ -2818,6 +3179,150 @@ components:
       - category
       description: 'Drug administrations recorded during the anaesthetic: drug, dose, unit, route, category,
         and time.'
+    AnaestheticRecordDrugAdministrationCreate:
+      type: object
+      description: Writable fields to create or replace a AnaestheticRecordDrugAdministration (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        anaestheticRecordId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent anaesthetic record.
+        drugName:
+          type: string
+          maxLength: 255
+          description: Name of the administered drug.
+        dose:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Dose administered, in the accompanying dose unit.
+        doseUnit:
+          type: string
+          enum:
+          - mg
+          - mcg
+          - g
+          - ml
+          - units
+          - mmol
+          - puff
+          - other
+          - ''
+          description: 'Dose unit: mg, mcg, g, ml, units, mmol, puff, or other.'
+        route:
+          type: string
+          enum:
+          - iv
+          - im
+          - subcutaneous
+          - inhalational
+          - oral
+          - topical
+          - neuraxial
+          - infusion
+          - other
+          - ''
+          description: 'Route of administration: iv, im, subcutaneous, inhalational, oral, topical, neuraxial,
+            infusion, or other.'
+        category:
+          type: string
+          enum:
+          - induction
+          - neuromuscular-blocker
+          - maintenance
+          - reversal
+          - analgesia
+          - antiemetic
+          - antibiotic
+          - vasoactive
+          - local-anaesthetic
+          - other
+          - ''
+          description: 'Therapeutic category: induction, neuromuscular-blocker, maintenance, reversal,
+            analgesia, antiemetic, antibiotic, vasoactive, local-anaesthetic, or other.'
+        administeredAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp when the drug was administered.
+      required:
+      - anaestheticRecordId
+      - drugName
+      - doseUnit
+      - route
+      - category
+    AnaestheticRecordDrugAdministrationPatch:
+      type: object
+      description: Partial merge-patch fields for a AnaestheticRecordDrugAdministration (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        anaestheticRecordId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent anaesthetic record.
+        drugName:
+          type: string
+          maxLength: 255
+          description: Name of the administered drug.
+        dose:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Dose administered, in the accompanying dose unit.
+        doseUnit:
+          type: string
+          enum:
+          - mg
+          - mcg
+          - g
+          - ml
+          - units
+          - mmol
+          - puff
+          - other
+          - ''
+          description: 'Dose unit: mg, mcg, g, ml, units, mmol, puff, or other.'
+        route:
+          type: string
+          enum:
+          - iv
+          - im
+          - subcutaneous
+          - inhalational
+          - oral
+          - topical
+          - neuraxial
+          - infusion
+          - other
+          - ''
+          description: 'Route of administration: iv, im, subcutaneous, inhalational, oral, topical, neuraxial,
+            infusion, or other.'
+        category:
+          type: string
+          enum:
+          - induction
+          - neuromuscular-blocker
+          - maintenance
+          - reversal
+          - analgesia
+          - antiemetic
+          - antibiotic
+          - vasoactive
+          - local-anaesthetic
+          - other
+          - ''
+          description: 'Therapeutic category: induction, neuromuscular-blocker, maintenance, reversal,
+            analgesia, antiemetic, antibiotic, vasoactive, local-anaesthetic, or other.'
+        administeredAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp when the drug was administered.
     AnaestheticRecordGrade:
       type: object
       properties:
@@ -2862,6 +3367,36 @@ components:
       - gradedAt
       description: 'Computed completeness grading result for an anaesthetic record: overall status and
         completeness percent.'
+    AnaestheticRecordGradeCreate:
+      type: object
+      description: Writable fields to create or replace a AnaestheticRecordGrade (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        anaestheticRecordId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent anaesthetic record (unique, 1:1).
+        status:
+          type: string
+          enum:
+          - complete
+          - partial
+          - incomplete
+          - ''
+          description: 'Overall completeness status: complete, partial, or incomplete.'
+        completenessPercent:
+          type: integer
+          format: int32
+          description: Proportion (0-100) of mandatory-item rules satisfied.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+      required:
+      - anaestheticRecordId
+      - status
+      - completenessPercent
+      - gradedAt
     AnaestheticRecordGradeFlag:
       type: object
       properties:
@@ -2926,6 +3461,124 @@ components:
       - suggestedAction
       description: Safety flags raised independently of the completeness status, with priority and a suggested
         action for the anaesthetic team.
+    AnaestheticRecordGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a AnaestheticRecordGradeFlag (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        anaestheticRecordGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-WHO-CHECKLIST-NOT-DONE-001).
+        category:
+          type: string
+          enum:
+          - who-checklist-not-done
+          - allergy-conflict
+          - difficult-airway
+          - drug-anaphylaxis
+          - unlogged-consent
+          - physiological-derangement
+          - incomplete
+          - other
+          - ''
+          description: 'Flag category: who-checklist-not-done, allergy-conflict, difficult-airway, drug-anaphylaxis,
+            unlogged-consent, physiological-derangement, incomplete, or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested anaesthetic action (e.g. "complete the WHO Time Out before proceeding").
+      required:
+      - anaestheticRecordGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    AnaestheticRecordGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a AnaestheticRecordGradeFlag (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        anaestheticRecordGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-WHO-CHECKLIST-NOT-DONE-001).
+        category:
+          type: string
+          enum:
+          - who-checklist-not-done
+          - allergy-conflict
+          - difficult-airway
+          - drug-anaphylaxis
+          - unlogged-consent
+          - physiological-derangement
+          - incomplete
+          - other
+          - ''
+          description: 'Flag category: who-checklist-not-done, allergy-conflict, difficult-airway, drug-anaphylaxis,
+            unlogged-consent, physiological-derangement, incomplete, or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested anaesthetic action (e.g. "complete the WHO Time Out before proceeding").
+    AnaestheticRecordGradePatch:
+      type: object
+      description: Partial merge-patch fields for a AnaestheticRecordGrade (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        anaestheticRecordId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent anaesthetic record (unique, 1:1).
+        status:
+          type: string
+          enum:
+          - complete
+          - partial
+          - incomplete
+          - ''
+          description: 'Overall completeness status: complete, partial, or incomplete.'
+        completenessPercent:
+          type: integer
+          format: int32
+          description: Proportion (0-100) of mandatory-item rules satisfied.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
     AnaestheticRecordGradeRule:
       type: object
       properties:
@@ -2979,6 +3632,77 @@ components:
       - description
       description: 'Audit trail of every mandatory-item rule evaluated during grading: criticality, satisfied
         state, and description.'
+    AnaestheticRecordGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a AnaestheticRecordGradeRule (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        anaestheticRecordGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-ASA-STATUS-01).
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. identification, airway, monitoring, sign-off).
+        criticality:
+          type: string
+          enum:
+          - critical
+          - noncritical
+          - ''
+          description: 'Rule criticality: critical (missing implies incomplete) or noncritical (missing
+            implies partial).'
+        satisfied:
+          type: boolean
+          description: Whether the mandatory item was present and valid.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable label describing the mandatory item.
+      required:
+      - anaestheticRecordGradeId
+      - ruleId
+      - category
+      - criticality
+      - satisfied
+      - description
+    AnaestheticRecordGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a AnaestheticRecordGradeRule (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        anaestheticRecordGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-ASA-STATUS-01).
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. identification, airway, monitoring, sign-off).
+        criticality:
+          type: string
+          enum:
+          - critical
+          - noncritical
+          - ''
+          description: 'Rule criticality: critical (missing implies incomplete) or noncritical (missing
+            implies partial).'
+        satisfied:
+          type: boolean
+          description: Whether the mandatory item was present and valid.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable label describing the mandatory item.
     AnaestheticRecordIntraOperativeEvent:
       type: object
       properties:
@@ -3029,6 +3753,397 @@ components:
       - eventType
       - management
       description: 'Intra-operative events recorded during the anaesthetic: event type, time, and management.'
+    AnaestheticRecordIntraOperativeEventCreate:
+      type: object
+      description: Writable fields to create or replace a AnaestheticRecordIntraOperativeEvent (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        anaestheticRecordId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent anaesthetic record.
+        eventType:
+          type: string
+          enum:
+          - desaturation
+          - hypotension
+          - arrhythmia
+          - laryngospasm
+          - bronchospasm
+          - anaphylaxis
+          - difficult-airway
+          - awareness
+          - other
+          - ''
+          description: 'Event type: desaturation, hypotension, arrhythmia, laryngospasm, bronchospasm,
+            anaphylaxis, difficult-airway, awareness, or other.'
+        occurredAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp when the event occurred.
+        management:
+          type: string
+          description: How the event was managed.
+      required:
+      - anaestheticRecordId
+      - eventType
+      - management
+    AnaestheticRecordIntraOperativeEventPatch:
+      type: object
+      description: Partial merge-patch fields for a AnaestheticRecordIntraOperativeEvent (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        anaestheticRecordId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent anaesthetic record.
+        eventType:
+          type: string
+          enum:
+          - desaturation
+          - hypotension
+          - arrhythmia
+          - laryngospasm
+          - bronchospasm
+          - anaphylaxis
+          - difficult-airway
+          - awareness
+          - other
+          - ''
+          description: 'Event type: desaturation, hypotension, arrhythmia, laryngospasm, bronchospasm,
+            anaphylaxis, difficult-airway, awareness, or other.'
+        occurredAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp when the event occurred.
+        management:
+          type: string
+          description: How the event was managed.
+    AnaestheticRecordPatch:
+      type: object
+      description: Partial merge-patch fields for a AnaestheticRecord (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient who received the anaesthetic.
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the responsible anaesthetist (primary author of the record).
+        theatre:
+          type: string
+          maxLength: 100
+          description: Theatre or location where the anaesthetic was delivered.
+        operationDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of the anaesthetic.
+        anaesthetistName:
+          type: string
+          maxLength: 255
+          description: Name of the responsible anaesthetist as recorded on the chart.
+        assistantName:
+          type: string
+          maxLength: 255
+          description: Name of the ODP or anaesthetic assistant.
+        surgeonName:
+          type: string
+          maxLength: 255
+          description: Name of the operating surgeon.
+        plannedProcedure:
+          type: string
+          description: Planned operation or procedure.
+        urgency:
+          type: string
+          enum:
+          - elective
+          - urgent
+          - emergency
+          - immediate
+          - ''
+          description: 'Case urgency: elective, urgent, emergency, or immediate.'
+        machineChecked:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether the anaesthetic machine check was performed: yes or no.'
+        whoSignIn:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether the WHO Sign In was performed: yes or no.'
+        whoTimeOut:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether the WHO Time Out was performed: yes or no.'
+        consentConfirmed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether consent was confirmed: yes or no.'
+        fastingConfirmed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether fasting status was confirmed: yes or no.'
+        ivAccess:
+          type: string
+          description: Intravenous access sites established.
+        allergyBandChecked:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether the allergy band was checked: yes or no.'
+        documentedAllergies:
+          type: string
+          description: Documented allergies used for the drug allergy-conflict safety check.
+        asaStatus:
+          type: string
+          enum:
+          - I
+          - II
+          - III
+          - IV
+          - V
+          - VI
+          - ''
+          description: 'ASA Physical Status classification: I, II, III, IV, V, or VI.'
+        asaEmergencyModifier:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether the ASA E (emergency) modifier applies: yes or no.'
+        mallampatiClass:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Modified Mallampati class (1-4).
+        mouthOpeningCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Inter-incisor gap (mouth opening) in centimetres.
+        thyromentalDistanceCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Thyromental distance in centimetres.
+        dentition:
+          type: string
+          description: Dentition notes, including loose or capped teeth.
+        anticipatedDifficultAirway:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether a difficult airway was anticipated: yes or no.'
+        priorDifficultIntubation:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether there is a history of prior difficult intubation: yes or no.'
+        airwayTechnique:
+          type: string
+          enum:
+          - facemask
+          - supraglottic
+          - tracheal-tube
+          - tracheostomy
+          - awake-foi
+          - ''
+          description: 'Airway technique used: facemask, supraglottic, tracheal-tube, tracheostomy, or
+            awake-foi.'
+        deviceSize:
+          type: string
+          maxLength: 60
+          description: Airway device or tube size.
+        tubeDepthCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Tracheal tube depth at the teeth in centimetres.
+        cuffed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether the airway device was cuffed: yes or no.'
+        cormackLehaneGrade:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Cormack-Lehane grade of the laryngoscopic view (1-4).
+        intubationAttempts:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of intubation attempts.
+        capnographyConfirmed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Whether airway placement was confirmed by capnography: yes or no.'
+        monitoringModalities:
+          type: string
+          description: Monitoring modalities in use as a space-separated token list (e.g. ecg nibp spo2
+            capnography temperature neuromuscular depth-of-anaesthesia arterial-line cvp urine-output).
+        anaestheticTechnique:
+          type: string
+          enum:
+          - general
+          - regional
+          - sedation
+          - mac
+          - combined
+          - ''
+          description: 'Primary anaesthetic technique: general, regional, sedation, mac, or combined.'
+        crystalloidMl:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Crystalloid volume administered in millilitres.
+        colloidMl:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Colloid volume administered in millilitres.
+        bloodProductsMl:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Blood products volume administered in millilitres.
+        estimatedBloodLossMl:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Estimated blood loss in millilitres.
+        urineOutputMl:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Urine output in millilitres.
+        cellSalvageMl:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Cell-salvaged blood returned to the patient in millilitres.
+        regionalTechnique:
+          type: string
+          enum:
+          - none
+          - spinal
+          - epidural
+          - cse
+          - peripheral-block
+          - ''
+          description: 'Regional / neuraxial technique: none, spinal, epidural, cse, or peripheral-block.'
+        regionalLevel:
+          type: string
+          maxLength: 100
+          description: Interspace or anatomical target of the regional technique.
+        regionalDrug:
+          type: string
+          maxLength: 255
+          description: Local anaesthetic agent used for the regional technique.
+        regionalDoseMg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Regional local anaesthetic dose in milligrams.
+        blockHeight:
+          type: string
+          maxLength: 100
+          description: Achieved block height or clinical effect.
+        regionalComplications:
+          type: string
+          description: Complications of the regional technique.
+        recoveryDestination:
+          type: string
+          enum:
+          - recovery
+          - hdu
+          - icu
+          - ward
+          - ''
+          description: 'Post-anaesthetic destination: recovery, hdu, icu, or ward.'
+        handoverAirwayStatus:
+          type: string
+          description: Airway status at handover to the recovery team.
+        analgesiaPlan:
+          type: string
+          description: Post-operative analgesia plan.
+        antiemeticPlan:
+          type: string
+          description: Post-operative antiemetic plan.
+        oxygenPlan:
+          type: string
+          description: Post-operative oxygen therapy plan.
+        outstandingTasks:
+          type: string
+          description: Outstanding tasks handed over to the recovery team.
+        handoverAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of handover to the recovery team.
+        receivingPractitioner:
+          type: string
+          maxLength: 255
+          description: Name of the practitioner receiving the patient at handover.
+        anaesthetistSignature:
+          type: string
+          description: Electronic signature of the anaesthetist at sign-off.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp when the record was signed.
     AnaestheticRecordTimedObservation:
       type: object
       properties:
@@ -3108,6 +4223,134 @@ components:
       - anaestheticRecordId
       description: 'Timed physiological observations charted during the anaesthetic: time plus monitored
         values.'
+    AnaestheticRecordTimedObservationCreate:
+      type: object
+      description: Writable fields to create or replace a AnaestheticRecordTimedObservation (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        anaestheticRecordId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent anaesthetic record.
+        observedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of the timed observation.
+        systolicBloodPressure:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Systolic blood pressure in mmHg.
+        diastolicBloodPressure:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Diastolic blood pressure in mmHg.
+        heartRate:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Heart rate in beats per minute.
+        spo2:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Peripheral oxygen saturation (SpO2) as a percentage.
+        endTidalCo2:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: End-tidal carbon dioxide in kPa.
+        temperature:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Core temperature in degrees Celsius.
+        agentPercent:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Inspired or expired volatile agent concentration as a percentage.
+        freshGasFlowL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Fresh gas flow in litres per minute.
+      required:
+      - anaestheticRecordId
+    AnaestheticRecordTimedObservationPatch:
+      type: object
+      description: Partial merge-patch fields for a AnaestheticRecordTimedObservation (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        anaestheticRecordId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent anaesthetic record.
+        observedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of the timed observation.
+        systolicBloodPressure:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Systolic blood pressure in mmHg.
+        diastolicBloodPressure:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Diastolic blood pressure in mmHg.
+        heartRate:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Heart rate in beats per minute.
+        spo2:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Peripheral oxygen saturation (SpO2) as a percentage.
+        endTidalCo2:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: End-tidal carbon dioxide in kPa.
+        temperature:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Core temperature in degrees Celsius.
+        agentPercent:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Inspired or expired volatile agent concentration as a percentage.
+        freshGasFlowL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Fresh gas flow in litres per minute.
     Clinician:
       type: object
       properties:
@@ -3190,6 +4433,139 @@ components:
       - registrationBody
       - registrationNumber
       description: Clinician identifying information for members of the anaesthetic team.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Clinician full name as recorded in the rota.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - consultant-anaesthetist
+          - anaesthetic-registrar
+          - anaesthetic-sho
+          - anaesthesia-associate
+          - odp
+          - anaesthetic-nurse
+          - recovery-practitioner
+          - operating-surgeon
+          - medical-student
+          - other
+          - ''
+          description: 'Primary clinical role: consultant-anaesthetist, anaesthetic-registrar, anaesthetic-sho,
+            anaesthesia-associate, odp, anaesthetic-nurse, recovery-practitioner, operating-surgeon, medical-student,
+            or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Clinician full name as recorded in the rota.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - consultant-anaesthetist
+          - anaesthetic-registrar
+          - anaesthetic-sho
+          - anaesthesia-associate
+          - odp
+          - anaesthetic-nurse
+          - recovery-practitioner
+          - operating-surgeon
+          - medical-student
+          - other
+          - ''
+          description: 'Primary clinical role: consultant-anaesthetist, anaesthetic-registrar, anaesthetic-sho,
+            anaesthesia-associate, odp, anaesthetic-nurse, recovery-practitioner, operating-surgeon, medical-student,
+            or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
     Patient:
       type: object
       properties:
@@ -3289,6 +4665,173 @@ components:
       - sex
       - allergiesSummary
       description: Patient demographic information used by the anaesthetic record.
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name as recorded on the wristband.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies as recorded at WHO Sign-In.
+      required:
+      - name
+      - birthDate
+      - sex
+      - allergiesSummary
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name as recorded on the wristband.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies as recorded at WHO Sign-In.
     Problem:
       type: object
       description: RFC 9457 problem details

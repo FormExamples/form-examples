@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AssessmentCurrentMedications'
+              $ref: '#/components/schemas/AssessmentCurrentMedicationsCreate'
       responses:
         '200':
           description: The newly created AssessmentCurrentMedications
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AssessmentCurrentMedications'
+              $ref: '#/components/schemas/AssessmentCurrentMedicationsPatch'
       responses:
         '200':
           description: The updated AssessmentCurrentMedications
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AssessmentCurrentMedications'
+              $ref: '#/components/schemas/AssessmentCurrentMedicationsCreate'
       responses:
         '200':
           description: The updated AssessmentCurrentMedications
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AssessmentMedicationItem'
+              $ref: '#/components/schemas/AssessmentMedicationItemCreate'
       responses:
         '200':
           description: The newly created AssessmentMedicationItem
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AssessmentMedicationItem'
+              $ref: '#/components/schemas/AssessmentMedicationItemPatch'
       responses:
         '200':
           description: The updated AssessmentMedicationItem
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AssessmentMedicationItem'
+              $ref: '#/components/schemas/AssessmentMedicationItemCreate'
       responses:
         '200':
           description: The updated AssessmentMedicationItem
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Assessment'
+              $ref: '#/components/schemas/AssessmentCreate'
       responses:
         '200':
           description: The newly created Assessment
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Assessment'
+              $ref: '#/components/schemas/AssessmentPatch'
       responses:
         '200':
           description: The updated Assessment
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Assessment'
+              $ref: '#/components/schemas/AssessmentCreate'
       responses:
         '200':
           description: The updated Assessment
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -1113,7 +1113,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Grade'
+              $ref: '#/components/schemas/GradeCreate'
       responses:
         '200':
           description: The newly created Grade
@@ -1197,7 +1197,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Grade'
+              $ref: '#/components/schemas/GradePatch'
       responses:
         '200':
           description: The updated Grade
@@ -1244,7 +1244,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Grade'
+              $ref: '#/components/schemas/GradeCreate'
       responses:
         '200':
           description: The updated Grade
@@ -1371,7 +1371,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GradingAdditionalFlag'
+              $ref: '#/components/schemas/GradingAdditionalFlagCreate'
       responses:
         '200':
           description: The newly created GradingAdditionalFlag
@@ -1455,7 +1455,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GradingAdditionalFlag'
+              $ref: '#/components/schemas/GradingAdditionalFlagPatch'
       responses:
         '200':
           description: The updated GradingAdditionalFlag
@@ -1502,7 +1502,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GradingAdditionalFlag'
+              $ref: '#/components/schemas/GradingAdditionalFlagCreate'
       responses:
         '200':
           description: The updated GradingAdditionalFlag
@@ -1629,7 +1629,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GradingFiredRule'
+              $ref: '#/components/schemas/GradingFiredRuleCreate'
       responses:
         '200':
           description: The newly created GradingFiredRule
@@ -1713,7 +1713,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GradingFiredRule'
+              $ref: '#/components/schemas/GradingFiredRulePatch'
       responses:
         '200':
           description: The updated GradingFiredRule
@@ -1760,7 +1760,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GradingFiredRule'
+              $ref: '#/components/schemas/GradingFiredRuleCreate'
       responses:
         '200':
           description: The updated GradingFiredRule
@@ -1900,7 +1900,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -1984,7 +1984,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -2031,7 +2031,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -2129,6 +2129,26 @@ components:
       - status
       description: Pediatric assessment form. Parent entity for all assessment sections covering child
         development screening.
+    AssessmentCreate:
+      type: object
+      description: Writable fields to create or replace a Assessment (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient (child) who owns this assessment.
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - reviewed
+          - urgent
+          description: 'Lifecycle status: draft, submitted, reviewed, or urgent.'
+      required:
+      - patientId
+      - status
     AssessmentCurrentMedications:
       type: object
       properties:
@@ -2202,6 +2222,116 @@ components:
       - adverseDrugReactions
       - additionalNotes
       description: Current medications section header. One-to-one child of assessment.
+    AssessmentCurrentMedicationsCreate:
+      type: object
+      description: Writable fields to create or replace a AssessmentCurrentMedications (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        assessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        takesRegularMedications:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the child takes any regular prescribed medications.
+        takesOverTheCounter:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the child takes any over-the-counter medications.
+        overTheCounterDetails:
+          type: string
+          description: Over the counter details.
+        takesSupplements:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the child takes any vitamin or nutritional supplements.
+        supplementDetails:
+          type: string
+          description: Supplement details.
+        medicationAdherence:
+          type: string
+          enum:
+          - good
+          - fair
+          - poor
+          - ''
+          description: 'Reported medication adherence: good, fair, poor, or empty.'
+        adverseDrugReactions:
+          type: string
+          description: Free-text description of any adverse drug reactions experienced.
+        additionalNotes:
+          type: string
+          description: Additional notes.
+      required:
+      - assessmentId
+      - takesRegularMedications
+      - takesOverTheCounter
+      - overTheCounterDetails
+      - takesSupplements
+      - supplementDetails
+      - medicationAdherence
+      - adverseDrugReactions
+      - additionalNotes
+    AssessmentCurrentMedicationsPatch:
+      type: object
+      description: Partial merge-patch fields for a AssessmentCurrentMedications (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        assessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        takesRegularMedications:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the child takes any regular prescribed medications.
+        takesOverTheCounter:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the child takes any over-the-counter medications.
+        overTheCounterDetails:
+          type: string
+          description: Over the counter details.
+        takesSupplements:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the child takes any vitamin or nutritional supplements.
+        supplementDetails:
+          type: string
+          description: Supplement details.
+        medicationAdherence:
+          type: string
+          enum:
+          - good
+          - fair
+          - poor
+          - ''
+          description: 'Reported medication adherence: good, fair, poor, or empty.'
+        adverseDrugReactions:
+          type: string
+          description: Free-text description of any adverse drug reactions experienced.
+        additionalNotes:
+          type: string
+          description: Additional notes.
     AssessmentMedicationItem:
       type: object
       properties:
@@ -2268,6 +2398,120 @@ components:
       - prescribingClinician
       - sortOrder
       description: Individual medication entry with name, dose, frequency, and route.
+    AssessmentMedicationItemCreate:
+      type: object
+      description: Writable fields to create or replace a AssessmentMedicationItem (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        currentMedicationsId:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment_current_medications table.
+        medicationName:
+          type: string
+          maxLength: 255
+          description: Name of the medication.
+        dose:
+          type: string
+          maxLength: 100
+          description: Dosage amount and unit (e.g. 5mg, 2.5ml).
+        frequency:
+          type: string
+          maxLength: 100
+          description: Dosing frequency (e.g. twice daily, as needed).
+        route:
+          type: string
+          enum:
+          - oral
+          - topical
+          - inhaled
+          - injection
+          - rectal
+          - other
+          - ''
+          description: 'Route of administration: oral, topical, inhaled, injection, rectal, other, or
+            empty.'
+        indication:
+          type: string
+          description: Clinical indication for the medication.
+        prescribingClinician:
+          type: string
+          maxLength: 255
+          description: Prescribing clinician.
+        sortOrder:
+          type: integer
+          format: int32
+          description: Display order of the medication in the list.
+      required:
+      - currentMedicationsId
+      - medicationName
+      - dose
+      - frequency
+      - route
+      - indication
+      - prescribingClinician
+      - sortOrder
+    AssessmentMedicationItemPatch:
+      type: object
+      description: Partial merge-patch fields for a AssessmentMedicationItem (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        currentMedicationsId:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment_current_medications table.
+        medicationName:
+          type: string
+          maxLength: 255
+          description: Name of the medication.
+        dose:
+          type: string
+          maxLength: 100
+          description: Dosage amount and unit (e.g. 5mg, 2.5ml).
+        frequency:
+          type: string
+          maxLength: 100
+          description: Dosing frequency (e.g. twice daily, as needed).
+        route:
+          type: string
+          enum:
+          - oral
+          - topical
+          - inhaled
+          - injection
+          - rectal
+          - other
+          - ''
+          description: 'Route of administration: oral, topical, inhaled, injection, rectal, other, or
+            empty.'
+        indication:
+          type: string
+          description: Clinical indication for the medication.
+        prescribingClinician:
+          type: string
+          maxLength: 255
+          description: Prescribing clinician.
+        sortOrder:
+          type: integer
+          format: int32
+          description: Display order of the medication in the list.
+    AssessmentPatch:
+      type: object
+      description: Partial merge-patch fields for a Assessment (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient (child) who owns this assessment.
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - reviewed
+          - urgent
+          description: 'Lifecycle status: draft, submitted, reviewed, or urgent.'
     Clinician:
       type: object
       properties:
@@ -2351,6 +2595,141 @@ components:
       - registrationBody
       - registrationNumber
       description: Clinician
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - anaesthetist
+          - surgeon
+          - preop-nurse
+          - perioperative-physician
+          - geriatrician
+          - pharmacist
+          - other
+          - ''
+          description: Clinician role.
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: Clinician registration body.
+        registrationNumber:
+          type: string
+          description: Clinician registration number.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - anaesthetist
+          - surgeon
+          - preop-nurse
+          - perioperative-physician
+          - geriatrician
+          - pharmacist
+          - other
+          - ''
+          description: Clinician role.
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: Clinician registration body.
+        registrationNumber:
+          type: string
+          description: Clinician registration number.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
     Grade:
       type: object
       properties:
@@ -2417,6 +2796,104 @@ components:
       - gradedAt
       description: Computed developmental screening result. Outcome based on milestone achievement, growth
         parameters, and environmental risk factors. One-to-one child of assessment.
+    GradeCreate:
+      type: object
+      description: Writable fields to create or replace a Grade (server-managed id, created_at, and updated_at
+        omitted).
+      properties:
+        assessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        overallOutcome:
+          type: string
+          enum:
+          - normal
+          - developmental-concern
+          - developmental-delay
+          - ''
+          description: 'Overall developmental screening outcome: normal, developmental-concern, or developmental-delay.
+            Empty while an answer it needs is missing.'
+        developmentalScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Aggregate developmental milestone score.
+        growthClassification:
+          type: string
+          enum:
+          - normal
+          - underweight
+          - overweight
+          - failure-to-thrive
+          - ''
+          description: 'Growth parameter classification: normal, underweight, overweight, failure-to-thrive,
+            or empty.'
+        environmentalRiskLevel:
+          type: string
+          enum:
+          - low
+          - moderate
+          - high
+          - ''
+          description: 'Environmental risk factor level: low, moderate, high, or empty.'
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the grading was computed.
+      required:
+      - assessmentId
+      - overallOutcome
+      - growthClassification
+      - environmentalRiskLevel
+      - gradedAt
+    GradePatch:
+      type: object
+      description: Partial merge-patch fields for a Grade (omitted fields keep their stored values; explicit
+        null clears nullable fields).
+      properties:
+        assessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        overallOutcome:
+          type: string
+          enum:
+          - normal
+          - developmental-concern
+          - developmental-delay
+          - ''
+          description: 'Overall developmental screening outcome: normal, developmental-concern, or developmental-delay.
+            Empty while an answer it needs is missing.'
+        developmentalScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Aggregate developmental milestone score.
+        growthClassification:
+          type: string
+          enum:
+          - normal
+          - underweight
+          - overweight
+          - failure-to-thrive
+          - ''
+          description: 'Growth parameter classification: normal, underweight, overweight, failure-to-thrive,
+            or empty.'
+        environmentalRiskLevel:
+          type: string
+          enum:
+          - low
+          - moderate
+          - high
+          - ''
+          description: 'Environmental risk factor level: low, moderate, high, or empty.'
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the grading was computed.
     GradingAdditionalFlag:
       type: object
       properties:
@@ -2464,6 +2941,66 @@ components:
       - priority
       description: Additional safety-critical flags detected during pediatric assessment grading (e.g.
         safeguarding concerns, missed immunizations, failure to thrive).
+    GradingAdditionalFlagCreate:
+      type: object
+      description: Writable fields to create or replace a GradingAdditionalFlag (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        gradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grading result.
+        flagId:
+          type: string
+          maxLength: 30
+          description: Identifier of the flag (e.g. FLAG-SAFEGUARD-001, FLAG-IMMUN-001).
+        category:
+          type: string
+          maxLength: 100
+          description: Category of the flag (e.g. Safeguarding, Immunization, Growth, Development).
+        message:
+          type: string
+          description: Human-readable description of the flagged concern.
+        priority:
+          type: string
+          enum:
+          - high
+          - medium
+          - low
+          description: 'Priority level: high, medium, or low.'
+      required:
+      - gradeId
+      - flagId
+      - category
+      - message
+      - priority
+    GradingAdditionalFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a GradingAdditionalFlag (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        gradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grading result.
+        flagId:
+          type: string
+          maxLength: 30
+          description: Identifier of the flag (e.g. FLAG-SAFEGUARD-001, FLAG-IMMUN-001).
+        category:
+          type: string
+          maxLength: 100
+          description: Category of the flag (e.g. Safeguarding, Immunization, Growth, Development).
+        message:
+          type: string
+          description: Human-readable description of the flagged concern.
+        priority:
+          type: string
+          enum:
+          - high
+          - medium
+          - low
+          description: 'Priority level: high, medium, or low.'
     GradingFiredRule:
       type: object
       properties:
@@ -2511,6 +3048,68 @@ components:
       - description
       - outcome
       description: Individual developmental screening rules that evaluated to true during grading.
+    GradingFiredRuleCreate:
+      type: object
+      description: Writable fields to create or replace a GradingFiredRule (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        gradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grading result.
+        ruleId:
+          type: string
+          maxLength: 20
+          description: Identifier of the rule that fired (e.g. DEV-001, GRO-002).
+        category:
+          type: string
+          maxLength: 100
+          description: Category of the rule (e.g. Developmental Milestones, Growth, Immunization).
+        description:
+          type: string
+          description: Human-readable description of the rule condition.
+        outcome:
+          type: string
+          enum:
+          - pass
+          - concern
+          - refer
+          - ''
+          description: 'Outcome contributed by this rule: pass, concern, or refer.'
+      required:
+      - gradeId
+      - ruleId
+      - category
+      - description
+      - outcome
+    GradingFiredRulePatch:
+      type: object
+      description: Partial merge-patch fields for a GradingFiredRule (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        gradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grading result.
+        ruleId:
+          type: string
+          maxLength: 20
+          description: Identifier of the rule that fired (e.g. DEV-001, GRO-002).
+        category:
+          type: string
+          maxLength: 100
+          description: Category of the rule (e.g. Developmental Milestones, Growth, Immunization).
+        description:
+          type: string
+          description: Human-readable description of the rule condition.
+        outcome:
+          type: string
+          enum:
+          - pass
+          - concern
+          - refer
+          - ''
+          description: 'Outcome contributed by this rule: pass, concern, or refer.'
     Patient:
       type: object
       properties:
@@ -2614,6 +3213,182 @@ components:
       - familyName
       - birthDate
       description: Patient
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        givenName:
+          type: string
+          maxLength: 255
+          description: Given name or names. Blank if not recorded, or if the person has only one name.
+        familyName:
+          type: string
+          maxLength: 255
+          description: Family name, or the whole name if the person has only one name.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        waistAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio
+            (WHR).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating waist-height ratio (WHR).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight as kg.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement.
+        waistHeightRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist-height ratio (WHR) measurement.
+        vo2Max:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: VO2 max measurement.
+      required:
+      - givenName
+      - familyName
+      - birthDate
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        givenName:
+          type: string
+          maxLength: 255
+          description: Given name or names. Blank if not recorded, or if the person has only one name.
+        familyName:
+          type: string
+          maxLength: 255
+          description: Family name, or the whole name if the person has only one name.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        waistAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio
+            (WHR).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating waist-height ratio (WHR).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight as kg.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement.
+        waistHeightRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist-height ratio (WHR) measurement.
+        vo2Max:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: VO2 max measurement.
     Problem:
       type: object
       description: RFC 9457 problem details

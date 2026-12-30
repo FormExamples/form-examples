@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ReturnToWorkGradeFlag"
+              $ref: "#/components/schemas/ReturnToWorkGradeFlagCreate"
       responses:
         "200":
           description: The newly created ReturnToWorkGradeFlag
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ReturnToWorkGradeFlag"
+              $ref: "#/components/schemas/ReturnToWorkGradeFlagPatch"
       responses:
         "200":
           description: The updated ReturnToWorkGradeFlag
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ReturnToWorkGradeFlag"
+              $ref: "#/components/schemas/ReturnToWorkGradeFlagCreate"
       responses:
         "200":
           description: The updated ReturnToWorkGradeFlag
@@ -372,3 +372,121 @@ components:
         - flag_evidence
         - flag_recommendation
       description: Additional safety flags raised during Return to Work composite grading. Many-to-one child of return_to_work_grade.
+    ReturnToWorkGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a ReturnToWorkGradeFlag (server-managed id, created_at, and updated_at omitted).
+      properties:
+        return_to_work_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent return_to_work_grade record.
+        flag_code:
+          type: string
+          maxLength: 60
+          description: Stable flag identifier (e.g. RTW-FLAG-SAFETY-001).
+        flag_title:
+          type: string
+          maxLength: 255
+          description: Human-readable flag title for display.
+        flag_category:
+          type: string
+          enum:
+            - dvla-notifiable
+            - riddor-reportable
+            - phased-return-incomplete
+            - risk-assessment-required
+            - long-term-absence
+            - mental-health-no-followup
+            - pregnancy-no-mat-b1
+            - clinician-low-confidence
+            - equality-act-adjustment
+            - Safety-critical role
+            - DVLA
+            - RIDDOR
+            - Mental health
+            - Phased return
+            - Risk assessment
+            - Occupational health
+            - Maternity
+            - Clinician confidence
+            - Completeness
+            - other
+            - ""
+          description: "Flag category: dvla-notifiable, riddor-reportable, phased-return-incomplete, risk-assessment-required, long-term-absence, mental-health-no-followup, pregnancy-no-mat-b1, clinician-low-confidence, equality-act-adjustment, Safety-critical role, DVLA, RIDDOR, Mental health, Phased return, Risk assessment, Occupational health, Maternity, Clinician confidence, Completeness, or other."
+        flag_priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Flag priority: low, medium, or high."
+        flag_evidence:
+          type: string
+          description: Free-text evidence describing which input field(s) triggered the flag.
+        flag_recommendation:
+          type: string
+          description: Free-text recommended action for the occupational-health reviewer.
+      required:
+        - return_to_work_grade_id
+        - flag_code
+        - flag_title
+        - flag_category
+        - flag_priority
+        - flag_evidence
+        - flag_recommendation
+    ReturnToWorkGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a ReturnToWorkGradeFlag (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        return_to_work_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent return_to_work_grade record.
+        flag_code:
+          type: string
+          maxLength: 60
+          description: Stable flag identifier (e.g. RTW-FLAG-SAFETY-001).
+        flag_title:
+          type: string
+          maxLength: 255
+          description: Human-readable flag title for display.
+        flag_category:
+          type: string
+          enum:
+            - dvla-notifiable
+            - riddor-reportable
+            - phased-return-incomplete
+            - risk-assessment-required
+            - long-term-absence
+            - mental-health-no-followup
+            - pregnancy-no-mat-b1
+            - clinician-low-confidence
+            - equality-act-adjustment
+            - Safety-critical role
+            - DVLA
+            - RIDDOR
+            - Mental health
+            - Phased return
+            - Risk assessment
+            - Occupational health
+            - Maternity
+            - Clinician confidence
+            - Completeness
+            - other
+            - ""
+          description: "Flag category: dvla-notifiable, riddor-reportable, phased-return-incomplete, risk-assessment-required, long-term-absence, mental-health-no-followup, pregnancy-no-mat-b1, clinician-low-confidence, equality-act-adjustment, Safety-critical role, DVLA, RIDDOR, Mental health, Phased return, Risk assessment, Occupational health, Maternity, Clinician confidence, Completeness, or other."
+        flag_priority:
+          type: string
+          enum:
+            - low
+            - medium
+            - high
+            - ""
+          description: "Flag priority: low, medium, or high."
+        flag_evidence:
+          type: string
+          description: Free-text evidence describing which input field(s) triggered the flag.
+        flag_recommendation:
+          type: string
+          description: Free-text recommended action for the occupational-health reviewer.

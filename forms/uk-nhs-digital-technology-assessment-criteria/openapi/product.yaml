@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Product"
+              $ref: "#/components/schemas/ProductCreate"
       responses:
         "200":
           description: The newly created Product
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Product"
+              $ref: "#/components/schemas/ProductPatch"
       responses:
         "200":
           description: The updated Product
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Product"
+              $ref: "#/components/schemas/ProductCreate"
       responses:
         "200":
           description: The updated Product
@@ -376,3 +376,127 @@ components:
         - handles_patient_data
         - is_patient_facing
       description: Digital health technology product under assessment.
+    ProductCreate:
+      type: object
+      description: Writable fields to create or replace a Product (server-managed id, created_at, and updated_at omitted).
+      properties:
+        supplier_id:
+          type: string
+          format: uuid
+          description: Foreign key to the supplier table.
+        name:
+          type: string
+          description: Product name.
+        version:
+          type: string
+          description: Product version or release assessed.
+        description:
+          type: string
+          description: Short description of the product.
+        intended_purpose:
+          type: string
+          description: Intended purpose as stated by the supplier.
+        product_type:
+          type: string
+          enum:
+            - app
+            - web-service
+            - software-as-a-service
+            - wearable-integrated
+            - clinical-decision-support
+            - remote-monitoring
+            - other
+            - ""
+          description: Kind of digital health technology.
+        medical_device_class:
+          type: string
+          enum:
+            - not-a-medical-device
+            - class-i
+            - class-iia
+            - class-iib
+            - class-iii
+            - unknown
+            - ""
+          description: UK MDR 2002 medical device classification.
+        handles_patient_data:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the product processes patient-identifiable data.
+        is_patient_facing:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether patients or the public use the product directly.
+      required:
+        - supplier_id
+        - name
+        - version
+        - description
+        - intended_purpose
+        - product_type
+        - medical_device_class
+        - handles_patient_data
+        - is_patient_facing
+    ProductPatch:
+      type: object
+      description: Partial merge-patch fields for a Product (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        supplier_id:
+          type: string
+          format: uuid
+          description: Foreign key to the supplier table.
+        name:
+          type: string
+          description: Product name.
+        version:
+          type: string
+          description: Product version or release assessed.
+        description:
+          type: string
+          description: Short description of the product.
+        intended_purpose:
+          type: string
+          description: Intended purpose as stated by the supplier.
+        product_type:
+          type: string
+          enum:
+            - app
+            - web-service
+            - software-as-a-service
+            - wearable-integrated
+            - clinical-decision-support
+            - remote-monitoring
+            - other
+            - ""
+          description: Kind of digital health technology.
+        medical_device_class:
+          type: string
+          enum:
+            - not-a-medical-device
+            - class-i
+            - class-iia
+            - class-iib
+            - class-iii
+            - unknown
+            - ""
+          description: UK MDR 2002 medical device classification.
+        handles_patient_data:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the product processes patient-identifiable data.
+        is_patient_facing:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether patients or the public use the product directly.

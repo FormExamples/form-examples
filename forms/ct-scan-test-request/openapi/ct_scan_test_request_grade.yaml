@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CtScanTestRequestGrade"
+              $ref: "#/components/schemas/CtScanTestRequestGradeCreate"
       responses:
         "200":
           description: The newly created CtScanTestRequestGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CtScanTestRequestGrade"
+              $ref: "#/components/schemas/CtScanTestRequestGradePatch"
       responses:
         "200":
           description: The updated CtScanTestRequestGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CtScanTestRequestGrade"
+              $ref: "#/components/schemas/CtScanTestRequestGradeCreate"
       responses:
         "200":
           description: The updated CtScanTestRequestGrade
@@ -395,3 +395,164 @@ components:
         - clinician_notes
         - graded_at
       description: "Computed four-axis grading result: appropriateness (ACR 1-9), radiation / contrast safety (RCR / ESUR + IR(ME)R), request completeness, and triage priority."
+    CtScanTestRequestGradeCreate:
+      type: object
+      description: Writable fields to create or replace a CtScanTestRequestGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        ct_scan_test_request_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent request (unique, 1:1).
+        appropriateness_score:
+          type: [integer, 'null']
+          format: int32
+          description: ACR Appropriateness Criteria score (1-9).
+        appropriateness_band:
+          type: string
+          enum:
+            - usually-appropriate
+            - may-be-appropriate
+            - usually-not-appropriate
+            - ""
+          description: "Appropriateness band: usually-appropriate (7-9), may-be-appropriate (4-6), usually-not-appropriate (1-3)."
+        contrast_safety_band:
+          type: string
+          enum:
+            - safe
+            - caution
+            - contraindicated
+            - ""
+          description: "Contrast safety band derived from eGFR, allergy, and previous reaction: safe, caution, contraindicated."
+        estimated_dose_band:
+          type: string
+          enum:
+            - low
+            - moderate
+            - high
+            - ""
+          description: "Estimated radiation dose band for the requested study: low, moderate, high."
+        renal_risk:
+          type: boolean
+          description: Whether the request carries a contrast-induced nephropathy / renal risk (eGFR-driven).
+        completeness_percent:
+          type: [integer, 'null']
+          format: int32
+          description: Request completeness as a percentage of mandatory fields (0-100).
+        triage_tier:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - emergency
+            - ""
+          description: "Assigned triage tier: routine, urgent, emergency."
+        target_timeframe:
+          type: string
+          maxLength: 50
+          description: Target timeframe for the scan implied by the triage tier.
+        recommendation:
+          type: string
+          enum:
+            - accept
+            - query-referrer
+            - redirect
+            - reject
+            - ""
+          description: "Vetting recommendation: accept, query-referrer, redirect, reject."
+        clinician_notes:
+          type: string
+          description: Free-text vetting notes.
+        signed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp of vetting clinician electronic signature.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
+      required:
+        - ct_scan_test_request_id
+        - appropriateness_band
+        - contrast_safety_band
+        - estimated_dose_band
+        - renal_risk
+        - triage_tier
+        - target_timeframe
+        - recommendation
+        - clinician_notes
+        - graded_at
+    CtScanTestRequestGradePatch:
+      type: object
+      description: Partial merge-patch fields for a CtScanTestRequestGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        ct_scan_test_request_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent request (unique, 1:1).
+        appropriateness_score:
+          type: [integer, 'null']
+          format: int32
+          description: ACR Appropriateness Criteria score (1-9).
+        appropriateness_band:
+          type: string
+          enum:
+            - usually-appropriate
+            - may-be-appropriate
+            - usually-not-appropriate
+            - ""
+          description: "Appropriateness band: usually-appropriate (7-9), may-be-appropriate (4-6), usually-not-appropriate (1-3)."
+        contrast_safety_band:
+          type: string
+          enum:
+            - safe
+            - caution
+            - contraindicated
+            - ""
+          description: "Contrast safety band derived from eGFR, allergy, and previous reaction: safe, caution, contraindicated."
+        estimated_dose_band:
+          type: string
+          enum:
+            - low
+            - moderate
+            - high
+            - ""
+          description: "Estimated radiation dose band for the requested study: low, moderate, high."
+        renal_risk:
+          type: boolean
+          description: Whether the request carries a contrast-induced nephropathy / renal risk (eGFR-driven).
+        completeness_percent:
+          type: [integer, 'null']
+          format: int32
+          description: Request completeness as a percentage of mandatory fields (0-100).
+        triage_tier:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - emergency
+            - ""
+          description: "Assigned triage tier: routine, urgent, emergency."
+        target_timeframe:
+          type: string
+          maxLength: 50
+          description: Target timeframe for the scan implied by the triage tier.
+        recommendation:
+          type: string
+          enum:
+            - accept
+            - query-referrer
+            - redirect
+            - reject
+            - ""
+          description: "Vetting recommendation: accept, query-referrer, redirect, reject."
+        clinician_notes:
+          type: string
+          description: Free-text vetting notes.
+        signed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Timestamp of vetting clinician electronic signature.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.

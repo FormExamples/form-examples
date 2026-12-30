@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradeCreate"
       responses:
         "200":
           description: The newly created Grade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradePatch"
       responses:
         "200":
           description: The updated Grade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradeCreate"
       responses:
         "200":
           description: The updated Grade
@@ -337,3 +337,55 @@ components:
         - cognitive_category
         - graded_at
       description: Computed MMSE grading result. Score 24-30 normal, 18-23 mild impairment, 0-17 severe impairment. One-to-one child of assessment.
+    GradeCreate:
+      type: object
+      description: Writable fields to create or replace a Grade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        mmse_total_score:
+          type: [integer, 'null']
+          format: int32
+          description: Total MMSE score, range 0 to 30. Null while an answer it needs is missing.
+        cognitive_category:
+          type: string
+          enum:
+            - normal
+            - mild_impairment
+            - severe_impairment
+            - ""
+          description: "Classification: normal (24-30), mild_impairment (18-23), or severe_impairment (0-17)."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the grading was computed.
+      required:
+        - assessment_id
+        - cognitive_category
+        - graded_at
+    GradePatch:
+      type: object
+      description: Partial merge-patch fields for a Grade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        mmse_total_score:
+          type: [integer, 'null']
+          format: int32
+          description: Total MMSE score, range 0 to 30. Null while an answer it needs is missing.
+        cognitive_category:
+          type: string
+          enum:
+            - normal
+            - mild_impairment
+            - severe_impairment
+            - ""
+          description: "Classification: normal (24-30), mild_impairment (18-23), or severe_impairment (0-17)."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the grading was computed.

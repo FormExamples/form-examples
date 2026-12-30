@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentStrengthTesting"
+              $ref: "#/components/schemas/AssessmentStrengthTestingCreate"
       responses:
         "200":
           description: The newly created AssessmentStrengthTesting
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentStrengthTesting"
+              $ref: "#/components/schemas/AssessmentStrengthTestingPatch"
       responses:
         "200":
           description: The updated AssessmentStrengthTesting
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentStrengthTesting"
+              $ref: "#/components/schemas/AssessmentStrengthTestingCreate"
       responses:
         "200":
           description: The updated AssessmentStrengthTesting
@@ -341,3 +341,63 @@ components:
         - overall_strength_status
         - strength_testing_notes
       description: "Strength testing section header: grip strength and overall status. One-to-one child of assessment."
+    AssessmentStrengthTestingCreate:
+      type: object
+      description: Writable fields to create or replace a AssessmentStrengthTesting (server-managed id, created_at, and updated_at omitted).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        grip_strength_affected_kg:
+          type: [number, 'null']
+          format: double
+          description: Grip strength of the affected side in kilograms.
+        grip_strength_unaffected_kg:
+          type: [number, 'null']
+          format: double
+          description: Grip strength of the unaffected side in kilograms.
+        overall_strength_status:
+          type: string
+          enum:
+            - normal
+            - mildly-reduced
+            - moderately-reduced
+            - severely-reduced
+            - ""
+          description: "Overall strength assessment: normal, mildly-reduced, moderately-reduced, severely-reduced, or empty."
+        strength_testing_notes:
+          type: string
+          description: Additional notes on strength testing.
+      required:
+        - assessment_id
+        - overall_strength_status
+        - strength_testing_notes
+    AssessmentStrengthTestingPatch:
+      type: object
+      description: Partial merge-patch fields for a AssessmentStrengthTesting (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        grip_strength_affected_kg:
+          type: [number, 'null']
+          format: double
+          description: Grip strength of the affected side in kilograms.
+        grip_strength_unaffected_kg:
+          type: [number, 'null']
+          format: double
+          description: Grip strength of the unaffected side in kilograms.
+        overall_strength_status:
+          type: string
+          enum:
+            - normal
+            - mildly-reduced
+            - moderately-reduced
+            - severely-reduced
+            - ""
+          description: "Overall strength assessment: normal, mildly-reduced, moderately-reduced, severely-reduced, or empty."
+        strength_testing_notes:
+          type: string
+          description: Additional notes on strength testing.

@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PatientMedication"
+              $ref: "#/components/schemas/PatientMedicationCreate"
       responses:
         "200":
           description: The newly created PatientMedication
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PatientMedication"
+              $ref: "#/components/schemas/PatientMedicationPatch"
       responses:
         "200":
           description: The updated PatientMedication
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PatientMedication"
+              $ref: "#/components/schemas/PatientMedicationCreate"
       responses:
         "200":
           description: The updated PatientMedication
@@ -396,3 +396,164 @@ components:
         - hold_plan_agreed_by
         - notes
       description: Patient medication, i.e. one medicine that one patient takes, with the agreed perioperative hold-and-restart plan.
+    PatientMedicationCreate:
+      type: object
+      description: Writable fields to create or replace a PatientMedication (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient table.
+        medication_id:
+          type: string
+          format: uuid
+          description: Foreign key to the medication table.
+        dose:
+          type: string
+          description: "Dose as the patient takes it, such as \"5 mg\"."
+        frequency:
+          type: string
+          description: "Frequency as the patient takes it, such as \"once daily\"."
+        route:
+          type: string
+          enum:
+            - oral
+            - subcutaneous
+            - intravenous
+            - intramuscular
+            - inhaled
+            - topical
+            - transdermal
+            - other
+            - ""
+          description: Route of administration.
+        indication:
+          type: string
+          description: Why the patient takes this medicine, because the indication drives the thrombotic or other risk of stopping it.
+        started_on:
+          type: [string, 'null']
+          format: date
+          description: Date the patient started taking this medicine, where known.
+        prescribed_by:
+          type: string
+          description: Who prescribes the medicine, because the prescriber owns the decision to hold it.
+        adherence:
+          type: string
+          enum:
+            - full
+            - partial
+            - none
+            - unknown
+            - ""
+          description: Reported adherence.
+        hold_required:
+          type: boolean
+          description: Whether this medicine requires a perioperative hold for this patient.
+        hold_start_before_days:
+          type: [integer, 'null']
+          format: int32
+          description: Agreed number of days before surgery to stop this medicine.
+        restart_after_days:
+          type: [integer, 'null']
+          format: int32
+          description: Agreed number of days after surgery to restart this medicine.
+        hold_plan_agreed:
+          type: boolean
+          description: Whether a hold-and-restart plan has been agreed with the prescriber. An unagreed plan on a hold-requiring medicine triggers the medication optimization domain.
+        hold_plan_agreed_by:
+          type: string
+          description: Who agreed the hold-and-restart plan.
+        hold_plan_agreed_on:
+          type: [string, 'null']
+          format: date
+          description: Date the hold-and-restart plan was agreed.
+        notes:
+          type: string
+          description: Free-text notes about this medicine for this patient.
+      required:
+        - patient_id
+        - medication_id
+        - dose
+        - frequency
+        - route
+        - indication
+        - prescribed_by
+        - adherence
+        - hold_required
+        - hold_plan_agreed
+        - hold_plan_agreed_by
+        - notes
+    PatientMedicationPatch:
+      type: object
+      description: Partial merge-patch fields for a PatientMedication (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient table.
+        medication_id:
+          type: string
+          format: uuid
+          description: Foreign key to the medication table.
+        dose:
+          type: string
+          description: "Dose as the patient takes it, such as \"5 mg\"."
+        frequency:
+          type: string
+          description: "Frequency as the patient takes it, such as \"once daily\"."
+        route:
+          type: string
+          enum:
+            - oral
+            - subcutaneous
+            - intravenous
+            - intramuscular
+            - inhaled
+            - topical
+            - transdermal
+            - other
+            - ""
+          description: Route of administration.
+        indication:
+          type: string
+          description: Why the patient takes this medicine, because the indication drives the thrombotic or other risk of stopping it.
+        started_on:
+          type: [string, 'null']
+          format: date
+          description: Date the patient started taking this medicine, where known.
+        prescribed_by:
+          type: string
+          description: Who prescribes the medicine, because the prescriber owns the decision to hold it.
+        adherence:
+          type: string
+          enum:
+            - full
+            - partial
+            - none
+            - unknown
+            - ""
+          description: Reported adherence.
+        hold_required:
+          type: boolean
+          description: Whether this medicine requires a perioperative hold for this patient.
+        hold_start_before_days:
+          type: [integer, 'null']
+          format: int32
+          description: Agreed number of days before surgery to stop this medicine.
+        restart_after_days:
+          type: [integer, 'null']
+          format: int32
+          description: Agreed number of days after surgery to restart this medicine.
+        hold_plan_agreed:
+          type: boolean
+          description: Whether a hold-and-restart plan has been agreed with the prescriber. An unagreed plan on a hold-requiring medicine triggers the medication optimization domain.
+        hold_plan_agreed_by:
+          type: string
+          description: Who agreed the hold-and-restart plan.
+        hold_plan_agreed_on:
+          type: [string, 'null']
+          format: date
+          description: Date the hold-and-restart plan was agreed.
+        notes:
+          type: string
+          description: Free-text notes about this medicine for this patient.

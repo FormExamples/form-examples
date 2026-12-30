@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PatientMedication"
+              $ref: "#/components/schemas/PatientMedicationCreate"
       responses:
         "200":
           description: The newly created PatientMedication
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PatientMedication"
+              $ref: "#/components/schemas/PatientMedicationPatch"
       responses:
         "200":
           description: The updated PatientMedication
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PatientMedication"
+              $ref: "#/components/schemas/PatientMedicationCreate"
       responses:
         "200":
           description: The updated PatientMedication
@@ -324,3 +324,30 @@ components:
         - patient_id
         - medication_id
       description: Patient medication.
+    PatientMedicationCreate:
+      type: object
+      description: Writable fields to create or replace a PatientMedication (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient table.
+        medication_id:
+          type: string
+          format: uuid
+          description: Foreign key to the medication table.
+      required:
+        - patient_id
+        - medication_id
+    PatientMedicationPatch:
+      type: object
+      description: Partial merge-patch fields for a PatientMedication (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient table.
+        medication_id:
+          type: string
+          format: uuid
+          description: Foreign key to the medication table.

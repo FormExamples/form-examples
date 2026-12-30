@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/TumorMarkerTestRequestGradeRule"
+              $ref: "#/components/schemas/TumorMarkerTestRequestGradeRuleCreate"
       responses:
         "200":
           description: The newly created TumorMarkerTestRequestGradeRule
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/TumorMarkerTestRequestGradeRule"
+              $ref: "#/components/schemas/TumorMarkerTestRequestGradeRulePatch"
       responses:
         "200":
           description: The updated TumorMarkerTestRequestGradeRule
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/TumorMarkerTestRequestGradeRule"
+              $ref: "#/components/schemas/TumorMarkerTestRequestGradeRuleCreate"
       responses:
         "200":
           description: The updated TumorMarkerTestRequestGradeRule
@@ -344,3 +344,67 @@ components:
         - category
         - description
       description: Audit trail of every appropriateness / interpretation / completeness / urgency rule that fired for this request.
+    TumorMarkerTestRequestGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a TumorMarkerTestRequestGradeRule (server-managed id, created_at, and updated_at omitted).
+      properties:
+        tumor_marker_test_request_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-APPROP-CA125-01).
+        axis:
+          type: string
+          enum:
+            - appropriateness
+            - interpretation
+            - completeness
+            - urgency
+            - ""
+          description: "Scoring axis the rule belongs to: appropriateness, interpretation, completeness, urgency."
+        category:
+          type: string
+          maxLength: 50
+          description: Category or marker the rule relates to.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+        - tumor_marker_test_request_grade_id
+        - rule_id
+        - axis
+        - category
+        - description
+    TumorMarkerTestRequestGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a TumorMarkerTestRequestGradeRule (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        tumor_marker_test_request_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-APPROP-CA125-01).
+        axis:
+          type: string
+          enum:
+            - appropriateness
+            - interpretation
+            - completeness
+            - urgency
+            - ""
+          description: "Scoring axis the rule belongs to: appropriateness, interpretation, completeness, urgency."
+        category:
+          type: string
+          maxLength: 50
+          description: Category or marker the rule relates to.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.

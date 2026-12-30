@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Assessment'
+              $ref: '#/components/schemas/AssessmentCreate'
       responses:
         '200':
           description: The newly created Assessment
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Assessment'
+              $ref: '#/components/schemas/AssessmentPatch'
       responses:
         '200':
           description: The updated Assessment
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Assessment'
+              $ref: '#/components/schemas/AssessmentCreate'
       responses:
         '200':
           description: The updated Assessment
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BloodPressure'
+              $ref: '#/components/schemas/BloodPressureCreate'
       responses:
         '200':
           description: The newly created BloodPressure
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BloodPressure'
+              $ref: '#/components/schemas/BloodPressurePatch'
       responses:
         '200':
           description: The updated BloodPressure
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BloodPressure'
+              $ref: '#/components/schemas/BloodPressureCreate'
       responses:
         '200':
           description: The updated BloodPressure
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BodyMeasurements'
+              $ref: '#/components/schemas/BodyMeasurementsCreate'
       responses:
         '200':
           description: The newly created BodyMeasurements
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BodyMeasurements'
+              $ref: '#/components/schemas/BodyMeasurementsPatch'
       responses:
         '200':
           description: The updated BodyMeasurements
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/BodyMeasurements'
+              $ref: '#/components/schemas/BodyMeasurementsCreate'
       responses:
         '200':
           description: The updated BodyMeasurements
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Cholesterol'
+              $ref: '#/components/schemas/CholesterolCreate'
       responses:
         '200':
           description: The newly created Cholesterol
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Cholesterol'
+              $ref: '#/components/schemas/CholesterolPatch'
       responses:
         '200':
           description: The updated Cholesterol
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Cholesterol'
+              $ref: '#/components/schemas/CholesterolCreate'
       responses:
         '200':
           description: The updated Cholesterol
@@ -1113,7 +1113,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -1197,7 +1197,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -1244,7 +1244,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -1371,7 +1371,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/DemographicsEthnicity'
+              $ref: '#/components/schemas/DemographicsEthnicityCreate'
       responses:
         '200':
           description: The newly created DemographicsEthnicity
@@ -1455,7 +1455,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/DemographicsEthnicity'
+              $ref: '#/components/schemas/DemographicsEthnicityPatch'
       responses:
         '200':
           description: The updated DemographicsEthnicity
@@ -1502,7 +1502,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/DemographicsEthnicity'
+              $ref: '#/components/schemas/DemographicsEthnicityCreate'
       responses:
         '200':
           description: The updated DemographicsEthnicity
@@ -1629,7 +1629,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/FamilyHistory'
+              $ref: '#/components/schemas/FamilyHistoryCreate'
       responses:
         '200':
           description: The newly created FamilyHistory
@@ -1713,7 +1713,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/FamilyHistory'
+              $ref: '#/components/schemas/FamilyHistoryPatch'
       responses:
         '200':
           description: The updated FamilyHistory
@@ -1760,7 +1760,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/FamilyHistory'
+              $ref: '#/components/schemas/FamilyHistoryCreate'
       responses:
         '200':
           description: The updated FamilyHistory
@@ -1887,7 +1887,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Grade'
+              $ref: '#/components/schemas/GradeCreate'
       responses:
         '200':
           description: The newly created Grade
@@ -1971,7 +1971,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Grade'
+              $ref: '#/components/schemas/GradePatch'
       responses:
         '200':
           description: The updated Grade
@@ -2018,7 +2018,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Grade'
+              $ref: '#/components/schemas/GradeCreate'
       responses:
         '200':
           description: The updated Grade
@@ -2145,7 +2145,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GradingAdditionalFlag'
+              $ref: '#/components/schemas/GradingAdditionalFlagCreate'
       responses:
         '200':
           description: The newly created GradingAdditionalFlag
@@ -2229,7 +2229,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GradingAdditionalFlag'
+              $ref: '#/components/schemas/GradingAdditionalFlagPatch'
       responses:
         '200':
           description: The updated GradingAdditionalFlag
@@ -2276,7 +2276,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GradingAdditionalFlag'
+              $ref: '#/components/schemas/GradingAdditionalFlagCreate'
       responses:
         '200':
           description: The updated GradingAdditionalFlag
@@ -2403,7 +2403,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GradingFiredRule'
+              $ref: '#/components/schemas/GradingFiredRuleCreate'
       responses:
         '200':
           description: The newly created GradingFiredRule
@@ -2487,7 +2487,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GradingFiredRule'
+              $ref: '#/components/schemas/GradingFiredRulePatch'
       responses:
         '200':
           description: The updated GradingFiredRule
@@ -2534,7 +2534,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GradingFiredRule'
+              $ref: '#/components/schemas/GradingFiredRuleCreate'
       responses:
         '200':
           description: The updated GradingFiredRule
@@ -2661,7 +2661,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalConditions'
+              $ref: '#/components/schemas/MedicalConditionsCreate'
       responses:
         '200':
           description: The newly created MedicalConditions
@@ -2745,7 +2745,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalConditions'
+              $ref: '#/components/schemas/MedicalConditionsPatch'
       responses:
         '200':
           description: The updated MedicalConditions
@@ -2792,7 +2792,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MedicalConditions'
+              $ref: '#/components/schemas/MedicalConditionsCreate'
       responses:
         '200':
           description: The updated MedicalConditions
@@ -2932,7 +2932,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -3016,7 +3016,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -3063,7 +3063,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -3190,7 +3190,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PhysicalActivityDiet'
+              $ref: '#/components/schemas/PhysicalActivityDietCreate'
       responses:
         '200':
           description: The newly created PhysicalActivityDiet
@@ -3274,7 +3274,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PhysicalActivityDiet'
+              $ref: '#/components/schemas/PhysicalActivityDietPatch'
       responses:
         '200':
           description: The updated PhysicalActivityDiet
@@ -3321,7 +3321,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PhysicalActivityDiet'
+              $ref: '#/components/schemas/PhysicalActivityDietCreate'
       responses:
         '200':
           description: The updated PhysicalActivityDiet
@@ -3448,7 +3448,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ReviewCalculate'
+              $ref: '#/components/schemas/ReviewCalculateCreate'
       responses:
         '200':
           description: The newly created ReviewCalculate
@@ -3532,7 +3532,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ReviewCalculate'
+              $ref: '#/components/schemas/ReviewCalculatePatch'
       responses:
         '200':
           description: The updated ReviewCalculate
@@ -3579,7 +3579,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ReviewCalculate'
+              $ref: '#/components/schemas/ReviewCalculateCreate'
       responses:
         '200':
           description: The updated ReviewCalculate
@@ -3706,7 +3706,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/SmokingAlcohol'
+              $ref: '#/components/schemas/SmokingAlcoholCreate'
       responses:
         '200':
           description: The newly created SmokingAlcohol
@@ -3790,7 +3790,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/SmokingAlcohol'
+              $ref: '#/components/schemas/SmokingAlcoholPatch'
       responses:
         '200':
           description: The updated SmokingAlcohol
@@ -3837,7 +3837,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/SmokingAlcohol'
+              $ref: '#/components/schemas/SmokingAlcoholCreate'
       responses:
         '200':
           description: The updated SmokingAlcohol
@@ -3933,6 +3933,41 @@ components:
       - patientId
       - status
       description: Heart Health Check assessment form. Parent entity for all assessment sections.
+    AssessmentCreate:
+      type: object
+      description: Writable fields to create or replace a Assessment (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient who owns this assessment.
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - reviewed
+          description: 'Lifecycle status: draft, submitted, or reviewed.'
+      required:
+      - patientId
+      - status
+    AssessmentPatch:
+      type: object
+      description: Partial merge-patch fields for a Assessment (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient who owns this assessment.
+        status:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - reviewed
+          description: 'Lifecycle status: draft, submitted, or reviewed.'
     BloodPressure:
       type: object
       properties:
@@ -3989,6 +4024,89 @@ components:
       - assessmentId
       - onBpTreatment
       description: Blood pressure readings and antihypertensive treatment status.
+    BloodPressureCreate:
+      type: object
+      description: Writable fields to create or replace a BloodPressure (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        assessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        systolicBp:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Systolic blood pressure in mmHg.
+        systolicBpSd:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Standard deviation of systolic BP readings.
+        diastolicBp:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Diastolic blood pressure in mmHg.
+        onBpTreatment:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient is on blood pressure treatment.
+        numberOfBpMedications:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of concurrent BP medications.
+      required:
+      - assessmentId
+      - onBpTreatment
+    BloodPressurePatch:
+      type: object
+      description: Partial merge-patch fields for a BloodPressure (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        assessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        systolicBp:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Systolic blood pressure in mmHg.
+        systolicBpSd:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Standard deviation of systolic BP readings.
+        diastolicBp:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Diastolic blood pressure in mmHg.
+        onBpTreatment:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient is on blood pressure treatment.
+        numberOfBpMedications:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of concurrent BP medications.
     BodyMeasurements:
       type: object
       properties:
@@ -4037,6 +4155,74 @@ components:
       - updatedAt
       - assessmentId
       description: Body measurements for cardiovascular risk assessment.
+    BodyMeasurementsCreate:
+      type: object
+      description: Writable fields to create or replace a BodyMeasurements (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        assessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        heightCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Patient height in centimetres.
+        weightKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Patient weight in kilograms.
+        bmi:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (can be overridden or calculated from height/weight).
+        waistCircumferenceCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference in centimetres.
+      required:
+      - assessmentId
+    BodyMeasurementsPatch:
+      type: object
+      description: Partial merge-patch fields for a BodyMeasurements (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        assessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        heightCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Patient height in centimetres.
+        weightKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Patient weight in kilograms.
+        bmi:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (can be overridden or calculated from height/weight).
+        waistCircumferenceCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference in centimetres.
     Cholesterol:
       type: object
       properties:
@@ -4087,6 +4273,77 @@ components:
       - assessmentId
       - onStatin
       description: Cholesterol lipid profile and statin therapy status.
+    CholesterolCreate:
+      type: object
+      description: Writable fields to create or replace a Cholesterol (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        assessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        totalCholesterol:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Total cholesterol in mmol/L.
+        hdlCholesterol:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: HDL cholesterol in mmol/L.
+        totalHdlRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: TC/HDL ratio (can be overridden or calculated).
+        onStatin:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient is currently on statin therapy.
+      required:
+      - assessmentId
+      - onStatin
+    CholesterolPatch:
+      type: object
+      description: Partial merge-patch fields for a Cholesterol (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        assessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        totalCholesterol:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Total cholesterol in mmol/L.
+        hdlCholesterol:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: HDL cholesterol in mmol/L.
+        totalHdlRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: TC/HDL ratio (can be overridden or calculated).
+        onStatin:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient is currently on statin therapy.
     Clinician:
       type: object
       properties:
@@ -4170,6 +4427,141 @@ components:
       - registrationBody
       - registrationNumber
       description: Clinician
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - anaesthetist
+          - surgeon
+          - preop-nurse
+          - perioperative-physician
+          - geriatrician
+          - pharmacist
+          - other
+          - ''
+          description: Clinician role.
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: Clinician registration body.
+        registrationNumber:
+          type: string
+          description: Clinician registration number.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - anaesthetist
+          - surgeon
+          - preop-nurse
+          - perioperative-physician
+          - geriatrician
+          - pharmacist
+          - other
+          - ''
+          description: Clinician role.
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: Clinician registration body.
+        registrationNumber:
+          type: string
+          description: Clinician registration number.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
     DemographicsEthnicity:
       type: object
       properties:
@@ -4219,6 +4611,74 @@ components:
       - sex
       - ethnicity
       description: Demographics and ethnicity for QRISK3 risk calculation.
+    DemographicsEthnicityCreate:
+      type: object
+      description: Writable fields to create or replace a DemographicsEthnicity (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        assessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        age:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Patient age in years.
+        sex:
+          type: string
+          enum:
+          - male
+          - female
+          - ''
+          description: 'Patient sex: male, female, or empty string if unanswered.'
+        ethnicity:
+          type: string
+          maxLength: 30
+          description: Ethnicity category for risk calculation.
+        townsendDeprivation:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Townsend deprivation score (-8 to 12).
+      required:
+      - assessmentId
+      - sex
+      - ethnicity
+    DemographicsEthnicityPatch:
+      type: object
+      description: Partial merge-patch fields for a DemographicsEthnicity (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        assessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        age:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Patient age in years.
+        sex:
+          type: string
+          enum:
+          - male
+          - female
+          - ''
+          description: 'Patient sex: male, female, or empty string if unanswered.'
+        ethnicity:
+          type: string
+          maxLength: 30
+          description: Ethnicity category for risk calculation.
+        townsendDeprivation:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Townsend deprivation score (-8 to 12).
     FamilyHistory:
       type: object
       properties:
@@ -4269,6 +4729,75 @@ components:
       - familyCvdRelationship
       - familyDiabetesHistory
       description: Family history of cardiovascular disease and diabetes.
+    FamilyHistoryCreate:
+      type: object
+      description: Writable fields to create or replace a FamilyHistory (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        assessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        familyCvdUnder60:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a first-degree relative had CVD under age 60.
+        familyCvdRelationship:
+          type: string
+          enum:
+          - parent
+          - sibling
+          - child
+          - multiple
+          - ''
+          description: Relationship of the affected relative.
+        familyDiabetesHistory:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether there is a family history of diabetes.
+      required:
+      - assessmentId
+      - familyCvdUnder60
+      - familyCvdRelationship
+      - familyDiabetesHistory
+    FamilyHistoryPatch:
+      type: object
+      description: Partial merge-patch fields for a FamilyHistory (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        assessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        familyCvdUnder60:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a first-degree relative had CVD under age 60.
+        familyCvdRelationship:
+          type: string
+          enum:
+          - parent
+          - sibling
+          - child
+          - multiple
+          - ''
+          description: Relationship of the affected relative.
+        familyDiabetesHistory:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether there is a family history of diabetes.
     Grade:
       type: object
       properties:
@@ -4321,6 +4850,81 @@ components:
       - assessmentId
       - riskCategory
       description: Grading result summarizing 10-year CVD risk and heart age. One-to-one child of assessment.
+    GradeCreate:
+      type: object
+      description: Writable fields to create or replace a Grade (server-managed id, created_at, and updated_at
+        omitted).
+      properties:
+        assessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        riskCategory:
+          type: string
+          enum:
+          - low
+          - moderate
+          - high
+          - ''
+          description: 'Risk classification: low, moderate, or high. Empty when the form gives none.'
+        tenYearRiskPercent:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Estimated 10-year cardiovascular disease risk percentage. Null when the form gives
+            none.
+        heartAge:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Estimated heart age in years.
+        gradedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp when the grading was last performed.
+      required:
+      - assessmentId
+      - riskCategory
+    GradePatch:
+      type: object
+      description: Partial merge-patch fields for a Grade (omitted fields keep their stored values; explicit
+        null clears nullable fields).
+      properties:
+        assessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        riskCategory:
+          type: string
+          enum:
+          - low
+          - moderate
+          - high
+          - ''
+          description: 'Risk classification: low, moderate, or high. Empty when the form gives none.'
+        tenYearRiskPercent:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Estimated 10-year cardiovascular disease risk percentage. Null when the form gives
+            none.
+        heartAge:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Estimated heart age in years.
+        gradedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp when the grading was last performed.
     GradingAdditionalFlag:
       type: object
       properties:
@@ -4368,6 +4972,66 @@ components:
       - priority
       description: Additional clinical flags raised during the Heart Health Check grading. Many-to-one
         child of grade.
+    GradingAdditionalFlagCreate:
+      type: object
+      description: Writable fields to create or replace a GradingAdditionalFlag (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        gradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the grade table.
+        flagId:
+          type: string
+          maxLength: 30
+          description: Flag identifier (e.g. FLAG-BP-001).
+        category:
+          type: string
+          maxLength: 50
+          description: Clinical category of the flag (e.g. Blood Pressure, Eligibility).
+        message:
+          type: string
+          description: Human-readable description of the flagged issue.
+        priority:
+          type: string
+          enum:
+          - high
+          - medium
+          - low
+          description: 'Flag priority: high, medium, or low.'
+      required:
+      - gradeId
+      - flagId
+      - category
+      - message
+      - priority
+    GradingAdditionalFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a GradingAdditionalFlag (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        gradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the grade table.
+        flagId:
+          type: string
+          maxLength: 30
+          description: Flag identifier (e.g. FLAG-BP-001).
+        category:
+          type: string
+          maxLength: 50
+          description: Clinical category of the flag (e.g. Blood Pressure, Eligibility).
+        message:
+          type: string
+          description: Human-readable description of the flagged issue.
+        priority:
+          type: string
+          enum:
+          - high
+          - medium
+          - low
+          description: 'Flag priority: high, medium, or low.'
     GradingFiredRule:
       type: object
       properties:
@@ -4415,6 +5079,66 @@ components:
       - riskLevel
       description: Individual risk rules that fired during the Heart Health Check grading. Many-to-one
         child of grade.
+    GradingFiredRuleCreate:
+      type: object
+      description: Writable fields to create or replace a GradingFiredRule (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        gradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the grade table.
+        ruleId:
+          type: string
+          maxLength: 20
+          description: Rule identifier (e.g. HHC-001).
+        category:
+          type: string
+          maxLength: 50
+          description: Risk factor category (e.g. Blood Pressure, Diabetes).
+        description:
+          type: string
+          description: Human-readable description of the fired rule.
+        riskLevel:
+          type: string
+          enum:
+          - high
+          - medium
+          - low
+          description: 'Risk level: high, medium, or low.'
+      required:
+      - gradeId
+      - ruleId
+      - category
+      - description
+      - riskLevel
+    GradingFiredRulePatch:
+      type: object
+      description: Partial merge-patch fields for a GradingFiredRule (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        gradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the grade table.
+        ruleId:
+          type: string
+          maxLength: 20
+          description: Rule identifier (e.g. HHC-001).
+        category:
+          type: string
+          maxLength: 50
+          description: Risk factor category (e.g. Blood Pressure, Diabetes).
+        description:
+          type: string
+          description: Human-readable description of the fired rule.
+        riskLevel:
+          type: string
+          enum:
+          - high
+          - medium
+          - low
+          description: 'Risk level: high, medium, or low.'
     MedicalConditions:
       type: object
       properties:
@@ -4512,6 +5236,163 @@ components:
       - onAtypicalAntipsychotic
       - onCorticosteroids
       description: Pre-existing medical conditions and medications relevant to cardiovascular risk.
+    MedicalConditionsCreate:
+      type: object
+      description: Writable fields to create or replace a MedicalConditions (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        assessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        hasDiabetes:
+          type: string
+          enum:
+          - 'no'
+          - type1
+          - type2
+          - ''
+          description: 'Diabetes status: no, type1, type2, or empty string.'
+        hasAtrialFibrillation:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether patient has atrial fibrillation.
+        hasRheumatoidArthritis:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Has rheumatoid arthritis. One of: yes, no.'
+        hasChronicKidneyDisease:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether patient has CKD stage 3+.
+        hasMigraine:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Has migraine. One of: yes, no.'
+        hasSevereMentalIllness:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Has severe mental illness. One of: yes, no.'
+        hasErectileDysfunction:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether patient has erectile dysfunction (male only).
+        onAtypicalAntipsychotic:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether patient is on atypical antipsychotic medication.
+        onCorticosteroids:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether patient is on regular corticosteroids.
+      required:
+      - assessmentId
+      - hasDiabetes
+      - hasAtrialFibrillation
+      - hasRheumatoidArthritis
+      - hasChronicKidneyDisease
+      - hasMigraine
+      - hasSevereMentalIllness
+      - hasErectileDysfunction
+      - onAtypicalAntipsychotic
+      - onCorticosteroids
+    MedicalConditionsPatch:
+      type: object
+      description: Partial merge-patch fields for a MedicalConditions (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        assessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        hasDiabetes:
+          type: string
+          enum:
+          - 'no'
+          - type1
+          - type2
+          - ''
+          description: 'Diabetes status: no, type1, type2, or empty string.'
+        hasAtrialFibrillation:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether patient has atrial fibrillation.
+        hasRheumatoidArthritis:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Has rheumatoid arthritis. One of: yes, no.'
+        hasChronicKidneyDisease:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether patient has CKD stage 3+.
+        hasMigraine:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Has migraine. One of: yes, no.'
+        hasSevereMentalIllness:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Has severe mental illness. One of: yes, no.'
+        hasErectileDysfunction:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether patient has erectile dysfunction (male only).
+        onAtypicalAntipsychotic:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether patient is on atypical antipsychotic medication.
+        onCorticosteroids:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether patient is on regular corticosteroids.
     Patient:
       type: object
       properties:
@@ -4610,6 +5491,173 @@ components:
       - name
       - birthDate
       description: Patient
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Name.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        waistAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio
+            (WHR).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating waist-height ratio (WHR).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight as kg.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement.
+        waistHeightRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist-height ratio (WHR) measurement.
+        vo2Max:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: VO2 max measurement.
+      required:
+      - name
+      - birthDate
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Name.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        waistAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio
+            (WHR).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating waist-height ratio (WHR).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight as kg.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement.
+        waistHeightRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist-height ratio (WHR) measurement.
+        vo2Max:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: VO2 max measurement.
     PhysicalActivityDiet:
       type: object
       properties:
@@ -4674,6 +5722,103 @@ components:
       - dietQuality
       - saltIntake
       description: Physical activity and dietary habit data.
+    PhysicalActivityDietCreate:
+      type: object
+      description: Writable fields to create or replace a PhysicalActivityDiet (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        assessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        physicalActivityMinutesPerWeek:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Total minutes of physical activity per week.
+        activityIntensity:
+          type: string
+          enum:
+          - light
+          - moderate
+          - vigorous
+          - ''
+          description: 'Typical exercise intensity: light, moderate, vigorous, or empty.'
+        fruitVegPortionsPerDay:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of fruit and vegetable portions consumed per day.
+        dietQuality:
+          type: string
+          enum:
+          - poor
+          - fair
+          - good
+          - excellent
+          - ''
+          description: Self-reported overall diet quality.
+        saltIntake:
+          type: string
+          enum:
+          - low
+          - moderate
+          - high
+          - ''
+          description: Self-reported salt intake level.
+      required:
+      - assessmentId
+      - activityIntensity
+      - dietQuality
+      - saltIntake
+    PhysicalActivityDietPatch:
+      type: object
+      description: Partial merge-patch fields for a PhysicalActivityDiet (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        assessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        physicalActivityMinutesPerWeek:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Total minutes of physical activity per week.
+        activityIntensity:
+          type: string
+          enum:
+          - light
+          - moderate
+          - vigorous
+          - ''
+          description: 'Typical exercise intensity: light, moderate, vigorous, or empty.'
+        fruitVegPortionsPerDay:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of fruit and vegetable portions consumed per day.
+        dietQuality:
+          type: string
+          enum:
+          - poor
+          - fair
+          - good
+          - excellent
+          - ''
+          description: Self-reported overall diet quality.
+        saltIntake:
+          type: string
+          enum:
+          - low
+          - moderate
+          - high
+          - ''
+          description: Self-reported salt intake level.
     Problem:
       type: object
       description: RFC 9457 problem details
@@ -4748,6 +5893,66 @@ components:
       - clinicianName
       - clinicalNotes
       description: Clinician review information and AUDIT alcohol screening score.
+    ReviewCalculateCreate:
+      type: object
+      description: Writable fields to create or replace a ReviewCalculate (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        assessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        clinicianName:
+          type: string
+          maxLength: 255
+          description: Name of the reviewing clinician.
+        reviewDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of the clinical review.
+        clinicalNotes:
+          type: string
+          description: Free-text clinical notes from the reviewing clinician.
+        auditScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: AUDIT (Alcohol Use Disorders Identification Test) score (0-40).
+      required:
+      - assessmentId
+      - clinicianName
+      - clinicalNotes
+    ReviewCalculatePatch:
+      type: object
+      description: Partial merge-patch fields for a ReviewCalculate (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        assessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        clinicianName:
+          type: string
+          maxLength: 255
+          description: Name of the reviewing clinician.
+        reviewDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of the clinical review.
+        clinicalNotes:
+          type: string
+          description: Free-text clinical notes from the reviewing clinician.
+        auditScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: AUDIT (Alcohol Use Disorders Identification Test) score (0-40).
     SmokingAlcohol:
       type: object
       properties:
@@ -4813,3 +6018,103 @@ components:
       - smokingStatus
       - alcoholFrequency
       description: Tobacco and alcohol consumption data.
+    SmokingAlcoholCreate:
+      type: object
+      description: Writable fields to create or replace a SmokingAlcohol (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        assessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        smokingStatus:
+          type: string
+          enum:
+          - nonSmoker
+          - exSmoker
+          - lightSmoker
+          - moderateSmoker
+          - heavySmoker
+          - ''
+          description: 'Smoking status: nonSmoker, exSmoker, lightSmoker, moderateSmoker, heavySmoker,
+            or empty.'
+        cigarettesPerDay:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of cigarettes smoked per day (current smokers only).
+        yearsSinceQuit:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Years since quitting smoking (ex-smokers only).
+        alcoholUnitsPerWeek:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Alcohol consumption in UK units per week.
+        alcoholFrequency:
+          type: string
+          enum:
+          - never
+          - monthly
+          - twoToFourPerMonth
+          - twoToThreePerWeek
+          - fourOrMorePerWeek
+          - ''
+          description: Frequency of alcohol consumption.
+      required:
+      - assessmentId
+      - smokingStatus
+      - alcoholFrequency
+    SmokingAlcoholPatch:
+      type: object
+      description: Partial merge-patch fields for a SmokingAlcohol (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        assessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        smokingStatus:
+          type: string
+          enum:
+          - nonSmoker
+          - exSmoker
+          - lightSmoker
+          - moderateSmoker
+          - heavySmoker
+          - ''
+          description: 'Smoking status: nonSmoker, exSmoker, lightSmoker, moderateSmoker, heavySmoker,
+            or empty.'
+        cigarettesPerDay:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of cigarettes smoked per day (current smokers only).
+        yearsSinceQuit:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Years since quitting smoking (ex-smokers only).
+        alcoholUnitsPerWeek:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Alcohol consumption in UK units per week.
+        alcoholFrequency:
+          type: string
+          enum:
+          - never
+          - monthly
+          - twoToFourPerMonth
+          - twoToThreePerWeek
+          - fourOrMorePerWeek
+          - ''
+          description: Frequency of alcohol consumption.

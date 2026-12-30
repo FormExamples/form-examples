@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HasBledScoreForMajorBleedingRiskGradeFlag'
+              $ref: '#/components/schemas/HasBledScoreForMajorBleedingRiskGradeFlagCreate'
       responses:
         '200':
           description: The newly created HasBledScoreForMajorBleedingRiskGradeFlag
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HasBledScoreForMajorBleedingRiskGradeFlag'
+              $ref: '#/components/schemas/HasBledScoreForMajorBleedingRiskGradeFlagPatch'
       responses:
         '200':
           description: The updated HasBledScoreForMajorBleedingRiskGradeFlag
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HasBledScoreForMajorBleedingRiskGradeFlag'
+              $ref: '#/components/schemas/HasBledScoreForMajorBleedingRiskGradeFlagCreate'
       responses:
         '200':
           description: The updated HasBledScoreForMajorBleedingRiskGradeFlag
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HasBledScoreForMajorBleedingRiskGradeRule'
+              $ref: '#/components/schemas/HasBledScoreForMajorBleedingRiskGradeRuleCreate'
       responses:
         '200':
           description: The newly created HasBledScoreForMajorBleedingRiskGradeRule
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HasBledScoreForMajorBleedingRiskGradeRule'
+              $ref: '#/components/schemas/HasBledScoreForMajorBleedingRiskGradeRulePatch'
       responses:
         '200':
           description: The updated HasBledScoreForMajorBleedingRiskGradeRule
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HasBledScoreForMajorBleedingRiskGradeRule'
+              $ref: '#/components/schemas/HasBledScoreForMajorBleedingRiskGradeRuleCreate'
       responses:
         '200':
           description: The updated HasBledScoreForMajorBleedingRiskGradeRule
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HasBledScoreForMajorBleedingRiskGrade'
+              $ref: '#/components/schemas/HasBledScoreForMajorBleedingRiskGradeCreate'
       responses:
         '200':
           description: The newly created HasBledScoreForMajorBleedingRiskGrade
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HasBledScoreForMajorBleedingRiskGrade'
+              $ref: '#/components/schemas/HasBledScoreForMajorBleedingRiskGradePatch'
       responses:
         '200':
           description: The updated HasBledScoreForMajorBleedingRiskGrade
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HasBledScoreForMajorBleedingRiskGrade'
+              $ref: '#/components/schemas/HasBledScoreForMajorBleedingRiskGradeCreate'
       responses:
         '200':
           description: The updated HasBledScoreForMajorBleedingRiskGrade
@@ -1113,7 +1113,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HasBledScoreForMajorBleedingRisk'
+              $ref: '#/components/schemas/HasBledScoreForMajorBleedingRiskCreate'
       responses:
         '200':
           description: The newly created HasBledScoreForMajorBleedingRisk
@@ -1197,7 +1197,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HasBledScoreForMajorBleedingRisk'
+              $ref: '#/components/schemas/HasBledScoreForMajorBleedingRiskPatch'
       responses:
         '200':
           description: The updated HasBledScoreForMajorBleedingRisk
@@ -1244,7 +1244,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/HasBledScoreForMajorBleedingRisk'
+              $ref: '#/components/schemas/HasBledScoreForMajorBleedingRiskCreate'
       responses:
         '200':
           description: The updated HasBledScoreForMajorBleedingRisk
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -1653,6 +1653,123 @@ components:
       - registrationBody
       - registrationNumber
       description: Clinician identifying information for the assessing clinician.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Clinician full name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - doctor
+          - nurse
+          - pharmacist
+          - other
+          - ''
+          description: 'Primary clinical role: doctor, nurse, pharmacist, or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Clinician full name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - doctor
+          - nurse
+          - pharmacist
+          - other
+          - ''
+          description: 'Primary clinical role: doctor, nurse, pharmacist, or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
     HasBledScoreForMajorBleedingRisk:
       type: object
       properties:
@@ -1808,6 +1925,146 @@ components:
       description: 'Main HAS-BLED assessment record: assessment context, patient identification, and the
         nine scored criterion inputs (hypertension, abnormal renal function, abnormal liver function,
         stroke, bleeding, labile INR, elderly, drugs, alcohol).'
+    HasBledScoreForMajorBleedingRiskCreate:
+      type: object
+      description: Writable fields to create or replace a HasBledScoreForMajorBleedingRisk (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being assessed (delete restricted).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the assessing clinician (optional; delete restricted).
+        clinicianName:
+          type: string
+          maxLength: 255
+          description: Name of the assessing clinician as recorded on the assessment.
+        clinicianRole:
+          type: string
+          enum:
+          - doctor
+          - nurse
+          - pharmacist
+          - other
+          - ''
+          description: 'Role of the assessing clinician: doctor, nurse, pharmacist, or other.'
+        assessedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the assessment was performed.
+        careSetting:
+          type: string
+          enum:
+          - cardiology
+          - general-practice
+          - anticoagulation-clinic
+          - acute-medical
+          - other
+          - ''
+          description: 'Care setting: cardiology, general-practice, anticoagulation-clinic, acute-medical,
+            or other.'
+        anticoagulationStatus:
+          type: string
+          enum:
+          - 'on'
+          - considering
+          - ''
+          description: 'Whether the patient is already on, or is being considered for, oral anticoagulation:
+            on or considering.'
+        chaDsVascScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Optional paired CHA2DS2-VASc stroke-risk score (0-9), recorded as context only;
+            not computed by this form.
+        patientIdentifier:
+          type: string
+          maxLength: 100
+          description: Local patient identifier as recorded on the assessment.
+        ageYears:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Patient age in whole years; drives criterion E (elderly, > 65). NULL when unanswered,
+            contributing 0 points and raising a completeness flag.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Patient sex recorded for the assessment: female, male, intersex, or unknown.'
+        hypertensionUncontrolled:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Criterion H — uncontrolled hypertension (systolic blood pressure > 160 mmHg):
+            yes or no.'
+        abnormalRenalFunction:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Criterion A (renal) — abnormal renal function (dialysis, transplant, or creatinine
+            >= 200 umol/L): yes or no.'
+        abnormalLiverFunction:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Criterion A (liver) — abnormal liver function (cirrhosis, or bilirubin > 2x ULN
+            with transaminases > 3x ULN): yes or no.'
+        strokeHistory:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Criterion S — prior stroke: yes or no.'
+        bleedingHistory:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Criterion B — prior major bleed, bleeding diathesis, or anaemia: yes or no.'
+        labileInr:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Criterion L — labile INR (unstable or high INR, or time in therapeutic range <
+            60%): yes or no.'
+      required:
+      - patientId
+      - clinicianName
+      - clinicianRole
+      - careSetting
+      - anticoagulationStatus
+      - patientIdentifier
+      - sex
+      - hypertensionUncontrolled
+      - abnormalRenalFunction
+      - abnormalLiverFunction
+      - strokeHistory
+      - bleedingHistory
+      - labileInr
     HasBledScoreForMajorBleedingRiskGrade:
       type: object
       properties:
@@ -1913,6 +2170,97 @@ components:
       - gradedAt
       description: 'Computed HAS-BLED grading result: per-criterion 0-1 sub-scores, summed total (0-9),
         derived risk band, and a summary of modifiable bleeding-risk factors.'
+    HasBledScoreForMajorBleedingRiskGradeCreate:
+      type: object
+      description: Writable fields to create or replace a HasBledScoreForMajorBleedingRiskGrade (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        hasBledScoreForMajorBleedingRiskId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        hypertensionPoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points (0 or 1) awarded for criterion H, uncontrolled hypertension.
+        renalPoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points (0 or 1) awarded for criterion A, abnormal renal function.
+        liverPoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points (0 or 1) awarded for criterion A, abnormal liver function.
+        strokePoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points (0 or 1) awarded for criterion S, stroke history.
+        bleedingPoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points (0 or 1) awarded for criterion B, bleeding history or predisposition.
+        labileInrPoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points (0 or 1) awarded for criterion L, labile INR.
+        elderlyPoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points (0 or 1) awarded for criterion E, elderly (age > 65).
+        drugsPoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points (0 or 1) awarded for criterion D, concomitant antiplatelets or NSAIDs.
+        alcoholPoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points (0 or 1) awarded for criterion D, alcohol >= 8 units per week.
+        totalScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Summed HAS-BLED score across the nine criteria (0-9).
+        riskBand:
+          type: string
+          enum:
+          - low
+          - moderate
+          - high
+          - ''
+          description: 'Derived risk band: low (0), moderate (1-2), or high (>= 3, higher major-bleeding
+            risk).'
+        modifiableFactors:
+          type: string
+          description: Free-text summary of the correctable bleeding-risk factors surfaced by the score
+            (uncontrolled hypertension, labile INR, antiplatelets/NSAIDs, excess alcohol).
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+      required:
+      - hasBledScoreForMajorBleedingRiskId
+      - riskBand
+      - modifiableFactors
+      - gradedAt
     HasBledScoreForMajorBleedingRiskGradeFlag:
       type: object
       properties:
@@ -1978,6 +2326,185 @@ components:
       description: Red-flag issues that fire independently of the total score, with priority and a suggested
         action for the clinical team. The four modifiable-factor flags surface correctable bleeding-risk
         factors rather than gate anticoagulation.
+    HasBledScoreForMajorBleedingRiskGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a HasBledScoreForMajorBleedingRiskGradeFlag (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        hasBledScoreForMajorBleedingRiskGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-HIGH-BLEEDING-RISK-001).
+        category:
+          type: string
+          enum:
+          - high-bleeding-risk
+          - modifiable-hypertension
+          - modifiable-labile-inr
+          - modifiable-drugs
+          - modifiable-alcohol
+          - incomplete-assessment
+          - other
+          - ''
+          description: 'Flag category: high-bleeding-risk, modifiable-hypertension, modifiable-labile-inr,
+            modifiable-drugs, modifiable-alcohol, incomplete-assessment, or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "optimise blood-pressure control", "review need
+            for concomitant NSAID").
+      required:
+      - hasBledScoreForMajorBleedingRiskGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    HasBledScoreForMajorBleedingRiskGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a HasBledScoreForMajorBleedingRiskGradeFlag (omitted
+        fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        hasBledScoreForMajorBleedingRiskGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-HIGH-BLEEDING-RISK-001).
+        category:
+          type: string
+          enum:
+          - high-bleeding-risk
+          - modifiable-hypertension
+          - modifiable-labile-inr
+          - modifiable-drugs
+          - modifiable-alcohol
+          - incomplete-assessment
+          - other
+          - ''
+          description: 'Flag category: high-bleeding-risk, modifiable-hypertension, modifiable-labile-inr,
+            modifiable-drugs, modifiable-alcohol, incomplete-assessment, or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "optimise blood-pressure control", "review need
+            for concomitant NSAID").
+    HasBledScoreForMajorBleedingRiskGradePatch:
+      type: object
+      description: Partial merge-patch fields for a HasBledScoreForMajorBleedingRiskGrade (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        hasBledScoreForMajorBleedingRiskId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        hypertensionPoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points (0 or 1) awarded for criterion H, uncontrolled hypertension.
+        renalPoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points (0 or 1) awarded for criterion A, abnormal renal function.
+        liverPoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points (0 or 1) awarded for criterion A, abnormal liver function.
+        strokePoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points (0 or 1) awarded for criterion S, stroke history.
+        bleedingPoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points (0 or 1) awarded for criterion B, bleeding history or predisposition.
+        labileInrPoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points (0 or 1) awarded for criterion L, labile INR.
+        elderlyPoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points (0 or 1) awarded for criterion E, elderly (age > 65).
+        drugsPoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points (0 or 1) awarded for criterion D, concomitant antiplatelets or NSAIDs.
+        alcoholPoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points (0 or 1) awarded for criterion D, alcohol >= 8 units per week.
+        totalScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Summed HAS-BLED score across the nine criteria (0-9).
+        riskBand:
+          type: string
+          enum:
+          - low
+          - moderate
+          - high
+          - ''
+          description: 'Derived risk band: low (0), moderate (1-2), or high (>= 3, higher major-bleeding
+            risk).'
+        modifiableFactors:
+          type: string
+          description: Free-text summary of the correctable bleeding-risk factors surfaced by the score
+            (uncontrolled hypertension, labile INR, antiplatelets/NSAIDs, excess alcohol).
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
     HasBledScoreForMajorBleedingRiskGradeRule:
       type: object
       properties:
@@ -2040,6 +2567,222 @@ components:
       - description
       description: 'Audit trail of every grading rule that fired during HAS-BLED computation: criterion,
         points contributed, category, and description.'
+    HasBledScoreForMajorBleedingRiskGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a HasBledScoreForMajorBleedingRiskGradeRule (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        hasBledScoreForMajorBleedingRiskGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-ELDERLY-1POINT-01).
+        criterion:
+          type: string
+          enum:
+          - hypertension
+          - renal
+          - liver
+          - stroke
+          - bleeding
+          - labile-inr
+          - elderly
+          - drugs
+          - alcohol
+          - band
+          description: 'Scored criterion the rule belongs to: hypertension, renal, liver, stroke, bleeding,
+            labile-inr, elderly, drugs, alcohol, or band.'
+        points:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points (0 or 1) contributed by this rule for its criterion.
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. criterion-fired, band).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - hasBledScoreForMajorBleedingRiskGradeId
+      - ruleId
+      - criterion
+      - category
+      - description
+    HasBledScoreForMajorBleedingRiskGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a HasBledScoreForMajorBleedingRiskGradeRule (omitted
+        fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        hasBledScoreForMajorBleedingRiskGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-ELDERLY-1POINT-01).
+        criterion:
+          type: string
+          enum:
+          - hypertension
+          - renal
+          - liver
+          - stroke
+          - bleeding
+          - labile-inr
+          - elderly
+          - drugs
+          - alcohol
+          - band
+          description: 'Scored criterion the rule belongs to: hypertension, renal, liver, stroke, bleeding,
+            labile-inr, elderly, drugs, alcohol, or band.'
+        points:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points (0 or 1) contributed by this rule for its criterion.
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. criterion-fired, band).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    HasBledScoreForMajorBleedingRiskPatch:
+      type: object
+      description: Partial merge-patch fields for a HasBledScoreForMajorBleedingRisk (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being assessed (delete restricted).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the assessing clinician (optional; delete restricted).
+        clinicianName:
+          type: string
+          maxLength: 255
+          description: Name of the assessing clinician as recorded on the assessment.
+        clinicianRole:
+          type: string
+          enum:
+          - doctor
+          - nurse
+          - pharmacist
+          - other
+          - ''
+          description: 'Role of the assessing clinician: doctor, nurse, pharmacist, or other.'
+        assessedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the assessment was performed.
+        careSetting:
+          type: string
+          enum:
+          - cardiology
+          - general-practice
+          - anticoagulation-clinic
+          - acute-medical
+          - other
+          - ''
+          description: 'Care setting: cardiology, general-practice, anticoagulation-clinic, acute-medical,
+            or other.'
+        anticoagulationStatus:
+          type: string
+          enum:
+          - 'on'
+          - considering
+          - ''
+          description: 'Whether the patient is already on, or is being considered for, oral anticoagulation:
+            on or considering.'
+        chaDsVascScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Optional paired CHA2DS2-VASc stroke-risk score (0-9), recorded as context only;
+            not computed by this form.
+        patientIdentifier:
+          type: string
+          maxLength: 100
+          description: Local patient identifier as recorded on the assessment.
+        ageYears:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Patient age in whole years; drives criterion E (elderly, > 65). NULL when unanswered,
+            contributing 0 points and raising a completeness flag.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Patient sex recorded for the assessment: female, male, intersex, or unknown.'
+        hypertensionUncontrolled:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Criterion H — uncontrolled hypertension (systolic blood pressure > 160 mmHg):
+            yes or no.'
+        abnormalRenalFunction:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Criterion A (renal) — abnormal renal function (dialysis, transplant, or creatinine
+            >= 200 umol/L): yes or no.'
+        abnormalLiverFunction:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Criterion A (liver) — abnormal liver function (cirrhosis, or bilirubin > 2x ULN
+            with transaminases > 3x ULN): yes or no.'
+        strokeHistory:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Criterion S — prior stroke: yes or no.'
+        bleedingHistory:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Criterion B — prior major bleed, bleeding diathesis, or anaemia: yes or no.'
+        labileInr:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Criterion L — labile INR (unstable or high INR, or time in therapeutic range <
+            60%): yes or no.'
     Patient:
       type: object
       properties:
@@ -2139,6 +2882,173 @@ components:
       - sex
       - allergiesSummary
       description: Patient demographic information used by the HAS-BLED assessment record.
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
+      required:
+      - name
+      - birthDate
+      - sex
+      - allergiesSummary
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
     Problem:
       type: object
       description: RFC 9457 problem details

@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -352,7 +352,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -436,7 +436,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -483,7 +483,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -611,7 +611,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/RockallScoreForUpperGastrointestinalBleedingGradeFlag'
+              $ref: '#/components/schemas/RockallScoreForUpperGastrointestinalBleedingGradeFlagCreate'
       responses:
         '200':
           description: The newly created RockallScoreForUpperGastrointestinalBleedingGradeFlag
@@ -695,7 +695,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/RockallScoreForUpperGastrointestinalBleedingGradeFlag'
+              $ref: '#/components/schemas/RockallScoreForUpperGastrointestinalBleedingGradeFlagPatch'
       responses:
         '200':
           description: The updated RockallScoreForUpperGastrointestinalBleedingGradeFlag
@@ -742,7 +742,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/RockallScoreForUpperGastrointestinalBleedingGradeFlag'
+              $ref: '#/components/schemas/RockallScoreForUpperGastrointestinalBleedingGradeFlagCreate'
       responses:
         '200':
           description: The updated RockallScoreForUpperGastrointestinalBleedingGradeFlag
@@ -870,7 +870,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/RockallScoreForUpperGastrointestinalBleedingGradeRule'
+              $ref: '#/components/schemas/RockallScoreForUpperGastrointestinalBleedingGradeRuleCreate'
       responses:
         '200':
           description: The newly created RockallScoreForUpperGastrointestinalBleedingGradeRule
@@ -954,7 +954,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/RockallScoreForUpperGastrointestinalBleedingGradeRule'
+              $ref: '#/components/schemas/RockallScoreForUpperGastrointestinalBleedingGradeRulePatch'
       responses:
         '200':
           description: The updated RockallScoreForUpperGastrointestinalBleedingGradeRule
@@ -1001,7 +1001,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/RockallScoreForUpperGastrointestinalBleedingGradeRule'
+              $ref: '#/components/schemas/RockallScoreForUpperGastrointestinalBleedingGradeRuleCreate'
       responses:
         '200':
           description: The updated RockallScoreForUpperGastrointestinalBleedingGradeRule
@@ -1128,7 +1128,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/RockallScoreForUpperGastrointestinalBleedingGrade'
+              $ref: '#/components/schemas/RockallScoreForUpperGastrointestinalBleedingGradeCreate'
       responses:
         '200':
           description: The newly created RockallScoreForUpperGastrointestinalBleedingGrade
@@ -1212,7 +1212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/RockallScoreForUpperGastrointestinalBleedingGrade'
+              $ref: '#/components/schemas/RockallScoreForUpperGastrointestinalBleedingGradePatch'
       responses:
         '200':
           description: The updated RockallScoreForUpperGastrointestinalBleedingGrade
@@ -1259,7 +1259,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/RockallScoreForUpperGastrointestinalBleedingGrade'
+              $ref: '#/components/schemas/RockallScoreForUpperGastrointestinalBleedingGradeCreate'
       responses:
         '200':
           description: The updated RockallScoreForUpperGastrointestinalBleedingGrade
@@ -1386,7 +1386,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/RockallScoreForUpperGastrointestinalBleeding'
+              $ref: '#/components/schemas/RockallScoreForUpperGastrointestinalBleedingCreate'
       responses:
         '200':
           description: The newly created RockallScoreForUpperGastrointestinalBleeding
@@ -1470,7 +1470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/RockallScoreForUpperGastrointestinalBleeding'
+              $ref: '#/components/schemas/RockallScoreForUpperGastrointestinalBleedingPatch'
       responses:
         '200':
           description: The updated RockallScoreForUpperGastrointestinalBleeding
@@ -1517,7 +1517,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/RockallScoreForUpperGastrointestinalBleeding'
+              $ref: '#/components/schemas/RockallScoreForUpperGastrointestinalBleedingCreate'
       responses:
         '200':
           description: The updated RockallScoreForUpperGastrointestinalBleeding
@@ -1656,6 +1656,125 @@ components:
       - registrationBody
       - registrationNumber
       description: Clinician identifying information for the assessing clinician.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Clinician full name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - doctor
+          - nurse
+          - gastroenterologist
+          - endoscopist
+          - other
+          - ''
+          description: 'Primary clinical role: doctor, nurse, gastroenterologist, endoscopist, or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Clinician full name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - doctor
+          - nurse
+          - gastroenterologist
+          - endoscopist
+          - other
+          - ''
+          description: 'Primary clinical role: doctor, nurse, gastroenterologist, endoscopist, or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
     Patient:
       type: object
       properties:
@@ -1755,6 +1874,173 @@ components:
       - sex
       - allergiesSummary
       description: Patient demographic information used by the Rockall assessment record.
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
+      required:
+      - name
+      - birthDate
+      - sex
+      - allergiesSummary
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
     Problem:
       type: object
       description: RFC 9457 problem details
@@ -1932,6 +2218,139 @@ components:
       description: 'Main Rockall assessment record: assessment context, patient identification, the three
         clinical parameter inputs (age, shock, comorbidity), and the two endoscopic parameter inputs (diagnosis,
         stigmata of recent haemorrhage).'
+    RockallScoreForUpperGastrointestinalBleedingCreate:
+      type: object
+      description: Writable fields to create or replace a RockallScoreForUpperGastrointestinalBleeding
+        (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being assessed (delete restricted).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the assessing clinician (optional; delete restricted).
+        clinicianName:
+          type: string
+          maxLength: 255
+          description: Name of the assessing clinician as recorded on the assessment.
+        clinicianRole:
+          type: string
+          enum:
+          - doctor
+          - nurse
+          - gastroenterologist
+          - endoscopist
+          - other
+          - ''
+          description: 'Role of the assessing clinician: doctor, nurse, gastroenterologist, endoscopist,
+            or other.'
+        assessedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the assessment was performed.
+        careSetting:
+          type: string
+          enum:
+          - emergency-department
+          - ward
+          - endoscopy-unit
+          - other
+          - ''
+          description: 'Care setting: emergency-department, ward, endoscopy-unit, or other.'
+        presentingComplaint:
+          type: string
+          description: Presenting complaint free text (e.g. haematemesis, melaena, coffee-ground vomiting).
+        patientIdentifier:
+          type: string
+          maxLength: 100
+          description: Local patient identifier as recorded on the assessment.
+        ageYears:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Clinical parameter — patient age in whole years; scores 0 (<60), 1 (60-79), or
+            2 (>=80).
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Patient sex recorded for the assessment: female, male, intersex, or unknown.'
+        systolicBloodPressureMmhg:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Clinical parameter (shock) — systolic blood pressure in mmHg; SBP < 100 scores
+            2 (hypotension).
+        heartRateBpm:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Clinical parameter (shock) — pulse in beats per minute; HR >= 100 scores 1 (tachycardia)
+            when not hypotensive.
+        comorbidity:
+          type: string
+          enum:
+          - none
+          - major
+          - severe
+          - ''
+          description: 'Clinical parameter — comorbidity: none (0), major (cardiac failure / ischaemic
+            heart disease / any major comorbidity, 2), or severe (renal failure / liver failure / disseminated
+            malignancy, 3).'
+        endoscopyPerformed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether endoscopy has been performed (yes / no); gates computation of the full
+            post-endoscopy score.
+        diagnosis:
+          type: string
+          enum:
+          - mallory-weiss-or-none
+          - all-other
+          - upper-gi-malignancy
+          - ''
+          description: 'Endoscopic parameter (full score only) — diagnosis: mallory-weiss-or-none (0),
+            all-other (1), or upper-gi-malignancy (2).'
+        stigmataRecentHaemorrhage:
+          type: string
+          enum:
+          - none-or-dark-spot
+          - high-risk
+          - ''
+          description: 'Endoscopic parameter (full score only) — stigmata of recent haemorrhage: none-or-dark-spot
+            (0) or high-risk (blood in upper GI tract, adherent clot, or visible / spurting vessel, 2).'
+        clinicalNote:
+          type: string
+          description: Free-text clinical note recorded with the assessment.
+      required:
+      - patientId
+      - clinicianName
+      - clinicianRole
+      - careSetting
+      - presentingComplaint
+      - patientIdentifier
+      - sex
+      - comorbidity
+      - endoscopyPerformed
+      - diagnosis
+      - stigmataRecentHaemorrhage
+      - clinicalNote
     RockallScoreForUpperGastrointestinalBleedingGrade:
       type: object
       properties:
@@ -2018,6 +2437,78 @@ components:
       - gradedAt
       description: 'Computed Rockall grading result: per-parameter points, the pre-endoscopy clinical
         score (0-7), the full post-endoscopy score (0-11 or null), and the derived risk band.'
+    RockallScoreForUpperGastrointestinalBleedingGradeCreate:
+      type: object
+      description: Writable fields to create or replace a RockallScoreForUpperGastrointestinalBleedingGrade
+        (server-managed id, created_at, and updated_at omitted).
+      properties:
+        rockallScoreForUpperGastrointestinalBleedingId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        agePoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points (0-2) awarded for the age parameter.
+        shockPoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points (0-2) awarded for the shock parameter, derived from systolic blood pressure
+            and pulse.
+        comorbidityPoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points (0, 2, or 3) awarded for the comorbidity parameter.
+        clinicalScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Pre-endoscopy clinical Rockall score: age + shock + comorbidity points (0-7).'
+        diagnosisPoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points (0-2) awarded for the diagnosis parameter (full score only).
+        stigmataPoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points (0 or 2) awarded for the stigmata-of-recent-haemorrhage parameter (full
+            score only).
+        fullScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Full post-endoscopy Rockall score: clinical + diagnosis + stigmata points (0-11);
+            null when endoscopy has not been performed.'
+        riskBand:
+          type: string
+          enum:
+          - low
+          - intermediate
+          - high
+          - clinical-only
+          - ''
+          description: 'Derived risk band: low (full <= 2, or clinical 0), intermediate (full 3-4), high
+            (full >= 5), or clinical-only (no endoscopy and clinical > 0).'
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+      required:
+      - rockallScoreForUpperGastrointestinalBleedingId
+      - riskBand
+      - gradedAt
     RockallScoreForUpperGastrointestinalBleedingGradeFlag:
       type: object
       properties:
@@ -2080,6 +2571,163 @@ components:
       - suggestedAction
       description: Red-flag issues that fire independently of the total score, with priority and a suggested
         action for the clinical team.
+    RockallScoreForUpperGastrointestinalBleedingGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a RockallScoreForUpperGastrointestinalBleedingGradeFlag
+        (server-managed id, created_at, and updated_at omitted).
+      properties:
+        rockallScoreForUpperGastrointestinalBleedingGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-HIGH-MORTALITY-RISK-001).
+        category:
+          type: string
+          enum:
+          - high-mortality-risk
+          - shock
+          - high-risk-stigmata
+          - upper-gi-malignancy
+          - incomplete
+          - other
+          - ''
+          description: 'Flag category: high-mortality-risk, shock, high-risk-stigmata, upper-gi-malignancy,
+            incomplete, or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "admit, monitor, arrange endoscopic intervention").
+      required:
+      - rockallScoreForUpperGastrointestinalBleedingGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    RockallScoreForUpperGastrointestinalBleedingGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a RockallScoreForUpperGastrointestinalBleedingGradeFlag
+        (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        rockallScoreForUpperGastrointestinalBleedingGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-HIGH-MORTALITY-RISK-001).
+        category:
+          type: string
+          enum:
+          - high-mortality-risk
+          - shock
+          - high-risk-stigmata
+          - upper-gi-malignancy
+          - incomplete
+          - other
+          - ''
+          description: 'Flag category: high-mortality-risk, shock, high-risk-stigmata, upper-gi-malignancy,
+            incomplete, or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "admit, monitor, arrange endoscopic intervention").
+    RockallScoreForUpperGastrointestinalBleedingGradePatch:
+      type: object
+      description: Partial merge-patch fields for a RockallScoreForUpperGastrointestinalBleedingGrade
+        (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        rockallScoreForUpperGastrointestinalBleedingId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        agePoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points (0-2) awarded for the age parameter.
+        shockPoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points (0-2) awarded for the shock parameter, derived from systolic blood pressure
+            and pulse.
+        comorbidityPoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points (0, 2, or 3) awarded for the comorbidity parameter.
+        clinicalScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Pre-endoscopy clinical Rockall score: age + shock + comorbidity points (0-7).'
+        diagnosisPoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points (0-2) awarded for the diagnosis parameter (full score only).
+        stigmataPoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points (0 or 2) awarded for the stigmata-of-recent-haemorrhage parameter (full
+            score only).
+        fullScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Full post-endoscopy Rockall score: clinical + diagnosis + stigmata points (0-11);
+            null when endoscopy has not been performed.'
+        riskBand:
+          type: string
+          enum:
+          - low
+          - intermediate
+          - high
+          - clinical-only
+          - ''
+          description: 'Derived risk band: low (full <= 2, or clinical 0), intermediate (full 3-4), high
+            (full >= 5), or clinical-only (no endoscopy and clinical > 0).'
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
     RockallScoreForUpperGastrointestinalBleedingGradeRule:
       type: object
       properties:
@@ -2138,3 +2786,205 @@ components:
       - description
       description: 'Audit trail of every grading rule that fired during Rockall computation: parameter,
         points contributed, category, and description.'
+    RockallScoreForUpperGastrointestinalBleedingGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a RockallScoreForUpperGastrointestinalBleedingGradeRule
+        (server-managed id, created_at, and updated_at omitted).
+      properties:
+        rockallScoreForUpperGastrointestinalBleedingGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-AGE-2POINT-01).
+        parameter:
+          type: string
+          enum:
+          - age
+          - shock
+          - comorbidity
+          - diagnosis
+          - stigmata
+          - band
+          description: 'Scored parameter the rule belongs to: age, shock, comorbidity, diagnosis, stigmata,
+            or band.'
+        points:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points contributed by this rule for its parameter.
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. threshold-band, risk-band).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - rockallScoreForUpperGastrointestinalBleedingGradeId
+      - ruleId
+      - parameter
+      - category
+      - description
+    RockallScoreForUpperGastrointestinalBleedingGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a RockallScoreForUpperGastrointestinalBleedingGradeRule
+        (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        rockallScoreForUpperGastrointestinalBleedingGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-AGE-2POINT-01).
+        parameter:
+          type: string
+          enum:
+          - age
+          - shock
+          - comorbidity
+          - diagnosis
+          - stigmata
+          - band
+          description: 'Scored parameter the rule belongs to: age, shock, comorbidity, diagnosis, stigmata,
+            or band.'
+        points:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points contributed by this rule for its parameter.
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. threshold-band, risk-band).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    RockallScoreForUpperGastrointestinalBleedingPatch:
+      type: object
+      description: Partial merge-patch fields for a RockallScoreForUpperGastrointestinalBleeding (omitted
+        fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being assessed (delete restricted).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the assessing clinician (optional; delete restricted).
+        clinicianName:
+          type: string
+          maxLength: 255
+          description: Name of the assessing clinician as recorded on the assessment.
+        clinicianRole:
+          type: string
+          enum:
+          - doctor
+          - nurse
+          - gastroenterologist
+          - endoscopist
+          - other
+          - ''
+          description: 'Role of the assessing clinician: doctor, nurse, gastroenterologist, endoscopist,
+            or other.'
+        assessedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the assessment was performed.
+        careSetting:
+          type: string
+          enum:
+          - emergency-department
+          - ward
+          - endoscopy-unit
+          - other
+          - ''
+          description: 'Care setting: emergency-department, ward, endoscopy-unit, or other.'
+        presentingComplaint:
+          type: string
+          description: Presenting complaint free text (e.g. haematemesis, melaena, coffee-ground vomiting).
+        patientIdentifier:
+          type: string
+          maxLength: 100
+          description: Local patient identifier as recorded on the assessment.
+        ageYears:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Clinical parameter — patient age in whole years; scores 0 (<60), 1 (60-79), or
+            2 (>=80).
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Patient sex recorded for the assessment: female, male, intersex, or unknown.'
+        systolicBloodPressureMmhg:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Clinical parameter (shock) — systolic blood pressure in mmHg; SBP < 100 scores
+            2 (hypotension).
+        heartRateBpm:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Clinical parameter (shock) — pulse in beats per minute; HR >= 100 scores 1 (tachycardia)
+            when not hypotensive.
+        comorbidity:
+          type: string
+          enum:
+          - none
+          - major
+          - severe
+          - ''
+          description: 'Clinical parameter — comorbidity: none (0), major (cardiac failure / ischaemic
+            heart disease / any major comorbidity, 2), or severe (renal failure / liver failure / disseminated
+            malignancy, 3).'
+        endoscopyPerformed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether endoscopy has been performed (yes / no); gates computation of the full
+            post-endoscopy score.
+        diagnosis:
+          type: string
+          enum:
+          - mallory-weiss-or-none
+          - all-other
+          - upper-gi-malignancy
+          - ''
+          description: 'Endoscopic parameter (full score only) — diagnosis: mallory-weiss-or-none (0),
+            all-other (1), or upper-gi-malignancy (2).'
+        stigmataRecentHaemorrhage:
+          type: string
+          enum:
+          - none-or-dark-spot
+          - high-risk
+          - ''
+          description: 'Endoscopic parameter (full score only) — stigmata of recent haemorrhage: none-or-dark-spot
+            (0) or high-risk (blood in upper GI tract, adherent clot, or visible / spurting vessel, 2).'
+        clinicalNote:
+          type: string
+          description: Free-text clinical note recorded with the assessment.

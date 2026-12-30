@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentTestResultItem"
+              $ref: "#/components/schemas/AssessmentTestResultItemCreate"
       responses:
         "200":
           description: The newly created AssessmentTestResultItem
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentTestResultItem"
+              $ref: "#/components/schemas/AssessmentTestResultItemPatch"
       responses:
         "200":
           description: The updated AssessmentTestResultItem
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentTestResultItem"
+              $ref: "#/components/schemas/AssessmentTestResultItemCreate"
       responses:
         "200":
           description: The updated AssessmentTestResultItem
@@ -339,3 +339,57 @@ components:
         - result
         - sort_order
       description: Individual test result entry with test type, allergen tested, and result.
+    AssessmentTestResultItemCreate:
+      type: object
+      description: Writable fields to create or replace a AssessmentTestResultItem (server-managed id, created_at, and updated_at omitted).
+      properties:
+        testing_results_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment_testing_results table.
+        test_type:
+          type: string
+          maxLength: 255
+          description: Test type.
+        allergen:
+          type: string
+          maxLength: 255
+          description: Allergen.
+        result:
+          type: string
+          maxLength: 255
+          description: Result.
+        sort_order:
+          type: integer
+          format: int32
+          description: Sort order.
+      required:
+        - testing_results_id
+        - test_type
+        - allergen
+        - result
+        - sort_order
+    AssessmentTestResultItemPatch:
+      type: object
+      description: Partial merge-patch fields for a AssessmentTestResultItem (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        testing_results_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment_testing_results table.
+        test_type:
+          type: string
+          maxLength: 255
+          description: Test type.
+        allergen:
+          type: string
+          maxLength: 255
+          description: Allergen.
+        result:
+          type: string
+          maxLength: 255
+          description: Result.
+        sort_order:
+          type: integer
+          format: int32
+          description: Sort order.

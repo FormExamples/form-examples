@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/OutpatientOutcomeFollowup"
+              $ref: "#/components/schemas/OutpatientOutcomeFollowupCreate"
       responses:
         "200":
           description: The newly created OutpatientOutcomeFollowup
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/OutpatientOutcomeFollowup"
+              $ref: "#/components/schemas/OutpatientOutcomeFollowupPatch"
       responses:
         "200":
           description: The updated OutpatientOutcomeFollowup
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/OutpatientOutcomeFollowup"
+              $ref: "#/components/schemas/OutpatientOutcomeFollowupCreate"
       responses:
         "200":
           description: The updated OutpatientOutcomeFollowup
@@ -342,3 +342,64 @@ components:
         - onward_referral_specialty
         - followup_notes
       description: "Follow-up plan: disposition, next appointment date, onward referral, and clinician notes."
+    OutpatientOutcomeFollowupCreate:
+      type: object
+      description: Writable fields to create or replace a OutpatientOutcomeFollowup (server-managed id, created_at, and updated_at omitted).
+      properties:
+        outpatient_outcome_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        disposition:
+          type: string
+          enum:
+            - discharge
+            - pifu
+            - follow_up_booked
+            - onward_referral
+            - ""
+          description: "Disposition: discharge, pifu (patient-initiated follow-up), follow_up_booked, onward_referral, or empty."
+        next_appointment_date:
+          type: [string, 'null']
+          format: date
+          description: Date of the next booked appointment, if any.
+        onward_referral_specialty:
+          type: string
+          maxLength: 100
+          description: Specialty referred to, if disposition is onward_referral.
+        followup_notes:
+          type: string
+          description: Free-text clinician notes about the follow-up plan.
+      required:
+        - outpatient_outcome_id
+        - disposition
+        - onward_referral_specialty
+        - followup_notes
+    OutpatientOutcomeFollowupPatch:
+      type: object
+      description: Partial merge-patch fields for a OutpatientOutcomeFollowup (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        outpatient_outcome_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        disposition:
+          type: string
+          enum:
+            - discharge
+            - pifu
+            - follow_up_booked
+            - onward_referral
+            - ""
+          description: "Disposition: discharge, pifu (patient-initiated follow-up), follow_up_booked, onward_referral, or empty."
+        next_appointment_date:
+          type: [string, 'null']
+          format: date
+          description: Date of the next booked appointment, if any.
+        onward_referral_specialty:
+          type: string
+          maxLength: 100
+          description: Specialty referred to, if disposition is onward_referral.
+        followup_notes:
+          type: string
+          description: Free-text clinician notes about the follow-up plan.

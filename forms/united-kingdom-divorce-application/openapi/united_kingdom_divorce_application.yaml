@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedKingdomDivorceApplication"
+              $ref: "#/components/schemas/UnitedKingdomDivorceApplicationCreate"
       responses:
         "200":
           description: The newly created UnitedKingdomDivorceApplication
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedKingdomDivorceApplication"
+              $ref: "#/components/schemas/UnitedKingdomDivorceApplicationPatch"
       responses:
         "200":
           description: The updated UnitedKingdomDivorceApplication
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UnitedKingdomDivorceApplication"
+              $ref: "#/components/schemas/UnitedKingdomDivorceApplicationCreate"
       responses:
         "200":
           description: The updated UnitedKingdomDivorceApplication
@@ -591,3 +591,531 @@ components:
         - respondent_acknowledged
         - final_order_delay_explained
       description: "Main United Kingdom divorce or dissolution application record (D8, D84, D36): application type and stage, marriage and certificate, jurisdiction facts, parties and service address, children and financial arrangements, and stage dates. Readiness classification, fired rules, and flags live in child tables."
+    UnitedKingdomDivorceApplicationCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedKingdomDivorceApplication (server-managed id, created_at, and updated_at omitted).
+      properties:
+        applicant_id:
+          type: string
+          format: uuid
+          description: Foreign key to the applicant (restrict delete).
+        caseworker_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the caseworker (restrict delete); optional.
+        application_type:
+          type: string
+          enum:
+            - divorce
+            - dissolution
+            - ""
+          description: Whether the application is for a divorce (marriage) or the dissolution of a civil partnership.
+        application_mode:
+          type: string
+          enum:
+            - sole
+            - joint
+            - ""
+          description: Sole application by one spouse, or joint application by both.
+        stage:
+          type: string
+          enum:
+            - application
+            - conditional-order
+            - final-order
+            - ""
+          description: "Which stage the user is checking: application (D8 or online), conditional order (D84), or final order (D36)."
+        as_of_date:
+          type: [string, 'null']
+          format: date
+          description: The date the check is made, against which the time gates are tested.
+        domestic_abuse_risk:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether there is a risk of domestic abuse. A joint application is not suitable where there is (yes/no).
+        marriage_date:
+          type: [string, 'null']
+          format: date
+          description: Date of the marriage or civil partnership formation.
+        marriage_place:
+          type: string
+          description: Place where the marriage or civil partnership was formed.
+        marriage_country:
+          type: string
+          description: Country where the marriage or civil partnership was formed.
+        legally_recognised:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the marriage or civil partnership is legally recognised in the United Kingdom (yes/no).
+        breakdown_confirmed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the applicant states that the relationship has broken down irretrievably (yes/no).
+        marriage_certificate_type:
+          type: string
+          enum:
+            - original
+            - certified-copy
+            - not-held
+            - ""
+          description: "The marriage certificate held: original, certified-copy, or not-held."
+        certificate_in_english:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the marriage certificate is in English (yes/no).
+        certified_translation:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether a certified translation of the marriage certificate is held (yes/no).
+        name_changed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether a name has been changed since the marriage (yes/no).
+        name_change_proof:
+          type: string
+          enum:
+            - marriage-certificate
+            - deed-poll
+            - none
+            - ""
+          description: "Proof of the name change: marriage-certificate, deed-poll, or none."
+        applicant_habitual_resident:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the applicant is habitually resident in England and Wales (yes/no).
+        applicant_residence_months:
+          type: [integer, 'null']
+          format: int32
+          description: Months the applicant has been habitually resident in England and Wales.
+        applicant_domiciled:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the applicant is domiciled in England and Wales (yes/no).
+        respondent_habitual_resident:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the other spouse is habitually resident in England and Wales (yes/no).
+        respondent_domiciled:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the other spouse is domiciled in England and Wales (yes/no).
+        last_habitually_resident_together:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether both were last habitually resident in England and Wales and one still resides there (yes/no).
+        applicant_name:
+          type: string
+          description: Full name of the applicant as it appears on the application.
+        applicant_address:
+          type: string
+          description: Postal address of the applicant.
+        applicant_email:
+          type: string
+          description: Email address of the applicant.
+        respondent_name:
+          type: string
+          description: Full name of the other spouse (the respondent, or the second joint applicant).
+        respondent_address:
+          type: string
+          description: Postal address of the other spouse; the service address for a sole application.
+        respondent_email:
+          type: string
+          description: Email address of the other spouse, used to serve papers online.
+        respondent_address_known:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the current address of the other spouse is known (yes/no).
+        service_method:
+          type: string
+          enum:
+            - email
+            - post
+            - alternative-service
+            - ""
+          description: "How the application is served on the other spouse: email, post, or alternative-service."
+        children_under_18:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether there are children of the family under 18 (yes/no).
+        children_count:
+          type: [integer, 'null']
+          format: int32
+          description: Number of children of the family under 18.
+        children_arrangements:
+          type: string
+          enum:
+            - agreed
+            - not-agreed
+            - undecided
+            - ""
+          description: "State of the arrangements for the children: agreed, not-agreed, or undecided."
+        children_note:
+          type: string
+          description: Free-text note on the children arrangements.
+        financial_order_intended:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - undecided
+            - ""
+          description: "Whether a financial order on money and property is intended: yes, no, or undecided."
+        financial_order_applied:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether a financial order has been applied for (yes/no).
+        fee_status:
+          type: string
+          enum:
+            - paid
+            - help-with-fees-approved
+            - help-with-fees-pending
+            - unpaid
+            - ""
+          description: "Status of the court fee: paid, help-with-fees-approved, help-with-fees-pending, or unpaid."
+        application_issued_date:
+          type: [string, 'null']
+          format: date
+          description: Date the court issued the application; the 20-week reflection period runs from it.
+        respondent_acknowledged:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the other spouse has returned the acknowledgement of service (yes/no).
+        conditional_order_granted_date:
+          type: [string, 'null']
+          format: date
+          description: Date the conditional order was made; the 6 weeks and 1 day wait runs from it.
+        final_order_delay_explained:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the reason for waiting more than 12 months to apply for the final order is explained (yes/no).
+      required:
+        - applicant_id
+        - application_type
+        - application_mode
+        - stage
+        - domestic_abuse_risk
+        - marriage_place
+        - marriage_country
+        - legally_recognised
+        - breakdown_confirmed
+        - marriage_certificate_type
+        - certificate_in_english
+        - certified_translation
+        - name_changed
+        - name_change_proof
+        - applicant_habitual_resident
+        - applicant_domiciled
+        - respondent_habitual_resident
+        - respondent_domiciled
+        - last_habitually_resident_together
+        - applicant_name
+        - applicant_address
+        - applicant_email
+        - respondent_name
+        - respondent_address
+        - respondent_email
+        - respondent_address_known
+        - service_method
+        - children_under_18
+        - children_arrangements
+        - children_note
+        - financial_order_intended
+        - financial_order_applied
+        - fee_status
+        - respondent_acknowledged
+        - final_order_delay_explained
+    UnitedKingdomDivorceApplicationPatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedKingdomDivorceApplication (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        applicant_id:
+          type: string
+          format: uuid
+          description: Foreign key to the applicant (restrict delete).
+        caseworker_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the caseworker (restrict delete); optional.
+        application_type:
+          type: string
+          enum:
+            - divorce
+            - dissolution
+            - ""
+          description: Whether the application is for a divorce (marriage) or the dissolution of a civil partnership.
+        application_mode:
+          type: string
+          enum:
+            - sole
+            - joint
+            - ""
+          description: Sole application by one spouse, or joint application by both.
+        stage:
+          type: string
+          enum:
+            - application
+            - conditional-order
+            - final-order
+            - ""
+          description: "Which stage the user is checking: application (D8 or online), conditional order (D84), or final order (D36)."
+        as_of_date:
+          type: [string, 'null']
+          format: date
+          description: The date the check is made, against which the time gates are tested.
+        domestic_abuse_risk:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether there is a risk of domestic abuse. A joint application is not suitable where there is (yes/no).
+        marriage_date:
+          type: [string, 'null']
+          format: date
+          description: Date of the marriage or civil partnership formation.
+        marriage_place:
+          type: string
+          description: Place where the marriage or civil partnership was formed.
+        marriage_country:
+          type: string
+          description: Country where the marriage or civil partnership was formed.
+        legally_recognised:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the marriage or civil partnership is legally recognised in the United Kingdom (yes/no).
+        breakdown_confirmed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the applicant states that the relationship has broken down irretrievably (yes/no).
+        marriage_certificate_type:
+          type: string
+          enum:
+            - original
+            - certified-copy
+            - not-held
+            - ""
+          description: "The marriage certificate held: original, certified-copy, or not-held."
+        certificate_in_english:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the marriage certificate is in English (yes/no).
+        certified_translation:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether a certified translation of the marriage certificate is held (yes/no).
+        name_changed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether a name has been changed since the marriage (yes/no).
+        name_change_proof:
+          type: string
+          enum:
+            - marriage-certificate
+            - deed-poll
+            - none
+            - ""
+          description: "Proof of the name change: marriage-certificate, deed-poll, or none."
+        applicant_habitual_resident:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the applicant is habitually resident in England and Wales (yes/no).
+        applicant_residence_months:
+          type: [integer, 'null']
+          format: int32
+          description: Months the applicant has been habitually resident in England and Wales.
+        applicant_domiciled:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the applicant is domiciled in England and Wales (yes/no).
+        respondent_habitual_resident:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the other spouse is habitually resident in England and Wales (yes/no).
+        respondent_domiciled:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the other spouse is domiciled in England and Wales (yes/no).
+        last_habitually_resident_together:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether both were last habitually resident in England and Wales and one still resides there (yes/no).
+        applicant_name:
+          type: string
+          description: Full name of the applicant as it appears on the application.
+        applicant_address:
+          type: string
+          description: Postal address of the applicant.
+        applicant_email:
+          type: string
+          description: Email address of the applicant.
+        respondent_name:
+          type: string
+          description: Full name of the other spouse (the respondent, or the second joint applicant).
+        respondent_address:
+          type: string
+          description: Postal address of the other spouse; the service address for a sole application.
+        respondent_email:
+          type: string
+          description: Email address of the other spouse, used to serve papers online.
+        respondent_address_known:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the current address of the other spouse is known (yes/no).
+        service_method:
+          type: string
+          enum:
+            - email
+            - post
+            - alternative-service
+            - ""
+          description: "How the application is served on the other spouse: email, post, or alternative-service."
+        children_under_18:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether there are children of the family under 18 (yes/no).
+        children_count:
+          type: [integer, 'null']
+          format: int32
+          description: Number of children of the family under 18.
+        children_arrangements:
+          type: string
+          enum:
+            - agreed
+            - not-agreed
+            - undecided
+            - ""
+          description: "State of the arrangements for the children: agreed, not-agreed, or undecided."
+        children_note:
+          type: string
+          description: Free-text note on the children arrangements.
+        financial_order_intended:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - undecided
+            - ""
+          description: "Whether a financial order on money and property is intended: yes, no, or undecided."
+        financial_order_applied:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether a financial order has been applied for (yes/no).
+        fee_status:
+          type: string
+          enum:
+            - paid
+            - help-with-fees-approved
+            - help-with-fees-pending
+            - unpaid
+            - ""
+          description: "Status of the court fee: paid, help-with-fees-approved, help-with-fees-pending, or unpaid."
+        application_issued_date:
+          type: [string, 'null']
+          format: date
+          description: Date the court issued the application; the 20-week reflection period runs from it.
+        respondent_acknowledged:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the other spouse has returned the acknowledgement of service (yes/no).
+        conditional_order_granted_date:
+          type: [string, 'null']
+          format: date
+          description: Date the conditional order was made; the 6 weeks and 1 day wait runs from it.
+        final_order_delay_explained:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the reason for waiting more than 12 months to apply for the final order is explained (yes/no).

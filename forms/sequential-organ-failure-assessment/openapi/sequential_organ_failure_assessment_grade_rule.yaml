@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/SequentialOrganFailureAssessmentGradeRule"
+              $ref: "#/components/schemas/SequentialOrganFailureAssessmentGradeRuleCreate"
       responses:
         "200":
           description: The newly created SequentialOrganFailureAssessmentGradeRule
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/SequentialOrganFailureAssessmentGradeRule"
+              $ref: "#/components/schemas/SequentialOrganFailureAssessmentGradeRulePatch"
       responses:
         "200":
           description: The updated SequentialOrganFailureAssessmentGradeRule
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/SequentialOrganFailureAssessmentGradeRule"
+              $ref: "#/components/schemas/SequentialOrganFailureAssessmentGradeRuleCreate"
       responses:
         "200":
           description: The updated SequentialOrganFailureAssessmentGradeRule
@@ -353,3 +353,85 @@ components:
         - category
         - description
       description: "Audit trail of every grading rule that fired during SOFA computation: organ system or derivation, points contributed, category, and description."
+    SequentialOrganFailureAssessmentGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a SequentialOrganFailureAssessmentGradeRule (server-managed id, created_at, and updated_at omitted).
+      properties:
+        sequential_organ_failure_assessment_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-RESPIRATION-3POINT-01).
+        parameter:
+          type: string
+          enum:
+            - respiration
+            - coagulation
+            - liver
+            - cardiovascular
+            - cns
+            - renal
+            - total
+            - delta
+            - band
+            - sepsis
+          description: "Organ system or derivation the rule belongs to: respiration, coagulation, liver, cardiovascular, cns, renal, total, delta, band, or sepsis."
+        points:
+          type: [integer, 'null']
+          format: int32
+          description: Points (0-4) contributed by this rule for its organ system.
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. threshold-band, mortality-band, sepsis-criterion).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+        - sequential_organ_failure_assessment_grade_id
+        - rule_id
+        - parameter
+        - category
+        - description
+    SequentialOrganFailureAssessmentGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a SequentialOrganFailureAssessmentGradeRule (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        sequential_organ_failure_assessment_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-RESPIRATION-3POINT-01).
+        parameter:
+          type: string
+          enum:
+            - respiration
+            - coagulation
+            - liver
+            - cardiovascular
+            - cns
+            - renal
+            - total
+            - delta
+            - band
+            - sepsis
+          description: "Organ system or derivation the rule belongs to: respiration, coagulation, liver, cardiovascular, cns, renal, total, delta, band, or sepsis."
+        points:
+          type: [integer, 'null']
+          format: int32
+          description: Points (0-4) contributed by this rule for its organ system.
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. threshold-band, mortality-band, sepsis-criterion).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.

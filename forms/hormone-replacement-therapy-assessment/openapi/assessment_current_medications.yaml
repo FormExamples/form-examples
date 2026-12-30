@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentCurrentMedications"
+              $ref: "#/components/schemas/AssessmentCurrentMedicationsCreate"
       responses:
         "200":
           description: The newly created AssessmentCurrentMedications
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentCurrentMedications"
+              $ref: "#/components/schemas/AssessmentCurrentMedicationsPatch"
       responses:
         "200":
           description: The updated AssessmentCurrentMedications
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentCurrentMedications"
+              $ref: "#/components/schemas/AssessmentCurrentMedicationsCreate"
       responses:
         "200":
           description: The updated AssessmentCurrentMedications
@@ -405,3 +405,180 @@ components:
         - anticoagulant_details
         - medication_notes
       description: "Current medications section: HRT status, regular medications, herbal supplements, and anticoagulants. One-to-one child of assessment."
+    AssessmentCurrentMedicationsCreate:
+      type: object
+      description: Writable fields to create or replace a AssessmentCurrentMedications (server-managed id, created_at, and updated_at omitted).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        takes_regular_medications:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the patient takes regular prescription medications: yes, no, or empty string."
+        current_hrt:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the patient is currently taking HRT: yes, no, or empty string."
+        current_hrt_type:
+          type: string
+          enum:
+            - oestrogen-only
+            - combined
+            - tibolone
+            - local-oestrogen
+            - ""
+          description: "Current HRT type: oestrogen-only, combined, tibolone, local-oestrogen, or empty string."
+        current_hrt_route:
+          type: string
+          enum:
+            - oral
+            - transdermal-patch
+            - transdermal-gel
+            - vaginal
+            - implant
+            - ""
+          description: "Current HRT route: oral, transdermal-patch, transdermal-gel, vaginal, implant, or empty string."
+        current_hrt_duration:
+          type: string
+          maxLength: 50
+          description: Duration of current HRT use (e.g. 6 months, 2 years).
+        previous_hrt:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the patient has previously taken HRT: yes, no, or empty string."
+        previous_hrt_details:
+          type: string
+          description: Details of previous HRT use.
+        reason_for_stopping_hrt:
+          type: string
+          description: Reason for stopping previous HRT.
+        takes_herbal_supplements:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the patient takes herbal or alternative remedies: yes, no, or empty string."
+        herbal_supplement_details:
+          type: string
+          description: Details of herbal supplements (e.g. black cohosh, red clover).
+        takes_anticoagulants:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the patient takes anticoagulants: yes, no, or empty string."
+        anticoagulant_details:
+          type: string
+          description: Details of anticoagulant therapy.
+        medication_notes:
+          type: string
+          description: Free-text notes on medications.
+      required:
+        - assessment_id
+        - takes_regular_medications
+        - current_hrt
+        - current_hrt_type
+        - current_hrt_route
+        - current_hrt_duration
+        - previous_hrt
+        - previous_hrt_details
+        - reason_for_stopping_hrt
+        - takes_herbal_supplements
+        - herbal_supplement_details
+        - takes_anticoagulants
+        - anticoagulant_details
+        - medication_notes
+    AssessmentCurrentMedicationsPatch:
+      type: object
+      description: Partial merge-patch fields for a AssessmentCurrentMedications (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        takes_regular_medications:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the patient takes regular prescription medications: yes, no, or empty string."
+        current_hrt:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the patient is currently taking HRT: yes, no, or empty string."
+        current_hrt_type:
+          type: string
+          enum:
+            - oestrogen-only
+            - combined
+            - tibolone
+            - local-oestrogen
+            - ""
+          description: "Current HRT type: oestrogen-only, combined, tibolone, local-oestrogen, or empty string."
+        current_hrt_route:
+          type: string
+          enum:
+            - oral
+            - transdermal-patch
+            - transdermal-gel
+            - vaginal
+            - implant
+            - ""
+          description: "Current HRT route: oral, transdermal-patch, transdermal-gel, vaginal, implant, or empty string."
+        current_hrt_duration:
+          type: string
+          maxLength: 50
+          description: Duration of current HRT use (e.g. 6 months, 2 years).
+        previous_hrt:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the patient has previously taken HRT: yes, no, or empty string."
+        previous_hrt_details:
+          type: string
+          description: Details of previous HRT use.
+        reason_for_stopping_hrt:
+          type: string
+          description: Reason for stopping previous HRT.
+        takes_herbal_supplements:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the patient takes herbal or alternative remedies: yes, no, or empty string."
+        herbal_supplement_details:
+          type: string
+          description: Details of herbal supplements (e.g. black cohosh, red clover).
+        takes_anticoagulants:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the patient takes anticoagulants: yes, no, or empty string."
+        anticoagulant_details:
+          type: string
+          description: Details of anticoagulant therapy.
+        medication_notes:
+          type: string
+          description: Free-text notes on medications.

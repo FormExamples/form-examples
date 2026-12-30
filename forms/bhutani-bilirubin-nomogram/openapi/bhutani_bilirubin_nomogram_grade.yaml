@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/BhutaniBilirubinNomogramGrade"
+              $ref: "#/components/schemas/BhutaniBilirubinNomogramGradeCreate"
       responses:
         "200":
           description: The newly created BhutaniBilirubinNomogramGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/BhutaniBilirubinNomogramGrade"
+              $ref: "#/components/schemas/BhutaniBilirubinNomogramGradePatch"
       responses:
         "200":
           description: The updated BhutaniBilirubinNomogramGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/BhutaniBilirubinNomogramGrade"
+              $ref: "#/components/schemas/BhutaniBilirubinNomogramGradeCreate"
       responses:
         "200":
           description: The updated BhutaniBilirubinNomogramGrade
@@ -368,3 +368,116 @@ components:
         - above_exchange_threshold
         - graded_at
       description: "Computed Bhutani bilirubin nomogram classification result (1:1): percentile risk zone, mirrored percentile band, interpolated gestation-specific phototherapy and exchange thresholds, and the yes/no above-threshold signals."
+    BhutaniBilirubinNomogramGradeCreate:
+      type: object
+      description: Writable fields to create or replace a BhutaniBilirubinNomogramGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        bhutani_bilirubin_nomogram_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        risk_zone:
+          type: [string, 'null']
+          enum:
+            - low
+            - low-intermediate
+            - high-intermediate
+            - high
+            - ""
+            - null
+          description: "Percentile risk zone assigned by the nomogram: low, low-intermediate, high-intermediate, or high (null when age or TSB is missing)."
+        percentile_band:
+          type: [string, 'null']
+          enum:
+            - <40
+            - 40-75
+            - 75-95
+            - ">=95"
+            - ""
+            - null
+          description: "Percentile band mirroring the risk zone: <40, 40-75, 75-95, or >=95. Null while an answer it needs is missing."
+        phototherapy_threshold_umol_l:
+          type: [number, 'null']
+          format: double
+          description: Interpolated gestation-specific phototherapy threshold at the infant age in micromoles per litre (umol/L).
+        exchange_threshold_umol_l:
+          type: [number, 'null']
+          format: double
+          description: Interpolated gestation-specific exchange-transfusion threshold at the infant age in micromoles per litre (umol/L).
+        above_phototherapy_threshold:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the measured TSB is at or above the phototherapy threshold: yes or no."
+        above_exchange_threshold:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the measured TSB is at or above the exchange-transfusion threshold: yes or no."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.
+      required:
+        - bhutani_bilirubin_nomogram_id
+        - above_phototherapy_threshold
+        - above_exchange_threshold
+        - graded_at
+    BhutaniBilirubinNomogramGradePatch:
+      type: object
+      description: Partial merge-patch fields for a BhutaniBilirubinNomogramGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        bhutani_bilirubin_nomogram_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        risk_zone:
+          type: [string, 'null']
+          enum:
+            - low
+            - low-intermediate
+            - high-intermediate
+            - high
+            - ""
+            - null
+          description: "Percentile risk zone assigned by the nomogram: low, low-intermediate, high-intermediate, or high (null when age or TSB is missing)."
+        percentile_band:
+          type: [string, 'null']
+          enum:
+            - <40
+            - 40-75
+            - 75-95
+            - ">=95"
+            - ""
+            - null
+          description: "Percentile band mirroring the risk zone: <40, 40-75, 75-95, or >=95. Null while an answer it needs is missing."
+        phototherapy_threshold_umol_l:
+          type: [number, 'null']
+          format: double
+          description: Interpolated gestation-specific phototherapy threshold at the infant age in micromoles per litre (umol/L).
+        exchange_threshold_umol_l:
+          type: [number, 'null']
+          format: double
+          description: Interpolated gestation-specific exchange-transfusion threshold at the infant age in micromoles per litre (umol/L).
+        above_phototherapy_threshold:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the measured TSB is at or above the phototherapy threshold: yes or no."
+        above_exchange_threshold:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the measured TSB is at or above the exchange-transfusion threshold: yes or no."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.

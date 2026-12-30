@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CystoscopyTestResultGradeFlag'
+              $ref: '#/components/schemas/CystoscopyTestResultGradeFlagCreate'
       responses:
         '200':
           description: The newly created CystoscopyTestResultGradeFlag
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CystoscopyTestResultGradeFlag'
+              $ref: '#/components/schemas/CystoscopyTestResultGradeFlagPatch'
       responses:
         '200':
           description: The updated CystoscopyTestResultGradeFlag
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CystoscopyTestResultGradeFlag'
+              $ref: '#/components/schemas/CystoscopyTestResultGradeFlagCreate'
       responses:
         '200':
           description: The updated CystoscopyTestResultGradeFlag
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CystoscopyTestResultGradeRule'
+              $ref: '#/components/schemas/CystoscopyTestResultGradeRuleCreate'
       responses:
         '200':
           description: The newly created CystoscopyTestResultGradeRule
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CystoscopyTestResultGradeRule'
+              $ref: '#/components/schemas/CystoscopyTestResultGradeRulePatch'
       responses:
         '200':
           description: The updated CystoscopyTestResultGradeRule
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CystoscopyTestResultGradeRule'
+              $ref: '#/components/schemas/CystoscopyTestResultGradeRuleCreate'
       responses:
         '200':
           description: The updated CystoscopyTestResultGradeRule
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CystoscopyTestResultGrade'
+              $ref: '#/components/schemas/CystoscopyTestResultGradeCreate'
       responses:
         '200':
           description: The newly created CystoscopyTestResultGrade
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CystoscopyTestResultGrade'
+              $ref: '#/components/schemas/CystoscopyTestResultGradePatch'
       responses:
         '200':
           description: The updated CystoscopyTestResultGrade
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CystoscopyTestResultGrade'
+              $ref: '#/components/schemas/CystoscopyTestResultGradeCreate'
       responses:
         '200':
           description: The updated CystoscopyTestResultGrade
@@ -1113,7 +1113,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CystoscopyTestResult'
+              $ref: '#/components/schemas/CystoscopyTestResultCreate'
       responses:
         '200':
           description: The newly created CystoscopyTestResult
@@ -1197,7 +1197,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CystoscopyTestResult'
+              $ref: '#/components/schemas/CystoscopyTestResultPatch'
       responses:
         '200':
           description: The updated CystoscopyTestResult
@@ -1244,7 +1244,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CystoscopyTestResult'
+              $ref: '#/components/schemas/CystoscopyTestResultCreate'
       responses:
         '200':
           description: The updated CystoscopyTestResult
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -1658,6 +1658,131 @@ components:
       - registrationNumber
       description: Operating / reporting clinician (cystoscopy operator) who performs the examination
         and authors and signs the cystoscopy result report.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - urologist
+          - nurse-cystoscopist
+          - other
+          - ''
+          description: 'Operating clinician role: urologist, nurse-cystoscopist, other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - other
+          - ''
+          description: 'Clinician registration body: GMC, NMC, HCPC, other.'
+        registrationNumber:
+          type: string
+          description: Clinician registration number.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+          - urologist
+          - nurse-cystoscopist
+          - other
+          - ''
+          description: 'Operating clinician role: urologist, nurse-cystoscopist, other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - other
+          - ''
+          description: 'Clinician registration body: GMC, NMC, HCPC, other.'
+        registrationNumber:
+          type: string
+          description: Clinician registration number.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 12
+          description: United Kingdom NHS number, unique per person.
     CystoscopyTestResult:
       type: object
       properties:
@@ -1832,6 +1957,164 @@ components:
         anaesthesia, the clinical history, the narrative and structured endoscopic findings, tumour /
         lesion detail, any complication, the impression, recommended follow-up, and critical-result communication.
         This is the source-of-truth record that the four-axis interpretation grade is computed from.
+    CystoscopyTestResultCreate:
+      type: object
+      description: Writable fields to create or replace a CystoscopyTestResult (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinicianId:
+          type: string
+          format: uuid
+          description: Foreign key to the operating / reporting clinician (cystoscopy operator).
+        originatingRequestReference:
+          type: string
+          maxLength: 255
+          description: Free-text reference linking this report back to the originating cystoscopy request
+            (referral).
+        reportStatus:
+          type: string
+          enum:
+          - preliminary
+          - final
+          - amended
+          - cancelled
+          - ''
+          description: 'Report lifecycle status: preliminary, final, amended, cancelled.'
+        performedDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the cystoscopy was performed.
+        reportedDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the report was authored / signed.
+        procedure:
+          type: string
+          enum:
+          - flexible-cystoscopy
+          - rigid-cystoscopy
+          - other
+          - ''
+          description: 'Performed procedure: flexible-cystoscopy, rigid-cystoscopy, other.'
+        anaesthesia:
+          type: string
+          enum:
+          - local
+          - sedation
+          - general
+          - ''
+          description: 'Anaesthesia used: local, sedation, general.'
+        clinicalHistory:
+          type: string
+          maxLength: 1000
+          description: Clinical history and the question the examination was performed to answer.
+        bladderTumour:
+          type: boolean
+          description: Whether a bladder tumour or suspicious lesion was seen.
+        inflammationCystitis:
+          type: boolean
+          description: Whether inflammation / cystitis was seen.
+        bladderStones:
+          type: boolean
+          description: Whether bladder stones (calculi) were seen.
+        urethralStricture:
+          type: boolean
+          description: Whether a urethral stricture was seen.
+        trabeculation:
+          type: boolean
+          description: Whether bladder-wall trabeculation was seen.
+        prostaticEnlargement:
+          type: boolean
+          description: Whether prostatic enlargement / obstruction was seen.
+        normalExamination:
+          type: boolean
+          description: Whether the examination was entirely normal with no abnormality seen.
+        tumourSizeMm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Largest tumour / lesion size in millimetres, for categorisation and surveillance.
+        tumourAppearance:
+          type: string
+          enum:
+          - papillary
+          - solid
+          - flat
+          - not-applicable
+          - ''
+          description: 'Tumour appearance: papillary, solid, flat, not-applicable.'
+        biopsyTaken:
+          type: boolean
+          description: Whether a biopsy / sample was taken at the time of the procedure.
+        complication:
+          type: string
+          enum:
+          - none
+          - bleeding
+          - perforation
+          - uti
+          - other
+          - ''
+          description: 'Procedure complication: none, bleeding, perforation, uti, other.'
+        findingsNarrative:
+          type: string
+          maxLength: 2000
+          description: Narrative description of the endoscopic findings (the body of the report).
+        impression:
+          type: string
+          maxLength: 2000
+          description: Summary impression / conclusion answering the clinical question.
+        reportingCategory:
+          type: string
+          maxLength: 50
+          description: Free-text structured-reporting category label (e.g. an EAU NMIBC risk group or
+            a suspected-tumour category).
+        recommendedFollowUp:
+          type: string
+          maxLength: 1000
+          description: 'Recommended follow-up: surveillance cystoscopy interval, referral, or further
+            management.'
+        criticalResultCommunicated:
+          type: boolean
+          description: Whether a critical or unexpected significant result (e.g. suspected bladder tumour)
+            was communicated directly to the referrer / patient.
+        reportedTo:
+          type: string
+          maxLength: 500
+          description: Who the critical / urgent result was communicated to, with date and time if applicable.
+      required:
+      - patientId
+      - clinicianId
+      - originatingRequestReference
+      - reportStatus
+      - procedure
+      - anaesthesia
+      - clinicalHistory
+      - bladderTumour
+      - inflammationCystitis
+      - bladderStones
+      - urethralStricture
+      - trabeculation
+      - prostaticEnlargement
+      - normalExamination
+      - tumourAppearance
+      - biopsyTaken
+      - complication
+      - findingsNarrative
+      - impression
+      - reportingCategory
+      - recommendedFollowUp
+      - criticalResultCommunicated
+      - reportedTo
     CystoscopyTestResultGrade:
       type: object
       properties:
@@ -1938,6 +2221,96 @@ components:
         / structured-reporting category, report completeness, and follow-up urgency. A bladder tumour
         or suspicious lesion auto-escalates the follow-up urgency to critical-alert regardless of the
         other axes.'
+    CystoscopyTestResultGradeCreate:
+      type: object
+      description: Writable fields to create or replace a CystoscopyTestResultGrade (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        cystoscopyTestResultId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent result (unique, 1:1).
+        resultClassification:
+          type: string
+          enum:
+          - normal
+          - abnormal
+          - critical
+          - inconclusive
+          - ''
+          description: 'Axis A overall classification: normal, abnormal, critical, inconclusive.'
+        abnormalitySeverity:
+          type: string
+          enum:
+          - none
+          - minor
+          - moderate
+          - major
+          - ''
+          description: 'Axis B abnormality severity: none, minor, moderate, major.'
+        reportingCategory:
+          type: string
+          maxLength: 50
+          description: Axis B structured-reporting score / category label (e.g. an EAU NMIBC risk group
+            or a suspected-tumour category).
+        reportCompletenessPercent:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Axis C report completeness as a percentage of mandatory report sections (0-100).
+        followUpUrgency:
+          type: string
+          enum:
+          - routine
+          - recommended
+          - urgent
+          - critical-alert
+          - ''
+          description: 'Axis D follow-up urgency: routine, recommended, urgent, critical-alert.'
+        targetTimeframe:
+          type: string
+          maxLength: 50
+          description: Target timeframe for the recommended follow-up implied by the urgency.
+        recommendedAction:
+          type: string
+          maxLength: 500
+          description: Axis D concise recommended action derived from the urgency.
+        recommendation:
+          type: string
+          enum:
+          - no-action
+          - routine-follow-up
+          - further-imaging
+          - specialist-referral
+          - urgent-review
+          - ''
+          description: 'Overall recommendation: no-action, routine-follow-up, further-imaging, specialist-referral,
+            urgent-review.'
+        clinicianNotes:
+          type: string
+          description: Free-text interpretation / sign-off notes.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of the reporting clinician electronic signature.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
+      required:
+      - cystoscopyTestResultId
+      - resultClassification
+      - abnormalitySeverity
+      - reportingCategory
+      - followUpUrgency
+      - targetTimeframe
+      - recommendedAction
+      - recommendation
+      - clinicianNotes
+      - gradedAt
     CystoscopyTestResultGradeFlag:
       type: object
       properties:
@@ -2004,6 +2377,182 @@ components:
       - suggestedAction
       description: Safety-critical flags that fire independently of the four axes, with priority and a
         suggested action for the reporting / referring team.
+    CystoscopyTestResultGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a CystoscopyTestResultGradeFlag (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        cystoscopyTestResultGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-CRITICAL-RESULT-001).
+        category:
+          type: string
+          enum:
+          - critical-result-alert
+          - incidental-finding
+          - discrepancy-with-request
+          - abnormal-requiring-action
+          - urgent-referral
+          - inadequate-technique
+          - unexpected-finding
+          - missing-impression
+          - missing-measurement
+          - other
+          - ''
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "communicate critical result to referrer and book
+            urgent TURBT / MDT").
+      required:
+      - cystoscopyTestResultGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    CystoscopyTestResultGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a CystoscopyTestResultGradeFlag (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        cystoscopyTestResultGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-CRITICAL-RESULT-001).
+        category:
+          type: string
+          enum:
+          - critical-result-alert
+          - incidental-finding
+          - discrepancy-with-request
+          - abnormal-requiring-action
+          - urgent-referral
+          - inadequate-technique
+          - unexpected-finding
+          - missing-impression
+          - missing-measurement
+          - other
+          - ''
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "communicate critical result to referrer and book
+            urgent TURBT / MDT").
+    CystoscopyTestResultGradePatch:
+      type: object
+      description: Partial merge-patch fields for a CystoscopyTestResultGrade (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        cystoscopyTestResultId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent result (unique, 1:1).
+        resultClassification:
+          type: string
+          enum:
+          - normal
+          - abnormal
+          - critical
+          - inconclusive
+          - ''
+          description: 'Axis A overall classification: normal, abnormal, critical, inconclusive.'
+        abnormalitySeverity:
+          type: string
+          enum:
+          - none
+          - minor
+          - moderate
+          - major
+          - ''
+          description: 'Axis B abnormality severity: none, minor, moderate, major.'
+        reportingCategory:
+          type: string
+          maxLength: 50
+          description: Axis B structured-reporting score / category label (e.g. an EAU NMIBC risk group
+            or a suspected-tumour category).
+        reportCompletenessPercent:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Axis C report completeness as a percentage of mandatory report sections (0-100).
+        followUpUrgency:
+          type: string
+          enum:
+          - routine
+          - recommended
+          - urgent
+          - critical-alert
+          - ''
+          description: 'Axis D follow-up urgency: routine, recommended, urgent, critical-alert.'
+        targetTimeframe:
+          type: string
+          maxLength: 50
+          description: Target timeframe for the recommended follow-up implied by the urgency.
+        recommendedAction:
+          type: string
+          maxLength: 500
+          description: Axis D concise recommended action derived from the urgency.
+        recommendation:
+          type: string
+          enum:
+          - no-action
+          - routine-follow-up
+          - further-imaging
+          - specialist-referral
+          - urgent-review
+          - ''
+          description: 'Overall recommendation: no-action, routine-follow-up, further-imaging, specialist-referral,
+            urgent-review.'
+        clinicianNotes:
+          type: string
+          description: Free-text interpretation / sign-off notes.
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Timestamp of the reporting clinician electronic signature.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the result.
     CystoscopyTestResultGradeRule:
       type: object
       properties:
@@ -2054,6 +2603,206 @@ components:
       - description
       description: Audit trail of every classification / severity / completeness / follow-up rule that
         fired for this result.
+    CystoscopyTestResultGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a CystoscopyTestResultGradeRule (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        cystoscopyTestResultGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-CLASS-CRITICAL-01).
+        axis:
+          type: string
+          enum:
+          - classification
+          - severity
+          - completeness
+          - follow-up
+          - ''
+          description: 'Scoring axis the rule belongs to: classification, severity, completeness, follow-up.'
+        category:
+          type: string
+          maxLength: 50
+          description: Category or finding the rule relates to.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - cystoscopyTestResultGradeId
+      - ruleId
+      - axis
+      - category
+      - description
+    CystoscopyTestResultGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a CystoscopyTestResultGradeRule (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        cystoscopyTestResultGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-CLASS-CRITICAL-01).
+        axis:
+          type: string
+          enum:
+          - classification
+          - severity
+          - completeness
+          - follow-up
+          - ''
+          description: 'Scoring axis the rule belongs to: classification, severity, completeness, follow-up.'
+        category:
+          type: string
+          maxLength: 50
+          description: Category or finding the rule relates to.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    CystoscopyTestResultPatch:
+      type: object
+      description: Partial merge-patch fields for a CystoscopyTestResult (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinicianId:
+          type: string
+          format: uuid
+          description: Foreign key to the operating / reporting clinician (cystoscopy operator).
+        originatingRequestReference:
+          type: string
+          maxLength: 255
+          description: Free-text reference linking this report back to the originating cystoscopy request
+            (referral).
+        reportStatus:
+          type: string
+          enum:
+          - preliminary
+          - final
+          - amended
+          - cancelled
+          - ''
+          description: 'Report lifecycle status: preliminary, final, amended, cancelled.'
+        performedDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the cystoscopy was performed.
+        reportedDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the report was authored / signed.
+        procedure:
+          type: string
+          enum:
+          - flexible-cystoscopy
+          - rigid-cystoscopy
+          - other
+          - ''
+          description: 'Performed procedure: flexible-cystoscopy, rigid-cystoscopy, other.'
+        anaesthesia:
+          type: string
+          enum:
+          - local
+          - sedation
+          - general
+          - ''
+          description: 'Anaesthesia used: local, sedation, general.'
+        clinicalHistory:
+          type: string
+          maxLength: 1000
+          description: Clinical history and the question the examination was performed to answer.
+        bladderTumour:
+          type: boolean
+          description: Whether a bladder tumour or suspicious lesion was seen.
+        inflammationCystitis:
+          type: boolean
+          description: Whether inflammation / cystitis was seen.
+        bladderStones:
+          type: boolean
+          description: Whether bladder stones (calculi) were seen.
+        urethralStricture:
+          type: boolean
+          description: Whether a urethral stricture was seen.
+        trabeculation:
+          type: boolean
+          description: Whether bladder-wall trabeculation was seen.
+        prostaticEnlargement:
+          type: boolean
+          description: Whether prostatic enlargement / obstruction was seen.
+        normalExamination:
+          type: boolean
+          description: Whether the examination was entirely normal with no abnormality seen.
+        tumourSizeMm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Largest tumour / lesion size in millimetres, for categorisation and surveillance.
+        tumourAppearance:
+          type: string
+          enum:
+          - papillary
+          - solid
+          - flat
+          - not-applicable
+          - ''
+          description: 'Tumour appearance: papillary, solid, flat, not-applicable.'
+        biopsyTaken:
+          type: boolean
+          description: Whether a biopsy / sample was taken at the time of the procedure.
+        complication:
+          type: string
+          enum:
+          - none
+          - bleeding
+          - perforation
+          - uti
+          - other
+          - ''
+          description: 'Procedure complication: none, bleeding, perforation, uti, other.'
+        findingsNarrative:
+          type: string
+          maxLength: 2000
+          description: Narrative description of the endoscopic findings (the body of the report).
+        impression:
+          type: string
+          maxLength: 2000
+          description: Summary impression / conclusion answering the clinical question.
+        reportingCategory:
+          type: string
+          maxLength: 50
+          description: Free-text structured-reporting category label (e.g. an EAU NMIBC risk group or
+            a suspected-tumour category).
+        recommendedFollowUp:
+          type: string
+          maxLength: 1000
+          description: 'Recommended follow-up: surveillance cystoscopy interval, referral, or further
+            management.'
+        criticalResultCommunicated:
+          type: boolean
+          description: Whether a critical or unexpected significant result (e.g. suspected bladder tumour)
+            was communicated directly to the referrer / patient.
+        reportedTo:
+          type: string
+          maxLength: 500
+          description: Who the critical / urgent result was communicated to, with date and time if applicable.
     Patient:
       type: object
       properties:
@@ -2152,6 +2901,173 @@ components:
       - name
       - birthDate
       description: Patient
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Name.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        waistAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio
+            (WHR).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating waist-height ratio (WHR).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight as kg.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement.
+        waistHeightRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist-height ratio (WHR) measurement.
+        vo2Max:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: VO2 max measurement.
+      required:
+      - name
+      - birthDate
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Name.
+        birthDate:
+          type: string
+          format: date
+          description: Birth date.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as full text.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code, such as for validating the postal address.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        waistAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist circumference measurement in cm, such as for calculating waist-height ratio
+            (WHR).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height measurement in cm, such as for calculating waist-height ratio (WHR).
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight as kg.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI) measurement.
+        waistHeightRatio:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Waist-height ratio (WHR) measurement.
+        vo2Max:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: VO2 max measurement.
     Problem:
       type: object
       description: RFC 9457 problem details

@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EpilepsyReviewGradeFlag'
+              $ref: '#/components/schemas/EpilepsyReviewGradeFlagCreate'
       responses:
         '200':
           description: The newly created EpilepsyReviewGradeFlag
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EpilepsyReviewGradeFlag'
+              $ref: '#/components/schemas/EpilepsyReviewGradeFlagPatch'
       responses:
         '200':
           description: The updated EpilepsyReviewGradeFlag
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EpilepsyReviewGradeFlag'
+              $ref: '#/components/schemas/EpilepsyReviewGradeFlagCreate'
       responses:
         '200':
           description: The updated EpilepsyReviewGradeFlag
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EpilepsyReviewGradeRule'
+              $ref: '#/components/schemas/EpilepsyReviewGradeRuleCreate'
       responses:
         '200':
           description: The newly created EpilepsyReviewGradeRule
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EpilepsyReviewGradeRule'
+              $ref: '#/components/schemas/EpilepsyReviewGradeRulePatch'
       responses:
         '200':
           description: The updated EpilepsyReviewGradeRule
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EpilepsyReviewGradeRule'
+              $ref: '#/components/schemas/EpilepsyReviewGradeRuleCreate'
       responses:
         '200':
           description: The updated EpilepsyReviewGradeRule
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EpilepsyReviewGrade'
+              $ref: '#/components/schemas/EpilepsyReviewGradeCreate'
       responses:
         '200':
           description: The newly created EpilepsyReviewGrade
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EpilepsyReviewGrade'
+              $ref: '#/components/schemas/EpilepsyReviewGradePatch'
       responses:
         '200':
           description: The updated EpilepsyReviewGrade
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EpilepsyReviewGrade'
+              $ref: '#/components/schemas/EpilepsyReviewGradeCreate'
       responses:
         '200':
           description: The updated EpilepsyReviewGrade
@@ -1113,7 +1113,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EpilepsyReview'
+              $ref: '#/components/schemas/EpilepsyReviewCreate'
       responses:
         '200':
           description: The newly created EpilepsyReview
@@ -1197,7 +1197,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EpilepsyReview'
+              $ref: '#/components/schemas/EpilepsyReviewPatch'
       responses:
         '200':
           description: The updated EpilepsyReview
@@ -1244,7 +1244,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EpilepsyReview'
+              $ref: '#/components/schemas/EpilepsyReviewCreate'
       responses:
         '200':
           description: The updated EpilepsyReview
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -1655,6 +1655,125 @@ components:
       - registrationNumber
       description: Clinician identifying information for the clinician who conducted the epilepsy annual
         review.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Clinician full name as recorded in the rota.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - gp
+          - practice-nurse
+          - epilepsy-nurse
+          - neurologist
+          - other
+          - ''
+          description: 'Primary clinical role of the reviewer: gp, practice-nurse, epilepsy-nurse, neurologist,
+            or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Clinician full name as recorded in the rota.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - gp
+          - practice-nurse
+          - epilepsy-nurse
+          - neurologist
+          - other
+          - ''
+          description: 'Primary clinical role of the reviewer: gp, practice-nurse, epilepsy-nurse, neurologist,
+            or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
     EpilepsyReview:
       type: object
       properties:
@@ -1997,6 +2116,330 @@ components:
         occupation), valproate and pregnancy-prevention arrangements, mental health, and the care plan.
         The computed seizure-control classification, completeness grade, fired rules, and safety flags
         live in child tables.'
+    EpilepsyReviewCreate:
+      type: object
+      description: Writable fields to create or replace a EpilepsyReview (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient this review documents (restrict delete).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the reviewing clinician (restrict delete); optional.
+        reviewerName:
+          type: string
+          description: Name of the reviewing clinician as recorded on the review.
+        reviewerRole:
+          type: string
+          enum:
+          - gp
+          - practice-nurse
+          - epilepsy-nurse
+          - neurologist
+          - other
+          - ''
+          description: 'Reviewing clinician role: gp, practice-nurse, epilepsy-nurse, neurologist, or
+            other.'
+        reviewedAt:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the annual review was conducted.
+        careSetting:
+          type: string
+          enum:
+          - general-practice
+          - epilepsy-clinic
+          - community
+          - other
+          - ''
+          description: 'Care setting where the review was conducted: general-practice, epilepsy-clinic,
+            community, or other.'
+        reviewType:
+          type: string
+          enum:
+          - annual
+          - interim
+          - ''
+          description: 'Type of review: annual or interim.'
+        monthsSinceLastReview:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Interval in months since the last review; drives the review-overdue flag when greater
+            than 12.
+        patientIdentifier:
+          type: string
+          maxLength: 100
+          description: NHS number or local patient identifier as recorded on the review.
+        ageBand:
+          type: string
+          enum:
+          - 18-39
+          - 40-59
+          - 60-79
+          - '>=80'
+          - ''
+          description: 'Adult age band: 18-39, 40-59, 60-79, or >=80.'
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Patient sex: female, male, intersex, or unknown.'
+        epilepsyType:
+          type: string
+          enum:
+          - focal
+          - generalised
+          - combined
+          - unknown
+          - ''
+          description: 'Epilepsy type: focal, generalised, combined, or unknown.'
+        ageAtOnset:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Age at epilepsy onset in years.
+        yearsSinceDiagnosis:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Years since epilepsy diagnosis.
+        learningDisability:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has a learning disability (yes/no).
+        seizureTypes:
+          type: string
+          description: Free-text record of the seizure type(s) present.
+        seizureFrequency:
+          type: string
+          enum:
+          - none
+          - less-than-monthly
+          - monthly
+          - weekly
+          - daily
+          - ''
+          description: 'Seizure frequency: none, less-than-monthly, monthly, weekly, or daily (weekly/daily
+            drive an uncontrolled classification).'
+        lastSeizureDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of the most recent seizure.
+        seizureFreeMonths:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Documented seizure-free duration in months.
+        seizureTrend:
+          type: string
+          enum:
+          - seizure-free
+          - decreasing
+          - stable
+          - increasing
+          - ''
+          description: 'Seizure trend since the last review: seizure-free, decreasing, stable, or increasing
+            (increasing drives an uncontrolled classification).'
+        currentAsms:
+          type: string
+          description: Free-text record of current anti-seizure medication(s) and doses.
+        asmAdherence:
+          type: string
+          enum:
+          - good
+          - partial
+          - poor
+          - ''
+          description: 'Self-reported ASM adherence: good, partial, or poor (poor drives an adherence
+            flag).'
+        asmSideEffects:
+          type: string
+          enum:
+          - none
+          - mild
+          - significant
+          - ''
+          description: 'ASM side-effect burden: none, mild, or significant (significant drives a side-effects
+            flag).'
+        drugLevel:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Therapeutic ASM drug level where relevant (units per the specific drug).
+        triggers:
+          type: string
+          description: Free-text record of reported seizure triggers.
+        sudepDiscussed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether Sudden Unexpected Death in Epilepsy (SUDEP) risk was discussed (yes/no);
+            a non-yes value drives a SUDEP-not-documented flag.
+        statusEpilepticus:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether status epilepticus occurred since the last review (yes/no); yes drives
+            an uncontrolled classification and a high-priority flag.
+        seizureInjury:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a seizure-related injury occurred since the last review (yes/no).
+        dvlaEligible:
+          type: string
+          enum:
+          - eligible
+          - not-eligible
+          - not-applicable
+          - ''
+          description: 'DVLA driving eligibility: eligible, not-eligible, or not-applicable.'
+        currentlyDriving:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient is currently driving (yes/no); driving while not DVLA-eligible
+            drives a driving-safety flag.
+        bathingAdviceGiven:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether bathing / showering safety advice was given (yes/no).
+        womanOfChildbearingPotential:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - not-applicable
+          - ''
+          description: Whether the patient is a woman of childbearing potential (yes/no/not-applicable);
+            when yes, the valproate/PPP, folic-acid, and contraception domains become required for completeness.
+        onValproate:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient is prescribed sodium valproate (yes/no).
+        pregnancyPreventionProgramme:
+          type: string
+          enum:
+          - in-place
+          - not-in-place
+          - not-applicable
+          - ''
+          description: 'Valproate Pregnancy Prevention Programme status: in-place, not-in-place, or not-applicable.'
+        folicAcid:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - not-applicable
+          - ''
+          description: 'Whether folic acid is prescribed: yes, no, or not-applicable.'
+        contraceptionInteractionReviewed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - not-applicable
+          - ''
+          description: 'Whether contraception and ASM interactions were reviewed: yes, no, or not-applicable.'
+        mentalHealthConcern:
+          type: string
+          enum:
+          - none
+          - low-mood
+          - anxiety
+          - depression
+          - suicidality
+          - ''
+          description: 'Mental-health concern: none, low-mood, anxiety, depression, or suicidality (suicidality
+            high priority; depression/anxiety/low-mood medium).'
+        specialistReviewNeeded:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether specialist (neurology) review is needed (yes/no).
+        nextReviewDue:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the next review is planned.
+        carePlan:
+          type: string
+          description: Free-text record of the agreed epilepsy care plan.
+        reviewContext:
+          type: string
+          description: Optional free-text review context or narrative shown in the summary.
+      required:
+      - patientId
+      - reviewerName
+      - reviewerRole
+      - careSetting
+      - reviewType
+      - patientIdentifier
+      - ageBand
+      - sex
+      - epilepsyType
+      - learningDisability
+      - seizureTypes
+      - seizureFrequency
+      - seizureTrend
+      - currentAsms
+      - asmAdherence
+      - asmSideEffects
+      - triggers
+      - sudepDiscussed
+      - statusEpilepticus
+      - seizureInjury
+      - dvlaEligible
+      - currentlyDriving
+      - bathingAdviceGiven
+      - womanOfChildbearingPotential
+      - onValproate
+      - pregnancyPreventionProgramme
+      - folicAcid
+      - contraceptionInteractionReviewed
+      - mentalHealthConcern
+      - specialistReviewNeeded
+      - carePlan
+      - reviewContext
     EpilepsyReviewGrade:
       type: object
       properties:
@@ -2052,6 +2495,46 @@ components:
       description: 'Computed seizure-control classification and completeness grading result for an epilepsy
         annual review: seizure control, review-completeness status, and the count of documented required
         domains. 1:1 with the parent review.'
+    EpilepsyReviewGradeCreate:
+      type: object
+      description: Writable fields to create or replace a EpilepsyReviewGrade (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        epilepsyReviewId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent epilepsy review (unique, 1:1).
+        seizureControl:
+          type: string
+          enum:
+          - seizure-free
+          - controlled
+          - uncontrolled
+          - ''
+          description: 'Seizure-control classification: seizure-free, controlled, or uncontrolled.'
+        reviewStatus:
+          type: string
+          enum:
+          - complete
+          - partial
+          - incomplete
+          - ''
+          description: 'Review completeness: complete, partial, or incomplete.'
+        completenessScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Count of documented required review domains.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+      required:
+      - epilepsyReviewId
+      - seizureControl
+      - reviewStatus
+      - gradedAt
     EpilepsyReviewGradeFlag:
       type: object
       properties:
@@ -2121,6 +2604,144 @@ components:
       - suggestedAction
       description: Safety flags that fire independently of the seizure-control class and the completeness
         status, with priority and a suggested action for the clinician or governance team.
+    EpilepsyReviewGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a EpilepsyReviewGradeFlag (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        epilepsyReviewGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-VALPROATE-PPP-001).
+        category:
+          type: string
+          enum:
+          - specialist-review
+          - valproate-ppp
+          - status-epilepticus-history
+          - driving-safety
+          - mental-health
+          - sudep-not-documented
+          - poor-adherence
+          - asm-side-effects
+          - folic-acid-missing
+          - incomplete
+          - other
+          - ''
+          description: 'Flag category: specialist-review, valproate-ppp, status-epilepticus-history, driving-safety,
+            mental-health, sudep-not-documented, poor-adherence, asm-side-effects, folic-acid-missing,
+            incomplete, or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical or governance action (e.g. "refer to neurology", "arrange valproate
+            pregnancy-prevention programme review").
+      required:
+      - epilepsyReviewGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    EpilepsyReviewGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a EpilepsyReviewGradeFlag (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        epilepsyReviewGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-VALPROATE-PPP-001).
+        category:
+          type: string
+          enum:
+          - specialist-review
+          - valproate-ppp
+          - status-epilepticus-history
+          - driving-safety
+          - mental-health
+          - sudep-not-documented
+          - poor-adherence
+          - asm-side-effects
+          - folic-acid-missing
+          - incomplete
+          - other
+          - ''
+          description: 'Flag category: specialist-review, valproate-ppp, status-epilepticus-history, driving-safety,
+            mental-health, sudep-not-documented, poor-adherence, asm-side-effects, folic-acid-missing,
+            incomplete, or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical or governance action (e.g. "refer to neurology", "arrange valproate
+            pregnancy-prevention programme review").
+    EpilepsyReviewGradePatch:
+      type: object
+      description: Partial merge-patch fields for a EpilepsyReviewGrade (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        epilepsyReviewId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent epilepsy review (unique, 1:1).
+        seizureControl:
+          type: string
+          enum:
+          - seizure-free
+          - controlled
+          - uncontrolled
+          - ''
+          description: 'Seizure-control classification: seizure-free, controlled, or uncontrolled.'
+        reviewStatus:
+          type: string
+          enum:
+          - complete
+          - partial
+          - incomplete
+          - ''
+          description: 'Review completeness: complete, partial, or incomplete.'
+        completenessScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Count of documented required review domains.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
     EpilepsyReviewGradeRule:
       type: object
       properties:
@@ -2169,6 +2790,359 @@ components:
       - description
       description: 'Audit trail of every classification or completeness rule that fired during grading:
         section, category, and description.'
+    EpilepsyReviewGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a EpilepsyReviewGradeRule (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        epilepsyReviewGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-SEIZURE-CONTROL-UNCONTROLLED-01).
+        section:
+          type: string
+          enum:
+          - seizure-control
+          - completeness
+          - ''
+          description: 'Section the rule concerns: seizure-control or completeness.'
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. control-classification, required-domain).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - epilepsyReviewGradeId
+      - ruleId
+      - section
+      - category
+      - description
+    EpilepsyReviewGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a EpilepsyReviewGradeRule (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        epilepsyReviewGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-SEIZURE-CONTROL-UNCONTROLLED-01).
+        section:
+          type: string
+          enum:
+          - seizure-control
+          - completeness
+          - ''
+          description: 'Section the rule concerns: seizure-control or completeness.'
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. control-classification, required-domain).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    EpilepsyReviewPatch:
+      type: object
+      description: Partial merge-patch fields for a EpilepsyReview (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient this review documents (restrict delete).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the reviewing clinician (restrict delete); optional.
+        reviewerName:
+          type: string
+          description: Name of the reviewing clinician as recorded on the review.
+        reviewerRole:
+          type: string
+          enum:
+          - gp
+          - practice-nurse
+          - epilepsy-nurse
+          - neurologist
+          - other
+          - ''
+          description: 'Reviewing clinician role: gp, practice-nurse, epilepsy-nurse, neurologist, or
+            other.'
+        reviewedAt:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the annual review was conducted.
+        careSetting:
+          type: string
+          enum:
+          - general-practice
+          - epilepsy-clinic
+          - community
+          - other
+          - ''
+          description: 'Care setting where the review was conducted: general-practice, epilepsy-clinic,
+            community, or other.'
+        reviewType:
+          type: string
+          enum:
+          - annual
+          - interim
+          - ''
+          description: 'Type of review: annual or interim.'
+        monthsSinceLastReview:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Interval in months since the last review; drives the review-overdue flag when greater
+            than 12.
+        patientIdentifier:
+          type: string
+          maxLength: 100
+          description: NHS number or local patient identifier as recorded on the review.
+        ageBand:
+          type: string
+          enum:
+          - 18-39
+          - 40-59
+          - 60-79
+          - '>=80'
+          - ''
+          description: 'Adult age band: 18-39, 40-59, 60-79, or >=80.'
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Patient sex: female, male, intersex, or unknown.'
+        epilepsyType:
+          type: string
+          enum:
+          - focal
+          - generalised
+          - combined
+          - unknown
+          - ''
+          description: 'Epilepsy type: focal, generalised, combined, or unknown.'
+        ageAtOnset:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Age at epilepsy onset in years.
+        yearsSinceDiagnosis:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Years since epilepsy diagnosis.
+        learningDisability:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient has a learning disability (yes/no).
+        seizureTypes:
+          type: string
+          description: Free-text record of the seizure type(s) present.
+        seizureFrequency:
+          type: string
+          enum:
+          - none
+          - less-than-monthly
+          - monthly
+          - weekly
+          - daily
+          - ''
+          description: 'Seizure frequency: none, less-than-monthly, monthly, weekly, or daily (weekly/daily
+            drive an uncontrolled classification).'
+        lastSeizureDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of the most recent seizure.
+        seizureFreeMonths:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Documented seizure-free duration in months.
+        seizureTrend:
+          type: string
+          enum:
+          - seizure-free
+          - decreasing
+          - stable
+          - increasing
+          - ''
+          description: 'Seizure trend since the last review: seizure-free, decreasing, stable, or increasing
+            (increasing drives an uncontrolled classification).'
+        currentAsms:
+          type: string
+          description: Free-text record of current anti-seizure medication(s) and doses.
+        asmAdherence:
+          type: string
+          enum:
+          - good
+          - partial
+          - poor
+          - ''
+          description: 'Self-reported ASM adherence: good, partial, or poor (poor drives an adherence
+            flag).'
+        asmSideEffects:
+          type: string
+          enum:
+          - none
+          - mild
+          - significant
+          - ''
+          description: 'ASM side-effect burden: none, mild, or significant (significant drives a side-effects
+            flag).'
+        drugLevel:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Therapeutic ASM drug level where relevant (units per the specific drug).
+        triggers:
+          type: string
+          description: Free-text record of reported seizure triggers.
+        sudepDiscussed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether Sudden Unexpected Death in Epilepsy (SUDEP) risk was discussed (yes/no);
+            a non-yes value drives a SUDEP-not-documented flag.
+        statusEpilepticus:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether status epilepticus occurred since the last review (yes/no); yes drives
+            an uncontrolled classification and a high-priority flag.
+        seizureInjury:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a seizure-related injury occurred since the last review (yes/no).
+        dvlaEligible:
+          type: string
+          enum:
+          - eligible
+          - not-eligible
+          - not-applicable
+          - ''
+          description: 'DVLA driving eligibility: eligible, not-eligible, or not-applicable.'
+        currentlyDriving:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient is currently driving (yes/no); driving while not DVLA-eligible
+            drives a driving-safety flag.
+        bathingAdviceGiven:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether bathing / showering safety advice was given (yes/no).
+        womanOfChildbearingPotential:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - not-applicable
+          - ''
+          description: Whether the patient is a woman of childbearing potential (yes/no/not-applicable);
+            when yes, the valproate/PPP, folic-acid, and contraception domains become required for completeness.
+        onValproate:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the patient is prescribed sodium valproate (yes/no).
+        pregnancyPreventionProgramme:
+          type: string
+          enum:
+          - in-place
+          - not-in-place
+          - not-applicable
+          - ''
+          description: 'Valproate Pregnancy Prevention Programme status: in-place, not-in-place, or not-applicable.'
+        folicAcid:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - not-applicable
+          - ''
+          description: 'Whether folic acid is prescribed: yes, no, or not-applicable.'
+        contraceptionInteractionReviewed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - not-applicable
+          - ''
+          description: 'Whether contraception and ASM interactions were reviewed: yes, no, or not-applicable.'
+        mentalHealthConcern:
+          type: string
+          enum:
+          - none
+          - low-mood
+          - anxiety
+          - depression
+          - suicidality
+          - ''
+          description: 'Mental-health concern: none, low-mood, anxiety, depression, or suicidality (suicidality
+            high priority; depression/anxiety/low-mood medium).'
+        specialistReviewNeeded:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether specialist (neurology) review is needed (yes/no).
+        nextReviewDue:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the next review is planned.
+        carePlan:
+          type: string
+          description: Free-text record of the agreed epilepsy care plan.
+        reviewContext:
+          type: string
+          description: Optional free-text review context or narrative shown in the summary.
     Patient:
       type: object
       properties:
@@ -2268,6 +3242,173 @@ components:
       - sex
       - allergiesSummary
       description: Patient demographic information used by the epilepsy annual-review record.
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
+      required:
+      - name
+      - birthDate
+      - sex
+      - allergiesSummary
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
     Problem:
       type: object
       description: RFC 9457 problem details

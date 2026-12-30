@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/FamilyHistory"
+              $ref: "#/components/schemas/FamilyHistoryCreate"
       responses:
         "200":
           description: The newly created FamilyHistory
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/FamilyHistory"
+              $ref: "#/components/schemas/FamilyHistoryPatch"
       responses:
         "200":
           description: The updated FamilyHistory
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/FamilyHistory"
+              $ref: "#/components/schemas/FamilyHistoryCreate"
       responses:
         "200":
           description: The updated FamilyHistory
@@ -345,3 +345,70 @@ components:
         - family_cvd_relationship
         - family_diabetes_history
       description: Family history of cardiovascular disease and diabetes.
+    FamilyHistoryCreate:
+      type: object
+      description: Writable fields to create or replace a FamilyHistory (server-managed id, created_at, and updated_at omitted).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        family_cvd_under_60:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether a first-degree relative had CVD under age 60.
+        family_cvd_relationship:
+          type: string
+          enum:
+            - parent
+            - sibling
+            - child
+            - multiple
+            - ""
+          description: Relationship of the affected relative.
+        family_diabetes_history:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether there is a family history of diabetes.
+      required:
+        - assessment_id
+        - family_cvd_under_60
+        - family_cvd_relationship
+        - family_diabetes_history
+    FamilyHistoryPatch:
+      type: object
+      description: Partial merge-patch fields for a FamilyHistory (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        family_cvd_under_60:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether a first-degree relative had CVD under age 60.
+        family_cvd_relationship:
+          type: string
+          enum:
+            - parent
+            - sibling
+            - child
+            - multiple
+            - ""
+          description: Relationship of the affected relative.
+        family_diabetes_history:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether there is a family history of diabetes.

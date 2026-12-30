@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CrosscuttingConcept"
+              $ref: "#/components/schemas/CrosscuttingConceptCreate"
       responses:
         "200":
           description: The newly created CrosscuttingConcept
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CrosscuttingConcept"
+              $ref: "#/components/schemas/CrosscuttingConceptPatch"
       responses:
         "200":
           description: The updated CrosscuttingConcept
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CrosscuttingConcept"
+              $ref: "#/components/schemas/CrosscuttingConceptCreate"
       responses:
         "200":
           description: The updated CrosscuttingConcept
@@ -332,3 +332,44 @@ components:
         - name
         - description
       description: Crosscutting concept captured in §8 Crosscutting Concepts of the arc42 documentation.
+    CrosscuttingConceptCreate:
+      type: object
+      description: Writable fields to create or replace a CrosscuttingConcept (server-managed id, created_at, and updated_at omitted).
+      properties:
+        arc42_documentation_id:
+          type: string
+          format: uuid
+          description: Parent documentation (cascade-deleted).
+        ordinal:
+          type: integer
+          format: int32
+          description: Display/order index within the parent documentation.
+        name:
+          type: string
+          description: Name of the crosscutting concept (e.g. Logging, Security, Internationalisation).
+        description:
+          type: string
+          description: Description of the concept, the pattern or approach used, and which building blocks it applies to.
+      required:
+        - arc42_documentation_id
+        - ordinal
+        - name
+        - description
+    CrosscuttingConceptPatch:
+      type: object
+      description: Partial merge-patch fields for a CrosscuttingConcept (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        arc42_documentation_id:
+          type: string
+          format: uuid
+          description: Parent documentation (cascade-deleted).
+        ordinal:
+          type: integer
+          format: int32
+          description: Display/order index within the parent documentation.
+        name:
+          type: string
+          description: Name of the crosscutting concept (e.g. Logging, Security, Internationalisation).
+        description:
+          type: string
+          description: Description of the concept, the pattern or approach used, and which building blocks it applies to.

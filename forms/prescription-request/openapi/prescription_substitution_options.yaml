@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PrescriptionSubstitutionOptions"
+              $ref: "#/components/schemas/PrescriptionSubstitutionOptionsCreate"
       responses:
         "200":
           description: The newly created PrescriptionSubstitutionOptions
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PrescriptionSubstitutionOptions"
+              $ref: "#/components/schemas/PrescriptionSubstitutionOptionsPatch"
       responses:
         "200":
           description: The updated PrescriptionSubstitutionOptions
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PrescriptionSubstitutionOptions"
+              $ref: "#/components/schemas/PrescriptionSubstitutionOptionsCreate"
       responses:
         "200":
           description: The updated PrescriptionSubstitutionOptions
@@ -347,3 +347,73 @@ components:
         - allow_dosage_adjustment
         - substitution_notes
       description: Substitution preferences for a prescription request. One-to-one child of prescription_request.
+    PrescriptionSubstitutionOptionsCreate:
+      type: object
+      description: Writable fields to create or replace a PrescriptionSubstitutionOptions (server-managed id, created_at, and updated_at omitted).
+      properties:
+        prescription_request_id:
+          type: string
+          format: uuid
+          description: Foreign key to the prescription_request table.
+        allow_brand_substitution:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether a different brand name is acceptable: yes, no, or empty."
+        allow_generic_substitution:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether a generic equivalent is acceptable: yes, no, or empty."
+        allow_dosage_adjustment:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether a different dosage is acceptable: yes, no, or empty."
+        substitution_notes:
+          type: string
+          description: Additional notes about substitution preferences.
+      required:
+        - prescription_request_id
+        - allow_brand_substitution
+        - allow_generic_substitution
+        - allow_dosage_adjustment
+        - substitution_notes
+    PrescriptionSubstitutionOptionsPatch:
+      type: object
+      description: Partial merge-patch fields for a PrescriptionSubstitutionOptions (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        prescription_request_id:
+          type: string
+          format: uuid
+          description: Foreign key to the prescription_request table.
+        allow_brand_substitution:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether a different brand name is acceptable: yes, no, or empty."
+        allow_generic_substitution:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether a generic equivalent is acceptable: yes, no, or empty."
+        allow_dosage_adjustment:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether a different dosage is acceptable: yes, no, or empty."
+        substitution_notes:
+          type: string
+          description: Additional notes about substitution preferences.

@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/DiabetesEyeScreeningGrade"
+              $ref: "#/components/schemas/DiabetesEyeScreeningGradeCreate"
       responses:
         "200":
           description: The newly created DiabetesEyeScreeningGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/DiabetesEyeScreeningGrade"
+              $ref: "#/components/schemas/DiabetesEyeScreeningGradePatch"
       responses:
         "200":
           description: The updated DiabetesEyeScreeningGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/DiabetesEyeScreeningGrade"
+              $ref: "#/components/schemas/DiabetesEyeScreeningGradeCreate"
       responses:
         "200":
           description: The updated DiabetesEyeScreeningGrade
@@ -385,3 +385,146 @@ components:
         - status
         - graded_at
       description: "Computed worst-eye classification and outcome for a diabetes-eye-screening record: worst retinopathy and maculopathy grade, any-ungradable marker, recall / referral pathway, recall interval, and completeness status."
+    DiabetesEyeScreeningGradeCreate:
+      type: object
+      description: Writable fields to create or replace a DiabetesEyeScreeningGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        diabetes_eye_screening_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent diabetes-eye-screening record (unique, 1:1).
+        worst_retinopathy:
+          type: string
+          enum:
+            - R0
+            - R1
+            - R2
+            - R3A
+            - R3S
+            - ""
+          description: "Worst retinopathy (R) grade across both eyes by severity R0 < R1 < R2 < R3S < R3A: R0, R1, R2, R3A, or R3S."
+        worst_maculopathy:
+          type: string
+          enum:
+            - M0
+            - M1
+            - ""
+          description: "Worst maculopathy (M) grade across both eyes: M1 if either eye is M1, otherwise M0."
+        any_ungradable:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether either eye is ungradable (yes/no); yes routes to slit-lamp unless referable disease routes to HES.
+        outcome:
+          type: string
+          enum:
+            - refer-hes-urgent
+            - refer-hes
+            - refer-slit-lamp
+            - surveillance-6-month
+            - routine-12-month
+            - routine-24-month
+            - ""
+          description: "Recall / referral pathway (most urgent wins): refer-hes-urgent, refer-hes, refer-slit-lamp, surveillance-6-month, routine-12-month, or routine-24-month."
+        referral:
+          type: string
+          enum:
+            - none
+            - hes-routine
+            - hes-urgent
+            - slit-lamp
+            - ""
+          description: "Referral destination derived from the outcome: none, hes-routine, hes-urgent, or slit-lamp."
+        recall_interval_months:
+          type: [integer, 'null']
+          format: int32
+          description: Recall interval in months (6, 12, or 24); null for referral pathways with no routine recall interval.
+        status:
+          type: string
+          enum:
+            - complete
+            - incomplete
+            - ""
+          description: "Completeness status: complete when both eyes have an R and M grade (or are marked ungradable); otherwise incomplete."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.
+      required:
+        - diabetes_eye_screening_id
+        - worst_retinopathy
+        - worst_maculopathy
+        - any_ungradable
+        - outcome
+        - referral
+        - status
+        - graded_at
+    DiabetesEyeScreeningGradePatch:
+      type: object
+      description: Partial merge-patch fields for a DiabetesEyeScreeningGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        diabetes_eye_screening_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent diabetes-eye-screening record (unique, 1:1).
+        worst_retinopathy:
+          type: string
+          enum:
+            - R0
+            - R1
+            - R2
+            - R3A
+            - R3S
+            - ""
+          description: "Worst retinopathy (R) grade across both eyes by severity R0 < R1 < R2 < R3S < R3A: R0, R1, R2, R3A, or R3S."
+        worst_maculopathy:
+          type: string
+          enum:
+            - M0
+            - M1
+            - ""
+          description: "Worst maculopathy (M) grade across both eyes: M1 if either eye is M1, otherwise M0."
+        any_ungradable:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether either eye is ungradable (yes/no); yes routes to slit-lamp unless referable disease routes to HES.
+        outcome:
+          type: string
+          enum:
+            - refer-hes-urgent
+            - refer-hes
+            - refer-slit-lamp
+            - surveillance-6-month
+            - routine-12-month
+            - routine-24-month
+            - ""
+          description: "Recall / referral pathway (most urgent wins): refer-hes-urgent, refer-hes, refer-slit-lamp, surveillance-6-month, routine-12-month, or routine-24-month."
+        referral:
+          type: string
+          enum:
+            - none
+            - hes-routine
+            - hes-urgent
+            - slit-lamp
+            - ""
+          description: "Referral destination derived from the outcome: none, hes-routine, hes-urgent, or slit-lamp."
+        recall_interval_months:
+          type: [integer, 'null']
+          format: int32
+          description: Recall interval in months (6, 12, or 24); null for referral pathways with no routine recall interval.
+        status:
+          type: string
+          enum:
+            - complete
+            - incomplete
+            - ""
+          description: "Completeness status: complete when both eyes have an R and M grade (or are marked ungradable); otherwise incomplete."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.

@@ -137,7 +137,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/NeurodiversityAdjustmentReview'
+              $ref: '#/components/schemas/NeurodiversityAdjustmentReviewCreate'
       responses:
         '200':
           description: The newly created NeurodiversityAdjustmentReview
@@ -221,7 +221,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/NeurodiversityAdjustmentReview'
+              $ref: '#/components/schemas/NeurodiversityAdjustmentReviewPatch'
       responses:
         '200':
           description: The updated NeurodiversityAdjustmentReview
@@ -586,6 +586,213 @@ components:
         and the next review date. This is the source-of-truth record that the four-axis grade is computed
         from. It is the review half of the ACAS request / confirmation / review cycle and follows the
         ACAS reasonable-adjustments review template.'
+    NeurodiversityAdjustmentReviewCreate:
+      type: object
+      description: Writable fields to create or replace a NeurodiversityAdjustmentReview (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        workerId:
+          type: string
+          format: uuid
+          description: Foreign key to the worker the review is for.
+        managerId:
+          type: string
+          format: uuid
+          description: Foreign key to the manager / HR contact conducting the review.
+        reviewStatus:
+          type: string
+          enum:
+          - draft
+          - completed
+          - changes-agreed
+          - escalated
+          - cancelled
+          - ''
+          description: 'Review lifecycle status: draft, completed, changes-agreed, escalated, cancelled.'
+        responseReference:
+          type: string
+          maxLength: 64
+          description: Reference to the originating response / confirmation whose adjustments are being
+            reviewed.
+        reviewMethod:
+          type: string
+          enum:
+          - meeting
+          - occupational-health-review
+          - email
+          - hr-review
+          - other
+          - ''
+          description: 'How the review was conducted: meeting, occupational-health-review, email, hr-review,
+            other.'
+        reviewDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the review took place.
+        nextReviewDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of the next scheduled review.
+        effectivenessWorkingEnvironment:
+          type: string
+          enum:
+          - working-well
+          - partial
+          - not-working
+          - not-in-place
+          - ''
+          description: 'Effectiveness of working-environment adjustments: working-well, partial, not-working,
+            not-in-place.'
+        effectivenessEquipmentTechnology:
+          type: string
+          enum:
+          - working-well
+          - partial
+          - not-working
+          - not-in-place
+          - ''
+          description: 'Effectiveness of equipment / technology adjustments: working-well, partial, not-working,
+            not-in-place.'
+        effectivenessWorkingArrangements:
+          type: string
+          enum:
+          - working-well
+          - partial
+          - not-working
+          - not-in-place
+          - ''
+          description: 'Effectiveness of working-arrangements adjustments: working-well, partial, not-working,
+            not-in-place.'
+        effectivenessCommunication:
+          type: string
+          enum:
+          - working-well
+          - partial
+          - not-working
+          - not-in-place
+          - ''
+          description: 'Effectiveness of communication adjustments: working-well, partial, not-working,
+            not-in-place.'
+        effectivenessSupportMentoring:
+          type: string
+          enum:
+          - working-well
+          - partial
+          - not-working
+          - not-in-place
+          - ''
+          description: 'Effectiveness of support / mentoring adjustments: working-well, partial, not-working,
+            not-in-place.'
+        effectivenessRecruitmentProcess:
+          type: string
+          enum:
+          - working-well
+          - partial
+          - not-working
+          - not-in-place
+          - ''
+          description: 'Effectiveness of recruitment-process adjustments: working-well, partial, not-working,
+            not-in-place.'
+        effectivenessPolicyDress:
+          type: string
+          enum:
+          - working-well
+          - partial
+          - not-working
+          - not-in-place
+          - ''
+          description: 'Effectiveness of policy / dress-code adjustments: working-well, partial, not-working,
+            not-in-place.'
+        effectivenessOther:
+          type: string
+          enum:
+          - working-well
+          - partial
+          - not-working
+          - not-in-place
+          - ''
+          description: 'Effectiveness of any other adjustment: working-well, partial, not-working, not-in-place.'
+        workerFeedback:
+          type: string
+          maxLength: 2000
+          description: The worker's own feedback on how the adjustments are working.
+        workerSatisfied:
+          type: string
+          enum:
+          - 'yes'
+          - partially
+          - 'no'
+          - ''
+          description: 'Whether the worker is satisfied the adjustments meet their needs: yes, partially,
+            no.'
+        wellbeingChange:
+          type: string
+          enum:
+          - improved
+          - unchanged
+          - worse
+          - ''
+          description: 'Change in the worker''s wellbeing / ability to work since the adjustments: improved,
+            unchanged, worse.'
+        barriersDetail:
+          type: string
+          maxLength: 1000
+          description: Any remaining barriers or difficulties the worker still experiences.
+        changesNeeded:
+          type: boolean
+          description: Whether changes to the adjustments are needed as a result of the review.
+        changesDetail:
+          type: string
+          maxLength: 2000
+          description: Detail of the changes needed.
+        updatedAdjustmentsDetail:
+          type: string
+          maxLength: 2000
+          description: Detail of the updated / newly agreed adjustments arising from the review.
+        occupationalHealthRereferral:
+          type: boolean
+          description: Whether an occupational-health re-referral has been made as a result of the review.
+        escalated:
+          type: boolean
+          description: Whether the matter has been escalated (e.g. unresolved difficulty, dispute, or
+            grievance).
+        escalationDetail:
+          type: string
+          maxLength: 500
+          description: Free-text detail of any escalation.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text notes accompanying the review.
+      required:
+      - workerId
+      - managerId
+      - reviewStatus
+      - responseReference
+      - reviewMethod
+      - effectivenessWorkingEnvironment
+      - effectivenessEquipmentTechnology
+      - effectivenessWorkingArrangements
+      - effectivenessCommunication
+      - effectivenessSupportMentoring
+      - effectivenessRecruitmentProcess
+      - effectivenessPolicyDress
+      - effectivenessOther
+      - workerFeedback
+      - workerSatisfied
+      - wellbeingChange
+      - barriersDetail
+      - changesNeeded
+      - changesDetail
+      - updatedAdjustmentsDetail
+      - occupationalHealthRereferral
+      - escalated
+      - escalationDetail
+      - notes
     NeurodiversityAdjustmentReviewDashboardRow:
       type: object
       required:
@@ -808,6 +1015,188 @@ components:
       - description
       description: Audit trail of every effectiveness / wellbeing / completeness / next-step rule that
         fired for this response.
+    NeurodiversityAdjustmentReviewPatch:
+      type: object
+      description: Partial merge-patch fields for a NeurodiversityAdjustmentReview (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        workerId:
+          type: string
+          format: uuid
+          description: Foreign key to the worker the review is for.
+        managerId:
+          type: string
+          format: uuid
+          description: Foreign key to the manager / HR contact conducting the review.
+        reviewStatus:
+          type: string
+          enum:
+          - draft
+          - completed
+          - changes-agreed
+          - escalated
+          - cancelled
+          - ''
+          description: 'Review lifecycle status: draft, completed, changes-agreed, escalated, cancelled.'
+        responseReference:
+          type: string
+          maxLength: 64
+          description: Reference to the originating response / confirmation whose adjustments are being
+            reviewed.
+        reviewMethod:
+          type: string
+          enum:
+          - meeting
+          - occupational-health-review
+          - email
+          - hr-review
+          - other
+          - ''
+          description: 'How the review was conducted: meeting, occupational-health-review, email, hr-review,
+            other.'
+        reviewDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date the review took place.
+        nextReviewDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of the next scheduled review.
+        effectivenessWorkingEnvironment:
+          type: string
+          enum:
+          - working-well
+          - partial
+          - not-working
+          - not-in-place
+          - ''
+          description: 'Effectiveness of working-environment adjustments: working-well, partial, not-working,
+            not-in-place.'
+        effectivenessEquipmentTechnology:
+          type: string
+          enum:
+          - working-well
+          - partial
+          - not-working
+          - not-in-place
+          - ''
+          description: 'Effectiveness of equipment / technology adjustments: working-well, partial, not-working,
+            not-in-place.'
+        effectivenessWorkingArrangements:
+          type: string
+          enum:
+          - working-well
+          - partial
+          - not-working
+          - not-in-place
+          - ''
+          description: 'Effectiveness of working-arrangements adjustments: working-well, partial, not-working,
+            not-in-place.'
+        effectivenessCommunication:
+          type: string
+          enum:
+          - working-well
+          - partial
+          - not-working
+          - not-in-place
+          - ''
+          description: 'Effectiveness of communication adjustments: working-well, partial, not-working,
+            not-in-place.'
+        effectivenessSupportMentoring:
+          type: string
+          enum:
+          - working-well
+          - partial
+          - not-working
+          - not-in-place
+          - ''
+          description: 'Effectiveness of support / mentoring adjustments: working-well, partial, not-working,
+            not-in-place.'
+        effectivenessRecruitmentProcess:
+          type: string
+          enum:
+          - working-well
+          - partial
+          - not-working
+          - not-in-place
+          - ''
+          description: 'Effectiveness of recruitment-process adjustments: working-well, partial, not-working,
+            not-in-place.'
+        effectivenessPolicyDress:
+          type: string
+          enum:
+          - working-well
+          - partial
+          - not-working
+          - not-in-place
+          - ''
+          description: 'Effectiveness of policy / dress-code adjustments: working-well, partial, not-working,
+            not-in-place.'
+        effectivenessOther:
+          type: string
+          enum:
+          - working-well
+          - partial
+          - not-working
+          - not-in-place
+          - ''
+          description: 'Effectiveness of any other adjustment: working-well, partial, not-working, not-in-place.'
+        workerFeedback:
+          type: string
+          maxLength: 2000
+          description: The worker's own feedback on how the adjustments are working.
+        workerSatisfied:
+          type: string
+          enum:
+          - 'yes'
+          - partially
+          - 'no'
+          - ''
+          description: 'Whether the worker is satisfied the adjustments meet their needs: yes, partially,
+            no.'
+        wellbeingChange:
+          type: string
+          enum:
+          - improved
+          - unchanged
+          - worse
+          - ''
+          description: 'Change in the worker''s wellbeing / ability to work since the adjustments: improved,
+            unchanged, worse.'
+        barriersDetail:
+          type: string
+          maxLength: 1000
+          description: Any remaining barriers or difficulties the worker still experiences.
+        changesNeeded:
+          type: boolean
+          description: Whether changes to the adjustments are needed as a result of the review.
+        changesDetail:
+          type: string
+          maxLength: 2000
+          description: Detail of the changes needed.
+        updatedAdjustmentsDetail:
+          type: string
+          maxLength: 2000
+          description: Detail of the updated / newly agreed adjustments arising from the review.
+        occupationalHealthRereferral:
+          type: boolean
+          description: Whether an occupational-health re-referral has been made as a result of the review.
+        escalated:
+          type: boolean
+          description: Whether the matter has been escalated (e.g. unresolved difficulty, dispute, or
+            grievance).
+        escalationDetail:
+          type: string
+          maxLength: 500
+          description: Free-text detail of any escalation.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text notes accompanying the review.
     NeurodiversityAdjustmentReviewResult:
       type: object
       required:

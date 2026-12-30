@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ReturnToWorkGrade"
+              $ref: "#/components/schemas/ReturnToWorkGradeCreate"
       responses:
         "200":
           description: The newly created ReturnToWorkGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ReturnToWorkGrade"
+              $ref: "#/components/schemas/ReturnToWorkGradePatch"
       responses:
         "200":
           description: The updated ReturnToWorkGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ReturnToWorkGrade"
+              $ref: "#/components/schemas/ReturnToWorkGradeCreate"
       responses:
         "200":
           description: The updated ReturnToWorkGrade
@@ -353,3 +353,84 @@ components:
         - flag_count
         - graded_at
       description: "Computed Return to Work grading result: the engine-derived fitness statement plus the composite restriction-priority grade. One-to-one child of return_to_work."
+    ReturnToWorkGradeCreate:
+      type: object
+      description: Writable fields to create or replace a ReturnToWorkGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        return_to_work_id:
+          type: string
+          format: uuid
+          description: Foreign key to the return_to_work record.
+        fitness_statement:
+          type: string
+          enum:
+            - fit
+            - may-be-fit
+            - not-fit
+            - ""
+          description: "Engine-computed fitness statement: fit, may-be-fit, or not-fit. Empty while an answer it needs is missing."
+        restriction_priority:
+          type: string
+          enum:
+            - routine
+            - standard
+            - restricted
+            - high-risk
+            - ""
+          description: "Composite restriction-priority grade: routine, standard, restricted, or high-risk. Empty while an answer it needs is missing."
+        rule_count:
+          type: integer
+          format: int32
+          description: Total number of grading rules that fired.
+        flag_count:
+          type: integer
+          format: int32
+          description: Total number of additional safety flags raised.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the grading was computed.
+      required:
+        - return_to_work_id
+        - fitness_statement
+        - restriction_priority
+        - rule_count
+        - flag_count
+        - graded_at
+    ReturnToWorkGradePatch:
+      type: object
+      description: Partial merge-patch fields for a ReturnToWorkGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        return_to_work_id:
+          type: string
+          format: uuid
+          description: Foreign key to the return_to_work record.
+        fitness_statement:
+          type: string
+          enum:
+            - fit
+            - may-be-fit
+            - not-fit
+            - ""
+          description: "Engine-computed fitness statement: fit, may-be-fit, or not-fit. Empty while an answer it needs is missing."
+        restriction_priority:
+          type: string
+          enum:
+            - routine
+            - standard
+            - restricted
+            - high-risk
+            - ""
+          description: "Composite restriction-priority grade: routine, standard, restricted, or high-risk. Empty while an answer it needs is missing."
+        rule_count:
+          type: integer
+          format: int32
+          description: Total number of grading rules that fired.
+        flag_count:
+          type: integer
+          format: int32
+          description: Total number of additional safety flags raised.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the grading was computed.

@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/LpaContinuationSheet"
+              $ref: "#/components/schemas/LpaContinuationSheetCreate"
       responses:
         "200":
           description: The newly created LpaContinuationSheet
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/LpaContinuationSheet"
+              $ref: "#/components/schemas/LpaContinuationSheetPatch"
       responses:
         "200":
           description: The updated LpaContinuationSheet
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/LpaContinuationSheet"
+              $ref: "#/components/schemas/LpaContinuationSheetCreate"
       responses:
         "200":
           description: The updated LpaContinuationSheet
@@ -341,3 +341,62 @@ components:
         - body_text
         - ordinal
       description: LPA continuation sheet — one row per LPC continuation sheet (LPC sheets 1, 2, 3, 4) attached to the LP1F deed.
+    LpaContinuationSheetCreate:
+      type: object
+      description: Writable fields to create or replace a LpaContinuationSheet (server-managed id, created_at, and updated_at omitted).
+      properties:
+        lpa_id:
+          type: string
+          format: uuid
+          description: Foreign key to the lasting_power_of_attorney table; cascades on delete.
+        kind:
+          type: string
+          enum:
+            - 1_additional_people
+            - 2_additional_information
+            - 3_donor_cannot_sign
+            - 4_trust_corporation
+          description: "Which LPC sheet this is. One of: 1_additional_people (5+ attorneys / replacements / people-to-notify), 2_additional_information (overflow text for sections 3, 4, 7), 3_donor_cannot_sign, 4_trust_corporation."
+        body_text:
+          type: string
+          description: Free-text body of the continuation sheet (the OPG validates that text on a continuation sheet round-trips to the deed).
+        signed_on:
+          type: [string, 'null']
+          format: date
+          description: Date the continuation sheet was signed (LPC sheets 3 and 4 require their own signature dates).
+        ordinal:
+          type: integer
+          format: int32
+          description: Position when an LPA carries more than one continuation sheet of the same kind (e.g. multiple sheet-2 overflow pages).
+      required:
+        - lpa_id
+        - kind
+        - body_text
+        - ordinal
+    LpaContinuationSheetPatch:
+      type: object
+      description: Partial merge-patch fields for a LpaContinuationSheet (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        lpa_id:
+          type: string
+          format: uuid
+          description: Foreign key to the lasting_power_of_attorney table; cascades on delete.
+        kind:
+          type: string
+          enum:
+            - 1_additional_people
+            - 2_additional_information
+            - 3_donor_cannot_sign
+            - 4_trust_corporation
+          description: "Which LPC sheet this is. One of: 1_additional_people (5+ attorneys / replacements / people-to-notify), 2_additional_information (overflow text for sections 3, 4, 7), 3_donor_cannot_sign, 4_trust_corporation."
+        body_text:
+          type: string
+          description: Free-text body of the continuation sheet (the OPG validates that text on a continuation sheet round-trips to the deed).
+        signed_on:
+          type: [string, 'null']
+          format: date
+          description: Date the continuation sheet was signed (LPC sheets 3 and 4 require their own signature dates).
+        ordinal:
+          type: integer
+          format: int32
+          description: Position when an LPA carries more than one continuation sheet of the same kind (e.g. multiple sheet-2 overflow pages).

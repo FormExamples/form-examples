@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MentalHealthActAssessmentGradeFlag'
+              $ref: '#/components/schemas/MentalHealthActAssessmentGradeFlagCreate'
       responses:
         '200':
           description: The newly created MentalHealthActAssessmentGradeFlag
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MentalHealthActAssessmentGradeFlag'
+              $ref: '#/components/schemas/MentalHealthActAssessmentGradeFlagPatch'
       responses:
         '200':
           description: The updated MentalHealthActAssessmentGradeFlag
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MentalHealthActAssessmentGradeFlag'
+              $ref: '#/components/schemas/MentalHealthActAssessmentGradeFlagCreate'
       responses:
         '200':
           description: The updated MentalHealthActAssessmentGradeFlag
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MentalHealthActAssessmentGradeRule'
+              $ref: '#/components/schemas/MentalHealthActAssessmentGradeRuleCreate'
       responses:
         '200':
           description: The newly created MentalHealthActAssessmentGradeRule
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MentalHealthActAssessmentGradeRule'
+              $ref: '#/components/schemas/MentalHealthActAssessmentGradeRulePatch'
       responses:
         '200':
           description: The updated MentalHealthActAssessmentGradeRule
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MentalHealthActAssessmentGradeRule'
+              $ref: '#/components/schemas/MentalHealthActAssessmentGradeRuleCreate'
       responses:
         '200':
           description: The updated MentalHealthActAssessmentGradeRule
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MentalHealthActAssessmentGrade'
+              $ref: '#/components/schemas/MentalHealthActAssessmentGradeCreate'
       responses:
         '200':
           description: The newly created MentalHealthActAssessmentGrade
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MentalHealthActAssessmentGrade'
+              $ref: '#/components/schemas/MentalHealthActAssessmentGradePatch'
       responses:
         '200':
           description: The updated MentalHealthActAssessmentGrade
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MentalHealthActAssessmentGrade'
+              $ref: '#/components/schemas/MentalHealthActAssessmentGradeCreate'
       responses:
         '200':
           description: The updated MentalHealthActAssessmentGrade
@@ -1113,7 +1113,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MentalHealthActAssessment'
+              $ref: '#/components/schemas/MentalHealthActAssessmentCreate'
       responses:
         '200':
           description: The newly created MentalHealthActAssessment
@@ -1197,7 +1197,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MentalHealthActAssessment'
+              $ref: '#/components/schemas/MentalHealthActAssessmentPatch'
       responses:
         '200':
           description: The updated MentalHealthActAssessment
@@ -1244,7 +1244,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MentalHealthActAssessment'
+              $ref: '#/components/schemas/MentalHealthActAssessmentCreate'
       responses:
         '200':
           description: The updated MentalHealthActAssessment
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -1659,6 +1659,133 @@ components:
       - registrationNumber
       description: Professional identifying information for the AMHP and the medical practitioners who
         conduct a Mental Health Act assessment.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Professional full name as recorded on the assessment.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - amhp
+          - s12-doctor
+          - psychiatrist
+          - doctor
+          - nurse
+          - other
+          - ''
+          description: 'Professional role on the assessment: amhp (Approved Mental Health Professional),
+            s12-doctor (Section 12(2) approved doctor), psychiatrist, doctor, nurse, or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - SWE
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, SWE (Social Work England),
+            or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Professional full name as recorded on the assessment.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - amhp
+          - s12-doctor
+          - psychiatrist
+          - doctor
+          - nurse
+          - other
+          - ''
+          description: 'Professional role on the assessment: amhp (Approved Mental Health Professional),
+            s12-doctor (Section 12(2) approved doctor), psychiatrist, doctor, nurse, or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - SWE
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, SWE (Social Work England),
+            or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
     MentalHealthActAssessment:
       type: object
       properties:
@@ -1968,6 +2095,299 @@ components:
         statutory criteria, nearest-relative consultation, and recommendation and outcome. Legal-completeness
         status, classification, fired rules, and flags live in child tables. Not a numeric score and not
         an automated detention decision.'
+    MentalHealthActAssessmentCreate:
+      type: object
+      description: Writable fields to create or replace a MentalHealthActAssessment (server-managed id,
+        created_at, and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient assessed (restrict delete).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the coordinating clinician / AMHP (restrict delete); optional.
+        assessedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time of the assessment.
+        location:
+          type: string
+          enum:
+          - hospital-ward
+          - emergency-department
+          - place-of-safety
+          - care-home
+          - community
+          - other
+          - ''
+          description: 'Assessment location: hospital-ward, emergency-department, place-of-safety, care-home,
+            community, or other.'
+        referralSource:
+          type: string
+          description: Who requested the assessment.
+        reasonForAssessment:
+          type: string
+          description: Presenting concern that prompted the assessment.
+        personIdentifier:
+          type: string
+          maxLength: 100
+          description: Local identifier for the person assessed.
+        ageBand:
+          type: string
+          enum:
+          - child
+          - adolescent
+          - adult
+          - older-adult
+          - ''
+          description: 'Age band: child, adolescent, adult, or older-adult.'
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for the person: female, male, intersex, or unknown.'
+        firstLanguage:
+          type: string
+          description: First language; records interpreter need when not English.
+        amhpName:
+          type: string
+          description: Name of the Approved Mental Health Professional (AMHP).
+        amhpApproved:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether AMHP approval is confirmed (yes/no).
+        doctor1Name:
+          type: string
+          description: Name of the first medical practitioner.
+        doctor1GmcNumber:
+          type: string
+          description: GMC registration number of the first medical practitioner.
+        doctor1Section12Approved:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the first doctor is Section 12(2) approved (yes/no).
+        doctor1ExaminedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the first doctor examined the patient.
+        doctor2Name:
+          type: string
+          description: Name of the second medical practitioner (may be absent for s4/s5/s136).
+        doctor2GmcNumber:
+          type: string
+          description: GMC registration number of the second medical practitioner.
+        doctor2Section12Approved:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the second doctor is Section 12(2) approved (yes/no).
+        doctor2ExaminedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the second doctor examined the patient.
+        priorAcquaintance:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether at least one doctor was previously acquainted with the patient (yes/no).
+        mentalDisorderPresent:
+          type: string
+          enum:
+          - met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion 1 — mental disorder of a nature or degree: met, not-met, or not-applicable.'
+        mentalDisorderEvidence:
+          type: string
+          description: Supporting evidence for the mental-disorder criterion.
+        riskToOwnHealth:
+          type: string
+          enum:
+          - met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion 2 — risk to the patient''s own health: met, not-met, or not-applicable.'
+        riskToOwnSafety:
+          type: string
+          enum:
+          - met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion 2 — risk to the patient''s own safety: met, not-met, or not-applicable.'
+        riskToOthers:
+          type: string
+          enum:
+          - met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion 2 — risk to the protection of others: met, not-met, or not-applicable.'
+        riskEvidence:
+          type: string
+          description: Supporting evidence for the risk criteria.
+        riskImminence:
+          type: string
+          enum:
+          - none
+          - low
+          - moderate
+          - imminent
+          - ''
+          description: 'Imminence of risk: none, low, moderate, or imminent (drives urgency).'
+        leastRestrictiveMet:
+          type: string
+          enum:
+          - met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion 3 — no less restrictive alternative available: met, not-met, or not-applicable.'
+        alternativesConsidered:
+          type: string
+          description: Informal, community, or Mental Capacity Act options considered.
+        appropriateTreatmentAvailable:
+          type: string
+          enum:
+          - met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion 4 — appropriate medical treatment available (required for s3): met,
+            not-met, or not-applicable.'
+        treatmentPlanSummary:
+          type: string
+          description: Proposed treatment and where it would be provided.
+        nearestRelativeIdentified:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the nearest relative has been identified (yes/no).
+        nearestRelativeConsulted:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - not-practicable
+          - ''
+          description: 'Whether the nearest relative was consulted: yes, no, or not-practicable.'
+        nearestRelativeObjection:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - unknown
+          - ''
+          description: 'Whether the nearest relative objects to a s3 application: yes, no, or unknown.'
+        consultationRecord:
+          type: string
+          description: AMHP consultation notes.
+        recommendedSection:
+          type: string
+          enum:
+          - '2'
+          - '3'
+          - '4'
+          - 5-2
+          - 5-4
+          - '136'
+          - none
+          - ''
+          description: 'Recommended section: 2, 3, 4, 5-2, 5-4, 136, or none.'
+        outcome:
+          type: string
+          enum:
+          - detain-under-section
+          - informal-admission
+          - community
+          - no-action
+          - ''
+          description: 'Assessment outcome: detain-under-section, informal-admission, community, or no-action.'
+        bedIdentified:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a receiving bed is confirmed (yes/no).
+        conveyance:
+          type: string
+          enum:
+          - ambulance
+          - police
+          - self
+          - other
+          - ''
+          description: 'Means of conveyance: ambulance, police, self, or other.'
+        clinicalLegalNote:
+          type: string
+          description: Free-text clinical and legal note.
+      required:
+      - patientId
+      - location
+      - referralSource
+      - reasonForAssessment
+      - personIdentifier
+      - ageBand
+      - sex
+      - firstLanguage
+      - amhpName
+      - amhpApproved
+      - doctor1Name
+      - doctor1GmcNumber
+      - doctor1Section12Approved
+      - doctor2Name
+      - doctor2GmcNumber
+      - doctor2Section12Approved
+      - priorAcquaintance
+      - mentalDisorderPresent
+      - mentalDisorderEvidence
+      - riskToOwnHealth
+      - riskToOwnSafety
+      - riskToOthers
+      - riskEvidence
+      - riskImminence
+      - leastRestrictiveMet
+      - alternativesConsidered
+      - appropriateTreatmentAvailable
+      - treatmentPlanSummary
+      - nearestRelativeIdentified
+      - nearestRelativeConsulted
+      - nearestRelativeObjection
+      - consultationRecord
+      - recommendedSection
+      - outcome
+      - bedIdentified
+      - conveyance
+      - clinicalLegalNote
     MentalHealthActAssessmentGrade:
       type: object
       properties:
@@ -2030,6 +2450,53 @@ components:
       description: 'Computed legal-completeness and classification result for a Mental Health Act assessment:
         completeness status (valid/incomplete), recommended-section class, and urgency class. No automated
         detention decision is made.'
+    MentalHealthActAssessmentGradeCreate:
+      type: object
+      description: Writable fields to create or replace a MentalHealthActAssessmentGrade (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        mentalHealthActAssessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        completenessStatus:
+          type: string
+          enum:
+          - valid
+          - incomplete
+          - ''
+          description: 'Legal-completeness status: valid or incomplete.'
+        recommendedSectionClass:
+          type: string
+          enum:
+          - section-2
+          - section-3
+          - section-4
+          - section-5-2
+          - section-5-4
+          - section-136
+          - none
+          - ''
+          description: 'Recommended-section classification: section-2, section-3, section-4, section-5-2,
+            section-5-4, section-136, or none.'
+        urgency:
+          type: string
+          enum:
+          - routine
+          - urgent
+          - emergency
+          - ''
+          description: 'Urgency classification: routine, urgent, or emergency.'
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+      required:
+      - mentalHealthActAssessmentId
+      - completenessStatus
+      - recommendedSectionClass
+      - urgency
+      - gradedAt
     MentalHealthActAssessmentGradeFlag:
       type: object
       properties:
@@ -2099,6 +2566,150 @@ components:
       - suggestedAction
       description: Flagged issues that fire independently of the completeness status, with priority and
         a suggested action for the AMHP, clinician, or governance team.
+    MentalHealthActAssessmentGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a MentalHealthActAssessmentGradeFlag (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        mentalHealthActAssessmentGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-CRITERIA-NOT-MET-001).
+        category:
+          type: string
+          enum:
+          - criteria-not-met
+          - missing-second-recommendation
+          - s12-doctor-absent
+          - least-restrictive-concern
+          - appropriate-treatment-unavailable
+          - nearest-relative-not-consulted
+          - time-limit-exceeded
+          - no-prior-acquaintance
+          - no-bed-identified
+          - incomplete
+          - other
+          - ''
+          description: 'Flag category: criteria-not-met, missing-second-recommendation, s12-doctor-absent,
+            least-restrictive-concern, appropriate-treatment-unavailable, nearest-relative-not-consulted,
+            time-limit-exceeded, no-prior-acquaintance, no-bed-identified, incomplete, or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested action (e.g. "obtain a second medical recommendation", "document a less
+            restrictive alternative").
+      required:
+      - mentalHealthActAssessmentGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    MentalHealthActAssessmentGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a MentalHealthActAssessmentGradeFlag (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        mentalHealthActAssessmentGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-CRITERIA-NOT-MET-001).
+        category:
+          type: string
+          enum:
+          - criteria-not-met
+          - missing-second-recommendation
+          - s12-doctor-absent
+          - least-restrictive-concern
+          - appropriate-treatment-unavailable
+          - nearest-relative-not-consulted
+          - time-limit-exceeded
+          - no-prior-acquaintance
+          - no-bed-identified
+          - incomplete
+          - other
+          - ''
+          description: 'Flag category: criteria-not-met, missing-second-recommendation, s12-doctor-absent,
+            least-restrictive-concern, appropriate-treatment-unavailable, nearest-relative-not-consulted,
+            time-limit-exceeded, no-prior-acquaintance, no-bed-identified, incomplete, or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested action (e.g. "obtain a second medical recommendation", "document a less
+            restrictive alternative").
+    MentalHealthActAssessmentGradePatch:
+      type: object
+      description: Partial merge-patch fields for a MentalHealthActAssessmentGrade (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        mentalHealthActAssessmentId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        completenessStatus:
+          type: string
+          enum:
+          - valid
+          - incomplete
+          - ''
+          description: 'Legal-completeness status: valid or incomplete.'
+        recommendedSectionClass:
+          type: string
+          enum:
+          - section-2
+          - section-3
+          - section-4
+          - section-5-2
+          - section-5-4
+          - section-136
+          - none
+          - ''
+          description: 'Recommended-section classification: section-2, section-3, section-4, section-5-2,
+            section-5-4, section-136, or none.'
+        urgency:
+          type: string
+          enum:
+          - routine
+          - urgent
+          - emergency
+          - ''
+          description: 'Urgency classification: routine, urgent, or emergency.'
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
     MentalHealthActAssessmentGradeRule:
       type: object
       properties:
@@ -2152,6 +2763,333 @@ components:
       - description
       description: 'Audit trail of every classification rule that fired during grading: assessment area,
         category, and description.'
+    MentalHealthActAssessmentGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a MentalHealthActAssessmentGradeRule (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        mentalHealthActAssessmentGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-SIGNATORIES-S2-01).
+        section:
+          type: string
+          enum:
+          - signatories
+          - criteria
+          - completeness
+          - urgency
+          - time-limits
+          - other
+          - ''
+          description: 'Assessment area the rule concerns: signatories, criteria, completeness, urgency,
+            time-limits, or other.'
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. required-signatory, required-criterion, classification).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - mentalHealthActAssessmentGradeId
+      - ruleId
+      - section
+      - category
+      - description
+    MentalHealthActAssessmentGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a MentalHealthActAssessmentGradeRule (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        mentalHealthActAssessmentGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-SIGNATORIES-S2-01).
+        section:
+          type: string
+          enum:
+          - signatories
+          - criteria
+          - completeness
+          - urgency
+          - time-limits
+          - other
+          - ''
+          description: 'Assessment area the rule concerns: signatories, criteria, completeness, urgency,
+            time-limits, or other.'
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. required-signatory, required-criterion, classification).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    MentalHealthActAssessmentPatch:
+      type: object
+      description: Partial merge-patch fields for a MentalHealthActAssessment (omitted fields keep their
+        stored values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient assessed (restrict delete).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the coordinating clinician / AMHP (restrict delete); optional.
+        assessedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time of the assessment.
+        location:
+          type: string
+          enum:
+          - hospital-ward
+          - emergency-department
+          - place-of-safety
+          - care-home
+          - community
+          - other
+          - ''
+          description: 'Assessment location: hospital-ward, emergency-department, place-of-safety, care-home,
+            community, or other.'
+        referralSource:
+          type: string
+          description: Who requested the assessment.
+        reasonForAssessment:
+          type: string
+          description: Presenting concern that prompted the assessment.
+        personIdentifier:
+          type: string
+          maxLength: 100
+          description: Local identifier for the person assessed.
+        ageBand:
+          type: string
+          enum:
+          - child
+          - adolescent
+          - adult
+          - older-adult
+          - ''
+          description: 'Age band: child, adolescent, adult, or older-adult.'
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for the person: female, male, intersex, or unknown.'
+        firstLanguage:
+          type: string
+          description: First language; records interpreter need when not English.
+        amhpName:
+          type: string
+          description: Name of the Approved Mental Health Professional (AMHP).
+        amhpApproved:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether AMHP approval is confirmed (yes/no).
+        doctor1Name:
+          type: string
+          description: Name of the first medical practitioner.
+        doctor1GmcNumber:
+          type: string
+          description: GMC registration number of the first medical practitioner.
+        doctor1Section12Approved:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the first doctor is Section 12(2) approved (yes/no).
+        doctor1ExaminedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the first doctor examined the patient.
+        doctor2Name:
+          type: string
+          description: Name of the second medical practitioner (may be absent for s4/s5/s136).
+        doctor2GmcNumber:
+          type: string
+          description: GMC registration number of the second medical practitioner.
+        doctor2Section12Approved:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the second doctor is Section 12(2) approved (yes/no).
+        doctor2ExaminedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the second doctor examined the patient.
+        priorAcquaintance:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether at least one doctor was previously acquainted with the patient (yes/no).
+        mentalDisorderPresent:
+          type: string
+          enum:
+          - met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion 1 — mental disorder of a nature or degree: met, not-met, or not-applicable.'
+        mentalDisorderEvidence:
+          type: string
+          description: Supporting evidence for the mental-disorder criterion.
+        riskToOwnHealth:
+          type: string
+          enum:
+          - met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion 2 — risk to the patient''s own health: met, not-met, or not-applicable.'
+        riskToOwnSafety:
+          type: string
+          enum:
+          - met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion 2 — risk to the patient''s own safety: met, not-met, or not-applicable.'
+        riskToOthers:
+          type: string
+          enum:
+          - met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion 2 — risk to the protection of others: met, not-met, or not-applicable.'
+        riskEvidence:
+          type: string
+          description: Supporting evidence for the risk criteria.
+        riskImminence:
+          type: string
+          enum:
+          - none
+          - low
+          - moderate
+          - imminent
+          - ''
+          description: 'Imminence of risk: none, low, moderate, or imminent (drives urgency).'
+        leastRestrictiveMet:
+          type: string
+          enum:
+          - met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion 3 — no less restrictive alternative available: met, not-met, or not-applicable.'
+        alternativesConsidered:
+          type: string
+          description: Informal, community, or Mental Capacity Act options considered.
+        appropriateTreatmentAvailable:
+          type: string
+          enum:
+          - met
+          - not-met
+          - not-applicable
+          - ''
+          description: 'Criterion 4 — appropriate medical treatment available (required for s3): met,
+            not-met, or not-applicable.'
+        treatmentPlanSummary:
+          type: string
+          description: Proposed treatment and where it would be provided.
+        nearestRelativeIdentified:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the nearest relative has been identified (yes/no).
+        nearestRelativeConsulted:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - not-practicable
+          - ''
+          description: 'Whether the nearest relative was consulted: yes, no, or not-practicable.'
+        nearestRelativeObjection:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - unknown
+          - ''
+          description: 'Whether the nearest relative objects to a s3 application: yes, no, or unknown.'
+        consultationRecord:
+          type: string
+          description: AMHP consultation notes.
+        recommendedSection:
+          type: string
+          enum:
+          - '2'
+          - '3'
+          - '4'
+          - 5-2
+          - 5-4
+          - '136'
+          - none
+          - ''
+          description: 'Recommended section: 2, 3, 4, 5-2, 5-4, 136, or none.'
+        outcome:
+          type: string
+          enum:
+          - detain-under-section
+          - informal-admission
+          - community
+          - no-action
+          - ''
+          description: 'Assessment outcome: detain-under-section, informal-admission, community, or no-action.'
+        bedIdentified:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a receiving bed is confirmed (yes/no).
+        conveyance:
+          type: string
+          enum:
+          - ambulance
+          - police
+          - self
+          - other
+          - ''
+          description: 'Means of conveyance: ambulance, police, self, or other.'
+        clinicalLegalNote:
+          type: string
+          description: Free-text clinical and legal note.
     Patient:
       type: object
       properties:
@@ -2251,6 +3189,173 @@ components:
       - sex
       - allergiesSummary
       description: Patient demographic information for the person assessed under the Mental Health Act.
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
+      required:
+      - name
+      - birthDate
+      - sex
+      - allergiesSummary
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
     Problem:
       type: object
       description: RFC 9457 problem details

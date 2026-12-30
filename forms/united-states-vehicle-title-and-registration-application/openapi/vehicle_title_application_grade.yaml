@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/VehicleTitleApplicationGrade"
+              $ref: "#/components/schemas/VehicleTitleApplicationGradeCreate"
       responses:
         "200":
           description: The newly created VehicleTitleApplicationGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/VehicleTitleApplicationGrade"
+              $ref: "#/components/schemas/VehicleTitleApplicationGradePatch"
       responses:
         "200":
           description: The updated VehicleTitleApplicationGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/VehicleTitleApplicationGrade"
+              $ref: "#/components/schemas/VehicleTitleApplicationGradeCreate"
       responses:
         "200":
           description: The updated VehicleTitleApplicationGrade
@@ -373,3 +373,122 @@ components:
         - state_rule_known
         - graded_at
       description: "Computed completeness and eligibility result for a vehicle title and registration application: application class, VIN status, odometer-disclosure requirement, brand-or-lien issue, and outstanding-item count."
+    VehicleTitleApplicationGradeCreate:
+      type: object
+      description: Writable fields to create or replace a VehicleTitleApplicationGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        vehicle_title_application_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent application (unique, 1:1).
+        application_class:
+          type: string
+          enum:
+            - ready-to-submit
+            - incomplete
+            - title-brand-or-lien-issue
+            - ""
+          description: "Application class: ready-to-submit, incomplete, or title-brand-or-lien-issue (the issue class takes precedence)."
+        vin_status:
+          type: string
+          enum:
+            - valid
+            - not-standardized
+            - invalid-length
+            - invalid-characters
+            - check-digit-mismatch
+            - ""
+          description: "VIN validity per 49 CFR 565.15: valid, not-standardized (pre-1981), invalid-length, invalid-characters, or check-digit-mismatch; empty when no VIN."
+        odometer_disclosure_required:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether a federal odometer disclosure is required (no when exempt under 49 CFR 580.17).
+        brand_or_lien_issue:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether a title brand, NMVTIS alert, unreleased lien, or not-actual odometer disclosure is present.
+        outstanding_item_count:
+          type: integer
+          format: int32
+          description: Number of items still missing before the application can be submitted.
+        state_rule_known:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the state is in the encoded rule table (no means the uniform default applied).
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.
+      required:
+        - vehicle_title_application_id
+        - application_class
+        - vin_status
+        - odometer_disclosure_required
+        - brand_or_lien_issue
+        - outstanding_item_count
+        - state_rule_known
+        - graded_at
+    VehicleTitleApplicationGradePatch:
+      type: object
+      description: Partial merge-patch fields for a VehicleTitleApplicationGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        vehicle_title_application_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent application (unique, 1:1).
+        application_class:
+          type: string
+          enum:
+            - ready-to-submit
+            - incomplete
+            - title-brand-or-lien-issue
+            - ""
+          description: "Application class: ready-to-submit, incomplete, or title-brand-or-lien-issue (the issue class takes precedence)."
+        vin_status:
+          type: string
+          enum:
+            - valid
+            - not-standardized
+            - invalid-length
+            - invalid-characters
+            - check-digit-mismatch
+            - ""
+          description: "VIN validity per 49 CFR 565.15: valid, not-standardized (pre-1981), invalid-length, invalid-characters, or check-digit-mismatch; empty when no VIN."
+        odometer_disclosure_required:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether a federal odometer disclosure is required (no when exempt under 49 CFR 580.17).
+        brand_or_lien_issue:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether a title brand, NMVTIS alert, unreleased lien, or not-actual odometer disclosure is present.
+        outstanding_item_count:
+          type: integer
+          format: int32
+          description: Number of items still missing before the application can be submitted.
+        state_rule_known:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the state is in the encoded rule table (no means the uniform default applied).
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.

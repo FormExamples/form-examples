@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Applicant"
+              $ref: "#/components/schemas/ApplicantCreate"
       responses:
         "200":
           description: The newly created Applicant
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Applicant"
+              $ref: "#/components/schemas/ApplicantPatch"
       responses:
         "200":
           description: The updated Applicant
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Applicant"
+              $ref: "#/components/schemas/ApplicantCreate"
       responses:
         "200":
           description: The updated Applicant
@@ -335,3 +335,52 @@ components:
         - name
         - state
       description: Applicant (property owner) who files a United States residential property tax exemption application.
+    ApplicantCreate:
+      type: object
+      description: Writable fields to create or replace a Applicant (server-managed id, created_at, and updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Applicant full legal name.
+        email:
+          type: [string, 'null']
+          description: Applicant email address.
+        phone:
+          type: [string, 'null']
+          description: Applicant telephone number.
+        postal_address_as_full_text:
+          type: [string, 'null']
+          description: Applicant mailing address as free text.
+        state:
+          type: string
+          maxLength: 2
+          description: Two-letter US state or territory code of the mailing address.
+        zip_code:
+          type: [string, 'null']
+          description: ZIP or ZIP+4 code of the mailing address.
+      required:
+        - name
+        - state
+    ApplicantPatch:
+      type: object
+      description: Partial merge-patch fields for a Applicant (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Applicant full legal name.
+        email:
+          type: [string, 'null']
+          description: Applicant email address.
+        phone:
+          type: [string, 'null']
+          description: Applicant telephone number.
+        postal_address_as_full_text:
+          type: [string, 'null']
+          description: Applicant mailing address as free text.
+        state:
+          type: string
+          maxLength: 2
+          description: Two-letter US state or territory code of the mailing address.
+        zip_code:
+          type: [string, 'null']
+          description: ZIP or ZIP+4 code of the mailing address.

@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PaediatricEarlyWarningScoreGradeRule"
+              $ref: "#/components/schemas/PaediatricEarlyWarningScoreGradeRuleCreate"
       responses:
         "200":
           description: The newly created PaediatricEarlyWarningScoreGradeRule
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PaediatricEarlyWarningScoreGradeRule"
+              $ref: "#/components/schemas/PaediatricEarlyWarningScoreGradeRulePatch"
       responses:
         "200":
           description: The updated PaediatricEarlyWarningScoreGradeRule
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PaediatricEarlyWarningScoreGradeRule"
+              $ref: "#/components/schemas/PaediatricEarlyWarningScoreGradeRuleCreate"
       responses:
         "200":
           description: The updated PaediatricEarlyWarningScoreGradeRule
@@ -363,3 +363,104 @@ components:
         - category
         - description
       description: "Audit trail of every grading rule that fired during PEWS computation: instrument, band, points contributed, category, and description."
+    PaediatricEarlyWarningScoreGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a PaediatricEarlyWarningScoreGradeRule (server-managed id, created_at, and updated_at omitted).
+      properties:
+        paediatric_early_warning_score_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-RESP-RATE-3-HIGH-01).
+        instrument:
+          type: string
+          enum:
+            - respiratory-rate
+            - respiratory-effort
+            - oxygen-saturation
+            - supplemental-oxygen
+            - heart-rate
+            - capillary-refill
+            - consciousness
+            - aggregate
+            - single-parameter
+            - concern
+          description: "Scoring instrument the rule belongs to: respiratory-rate, respiratory-effort, oxygen-saturation, supplemental-oxygen, heart-rate, capillary-refill, consciousness, aggregate, single-parameter, or concern."
+        band:
+          type: string
+          enum:
+            - routine
+            - low
+            - medium
+            - high
+            - ""
+          description: "Escalation band contributed by this rule: routine, low, medium, or high."
+        points:
+          type: [integer, 'null']
+          format: int32
+          description: Sub-score points contributed by this rule (0-3); NULL for non-scoring rules.
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. tachypnoea, recession, hypoxia, prolonged-refill, reduced-consciousness).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+        - paediatric_early_warning_score_grade_id
+        - rule_id
+        - instrument
+        - band
+        - category
+        - description
+    PaediatricEarlyWarningScoreGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a PaediatricEarlyWarningScoreGradeRule (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        paediatric_early_warning_score_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-RESP-RATE-3-HIGH-01).
+        instrument:
+          type: string
+          enum:
+            - respiratory-rate
+            - respiratory-effort
+            - oxygen-saturation
+            - supplemental-oxygen
+            - heart-rate
+            - capillary-refill
+            - consciousness
+            - aggregate
+            - single-parameter
+            - concern
+          description: "Scoring instrument the rule belongs to: respiratory-rate, respiratory-effort, oxygen-saturation, supplemental-oxygen, heart-rate, capillary-refill, consciousness, aggregate, single-parameter, or concern."
+        band:
+          type: string
+          enum:
+            - routine
+            - low
+            - medium
+            - high
+            - ""
+          description: "Escalation band contributed by this rule: routine, low, medium, or high."
+        points:
+          type: [integer, 'null']
+          format: int32
+          description: Sub-score points contributed by this rule (0-3); NULL for non-scoring rules.
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. tachypnoea, recession, hypoxia, prolonged-refill, reduced-consciousness).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.

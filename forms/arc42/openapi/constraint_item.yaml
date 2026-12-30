@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ConstraintItem"
+              $ref: "#/components/schemas/ConstraintItemCreate"
       responses:
         "200":
           description: The newly created ConstraintItem
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ConstraintItem"
+              $ref: "#/components/schemas/ConstraintItemPatch"
       responses:
         "200":
           description: The updated ConstraintItem
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ConstraintItem"
+              $ref: "#/components/schemas/ConstraintItemCreate"
       responses:
         "200":
           description: The updated ConstraintItem
@@ -341,3 +341,61 @@ components:
         - name
         - description
       description: Constraint item captured in §2 Constraints of the arc42 documentation.
+    ConstraintItemCreate:
+      type: object
+      description: Writable fields to create or replace a ConstraintItem (server-managed id, created_at, and updated_at omitted).
+      properties:
+        arc42_documentation_id:
+          type: string
+          format: uuid
+          description: Parent documentation (cascade-deleted).
+        ordinal:
+          type: integer
+          format: int32
+          description: Display/order index within the parent documentation.
+        kind:
+          type: string
+          enum:
+            - technical
+            - organizational
+            - convention
+            - ""
+          description: "Kind of constraint: technical, organizational, or convention."
+        name:
+          type: string
+          description: Short name or title of the constraint.
+        description:
+          type: string
+          description: Detailed description of the constraint and its impact on the architecture.
+      required:
+        - arc42_documentation_id
+        - ordinal
+        - kind
+        - name
+        - description
+    ConstraintItemPatch:
+      type: object
+      description: Partial merge-patch fields for a ConstraintItem (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        arc42_documentation_id:
+          type: string
+          format: uuid
+          description: Parent documentation (cascade-deleted).
+        ordinal:
+          type: integer
+          format: int32
+          description: Display/order index within the parent documentation.
+        kind:
+          type: string
+          enum:
+            - technical
+            - organizational
+            - convention
+            - ""
+          description: "Kind of constraint: technical, organizational, or convention."
+        name:
+          type: string
+          description: Short name or title of the constraint.
+        description:
+          type: string
+          description: Detailed description of the constraint and its impact on the architecture.

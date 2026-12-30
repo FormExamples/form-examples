@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradeCreate"
       responses:
         "200":
           description: The newly created Grade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradePatch"
       responses:
         "200":
           description: The updated Grade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradeCreate"
       responses:
         "200":
           description: The updated Grade
@@ -339,3 +339,58 @@ components:
         - control_score
         - graded_at
       description: 1:1 with assessment. Stores computed diabetes control level and composite score.
+    GradeCreate:
+      type: object
+      description: Writable fields to create or replace a Grade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: FK to assessment (UNIQUE = 1:1 relationship).
+        control_level:
+          type: string
+          enum:
+            - wellControlled
+            - suboptimal
+            - poor
+            - veryPoor
+            - draft
+          description: "Computed control level: wellControlled, suboptimal, poor, veryPoor, or draft."
+        control_score:
+          type: integer
+          format: int32
+          description: Composite control score (0-100). Based on HbA1c, adherence, diet, time in range, complications.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the grading engine produced this result.
+      required:
+        - assessment_id
+        - control_level
+        - control_score
+        - graded_at
+    GradePatch:
+      type: object
+      description: Partial merge-patch fields for a Grade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: FK to assessment (UNIQUE = 1:1 relationship).
+        control_level:
+          type: string
+          enum:
+            - wellControlled
+            - suboptimal
+            - poor
+            - veryPoor
+            - draft
+          description: "Computed control level: wellControlled, suboptimal, poor, veryPoor, or draft."
+        control_score:
+          type: integer
+          format: int32
+          description: Composite control score (0-100). Based on HbA1c, adherence, diet, time in range, complications.
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the grading engine produced this result.

@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentAllergies"
+              $ref: "#/components/schemas/AssessmentAllergiesCreate"
       responses:
         "200":
           description: The newly created AssessmentAllergies
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentAllergies"
+              $ref: "#/components/schemas/AssessmentAllergiesPatch"
       responses:
         "200":
           description: The updated AssessmentAllergies
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentAllergies"
+              $ref: "#/components/schemas/AssessmentAllergiesCreate"
       responses:
         "200":
           description: The updated AssessmentAllergies
@@ -387,3 +387,148 @@ components:
         - carries_epipen
         - allergies_notes
       description: "Allergies section header: drug, food, environmental, and other allergies. One-to-one child of assessment."
+    AssessmentAllergiesCreate:
+      type: object
+      description: Writable fields to create or replace a AssessmentAllergies (server-managed id, created_at, and updated_at omitted).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        has_drug_allergies:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the patient has drug allergies: yes, no, or empty."
+        has_food_allergies:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the patient has food allergies: yes, no, or empty."
+        has_environmental_allergies:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the patient has environmental allergies: yes, no, or empty."
+        has_latex_allergy:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the patient has a latex allergy: yes, no, or empty."
+        has_contrast_allergy:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the patient has a contrast dye allergy: yes, no, or empty."
+        has_anaesthetic_allergy:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the patient has an anaesthetic allergy: yes, no, or empty."
+        history_of_anaphylaxis:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the patient has a history of anaphylaxis: yes, no, or empty."
+        carries_epipen:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the patient carries an adrenaline auto-injector: yes, no, or empty."
+        allergies_notes:
+          type: string
+          description: Additional notes on allergies.
+      required:
+        - assessment_id
+        - has_drug_allergies
+        - has_food_allergies
+        - has_environmental_allergies
+        - has_latex_allergy
+        - has_contrast_allergy
+        - has_anaesthetic_allergy
+        - history_of_anaphylaxis
+        - carries_epipen
+        - allergies_notes
+    AssessmentAllergiesPatch:
+      type: object
+      description: Partial merge-patch fields for a AssessmentAllergies (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        has_drug_allergies:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the patient has drug allergies: yes, no, or empty."
+        has_food_allergies:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the patient has food allergies: yes, no, or empty."
+        has_environmental_allergies:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the patient has environmental allergies: yes, no, or empty."
+        has_latex_allergy:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the patient has a latex allergy: yes, no, or empty."
+        has_contrast_allergy:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the patient has a contrast dye allergy: yes, no, or empty."
+        has_anaesthetic_allergy:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the patient has an anaesthetic allergy: yes, no, or empty."
+        history_of_anaphylaxis:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the patient has a history of anaphylaxis: yes, no, or empty."
+        carries_epipen:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether the patient carries an adrenaline auto-injector: yes, no, or empty."
+        allergies_notes:
+          type: string
+          description: Additional notes on allergies.

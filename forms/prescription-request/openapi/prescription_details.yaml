@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PrescriptionDetails"
+              $ref: "#/components/schemas/PrescriptionDetailsCreate"
       responses:
         "200":
           description: The newly created PrescriptionDetails
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PrescriptionDetails"
+              $ref: "#/components/schemas/PrescriptionDetailsPatch"
       responses:
         "200":
           description: The updated PrescriptionDetails
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PrescriptionDetails"
+              $ref: "#/components/schemas/PrescriptionDetailsCreate"
       responses:
         "200":
           description: The updated PrescriptionDetails
@@ -359,3 +359,95 @@ components:
         - route_of_administration
         - treatment_instructions
       description: Medication, dosage, and treatment details for a prescription request. One-to-one child of prescription_request.
+    PrescriptionDetailsCreate:
+      type: object
+      description: Writable fields to create or replace a PrescriptionDetails (server-managed id, created_at, and updated_at omitted).
+      properties:
+        prescription_request_id:
+          type: string
+          format: uuid
+          description: Foreign key to the prescription_request table.
+        request_date:
+          type: string
+          format: date
+          description: Date the prescription is requested for.
+        medication_name:
+          type: string
+          maxLength: 500
+          description: Name of the medication being prescribed.
+        dosage:
+          type: string
+          maxLength: 255
+          description: Dosage amount and unit (e.g. 500mg, 10ml).
+        frequency:
+          type: string
+          maxLength: 255
+          description: How often the medication should be taken (e.g. BD, TDS, OD).
+        route_of_administration:
+          type: string
+          enum:
+            - oral
+            - topical
+            - intravenous
+            - intramuscular
+            - subcutaneous
+            - inhaled
+            - rectal
+            - sublingual
+            - transdermal
+            - other
+            - ""
+          description: "Route: oral, topical, intravenous, intramuscular, subcutaneous, inhaled, rectal, sublingual, transdermal, other, or empty."
+        treatment_instructions:
+          type: string
+          description: Free-text treatment instructions for the patient.
+      required:
+        - prescription_request_id
+        - request_date
+        - medication_name
+        - dosage
+        - frequency
+        - route_of_administration
+        - treatment_instructions
+    PrescriptionDetailsPatch:
+      type: object
+      description: Partial merge-patch fields for a PrescriptionDetails (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        prescription_request_id:
+          type: string
+          format: uuid
+          description: Foreign key to the prescription_request table.
+        request_date:
+          type: string
+          format: date
+          description: Date the prescription is requested for.
+        medication_name:
+          type: string
+          maxLength: 500
+          description: Name of the medication being prescribed.
+        dosage:
+          type: string
+          maxLength: 255
+          description: Dosage amount and unit (e.g. 500mg, 10ml).
+        frequency:
+          type: string
+          maxLength: 255
+          description: How often the medication should be taken (e.g. BD, TDS, OD).
+        route_of_administration:
+          type: string
+          enum:
+            - oral
+            - topical
+            - intravenous
+            - intramuscular
+            - subcutaneous
+            - inhaled
+            - rectal
+            - sublingual
+            - transdermal
+            - other
+            - ""
+          description: "Route: oral, topical, intravenous, intramuscular, subcutaneous, inhaled, rectal, sublingual, transdermal, other, or empty."
+        treatment_instructions:
+          type: string
+          description: Free-text treatment instructions for the patient.

@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AuditCGradeFlag'
+              $ref: '#/components/schemas/AuditCGradeFlagCreate'
       responses:
         '200':
           description: The newly created AuditCGradeFlag
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AuditCGradeFlag'
+              $ref: '#/components/schemas/AuditCGradeFlagPatch'
       responses:
         '200':
           description: The updated AuditCGradeFlag
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AuditCGradeFlag'
+              $ref: '#/components/schemas/AuditCGradeFlagCreate'
       responses:
         '200':
           description: The updated AuditCGradeFlag
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AuditCGradeRule'
+              $ref: '#/components/schemas/AuditCGradeRuleCreate'
       responses:
         '200':
           description: The newly created AuditCGradeRule
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AuditCGradeRule'
+              $ref: '#/components/schemas/AuditCGradeRulePatch'
       responses:
         '200':
           description: The updated AuditCGradeRule
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AuditCGradeRule'
+              $ref: '#/components/schemas/AuditCGradeRuleCreate'
       responses:
         '200':
           description: The updated AuditCGradeRule
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AuditCGrade'
+              $ref: '#/components/schemas/AuditCGradeCreate'
       responses:
         '200':
           description: The newly created AuditCGrade
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AuditCGrade'
+              $ref: '#/components/schemas/AuditCGradePatch'
       responses:
         '200':
           description: The updated AuditCGrade
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AuditCGrade'
+              $ref: '#/components/schemas/AuditCGradeCreate'
       responses:
         '200':
           description: The updated AuditCGrade
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AuditC'
+              $ref: '#/components/schemas/AuditCCreate'
       responses:
         '200':
           description: The newly created AuditC
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AuditC'
+              $ref: '#/components/schemas/AuditCPatch'
       responses:
         '200':
           description: The updated AuditC
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AuditC'
+              $ref: '#/components/schemas/AuditCCreate'
       responses:
         '200':
           description: The updated AuditC
@@ -1113,7 +1113,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -1197,7 +1197,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -1244,7 +1244,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -1681,6 +1681,92 @@ components:
         three scored consumption item inputs (Q1 frequency of drinking, Q2 typical quantity, Q3 frequency
         of heavy episodic drinking). Uses the short table base audit_c to stay within PostgreSQL identifier
         limits.'
+    AuditCCreate:
+      type: object
+      description: Writable fields to create or replace a AuditC (server-managed id, created_at, and updated_at
+        omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being screened (delete restricted).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the administering clinician (optional; delete restricted).
+        clinicianName:
+          type: string
+          maxLength: 255
+          description: Name of the administering clinician as recorded on the assessment.
+        clinicianRole:
+          type: string
+          enum:
+          - gp
+          - nurse
+          - healthcare-assistant
+          - other
+          - ''
+          description: 'Role of the administering clinician: gp, nurse, healthcare-assistant, or other.'
+        assessedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the AUDIT-C screen was administered.
+        careSetting:
+          type: string
+          enum:
+          - primary-care
+          - emergency-department
+          - health-check
+          - inpatient
+          - other
+          - ''
+          description: 'Care setting: primary-care, emergency-department, health-check, inpatient, or
+            other.'
+        administrationMode:
+          type: string
+          enum:
+          - self-completed
+          - interview
+          - ''
+          description: 'How the screen was administered: self-completed by the patient or by interview.'
+        patientIdentifier:
+          type: string
+          maxLength: 100
+          description: Local patient identifier as recorded on the assessment.
+        ageBand:
+          type: string
+          enum:
+          - 16-24
+          - 25-39
+          - 40-59
+          - 60-74
+          - 75-plus
+          - ''
+          description: 'Adult age band: 16-24, 25-39, 40-59, 60-74, or 75-plus.'
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Patient sex recorded for the assessment: female, male, intersex, or unknown. Selects
+            the Q3 heavy-episode threshold (>= 6 units female, >= 8 units male) and the sex-specific low-cut
+            flag.'
+      required:
+      - patientId
+      - clinicianName
+      - clinicianRole
+      - careSetting
+      - administrationMode
+      - patientIdentifier
+      - ageBand
+      - sex
     AuditCGrade:
       type: object
       properties:
@@ -1738,6 +1824,49 @@ components:
       - gradedAt
       description: 'Computed AUDIT-C grading result (1:1 with audit_c): summed total (0-12), derived risk
         band, and positive-screen indicator (total >= 5).'
+    AuditCGradeCreate:
+      type: object
+      description: Writable fields to create or replace a AuditCGrade (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        auditCId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        totalScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Summed AUDIT-C score across the three consumption items (0-12); a missing item
+            contributes 0.
+        riskBand:
+          type: string
+          enum:
+          - lower
+          - increasing
+          - higher
+          - possible-dependence
+          - ''
+          description: 'Derived risk band: lower (0-4), increasing (5-7), higher (8-10), or possible-dependence
+            (11-12).'
+        positiveScreen:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Positive-screen indicator: yes when total_score >= 5 (UK default cut), otherwise
+            no.'
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+      required:
+      - auditCId
+      - riskBand
+      - positiveScreen
+      - gradedAt
     AuditCGradeFlag:
       type: object
       properties:
@@ -1800,6 +1929,133 @@ components:
       - suggestedAction
       description: Red-flag issues that fire independently of the total score, with priority and a suggested
         action for the clinical team.
+    AuditCGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a AuditCGradeFlag (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        auditCGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-ESCALATE-FULL-AUDIT-001).
+        category:
+          type: string
+          enum:
+          - brief-intervention
+          - high-consumption
+          - dependence-indicators
+          - escalate-full-audit
+          - incomplete
+          - other
+          - ''
+          description: Flag category (see CHECK constraint for enumeration).
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "complete the full 10-item AUDIT and deliver a
+            brief intervention").
+      required:
+      - auditCGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    AuditCGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a AuditCGradeFlag (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        auditCGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-ESCALATE-FULL-AUDIT-001).
+        category:
+          type: string
+          enum:
+          - brief-intervention
+          - high-consumption
+          - dependence-indicators
+          - escalate-full-audit
+          - incomplete
+          - other
+          - ''
+          description: Flag category (see CHECK constraint for enumeration).
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "complete the full 10-item AUDIT and deliver a
+            brief intervention").
+    AuditCGradePatch:
+      type: object
+      description: Partial merge-patch fields for a AuditCGrade (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        auditCId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        totalScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Summed AUDIT-C score across the three consumption items (0-12); a missing item
+            contributes 0.
+        riskBand:
+          type: string
+          enum:
+          - lower
+          - increasing
+          - higher
+          - possible-dependence
+          - ''
+          description: 'Derived risk band: lower (0-4), increasing (5-7), higher (8-10), or possible-dependence
+            (11-12).'
+        positiveScreen:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Positive-screen indicator: yes when total_score >= 5 (UK default cut), otherwise
+            no.'
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
     AuditCGradeRule:
       type: object
       properties:
@@ -1856,6 +2112,161 @@ components:
       - description
       description: 'Audit trail of every grading rule that fired during AUDIT-C computation: item, points
         contributed, category, and description.'
+    AuditCGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a AuditCGradeRule (server-managed id, created_at,
+        and updated_at omitted).
+      properties:
+        auditCGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-FREQUENCY-3POINT-01).
+        item:
+          type: string
+          enum:
+          - frequency-of-drinking
+          - typical-quantity
+          - heavy-episode-frequency
+          - total
+          description: 'Scored item the rule belongs to: frequency-of-drinking (Q1), typical-quantity
+            (Q2), heavy-episode-frequency (Q3), or total (total risk band).'
+        points:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points (0-4) contributed by this rule for its item.
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. item-score, band).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - auditCGradeId
+      - ruleId
+      - item
+      - category
+      - description
+    AuditCGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a AuditCGradeRule (omitted fields keep their stored
+        values; explicit null clears nullable fields).
+      properties:
+        auditCGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-FREQUENCY-3POINT-01).
+        item:
+          type: string
+          enum:
+          - frequency-of-drinking
+          - typical-quantity
+          - heavy-episode-frequency
+          - total
+          description: 'Scored item the rule belongs to: frequency-of-drinking (Q1), typical-quantity
+            (Q2), heavy-episode-frequency (Q3), or total (total risk band).'
+        points:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points (0-4) contributed by this rule for its item.
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. item-score, band).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    AuditCPatch:
+      type: object
+      description: Partial merge-patch fields for a AuditC (omitted fields keep their stored values; explicit
+        null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being screened (delete restricted).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the administering clinician (optional; delete restricted).
+        clinicianName:
+          type: string
+          maxLength: 255
+          description: Name of the administering clinician as recorded on the assessment.
+        clinicianRole:
+          type: string
+          enum:
+          - gp
+          - nurse
+          - healthcare-assistant
+          - other
+          - ''
+          description: 'Role of the administering clinician: gp, nurse, healthcare-assistant, or other.'
+        assessedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the AUDIT-C screen was administered.
+        careSetting:
+          type: string
+          enum:
+          - primary-care
+          - emergency-department
+          - health-check
+          - inpatient
+          - other
+          - ''
+          description: 'Care setting: primary-care, emergency-department, health-check, inpatient, or
+            other.'
+        administrationMode:
+          type: string
+          enum:
+          - self-completed
+          - interview
+          - ''
+          description: 'How the screen was administered: self-completed by the patient or by interview.'
+        patientIdentifier:
+          type: string
+          maxLength: 100
+          description: Local patient identifier as recorded on the assessment.
+        ageBand:
+          type: string
+          enum:
+          - 16-24
+          - 25-39
+          - 40-59
+          - 60-74
+          - 75-plus
+          - ''
+          description: 'Adult age band: 16-24, 25-39, 40-59, 60-74, or 75-plus.'
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Patient sex recorded for the assessment: female, male, intersex, or unknown. Selects
+            the Q3 heavy-episode threshold (>= 6 units female, >= 8 units male) and the sex-specific low-cut
+            flag.'
     Clinician:
       type: object
       properties:
@@ -1930,6 +2341,123 @@ components:
       - registrationBody
       - registrationNumber
       description: Clinician identifying information for the clinician who administered the AUDIT-C screen.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Clinician full name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - gp
+          - nurse
+          - healthcare-assistant
+          - other
+          - ''
+          description: 'Primary clinical role: gp, nurse, healthcare-assistant, or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Clinician full name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - gp
+          - nurse
+          - healthcare-assistant
+          - other
+          - ''
+          description: 'Primary clinical role: gp, nurse, healthcare-assistant, or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
     Patient:
       type: object
       properties:
@@ -2029,6 +2557,173 @@ components:
       - sex
       - allergiesSummary
       description: Patient demographic information used by the AUDIT-C assessment record.
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
+      required:
+      - name
+      - birthDate
+      - sex
+      - allergiesSummary
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
     Problem:
       type: object
       description: RFC 9457 problem details

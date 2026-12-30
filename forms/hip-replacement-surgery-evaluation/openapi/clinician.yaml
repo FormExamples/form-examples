@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Clinician"
+              $ref: "#/components/schemas/ClinicianCreate"
       responses:
         "200":
           description: The newly created Clinician
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Clinician"
+              $ref: "#/components/schemas/ClinicianPatch"
       responses:
         "200":
           description: The updated Clinician
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Clinician"
+              $ref: "#/components/schemas/ClinicianCreate"
       responses:
         "200":
           description: The updated Clinician
@@ -357,3 +357,93 @@ components:
         - site_name
         - employer
       description: Clinician, i.e. the orthopaedic surgeon or extended-scope physiotherapist who conducts the hip-replacement surgery evaluation.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type: [string, 'null']
+          description: Email address.
+        phone:
+          type: [string, 'null']
+          description: Phone number.
+        postal_address_as_full_text:
+          type: [string, 'null']
+          description: Postal address as full text.
+        country_as_iso_3166_1_alpha_2:
+          type: [string, 'null']
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type: [string, 'null']
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+            - orthopaedic-surgeon
+            - extended-scope-physiotherapist
+            - orthopaedic-registrar
+            - nurse-practitioner
+            - other
+            - ""
+          description: Clinician role, i.e. the job role the practitioner holds in the joint-replacement clinic.
+        gmc_number:
+          type: string
+          description: General Medical Council (GMC) registration number, or the equivalent professional registration number for a non-medical practitioner such as an extended-scope physiotherapist.
+        site_name:
+          type: string
+          description: Site where the clinician usually practises, such as the hospital or joint-replacement clinic.
+        employer:
+          type: string
+          description: Employer, such as the NHS trust or health board.
+      required:
+        - name
+        - role
+        - gmc_number
+        - site_name
+        - employer
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Name.
+        email:
+          type: [string, 'null']
+          description: Email address.
+        phone:
+          type: [string, 'null']
+          description: Phone number.
+        postal_address_as_full_text:
+          type: [string, 'null']
+          description: Postal address as full text.
+        country_as_iso_3166_1_alpha_2:
+          type: [string, 'null']
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2 format, such as for validating the postal address.
+        postcode:
+          type: [string, 'null']
+          description: Postal code, such as for validating the postal address.
+        role:
+          type: string
+          enum:
+            - orthopaedic-surgeon
+            - extended-scope-physiotherapist
+            - orthopaedic-registrar
+            - nurse-practitioner
+            - other
+            - ""
+          description: Clinician role, i.e. the job role the practitioner holds in the joint-replacement clinic.
+        gmc_number:
+          type: string
+          description: General Medical Council (GMC) registration number, or the equivalent professional registration number for a non-medical practitioner such as an extended-scope physiotherapist.
+        site_name:
+          type: string
+          description: Site where the clinician usually practises, such as the hospital or joint-replacement clinic.
+        employer:
+          type: string
+          description: Employer, such as the NHS trust or health board.

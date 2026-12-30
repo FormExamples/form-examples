@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentDrugAllergyItem"
+              $ref: "#/components/schemas/AssessmentDrugAllergyItemCreate"
       responses:
         "200":
           description: The newly created AssessmentDrugAllergyItem
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentDrugAllergyItem"
+              $ref: "#/components/schemas/AssessmentDrugAllergyItemPatch"
       responses:
         "200":
           description: The updated AssessmentDrugAllergyItem
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentDrugAllergyItem"
+              $ref: "#/components/schemas/AssessmentDrugAllergyItemCreate"
       responses:
         "200":
           description: The updated AssessmentDrugAllergyItem
@@ -353,3 +353,83 @@ components:
         - alternatives_tolerated
         - sort_order
       description: Individual drug allergy entry with allergen, reaction type, and severity.
+    AssessmentDrugAllergyItemCreate:
+      type: object
+      description: Writable fields to create or replace a AssessmentDrugAllergyItem (server-managed id, created_at, and updated_at omitted).
+      properties:
+        drug_allergies_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment_drug_allergies table.
+        allergen:
+          type: string
+          maxLength: 255
+          description: Allergen.
+        reaction_type:
+          type: string
+          maxLength: 255
+          description: Reaction type.
+        severity:
+          type: string
+          enum:
+            - mild
+            - moderate
+            - severe
+            - anaphylaxis
+            - ""
+          description: "Reaction severity: mild, moderate, severe, anaphylaxis, or empty string."
+        timing:
+          type: string
+          maxLength: 255
+          description: Timing.
+        alternatives_tolerated:
+          type: string
+          description: Alternatives tolerated.
+        sort_order:
+          type: integer
+          format: int32
+          description: Sort order.
+      required:
+        - drug_allergies_id
+        - allergen
+        - reaction_type
+        - severity
+        - timing
+        - alternatives_tolerated
+        - sort_order
+    AssessmentDrugAllergyItemPatch:
+      type: object
+      description: Partial merge-patch fields for a AssessmentDrugAllergyItem (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        drug_allergies_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment_drug_allergies table.
+        allergen:
+          type: string
+          maxLength: 255
+          description: Allergen.
+        reaction_type:
+          type: string
+          maxLength: 255
+          description: Reaction type.
+        severity:
+          type: string
+          enum:
+            - mild
+            - moderate
+            - severe
+            - anaphylaxis
+            - ""
+          description: "Reaction severity: mild, moderate, severe, anaphylaxis, or empty string."
+        timing:
+          type: string
+          maxLength: 255
+          description: Timing.
+        alternatives_tolerated:
+          type: string
+          description: Alternatives tolerated.
+        sort_order:
+          type: integer
+          format: int32
+          description: Sort order.

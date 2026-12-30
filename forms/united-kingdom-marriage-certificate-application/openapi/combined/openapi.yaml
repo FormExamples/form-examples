@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Applicant'
+              $ref: '#/components/schemas/ApplicantCreate'
       responses:
         '200':
           description: The newly created Applicant
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Applicant'
+              $ref: '#/components/schemas/ApplicantPatch'
       responses:
         '200':
           description: The updated Applicant
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Applicant'
+              $ref: '#/components/schemas/ApplicantCreate'
       responses:
         '200':
           description: The updated Applicant
@@ -352,7 +352,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Registrar'
+              $ref: '#/components/schemas/RegistrarCreate'
       responses:
         '200':
           description: The newly created Registrar
@@ -436,7 +436,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Registrar'
+              $ref: '#/components/schemas/RegistrarPatch'
       responses:
         '200':
           description: The updated Registrar
@@ -483,7 +483,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Registrar'
+              $ref: '#/components/schemas/RegistrarCreate'
       responses:
         '200':
           description: The updated Registrar
@@ -611,7 +611,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomMarriageCertificateApplicationGradeFlag'
+              $ref: '#/components/schemas/UnitedKingdomMarriageCertificateApplicationGradeFlagCreate'
       responses:
         '200':
           description: The newly created UnitedKingdomMarriageCertificateApplicationGradeFlag
@@ -695,7 +695,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomMarriageCertificateApplicationGradeFlag'
+              $ref: '#/components/schemas/UnitedKingdomMarriageCertificateApplicationGradeFlagPatch'
       responses:
         '200':
           description: The updated UnitedKingdomMarriageCertificateApplicationGradeFlag
@@ -742,7 +742,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomMarriageCertificateApplicationGradeFlag'
+              $ref: '#/components/schemas/UnitedKingdomMarriageCertificateApplicationGradeFlagCreate'
       responses:
         '200':
           description: The updated UnitedKingdomMarriageCertificateApplicationGradeFlag
@@ -870,7 +870,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomMarriageCertificateApplicationGradeRule'
+              $ref: '#/components/schemas/UnitedKingdomMarriageCertificateApplicationGradeRuleCreate'
       responses:
         '200':
           description: The newly created UnitedKingdomMarriageCertificateApplicationGradeRule
@@ -954,7 +954,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomMarriageCertificateApplicationGradeRule'
+              $ref: '#/components/schemas/UnitedKingdomMarriageCertificateApplicationGradeRulePatch'
       responses:
         '200':
           description: The updated UnitedKingdomMarriageCertificateApplicationGradeRule
@@ -1001,7 +1001,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomMarriageCertificateApplicationGradeRule'
+              $ref: '#/components/schemas/UnitedKingdomMarriageCertificateApplicationGradeRuleCreate'
       responses:
         '200':
           description: The updated UnitedKingdomMarriageCertificateApplicationGradeRule
@@ -1128,7 +1128,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomMarriageCertificateApplicationGrade'
+              $ref: '#/components/schemas/UnitedKingdomMarriageCertificateApplicationGradeCreate'
       responses:
         '200':
           description: The newly created UnitedKingdomMarriageCertificateApplicationGrade
@@ -1212,7 +1212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomMarriageCertificateApplicationGrade'
+              $ref: '#/components/schemas/UnitedKingdomMarriageCertificateApplicationGradePatch'
       responses:
         '200':
           description: The updated UnitedKingdomMarriageCertificateApplicationGrade
@@ -1259,7 +1259,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomMarriageCertificateApplicationGrade'
+              $ref: '#/components/schemas/UnitedKingdomMarriageCertificateApplicationGradeCreate'
       responses:
         '200':
           description: The updated UnitedKingdomMarriageCertificateApplicationGrade
@@ -1386,7 +1386,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomMarriageCertificateApplication'
+              $ref: '#/components/schemas/UnitedKingdomMarriageCertificateApplicationCreate'
       responses:
         '200':
           description: The newly created UnitedKingdomMarriageCertificateApplication
@@ -1470,7 +1470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomMarriageCertificateApplication'
+              $ref: '#/components/schemas/UnitedKingdomMarriageCertificateApplicationPatch'
       responses:
         '200':
           description: The updated UnitedKingdomMarriageCertificateApplication
@@ -1517,7 +1517,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedKingdomMarriageCertificateApplication'
+              $ref: '#/components/schemas/UnitedKingdomMarriageCertificateApplicationCreate'
       responses:
         '200':
           description: The updated UnitedKingdomMarriageCertificateApplication
@@ -1628,6 +1628,66 @@ components:
       - postcode
       description: Applicant who gives notice of marriage or civil partnership and submits the United
         Kingdom marriage certificate application, with contact details.
+    ApplicantCreate:
+      type: object
+      description: Writable fields to create or replace a Applicant (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Full name of the applicant who submits the application.
+        birthDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of birth of the applicant.
+        email:
+          type: string
+          description: Email address of the applicant.
+        phone:
+          type: string
+          description: Telephone number of the applicant.
+        postalAddressAsFullText:
+          type: string
+          description: Postal address of the applicant as full text; a UK contact address if the home
+            address is overseas.
+        postcode:
+          type: string
+          description: Postcode of the applicant.
+      required:
+      - name
+      - email
+      - phone
+      - postalAddressAsFullText
+      - postcode
+    ApplicantPatch:
+      type: object
+      description: Partial merge-patch fields for a Applicant (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Full name of the applicant who submits the application.
+        birthDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of birth of the applicant.
+        email:
+          type: string
+          description: Email address of the applicant.
+        phone:
+          type: string
+          description: Telephone number of the applicant.
+        postalAddressAsFullText:
+          type: string
+          description: Postal address of the applicant as full text; a UK contact address if the home
+            address is overseas.
+        postcode:
+          type: string
+          description: Postcode of the applicant.
     Problem:
       type: object
       description: RFC 9457 problem details
@@ -1722,6 +1782,99 @@ components:
       - registrationNumber
       description: Registrar or register-office officer who receives the notice and checks the evidence
         for the United Kingdom marriage certificate application.
+    RegistrarCreate:
+      type: object
+      description: Writable fields to create or replace a Registrar (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Full name of the registrar handling the notice.
+        email:
+          type: string
+          description: Email address of the register office.
+        phone:
+          type: string
+          description: Telephone number of the register office.
+        postalAddressAsFullText:
+          type: string
+          description: Postal address of the register office as full text.
+        postcode:
+          type: string
+          description: Postcode of the register office.
+        role:
+          type: string
+          enum:
+          - registrar
+          - superintendent-registrar
+          - deputy-registrar
+          - other
+          - ''
+          description: 'Role of the officer: registrar, superintendent-registrar, deputy-registrar, or
+            other.'
+        registrationBody:
+          type: string
+          enum:
+          - GRO
+          - local-authority
+          - other
+          - ''
+          description: 'Body that employs or oversees the registrar: the General Register Office, a local
+            authority, or other.'
+        registrationNumber:
+          type: string
+          description: Registrar's authorization or staff reference number.
+      required:
+      - name
+      - email
+      - phone
+      - postalAddressAsFullText
+      - postcode
+      - role
+      - registrationBody
+      - registrationNumber
+    RegistrarPatch:
+      type: object
+      description: Partial merge-patch fields for a Registrar (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Full name of the registrar handling the notice.
+        email:
+          type: string
+          description: Email address of the register office.
+        phone:
+          type: string
+          description: Telephone number of the register office.
+        postalAddressAsFullText:
+          type: string
+          description: Postal address of the register office as full text.
+        postcode:
+          type: string
+          description: Postcode of the register office.
+        role:
+          type: string
+          enum:
+          - registrar
+          - superintendent-registrar
+          - deputy-registrar
+          - other
+          - ''
+          description: 'Role of the officer: registrar, superintendent-registrar, deputy-registrar, or
+            other.'
+        registrationBody:
+          type: string
+          enum:
+          - GRO
+          - local-authority
+          - other
+          - ''
+          description: 'Body that employs or oversees the registrar: the General Register Office, a local
+            authority, or other.'
+        registrationNumber:
+          type: string
+          description: Registrar's authorization or staff reference number.
     UnitedKingdomMarriageCertificateApplication:
       type: object
       properties:
@@ -2004,6 +2157,272 @@ components:
         civil partnership in England and Wales, planned ceremony, both parties'' residence, identity,
         prior-relationship and immigration evidence, witnesses, and the GRO certificate order. Classification,
         fired rules, and flags live in child tables.'
+    UnitedKingdomMarriageCertificateApplicationCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedKingdomMarriageCertificateApplication
+        (server-managed id, created_at, and updated_at omitted).
+      properties:
+        applicantId:
+          type: string
+          format: uuid
+          description: Foreign key to the applicant who submits this application (restrict delete).
+        registrarId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the registrar handling the notice (restrict delete); optional.
+        noticeType:
+          type: string
+          enum:
+          - marriage
+          - civil-partnership
+          - ''
+          description: Whether notice is for a marriage or a civil partnership.
+        noticeDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date notice is (or will be) given at the register office.
+        registrationDistrict:
+          type: string
+          description: Registration district where notice is given.
+        noticeGivenTogether:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether both parties give notice together at one designated register office (yes/no).
+        ceremonyType:
+          type: string
+          enum:
+          - civil-register-office
+          - civil-approved-premises
+          - religious-registered-building
+          - anglican
+          - ''
+          description: Kind of ceremony planned.
+        ceremonyDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Planned ceremony date; at least 29 days after notice and within 12 months of it.
+        venueName:
+          type: string
+          description: Name and address of the final ceremony venue.
+        venueConfirmed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the final venue is confirmed and can be shown at the notice appointment
+            (yes/no).
+        closelyRelated:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the parties are within the prohibited degrees of relationship (yes/no).
+        witnessCount:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of witnesses arranged; at least two are required.
+        partyOneName:
+          type: string
+          description: Full name of the first party as it will appear on the notice and certificate.
+        partyOneDateOfBirth:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of birth of the first party; both parties must be 18 or over on the ceremony
+            date.
+        partyOneDaysResidentInDistrict:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Whole days the first party has lived in the registration district where notice
+            is given; at least 7 are required.
+        partyOneNationalityStatus:
+          type: string
+          enum:
+          - british-or-irish
+          - eu-settlement-scheme
+          - other
+          - ''
+          description: 'Immigration route of the first party: british-or-irish, eu-settlement-scheme (settled
+            or pre-settled), or other (needs immigration evidence and joint notice).'
+        partyOneMaritalStatus:
+          type: string
+          enum:
+          - never-married
+          - divorced
+          - widowed
+          - dissolved-civil-partnership
+          - annulled
+          - currently-married-or-civil-partnered
+          - ''
+          description: Marital or civil partnership status of the first party; currently-married-or-civil-partnered
+            bars a new marriage.
+        partyOneIdentityProvided:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether original photographic identity documents are available for the first party
+            (yes/no).
+        partyOneAddressProofProvided:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether original proof of home address is available for the first party (yes/no).
+        partyOnePriorEndEvidenceProvided:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - not-applicable
+          - ''
+          description: Whether the decree absolute, final order, annulment or death certificate ending
+            the first party's previous marriage or civil partnership is available (yes/no/not-applicable).
+        partyOneImmigrationEvidenceProvided:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - not-applicable
+          - ''
+          description: Whether acceptable immigration evidence (passport, visa, eVisa share code, EU Settlement
+            Scheme share code) is available for the first party (yes/no/not-applicable).
+        partyTwoName:
+          type: string
+          description: Full name of the second party as it will appear on the notice and certificate.
+        partyTwoDateOfBirth:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of birth of the second party; both parties must be 18 or over on the ceremony
+            date.
+        partyTwoDaysResidentInDistrict:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Whole days the second party has lived in the registration district where notice
+            is given; at least 7 are required.
+        partyTwoNationalityStatus:
+          type: string
+          enum:
+          - british-or-irish
+          - eu-settlement-scheme
+          - other
+          - ''
+          description: 'Immigration route of the second party: british-or-irish, eu-settlement-scheme
+            (settled or pre-settled), or other (needs immigration evidence and joint notice).'
+        partyTwoMaritalStatus:
+          type: string
+          enum:
+          - never-married
+          - divorced
+          - widowed
+          - dissolved-civil-partnership
+          - annulled
+          - currently-married-or-civil-partnered
+          - ''
+          description: Marital or civil partnership status of the second party; currently-married-or-civil-partnered
+            bars a new marriage.
+        partyTwoIdentityProvided:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether original photographic identity documents are available for the second party
+            (yes/no).
+        partyTwoAddressProofProvided:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether original proof of home address is available for the second party (yes/no).
+        partyTwoPriorEndEvidenceProvided:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - not-applicable
+          - ''
+          description: Whether the decree absolute, final order, annulment or death certificate ending
+            the second party's previous marriage or civil partnership is available (yes/no/not-applicable).
+        partyTwoImmigrationEvidenceProvided:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - not-applicable
+          - ''
+          description: Whether acceptable immigration evidence (passport, visa, eVisa share code, EU Settlement
+            Scheme share code) is available for the second party (yes/no/not-applicable).
+        certificateCopies:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of marriage certificate copies to order from the General Register Office
+            (GRO) after the ceremony.
+        certificateService:
+          type: string
+          enum:
+          - standard
+          - priority
+          - ''
+          description: 'GRO certificate service: standard or priority (next working day if ordered by
+            4pm).'
+        groIndexReference:
+          type: string
+          description: GRO index reference number, if known, which makes a standard order faster and cheaper.
+        applicantNote:
+          type: string
+          description: Free-text note from the applicant.
+      required:
+      - applicantId
+      - noticeType
+      - registrationDistrict
+      - noticeGivenTogether
+      - ceremonyType
+      - venueName
+      - venueConfirmed
+      - closelyRelated
+      - partyOneName
+      - partyOneNationalityStatus
+      - partyOneMaritalStatus
+      - partyOneIdentityProvided
+      - partyOneAddressProofProvided
+      - partyOnePriorEndEvidenceProvided
+      - partyOneImmigrationEvidenceProvided
+      - partyTwoName
+      - partyTwoNationalityStatus
+      - partyTwoMaritalStatus
+      - partyTwoIdentityProvided
+      - partyTwoAddressProofProvided
+      - partyTwoPriorEndEvidenceProvided
+      - partyTwoImmigrationEvidenceProvided
+      - certificateService
+      - groIndexReference
+      - applicantNote
     UnitedKingdomMarriageCertificateApplicationGrade:
       type: object
       properties:
@@ -2067,6 +2486,54 @@ components:
       description: 'Computed completeness and validity-classification result for a United Kingdom marriage
         certificate application: class (ready-to-submit/incomplete/needs-evidence/ineligible), earliest
         and latest permitted ceremony dates, and whether an immigration referral is indicated.'
+    UnitedKingdomMarriageCertificateApplicationGradeCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedKingdomMarriageCertificateApplicationGrade
+        (server-managed id, created_at, and updated_at omitted).
+      properties:
+        unitedKingdomMarriageCertificateApplicationId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent certificate (unique, 1:1).
+        validityClass:
+          type: string
+          enum:
+          - ready-to-submit
+          - incomplete
+          - needs-evidence
+          - ineligible
+          - ''
+          description: 'Application class: ready-to-submit, incomplete, needs-evidence, or ineligible.'
+        earliestCeremonyDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: 'Earliest permitted ceremony date: notice date plus 29 days (a later date when
+            immigration referral applies is not computed).'
+        latestCeremonyDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: 'Latest valid ceremony date: 12 months after the notice date.'
+        immigrationReferralIndicated:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a party's immigration status means notice must be given together and may
+            be referred to the Home Office (yes/no).
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.
+      required:
+      - unitedKingdomMarriageCertificateApplicationId
+      - validityClass
+      - immigrationReferralIndicated
+      - gradedAt
     UnitedKingdomMarriageCertificateApplicationGradeFlag:
       type: object
       properties:
@@ -2147,6 +2614,174 @@ components:
       - suggestedAction
       description: Flagged issues that fire independently of the application class, with priority and
         a suggested action for the applicant or registrar.
+    UnitedKingdomMarriageCertificateApplicationGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedKingdomMarriageCertificateApplicationGradeFlag
+        (server-managed id, created_at, and updated_at omitted).
+      properties:
+        unitedKingdomMarriageCertificateApplicationGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-PARTY-UNDER-18-001).
+        category:
+          type: string
+          enum:
+          - party-under-18
+          - already-married-or-civil-partnered
+          - closely-related
+          - notice-period-too-short
+          - notice-expires-before-ceremony
+          - prior-relationship-evidence-missing
+          - immigration-status-referral
+          - joint-notice-required
+          - residence-under-7-days
+          - identity-missing
+          - address-proof-missing
+          - venue-not-confirmed
+          - witnesses-insufficient
+          - required-fields-missing
+          - certificate-service-missing
+          - certificate-copies-invalid
+          - gro-index-reference-missing
+          - prior-evidence-check-fee
+          - other
+          - ''
+          description: 'Flag category: one of the eighteen flag categories (party-under-18, already-married-or-civil-partnered,
+            closely-related, notice-period-too-short, notice-expires-before-ceremony, prior-relationship-evidence-missing,
+            immigration-status-referral, joint-notice-required, residence-under-7-days, identity-missing,
+            address-proof-missing, venue-not-confirmed, witnesses-insufficient, required-fields-missing,
+            certificate-service-missing, certificate-copies-invalid, gro-index-reference-missing, prior-evidence-check-fee),
+            or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 1000
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested action for the applicant or registrar (e.g. "bring the original decree
+            absolute", "move the ceremony to the earliest permitted date or later").
+      required:
+      - unitedKingdomMarriageCertificateApplicationGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    UnitedKingdomMarriageCertificateApplicationGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedKingdomMarriageCertificateApplicationGradeFlag
+        (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        unitedKingdomMarriageCertificateApplicationGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-PARTY-UNDER-18-001).
+        category:
+          type: string
+          enum:
+          - party-under-18
+          - already-married-or-civil-partnered
+          - closely-related
+          - notice-period-too-short
+          - notice-expires-before-ceremony
+          - prior-relationship-evidence-missing
+          - immigration-status-referral
+          - joint-notice-required
+          - residence-under-7-days
+          - identity-missing
+          - address-proof-missing
+          - venue-not-confirmed
+          - witnesses-insufficient
+          - required-fields-missing
+          - certificate-service-missing
+          - certificate-copies-invalid
+          - gro-index-reference-missing
+          - prior-evidence-check-fee
+          - other
+          - ''
+          description: 'Flag category: one of the eighteen flag categories (party-under-18, already-married-or-civil-partnered,
+            closely-related, notice-period-too-short, notice-expires-before-ceremony, prior-relationship-evidence-missing,
+            immigration-status-referral, joint-notice-required, residence-under-7-days, identity-missing,
+            address-proof-missing, venue-not-confirmed, witnesses-insufficient, required-fields-missing,
+            certificate-service-missing, certificate-copies-invalid, gro-index-reference-missing, prior-evidence-check-fee),
+            or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 1000
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested action for the applicant or registrar (e.g. "bring the original decree
+            absolute", "move the ceremony to the earliest permitted date or later").
+    UnitedKingdomMarriageCertificateApplicationGradePatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedKingdomMarriageCertificateApplicationGrade (omitted
+        fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        unitedKingdomMarriageCertificateApplicationId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent certificate (unique, 1:1).
+        validityClass:
+          type: string
+          enum:
+          - ready-to-submit
+          - incomplete
+          - needs-evidence
+          - ineligible
+          - ''
+          description: 'Application class: ready-to-submit, incomplete, needs-evidence, or ineligible.'
+        earliestCeremonyDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: 'Earliest permitted ceremony date: notice date plus 29 days (a later date when
+            immigration referral applies is not computed).'
+        latestCeremonyDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: 'Latest valid ceremony date: 12 months after the notice date.'
+        immigrationReferralIndicated:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a party's immigration status means notice must be given together and may
+            be referred to the Home Office (yes/no).
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.
     UnitedKingdomMarriageCertificateApplicationGradeRule:
       type: object
       properties:
@@ -2201,3 +2836,317 @@ components:
       - description
       description: 'Audit trail of every validity rule that fired during classification: application dimension,
         category, and description.'
+    UnitedKingdomMarriageCertificateApplicationGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedKingdomMarriageCertificateApplicationGradeRule
+        (server-managed id, created_at, and updated_at omitted).
+      properties:
+        unitedKingdomMarriageCertificateApplicationGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-MISSING-PART-IA-01).
+        dimension:
+          type: string
+          enum:
+          - eligibility
+          - evidence
+          - timing
+          - completeness
+          - logistics
+          - certificate
+          - classification
+          - ''
+          description: 'Application dimension the rule concerns: eligibility, evidence, timing, completeness,
+            logistics, certificate, or classification.'
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. party-under-18, notice-period-too-short, prior-relationship-evidence-missing).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - unitedKingdomMarriageCertificateApplicationGradeId
+      - ruleId
+      - dimension
+      - category
+      - description
+    UnitedKingdomMarriageCertificateApplicationGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedKingdomMarriageCertificateApplicationGradeRule
+        (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        unitedKingdomMarriageCertificateApplicationGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-MISSING-PART-IA-01).
+        dimension:
+          type: string
+          enum:
+          - eligibility
+          - evidence
+          - timing
+          - completeness
+          - logistics
+          - certificate
+          - classification
+          - ''
+          description: 'Application dimension the rule concerns: eligibility, evidence, timing, completeness,
+            logistics, certificate, or classification.'
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. party-under-18, notice-period-too-short, prior-relationship-evidence-missing).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    UnitedKingdomMarriageCertificateApplicationPatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedKingdomMarriageCertificateApplication (omitted
+        fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        applicantId:
+          type: string
+          format: uuid
+          description: Foreign key to the applicant who submits this application (restrict delete).
+        registrarId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the registrar handling the notice (restrict delete); optional.
+        noticeType:
+          type: string
+          enum:
+          - marriage
+          - civil-partnership
+          - ''
+          description: Whether notice is for a marriage or a civil partnership.
+        noticeDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date notice is (or will be) given at the register office.
+        registrationDistrict:
+          type: string
+          description: Registration district where notice is given.
+        noticeGivenTogether:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether both parties give notice together at one designated register office (yes/no).
+        ceremonyType:
+          type: string
+          enum:
+          - civil-register-office
+          - civil-approved-premises
+          - religious-registered-building
+          - anglican
+          - ''
+          description: Kind of ceremony planned.
+        ceremonyDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Planned ceremony date; at least 29 days after notice and within 12 months of it.
+        venueName:
+          type: string
+          description: Name and address of the final ceremony venue.
+        venueConfirmed:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the final venue is confirmed and can be shown at the notice appointment
+            (yes/no).
+        closelyRelated:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the parties are within the prohibited degrees of relationship (yes/no).
+        witnessCount:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of witnesses arranged; at least two are required.
+        partyOneName:
+          type: string
+          description: Full name of the first party as it will appear on the notice and certificate.
+        partyOneDateOfBirth:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of birth of the first party; both parties must be 18 or over on the ceremony
+            date.
+        partyOneDaysResidentInDistrict:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Whole days the first party has lived in the registration district where notice
+            is given; at least 7 are required.
+        partyOneNationalityStatus:
+          type: string
+          enum:
+          - british-or-irish
+          - eu-settlement-scheme
+          - other
+          - ''
+          description: 'Immigration route of the first party: british-or-irish, eu-settlement-scheme (settled
+            or pre-settled), or other (needs immigration evidence and joint notice).'
+        partyOneMaritalStatus:
+          type: string
+          enum:
+          - never-married
+          - divorced
+          - widowed
+          - dissolved-civil-partnership
+          - annulled
+          - currently-married-or-civil-partnered
+          - ''
+          description: Marital or civil partnership status of the first party; currently-married-or-civil-partnered
+            bars a new marriage.
+        partyOneIdentityProvided:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether original photographic identity documents are available for the first party
+            (yes/no).
+        partyOneAddressProofProvided:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether original proof of home address is available for the first party (yes/no).
+        partyOnePriorEndEvidenceProvided:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - not-applicable
+          - ''
+          description: Whether the decree absolute, final order, annulment or death certificate ending
+            the first party's previous marriage or civil partnership is available (yes/no/not-applicable).
+        partyOneImmigrationEvidenceProvided:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - not-applicable
+          - ''
+          description: Whether acceptable immigration evidence (passport, visa, eVisa share code, EU Settlement
+            Scheme share code) is available for the first party (yes/no/not-applicable).
+        partyTwoName:
+          type: string
+          description: Full name of the second party as it will appear on the notice and certificate.
+        partyTwoDateOfBirth:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of birth of the second party; both parties must be 18 or over on the ceremony
+            date.
+        partyTwoDaysResidentInDistrict:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Whole days the second party has lived in the registration district where notice
+            is given; at least 7 are required.
+        partyTwoNationalityStatus:
+          type: string
+          enum:
+          - british-or-irish
+          - eu-settlement-scheme
+          - other
+          - ''
+          description: 'Immigration route of the second party: british-or-irish, eu-settlement-scheme
+            (settled or pre-settled), or other (needs immigration evidence and joint notice).'
+        partyTwoMaritalStatus:
+          type: string
+          enum:
+          - never-married
+          - divorced
+          - widowed
+          - dissolved-civil-partnership
+          - annulled
+          - currently-married-or-civil-partnered
+          - ''
+          description: Marital or civil partnership status of the second party; currently-married-or-civil-partnered
+            bars a new marriage.
+        partyTwoIdentityProvided:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether original photographic identity documents are available for the second party
+            (yes/no).
+        partyTwoAddressProofProvided:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether original proof of home address is available for the second party (yes/no).
+        partyTwoPriorEndEvidenceProvided:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - not-applicable
+          - ''
+          description: Whether the decree absolute, final order, annulment or death certificate ending
+            the second party's previous marriage or civil partnership is available (yes/no/not-applicable).
+        partyTwoImmigrationEvidenceProvided:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - not-applicable
+          - ''
+          description: Whether acceptable immigration evidence (passport, visa, eVisa share code, EU Settlement
+            Scheme share code) is available for the second party (yes/no/not-applicable).
+        certificateCopies:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of marriage certificate copies to order from the General Register Office
+            (GRO) after the ceremony.
+        certificateService:
+          type: string
+          enum:
+          - standard
+          - priority
+          - ''
+          description: 'GRO certificate service: standard or priority (next working day if ordered by
+            4pm).'
+        groIndexReference:
+          type: string
+          description: GRO index reference number, if known, which makes a standard order faster and cheaper.
+        applicantNote:
+          type: string
+          description: Free-text note from the applicant.

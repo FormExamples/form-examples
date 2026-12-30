@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CorrectedCalciumCalculator"
+              $ref: "#/components/schemas/CorrectedCalciumCalculatorCreate"
       responses:
         "200":
           description: The newly created CorrectedCalciumCalculator
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CorrectedCalciumCalculator"
+              $ref: "#/components/schemas/CorrectedCalciumCalculatorPatch"
       responses:
         "200":
           description: The updated CorrectedCalciumCalculator
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CorrectedCalciumCalculator"
+              $ref: "#/components/schemas/CorrectedCalciumCalculatorCreate"
       responses:
         "200":
           description: The updated CorrectedCalciumCalculator
@@ -402,3 +402,179 @@ components:
         - sex
         - symptomatic
       description: "Main corrected-calcium calculation record: context and identification, plus the measured total calcium and albumin inputs and the symptomatic flag."
+    CorrectedCalciumCalculatorCreate:
+      type: object
+      description: Writable fields to create or replace a CorrectedCalciumCalculator (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient this calculation is for (restricted delete).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the clinician who recorded the calculation (optional, restricted delete).
+        clinician_name:
+          type: string
+          maxLength: 255
+          description: Assessing clinician name as recorded on the form.
+        clinician_role:
+          type: string
+          enum:
+            - doctor
+            - nurse
+            - pharmacist
+            - laboratory-staff
+            - other
+            - ""
+          description: "Assessing clinician role: doctor, nurse, pharmacist, laboratory-staff, or other."
+        assessed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time the calculation was assessed.
+        care_setting:
+          type: string
+          enum:
+            - general-practice
+            - ward
+            - emergency-department
+            - outpatient
+            - laboratory
+            - other
+            - ""
+          description: "Care setting: general-practice, ward, emergency-department, outpatient, laboratory, or other."
+        sample_reference:
+          type: string
+          maxLength: 100
+          description: Sample or collection reference for the blood specimen.
+        patient_identifier:
+          type: string
+          maxLength: 100
+          description: Local patient identifier as recorded on the form.
+        age_band:
+          type: string
+          enum:
+            - 18-39
+            - 40-64
+            - 65-74
+            - 75-84
+            - 85-plus
+            - ""
+          description: "Adult age band: 18-39, 40-64, 65-74, 75-84, or 85-plus."
+        sex:
+          type: string
+          enum:
+            - female
+            - male
+            - intersex
+            - unknown
+            - ""
+          description: "Patient sex recorded for clinical purposes: female, male, intersex, or unknown."
+        total_calcium_mmol_l:
+          type: [number, 'null']
+          format: double
+          description: Measured total serum calcium in mmol/L (null when unanswered).
+        albumin_g_l:
+          type: [number, 'null']
+          format: double
+          description: Measured serum albumin in g/L (null when unanswered).
+        symptomatic:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether calcium-related symptoms are present: yes or no."
+      required:
+        - patient_id
+        - clinician_name
+        - clinician_role
+        - care_setting
+        - sample_reference
+        - patient_identifier
+        - age_band
+        - sex
+        - symptomatic
+    CorrectedCalciumCalculatorPatch:
+      type: object
+      description: Partial merge-patch fields for a CorrectedCalciumCalculator (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient this calculation is for (restricted delete).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the clinician who recorded the calculation (optional, restricted delete).
+        clinician_name:
+          type: string
+          maxLength: 255
+          description: Assessing clinician name as recorded on the form.
+        clinician_role:
+          type: string
+          enum:
+            - doctor
+            - nurse
+            - pharmacist
+            - laboratory-staff
+            - other
+            - ""
+          description: "Assessing clinician role: doctor, nurse, pharmacist, laboratory-staff, or other."
+        assessed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time the calculation was assessed.
+        care_setting:
+          type: string
+          enum:
+            - general-practice
+            - ward
+            - emergency-department
+            - outpatient
+            - laboratory
+            - other
+            - ""
+          description: "Care setting: general-practice, ward, emergency-department, outpatient, laboratory, or other."
+        sample_reference:
+          type: string
+          maxLength: 100
+          description: Sample or collection reference for the blood specimen.
+        patient_identifier:
+          type: string
+          maxLength: 100
+          description: Local patient identifier as recorded on the form.
+        age_band:
+          type: string
+          enum:
+            - 18-39
+            - 40-64
+            - 65-74
+            - 75-84
+            - 85-plus
+            - ""
+          description: "Adult age band: 18-39, 40-64, 65-74, 75-84, or 85-plus."
+        sex:
+          type: string
+          enum:
+            - female
+            - male
+            - intersex
+            - unknown
+            - ""
+          description: "Patient sex recorded for clinical purposes: female, male, intersex, or unknown."
+        total_calcium_mmol_l:
+          type: [number, 'null']
+          format: double
+          description: Measured total serum calcium in mmol/L (null when unanswered).
+        albumin_g_l:
+          type: [number, 'null']
+          format: double
+          description: Measured serum albumin in g/L (null when unanswered).
+        symptomatic:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether calcium-related symptoms are present: yes or no."

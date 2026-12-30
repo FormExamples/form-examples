@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/LpaWitness"
+              $ref: "#/components/schemas/LpaWitnessCreate"
       responses:
         "200":
           description: The newly created LpaWitness
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/LpaWitness"
+              $ref: "#/components/schemas/LpaWitnessPatch"
       responses:
         "200":
           description: The updated LpaWitness
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/LpaWitness"
+              $ref: "#/components/schemas/LpaWitnessCreate"
       responses:
         "200":
           description: The updated LpaWitness
@@ -332,3 +332,45 @@ components:
         - witness_person_id
         - witness_signature_blob_path
       description: LPA witness — captures the witness for a donor or attorney signature (LPA Regulations 2007 reg. 9(2)).
+    LpaWitnessCreate:
+      type: object
+      description: Writable fields to create or replace a LpaWitness (server-managed id, created_at, and updated_at omitted).
+      properties:
+        signature_id:
+          type: string
+          format: uuid
+          description: Foreign key to the lpa_signature table; UNIQUE so each signature has at most one witness row; cascades on delete.
+        witness_person_id:
+          type: string
+          format: uuid
+          description: Foreign key to the person table — the witness. Must not be the donor or an attorney (LPA Regs 2007 reg. 9(2)).
+        witness_signature_blob_path:
+          type: string
+          description: Server-side file reference to the stored witness signature image / blob.
+        witnessed_on:
+          type: [string, 'null']
+          format: date
+          description: Date on which the witness signed.
+      required:
+        - signature_id
+        - witness_person_id
+        - witness_signature_blob_path
+    LpaWitnessPatch:
+      type: object
+      description: Partial merge-patch fields for a LpaWitness (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        signature_id:
+          type: string
+          format: uuid
+          description: Foreign key to the lpa_signature table; UNIQUE so each signature has at most one witness row; cascades on delete.
+        witness_person_id:
+          type: string
+          format: uuid
+          description: Foreign key to the person table — the witness. Must not be the donor or an attorney (LPA Regs 2007 reg. 9(2)).
+        witness_signature_blob_path:
+          type: string
+          description: Server-side file reference to the stored witness signature image / blob.
+        witnessed_on:
+          type: [string, 'null']
+          format: date
+          description: Date on which the witness signed.

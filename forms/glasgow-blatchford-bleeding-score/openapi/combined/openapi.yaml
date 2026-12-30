@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GlasgowBlatchfordBleedingScoreGradeFlag'
+              $ref: '#/components/schemas/GlasgowBlatchfordBleedingScoreGradeFlagCreate'
       responses:
         '200':
           description: The newly created GlasgowBlatchfordBleedingScoreGradeFlag
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GlasgowBlatchfordBleedingScoreGradeFlag'
+              $ref: '#/components/schemas/GlasgowBlatchfordBleedingScoreGradeFlagPatch'
       responses:
         '200':
           description: The updated GlasgowBlatchfordBleedingScoreGradeFlag
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GlasgowBlatchfordBleedingScoreGradeFlag'
+              $ref: '#/components/schemas/GlasgowBlatchfordBleedingScoreGradeFlagCreate'
       responses:
         '200':
           description: The updated GlasgowBlatchfordBleedingScoreGradeFlag
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GlasgowBlatchfordBleedingScoreGradeRule'
+              $ref: '#/components/schemas/GlasgowBlatchfordBleedingScoreGradeRuleCreate'
       responses:
         '200':
           description: The newly created GlasgowBlatchfordBleedingScoreGradeRule
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GlasgowBlatchfordBleedingScoreGradeRule'
+              $ref: '#/components/schemas/GlasgowBlatchfordBleedingScoreGradeRulePatch'
       responses:
         '200':
           description: The updated GlasgowBlatchfordBleedingScoreGradeRule
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GlasgowBlatchfordBleedingScoreGradeRule'
+              $ref: '#/components/schemas/GlasgowBlatchfordBleedingScoreGradeRuleCreate'
       responses:
         '200':
           description: The updated GlasgowBlatchfordBleedingScoreGradeRule
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GlasgowBlatchfordBleedingScoreGrade'
+              $ref: '#/components/schemas/GlasgowBlatchfordBleedingScoreGradeCreate'
       responses:
         '200':
           description: The newly created GlasgowBlatchfordBleedingScoreGrade
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GlasgowBlatchfordBleedingScoreGrade'
+              $ref: '#/components/schemas/GlasgowBlatchfordBleedingScoreGradePatch'
       responses:
         '200':
           description: The updated GlasgowBlatchfordBleedingScoreGrade
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GlasgowBlatchfordBleedingScoreGrade'
+              $ref: '#/components/schemas/GlasgowBlatchfordBleedingScoreGradeCreate'
       responses:
         '200':
           description: The updated GlasgowBlatchfordBleedingScoreGrade
@@ -1113,7 +1113,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GlasgowBlatchfordBleedingScore'
+              $ref: '#/components/schemas/GlasgowBlatchfordBleedingScoreCreate'
       responses:
         '200':
           description: The newly created GlasgowBlatchfordBleedingScore
@@ -1197,7 +1197,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GlasgowBlatchfordBleedingScore'
+              $ref: '#/components/schemas/GlasgowBlatchfordBleedingScorePatch'
       responses:
         '200':
           description: The updated GlasgowBlatchfordBleedingScore
@@ -1244,7 +1244,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GlasgowBlatchfordBleedingScore'
+              $ref: '#/components/schemas/GlasgowBlatchfordBleedingScoreCreate'
       responses:
         '200':
           description: The updated GlasgowBlatchfordBleedingScore
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -1656,6 +1656,129 @@ components:
       - registrationBody
       - registrationNumber
       description: Clinician identifying information for the assessing clinician.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Clinician full name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - ed
+          - gastroenterology
+          - acute-medicine
+          - surgery
+          - nurse
+          - other
+          - ''
+          description: 'Primary clinical role or specialty: ed (emergency department), gastroenterology,
+            acute-medicine, surgery, nurse, or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Clinician full name.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - ed
+          - gastroenterology
+          - acute-medicine
+          - surgery
+          - nurse
+          - other
+          - ''
+          description: 'Primary clinical role or specialty: ed (emergency department), gastroenterology,
+            acute-medicine, surgery, nurse, or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
     GlasgowBlatchfordBleedingScore:
       type: object
       properties:
@@ -1816,6 +1939,151 @@ components:
       description: 'Main Glasgow-Blatchford Bleeding Score assessment record: assessment context, patient
         identification, and the eight weighted admission parameter inputs (blood urea, haemoglobin, systolic
         blood pressure, pulse, melaena, syncope, hepatic disease, cardiac failure).'
+    GlasgowBlatchfordBleedingScoreCreate:
+      type: object
+      description: Writable fields to create or replace a GlasgowBlatchfordBleedingScore (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being assessed (delete restricted).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the assessing clinician (optional; delete restricted).
+        clinicianName:
+          type: string
+          maxLength: 255
+          description: Name of the assessing clinician as recorded on the assessment.
+        clinicianRole:
+          type: string
+          enum:
+          - doctor
+          - nurse
+          - advanced-practitioner
+          - other
+          - ''
+          description: 'Role of the assessing clinician: doctor, nurse, advanced-practitioner, or other.'
+        assessedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the assessment was performed.
+        careSetting:
+          type: string
+          enum:
+          - emergency-department
+          - acute-medical-unit
+          - ward
+          - other
+          - ''
+          description: 'Care setting: emergency-department, acute-medical-unit, ward, or other.'
+        presentingComplaint:
+          type: string
+          enum:
+          - haematemesis
+          - coffee-ground
+          - melaena
+          - other
+          - ''
+          description: 'Presenting complaint: haematemesis, coffee-ground (vomit), melaena, or other.'
+        patientIdentifier:
+          type: string
+          maxLength: 100
+          description: Local patient identifier as recorded on the assessment.
+        ageBand:
+          type: string
+          enum:
+          - 16-39
+          - 40-59
+          - 60-74
+          - 75-plus
+          - ''
+          description: 'Adult age band: 16-39, 40-59, 60-74, or 75-plus.'
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Patient sex recorded for the assessment: female, male, intersex, or unknown. Selects
+            the haemoglobin band table; unknown falls back to the female table.'
+        bloodUreaMmolL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Parameter 1 — measured blood urea in millimoles per litre (mmol/L).
+        haemoglobinGL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Parameters 2/3 — measured haemoglobin in grams per litre (g/L); scored against
+            sex-specific bands.
+        systolicBloodPressureMmhg:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Parameter 4 — measured systolic blood pressure in millimetres of mercury (mmHg).
+        pulseBeatsPerMin:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Parameter 5 — measured pulse rate in beats per minute.
+        melaenaPresent:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Parameter 6 — melaena (black tarry stool) present: yes or no.'
+        syncope:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Parameter 7 — syncope (fainting) present: yes or no.'
+        hepaticDisease:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Parameter 8 — history of hepatic (liver) disease: yes or no.'
+        cardiacFailure:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Parameter 9 — history of cardiac failure: yes or no.'
+        clinicalNote:
+          type: string
+          description: Free-text clinical context note recorded with the assessment.
+      required:
+      - patientId
+      - clinicianName
+      - clinicianRole
+      - careSetting
+      - presentingComplaint
+      - patientIdentifier
+      - ageBand
+      - sex
+      - melaenaPresent
+      - syncope
+      - hepaticDisease
+      - cardiacFailure
+      - clinicalNote
     GlasgowBlatchfordBleedingScoreGrade:
       type: object
       properties:
@@ -1914,6 +2182,90 @@ components:
       - gradedAt
       description: 'Computed Glasgow-Blatchford grading result: per-parameter points, summed total (0-23),
         derived risk band, and recommended management.'
+    GlasgowBlatchfordBleedingScoreGradeCreate:
+      type: object
+      description: Writable fields to create or replace a GlasgowBlatchfordBleedingScoreGrade (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        glasgowBlatchfordBleedingScoreId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        bloodUreaPoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points awarded for parameter 1, blood urea (0, 2, 3, 4, or 6).
+        haemoglobinPoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points awarded for parameters 2/3, haemoglobin (0, 1, 3, or 6; sex-specific bands).
+        systolicBloodPressurePoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points awarded for parameter 4, systolic blood pressure (0, 1, 2, or 3).
+        pulsePoint:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Point awarded for parameter 5, pulse >= 100 (0 or 1).
+        melaenaPoint:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Point awarded for parameter 6, melaena present (0 or 1).
+        syncopePoint:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points awarded for parameter 7, syncope present (0 or 2).
+        hepaticDiseasePoint:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points awarded for parameter 8, hepatic disease (0 or 2).
+        cardiacFailurePoint:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points awarded for parameter 9, cardiac failure (0 or 2).
+        totalScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Summed Glasgow-Blatchford score across all parameters (0-23 when complete).
+        riskBand:
+          type: string
+          enum:
+          - very-low
+          - low-moderate
+          - high
+          - ''
+          description: 'Derived risk band: very-low (0), low-moderate (1-5), or high (>= 6).'
+        recommendedManagement:
+          type: string
+          description: Recommended management for the band (e.g. consider outpatient management; admit
+            and arrange urgent endoscopy).
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+      required:
+      - glasgowBlatchfordBleedingScoreId
+      - riskBand
+      - recommendedManagement
+      - gradedAt
     GlasgowBlatchfordBleedingScoreGradeFlag:
       type: object
       properties:
@@ -1977,6 +2329,176 @@ components:
       - suggestedAction
       description: Red-flag issues that fire independently of the total score, with priority and a suggested
         action for the clinical team.
+    GlasgowBlatchfordBleedingScoreGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a GlasgowBlatchfordBleedingScoreGradeFlag (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        glasgowBlatchfordBleedingScoreGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-HIGH-SCORE-ADMIT-001).
+        category:
+          type: string
+          enum:
+          - high-score-admit
+          - low-risk-discharge
+          - shock
+          - low-hb-transfusion
+          - incomplete
+          - other
+          - ''
+          description: 'Flag category: high-score-admit, low-risk-discharge, shock, low-hb-transfusion,
+            incomplete, or other.'
+        priority:
+          type: string
+          enum:
+          - info
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: info, low, medium, or high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "admit and arrange urgent endoscopy").
+      required:
+      - glasgowBlatchfordBleedingScoreGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    GlasgowBlatchfordBleedingScoreGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a GlasgowBlatchfordBleedingScoreGradeFlag (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        glasgowBlatchfordBleedingScoreGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-HIGH-SCORE-ADMIT-001).
+        category:
+          type: string
+          enum:
+          - high-score-admit
+          - low-risk-discharge
+          - shock
+          - low-hb-transfusion
+          - incomplete
+          - other
+          - ''
+          description: 'Flag category: high-score-admit, low-risk-discharge, shock, low-hb-transfusion,
+            incomplete, or other.'
+        priority:
+          type: string
+          enum:
+          - info
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: info, low, medium, or high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "admit and arrange urgent endoscopy").
+    GlasgowBlatchfordBleedingScoreGradePatch:
+      type: object
+      description: Partial merge-patch fields for a GlasgowBlatchfordBleedingScoreGrade (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        glasgowBlatchfordBleedingScoreId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        bloodUreaPoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points awarded for parameter 1, blood urea (0, 2, 3, 4, or 6).
+        haemoglobinPoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points awarded for parameters 2/3, haemoglobin (0, 1, 3, or 6; sex-specific bands).
+        systolicBloodPressurePoints:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points awarded for parameter 4, systolic blood pressure (0, 1, 2, or 3).
+        pulsePoint:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Point awarded for parameter 5, pulse >= 100 (0 or 1).
+        melaenaPoint:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Point awarded for parameter 6, melaena present (0 or 1).
+        syncopePoint:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points awarded for parameter 7, syncope present (0 or 2).
+        hepaticDiseasePoint:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points awarded for parameter 8, hepatic disease (0 or 2).
+        cardiacFailurePoint:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points awarded for parameter 9, cardiac failure (0 or 2).
+        totalScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Summed Glasgow-Blatchford score across all parameters (0-23 when complete).
+        riskBand:
+          type: string
+          enum:
+          - very-low
+          - low-moderate
+          - high
+          - ''
+          description: 'Derived risk band: very-low (0), low-moderate (1-5), or high (>= 6).'
+        recommendedManagement:
+          type: string
+          description: Recommended management for the band (e.g. consider outpatient management; admit
+            and arrange urgent endoscopy).
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
     GlasgowBlatchfordBleedingScoreGradeRule:
       type: object
       properties:
@@ -2038,6 +2560,225 @@ components:
       - description
       description: 'Audit trail of every grading rule that fired during Glasgow-Blatchford computation:
         parameter, points contributed, category, and description.'
+    GlasgowBlatchfordBleedingScoreGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a GlasgowBlatchfordBleedingScoreGradeRule (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        glasgowBlatchfordBleedingScoreGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-BLOOD-UREA-6POINT-01).
+        parameter:
+          type: string
+          enum:
+          - blood-urea
+          - haemoglobin
+          - systolic-blood-pressure
+          - pulse
+          - melaena
+          - syncope
+          - hepatic-disease
+          - cardiac-failure
+          - band
+          description: 'Scored parameter the rule belongs to: blood-urea, haemoglobin, systolic-blood-pressure,
+            pulse, melaena, syncope, hepatic-disease, cardiac-failure, or band.'
+        points:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points contributed by this rule for its parameter.
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. threshold-band, band-band).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - glasgowBlatchfordBleedingScoreGradeId
+      - ruleId
+      - parameter
+      - category
+      - description
+    GlasgowBlatchfordBleedingScoreGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a GlasgowBlatchfordBleedingScoreGradeRule (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        glasgowBlatchfordBleedingScoreGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-BLOOD-UREA-6POINT-01).
+        parameter:
+          type: string
+          enum:
+          - blood-urea
+          - haemoglobin
+          - systolic-blood-pressure
+          - pulse
+          - melaena
+          - syncope
+          - hepatic-disease
+          - cardiac-failure
+          - band
+          description: 'Scored parameter the rule belongs to: blood-urea, haemoglobin, systolic-blood-pressure,
+            pulse, melaena, syncope, hepatic-disease, cardiac-failure, or band.'
+        points:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points contributed by this rule for its parameter.
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. threshold-band, band-band).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    GlasgowBlatchfordBleedingScorePatch:
+      type: object
+      description: Partial merge-patch fields for a GlasgowBlatchfordBleedingScore (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being assessed (delete restricted).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the assessing clinician (optional; delete restricted).
+        clinicianName:
+          type: string
+          maxLength: 255
+          description: Name of the assessing clinician as recorded on the assessment.
+        clinicianRole:
+          type: string
+          enum:
+          - doctor
+          - nurse
+          - advanced-practitioner
+          - other
+          - ''
+          description: 'Role of the assessing clinician: doctor, nurse, advanced-practitioner, or other.'
+        assessedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the assessment was performed.
+        careSetting:
+          type: string
+          enum:
+          - emergency-department
+          - acute-medical-unit
+          - ward
+          - other
+          - ''
+          description: 'Care setting: emergency-department, acute-medical-unit, ward, or other.'
+        presentingComplaint:
+          type: string
+          enum:
+          - haematemesis
+          - coffee-ground
+          - melaena
+          - other
+          - ''
+          description: 'Presenting complaint: haematemesis, coffee-ground (vomit), melaena, or other.'
+        patientIdentifier:
+          type: string
+          maxLength: 100
+          description: Local patient identifier as recorded on the assessment.
+        ageBand:
+          type: string
+          enum:
+          - 16-39
+          - 40-59
+          - 60-74
+          - 75-plus
+          - ''
+          description: 'Adult age band: 16-39, 40-59, 60-74, or 75-plus.'
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Patient sex recorded for the assessment: female, male, intersex, or unknown. Selects
+            the haemoglobin band table; unknown falls back to the female table.'
+        bloodUreaMmolL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Parameter 1 — measured blood urea in millimoles per litre (mmol/L).
+        haemoglobinGL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Parameters 2/3 — measured haemoglobin in grams per litre (g/L); scored against
+            sex-specific bands.
+        systolicBloodPressureMmhg:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Parameter 4 — measured systolic blood pressure in millimetres of mercury (mmHg).
+        pulseBeatsPerMin:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Parameter 5 — measured pulse rate in beats per minute.
+        melaenaPresent:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Parameter 6 — melaena (black tarry stool) present: yes or no.'
+        syncope:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Parameter 7 — syncope (fainting) present: yes or no.'
+        hepaticDisease:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Parameter 8 — history of hepatic (liver) disease: yes or no.'
+        cardiacFailure:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Parameter 9 — history of cardiac failure: yes or no.'
+        clinicalNote:
+          type: string
+          description: Free-text clinical context note recorded with the assessment.
     Patient:
       type: object
       properties:
@@ -2138,6 +2879,173 @@ components:
       - allergiesSummary
       description: Patient demographic information used by the Glasgow-Blatchford Bleeding Score assessment
         record.
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
+      required:
+      - name
+      - birthDate
+      - sex
+      - allergiesSummary
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies.
     Problem:
       type: object
       description: RFC 9457 problem details

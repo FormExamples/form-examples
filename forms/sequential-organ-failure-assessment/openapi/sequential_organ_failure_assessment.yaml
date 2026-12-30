@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/SequentialOrganFailureAssessment"
+              $ref: "#/components/schemas/SequentialOrganFailureAssessmentCreate"
       responses:
         "200":
           description: The newly created SequentialOrganFailureAssessment
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/SequentialOrganFailureAssessment"
+              $ref: "#/components/schemas/SequentialOrganFailureAssessmentPatch"
       responses:
         "200":
           description: The updated SequentialOrganFailureAssessment
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/SequentialOrganFailureAssessment"
+              $ref: "#/components/schemas/SequentialOrganFailureAssessmentCreate"
       responses:
         "200":
           description: The updated SequentialOrganFailureAssessment
@@ -471,3 +471,313 @@ components:
         - sedated
         - clinical_note
       description: "Main Sequential Organ Failure Assessment (SOFA) record: assessment context, patient identification and baseline, and the raw inputs for the six scored organ systems (respiration, coagulation, liver, cardiovascular, central nervous system, renal)."
+    SequentialOrganFailureAssessmentCreate:
+      type: object
+      description: Writable fields to create or replace a SequentialOrganFailureAssessment (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being assessed (delete restricted).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the assessing clinician (optional; delete restricted).
+        assessor_name:
+          type: string
+          maxLength: 255
+          description: Name of the assessing clinician as recorded on the assessment.
+        assessor_role:
+          type: string
+          enum:
+            - intensivist
+            - critical-care-physician
+            - acute-physician
+            - resident
+            - nurse
+            - outreach-practitioner
+            - other
+            - ""
+          description: "Role of the assessing clinician: intensivist, critical-care-physician, acute-physician, resident, nurse, outreach-practitioner, or other."
+        assessor_registration_number:
+          type: string
+          maxLength: 50
+          description: Professional registration number of the assessing clinician.
+        assessed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time the assessment was performed.
+        care_location:
+          type: string
+          enum:
+            - icu
+            - hdu
+            - critical-care-outreach
+            - acute-medical-unit
+            - emergency-department
+            - other
+            - ""
+          description: "Care location: icu, hdu, critical-care-outreach, acute-medical-unit, emergency-department, or other."
+        hours_since_admission:
+          type: [integer, 'null']
+          format: int32
+          description: Hours elapsed since ICU/critical-care admission (for serial scoring).
+        patient_identifier:
+          type: string
+          maxLength: 100
+          description: Local patient identifier as recorded on the assessment.
+        age_years:
+          type: [integer, 'null']
+          format: int32
+          description: Patient age in years at the time of assessment.
+        sex:
+          type: string
+          enum:
+            - female
+            - male
+            - intersex
+            - unknown
+            - ""
+          description: "Patient sex recorded for the assessment: female, male, intersex, or unknown."
+        admission_diagnosis:
+          type: string
+          description: Free-text admission or working diagnosis.
+        suspected_infection:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - unknown
+            - ""
+          description: "Whether infection is suspected (drives the Sepsis-3 flag): yes, no, or unknown."
+        baseline_sofa_total:
+          type: [integer, 'null']
+          format: int32
+          description: Prior (baseline) total SOFA score used to compute delta-SOFA; assumed 0 when no pre-existing organ dysfunction is known.
+        pao2:
+          type: [number, 'null']
+          format: double
+          description: Respiration input — arterial partial pressure of oxygen (PaO2); SI units (kPa) preferred, mmHg accepted.
+        fio2:
+          type: [number, 'null']
+          format: double
+          description: Respiration input — fraction of inspired oxygen (FiO2) as a decimal fraction (0.21-1.0).
+        pao2_fio2_ratio:
+          type: [number, 'null']
+          format: double
+          description: Respiration input — directly entered PaO2/FiO2 ratio, used when PaO2 and FiO2 are not entered separately.
+        respiratory_support:
+          type: string
+          enum:
+            - ventilated
+            - cpap
+            - none
+            - ""
+          description: "Respiration input — respiratory support: ventilated, cpap, or none; sub-scores of 3-4 require support."
+        platelets:
+          type: [number, 'null']
+          format: double
+          description: Coagulation input — platelet count in x10^9/L (equivalently x10^3/uL).
+        bilirubin:
+          type: [number, 'null']
+          format: double
+          description: Liver input — total bilirubin; SI units (umol/L) preferred, mg/dL accepted.
+        map:
+          type: [number, 'null']
+          format: double
+          description: Cardiovascular input — mean arterial pressure (MAP) in mmHg.
+        vasopressor:
+          type: string
+          enum:
+            - none
+            - dopamine
+            - dobutamine
+            - adrenaline
+            - noradrenaline
+            - other
+            - ""
+          description: "Cardiovascular input — vasopressor/inotrope agent: none, dopamine, dobutamine, adrenaline, noradrenaline, or other."
+        vasopressor_dose:
+          type: [number, 'null']
+          format: double
+          description: Cardiovascular input — vasopressor dose in ug/kg/min (administered for at least one hour).
+        glasgow_coma_scale:
+          type: [integer, 'null']
+          format: int32
+          description: Central nervous system input — Glasgow Coma Scale (GCS) total, 3-15.
+        sedated:
+          type: boolean
+          description: Central nervous system input — whether the patient is sedated; use pre-sedation GCS or best estimate.
+        creatinine:
+          type: [number, 'null']
+          format: double
+          description: Renal input — serum creatinine; SI units (umol/L) preferred, mg/dL accepted.
+        urine_output:
+          type: [integer, 'null']
+          format: int32
+          description: Renal input — 24-hour urine output in mL/day.
+        clinical_note:
+          type: string
+          description: Free-text clinical note recorded with the assessment.
+      required:
+        - patient_id
+        - assessor_name
+        - assessor_role
+        - assessor_registration_number
+        - care_location
+        - patient_identifier
+        - sex
+        - admission_diagnosis
+        - suspected_infection
+        - respiratory_support
+        - vasopressor
+        - sedated
+        - clinical_note
+    SequentialOrganFailureAssessmentPatch:
+      type: object
+      description: Partial merge-patch fields for a SequentialOrganFailureAssessment (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being assessed (delete restricted).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the assessing clinician (optional; delete restricted).
+        assessor_name:
+          type: string
+          maxLength: 255
+          description: Name of the assessing clinician as recorded on the assessment.
+        assessor_role:
+          type: string
+          enum:
+            - intensivist
+            - critical-care-physician
+            - acute-physician
+            - resident
+            - nurse
+            - outreach-practitioner
+            - other
+            - ""
+          description: "Role of the assessing clinician: intensivist, critical-care-physician, acute-physician, resident, nurse, outreach-practitioner, or other."
+        assessor_registration_number:
+          type: string
+          maxLength: 50
+          description: Professional registration number of the assessing clinician.
+        assessed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time the assessment was performed.
+        care_location:
+          type: string
+          enum:
+            - icu
+            - hdu
+            - critical-care-outreach
+            - acute-medical-unit
+            - emergency-department
+            - other
+            - ""
+          description: "Care location: icu, hdu, critical-care-outreach, acute-medical-unit, emergency-department, or other."
+        hours_since_admission:
+          type: [integer, 'null']
+          format: int32
+          description: Hours elapsed since ICU/critical-care admission (for serial scoring).
+        patient_identifier:
+          type: string
+          maxLength: 100
+          description: Local patient identifier as recorded on the assessment.
+        age_years:
+          type: [integer, 'null']
+          format: int32
+          description: Patient age in years at the time of assessment.
+        sex:
+          type: string
+          enum:
+            - female
+            - male
+            - intersex
+            - unknown
+            - ""
+          description: "Patient sex recorded for the assessment: female, male, intersex, or unknown."
+        admission_diagnosis:
+          type: string
+          description: Free-text admission or working diagnosis.
+        suspected_infection:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - unknown
+            - ""
+          description: "Whether infection is suspected (drives the Sepsis-3 flag): yes, no, or unknown."
+        baseline_sofa_total:
+          type: [integer, 'null']
+          format: int32
+          description: Prior (baseline) total SOFA score used to compute delta-SOFA; assumed 0 when no pre-existing organ dysfunction is known.
+        pao2:
+          type: [number, 'null']
+          format: double
+          description: Respiration input — arterial partial pressure of oxygen (PaO2); SI units (kPa) preferred, mmHg accepted.
+        fio2:
+          type: [number, 'null']
+          format: double
+          description: Respiration input — fraction of inspired oxygen (FiO2) as a decimal fraction (0.21-1.0).
+        pao2_fio2_ratio:
+          type: [number, 'null']
+          format: double
+          description: Respiration input — directly entered PaO2/FiO2 ratio, used when PaO2 and FiO2 are not entered separately.
+        respiratory_support:
+          type: string
+          enum:
+            - ventilated
+            - cpap
+            - none
+            - ""
+          description: "Respiration input — respiratory support: ventilated, cpap, or none; sub-scores of 3-4 require support."
+        platelets:
+          type: [number, 'null']
+          format: double
+          description: Coagulation input — platelet count in x10^9/L (equivalently x10^3/uL).
+        bilirubin:
+          type: [number, 'null']
+          format: double
+          description: Liver input — total bilirubin; SI units (umol/L) preferred, mg/dL accepted.
+        map:
+          type: [number, 'null']
+          format: double
+          description: Cardiovascular input — mean arterial pressure (MAP) in mmHg.
+        vasopressor:
+          type: string
+          enum:
+            - none
+            - dopamine
+            - dobutamine
+            - adrenaline
+            - noradrenaline
+            - other
+            - ""
+          description: "Cardiovascular input — vasopressor/inotrope agent: none, dopamine, dobutamine, adrenaline, noradrenaline, or other."
+        vasopressor_dose:
+          type: [number, 'null']
+          format: double
+          description: Cardiovascular input — vasopressor dose in ug/kg/min (administered for at least one hour).
+        glasgow_coma_scale:
+          type: [integer, 'null']
+          format: int32
+          description: Central nervous system input — Glasgow Coma Scale (GCS) total, 3-15.
+        sedated:
+          type: boolean
+          description: Central nervous system input — whether the patient is sedated; use pre-sedation GCS or best estimate.
+        creatinine:
+          type: [number, 'null']
+          format: double
+          description: Renal input — serum creatinine; SI units (umol/L) preferred, mg/dL accepted.
+        urine_output:
+          type: [integer, 'null']
+          format: int32
+          description: Renal input — 24-hour urine output in mL/day.
+        clinical_note:
+          type: string
+          description: Free-text clinical note recorded with the assessment.

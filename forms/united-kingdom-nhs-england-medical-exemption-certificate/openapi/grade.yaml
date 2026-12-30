@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradeCreate"
       responses:
         "200":
           description: The newly created Grade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradePatch"
       responses:
         "200":
           description: The updated Grade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Grade"
+              $ref: "#/components/schemas/GradeCreate"
       responses:
         "200":
           description: The updated Grade
@@ -369,3 +369,115 @@ components:
         - validity_years
         - graded_at
       description: Computed eligibility determination for an FP92A application.
+    GradeCreate:
+      type: object
+      description: Writable fields to create or replace a Grade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        application_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent application (one grade per application).
+        outcome:
+          type: string
+          enum:
+            - eligible
+            - ineligible
+            - requires-clarification
+            - ""
+          description: "Eligibility outcome: eligible, ineligible, or requires-clarification."
+        redirect_to:
+          type: string
+          enum:
+            - ""
+            - FW8
+            - age-exemption
+            - low-income-scheme
+            - hc1
+            - hc2
+          description: If ineligible on FP92A, suggested alternative exemption route.
+        result_category:
+          type: string
+          description: Headline category as a human-readable label.
+        result_score:
+          type: [number, 'null']
+          format: double
+          description: Numeric score (always 1.0 for eligible, 0.0 otherwise).
+        result_notes:
+          type: string
+          description: Free-text rationale or summary attached to the grade.
+        valid_from:
+          type: [string, 'null']
+          format: date
+          description: Date the certificate would become valid (typically completed_date).
+        valid_until:
+          type: [string, 'null']
+          format: date
+          description: Date the certificate would expire (typically valid_from + validity_years).
+        validity_years:
+          type: integer
+          format: int32
+          description: "Number of years the certificate is valid for (NHSBSA default: 5)."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp the grade was last (re-)computed.
+      required:
+        - application_id
+        - outcome
+        - redirect_to
+        - result_category
+        - result_notes
+        - validity_years
+        - graded_at
+    GradePatch:
+      type: object
+      description: Partial merge-patch fields for a Grade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        application_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent application (one grade per application).
+        outcome:
+          type: string
+          enum:
+            - eligible
+            - ineligible
+            - requires-clarification
+            - ""
+          description: "Eligibility outcome: eligible, ineligible, or requires-clarification."
+        redirect_to:
+          type: string
+          enum:
+            - ""
+            - FW8
+            - age-exemption
+            - low-income-scheme
+            - hc1
+            - hc2
+          description: If ineligible on FP92A, suggested alternative exemption route.
+        result_category:
+          type: string
+          description: Headline category as a human-readable label.
+        result_score:
+          type: [number, 'null']
+          format: double
+          description: Numeric score (always 1.0 for eligible, 0.0 otherwise).
+        result_notes:
+          type: string
+          description: Free-text rationale or summary attached to the grade.
+        valid_from:
+          type: [string, 'null']
+          format: date
+          description: Date the certificate would become valid (typically completed_date).
+        valid_until:
+          type: [string, 'null']
+          format: date
+          description: Date the certificate would expire (typically valid_from + validity_years).
+        validity_years:
+          type: integer
+          format: int32
+          description: "Number of years the certificate is valid for (NHSBSA default: 5)."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp the grade was last (re-)computed.

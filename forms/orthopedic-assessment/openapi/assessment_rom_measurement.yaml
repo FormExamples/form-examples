@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentRomMeasurement"
+              $ref: "#/components/schemas/AssessmentRomMeasurementCreate"
       responses:
         "200":
           description: The newly created AssessmentRomMeasurement
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentRomMeasurement"
+              $ref: "#/components/schemas/AssessmentRomMeasurementPatch"
       responses:
         "200":
           description: The updated AssessmentRomMeasurement
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentRomMeasurement"
+              $ref: "#/components/schemas/AssessmentRomMeasurementCreate"
       responses:
         "200":
           description: The updated AssessmentRomMeasurement
@@ -360,3 +360,99 @@ components:
         - pain_on_movement
         - sort_order
       description: Individual range of motion measurement for a specific movement (e.g. flexion, extension, abduction).
+    AssessmentRomMeasurementCreate:
+      type: object
+      description: Writable fields to create or replace a AssessmentRomMeasurement (server-managed id, created_at, and updated_at omitted).
+      properties:
+        range_of_motion_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment_range_of_motion table.
+        movement:
+          type: string
+          maxLength: 50
+          description: Name of the movement being measured (e.g. flexion, extension, abduction, internal rotation).
+        active_degrees:
+          type: [integer, 'null']
+          format: int32
+          description: Active range of motion in degrees.
+        passive_degrees:
+          type: [integer, 'null']
+          format: int32
+          description: Passive range of motion in degrees.
+        normal_degrees:
+          type: [integer, 'null']
+          format: int32
+          description: Expected normal range of motion in degrees for comparison.
+        end_feel:
+          type: string
+          enum:
+            - firm
+            - hard
+            - soft
+            - empty
+            - springy
+            - ""
+          description: "End feel on passive movement: firm, hard, soft, empty, springy, or empty string."
+        pain_on_movement:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether pain is present during this movement: yes, no, or empty."
+        sort_order:
+          type: integer
+          format: int32
+          description: Display order of the measurement within the list.
+      required:
+        - range_of_motion_id
+        - movement
+        - end_feel
+        - pain_on_movement
+        - sort_order
+    AssessmentRomMeasurementPatch:
+      type: object
+      description: Partial merge-patch fields for a AssessmentRomMeasurement (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        range_of_motion_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment_range_of_motion table.
+        movement:
+          type: string
+          maxLength: 50
+          description: Name of the movement being measured (e.g. flexion, extension, abduction, internal rotation).
+        active_degrees:
+          type: [integer, 'null']
+          format: int32
+          description: Active range of motion in degrees.
+        passive_degrees:
+          type: [integer, 'null']
+          format: int32
+          description: Passive range of motion in degrees.
+        normal_degrees:
+          type: [integer, 'null']
+          format: int32
+          description: Expected normal range of motion in degrees for comparison.
+        end_feel:
+          type: string
+          enum:
+            - firm
+            - hard
+            - soft
+            - empty
+            - springy
+            - ""
+          description: "End feel on passive movement: firm, hard, soft, empty, springy, or empty string."
+        pain_on_movement:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Whether pain is present during this movement: yes, no, or empty."
+        sort_order:
+          type: integer
+          format: int32
+          description: Display order of the measurement within the list.

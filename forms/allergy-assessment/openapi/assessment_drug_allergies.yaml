@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentDrugAllergies"
+              $ref: "#/components/schemas/AssessmentDrugAllergiesCreate"
       responses:
         "200":
           description: The newly created AssessmentDrugAllergies
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentDrugAllergies"
+              $ref: "#/components/schemas/AssessmentDrugAllergiesPatch"
       responses:
         "200":
           description: The updated AssessmentDrugAllergies
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentDrugAllergies"
+              $ref: "#/components/schemas/AssessmentDrugAllergiesCreate"
       responses:
         "200":
           description: The updated AssessmentDrugAllergies
@@ -331,3 +331,43 @@ components:
         - has_drug_allergies
         - cross_reactivity_concerns
       description: Drug allergies section header. One-to-one child of assessment.
+    AssessmentDrugAllergiesCreate:
+      type: object
+      description: Writable fields to create or replace a AssessmentDrugAllergies (server-managed id, created_at, and updated_at omitted).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        has_drug_allergies:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Has drug allergies. One of: yes, no."
+        cross_reactivity_concerns:
+          type: string
+          description: Cross reactivity concerns.
+      required:
+        - assessment_id
+        - has_drug_allergies
+        - cross_reactivity_concerns
+    AssessmentDrugAllergiesPatch:
+      type: object
+      description: Partial merge-patch fields for a AssessmentDrugAllergies (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        assessment_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment table.
+        has_drug_allergies:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Has drug allergies. One of: yes, no."
+        cross_reactivity_concerns:
+          type: string
+          description: Cross reactivity concerns.

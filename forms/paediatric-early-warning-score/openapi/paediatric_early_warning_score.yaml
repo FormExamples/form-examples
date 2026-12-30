@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PaediatricEarlyWarningScore"
+              $ref: "#/components/schemas/PaediatricEarlyWarningScoreCreate"
       responses:
         "200":
           description: The newly created PaediatricEarlyWarningScore
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PaediatricEarlyWarningScore"
+              $ref: "#/components/schemas/PaediatricEarlyWarningScorePatch"
       responses:
         "200":
           description: The updated PaediatricEarlyWarningScore
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/PaediatricEarlyWarningScore"
+              $ref: "#/components/schemas/PaediatricEarlyWarningScoreCreate"
       responses:
         "200":
           description: The updated PaediatricEarlyWarningScore
@@ -428,3 +428,229 @@ components:
         - parent_concern
         - clinical_notes
       description: "Main PEWS observation record: raw physiological observations for a single measurement set plus recording context (age band, care setting, observation timestamp) and the documented-concern override triggers. Sub-scores, aggregate, escalation band, rules, and flags live in child tables."
+    PaediatricEarlyWarningScoreCreate:
+      type: object
+      description: Writable fields to create or replace a PaediatricEarlyWarningScore (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: "Foreign key to the child observed (RESTRICT: patients are not deleted while observations exist)."
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the clinician who recorded the observation set (RESTRICT); NULL until assigned.
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - amended
+            - signed
+          description: "Workflow status: draft, submitted, amended, or signed."
+        observation_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time the observation set was taken; NULL when not yet recorded.
+        care_setting:
+          type: string
+          enum:
+            - ward
+            - childrens-assessment-unit
+            - emergency-department
+            - other
+            - ""
+          description: "Care setting where the observations were recorded: ward, childrens-assessment-unit, emergency-department, or other."
+        age_band:
+          type: string
+          enum:
+            - neonate
+            - infant
+            - young-child
+            - child
+            - adolescent
+            - ""
+          description: "Age band selected first; sets the normal respiratory-rate and heart-rate ranges: neonate (0-<1 month), infant (1-11 months), young-child (1-4 years), child (5-11 years), or adolescent (>=12 years)."
+        respiratory_rate:
+          type: [integer, 'null']
+          format: int32
+          description: Respiratory rate in breaths per minute, scored against the age-band normal range; NULL when not recorded.
+        respiratory_effort:
+          type: string
+          enum:
+            - none
+            - mild
+            - moderate
+            - severe
+            - ""
+          description: "Respiratory effort / recession: none, mild, moderate, or severe (grunting)."
+        oxygen_saturation:
+          type: [integer, 'null']
+          format: int32
+          description: Oxygen saturation (SpO2) as a percentage; NULL when not recorded.
+        supplemental_oxygen:
+          type: string
+          enum:
+            - room-air
+            - low-flow
+            - high-flow
+            - ""
+          description: "Supplemental-oxygen requirement: room-air, low-flow, or high-flow."
+        heart_rate:
+          type: [integer, 'null']
+          format: int32
+          description: Heart rate in beats per minute, scored against the age-band normal range; NULL when not recorded.
+        capillary_refill:
+          type: string
+          enum:
+            - under-2s
+            - 2-3s
+            - 3-4s
+            - over-4s
+            - ""
+          description: "Capillary refill time / colour: under-2s, 2-3s, 3-4s, or over-4s."
+        consciousness_acvpu:
+          type: string
+          enum:
+            - alert
+            - voice
+            - pain
+            - unresponsive
+            - ""
+          description: "Consciousness level on the ACVPU scale: alert, voice, pain, or unresponsive."
+        nurse_concern:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Documented nurse / staff concern: an independent escalation trigger."
+        parent_concern:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Documented parent / carer concern: an independent escalation trigger."
+        clinical_notes:
+          type: string
+          description: Free-text clinical notes accompanying the observation set.
+      required:
+        - patient_id
+        - status
+        - care_setting
+        - age_band
+        - respiratory_effort
+        - supplemental_oxygen
+        - capillary_refill
+        - consciousness_acvpu
+        - nurse_concern
+        - parent_concern
+        - clinical_notes
+    PaediatricEarlyWarningScorePatch:
+      type: object
+      description: Partial merge-patch fields for a PaediatricEarlyWarningScore (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: "Foreign key to the child observed (RESTRICT: patients are not deleted while observations exist)."
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the clinician who recorded the observation set (RESTRICT); NULL until assigned.
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - amended
+            - signed
+          description: "Workflow status: draft, submitted, amended, or signed."
+        observation_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time the observation set was taken; NULL when not yet recorded.
+        care_setting:
+          type: string
+          enum:
+            - ward
+            - childrens-assessment-unit
+            - emergency-department
+            - other
+            - ""
+          description: "Care setting where the observations were recorded: ward, childrens-assessment-unit, emergency-department, or other."
+        age_band:
+          type: string
+          enum:
+            - neonate
+            - infant
+            - young-child
+            - child
+            - adolescent
+            - ""
+          description: "Age band selected first; sets the normal respiratory-rate and heart-rate ranges: neonate (0-<1 month), infant (1-11 months), young-child (1-4 years), child (5-11 years), or adolescent (>=12 years)."
+        respiratory_rate:
+          type: [integer, 'null']
+          format: int32
+          description: Respiratory rate in breaths per minute, scored against the age-band normal range; NULL when not recorded.
+        respiratory_effort:
+          type: string
+          enum:
+            - none
+            - mild
+            - moderate
+            - severe
+            - ""
+          description: "Respiratory effort / recession: none, mild, moderate, or severe (grunting)."
+        oxygen_saturation:
+          type: [integer, 'null']
+          format: int32
+          description: Oxygen saturation (SpO2) as a percentage; NULL when not recorded.
+        supplemental_oxygen:
+          type: string
+          enum:
+            - room-air
+            - low-flow
+            - high-flow
+            - ""
+          description: "Supplemental-oxygen requirement: room-air, low-flow, or high-flow."
+        heart_rate:
+          type: [integer, 'null']
+          format: int32
+          description: Heart rate in beats per minute, scored against the age-band normal range; NULL when not recorded.
+        capillary_refill:
+          type: string
+          enum:
+            - under-2s
+            - 2-3s
+            - 3-4s
+            - over-4s
+            - ""
+          description: "Capillary refill time / colour: under-2s, 2-3s, 3-4s, or over-4s."
+        consciousness_acvpu:
+          type: string
+          enum:
+            - alert
+            - voice
+            - pain
+            - unresponsive
+            - ""
+          description: "Consciousness level on the ACVPU scale: alert, voice, pain, or unresponsive."
+        nurse_concern:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Documented nurse / staff concern: an independent escalation trigger."
+        parent_concern:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: "Documented parent / carer concern: an independent escalation trigger."
+        clinical_notes:
+          type: string
+          description: Free-text clinical notes accompanying the observation set.

@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/OutpatientOutcomePremFft"
+              $ref: "#/components/schemas/OutpatientOutcomePremFftCreate"
       responses:
         "200":
           description: The newly created OutpatientOutcomePremFft
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/OutpatientOutcomePremFft"
+              $ref: "#/components/schemas/OutpatientOutcomePremFftPatch"
       responses:
         "200":
           description: The updated OutpatientOutcomePremFft
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/OutpatientOutcomePremFft"
+              $ref: "#/components/schemas/OutpatientOutcomePremFftCreate"
       responses:
         "200":
           description: The updated OutpatientOutcomePremFft
@@ -335,3 +335,51 @@ components:
         - fft_response
         - fft_comment
       description: NHS Friends and Family Test PREM response and free-text comment. Open Government Licence v3.0.
+    OutpatientOutcomePremFftCreate:
+      type: object
+      description: Writable fields to create or replace a OutpatientOutcomePremFft (server-managed id, created_at, and updated_at omitted).
+      properties:
+        outpatient_outcome_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        fft_response:
+          type: string
+          enum:
+            - very_good
+            - good
+            - neither
+            - poor
+            - very_poor
+            - dont_know
+            - ""
+          description: "FFT response: very_good, good, neither, poor, very_poor, dont_know, or empty."
+        fft_comment:
+          type: string
+          description: Free-text comment accompanying the FFT response.
+      required:
+        - outpatient_outcome_id
+        - fft_response
+        - fft_comment
+    OutpatientOutcomePremFftPatch:
+      type: object
+      description: Partial merge-patch fields for a OutpatientOutcomePremFft (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        outpatient_outcome_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        fft_response:
+          type: string
+          enum:
+            - very_good
+            - good
+            - neither
+            - poor
+            - very_poor
+            - dont_know
+            - ""
+          description: "FFT response: very_good, good, neither, poor, very_poor, dont_know, or empty."
+        fft_comment:
+          type: string
+          description: Free-text comment accompanying the FFT response.

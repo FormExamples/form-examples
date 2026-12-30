@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/OutpatientOutcomeOperational"
+              $ref: "#/components/schemas/OutpatientOutcomeOperationalCreate"
       responses:
         "200":
           description: The newly created OutpatientOutcomeOperational
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/OutpatientOutcomeOperational"
+              $ref: "#/components/schemas/OutpatientOutcomeOperationalPatch"
       responses:
         "200":
           description: The updated OutpatientOutcomeOperational
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/OutpatientOutcomeOperational"
+              $ref: "#/components/schemas/OutpatientOutcomeOperationalCreate"
       responses:
         "200":
           description: The updated OutpatientOutcomeOperational
@@ -348,3 +348,78 @@ components:
         - outpatient_outcome_id
         - nhs_attendance_outcome
       description: "Operational efficiency data: referral-to-appointment wait time vs service target, NHS Attendance Outcome code."
+    OutpatientOutcomeOperationalCreate:
+      type: object
+      description: Writable fields to create or replace a OutpatientOutcomeOperational (server-managed id, created_at, and updated_at omitted).
+      properties:
+        outpatient_outcome_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        referral_date:
+          type: [string, 'null']
+          format: date
+          description: Date the patient was referred to the outpatient service.
+        appointment_date:
+          type: [string, 'null']
+          format: date
+          description: Date of the appointment the patient attended (or was booked for).
+        wait_time_days:
+          type: [integer, 'null']
+          format: int32
+          description: Days between referral and appointment; null if unknown.
+        service_target_days:
+          type: [integer, 'null']
+          format: int32
+          description: Service-level-agreement target wait time in days; null if not set.
+        nhs_attendance_outcome:
+          type: string
+          enum:
+            - attended
+            - attended_late_seen
+            - attended_late_not_seen
+            - did_not_attend
+            - cancelled_by_patient
+            - cancelled_by_provider
+            - rebooked
+            - ""
+          description: NHS Data Dictionary Attendance Outcome classification.
+      required:
+        - outpatient_outcome_id
+        - nhs_attendance_outcome
+    OutpatientOutcomeOperationalPatch:
+      type: object
+      description: Partial merge-patch fields for a OutpatientOutcomeOperational (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        outpatient_outcome_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, enforcing 1:1).
+        referral_date:
+          type: [string, 'null']
+          format: date
+          description: Date the patient was referred to the outpatient service.
+        appointment_date:
+          type: [string, 'null']
+          format: date
+          description: Date of the appointment the patient attended (or was booked for).
+        wait_time_days:
+          type: [integer, 'null']
+          format: int32
+          description: Days between referral and appointment; null if unknown.
+        service_target_days:
+          type: [integer, 'null']
+          format: int32
+          description: Service-level-agreement target wait time in days; null if not set.
+        nhs_attendance_outcome:
+          type: string
+          enum:
+            - attended
+            - attended_late_seen
+            - attended_late_not_seen
+            - did_not_attend
+            - cancelled_by_patient
+            - cancelled_by_provider
+            - rebooked
+            - ""
+          description: NHS Data Dictionary Attendance Outcome classification.

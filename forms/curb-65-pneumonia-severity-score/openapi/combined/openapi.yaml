@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The newly created Clinician
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianPatch'
       responses:
         '200':
           description: The updated Clinician
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Clinician'
+              $ref: '#/components/schemas/ClinicianCreate'
       responses:
         '200':
           description: The updated Clinician
@@ -339,7 +339,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Curb65PneumoniaSeverityScoreGradeFlag'
+              $ref: '#/components/schemas/Curb65PneumoniaSeverityScoreGradeFlagCreate'
       responses:
         '200':
           description: The newly created Curb65PneumoniaSeverityScoreGradeFlag
@@ -423,7 +423,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Curb65PneumoniaSeverityScoreGradeFlag'
+              $ref: '#/components/schemas/Curb65PneumoniaSeverityScoreGradeFlagPatch'
       responses:
         '200':
           description: The updated Curb65PneumoniaSeverityScoreGradeFlag
@@ -470,7 +470,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Curb65PneumoniaSeverityScoreGradeFlag'
+              $ref: '#/components/schemas/Curb65PneumoniaSeverityScoreGradeFlagCreate'
       responses:
         '200':
           description: The updated Curb65PneumoniaSeverityScoreGradeFlag
@@ -597,7 +597,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Curb65PneumoniaSeverityScoreGradeRule'
+              $ref: '#/components/schemas/Curb65PneumoniaSeverityScoreGradeRuleCreate'
       responses:
         '200':
           description: The newly created Curb65PneumoniaSeverityScoreGradeRule
@@ -681,7 +681,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Curb65PneumoniaSeverityScoreGradeRule'
+              $ref: '#/components/schemas/Curb65PneumoniaSeverityScoreGradeRulePatch'
       responses:
         '200':
           description: The updated Curb65PneumoniaSeverityScoreGradeRule
@@ -728,7 +728,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Curb65PneumoniaSeverityScoreGradeRule'
+              $ref: '#/components/schemas/Curb65PneumoniaSeverityScoreGradeRuleCreate'
       responses:
         '200':
           description: The updated Curb65PneumoniaSeverityScoreGradeRule
@@ -855,7 +855,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Curb65PneumoniaSeverityScoreGrade'
+              $ref: '#/components/schemas/Curb65PneumoniaSeverityScoreGradeCreate'
       responses:
         '200':
           description: The newly created Curb65PneumoniaSeverityScoreGrade
@@ -939,7 +939,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Curb65PneumoniaSeverityScoreGrade'
+              $ref: '#/components/schemas/Curb65PneumoniaSeverityScoreGradePatch'
       responses:
         '200':
           description: The updated Curb65PneumoniaSeverityScoreGrade
@@ -986,7 +986,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Curb65PneumoniaSeverityScoreGrade'
+              $ref: '#/components/schemas/Curb65PneumoniaSeverityScoreGradeCreate'
       responses:
         '200':
           description: The updated Curb65PneumoniaSeverityScoreGrade
@@ -1113,7 +1113,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Curb65PneumoniaSeverityScore'
+              $ref: '#/components/schemas/Curb65PneumoniaSeverityScoreCreate'
       responses:
         '200':
           description: The newly created Curb65PneumoniaSeverityScore
@@ -1197,7 +1197,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Curb65PneumoniaSeverityScore'
+              $ref: '#/components/schemas/Curb65PneumoniaSeverityScorePatch'
       responses:
         '200':
           description: The updated Curb65PneumoniaSeverityScore
@@ -1244,7 +1244,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Curb65PneumoniaSeverityScore'
+              $ref: '#/components/schemas/Curb65PneumoniaSeverityScoreCreate'
       responses:
         '200':
           description: The updated Curb65PneumoniaSeverityScore
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The newly created Patient
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientPatch'
       responses:
         '200':
           description: The updated Patient
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Patient'
+              $ref: '#/components/schemas/PatientCreate'
       responses:
         '200':
           description: The updated Patient
@@ -1661,6 +1661,139 @@ components:
       - registrationBody
       - registrationNumber
       description: Clinician identifying information for the clinician who performed the CURB-65 assessment.
+    ClinicianCreate:
+      type: object
+      description: Writable fields to create or replace a Clinician (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Clinician full name as recorded on the assessment.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - consultant-physician
+          - specialty-registrar
+          - foundation-trainee
+          - general-practitioner
+          - advanced-nurse-practitioner
+          - nurse
+          - paramedic
+          - pharmacist
+          - medical-student
+          - other
+          - ''
+          description: 'Primary clinical role: consultant-physician, specialty-registrar, foundation-trainee,
+            general-practitioner, advanced-nurse-practitioner, nurse, paramedic, pharmacist, medical-student,
+            or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
+      required:
+      - name
+      - role
+      - registrationBody
+      - registrationNumber
+    ClinicianPatch:
+      type: object
+      description: Partial merge-patch fields for a Clinician (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Clinician full name as recorded on the assessment.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        role:
+          type: string
+          enum:
+          - consultant-physician
+          - specialty-registrar
+          - foundation-trainee
+          - general-practitioner
+          - advanced-nurse-practitioner
+          - nurse
+          - paramedic
+          - pharmacist
+          - medical-student
+          - other
+          - ''
+          description: 'Primary clinical role: consultant-physician, specialty-registrar, foundation-trainee,
+            general-practitioner, advanced-nurse-practitioner, nurse, paramedic, pharmacist, medical-student,
+            or other.'
+        registrationBody:
+          type: string
+          enum:
+          - GMC
+          - NMC
+          - HCPC
+          - GPhC
+          - other
+          - ''
+          description: 'Professional registration body: GMC, NMC, HCPC, GPhC, or other.'
+        registrationNumber:
+          type: string
+          description: Professional registration number issued by the registration body.
     Curb65PneumoniaSeverityScore:
       type: object
       properties:
@@ -1853,6 +1986,183 @@ components:
       description: 'Main CURB-65 pneumonia severity assessment record: assessment context, patient identification,
         the five scored criterion inputs (confusion, urea, respiratory rate, blood pressure, age), advisory
         adjuncts, and the clinician disposition override.'
+    Curb65PneumoniaSeverityScoreCreate:
+      type: object
+      description: Writable fields to create or replace a Curb65PneumoniaSeverityScore (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being assessed (delete restricted).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the assessing clinician (optional; delete restricted).
+        clinicianName:
+          type: string
+          maxLength: 255
+          description: Name of the assessing clinician as recorded on the assessment.
+        clinicianRole:
+          type: string
+          enum:
+          - physician
+          - general-practitioner
+          - advanced-nurse-practitioner
+          - nurse
+          - paramedic
+          - pharmacist
+          - other
+          - ''
+          description: 'Role of the assessing clinician: physician, general-practitioner, advanced-nurse-practitioner,
+            nurse, paramedic, pharmacist, or other.'
+        assessedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the assessment was performed.
+        careSetting:
+          type: string
+          enum:
+          - primary-care
+          - emergency-department
+          - acute-medical-unit
+          - ward
+          - community
+          - other
+          - ''
+          description: 'Care setting: primary-care, emergency-department, acute-medical-unit, ward, community,
+            or other.'
+        patientIdentifier:
+          type: string
+          maxLength: 100
+          description: Local patient identifier as recorded on the assessment.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Patient sex recorded for the assessment: female, male, intersex, or unknown.'
+        ageYears:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Criterion A65 — patient age in years, derived from date of birth and confirmed
+            at assessment; scores 1 when >= 65.
+        confusionPresent:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Criterion C — whether new-onset confusion is present: yes, no, or unanswered.'
+        amtScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Supporting evidence for confusion — Abbreviated Mental Test score (0-10); not scored
+            directly.
+        ureaMeasured:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether serum urea was measured; when no, the four-criterion CRB-65 fallback is
+            computed instead of CURB-65.
+        ureaMmolL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Criterion U — serum urea in millimoles per litre (mmol/L); scores 1 when > 7.
+        respiratoryRate:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Criterion R — respiratory rate in breaths per minute; scores 1 when >= 30.
+        systolicBp:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Criterion B — systolic blood pressure in mmHg; scores 1 when < 90 (or diastolic
+            <= 60).
+        diastolicBp:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Criterion B — diastolic blood pressure in mmHg; scores 1 when <= 60 (or systolic
+            < 90).
+        oxygenSaturation:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Advisory adjunct — peripheral oxygen saturation (SpO2) as a percentage; not scored,
+            raises the hypoxia flag when < 92.
+        temperatureC:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Advisory adjunct — body temperature in degrees Celsius; not scored.
+        significantComorbidity:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Advisory adjunct — whether a significant comorbidity is present: yes, no, or unanswered;
+            not scored.'
+        multilobarChanges:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Advisory adjunct — whether multilobar changes are present on chest imaging: yes,
+            no, or unanswered; not scored.'
+        clinicianOverrideBand:
+          type: string
+          enum:
+          - low
+          - intermediate
+          - high
+          - ''
+          description: 'Optional clinician-set final risk band overriding the computed band: low, intermediate,
+            or high.'
+        overrideReason:
+          type: string
+          description: Documented reason for the clinician disposition override (mandatory when an override
+            band is set).
+        clinicalNote:
+          type: string
+          description: Free-text clinical note recorded with the assessment.
+      required:
+      - patientId
+      - clinicianName
+      - clinicianRole
+      - careSetting
+      - patientIdentifier
+      - sex
+      - confusionPresent
+      - ureaMeasured
+      - significantComorbidity
+      - multilobarChanges
+      - clinicianOverrideBand
+      - overrideReason
+      - clinicalNote
     Curb65PneumoniaSeverityScoreGrade:
       type: object
       properties:
@@ -1943,6 +2253,82 @@ components:
       - gradedAt
       description: 'Computed CURB-65 (or CRB-65 fallback) grading result: per-criterion 0-or-1 sub-scores,
         summed total, score variant used, derived mortality-risk band, and recommended site-of-care disposition.'
+    Curb65PneumoniaSeverityScoreGradeCreate:
+      type: object
+      description: Writable fields to create or replace a Curb65PneumoniaSeverityScoreGrade (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        curb65PneumoniaSeverityScoreId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        confusionScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Criterion C sub-score (0 or 1): 1 when new-onset confusion is present.'
+        ureaScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Criterion U sub-score (0 or 1): 1 when serum urea > 7 mmol/L; omitted in the CRB-65
+            variant.'
+        respiratoryRateScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Criterion R sub-score (0 or 1): 1 when respiratory rate >= 30 breaths per minute.'
+        bloodPressureScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Criterion B sub-score (0 or 1): 1 when systolic < 90 or diastolic <= 60 mmHg.'
+        ageScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Criterion A65 sub-score (0 or 1): 1 when age >= 65 years.'
+        totalScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Summed severity score: 0-5 for the CURB-65 variant, 0-4 for the CRB-65 variant.'
+        scoreVariant:
+          type: string
+          enum:
+          - curb-65
+          - crb-65
+          - ''
+          description: 'Which score variant produced the total: curb-65 (urea measured) or crb-65 (urea
+            not measured).'
+        riskBand:
+          type: string
+          enum:
+          - low
+          - intermediate
+          - high
+          - ''
+          description: 'Derived mortality-risk band: low, intermediate, or high.'
+        recommendedSetting:
+          type: string
+          description: Recommended site-of-care disposition for the band (e.g. consider home/outpatient,
+            short-stay/supervised, hospitalise).
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
+      required:
+      - curb65PneumoniaSeverityScoreId
+      - scoreVariant
+      - riskBand
+      - recommendedSetting
+      - gradedAt
     Curb65PneumoniaSeverityScoreGradeFlag:
       type: object
       properties:
@@ -2007,6 +2393,169 @@ components:
       - suggestedAction
       description: Advisory safety flags that fire independently of the numeric band, with priority and
         a suggested action for the clinical team.
+    Curb65PneumoniaSeverityScoreGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a Curb65PneumoniaSeverityScoreGradeFlag (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        curb65PneumoniaSeverityScoreGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-HIGH-SEVERITY-ADMIT-001).
+        category:
+          type: string
+          enum:
+          - high-severity-admit
+          - consider-icu
+          - hypotension
+          - new-confusion
+          - hypoxia
+          - incomplete-criterion
+          - other
+          - ''
+          description: 'Flag category: high-severity-admit, consider-icu, hypotension, new-confusion,
+            hypoxia, incomplete-criterion, or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "hospitalise and manage as severe CAP", "assess
+            for intensive-care / HDU admission").
+      required:
+      - curb65PneumoniaSeverityScoreGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    Curb65PneumoniaSeverityScoreGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a Curb65PneumoniaSeverityScoreGradeFlag (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        curb65PneumoniaSeverityScoreGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-HIGH-SEVERITY-ADMIT-001).
+        category:
+          type: string
+          enum:
+          - high-severity-admit
+          - consider-icu
+          - hypotension
+          - new-confusion
+          - hypoxia
+          - incomplete-criterion
+          - other
+          - ''
+          description: 'Flag category: high-severity-admit, consider-icu, hypotension, new-confusion,
+            hypoxia, incomplete-criterion, or other.'
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested clinical action (e.g. "hospitalise and manage as severe CAP", "assess
+            for intensive-care / HDU admission").
+    Curb65PneumoniaSeverityScoreGradePatch:
+      type: object
+      description: Partial merge-patch fields for a Curb65PneumoniaSeverityScoreGrade (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        curb65PneumoniaSeverityScoreId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent assessment (unique, 1:1).
+        confusionScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Criterion C sub-score (0 or 1): 1 when new-onset confusion is present.'
+        ureaScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Criterion U sub-score (0 or 1): 1 when serum urea > 7 mmol/L; omitted in the CRB-65
+            variant.'
+        respiratoryRateScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Criterion R sub-score (0 or 1): 1 when respiratory rate >= 30 breaths per minute.'
+        bloodPressureScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Criterion B sub-score (0 or 1): 1 when systolic < 90 or diastolic <= 60 mmHg.'
+        ageScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Criterion A65 sub-score (0 or 1): 1 when age >= 65 years.'
+        totalScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: 'Summed severity score: 0-5 for the CURB-65 variant, 0-4 for the CRB-65 variant.'
+        scoreVariant:
+          type: string
+          enum:
+          - curb-65
+          - crb-65
+          - ''
+          description: 'Which score variant produced the total: curb-65 (urea measured) or crb-65 (urea
+            not measured).'
+        riskBand:
+          type: string
+          enum:
+          - low
+          - intermediate
+          - high
+          - ''
+          description: 'Derived mortality-risk band: low, intermediate, or high.'
+        recommendedSetting:
+          type: string
+          description: Recommended site-of-care disposition for the band (e.g. consider home/outpatient,
+            short-stay/supervised, hospitalise).
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the grade.
     Curb65PneumoniaSeverityScoreGradeRule:
       type: object
       properties:
@@ -2065,6 +2614,251 @@ components:
       - description
       description: 'Audit trail of every grading rule that fired during CURB-65 computation: criterion,
         points contributed, category, and description.'
+    Curb65PneumoniaSeverityScoreGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a Curb65PneumoniaSeverityScoreGradeRule (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        curb65PneumoniaSeverityScoreGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-CONFUSION-01).
+        criterion:
+          type: string
+          enum:
+          - confusion
+          - urea
+          - respiratory-rate
+          - blood-pressure
+          - age
+          - band
+          description: 'Scored criterion the rule belongs to: confusion, urea, respiratory-rate, blood-pressure,
+            age, or band.'
+        points:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points (0 or 1) contributed by this rule for its criterion.
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. threshold-band, band-classification).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - curb65PneumoniaSeverityScoreGradeId
+      - ruleId
+      - criterion
+      - category
+      - description
+    Curb65PneumoniaSeverityScoreGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a Curb65PneumoniaSeverityScoreGradeRule (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        curb65PneumoniaSeverityScoreGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-CONFUSION-01).
+        criterion:
+          type: string
+          enum:
+          - confusion
+          - urea
+          - respiratory-rate
+          - blood-pressure
+          - age
+          - band
+          description: 'Scored criterion the rule belongs to: confusion, urea, respiratory-rate, blood-pressure,
+            age, or band.'
+        points:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Points (0 or 1) contributed by this rule for its criterion.
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. threshold-band, band-classification).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    Curb65PneumoniaSeverityScorePatch:
+      type: object
+      description: Partial merge-patch fields for a Curb65PneumoniaSeverityScore (omitted fields keep
+        their stored values; explicit null clears nullable fields).
+      properties:
+        patientId:
+          type: string
+          format: uuid
+          description: Foreign key to the patient being assessed (delete restricted).
+        clinicianId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the assessing clinician (optional; delete restricted).
+        clinicianName:
+          type: string
+          maxLength: 255
+          description: Name of the assessing clinician as recorded on the assessment.
+        clinicianRole:
+          type: string
+          enum:
+          - physician
+          - general-practitioner
+          - advanced-nurse-practitioner
+          - nurse
+          - paramedic
+          - pharmacist
+          - other
+          - ''
+          description: 'Role of the assessing clinician: physician, general-practitioner, advanced-nurse-practitioner,
+            nurse, paramedic, pharmacist, or other.'
+        assessedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Date and time the assessment was performed.
+        careSetting:
+          type: string
+          enum:
+          - primary-care
+          - emergency-department
+          - acute-medical-unit
+          - ward
+          - community
+          - other
+          - ''
+          description: 'Care setting: primary-care, emergency-department, acute-medical-unit, ward, community,
+            or other.'
+        patientIdentifier:
+          type: string
+          maxLength: 100
+          description: Local patient identifier as recorded on the assessment.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Patient sex recorded for the assessment: female, male, intersex, or unknown.'
+        ageYears:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Criterion A65 — patient age in years, derived from date of birth and confirmed
+            at assessment; scores 1 when >= 65.
+        confusionPresent:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Criterion C — whether new-onset confusion is present: yes, no, or unanswered.'
+        amtScore:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Supporting evidence for confusion — Abbreviated Mental Test score (0-10); not scored
+            directly.
+        ureaMeasured:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether serum urea was measured; when no, the four-criterion CRB-65 fallback is
+            computed instead of CURB-65.
+        ureaMmolL:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Criterion U — serum urea in millimoles per litre (mmol/L); scores 1 when > 7.
+        respiratoryRate:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Criterion R — respiratory rate in breaths per minute; scores 1 when >= 30.
+        systolicBp:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Criterion B — systolic blood pressure in mmHg; scores 1 when < 90 (or diastolic
+            <= 60).
+        diastolicBp:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Criterion B — diastolic blood pressure in mmHg; scores 1 when <= 60 (or systolic
+            < 90).
+        oxygenSaturation:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Advisory adjunct — peripheral oxygen saturation (SpO2) as a percentage; not scored,
+            raises the hypoxia flag when < 92.
+        temperatureC:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Advisory adjunct — body temperature in degrees Celsius; not scored.
+        significantComorbidity:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Advisory adjunct — whether a significant comorbidity is present: yes, no, or unanswered;
+            not scored.'
+        multilobarChanges:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: 'Advisory adjunct — whether multilobar changes are present on chest imaging: yes,
+            no, or unanswered; not scored.'
+        clinicianOverrideBand:
+          type: string
+          enum:
+          - low
+          - intermediate
+          - high
+          - ''
+          description: 'Optional clinician-set final risk band overriding the computed band: low, intermediate,
+            or high.'
+        overrideReason:
+          type: string
+          description: Documented reason for the clinician disposition override (mandatory when an override
+            band is set).
+        clinicalNote:
+          type: string
+          description: Free-text clinical note recorded with the assessment.
     Patient:
       type: object
       properties:
@@ -2164,6 +2958,173 @@ components:
       - sex
       - allergiesSummary
       description: Patient demographic information used by the CURB-65 pneumonia severity assessment.
+    PatientCreate:
+      type: object
+      description: Writable fields to create or replace a Patient (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name as recorded on the assessment.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth; age at assessment is derived from this and scored.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies as recorded at assessment.
+      required:
+      - name
+      - birthDate
+      - sex
+      - allergiesSummary
+    PatientPatch:
+      type: object
+      description: Partial merge-patch fields for a Patient (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          maxLength: 255
+          description: Full patient name as recorded on the assessment.
+        birthDate:
+          type: string
+          format: date
+          description: Date of birth; age at assessment is derived from this and scored.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - intersex
+          - unknown
+          - ''
+          description: 'Sex recorded for clinical purposes: female, male, intersex, or unknown.'
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Postal address as a single text block.
+        countryAsIso31661Alpha2:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Country as ISO 3166-1 alpha-2.
+        postcode:
+          type:
+          - string
+          - 'null'
+          description: Postal code.
+        unitedKingdomNhsNumber:
+          type:
+          - string
+          - 'null'
+          maxLength: 20
+          description: United Kingdom NHS number, unique per person.
+        hospitalMrn:
+          type:
+          - string
+          - 'null'
+          maxLength: 50
+          description: Local hospital medical record number (MRN).
+        heightAsCm:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Height in centimetres.
+        weightAsKg:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Weight in kilograms.
+        bodyMassIndex:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Body mass index (BMI), kg/m^2.
+        allergiesSummary:
+          type: string
+          description: Free-text summary of known allergies as recorded at assessment.
     Problem:
       type: object
       description: RFC 9457 problem details

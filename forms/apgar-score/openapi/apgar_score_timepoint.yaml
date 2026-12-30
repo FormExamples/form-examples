@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ApgarScoreTimepoint"
+              $ref: "#/components/schemas/ApgarScoreTimepointCreate"
       responses:
         "200":
           description: The newly created ApgarScoreTimepoint
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ApgarScoreTimepoint"
+              $ref: "#/components/schemas/ApgarScoreTimepointPatch"
       responses:
         "200":
           description: The updated ApgarScoreTimepoint
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/ApgarScoreTimepoint"
+              $ref: "#/components/schemas/ApgarScoreTimepointCreate"
       responses:
         "200":
           description: The updated ApgarScoreTimepoint
@@ -381,3 +381,139 @@ components:
         - respiration
         - band
       description: Repeated per-timepoint five-sign Apgar scores (1, 5, 10 minutes, and beyond); cascades from the parent apgar_score.
+    ApgarScoreTimepointCreate:
+      type: object
+      description: Writable fields to create or replace a ApgarScoreTimepoint (server-managed id, created_at, and updated_at omitted).
+      properties:
+        apgar_score_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent Apgar assessment.
+        timepoint_minutes:
+          type: [integer, 'null']
+          format: int32
+          description: Timepoint in minutes after birth at which this score was recorded (1, 5, 10, ...).
+        appearance:
+          type: string
+          enum:
+            - "0"
+            - "1"
+            - "2"
+            - ""
+          description: Sign A — appearance (skin colour), scored 0, 1, or 2.
+        pulse:
+          type: string
+          enum:
+            - "0"
+            - "1"
+            - "2"
+            - ""
+          description: Sign P — pulse (heart rate), scored 0, 1, or 2.
+        grimace:
+          type: string
+          enum:
+            - "0"
+            - "1"
+            - "2"
+            - ""
+          description: Sign G — grimace (reflex irritability), scored 0, 1, or 2.
+        activity:
+          type: string
+          enum:
+            - "0"
+            - "1"
+            - "2"
+            - ""
+          description: Sign A — activity (muscle tone), scored 0, 1, or 2.
+        respiration:
+          type: string
+          enum:
+            - "0"
+            - "1"
+            - "2"
+            - ""
+          description: Sign R — respiration, scored 0, 1, or 2.
+        total:
+          type: [integer, 'null']
+          format: int32
+          description: "Derived total for this timepoint: sum of the five signs (0-10)."
+        band:
+          type: string
+          enum:
+            - reassuring
+            - moderately-low
+            - low
+            - ""
+          description: "Derived band for this timepoint: reassuring (7-10), moderately-low (4-6), or low (0-3)."
+      required:
+        - apgar_score_id
+        - appearance
+        - pulse
+        - grimace
+        - activity
+        - respiration
+        - band
+    ApgarScoreTimepointPatch:
+      type: object
+      description: Partial merge-patch fields for a ApgarScoreTimepoint (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        apgar_score_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent Apgar assessment.
+        timepoint_minutes:
+          type: [integer, 'null']
+          format: int32
+          description: Timepoint in minutes after birth at which this score was recorded (1, 5, 10, ...).
+        appearance:
+          type: string
+          enum:
+            - "0"
+            - "1"
+            - "2"
+            - ""
+          description: Sign A — appearance (skin colour), scored 0, 1, or 2.
+        pulse:
+          type: string
+          enum:
+            - "0"
+            - "1"
+            - "2"
+            - ""
+          description: Sign P — pulse (heart rate), scored 0, 1, or 2.
+        grimace:
+          type: string
+          enum:
+            - "0"
+            - "1"
+            - "2"
+            - ""
+          description: Sign G — grimace (reflex irritability), scored 0, 1, or 2.
+        activity:
+          type: string
+          enum:
+            - "0"
+            - "1"
+            - "2"
+            - ""
+          description: Sign A — activity (muscle tone), scored 0, 1, or 2.
+        respiration:
+          type: string
+          enum:
+            - "0"
+            - "1"
+            - "2"
+            - ""
+          description: Sign R — respiration, scored 0, 1, or 2.
+        total:
+          type: [integer, 'null']
+          format: int32
+          description: "Derived total for this timepoint: sum of the five signs (0-10)."
+        band:
+          type: string
+          enum:
+            - reassuring
+            - moderately-low
+            - low
+            - ""
+          description: "Derived band for this timepoint: reassuring (7-10), moderately-low (4-6), or low (0-3)."

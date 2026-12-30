@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/BreastScreeningGrade"
+              $ref: "#/components/schemas/BreastScreeningGradeCreate"
       responses:
         "200":
           description: The newly created BreastScreeningGrade
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/BreastScreeningGrade"
+              $ref: "#/components/schemas/BreastScreeningGradePatch"
       responses:
         "200":
           description: The updated BreastScreeningGrade
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/BreastScreeningGrade"
+              $ref: "#/components/schemas/BreastScreeningGradeCreate"
       responses:
         "200":
           description: The updated BreastScreeningGrade
@@ -366,3 +366,110 @@ components:
         - status
         - graded_at
       description: "Computed result classification for a breast-screening record: eligibility status, outcome band (result class), the recommended screening outcome / next action, and completeness status."
+    BreastScreeningGradeCreate:
+      type: object
+      description: Writable fields to create or replace a BreastScreeningGrade (server-managed id, created_at, and updated_at omitted).
+      properties:
+        breast_screening_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent breast-screening record (unique, 1:1).
+        eligibility_status:
+          type: string
+          enum:
+            - eligible
+            - outside-age-range
+            - higher-risk-surveillance
+            - symptomatic-referral
+            - ""
+          description: "Derived eligibility status: eligible, outside-age-range, higher-risk-surveillance, or symptomatic-referral."
+        result_class:
+          type: string
+          enum:
+            - routine
+            - repeat
+            - assessment
+            - urgent
+            - referral
+            - incomplete
+            - ""
+          description: "Outcome band classifying the screening outcome: routine, repeat, assessment, urgent, referral, or incomplete."
+        management_action:
+          type: string
+          enum:
+            - routine-recall
+            - technical-repeat
+            - recall-to-assessment-clinic
+            - short-interval-follow-up
+            - urgent-breast-clinic
+            - symptomatic-pathway-referral
+            - ""
+          description: "Recommended screening outcome / next action: routine-recall, technical-repeat, recall-to-assessment-clinic, short-interval-follow-up, urgent-breast-clinic, or symptomatic-pathway-referral."
+        status:
+          type: string
+          enum:
+            - complete
+            - incomplete
+            - ""
+          description: "Completeness status: complete when eligibility, consent, views, image adequacy, the reading outcome, and (after a recall) the imaging classification are all present; otherwise incomplete."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.
+      required:
+        - breast_screening_id
+        - eligibility_status
+        - result_class
+        - management_action
+        - status
+        - graded_at
+    BreastScreeningGradePatch:
+      type: object
+      description: Partial merge-patch fields for a BreastScreeningGrade (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        breast_screening_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent breast-screening record (unique, 1:1).
+        eligibility_status:
+          type: string
+          enum:
+            - eligible
+            - outside-age-range
+            - higher-risk-surveillance
+            - symptomatic-referral
+            - ""
+          description: "Derived eligibility status: eligible, outside-age-range, higher-risk-surveillance, or symptomatic-referral."
+        result_class:
+          type: string
+          enum:
+            - routine
+            - repeat
+            - assessment
+            - urgent
+            - referral
+            - incomplete
+            - ""
+          description: "Outcome band classifying the screening outcome: routine, repeat, assessment, urgent, referral, or incomplete."
+        management_action:
+          type: string
+          enum:
+            - routine-recall
+            - technical-repeat
+            - recall-to-assessment-clinic
+            - short-interval-follow-up
+            - urgent-breast-clinic
+            - symptomatic-pathway-referral
+            - ""
+          description: "Recommended screening outcome / next action: routine-recall, technical-repeat, recall-to-assessment-clinic, short-interval-follow-up, urgent-breast-clinic, or symptomatic-pathway-referral."
+        status:
+          type: string
+          enum:
+            - complete
+            - incomplete
+            - ""
+          description: "Completeness status: complete when eligibility, consent, views, image adequacy, the reading outcome, and (after a recall) the imaging classification are all present; otherwise incomplete."
+        graded_at:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.

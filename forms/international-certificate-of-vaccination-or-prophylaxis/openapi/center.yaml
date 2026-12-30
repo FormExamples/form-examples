@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Center"
+              $ref: "#/components/schemas/CenterCreate"
       responses:
         "200":
           description: The newly created Center
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Center"
+              $ref: "#/components/schemas/CenterPatch"
       responses:
         "200":
           description: The updated Center
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Center"
+              $ref: "#/components/schemas/CenterCreate"
       responses:
         "200":
           description: The updated Center
@@ -364,3 +364,107 @@ components:
         - uniform_stamp_image_data_url
         - authorised_diseases
       description: WHO-designated vaccination centre that administers vaccinations and validates each certificate entry with its uniform stamp.
+    CenterCreate:
+      type: object
+      description: Writable fields to create or replace a Center (server-managed id, created_at, and updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Official name of the vaccination centre.
+        who_designation_reference:
+          type: string
+          maxLength: 50
+          description: WHO designation reference number, if listed in the WHO directory of yellow fever vaccinating centres.
+        national_authority_reference:
+          type: string
+          maxLength: 50
+          description: Reference issued by the national health authority designating this centre.
+        email:
+          type: [string, 'null']
+          description: Email address.
+        phone:
+          type: [string, 'null']
+          description: Phone number.
+        postal_address_as_full_text:
+          type: [string, 'null']
+          description: Postal address as full free-text.
+        country_as_iso_3166_1_alpha_2:
+          type: [string, 'null']
+          maxLength: 2
+          description: Country of the centre as ISO 3166-1 alpha-2.
+        country_as_iso_3166_1_alpha_3:
+          type: [string, 'null']
+          maxLength: 3
+          description: Country of the centre as ISO 3166-1 alpha-3 (WHO model uses three-letter form).
+        postcode:
+          type: [string, 'null']
+          description: Postal code for the centre address.
+        uniform_stamp_image_data_url:
+          type: string
+          description: Reference image of the uniform stamp captured as a data URL.
+        authorised_diseases:
+          type: string
+          description: Space-separated list of disease codes the centre is authorised to vaccinate against (default yellow-fever).
+        designation_valid_from:
+          type: [string, 'null']
+          format: date
+          description: Start date of the current WHO designation.
+        designation_valid_until:
+          type: [string, 'null']
+          format: date
+          description: End date of the current WHO designation.
+      required:
+        - name
+        - who_designation_reference
+        - national_authority_reference
+        - uniform_stamp_image_data_url
+        - authorised_diseases
+    CenterPatch:
+      type: object
+      description: Partial merge-patch fields for a Center (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Official name of the vaccination centre.
+        who_designation_reference:
+          type: string
+          maxLength: 50
+          description: WHO designation reference number, if listed in the WHO directory of yellow fever vaccinating centres.
+        national_authority_reference:
+          type: string
+          maxLength: 50
+          description: Reference issued by the national health authority designating this centre.
+        email:
+          type: [string, 'null']
+          description: Email address.
+        phone:
+          type: [string, 'null']
+          description: Phone number.
+        postal_address_as_full_text:
+          type: [string, 'null']
+          description: Postal address as full free-text.
+        country_as_iso_3166_1_alpha_2:
+          type: [string, 'null']
+          maxLength: 2
+          description: Country of the centre as ISO 3166-1 alpha-2.
+        country_as_iso_3166_1_alpha_3:
+          type: [string, 'null']
+          maxLength: 3
+          description: Country of the centre as ISO 3166-1 alpha-3 (WHO model uses three-letter form).
+        postcode:
+          type: [string, 'null']
+          description: Postal code for the centre address.
+        uniform_stamp_image_data_url:
+          type: string
+          description: Reference image of the uniform stamp captured as a data URL.
+        authorised_diseases:
+          type: string
+          description: Space-separated list of disease codes the centre is authorised to vaccinate against (default yellow-fever).
+        designation_valid_from:
+          type: [string, 'null']
+          format: date
+          description: Start date of the current WHO designation.
+        designation_valid_until:
+          type: [string, 'null']
+          format: date
+          description: End date of the current WHO designation.

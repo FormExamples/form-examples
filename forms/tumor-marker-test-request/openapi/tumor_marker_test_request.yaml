@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/TumorMarkerTestRequest"
+              $ref: "#/components/schemas/TumorMarkerTestRequestCreate"
       responses:
         "200":
           description: The newly created TumorMarkerTestRequest
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/TumorMarkerTestRequest"
+              $ref: "#/components/schemas/TumorMarkerTestRequestPatch"
       responses:
         "200":
           description: The updated TumorMarkerTestRequest
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/TumorMarkerTestRequest"
+              $ref: "#/components/schemas/TumorMarkerTestRequestCreate"
       responses:
         "200":
           description: The updated TumorMarkerTestRequest
@@ -461,3 +461,282 @@ components:
         - requester_contact
         - notes
       description: Serum tumour-marker blood-test request (referral). Captures the requested tumour markers (booleans), the clinical indication and details, any known cancer site / prior marker value, and triage urgency.
+    TumorMarkerTestRequestCreate:
+      type: object
+      description: Writable fields to create or replace a TumorMarkerTestRequest (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - vetted
+            - collected
+            - rejected
+            - ""
+          description: "Request lifecycle status: draft, submitted, vetted, collected, rejected."
+        site_name:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+            - outpatient
+            - inpatient
+            - community
+            - emergency
+            - ""
+          description: "Care setting: outpatient, inpatient, community, emergency."
+        referral_date:
+          type: [string, 'null']
+          format: date
+          description: Date the request was made.
+        requested_by_date:
+          type: [string, 'null']
+          format: date
+          description: Date by which the test is requested to be performed.
+        psa:
+          type: boolean
+          description: Whether prostate-specific antigen (PSA) is requested.
+        ca125:
+          type: boolean
+          description: Whether CA125 (suspected ovarian cancer; NICE CG122 / NG12) is requested.
+        ca19_9:
+          type: boolean
+          description: Whether CA19-9 (pancreatic / hepatobiliary cancer) is requested.
+        carcinoembryonic_antigen_cea:
+          type: boolean
+          description: Whether carcinoembryonic antigen (CEA; colorectal cancer monitoring) is requested.
+        alpha_fetoprotein_afp:
+          type: boolean
+          description: Whether alpha-fetoprotein (AFP; hepatocellular carcinoma, germ-cell tumours) is requested.
+        beta_hcg:
+          type: boolean
+          description: Whether beta human chorionic gonadotrophin (beta-hCG; germ-cell / trophoblastic tumours) is requested.
+        ca15_3:
+          type: boolean
+          description: Whether CA15-3 (breast cancer monitoring) is requested.
+        lactate_dehydrogenase_ldh:
+          type: boolean
+          description: Whether lactate dehydrogenase (LDH; germ-cell tumours, lymphoma prognosis) is requested.
+        calcitonin:
+          type: boolean
+          description: Whether calcitonin (medullary thyroid carcinoma) is requested.
+        chromogranin_a:
+          type: boolean
+          description: Whether chromogranin A (neuroendocrine tumours) is requested.
+        primary_indication:
+          type: string
+          enum:
+            - suspected-malignancy
+            - cancer-monitoring
+            - treatment-response
+            - recurrence-surveillance
+            - screening-high-risk
+            - characterise-mass
+            - other
+            - ""
+          description: Primary clinical indication, used for appropriateness scoring.
+        clinical_details:
+          type: string
+          maxLength: 1000
+          description: Clinical details / history supporting the request (highest-value completeness field).
+        known_cancer_site:
+          type: string
+          maxLength: 255
+          description: Known or suspected primary cancer site, if any.
+        on_treatment:
+          type: boolean
+          description: Whether the patient is currently on cancer treatment (affects marker interpretation).
+        screen_complete:
+          type: boolean
+          description: Every question behind the interpretation band was asked; unticked ones do not apply.
+        previous_marker_value:
+          type: [number, 'null']
+          format: double
+          description: Most recent previous marker value, for trend / response interpretation.
+        previous_marker_date:
+          type: [string, 'null']
+          format: date
+          description: Date of the most recent previous marker value.
+        urgency:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - two-week-wait
+            - ""
+          description: "Requested triage urgency: routine, urgent, two-week-wait."
+        supervising_consultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requester_contact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.
+      required:
+        - patient_id
+        - clinician_id
+        - status
+        - site_name
+        - setting
+        - psa
+        - ca125
+        - ca19_9
+        - carcinoembryonic_antigen_cea
+        - alpha_fetoprotein_afp
+        - beta_hcg
+        - ca15_3
+        - lactate_dehydrogenase_ldh
+        - calcitonin
+        - chromogranin_a
+        - primary_indication
+        - clinical_details
+        - known_cancer_site
+        - on_treatment
+        - screen_complete
+        - urgency
+        - supervising_consultant
+        - requester_contact
+        - notes
+    TumorMarkerTestRequestPatch:
+      type: object
+      description: Partial merge-patch fields for a TumorMarkerTestRequest (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient.
+        clinician_id:
+          type: string
+          format: uuid
+          description: Foreign key to the requesting clinician (referrer).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - vetted
+            - collected
+            - rejected
+            - ""
+          description: "Request lifecycle status: draft, submitted, vetted, collected, rejected."
+        site_name:
+          type: string
+          maxLength: 255
+          description: Name of the requesting site or clinic.
+        setting:
+          type: string
+          enum:
+            - outpatient
+            - inpatient
+            - community
+            - emergency
+            - ""
+          description: "Care setting: outpatient, inpatient, community, emergency."
+        referral_date:
+          type: [string, 'null']
+          format: date
+          description: Date the request was made.
+        requested_by_date:
+          type: [string, 'null']
+          format: date
+          description: Date by which the test is requested to be performed.
+        psa:
+          type: boolean
+          description: Whether prostate-specific antigen (PSA) is requested.
+        ca125:
+          type: boolean
+          description: Whether CA125 (suspected ovarian cancer; NICE CG122 / NG12) is requested.
+        ca19_9:
+          type: boolean
+          description: Whether CA19-9 (pancreatic / hepatobiliary cancer) is requested.
+        carcinoembryonic_antigen_cea:
+          type: boolean
+          description: Whether carcinoembryonic antigen (CEA; colorectal cancer monitoring) is requested.
+        alpha_fetoprotein_afp:
+          type: boolean
+          description: Whether alpha-fetoprotein (AFP; hepatocellular carcinoma, germ-cell tumours) is requested.
+        beta_hcg:
+          type: boolean
+          description: Whether beta human chorionic gonadotrophin (beta-hCG; germ-cell / trophoblastic tumours) is requested.
+        ca15_3:
+          type: boolean
+          description: Whether CA15-3 (breast cancer monitoring) is requested.
+        lactate_dehydrogenase_ldh:
+          type: boolean
+          description: Whether lactate dehydrogenase (LDH; germ-cell tumours, lymphoma prognosis) is requested.
+        calcitonin:
+          type: boolean
+          description: Whether calcitonin (medullary thyroid carcinoma) is requested.
+        chromogranin_a:
+          type: boolean
+          description: Whether chromogranin A (neuroendocrine tumours) is requested.
+        primary_indication:
+          type: string
+          enum:
+            - suspected-malignancy
+            - cancer-monitoring
+            - treatment-response
+            - recurrence-surveillance
+            - screening-high-risk
+            - characterise-mass
+            - other
+            - ""
+          description: Primary clinical indication, used for appropriateness scoring.
+        clinical_details:
+          type: string
+          maxLength: 1000
+          description: Clinical details / history supporting the request (highest-value completeness field).
+        known_cancer_site:
+          type: string
+          maxLength: 255
+          description: Known or suspected primary cancer site, if any.
+        on_treatment:
+          type: boolean
+          description: Whether the patient is currently on cancer treatment (affects marker interpretation).
+        screen_complete:
+          type: boolean
+          description: Every question behind the interpretation band was asked; unticked ones do not apply.
+        previous_marker_value:
+          type: [number, 'null']
+          format: double
+          description: Most recent previous marker value, for trend / response interpretation.
+        previous_marker_date:
+          type: [string, 'null']
+          format: date
+          description: Date of the most recent previous marker value.
+        urgency:
+          type: string
+          enum:
+            - routine
+            - urgent
+            - two-week-wait
+            - ""
+          description: "Requested triage urgency: routine, urgent, two-week-wait."
+        supervising_consultant:
+          type: string
+          maxLength: 255
+          description: Name of the supervising / responsible consultant.
+        requester_contact:
+          type: string
+          maxLength: 255
+          description: Contact details (bleep / phone) for the requester.
+        notes:
+          type: string
+          maxLength: 1000
+          description: Free-text additional notes.

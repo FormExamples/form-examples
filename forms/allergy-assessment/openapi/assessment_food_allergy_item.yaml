@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentFoodAllergyItem"
+              $ref: "#/components/schemas/AssessmentFoodAllergyItemCreate"
       responses:
         "200":
           description: The newly created AssessmentFoodAllergyItem
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentFoodAllergyItem"
+              $ref: "#/components/schemas/AssessmentFoodAllergyItemPatch"
       responses:
         "200":
           description: The updated AssessmentFoodAllergyItem
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/AssessmentFoodAllergyItem"
+              $ref: "#/components/schemas/AssessmentFoodAllergyItemCreate"
       responses:
         "200":
           description: The updated AssessmentFoodAllergyItem
@@ -353,3 +353,83 @@ components:
         - alternatives_tolerated
         - sort_order
       description: Individual food allergy entry with allergen, reaction type, and severity.
+    AssessmentFoodAllergyItemCreate:
+      type: object
+      description: Writable fields to create or replace a AssessmentFoodAllergyItem (server-managed id, created_at, and updated_at omitted).
+      properties:
+        food_allergies_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment_food_allergies table.
+        allergen:
+          type: string
+          maxLength: 255
+          description: Allergen.
+        reaction_type:
+          type: string
+          maxLength: 255
+          description: Reaction type.
+        severity:
+          type: string
+          enum:
+            - mild
+            - moderate
+            - severe
+            - anaphylaxis
+            - ""
+          description: "Severity. One of: mild, moderate, severe, anaphylaxis."
+        timing:
+          type: string
+          maxLength: 255
+          description: Timing.
+        alternatives_tolerated:
+          type: string
+          description: Alternatives tolerated.
+        sort_order:
+          type: integer
+          format: int32
+          description: Sort order.
+      required:
+        - food_allergies_id
+        - allergen
+        - reaction_type
+        - severity
+        - timing
+        - alternatives_tolerated
+        - sort_order
+    AssessmentFoodAllergyItemPatch:
+      type: object
+      description: Partial merge-patch fields for a AssessmentFoodAllergyItem (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        food_allergies_id:
+          type: string
+          format: uuid
+          description: Foreign key to the assessment_food_allergies table.
+        allergen:
+          type: string
+          maxLength: 255
+          description: Allergen.
+        reaction_type:
+          type: string
+          maxLength: 255
+          description: Reaction type.
+        severity:
+          type: string
+          enum:
+            - mild
+            - moderate
+            - severe
+            - anaphylaxis
+            - ""
+          description: "Severity. One of: mild, moderate, severe, anaphylaxis."
+        timing:
+          type: string
+          maxLength: 255
+          description: Timing.
+        alternatives_tolerated:
+          type: string
+          description: Alternatives tolerated.
+        sort_order:
+          type: integer
+          format: int32
+          description: Sort order.

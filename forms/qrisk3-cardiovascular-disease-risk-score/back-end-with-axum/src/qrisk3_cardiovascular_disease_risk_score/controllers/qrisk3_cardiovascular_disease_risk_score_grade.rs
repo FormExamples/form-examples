@@ -82,6 +82,40 @@ pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> R
     format::json(item)
 }
 
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub ten_year_risk_percent: PatchNullable<f64>,
+    #[serde(default)]
+    pub risk_band: PatchValue<String>,
+    #[serde(default)]
+    pub heart_age: PatchNullable<f64>,
+    #[serde(default)]
+    pub linear_predictor: PatchNullable<f64>,
+    #[serde(default)]
+    pub graded_at: PatchValue<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub qrisk3_cardiovascular_disease_risk_score_id: PatchValue<Uuid>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            ten_year_risk_percent: self
+                .ten_year_risk_percent
+                .apply(current.ten_year_risk_percent),
+            risk_band: self.risk_band.apply(current.risk_band),
+            heart_age: self.heart_age.apply(current.heart_age),
+            linear_predictor: self.linear_predictor.apply(current.linear_predictor),
+            graded_at: self.graded_at.apply(current.graded_at),
+            qrisk3_cardiovascular_disease_risk_score_id: self
+                .qrisk3_cardiovascular_disease_risk_score_id
+                .apply(current.qrisk3_cardiovascular_disease_risk_score_id),
+        }
+    }
+}
+
 #[debug_handler]
 pub async fn update(
     Path(id): Path<Uuid>,
@@ -90,6 +124,19 @@ pub async fn update(
 ) -> Result<Response> {
     params.validate().map_err(|e| unprocessable(&e))?;
     let item = params.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
     format::json(item)
 }
 
@@ -113,5 +160,5 @@ pub fn routes() -> Routes {
         .add("{id}", get(get_one))
         .add("{id}", delete(remove))
         .add("{id}", put(update))
-        .add("{id}", patch(update))
+        .add("{id}", patch(merge_patch))
 }

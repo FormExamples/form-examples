@@ -81,7 +81,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Applicant'
+              $ref: '#/components/schemas/ApplicantCreate'
       responses:
         '200':
           description: The newly created Applicant
@@ -165,7 +165,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Applicant'
+              $ref: '#/components/schemas/ApplicantPatch'
       responses:
         '200':
           description: The updated Applicant
@@ -212,7 +212,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Applicant'
+              $ref: '#/components/schemas/ApplicantCreate'
       responses:
         '200':
           description: The updated Applicant
@@ -352,7 +352,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Registrant'
+              $ref: '#/components/schemas/RegistrantCreate'
       responses:
         '200':
           description: The newly created Registrant
@@ -436,7 +436,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Registrant'
+              $ref: '#/components/schemas/RegistrantPatch'
       responses:
         '200':
           description: The updated Registrant
@@ -483,7 +483,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Registrant'
+              $ref: '#/components/schemas/RegistrantCreate'
       responses:
         '200':
           description: The updated Registrant
@@ -610,7 +610,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedStatesBirthCertificateApplicationGradeFlag'
+              $ref: '#/components/schemas/UnitedStatesBirthCertificateApplicationGradeFlagCreate'
       responses:
         '200':
           description: The newly created UnitedStatesBirthCertificateApplicationGradeFlag
@@ -694,7 +694,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedStatesBirthCertificateApplicationGradeFlag'
+              $ref: '#/components/schemas/UnitedStatesBirthCertificateApplicationGradeFlagPatch'
       responses:
         '200':
           description: The updated UnitedStatesBirthCertificateApplicationGradeFlag
@@ -741,7 +741,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedStatesBirthCertificateApplicationGradeFlag'
+              $ref: '#/components/schemas/UnitedStatesBirthCertificateApplicationGradeFlagCreate'
       responses:
         '200':
           description: The updated UnitedStatesBirthCertificateApplicationGradeFlag
@@ -868,7 +868,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedStatesBirthCertificateApplicationGradeRule'
+              $ref: '#/components/schemas/UnitedStatesBirthCertificateApplicationGradeRuleCreate'
       responses:
         '200':
           description: The newly created UnitedStatesBirthCertificateApplicationGradeRule
@@ -952,7 +952,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedStatesBirthCertificateApplicationGradeRule'
+              $ref: '#/components/schemas/UnitedStatesBirthCertificateApplicationGradeRulePatch'
       responses:
         '200':
           description: The updated UnitedStatesBirthCertificateApplicationGradeRule
@@ -999,7 +999,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedStatesBirthCertificateApplicationGradeRule'
+              $ref: '#/components/schemas/UnitedStatesBirthCertificateApplicationGradeRuleCreate'
       responses:
         '200':
           description: The updated UnitedStatesBirthCertificateApplicationGradeRule
@@ -1126,7 +1126,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedStatesBirthCertificateApplicationGrade'
+              $ref: '#/components/schemas/UnitedStatesBirthCertificateApplicationGradeCreate'
       responses:
         '200':
           description: The newly created UnitedStatesBirthCertificateApplicationGrade
@@ -1210,7 +1210,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedStatesBirthCertificateApplicationGrade'
+              $ref: '#/components/schemas/UnitedStatesBirthCertificateApplicationGradePatch'
       responses:
         '200':
           description: The updated UnitedStatesBirthCertificateApplicationGrade
@@ -1257,7 +1257,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedStatesBirthCertificateApplicationGrade'
+              $ref: '#/components/schemas/UnitedStatesBirthCertificateApplicationGradeCreate'
       responses:
         '200':
           description: The updated UnitedStatesBirthCertificateApplicationGrade
@@ -1384,7 +1384,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedStatesBirthCertificateApplication'
+              $ref: '#/components/schemas/UnitedStatesBirthCertificateApplicationCreate'
       responses:
         '200':
           description: The newly created UnitedStatesBirthCertificateApplication
@@ -1468,7 +1468,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedStatesBirthCertificateApplication'
+              $ref: '#/components/schemas/UnitedStatesBirthCertificateApplicationPatch'
       responses:
         '200':
           description: The updated UnitedStatesBirthCertificateApplication
@@ -1515,7 +1515,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/UnitedStatesBirthCertificateApplication'
+              $ref: '#/components/schemas/UnitedStatesBirthCertificateApplicationCreate'
       responses:
         '200':
           description: The updated UnitedStatesBirthCertificateApplication
@@ -1623,6 +1623,66 @@ components:
       - updatedAt
       - name
       description: The person completing and signing a birth certificate copy request (the requester).
+    ApplicantCreate:
+      type: object
+      description: Writable fields to create or replace a Applicant (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Full legal name of the requester.
+        birthDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of birth of the requester, used to test minimum-age rules for self-requests.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address of the requester.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number of the requester.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Mailing address for delivery, as a single text block.
+      required:
+      - name
+    ApplicantPatch:
+      type: object
+      description: Partial merge-patch fields for a Applicant (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Full legal name of the requester.
+        birthDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of birth of the requester, used to test minimum-age rules for self-requests.
+        email:
+          type:
+          - string
+          - 'null'
+          description: Email address of the requester.
+        phone:
+          type:
+          - string
+          - 'null'
+          description: Phone number of the requester.
+        postalAddressAsFullText:
+          type:
+          - string
+          - 'null'
+          description: Mailing address for delivery, as a single text block.
     Problem:
       type: object
       description: RFC 9457 problem details
@@ -1736,6 +1796,136 @@ components:
       - isAdopted
       description: The person named on the birth certificate being requested, with the Standard Certificate
         of Live Birth data needed to locate the record.
+    RegistrantCreate:
+      type: object
+      description: Writable fields to create or replace a Registrant (server-managed id, created_at, and
+        updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Full name of the registrant as it appears on the birth certificate.
+        birthDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of birth of the registrant.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - other
+          - unknown
+          - ''
+          description: 'Sex recorded on the certificate: female, male, other, or unknown.'
+        placeOfBirth:
+          type: string
+          description: City or town of birth.
+        countyOfBirth:
+          type: string
+          description: County of birth.
+        birthState:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Two-letter postal code of the state or territory where the birth occurred; the
+            issuing vital records office.
+        birthFacility:
+          type: string
+          description: Hospital or facility of birth, or street address for a home birth.
+        motherNameBeforeFirstMarriage:
+          type: string
+          description: Mother full name before first marriage, as on the certificate.
+        fatherName:
+          type: string
+          description: Father or second parent full name as on the certificate, if recorded.
+        isDeceased:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the registrant is deceased (yes/no).
+        isAdopted:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the registrant was adopted, so an amended record may exist and the original
+            may be sealed (yes/no).
+      required:
+      - name
+      - sex
+      - placeOfBirth
+      - countyOfBirth
+      - birthFacility
+      - motherNameBeforeFirstMarriage
+      - fatherName
+      - isDeceased
+      - isAdopted
+    RegistrantPatch:
+      type: object
+      description: Partial merge-patch fields for a Registrant (omitted fields keep their stored values;
+        explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Full name of the registrant as it appears on the birth certificate.
+        birthDate:
+          type:
+          - string
+          - 'null'
+          format: date
+          description: Date of birth of the registrant.
+        sex:
+          type: string
+          enum:
+          - female
+          - male
+          - other
+          - unknown
+          - ''
+          description: 'Sex recorded on the certificate: female, male, other, or unknown.'
+        placeOfBirth:
+          type: string
+          description: City or town of birth.
+        countyOfBirth:
+          type: string
+          description: County of birth.
+        birthState:
+          type:
+          - string
+          - 'null'
+          maxLength: 2
+          description: Two-letter postal code of the state or territory where the birth occurred; the
+            issuing vital records office.
+        birthFacility:
+          type: string
+          description: Hospital or facility of birth, or street address for a home birth.
+        motherNameBeforeFirstMarriage:
+          type: string
+          description: Mother full name before first marriage, as on the certificate.
+        fatherName:
+          type: string
+          description: Father or second parent full name as on the certificate, if recorded.
+        isDeceased:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the registrant is deceased (yes/no).
+        isAdopted:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the registrant was adopted, so an amended record may exist and the original
+            may be sealed (yes/no).
     UnitedStatesBirthCertificateApplication:
       type: object
       properties:
@@ -1901,6 +2091,157 @@ components:
       - applicationNote
       description: A request for a certified copy of a US birth certificate from a state or territory
         vital records office, with eligibility, identification, fee, apostille, and declaration data.
+    UnitedStatesBirthCertificateApplicationCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedStatesBirthCertificateApplication (server-managed
+        id, created_at, and updated_at omitted).
+      properties:
+        applicantId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the requester.
+        registrantId:
+          type: string
+          format: uuid
+          description: Foreign key to the person named on the certificate.
+        requesterRelationship:
+          type: string
+          enum:
+          - self
+          - parent
+          - legal-guardian
+          - legal-representative
+          - spouse
+          - child
+          - sibling
+          - grandparent
+          - grandchild
+          - government-agency
+          - other
+          - ''
+          description: Relationship of the requester to the registrant, which decides eligibility in restricted-access
+            states.
+        purpose:
+          type: string
+          enum:
+          - passport
+          - real-id
+          - school
+          - employment
+          - benefits
+          - genealogy
+          - foreign-use
+          - other
+          - ''
+          description: Intended use of the certificate (passport, REAL ID, school, employment, benefits,
+            genealogy, foreign use, other).
+        needsApostille:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the certificate will be used abroad and needs an apostille (yes/no).
+        apostilleCountry:
+          type: string
+          description: Destination country for an apostille or legalization.
+        certificateType:
+          type: string
+          enum:
+          - certified-long-form
+          - certified-short-form
+          - informational
+          - ''
+          description: 'Kind of copy requested: certified long form (full image), certified short form
+            (abstract), or informational (not valid for identity).'
+        copies:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of copies requested (1 to 20).
+        deliveryMethod:
+          type: string
+          enum:
+          - online
+          - mail
+          - in-person
+          - ''
+          description: 'How the application is submitted: online, mail, or in person.'
+        feeEnclosedUsd:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Total fee in US dollars included with the request.
+        idType:
+          type: string
+          enum:
+          - state-driver-license
+          - state-id-card
+          - us-passport
+          - military-id
+          - other-photo-id
+          - none
+          - ''
+          description: Type of identification presented by the requester.
+        idUnexpired:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the identification is current and unexpired (yes/no).
+        proofOfRelationship:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether documents proving the relationship to the registrant are included (yes/no).
+        authorityDocument:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a court order, guardianship letters, or legal-representation authority
+            is included (yes/no).
+        notarizedSwornStatement:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a notarized sworn statement of identity is included, required by some states
+            for mail requests (yes/no).
+        declarationSigned:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the applicant has signed the declaration under penalty of perjury (yes/no).
+        applicationNote:
+          type: string
+          description: Free-text note from the applicant.
+      required:
+      - registrantId
+      - requesterRelationship
+      - purpose
+      - needsApostille
+      - apostilleCountry
+      - certificateType
+      - deliveryMethod
+      - idType
+      - idUnexpired
+      - proofOfRelationship
+      - authorityDocument
+      - notarizedSwornStatement
+      - declarationSigned
+      - applicationNote
     UnitedStatesBirthCertificateApplicationGrade:
       type: object
       properties:
@@ -1956,6 +2297,47 @@ components:
       - gradedAt
       description: 'Computed classification for a birth certificate application: ready-to-submit, incomplete,
         or ineligible-requester, with the applicable state and expected fee.'
+    UnitedStatesBirthCertificateApplicationGradeCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedStatesBirthCertificateApplicationGrade
+        (server-managed id, created_at, and updated_at omitted).
+      properties:
+        unitedStatesBirthCertificateApplicationId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent application (unique, 1:1).
+        applicationClass:
+          type: string
+          enum:
+          - ready-to-submit
+          - incomplete
+          - ineligible-requester
+          - ''
+          description: 'Classification: ready-to-submit, incomplete, or ineligible-requester (ineligible-requester
+            takes precedence).'
+        stateRuleApplied:
+          type: string
+          enum:
+          - state
+          - default
+          - ''
+          description: Whether a verified state rule row or the uniform default rule was applied.
+        expectedFeeUsd:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Expected total fee in US dollars under the applied rule; null when the state fee
+            is unknown.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.
+      required:
+      - unitedStatesBirthCertificateApplicationId
+      - applicationClass
+      - stateRuleApplied
+      - gradedAt
     UnitedStatesBirthCertificateApplicationGradeFlag:
       type: object
       properties:
@@ -2026,6 +2408,147 @@ components:
       - suggestedAction
       description: Flagged issues that fire independently of the classification, with priority and a suggested
         action for the applicant.
+    UnitedStatesBirthCertificateApplicationGradeFlagCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedStatesBirthCertificateApplicationGradeFlag
+        (server-managed id, created_at, and updated_at omitted).
+      properties:
+        unitedStatesBirthCertificateApplicationGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-BIRTH-INELIGIBLE-001).
+        category:
+          type: string
+          enum:
+          - ineligible-requester
+          - requester-underage
+          - missing-id
+          - missing-proof
+          - missing-authority
+          - missing-notarization
+          - missing-registrant-data
+          - certificate-type-unacceptable
+          - fee-shortfall
+          - adopted-registrant
+          - apostille
+          - deceased-registrant
+          - state-rule-unverified
+          - missing-declaration
+          - other
+          - ''
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested action for the applicant (e.g. add a notarized sworn statement).
+      required:
+      - unitedStatesBirthCertificateApplicationGradeId
+      - flagId
+      - category
+      - priority
+      - description
+      - suggestedAction
+    UnitedStatesBirthCertificateApplicationGradeFlagPatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedStatesBirthCertificateApplicationGradeFlag (omitted
+        fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        unitedStatesBirthCertificateApplicationGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        flagId:
+          type: string
+          maxLength: 50
+          description: Stable flag identifier (e.g. F-BIRTH-INELIGIBLE-001).
+        category:
+          type: string
+          enum:
+          - ineligible-requester
+          - requester-underage
+          - missing-id
+          - missing-proof
+          - missing-authority
+          - missing-notarization
+          - missing-registrant-data
+          - certificate-type-unacceptable
+          - fee-shortfall
+          - adopted-registrant
+          - apostille
+          - deceased-registrant
+          - state-rule-unverified
+          - missing-declaration
+          - other
+          - ''
+          description: Flag category.
+        priority:
+          type: string
+          enum:
+          - low
+          - medium
+          - high
+          - ''
+          description: 'Priority: low, medium, high.'
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of what fired the flag.
+        suggestedAction:
+          type: string
+          maxLength: 500
+          description: Suggested action for the applicant (e.g. add a notarized sworn statement).
+    UnitedStatesBirthCertificateApplicationGradePatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedStatesBirthCertificateApplicationGrade (omitted
+        fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        unitedStatesBirthCertificateApplicationId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent application (unique, 1:1).
+        applicationClass:
+          type: string
+          enum:
+          - ready-to-submit
+          - incomplete
+          - ineligible-requester
+          - ''
+          description: 'Classification: ready-to-submit, incomplete, or ineligible-requester (ineligible-requester
+            takes precedence).'
+        stateRuleApplied:
+          type: string
+          enum:
+          - state
+          - default
+          - ''
+          description: Whether a verified state rule row or the uniform default rule was applied.
+        expectedFeeUsd:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Expected total fee in US dollars under the applied rule; null when the state fee
+            is unknown.
+        gradedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the engine last computed the classification.
     UnitedStatesBirthCertificateApplicationGradeRule:
       type: object
       properties:
@@ -2079,3 +2602,211 @@ components:
       - description
       description: 'Audit trail of every eligibility or completeness rule that fired during classification:
         dimension, category, and description.'
+    UnitedStatesBirthCertificateApplicationGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a UnitedStatesBirthCertificateApplicationGradeRule
+        (server-managed id, created_at, and updated_at omitted).
+      properties:
+        unitedStatesBirthCertificateApplicationGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-INELIGIBLE-REQUESTER-01).
+        dimension:
+          type: string
+          enum:
+          - eligibility
+          - identity
+          - registrant
+          - order
+          - apostille
+          - declaration
+          - classification
+          - ''
+          description: Application dimension the rule concerns.
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. ineligible-requester, missing-id).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+      - unitedStatesBirthCertificateApplicationGradeId
+      - ruleId
+      - dimension
+      - category
+      - description
+    UnitedStatesBirthCertificateApplicationGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedStatesBirthCertificateApplicationGradeRule (omitted
+        fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        unitedStatesBirthCertificateApplicationGradeId:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        ruleId:
+          type: string
+          maxLength: 40
+          description: Stable rule identifier (e.g. R-INELIGIBLE-REQUESTER-01).
+        dimension:
+          type: string
+          enum:
+          - eligibility
+          - identity
+          - registrant
+          - order
+          - apostille
+          - declaration
+          - classification
+          - ''
+          description: Application dimension the rule concerns.
+        category:
+          type: string
+          maxLength: 50
+          description: Subject category (e.g. ineligible-requester, missing-id).
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+    UnitedStatesBirthCertificateApplicationPatch:
+      type: object
+      description: Partial merge-patch fields for a UnitedStatesBirthCertificateApplication (omitted fields
+        keep their stored values; explicit null clears nullable fields).
+      properties:
+        applicantId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Foreign key to the requester.
+        registrantId:
+          type: string
+          format: uuid
+          description: Foreign key to the person named on the certificate.
+        requesterRelationship:
+          type: string
+          enum:
+          - self
+          - parent
+          - legal-guardian
+          - legal-representative
+          - spouse
+          - child
+          - sibling
+          - grandparent
+          - grandchild
+          - government-agency
+          - other
+          - ''
+          description: Relationship of the requester to the registrant, which decides eligibility in restricted-access
+            states.
+        purpose:
+          type: string
+          enum:
+          - passport
+          - real-id
+          - school
+          - employment
+          - benefits
+          - genealogy
+          - foreign-use
+          - other
+          - ''
+          description: Intended use of the certificate (passport, REAL ID, school, employment, benefits,
+            genealogy, foreign use, other).
+        needsApostille:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the certificate will be used abroad and needs an apostille (yes/no).
+        apostilleCountry:
+          type: string
+          description: Destination country for an apostille or legalization.
+        certificateType:
+          type: string
+          enum:
+          - certified-long-form
+          - certified-short-form
+          - informational
+          - ''
+          description: 'Kind of copy requested: certified long form (full image), certified short form
+            (abstract), or informational (not valid for identity).'
+        copies:
+          type:
+          - integer
+          - 'null'
+          format: int32
+          description: Number of copies requested (1 to 20).
+        deliveryMethod:
+          type: string
+          enum:
+          - online
+          - mail
+          - in-person
+          - ''
+          description: 'How the application is submitted: online, mail, or in person.'
+        feeEnclosedUsd:
+          type:
+          - number
+          - 'null'
+          format: double
+          description: Total fee in US dollars included with the request.
+        idType:
+          type: string
+          enum:
+          - state-driver-license
+          - state-id-card
+          - us-passport
+          - military-id
+          - other-photo-id
+          - none
+          - ''
+          description: Type of identification presented by the requester.
+        idUnexpired:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the identification is current and unexpired (yes/no).
+        proofOfRelationship:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether documents proving the relationship to the registrant are included (yes/no).
+        authorityDocument:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a court order, guardianship letters, or legal-representation authority
+            is included (yes/no).
+        notarizedSwornStatement:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether a notarized sworn statement of identity is included, required by some states
+            for mail requests (yes/no).
+        declarationSigned:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Whether the applicant has signed the declaration under penalty of perjury (yes/no).
+        applicationNote:
+          type: string
+          description: Free-text note from the applicant.

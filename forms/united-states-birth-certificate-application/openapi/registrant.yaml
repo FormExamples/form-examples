@@ -75,7 +75,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Registrant"
+              $ref: "#/components/schemas/RegistrantCreate"
       responses:
         "200":
           description: The newly created Registrant
@@ -157,7 +157,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Registrant"
+              $ref: "#/components/schemas/RegistrantPatch"
       responses:
         "200":
           description: The updated Registrant
@@ -203,7 +203,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/Registrant"
+              $ref: "#/components/schemas/RegistrantCreate"
       responses:
         "200":
           description: The updated Registrant
@@ -372,3 +372,119 @@ components:
         - is_deceased
         - is_adopted
       description: The person named on the birth certificate being requested, with the Standard Certificate of Live Birth data needed to locate the record.
+    RegistrantCreate:
+      type: object
+      description: Writable fields to create or replace a Registrant (server-managed id, created_at, and updated_at omitted).
+      properties:
+        name:
+          type: string
+          description: Full name of the registrant as it appears on the birth certificate.
+        birth_date:
+          type: [string, 'null']
+          format: date
+          description: Date of birth of the registrant.
+        sex:
+          type: string
+          enum:
+            - female
+            - male
+            - other
+            - unknown
+            - ""
+          description: "Sex recorded on the certificate: female, male, other, or unknown."
+        place_of_birth:
+          type: string
+          description: City or town of birth.
+        county_of_birth:
+          type: string
+          description: County of birth.
+        birth_state:
+          type: [string, 'null']
+          maxLength: 2
+          description: Two-letter postal code of the state or territory where the birth occurred; the issuing vital records office.
+        birth_facility:
+          type: string
+          description: Hospital or facility of birth, or street address for a home birth.
+        mother_name_before_first_marriage:
+          type: string
+          description: Mother full name before first marriage, as on the certificate.
+        father_name:
+          type: string
+          description: Father or second parent full name as on the certificate, if recorded.
+        is_deceased:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the registrant is deceased (yes/no).
+        is_adopted:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the registrant was adopted, so an amended record may exist and the original may be sealed (yes/no).
+      required:
+        - name
+        - sex
+        - place_of_birth
+        - county_of_birth
+        - birth_facility
+        - mother_name_before_first_marriage
+        - father_name
+        - is_deceased
+        - is_adopted
+    RegistrantPatch:
+      type: object
+      description: Partial merge-patch fields for a Registrant (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        name:
+          type: string
+          description: Full name of the registrant as it appears on the birth certificate.
+        birth_date:
+          type: [string, 'null']
+          format: date
+          description: Date of birth of the registrant.
+        sex:
+          type: string
+          enum:
+            - female
+            - male
+            - other
+            - unknown
+            - ""
+          description: "Sex recorded on the certificate: female, male, other, or unknown."
+        place_of_birth:
+          type: string
+          description: City or town of birth.
+        county_of_birth:
+          type: string
+          description: County of birth.
+        birth_state:
+          type: [string, 'null']
+          maxLength: 2
+          description: Two-letter postal code of the state or territory where the birth occurred; the issuing vital records office.
+        birth_facility:
+          type: string
+          description: Hospital or facility of birth, or street address for a home birth.
+        mother_name_before_first_marriage:
+          type: string
+          description: Mother full name before first marriage, as on the certificate.
+        father_name:
+          type: string
+          description: Father or second parent full name as on the certificate, if recorded.
+        is_deceased:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the registrant is deceased (yes/no).
+        is_adopted:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Whether the registrant was adopted, so an amended record may exist and the original may be sealed (yes/no).
