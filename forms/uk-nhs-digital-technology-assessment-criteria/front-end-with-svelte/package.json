@@ -50,10 +50,7 @@
     "@lilydesignsystem/svelte-picker-bar": "^0.13.0",
     "@lilydesignsystem/svelte-share-picker": "^0.4.0",
     "@lilydesignsystem/svelte-text-size-picker": "^0.5.0",
-    "@lilydesignsystem/svelte-theme-picker": "^0.7.0",
-    "migrate": "^2.1.0",
-    "package": "^1.0.1",
-    "sv": "^1.12.1"
+    "@lilydesignsystem/svelte-theme-picker": "^0.7.0"
   },
   "files": [
     "package"
