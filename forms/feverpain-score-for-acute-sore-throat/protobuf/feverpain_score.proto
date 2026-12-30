@@ -1,0 +1,71 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: feverpain_score
+
+syntax = "proto3";
+
+package form_examples.feverpain_score_for_acute_sore_throat;
+
+enum FeverpainScoreStatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum FeverpainScoreCareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_PRIMARY_CARE = 1;  // primary-care
+  CARESETTING_COMMUNITY_PHARMACY = 2;  // community-pharmacy
+  CARESETTING_URGENT_CARE = 3;  // urgent-care
+  CARESETTING_EMERGENCY = 4;  // emergency
+}
+
+enum FeverpainScoreFeverPast24hEnum {
+  FEVERPAST24H_UNSPECIFIED = 0;
+  FEVERPAST24H_YES = 1;  // yes
+  FEVERPAST24H_NO = 2;  // no
+}
+
+enum FeverpainScorePurulenceEnum {
+  PURULENCE_UNSPECIFIED = 0;
+  PURULENCE_YES = 1;  // yes
+  PURULENCE_NO = 2;  // no
+}
+
+enum FeverpainScoreAttendRapidlyEnum {
+  ATTENDRAPIDLY_UNSPECIFIED = 0;
+  ATTENDRAPIDLY_YES = 1;  // yes
+  ATTENDRAPIDLY_NO = 2;  // no
+}
+
+enum FeverpainScoreInflamedTonsilsEnum {
+  INFLAMEDTONSILS_UNSPECIFIED = 0;
+  INFLAMEDTONSILS_YES = 1;  // yes
+  INFLAMEDTONSILS_NO = 2;  // no
+}
+
+enum FeverpainScoreNoCoughOrCoryzaEnum {
+  NOCOUGHORCORYZA_UNSPECIFIED = 0;
+  NOCOUGHORCORYZA_YES = 1;  // yes
+  NOCOUGHORCORYZA_NO = 2;  // no
+}
+
+message FeverpainScore {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  FeverpainScoreStatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  FeverpainScoreCareSettingEnum care_setting = 10;  // VARCHAR(30)
+  FeverpainScoreFeverPast24hEnum fever_past_24h = 11;  // VARCHAR(5)
+  FeverpainScorePurulenceEnum purulence = 12;  // VARCHAR(5)
+  FeverpainScoreAttendRapidlyEnum attend_rapidly = 13;  // VARCHAR(5)
+  FeverpainScoreInflamedTonsilsEnum inflamed_tonsils = 14;  // VARCHAR(5)
+  FeverpainScoreNoCoughOrCoryzaEnum no_cough_or_coryza = 15;  // VARCHAR(5)
+  string clinical_notes = 16;  // TEXT
+}

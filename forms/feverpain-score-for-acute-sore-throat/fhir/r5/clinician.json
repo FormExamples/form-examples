@@ -1,0 +1,164 @@
+{
+  "resourceType": "Observation",
+  "id": "dd8c11ff-0a86-52ec-a828-6016fc692ec6",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/Observation"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "survey",
+          "display": "Survey"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "urn:form-examples:feverpain-score-for-acute-sore-throat",
+        "code": "clinician",
+        "display": "Clinician"
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/646af70e-ce20-512f-837f-c00b66e8eb53"
+  },
+  "encounter": {
+    "reference": "Encounter/aa1d18cf-d48a-5880-9947-2d48da4f315c"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "component": [
+    {
+      "code": {
+        "coding": [
+          {
+            "system": "urn:form-examples:feverpain-score-for-acute-sore-throat",
+            "code": "name",
+            "display": "Name"
+          }
+        ]
+      },
+      "valueString": "Example"
+    },
+    {
+      "code": {
+        "coding": [
+          {
+            "system": "urn:form-examples:feverpain-score-for-acute-sore-throat",
+            "code": "email",
+            "display": "Email"
+          }
+        ]
+      },
+      "valueString": "jane.doe@example.com"
+    },
+    {
+      "code": {
+        "coding": [
+          {
+            "system": "urn:form-examples:feverpain-score-for-acute-sore-throat",
+            "code": "phone",
+            "display": "Phone"
+          }
+        ]
+      },
+      "valueString": "07700900000"
+    },
+    {
+      "code": {
+        "coding": [
+          {
+            "system": "urn:form-examples:feverpain-score-for-acute-sore-throat",
+            "code": "postal_address_as_full_text",
+            "display": "Postal Address As Full Text"
+          }
+        ]
+      },
+      "valueString": "Example text."
+    },
+    {
+      "code": {
+        "coding": [
+          {
+            "system": "urn:form-examples:feverpain-score-for-acute-sore-throat",
+            "code": "country_as_iso_3166_1_alpha_2",
+            "display": "Country As Iso 3166 1 Alpha 2"
+          }
+        ]
+      },
+      "valueString": "Example Country As Iso 3166 1 Alpha 2"
+    },
+    {
+      "code": {
+        "coding": [
+          {
+            "system": "urn:form-examples:feverpain-score-for-acute-sore-throat",
+            "code": "postcode",
+            "display": "Postcode"
+          }
+        ]
+      },
+      "valueString": "SW1A 1AA"
+    },
+    {
+      "code": {
+        "coding": [
+          {
+            "system": "urn:form-examples:feverpain-score-for-acute-sore-throat",
+            "code": "role",
+            "display": "Role"
+          }
+        ]
+      },
+      "valueCodeableConcept": {
+        "coding": [
+          {
+            "system": "urn:form-examples:feverpain-score-for-acute-sore-throat:role",
+            "code": "doctor",
+            "display": "Doctor"
+          }
+        ]
+      }
+    },
+    {
+      "code": {
+        "coding": [
+          {
+            "system": "urn:form-examples:feverpain-score-for-acute-sore-throat",
+            "code": "registration_body",
+            "display": "Registration Body"
+          }
+        ]
+      },
+      "valueCodeableConcept": {
+        "coding": [
+          {
+            "system": "urn:form-examples:feverpain-score-for-acute-sore-throat:registration_body",
+            "code": "GMC",
+            "display": "Gmc"
+          }
+        ]
+      }
+    },
+    {
+      "code": {
+        "coding": [
+          {
+            "system": "urn:form-examples:feverpain-score-for-acute-sore-throat",
+            "code": "registration_number",
+            "display": "Registration Number"
+          }
+        ]
+      },
+      "valueString": "Example Registration Number"
+    }
+  ]
+}

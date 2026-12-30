@@ -1,0 +1,22 @@
+<!ELEMENT phq9_depression (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,q1_anhedonia,q2_depressed_mood,q3_sleep,q4_fatigue,q5_appetite,q6_guilt,q7_concentration,q8_psychomotor,q9_self_harm,clinical_notes)>
+<!ATTLIST phq9_depression xmlns CDATA #FIXED "https://formexamples.github.io/phq-9-depression-scale/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT patient_id (#PCDATA)>
+<!ELEMENT clinician_id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT patient_identifier (#PCDATA)>
+<!ELEMENT assessed_at (#PCDATA)>
+<!ELEMENT care_setting (#PCDATA)>
+<!ELEMENT q1_anhedonia (#PCDATA)>
+<!ELEMENT q2_depressed_mood (#PCDATA)>
+<!ELEMENT q3_sleep (#PCDATA)>
+<!ELEMENT q4_fatigue (#PCDATA)>
+<!ELEMENT q5_appetite (#PCDATA)>
+<!ELEMENT q6_guilt (#PCDATA)>
+<!ELEMENT q7_concentration (#PCDATA)>
+<!ELEMENT q8_psychomotor (#PCDATA)>
+<!ELEMENT q9_self_harm (#PCDATA)>
+<!ELEMENT clinical_notes (#PCDATA)>

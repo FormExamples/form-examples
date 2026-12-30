@@ -1,0 +1,34 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: phq9_depression_grade_rule
+
+syntax = "proto3";
+
+package form_examples.phq_9_depression_scale;
+
+enum Phq9DepressionGradeRuleInstrumentEnum {
+  INSTRUMENT_UNSPECIFIED = 0;
+  INSTRUMENT_PHQ_9 = 1;  // phq-9
+}
+
+enum Phq9DepressionGradeRuleBandEnum {
+  BAND_UNSPECIFIED = 0;
+  BAND_MINIMAL_DEPRESSION = 1;  // minimal-depression
+  BAND_MILD_DEPRESSION = 2;  // mild-depression
+  BAND_MODERATE_DEPRESSION = 3;  // moderate-depression
+  BAND_MODERATELY_SEVERE_DEPRESSION = 4;  // moderately-severe-depression
+  BAND_SEVERE_DEPRESSION = 5;  // severe-depression
+}
+
+message Phq9DepressionGradeRule {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string phq9_depression_grade_id = 5;  // UUID — uuid
+  string rule_id = 6;  // VARCHAR(60) — max 60 chars
+  Phq9DepressionGradeRuleInstrumentEnum instrument = 7;  // VARCHAR(60)
+  int32 points = 8;  // INT
+  Phq9DepressionGradeRuleBandEnum band = 9;  // VARCHAR(60)
+  string category = 10;  // VARCHAR(60) — max 60 chars
+  string description = 11;  // VARCHAR(500) — max 500 chars
+}

@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "ea8bee79-19c9-51a9-becc-a438c9d5a5c8"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "maddrey-mdf"
+  points: 1
+  band: "non-severe-alcoholic-hepatitis"
+  category: "criterion"
+  description: "Sample grading rule"
+  maddreyMdfGradeId: "35560ff7-40ce-57f3-8083-01277d999367"

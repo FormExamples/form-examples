@@ -1,0 +1,28 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: gds15_depression_grade
+
+syntax = "proto3";
+
+package form_examples.geriatric_depression_scale_15;
+
+enum Gds15DepressionGradeRiskBandEnum {
+  RISKBAND_UNSPECIFIED = 0;
+  RISKBAND_NORMAL_MOOD = 1;  // normal-mood
+  RISKBAND_MILD_DEPRESSION_LIKELY = 2;  // mild-depression-likely
+  RISKBAND_MODERATE_DEPRESSION_LIKELY = 3;  // moderate-depression-likely
+  RISKBAND_SEVERE_DEPRESSION_LIKELY = 4;  // severe-depression-likely
+}
+
+message Gds15DepressionGrade {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string gds15_depression_id = 5;  // UUID — uuid
+  int32 score = 6;  // INTEGER
+  Gds15DepressionGradeRiskBandEnum risk_band = 7;  // VARCHAR(30)
+  string recommended_action = 8;  // TEXT
+  string graded_at = 9;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 10;  // BOOLEAN
+  string missing_items = 11;  // JSONB — json
+}

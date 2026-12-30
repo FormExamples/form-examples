@@ -1,0 +1,13 @@
+<!ELEMENT duke_ie_criteria_grade (id,created_at,updated_at,deleted_at?,duke_ie_criteria_id,score,risk_band,recommended_action,graded_at,provisional,missing_items)>
+<!ATTLIST duke_ie_criteria_grade xmlns CDATA #FIXED "https://formexamples.github.io/duke-criteria-for-infective-endocarditis/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT duke_ie_criteria_id (#PCDATA)>
+<!ELEMENT score (#PCDATA)>
+<!ELEMENT risk_band (#PCDATA)>
+<!ELEMENT recommended_action (#PCDATA)>
+<!ELEMENT graded_at (#PCDATA)>
+<!ELEMENT provisional (#PCDATA)>
+<!ELEMENT missing_items (#PCDATA)>

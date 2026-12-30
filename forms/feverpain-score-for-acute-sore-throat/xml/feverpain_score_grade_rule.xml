@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE feverpain_score_grade_rule SYSTEM "feverpain_score_grade_rule.dtd">
+<feverpain_score_grade_rule xmlns="https://formexamples.github.io/feverpain-score-for-acute-sore-throat/xml">
+<id>255e03ab-2fd6-5729-9fcb-df20eaa9c8af</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<feverpain_score_grade_id>e13e75d7-b961-59d9-9ce7-c5413b932b0e</feverpain_score_grade_id>
+<rule_id>984d8f0a-7fa2-57df-9591-f136c46a8d20</rule_id>
+<instrument>feverpain</instrument>
+<points>1</points>
+<band>low-likelihood-no-antibiotic</band>
+<category>General</category>
+<description>Example text.</description>
+</feverpain_score_grade_rule>

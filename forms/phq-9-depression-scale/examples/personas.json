@@ -1,0 +1,583 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for PHQ-9 Patient Health Questionnaire (Depression Severity). `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "minimal-0",
+      "description": "PHQ-9 0 — minimal symptoms.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr R. Chen",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "MH-4501"
+        },
+        "phq": {
+          "q1Anhedonia": "0",
+          "q2DepressedMood": "0",
+          "q3Sleep": "0",
+          "q4Fatigue": "0",
+          "q5Appetite": "0",
+          "q6Guilt": "0",
+          "q7Concentration": "0",
+          "q8Psychomotor": "0",
+          "q9SelfHarm": "0"
+        },
+        "note": {
+          "clinicalNotes": "Routine mood screen."
+        }
+      },
+      "expected": {
+        "score": 0,
+        "riskBand": "minimal-depression",
+        "recommendedAction": "Minimal or no depressive symptoms (PHQ-9 0–4) — routine care.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "mild-9",
+      "description": "PHQ-9 9 — mild depression (Item 9 = 1 triggers safety alert).",
+      "state": {
+        "context": {
+          "clinicianName": "Dr R. Chen",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "MH-4501"
+        },
+        "phq": {
+          "q1Anhedonia": "1",
+          "q2DepressedMood": "1",
+          "q3Sleep": "1",
+          "q4Fatigue": "1",
+          "q5Appetite": "1",
+          "q6Guilt": "1",
+          "q7Concentration": "1",
+          "q8Psychomotor": "1",
+          "q9SelfHarm": "1"
+        },
+        "note": {
+          "clinicalNotes": "Routine mood screen."
+        }
+      },
+      "expected": {
+        "score": 9,
+        "riskBand": "mild-depression",
+        "recommendedAction": "Mild depression (PHQ-9 5–9) — watchful waiting, guided self-help/lifestyle support, and repeat PHQ-9 at follow-up.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-PHQ9-Q1",
+            "instrument": "phq-9",
+            "points": 1,
+            "band": "",
+            "category": "depression",
+            "description": "1. Little interest or pleasure in doing things: 1 — Several days (+1)."
+          },
+          {
+            "id": "R-PHQ9-Q2",
+            "instrument": "phq-9",
+            "points": 1,
+            "band": "",
+            "category": "depression",
+            "description": "2. Feeling down, depressed, or hopeless: 1 — Several days (+1)."
+          },
+          {
+            "id": "R-PHQ9-Q3",
+            "instrument": "phq-9",
+            "points": 1,
+            "band": "",
+            "category": "depression",
+            "description": "3. Trouble falling or staying asleep, or sleeping too much: 1 — Several days (+1)."
+          },
+          {
+            "id": "R-PHQ9-Q4",
+            "instrument": "phq-9",
+            "points": 1,
+            "band": "",
+            "category": "depression",
+            "description": "4. Feeling tired or having little energy: 1 — Several days (+1)."
+          },
+          {
+            "id": "R-PHQ9-Q5",
+            "instrument": "phq-9",
+            "points": 1,
+            "band": "",
+            "category": "depression",
+            "description": "5. Poor appetite or overeating: 1 — Several days (+1)."
+          },
+          {
+            "id": "R-PHQ9-Q6",
+            "instrument": "phq-9",
+            "points": 1,
+            "band": "",
+            "category": "depression",
+            "description": "6. Feeling bad about yourself — or that you are a failure: 1 — Several days (+1)."
+          },
+          {
+            "id": "R-PHQ9-Q7",
+            "instrument": "phq-9",
+            "points": 1,
+            "band": "",
+            "category": "depression",
+            "description": "7. Trouble concentrating on things (reading, watching TV): 1 — Several days (+1)."
+          },
+          {
+            "id": "R-PHQ9-Q8",
+            "instrument": "phq-9",
+            "points": 1,
+            "band": "",
+            "category": "depression",
+            "description": "8. Moving/speaking slowly, or being fidgety/restless: 1 — Several days (+1)."
+          },
+          {
+            "id": "R-PHQ9-Q9",
+            "instrument": "phq-9",
+            "points": 1,
+            "band": "",
+            "category": "depression",
+            "description": "9. Thoughts that you would be better off dead or of hurting yourself: 1 — Several days (+1)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-PHQ9-Q9-001",
+            "category": "self-harm-safety-alert",
+            "priority": "high",
+            "description": "Positive PHQ-9 Item 9 response (thoughts of death or self-harm) — IMMEDIATE suicide-risk safety assessment required.",
+            "suggestedAction": "Perform structured suicide-risk assessment (e.g. C-SSRS) and establish safety plan before patient leaves."
+          }
+        ]
+      }
+    },
+    {
+      "name": "moderate-11",
+      "description": "PHQ-9 11 — moderate depression.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr R. Chen",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "MH-4501"
+        },
+        "phq": {
+          "q1Anhedonia": "2",
+          "q2DepressedMood": "2",
+          "q3Sleep": "1",
+          "q4Fatigue": "1",
+          "q5Appetite": "1",
+          "q6Guilt": "1",
+          "q7Concentration": "1",
+          "q8Psychomotor": "1",
+          "q9SelfHarm": "1"
+        },
+        "note": {
+          "clinicalNotes": "Routine mood screen."
+        }
+      },
+      "expected": {
+        "score": 11,
+        "riskBand": "moderate-depression",
+        "recommendedAction": "Moderate depression (PHQ-9 10–14) — discuss treatment plan (CBT/psychotherapy and/or pharmacotherapy) and repeat PHQ-9 in 2–4 weeks.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-PHQ9-Q1",
+            "instrument": "phq-9",
+            "points": 2,
+            "band": "",
+            "category": "depression",
+            "description": "1. Little interest or pleasure in doing things: 2 — More than half the days (+2)."
+          },
+          {
+            "id": "R-PHQ9-Q2",
+            "instrument": "phq-9",
+            "points": 2,
+            "band": "",
+            "category": "depression",
+            "description": "2. Feeling down, depressed, or hopeless: 2 — More than half the days (+2)."
+          },
+          {
+            "id": "R-PHQ9-Q3",
+            "instrument": "phq-9",
+            "points": 1,
+            "band": "",
+            "category": "depression",
+            "description": "3. Trouble falling or staying asleep, or sleeping too much: 1 — Several days (+1)."
+          },
+          {
+            "id": "R-PHQ9-Q4",
+            "instrument": "phq-9",
+            "points": 1,
+            "band": "",
+            "category": "depression",
+            "description": "4. Feeling tired or having little energy: 1 — Several days (+1)."
+          },
+          {
+            "id": "R-PHQ9-Q5",
+            "instrument": "phq-9",
+            "points": 1,
+            "band": "",
+            "category": "depression",
+            "description": "5. Poor appetite or overeating: 1 — Several days (+1)."
+          },
+          {
+            "id": "R-PHQ9-Q6",
+            "instrument": "phq-9",
+            "points": 1,
+            "band": "",
+            "category": "depression",
+            "description": "6. Feeling bad about yourself — or that you are a failure: 1 — Several days (+1)."
+          },
+          {
+            "id": "R-PHQ9-Q7",
+            "instrument": "phq-9",
+            "points": 1,
+            "band": "",
+            "category": "depression",
+            "description": "7. Trouble concentrating on things (reading, watching TV): 1 — Several days (+1)."
+          },
+          {
+            "id": "R-PHQ9-Q8",
+            "instrument": "phq-9",
+            "points": 1,
+            "band": "",
+            "category": "depression",
+            "description": "8. Moving/speaking slowly, or being fidgety/restless: 1 — Several days (+1)."
+          },
+          {
+            "id": "R-PHQ9-Q9",
+            "instrument": "phq-9",
+            "points": 1,
+            "band": "",
+            "category": "depression",
+            "description": "9. Thoughts that you would be better off dead or of hurting yourself: 1 — Several days (+1)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-PHQ9-Q9-001",
+            "category": "self-harm-safety-alert",
+            "priority": "high",
+            "description": "Positive PHQ-9 Item 9 response (thoughts of death or self-harm) — IMMEDIATE suicide-risk safety assessment required.",
+            "suggestedAction": "Perform structured suicide-risk assessment (e.g. C-SSRS) and establish safety plan before patient leaves."
+          }
+        ]
+      }
+    },
+    {
+      "name": "moderately-severe-18",
+      "description": "PHQ-9 18 — moderately severe depression.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr R. Chen",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "MH-4501"
+        },
+        "phq": {
+          "q1Anhedonia": "2",
+          "q2DepressedMood": "2",
+          "q3Sleep": "2",
+          "q4Fatigue": "2",
+          "q5Appetite": "2",
+          "q6Guilt": "2",
+          "q7Concentration": "2",
+          "q8Psychomotor": "2",
+          "q9SelfHarm": "2"
+        },
+        "note": {
+          "clinicalNotes": "Routine mood screen."
+        }
+      },
+      "expected": {
+        "score": 18,
+        "riskBand": "moderately-severe-depression",
+        "recommendedAction": "Moderately severe depression (PHQ-9 15–19) — active treatment with antidepressant and/or evidence-based psychotherapy plus close follow-up.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-PHQ9-Q1",
+            "instrument": "phq-9",
+            "points": 2,
+            "band": "",
+            "category": "depression",
+            "description": "1. Little interest or pleasure in doing things: 2 — More than half the days (+2)."
+          },
+          {
+            "id": "R-PHQ9-Q2",
+            "instrument": "phq-9",
+            "points": 2,
+            "band": "",
+            "category": "depression",
+            "description": "2. Feeling down, depressed, or hopeless: 2 — More than half the days (+2)."
+          },
+          {
+            "id": "R-PHQ9-Q3",
+            "instrument": "phq-9",
+            "points": 2,
+            "band": "",
+            "category": "depression",
+            "description": "3. Trouble falling or staying asleep, or sleeping too much: 2 — More than half the days (+2)."
+          },
+          {
+            "id": "R-PHQ9-Q4",
+            "instrument": "phq-9",
+            "points": 2,
+            "band": "",
+            "category": "depression",
+            "description": "4. Feeling tired or having little energy: 2 — More than half the days (+2)."
+          },
+          {
+            "id": "R-PHQ9-Q5",
+            "instrument": "phq-9",
+            "points": 2,
+            "band": "",
+            "category": "depression",
+            "description": "5. Poor appetite or overeating: 2 — More than half the days (+2)."
+          },
+          {
+            "id": "R-PHQ9-Q6",
+            "instrument": "phq-9",
+            "points": 2,
+            "band": "",
+            "category": "depression",
+            "description": "6. Feeling bad about yourself — or that you are a failure: 2 — More than half the days (+2)."
+          },
+          {
+            "id": "R-PHQ9-Q7",
+            "instrument": "phq-9",
+            "points": 2,
+            "band": "",
+            "category": "depression",
+            "description": "7. Trouble concentrating on things (reading, watching TV): 2 — More than half the days (+2)."
+          },
+          {
+            "id": "R-PHQ9-Q8",
+            "instrument": "phq-9",
+            "points": 2,
+            "band": "",
+            "category": "depression",
+            "description": "8. Moving/speaking slowly, or being fidgety/restless: 2 — More than half the days (+2)."
+          },
+          {
+            "id": "R-PHQ9-Q9",
+            "instrument": "phq-9",
+            "points": 2,
+            "band": "",
+            "category": "depression",
+            "description": "9. Thoughts that you would be better off dead or of hurting yourself: 2 — More than half the days (+2)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-PHQ9-Q9-001",
+            "category": "self-harm-safety-alert",
+            "priority": "high",
+            "description": "Positive PHQ-9 Item 9 response (thoughts of death or self-harm) — IMMEDIATE suicide-risk safety assessment required.",
+            "suggestedAction": "Perform structured suicide-risk assessment (e.g. C-SSRS) and establish safety plan before patient leaves."
+          }
+        ]
+      }
+    },
+    {
+      "name": "severe-27",
+      "description": "PHQ-9 27 — severe depression with Item 9 alert.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr R. Chen",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "MH-4501"
+        },
+        "phq": {
+          "q1Anhedonia": "3",
+          "q2DepressedMood": "3",
+          "q3Sleep": "3",
+          "q4Fatigue": "3",
+          "q5Appetite": "3",
+          "q6Guilt": "3",
+          "q7Concentration": "3",
+          "q8Psychomotor": "3",
+          "q9SelfHarm": "3"
+        },
+        "note": {
+          "clinicalNotes": "Routine mood screen."
+        }
+      },
+      "expected": {
+        "score": 27,
+        "riskBand": "severe-depression",
+        "recommendedAction": "Severe depression (PHQ-9 20–27) — urgent clinical review, active suicide risk assessment, combined pharmacotherapy and specialist psychological care.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-PHQ9-Q1",
+            "instrument": "phq-9",
+            "points": 3,
+            "band": "",
+            "category": "depression",
+            "description": "1. Little interest or pleasure in doing things: 3 — Nearly every day (+3)."
+          },
+          {
+            "id": "R-PHQ9-Q2",
+            "instrument": "phq-9",
+            "points": 3,
+            "band": "",
+            "category": "depression",
+            "description": "2. Feeling down, depressed, or hopeless: 3 — Nearly every day (+3)."
+          },
+          {
+            "id": "R-PHQ9-Q3",
+            "instrument": "phq-9",
+            "points": 3,
+            "band": "",
+            "category": "depression",
+            "description": "3. Trouble falling or staying asleep, or sleeping too much: 3 — Nearly every day (+3)."
+          },
+          {
+            "id": "R-PHQ9-Q4",
+            "instrument": "phq-9",
+            "points": 3,
+            "band": "",
+            "category": "depression",
+            "description": "4. Feeling tired or having little energy: 3 — Nearly every day (+3)."
+          },
+          {
+            "id": "R-PHQ9-Q5",
+            "instrument": "phq-9",
+            "points": 3,
+            "band": "",
+            "category": "depression",
+            "description": "5. Poor appetite or overeating: 3 — Nearly every day (+3)."
+          },
+          {
+            "id": "R-PHQ9-Q6",
+            "instrument": "phq-9",
+            "points": 3,
+            "band": "",
+            "category": "depression",
+            "description": "6. Feeling bad about yourself — or that you are a failure: 3 — Nearly every day (+3)."
+          },
+          {
+            "id": "R-PHQ9-Q7",
+            "instrument": "phq-9",
+            "points": 3,
+            "band": "",
+            "category": "depression",
+            "description": "7. Trouble concentrating on things (reading, watching TV): 3 — Nearly every day (+3)."
+          },
+          {
+            "id": "R-PHQ9-Q8",
+            "instrument": "phq-9",
+            "points": 3,
+            "band": "",
+            "category": "depression",
+            "description": "8. Moving/speaking slowly, or being fidgety/restless: 3 — Nearly every day (+3)."
+          },
+          {
+            "id": "R-PHQ9-Q9",
+            "instrument": "phq-9",
+            "points": 3,
+            "band": "",
+            "category": "depression",
+            "description": "9. Thoughts that you would be better off dead or of hurting yourself: 3 — Nearly every day (+3)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-PHQ9-Q9-001",
+            "category": "self-harm-safety-alert",
+            "priority": "high",
+            "description": "Positive PHQ-9 Item 9 response (thoughts of death or self-harm) — IMMEDIATE suicide-risk safety assessment required.",
+            "suggestedAction": "Perform structured suicide-risk assessment (e.g. C-SSRS) and establish safety plan before patient leaves."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "Blank PHQ-9 — withheld minimal clearance.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr R. Chen",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "MH-4501"
+        },
+        "phq": {
+          "q1Anhedonia": "",
+          "q2DepressedMood": "",
+          "q3Sleep": "",
+          "q4Fatigue": "",
+          "q5Appetite": "",
+          "q6Guilt": "",
+          "q7Concentration": "",
+          "q8Psychomotor": "",
+          "q9SelfHarm": ""
+        },
+        "note": {
+          "clinicalNotes": "Routine mood screen."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "1. Little interest or pleasure in doing things",
+          "2. Feeling down, depressed, or hopeless",
+          "3. Trouble falling or staying asleep, or sleeping too much",
+          "4. Feeling tired or having little energy",
+          "5. Poor appetite or overeating",
+          "6. Feeling bad about yourself — or that you are a failure",
+          "7. Trouble concentrating on things (reading, watching TV)",
+          "8. Moving/speaking slowly, or being fidgety/restless",
+          "9. Thoughts that you would be better off dead or of hurting yourself"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing scored item(s) (9): 1. Little interest or pleasure in doing things, 2. Feeling down, depressed, or hopeless, 3. Trouble falling or staying asleep, or sleeping too much, 4. Feeling tired or having little energy, 5. Poor appetite or overeating, 6. Feeling bad about yourself — or that you are a failure, 7. Trouble concentrating on things (reading, watching TV), 8. Moving/speaking slowly, or being fidgety/restless, 9. Thoughts that you woul.",
+            "suggestedAction": "Complete all scored items and re-evaluate."
+          }
+        ]
+      }
+    }
+  ]
+}

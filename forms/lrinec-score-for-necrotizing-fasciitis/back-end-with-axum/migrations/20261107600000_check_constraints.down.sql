@@ -1,0 +1,17 @@
+ALTER TABLE "lrinec_score_grade_flags" DROP CONSTRAINT IF EXISTS "lrinec_score_grade_flags_priority_check";
+ALTER TABLE "lrinec_score_grade_flags" DROP CONSTRAINT IF EXISTS "lrinec_score_grade_flags_category_check";
+ALTER TABLE "lrinec_score_grade_rules" DROP CONSTRAINT IF EXISTS "lrinec_score_grade_rules_band_check";
+ALTER TABLE "lrinec_score_grade_rules" DROP CONSTRAINT IF EXISTS "lrinec_score_grade_rules_instrument_check";
+ALTER TABLE "lrinec_score_grades" DROP CONSTRAINT IF EXISTS "lrinec_score_grades_risk_band_check";
+ALTER TABLE "lrinec_scores" DROP CONSTRAINT IF EXISTS "lrinec_scores_pain_out_of_proportion_check";
+ALTER TABLE "lrinec_scores" DROP CONSTRAINT IF EXISTS "lrinec_scores_glucose_level_check";
+ALTER TABLE "lrinec_scores" DROP CONSTRAINT IF EXISTS "lrinec_scores_creatinine_level_check";
+ALTER TABLE "lrinec_scores" DROP CONSTRAINT IF EXISTS "lrinec_scores_sodium_level_check";
+ALTER TABLE "lrinec_scores" DROP CONSTRAINT IF EXISTS "lrinec_scores_hb_level_check";
+ALTER TABLE "lrinec_scores" DROP CONSTRAINT IF EXISTS "lrinec_scores_wbc_level_check";
+ALTER TABLE "lrinec_scores" DROP CONSTRAINT IF EXISTS "lrinec_scores_crp_level_check";
+ALTER TABLE "lrinec_scores" DROP CONSTRAINT IF EXISTS "lrinec_scores_care_setting_check";
+ALTER TABLE "lrinec_scores" DROP CONSTRAINT IF EXISTS "lrinec_scores_status_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_registration_body_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_role_check";
+ALTER TABLE "patients" DROP CONSTRAINT IF EXISTS "patients_sex_check";

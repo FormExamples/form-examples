@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE prisma7_frailty_grade_rule SYSTEM "prisma7_frailty_grade_rule.dtd">
+<prisma7_frailty_grade_rule xmlns="https://formexamples.github.io/prisma-7-frailty-screening/xml">
+<id>7ac83bc2-9452-534c-a154-8c460f358b21</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<prisma7_frailty_grade_id>6e570469-a829-5390-89cf-54ee4b2cd3b5</prisma7_frailty_grade_id>
+<rule_id>49fa3800-cf1a-57ab-bd06-162627f16545</rule_id>
+<instrument>prisma-7</instrument>
+<points>1</points>
+<band>negative-frailty-screen</band>
+<category>General</category>
+<description>Example text.</description>
+</prisma7_frailty_grade_rule>

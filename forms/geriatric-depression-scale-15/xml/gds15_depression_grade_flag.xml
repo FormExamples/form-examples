@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE gds15_depression_grade_flag SYSTEM "gds15_depression_grade_flag.dtd">
+<gds15_depression_grade_flag xmlns="https://formexamples.github.io/geriatric-depression-scale-15/xml">
+<id>a0d0f160-26b1-562c-acb2-613a8ba2f5e3</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<gds15_depression_grade_id>d7fb3f6c-e97e-5c45-9e9f-9f0f588285d2</gds15_depression_grade_id>
+<flag_id>67ca143a-c3f8-51b9-bcbd-e5845fb6cc9e</flag_id>
+<category>hopelessness-worthlessness</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</gds15_depression_grade_flag>

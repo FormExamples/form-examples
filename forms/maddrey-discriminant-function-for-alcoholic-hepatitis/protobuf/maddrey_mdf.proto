@@ -1,0 +1,45 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: maddrey_mdf
+
+syntax = "proto3";
+
+package form_examples.maddrey_discriminant_function_for_alcoholic_hepatitis;
+
+enum MaddreyMdfStatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum MaddreyMdfCareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_HEPATOLOGY = 1;  // hepatology
+  CARESETTING_ACUTE_MEDICINE = 2;  // acute-medicine
+  CARESETTING_ICU = 3;  // icu
+}
+
+enum MaddreyMdfInfectionScreenedEnum {
+  INFECTIONSCREENED_UNSPECIFIED = 0;
+  INFECTIONSCREENED_YES = 1;  // yes
+  INFECTIONSCREENED_NO = 2;  // no
+}
+
+message MaddreyMdf {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  MaddreyMdfStatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  MaddreyMdfCareSettingEnum care_setting = 10;  // VARCHAR(30)
+  double patient_pt_sec = 11;  // NUMERIC(5,1) — numeric(5,1)
+  double control_pt_sec = 12;  // NUMERIC(4,1) — numeric(4,1)
+  double bilirubin_umol_l = 13;  // NUMERIC(6,1) — numeric(6,1)
+  MaddreyMdfInfectionScreenedEnum infection_screened = 14;  // VARCHAR(5)
+  string clinical_notes = 15;  // TEXT
+}

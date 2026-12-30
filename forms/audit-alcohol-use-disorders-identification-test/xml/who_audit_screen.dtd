@@ -1,0 +1,23 @@
+<!ELEMENT who_audit_screen (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,q1_frequency,q2_typical_units,q3_binge_freq,q4_impaired_control,q5_failed_expectations,q6_morning_drink,q7_guilt_remorse,q8_blackouts,q9_alcohol_injury,q10_others_concerned,clinical_notes)>
+<!ATTLIST who_audit_screen xmlns CDATA #FIXED "https://formexamples.github.io/audit-alcohol-use-disorders-identification-test/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT patient_id (#PCDATA)>
+<!ELEMENT clinician_id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT patient_identifier (#PCDATA)>
+<!ELEMENT assessed_at (#PCDATA)>
+<!ELEMENT care_setting (#PCDATA)>
+<!ELEMENT q1_frequency (#PCDATA)>
+<!ELEMENT q2_typical_units (#PCDATA)>
+<!ELEMENT q3_binge_freq (#PCDATA)>
+<!ELEMENT q4_impaired_control (#PCDATA)>
+<!ELEMENT q5_failed_expectations (#PCDATA)>
+<!ELEMENT q6_morning_drink (#PCDATA)>
+<!ELEMENT q7_guilt_remorse (#PCDATA)>
+<!ELEMENT q8_blackouts (#PCDATA)>
+<!ELEMENT q9_alcohol_injury (#PCDATA)>
+<!ELEMENT q10_others_concerned (#PCDATA)>
+<!ELEMENT clinical_notes (#PCDATA)>

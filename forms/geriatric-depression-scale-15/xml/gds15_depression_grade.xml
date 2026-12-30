@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE gds15_depression_grade SYSTEM "gds15_depression_grade.dtd">
+<gds15_depression_grade xmlns="https://formexamples.github.io/geriatric-depression-scale-15/xml">
+<id>d7fb3f6c-e97e-5c45-9e9f-9f0f588285d2</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<gds15_depression_id>eea8eacf-4926-522e-9354-ee1dbf0b1cb3</gds15_depression_id>
+<score>5</score>
+<risk_band>normal-mood</risk_band>
+<recommended_action></recommended_action>
+<graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
+</gds15_depression_grade>

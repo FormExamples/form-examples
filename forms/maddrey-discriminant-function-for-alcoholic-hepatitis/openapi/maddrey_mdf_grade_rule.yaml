@@ -1,0 +1,435 @@
+# Generated from sql/. Do not edit by hand.
+# SOURCE: maddrey_mdf_grade_rule
+openapi: 3.1.0
+info:
+  title: Maddrey Discriminant Function For Alcoholic Hepatitis — MaddreyMdfGradeRule
+  version: 1.0.0
+  description: Audit trail of every grading rule that fired during Maddrey's Discriminant Function for Alcoholic Hepatitis computation.
+x-namespace:
+  form: maddrey-discriminant-function-for-alcoholic-hepatitis
+  apiPrefix: /api/maddrey-discriminant-function-for-alcoholic-hepatitis/
+  sqlSchema: maddrey_discriminant_function_for_alcoholic_hepatitis
+  xmlNamespace: https://formexamples.github.io/maddrey-discriminant-function-for-alcoholic-hepatitis/xml
+tags:
+  - name: maddrey-discriminant-function-for-alcoholic-hepatitis
+    description: Maddrey Discriminant Function For Alcoholic Hepatitis form
+paths:
+  /api/maddrey-discriminant-function-for-alcoholic-hepatitis/maddrey_mdf_grade_rules:
+    get:
+      summary: List MaddreyMdfGradeRule records
+      tags: [maddrey-discriminant-function-for-alcoholic-hepatitis]
+      operationId: listMaddreyMdfGradeRule
+      parameters:
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 1000
+            default: 100
+          required: false
+          description: Rows on a page. A larger limit is refused, not clamped
+        - name: cursor
+          in: query
+          schema:
+            type: string
+          required: false
+          description: The next page, as the previous page's Link header gave it. Opaque and signed for this list and these filters
+      responses:
+        "200":
+          description: A page of MaddreyMdfGradeRule records, with no total
+          headers:
+            link:
+              description: The next page, as <...>; rel="next", while more rows follow. Absent on the last page
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/MaddreyMdfGradeRule"
+        "422":
+          description: The limit or the cursor is not valid
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    post:
+      summary: Create a new MaddreyMdfGradeRule
+      tags: [maddrey-discriminant-function-for-alcoholic-hepatitis]
+      operationId: createMaddreyMdfGradeRule
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MaddreyMdfGradeRuleCreate"
+      responses:
+        "200":
+          description: The newly created MaddreyMdfGradeRule
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MaddreyMdfGradeRule"
+        "400":
+          description: The request was refused
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "409":
+          description: It duplicates a row, or refers to a missing one
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "422":
+          description: The body does not match the schema, or a value is outside what its field allows
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+  /api/maddrey-discriminant-function-for-alcoholic-hepatitis/maddrey_mdf_grade_rules/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    get:
+      summary: Fetch one MaddreyMdfGradeRule by id
+      tags: [maddrey-discriminant-function-for-alcoholic-hepatitis]
+      operationId: getMaddreyMdfGradeRule
+      responses:
+        "200":
+          description: The requested MaddreyMdfGradeRule
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MaddreyMdfGradeRule"
+        "404":
+          description: MaddreyMdfGradeRule not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    patch:
+      summary: Update an existing MaddreyMdfGradeRule
+      tags: [maddrey-discriminant-function-for-alcoholic-hepatitis]
+      operationId: updateMaddreyMdfGradeRule
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MaddreyMdfGradeRulePatch"
+      responses:
+        "200":
+          description: The updated MaddreyMdfGradeRule
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MaddreyMdfGradeRule"
+        "404":
+          description: MaddreyMdfGradeRule not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "409":
+          description: It duplicates a row, or refers to a missing one
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "422":
+          description: The body does not match the schema, or a value is outside what its field allows
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    put:
+      summary: Replace an existing MaddreyMdfGradeRule
+      tags: [maddrey-discriminant-function-for-alcoholic-hepatitis]
+      operationId: replaceMaddreyMdfGradeRule
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MaddreyMdfGradeRuleCreate"
+      responses:
+        "200":
+          description: The updated MaddreyMdfGradeRule
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MaddreyMdfGradeRule"
+        "404":
+          description: MaddreyMdfGradeRule not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "409":
+          description: It duplicates a row, or refers to a missing one
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "422":
+          description: The body does not match the schema, or a value is outside what its field allows
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    delete:
+      summary: Delete a MaddreyMdfGradeRule
+      tags: [maddrey-discriminant-function-for-alcoholic-hepatitis]
+      operationId: deleteMaddreyMdfGradeRule
+      responses:
+        "200":
+          description: MaddreyMdfGradeRule deleted
+        "404":
+          description: MaddreyMdfGradeRule not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+components:
+  schemas:
+    Problem:
+      type: object
+      description: RFC 9457 problem details
+      properties:
+        type:
+          type: string
+          description: A URI identifying the problem type
+        title:
+          type: string
+          description: A short summary of the problem type
+        status:
+          type: integer
+          description: The HTTP status code
+        detail:
+          type: string
+          description: An explanation of this occurrence
+        instance:
+          type: string
+          description: A URI identifying this occurrence
+        code:
+          type: string
+          description: A short machine-readable reason
+        errors:
+          type: object
+          description: Per-field detail, when validation failed
+      required:
+        - type
+        - title
+        - status
+    MaddreyMdfGradeRule:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Primary key UUID, auto-generated.
+        created_at:
+          type: string
+          format: date-time
+          description: Timestamp when the row was created.
+        updated_at:
+          type: string
+          format: date-time
+          description: Timestamp when the row was most recently updated.
+        maddrey_mdf_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 60
+          description: Stable rule identifier.
+        instrument:
+          type: string
+          enum:
+            - maddrey-mdf
+          description: Scoring instrument or axis the rule belongs to.
+        points:
+          type: integer
+          format: int32
+          description: Points contributed by this rule.
+        band:
+          type: string
+          enum:
+            - non-severe-alcoholic-hepatitis
+            - severe-alcoholic-hepatitis
+            - ""
+          description: Stratification band informed by this rule.
+        category:
+          type: string
+          maxLength: 60
+          description: Subject category of the rule.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+        - created_at
+        - updated_at
+        - maddrey_mdf_grade_id
+        - rule_id
+        - instrument
+        - points
+        - band
+        - category
+        - description
+      description: Audit trail of every grading rule that fired during Maddrey's Discriminant Function for Alcoholic Hepatitis computation.
+    MaddreyMdfGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a MaddreyMdfGradeRule (server-managed id, created_at, and updated_at omitted).
+      properties:
+        maddrey_mdf_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 60
+          description: Stable rule identifier.
+        instrument:
+          type: string
+          enum:
+            - maddrey-mdf
+          description: Scoring instrument or axis the rule belongs to.
+        points:
+          type: integer
+          format: int32
+          description: Points contributed by this rule.
+        band:
+          type: string
+          enum:
+            - non-severe-alcoholic-hepatitis
+            - severe-alcoholic-hepatitis
+            - ""
+          description: Stratification band informed by this rule.
+        category:
+          type: string
+          maxLength: 60
+          description: Subject category of the rule.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+        - maddrey_mdf_grade_id
+        - rule_id
+        - instrument
+        - points
+        - band
+        - category
+        - description
+    MaddreyMdfGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a MaddreyMdfGradeRule (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        maddrey_mdf_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 60
+          description: Stable rule identifier.
+        instrument:
+          type: string
+          enum:
+            - maddrey-mdf
+          description: Scoring instrument or axis the rule belongs to.
+        points:
+          type: integer
+          format: int32
+          description: Points contributed by this rule.
+        band:
+          type: string
+          enum:
+            - non-severe-alcoholic-hepatitis
+            - severe-alcoholic-hepatitis
+            - ""
+          description: Stratification band informed by this rule.
+        category:
+          type: string
+          maxLength: 60
+          description: Subject category of the rule.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.

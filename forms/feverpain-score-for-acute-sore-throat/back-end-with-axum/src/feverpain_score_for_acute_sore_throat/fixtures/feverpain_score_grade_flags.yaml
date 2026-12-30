@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "348947c0-61fe-50ca-9001-a42687c673e5"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "antibiotic-stewardship"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  feverpainScoreGradeId: "4933e151-0945-545f-875d-afaf257f4402"

@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "126f5b22-e850-50f4-85e4-5d06ae521801"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "hopelessness-worthlessness"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  gds15DepressionGradeId: "1384a759-1b2c-5f8a-b92b-ede527a7f945"

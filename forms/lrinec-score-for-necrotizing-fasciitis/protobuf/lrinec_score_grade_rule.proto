@@ -1,0 +1,32 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: lrinec_score_grade_rule
+
+syntax = "proto3";
+
+package form_examples.lrinec_score_for_necrotizing_fasciitis;
+
+enum LrinecScoreGradeRuleInstrumentEnum {
+  INSTRUMENT_UNSPECIFIED = 0;
+  INSTRUMENT_LRINEC = 1;  // lrinec
+}
+
+enum LrinecScoreGradeRuleBandEnum {
+  BAND_UNSPECIFIED = 0;
+  BAND_LOW_LRINEC_DOES_NOT_EXCLUDE = 1;  // low-lrinec-does-not-exclude
+  BAND_INTERMEDIATE_RISK_SURGICAL_REVIEW = 2;  // intermediate-risk-surgical-review
+  BAND_HIGH_RISK_URGENT_DEBRIDEMENT = 3;  // high-risk-urgent-debridement
+}
+
+message LrinecScoreGradeRule {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string lrinec_score_grade_id = 5;  // UUID — uuid
+  string rule_id = 6;  // VARCHAR(60) — max 60 chars
+  LrinecScoreGradeRuleInstrumentEnum instrument = 7;  // VARCHAR(60)
+  int32 points = 8;  // INT
+  LrinecScoreGradeRuleBandEnum band = 9;  // VARCHAR(60)
+  string category = 10;  // VARCHAR(60) — max 60 chars
+  string description = 11;  // VARCHAR(500) — max 500 chars
+}

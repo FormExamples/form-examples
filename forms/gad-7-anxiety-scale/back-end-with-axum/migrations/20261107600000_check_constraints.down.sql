@@ -1,0 +1,17 @@
+ALTER TABLE "gad7_anxiety_grade_flags" DROP CONSTRAINT IF EXISTS "gad7_anxiety_grade_flags_priority_check";
+ALTER TABLE "gad7_anxiety_grade_flags" DROP CONSTRAINT IF EXISTS "gad7_anxiety_grade_flags_category_check";
+ALTER TABLE "gad7_anxiety_grade_rules" DROP CONSTRAINT IF EXISTS "gad7_anxiety_grade_rules_band_check";
+ALTER TABLE "gad7_anxiety_grade_rules" DROP CONSTRAINT IF EXISTS "gad7_anxiety_grade_rules_instrument_check";
+ALTER TABLE "gad7_anxiety_grades" DROP CONSTRAINT IF EXISTS "gad7_anxiety_grades_risk_band_check";
+ALTER TABLE "gad7_anxieties" DROP CONSTRAINT IF EXISTS "gad7_anxieties_q7_afraid_check";
+ALTER TABLE "gad7_anxieties" DROP CONSTRAINT IF EXISTS "gad7_anxieties_q6_irritable_check";
+ALTER TABLE "gad7_anxieties" DROP CONSTRAINT IF EXISTS "gad7_anxieties_q5_restless_check";
+ALTER TABLE "gad7_anxieties" DROP CONSTRAINT IF EXISTS "gad7_anxieties_q4_trouble_relaxing_check";
+ALTER TABLE "gad7_anxieties" DROP CONSTRAINT IF EXISTS "gad7_anxieties_q3_excessive_worry_check";
+ALTER TABLE "gad7_anxieties" DROP CONSTRAINT IF EXISTS "gad7_anxieties_q2_uncontrollable_worry_check";
+ALTER TABLE "gad7_anxieties" DROP CONSTRAINT IF EXISTS "gad7_anxieties_q1_nervous_check";
+ALTER TABLE "gad7_anxieties" DROP CONSTRAINT IF EXISTS "gad7_anxieties_care_setting_check";
+ALTER TABLE "gad7_anxieties" DROP CONSTRAINT IF EXISTS "gad7_anxieties_status_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_registration_body_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_role_check";
+ALTER TABLE "patients" DROP CONSTRAINT IF EXISTS "patients_sex_check";

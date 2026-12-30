@@ -1,0 +1,37 @@
+{
+  "resourceType": "DetectedIssue",
+  "id": "8eda2563-a1c1-5e97-a5b1-a4660414a28b",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "urn:form-examples:audit-alcohol-use-disorders-identification-test",
+          "code": "grading-additional-flag",
+          "display": "withdrawal-safety-warning"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "urn:form-examples:audit-alcohol-use-disorders-identification-test:flags",
+        "code": "FLAG-001",
+        "display": "Safety flag"
+      }
+    ]
+  },
+  "severity": "low",
+  "subject": {
+    "reference": "Patient/62b445f2-937b-536e-8d74-f2e18a3f2a66"
+  },
+  "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+  "detail": "Clinical flag detected."
+}

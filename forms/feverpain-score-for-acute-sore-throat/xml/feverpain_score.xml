@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE feverpain_score SYSTEM "feverpain_score.dtd">
+<feverpain_score xmlns="https://formexamples.github.io/feverpain-score-for-acute-sore-throat/xml">
+<id>aa1d18cf-d48a-5880-9947-2d48da4f315c</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>646af70e-ce20-512f-837f-c00b66e8eb53</patient_id>
+<clinician_id>dd8c11ff-0a86-52ec-a828-6016fc692ec6</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>primary-care</care_setting>
+<fever_past_24h>yes</fever_past_24h>
+<purulence>yes</purulence>
+<attend_rapidly>yes</attend_rapidly>
+<inflamed_tonsils>yes</inflamed_tonsils>
+<no_cough_or_coryza>yes</no_cough_or_coryza>
+<clinical_notes>Example text.</clinical_notes>
+</feverpain_score>

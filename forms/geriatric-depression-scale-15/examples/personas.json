@@ -1,0 +1,515 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for Geriatric Depression Scale — Short Form (GDS-15). `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "normal-0",
+      "description": "GDS-15 0 — normal older-adult mood.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr M. Kelly",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T13:00",
+          "careSetting": "geriatrics"
+        },
+        "identification": {
+          "patientIdentifier": "GER-4901"
+        },
+        "gds": {
+          "q1Satisfied": "yes",
+          "q2DroppedActivities": "no",
+          "q3LifeEmpty": "no",
+          "q4OftenBored": "no",
+          "q5GoodSpirits": "yes",
+          "q6AfraidBad": "no",
+          "q7FeelHappy": "yes",
+          "q8FeelHelpless": "no",
+          "q9StayHome": "no",
+          "q10MemoryProblems": "no",
+          "q11WonderfulAlive": "yes",
+          "q12FeelWorthless": "no",
+          "q13FullOfEnergy": "yes",
+          "q14Hopeless": "no",
+          "q15OthersBetterOff": "no"
+        },
+        "note": {
+          "clinicalNotes": "Good mood and social engagement."
+        }
+      },
+      "expected": {
+        "score": 0,
+        "riskBand": "normal-mood",
+        "recommendedAction": "Normal older-adult mood screen (GDS-15 0–4) — routine care.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "mild-6",
+      "description": "GDS-15 6 — mild depression suggested.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr M. Kelly",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T13:00",
+          "careSetting": "geriatrics"
+        },
+        "identification": {
+          "patientIdentifier": "GER-4901"
+        },
+        "gds": {
+          "q1Satisfied": "no",
+          "q2DroppedActivities": "yes",
+          "q3LifeEmpty": "yes",
+          "q4OftenBored": "yes",
+          "q5GoodSpirits": "no",
+          "q6AfraidBad": "yes",
+          "q7FeelHappy": "yes",
+          "q8FeelHelpless": "no",
+          "q9StayHome": "no",
+          "q10MemoryProblems": "no",
+          "q11WonderfulAlive": "yes",
+          "q12FeelWorthless": "no",
+          "q13FullOfEnergy": "yes",
+          "q14Hopeless": "no",
+          "q15OthersBetterOff": "no"
+        },
+        "note": {
+          "clinicalNotes": "Good mood and social engagement."
+        }
+      },
+      "expected": {
+        "score": 6,
+        "riskBand": "mild-depression-likely",
+        "recommendedAction": "Mild depression suggested (GDS-15 5–8) — follow-up clinical interview, social prescribing, and screen for cognitive/physical comorbidity.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-GDS-01",
+            "instrument": "gds-15",
+            "points": 1,
+            "band": "",
+            "category": "geriatric-mood",
+            "description": "1. Are you basically satisfied with your life?: 'No' (+1)."
+          },
+          {
+            "id": "R-GDS-02",
+            "instrument": "gds-15",
+            "points": 1,
+            "band": "",
+            "category": "geriatric-mood",
+            "description": "2. Have you dropped many of your activities and interests?: 'Yes' (+1)."
+          },
+          {
+            "id": "R-GDS-03",
+            "instrument": "gds-15",
+            "points": 1,
+            "band": "",
+            "category": "geriatric-mood",
+            "description": "3. Do you feel that your life is empty?: 'Yes' (+1)."
+          },
+          {
+            "id": "R-GDS-04",
+            "instrument": "gds-15",
+            "points": 1,
+            "band": "",
+            "category": "geriatric-mood",
+            "description": "4. Do you often get bored?: 'Yes' (+1)."
+          },
+          {
+            "id": "R-GDS-05",
+            "instrument": "gds-15",
+            "points": 1,
+            "band": "",
+            "category": "geriatric-mood",
+            "description": "5. Are you in good spirits most of the time?: 'No' (+1)."
+          },
+          {
+            "id": "R-GDS-06",
+            "instrument": "gds-15",
+            "points": 1,
+            "band": "",
+            "category": "geriatric-mood",
+            "description": "6. Are you afraid that something bad is going to happen to you?: 'Yes' (+1)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "moderate-10",
+      "description": "GDS-15 10 — moderate depression.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr M. Kelly",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T13:00",
+          "careSetting": "geriatrics"
+        },
+        "identification": {
+          "patientIdentifier": "GER-4901"
+        },
+        "gds": {
+          "q1Satisfied": "no",
+          "q2DroppedActivities": "yes",
+          "q3LifeEmpty": "yes",
+          "q4OftenBored": "yes",
+          "q5GoodSpirits": "no",
+          "q6AfraidBad": "yes",
+          "q7FeelHappy": "no",
+          "q8FeelHelpless": "yes",
+          "q9StayHome": "yes",
+          "q10MemoryProblems": "yes",
+          "q11WonderfulAlive": "yes",
+          "q12FeelWorthless": "no",
+          "q13FullOfEnergy": "yes",
+          "q14Hopeless": "no",
+          "q15OthersBetterOff": "no"
+        },
+        "note": {
+          "clinicalNotes": "Good mood and social engagement."
+        }
+      },
+      "expected": {
+        "score": 10,
+        "riskBand": "moderate-depression-likely",
+        "recommendedAction": "Moderate depression indicated (GDS-15 9–11) — structured clinical depression assessment, review physical contributors (B12/TSH/medications), and initiate treatment.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-GDS-01",
+            "instrument": "gds-15",
+            "points": 1,
+            "band": "",
+            "category": "geriatric-mood",
+            "description": "1. Are you basically satisfied with your life?: 'No' (+1)."
+          },
+          {
+            "id": "R-GDS-02",
+            "instrument": "gds-15",
+            "points": 1,
+            "band": "",
+            "category": "geriatric-mood",
+            "description": "2. Have you dropped many of your activities and interests?: 'Yes' (+1)."
+          },
+          {
+            "id": "R-GDS-03",
+            "instrument": "gds-15",
+            "points": 1,
+            "band": "",
+            "category": "geriatric-mood",
+            "description": "3. Do you feel that your life is empty?: 'Yes' (+1)."
+          },
+          {
+            "id": "R-GDS-04",
+            "instrument": "gds-15",
+            "points": 1,
+            "band": "",
+            "category": "geriatric-mood",
+            "description": "4. Do you often get bored?: 'Yes' (+1)."
+          },
+          {
+            "id": "R-GDS-05",
+            "instrument": "gds-15",
+            "points": 1,
+            "band": "",
+            "category": "geriatric-mood",
+            "description": "5. Are you in good spirits most of the time?: 'No' (+1)."
+          },
+          {
+            "id": "R-GDS-06",
+            "instrument": "gds-15",
+            "points": 1,
+            "band": "",
+            "category": "geriatric-mood",
+            "description": "6. Are you afraid that something bad is going to happen to you?: 'Yes' (+1)."
+          },
+          {
+            "id": "R-GDS-07",
+            "instrument": "gds-15",
+            "points": 1,
+            "band": "",
+            "category": "geriatric-mood",
+            "description": "7. Do you feel happy most of the time?: 'No' (+1)."
+          },
+          {
+            "id": "R-GDS-08",
+            "instrument": "gds-15",
+            "points": 1,
+            "band": "",
+            "category": "geriatric-mood",
+            "description": "8. Do you often feel helpless?: 'Yes' (+1)."
+          },
+          {
+            "id": "R-GDS-09",
+            "instrument": "gds-15",
+            "points": 1,
+            "band": "",
+            "category": "geriatric-mood",
+            "description": "9. Do you prefer to stay at home rather than going out and doing new things?: 'Yes' (+1)."
+          },
+          {
+            "id": "R-GDS-10",
+            "instrument": "gds-15",
+            "points": 1,
+            "band": "",
+            "category": "geriatric-mood",
+            "description": "10. Do you feel you have more problems with memory than most?: 'Yes' (+1)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "severe-15",
+      "description": "GDS-15 15 — severe depression with hopelessness/worthlessness flag.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr M. Kelly",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T13:00",
+          "careSetting": "geriatrics"
+        },
+        "identification": {
+          "patientIdentifier": "GER-4901"
+        },
+        "gds": {
+          "q1Satisfied": "no",
+          "q2DroppedActivities": "yes",
+          "q3LifeEmpty": "yes",
+          "q4OftenBored": "yes",
+          "q5GoodSpirits": "no",
+          "q6AfraidBad": "yes",
+          "q7FeelHappy": "no",
+          "q8FeelHelpless": "yes",
+          "q9StayHome": "yes",
+          "q10MemoryProblems": "yes",
+          "q11WonderfulAlive": "no",
+          "q12FeelWorthless": "yes",
+          "q13FullOfEnergy": "no",
+          "q14Hopeless": "yes",
+          "q15OthersBetterOff": "yes"
+        },
+        "note": {
+          "clinicalNotes": "Good mood and social engagement."
+        }
+      },
+      "expected": {
+        "score": 15,
+        "riskBand": "severe-depression-likely",
+        "recommendedAction": "Severe depression indicated (GDS-15 12–15) — urgent older-adult psychiatry / GP evaluation, suicide risk assessment, and social/medical workup.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-GDS-01",
+            "instrument": "gds-15",
+            "points": 1,
+            "band": "",
+            "category": "geriatric-mood",
+            "description": "1. Are you basically satisfied with your life?: 'No' (+1)."
+          },
+          {
+            "id": "R-GDS-02",
+            "instrument": "gds-15",
+            "points": 1,
+            "band": "",
+            "category": "geriatric-mood",
+            "description": "2. Have you dropped many of your activities and interests?: 'Yes' (+1)."
+          },
+          {
+            "id": "R-GDS-03",
+            "instrument": "gds-15",
+            "points": 1,
+            "band": "",
+            "category": "geriatric-mood",
+            "description": "3. Do you feel that your life is empty?: 'Yes' (+1)."
+          },
+          {
+            "id": "R-GDS-04",
+            "instrument": "gds-15",
+            "points": 1,
+            "band": "",
+            "category": "geriatric-mood",
+            "description": "4. Do you often get bored?: 'Yes' (+1)."
+          },
+          {
+            "id": "R-GDS-05",
+            "instrument": "gds-15",
+            "points": 1,
+            "band": "",
+            "category": "geriatric-mood",
+            "description": "5. Are you in good spirits most of the time?: 'No' (+1)."
+          },
+          {
+            "id": "R-GDS-06",
+            "instrument": "gds-15",
+            "points": 1,
+            "band": "",
+            "category": "geriatric-mood",
+            "description": "6. Are you afraid that something bad is going to happen to you?: 'Yes' (+1)."
+          },
+          {
+            "id": "R-GDS-07",
+            "instrument": "gds-15",
+            "points": 1,
+            "band": "",
+            "category": "geriatric-mood",
+            "description": "7. Do you feel happy most of the time?: 'No' (+1)."
+          },
+          {
+            "id": "R-GDS-08",
+            "instrument": "gds-15",
+            "points": 1,
+            "band": "",
+            "category": "geriatric-mood",
+            "description": "8. Do you often feel helpless?: 'Yes' (+1)."
+          },
+          {
+            "id": "R-GDS-09",
+            "instrument": "gds-15",
+            "points": 1,
+            "band": "",
+            "category": "geriatric-mood",
+            "description": "9. Do you prefer to stay at home rather than going out and doing new things?: 'Yes' (+1)."
+          },
+          {
+            "id": "R-GDS-10",
+            "instrument": "gds-15",
+            "points": 1,
+            "band": "",
+            "category": "geriatric-mood",
+            "description": "10. Do you feel you have more problems with memory than most?: 'Yes' (+1)."
+          },
+          {
+            "id": "R-GDS-11",
+            "instrument": "gds-15",
+            "points": 1,
+            "band": "",
+            "category": "geriatric-mood",
+            "description": "11. Do you think it is wonderful to be alive now?: 'No' (+1)."
+          },
+          {
+            "id": "R-GDS-12",
+            "instrument": "gds-15",
+            "points": 1,
+            "band": "",
+            "category": "geriatric-mood",
+            "description": "12. Do you feel pretty worthless the way you are now?: 'Yes' (+1)."
+          },
+          {
+            "id": "R-GDS-13",
+            "instrument": "gds-15",
+            "points": 1,
+            "band": "",
+            "category": "geriatric-mood",
+            "description": "13. Do you feel full of energy?: 'No' (+1)."
+          },
+          {
+            "id": "R-GDS-14",
+            "instrument": "gds-15",
+            "points": 1,
+            "band": "",
+            "category": "geriatric-mood",
+            "description": "14. Do you feel that your situation is hopeless?: 'Yes' (+1)."
+          },
+          {
+            "id": "R-GDS-15",
+            "instrument": "gds-15",
+            "points": 1,
+            "band": "",
+            "category": "geriatric-mood",
+            "description": "15. Do you think that most people are better off than you are?: 'Yes' (+1)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-GDS-HOPE-001",
+            "category": "hopelessness-worthlessness",
+            "priority": "high",
+            "description": "Endorses worthlessness (Q12) or hopelessness (Q14) — elevated late-life suicide risk indicator.",
+            "suggestedAction": "Directly assess suicidal thoughts/intent and safety supports during this encounter."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "Blank GDS-15 — withheld normal clearance.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr M. Kelly",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T13:00",
+          "careSetting": "geriatrics"
+        },
+        "identification": {
+          "patientIdentifier": "GER-4901"
+        },
+        "gds": {
+          "q1Satisfied": "",
+          "q2DroppedActivities": "",
+          "q3LifeEmpty": "",
+          "q4OftenBored": "",
+          "q5GoodSpirits": "",
+          "q6AfraidBad": "",
+          "q7FeelHappy": "",
+          "q8FeelHelpless": "",
+          "q9StayHome": "",
+          "q10MemoryProblems": "",
+          "q11WonderfulAlive": "",
+          "q12FeelWorthless": "",
+          "q13FullOfEnergy": "",
+          "q14Hopeless": "",
+          "q15OthersBetterOff": ""
+        },
+        "note": {
+          "clinicalNotes": "Good mood and social engagement."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "1. Are you basically satisfied with your life?",
+          "2. Have you dropped many of your activities and interests?",
+          "3. Do you feel that your life is empty?",
+          "4. Do you often get bored?",
+          "5. Are you in good spirits most of the time?",
+          "6. Are you afraid that something bad is going to happen to you?",
+          "7. Do you feel happy most of the time?",
+          "8. Do you often feel helpless?",
+          "9. Do you prefer to stay at home rather than going out and doing new things?",
+          "10. Do you feel you have more problems with memory than most?",
+          "11. Do you think it is wonderful to be alive now?",
+          "12. Do you feel pretty worthless the way you are now?",
+          "13. Do you feel full of energy?",
+          "14. Do you feel that your situation is hopeless?",
+          "15. Do you think that most people are better off than you are?"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing scored item(s) (15): 1. Are you basically satisfied with your life?, 2. Have you dropped many of your activities and interests?, 3. Do you feel that your life is empty?, 4. Do you often get bored?, 5. Are you in good spirits most of the time?, 6. Are you afraid that something bad is going to happen to you?, 7. Do you feel happy most of the time?, 8. Do you often feel helpless?, 9. Do you prefer to stay at home rather than going out and d.",
+            "suggestedAction": "Complete all scored items and re-evaluate."
+          }
+        ]
+      }
+    }
+  ]
+}

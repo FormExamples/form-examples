@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "e06bf69e-138e-5411-baa8-89558027c76c"
+  deletedAt: null
+  score: 0
+  riskBand: "unlikely-adult-adhd"
+  recommendedAction: "Negative screen."
+  gradedAt: "2026-01-01T00:00:00Z"
+  whoAsrsAdhdId: "8dad838e-a805-5613-8a4f-e5cfe4fc48be"
+  provisional: false
+  missingItems: []

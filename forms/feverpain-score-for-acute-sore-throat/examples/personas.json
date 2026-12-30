@@ -1,0 +1,235 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for FeverPAIN Score for Acute Sore Throat. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "low-score-0",
+      "description": "FeverPAIN 0 — viral symptoms, no antibiotic.",
+      "state": {
+        "context": {
+          "clinicianName": "Pharm K. Ali",
+          "clinicianRole": "pharmacist",
+          "assessedAt": "2026-08-22T09:30",
+          "careSetting": "community-pharmacy"
+        },
+        "identification": {
+          "patientIdentifier": "ENT-4101"
+        },
+        "fp": {
+          "feverPast24h": "no",
+          "purulence": "no",
+          "attendRapidly": "no",
+          "inflamedTonsils": "no",
+          "noCoughOrCoryza": "no"
+        },
+        "note": {
+          "clinicalNotes": "Mild viral sore throat with coryza."
+        }
+      },
+      "expected": {
+        "score": 0,
+        "riskBand": "low-likelihood-no-antibiotic",
+        "recommendedAction": "FeverPAIN 0–1 (13–18% streptococcal probability; NICE NG84) — no antibiotic needed; advise analgesia, fluids, and safety-netting for red flags.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "intermediate-score-3",
+      "description": "FeverPAIN 3 — fever, rapid attendance, no cough -> back-up prescription.",
+      "state": {
+        "context": {
+          "clinicianName": "Pharm K. Ali",
+          "clinicianRole": "pharmacist",
+          "assessedAt": "2026-08-22T09:30",
+          "careSetting": "community-pharmacy"
+        },
+        "identification": {
+          "patientIdentifier": "ENT-4101"
+        },
+        "fp": {
+          "feverPast24h": "yes",
+          "purulence": "no",
+          "attendRapidly": "yes",
+          "inflamedTonsils": "no",
+          "noCoughOrCoryza": "yes"
+        },
+        "note": {
+          "clinicalNotes": "Mild viral sore throat with coryza."
+        }
+      },
+      "expected": {
+        "score": 3,
+        "riskBand": "intermediate-backup-antibiotic",
+        "recommendedAction": "FeverPAIN 2–3 (34–40% streptococcal probability; NICE NG84) — consider back-up (delayed) antibiotic prescription or no antibiotic with self-care advice.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-FP-FEV",
+            "instrument": "feverpain",
+            "points": 1,
+            "band": "",
+            "category": "symptoms",
+            "description": "Fever in past 24 hours (+1)."
+          },
+          {
+            "id": "R-FP-ATT",
+            "instrument": "feverpain",
+            "points": 1,
+            "band": "",
+            "category": "history",
+            "description": "Rapid presentation <= 3 days (+1)."
+          },
+          {
+            "id": "R-FP-NOC",
+            "instrument": "feverpain",
+            "points": 1,
+            "band": "",
+            "category": "symptoms",
+            "description": "No cough or coryza (+1)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "high-score-5",
+      "description": "FeverPAIN 5 — all 5 features present.",
+      "state": {
+        "context": {
+          "clinicianName": "Pharm K. Ali",
+          "clinicianRole": "pharmacist",
+          "assessedAt": "2026-08-22T09:30",
+          "careSetting": "community-pharmacy"
+        },
+        "identification": {
+          "patientIdentifier": "ENT-4101"
+        },
+        "fp": {
+          "feverPast24h": "yes",
+          "purulence": "yes",
+          "attendRapidly": "yes",
+          "inflamedTonsils": "yes",
+          "noCoughOrCoryza": "yes"
+        },
+        "note": {
+          "clinicalNotes": "Mild viral sore throat with coryza."
+        }
+      },
+      "expected": {
+        "score": 5,
+        "riskBand": "high-likelihood-immediate-or-backup-abx",
+        "recommendedAction": "FeverPAIN 4–5 (62–65% streptococcal probability; NICE NG84) — consider immediate antibiotic prescription (or short back-up prescription) plus analgesia and safety-netting.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-FP-FEV",
+            "instrument": "feverpain",
+            "points": 1,
+            "band": "",
+            "category": "symptoms",
+            "description": "Fever in past 24 hours (+1)."
+          },
+          {
+            "id": "R-FP-PUR",
+            "instrument": "feverpain",
+            "points": 1,
+            "band": "",
+            "category": "exam",
+            "description": "Tonsillar purulence (+1)."
+          },
+          {
+            "id": "R-FP-ATT",
+            "instrument": "feverpain",
+            "points": 1,
+            "band": "",
+            "category": "history",
+            "description": "Rapid presentation <= 3 days (+1)."
+          },
+          {
+            "id": "R-FP-INF",
+            "instrument": "feverpain",
+            "points": 1,
+            "band": "",
+            "category": "exam",
+            "description": "Severely inflamed tonsils (+1)."
+          },
+          {
+            "id": "R-FP-NOC",
+            "instrument": "feverpain",
+            "points": 1,
+            "band": "",
+            "category": "symptoms",
+            "description": "No cough or coryza (+1)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-FP-ABX-001",
+            "category": "antibiotic-stewardship",
+            "priority": "medium",
+            "description": "High FeverPAIN score (4–5) — assess penicillin allergy and exclude red flags (quinsy, airway compromise, scarlet fever, sepsis) before prescribing.",
+            "suggestedAction": "Follow NICE NG84 first-line antimicrobial guidance (phenoxymethylpenicillin) if no red flags."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "Blank FeverPAIN criteria — withheld no-antibiotic band.",
+      "state": {
+        "context": {
+          "clinicianName": "Pharm K. Ali",
+          "clinicianRole": "pharmacist",
+          "assessedAt": "2026-08-22T09:30",
+          "careSetting": "community-pharmacy"
+        },
+        "identification": {
+          "patientIdentifier": "ENT-4101"
+        },
+        "fp": {
+          "feverPast24h": "",
+          "purulence": "",
+          "attendRapidly": "",
+          "inflamedTonsils": "",
+          "noCoughOrCoryza": ""
+        },
+        "note": {
+          "clinicalNotes": "Mild viral sore throat with coryza."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "F — Fever during previous 24 hours",
+          "P — Purulence (pus on tonsils)",
+          "A — Attend rapidly (within 3 days of symptom onset)",
+          "I — Severely Inflamed tonsils",
+          "N — No cough or coryza (absence of viral URTI symptoms)"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing scored item(s) (5): F — Fever during previous 24 hours, P — Purulence (pus on tonsils), A — Attend rapidly (within 3 days of symptom onset), I — Severely Inflamed tonsils, N — No cough or coryza (absence of viral URTI symptoms).",
+            "suggestedAction": "Complete all scored items and re-evaluate."
+          }
+        ]
+      }
+    }
+  ]
+}

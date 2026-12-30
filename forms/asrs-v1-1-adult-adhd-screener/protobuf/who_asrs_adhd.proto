@@ -1,0 +1,103 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: who_asrs_adhd
+
+syntax = "proto3";
+
+package form_examples.asrs_v1_1_adult_adhd_screener;
+
+enum WhoAsrsAdhdStatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum WhoAsrsAdhdCareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_PRIMARY_CARE = 1;  // primary-care
+  CARESETTING_PSYCHIATRY = 2;  // psychiatry
+  CARESETTING_SELF_ASSESSMENT = 3;  // self-assessment
+}
+
+enum WhoAsrsAdhdA1WrapUpDetailsEnum {
+  A1WRAPUPDETAILS_UNSPECIFIED = 0;
+  A1WRAPUPDETAILS_NEVER = 1;  // never
+  A1WRAPUPDETAILS_RARELY = 2;  // rarely
+  A1WRAPUPDETAILS_SOMETIMES = 3;  // sometimes
+  A1WRAPUPDETAILS_OFTEN = 4;  // often
+  A1WRAPUPDETAILS_VERY_OFTEN = 5;  // very-often
+}
+
+enum WhoAsrsAdhdA2OrganizationEnum {
+  A2ORGANIZATION_UNSPECIFIED = 0;
+  A2ORGANIZATION_NEVER = 1;  // never
+  A2ORGANIZATION_RARELY = 2;  // rarely
+  A2ORGANIZATION_SOMETIMES = 3;  // sometimes
+  A2ORGANIZATION_OFTEN = 4;  // often
+  A2ORGANIZATION_VERY_OFTEN = 5;  // very-often
+}
+
+enum WhoAsrsAdhdA3AppointmentsEnum {
+  A3APPOINTMENTS_UNSPECIFIED = 0;
+  A3APPOINTMENTS_NEVER = 1;  // never
+  A3APPOINTMENTS_RARELY = 2;  // rarely
+  A3APPOINTMENTS_SOMETIMES = 3;  // sometimes
+  A3APPOINTMENTS_OFTEN = 4;  // often
+  A3APPOINTMENTS_VERY_OFTEN = 5;  // very-often
+}
+
+enum WhoAsrsAdhdA4AvoidThoughtTasksEnum {
+  A4AVOIDTHOUGHTTASKS_UNSPECIFIED = 0;
+  A4AVOIDTHOUGHTTASKS_NEVER = 1;  // never
+  A4AVOIDTHOUGHTTASKS_RARELY = 2;  // rarely
+  A4AVOIDTHOUGHTTASKS_SOMETIMES = 3;  // sometimes
+  A4AVOIDTHOUGHTTASKS_OFTEN = 4;  // often
+  A4AVOIDTHOUGHTTASKS_VERY_OFTEN = 5;  // very-often
+}
+
+enum WhoAsrsAdhdA5FidgetEnum {
+  A5FIDGET_UNSPECIFIED = 0;
+  A5FIDGET_NEVER = 1;  // never
+  A5FIDGET_RARELY = 2;  // rarely
+  A5FIDGET_SOMETIMES = 3;  // sometimes
+  A5FIDGET_OFTEN = 4;  // often
+  A5FIDGET_VERY_OFTEN = 5;  // very-often
+}
+
+enum WhoAsrsAdhdA6OverlyActiveEnum {
+  A6OVERLYACTIVE_UNSPECIFIED = 0;
+  A6OVERLYACTIVE_NEVER = 1;  // never
+  A6OVERLYACTIVE_RARELY = 2;  // rarely
+  A6OVERLYACTIVE_SOMETIMES = 3;  // sometimes
+  A6OVERLYACTIVE_OFTEN = 4;  // often
+  A6OVERLYACTIVE_VERY_OFTEN = 5;  // very-often
+}
+
+enum WhoAsrsAdhdPartBShadedCountEnum {
+  PARTBSHADEDCOUNT_UNSPECIFIED = 0;
+  PARTBSHADEDCOUNT_V_0_TO_3 = 1;  // 0-to-3
+  PARTBSHADEDCOUNT_V_4_TO_7 = 2;  // 4-to-7
+  PARTBSHADEDCOUNT_V_8_TO_12 = 3;  // 8-to-12
+}
+
+message WhoAsrsAdhd {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  WhoAsrsAdhdStatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  WhoAsrsAdhdCareSettingEnum care_setting = 10;  // VARCHAR(30)
+  WhoAsrsAdhdA1WrapUpDetailsEnum a1_wrap_up_details = 11;  // VARCHAR(15)
+  WhoAsrsAdhdA2OrganizationEnum a2_organization = 12;  // VARCHAR(15)
+  WhoAsrsAdhdA3AppointmentsEnum a3_appointments = 13;  // VARCHAR(15)
+  WhoAsrsAdhdA4AvoidThoughtTasksEnum a4_avoid_thought_tasks = 14;  // VARCHAR(15)
+  WhoAsrsAdhdA5FidgetEnum a5_fidget = 15;  // VARCHAR(15)
+  WhoAsrsAdhdA6OverlyActiveEnum a6_overly_active = 16;  // VARCHAR(15)
+  WhoAsrsAdhdPartBShadedCountEnum part_b_shaded_count = 17;  // VARCHAR(10)
+  string clinical_notes = 18;  // TEXT
+}

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE lrinec_score_grade_rule SYSTEM "lrinec_score_grade_rule.dtd">
+<lrinec_score_grade_rule xmlns="https://formexamples.github.io/lrinec-score-for-necrotizing-fasciitis/xml">
+<id>abd7f2b8-e91e-5f7b-a88f-17b215085d1f</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<lrinec_score_grade_id>7e060276-0437-5981-8eb2-7d92383cf9cc</lrinec_score_grade_id>
+<rule_id>b280151a-2955-5af9-93d5-53cb639db6a5</rule_id>
+<instrument>lrinec</instrument>
+<points>1</points>
+<band>low-lrinec-does-not-exclude</band>
+<category>General</category>
+<description>Example text.</description>
+</lrinec_score_grade_rule>

@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "dec48886-ecec-5c8c-ac79-acdbdab76948"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "withdrawal-safety-warning"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  whoAuditScreenGradeId: "d9f9a8e7-e25a-54c4-8ccf-97fe733b5b9a"

@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "25f8933d-52b8-5d63-b98a-c4000716a940"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "specialist-adhd-referral"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  whoAsrsAdhdGradeId: "e06bf69e-138e-5411-baa8-89558027c76c"

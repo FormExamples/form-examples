@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "72b7986f-2c2d-5727-ad68-acd66bdd5718"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "clinical-threshold-met"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  gad7AnxietyGradeId: "100cc40e-2a06-542f-bb6c-74d480cd55e5"

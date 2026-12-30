@@ -1,0 +1,20 @@
+<!ELEMENT prisma7_frailty (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,age_over_85,male_sex,health_limits_activities,need_regular_help,health_requires_staying_home,can_count_on_someone,uses_mobility_aid,clinical_notes)>
+<!ATTLIST prisma7_frailty xmlns CDATA #FIXED "https://formexamples.github.io/prisma-7-frailty-screening/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT patient_id (#PCDATA)>
+<!ELEMENT clinician_id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT patient_identifier (#PCDATA)>
+<!ELEMENT assessed_at (#PCDATA)>
+<!ELEMENT care_setting (#PCDATA)>
+<!ELEMENT age_over_85 (#PCDATA)>
+<!ELEMENT male_sex (#PCDATA)>
+<!ELEMENT health_limits_activities (#PCDATA)>
+<!ELEMENT need_regular_help (#PCDATA)>
+<!ELEMENT health_requires_staying_home (#PCDATA)>
+<!ELEMENT can_count_on_someone (#PCDATA)>
+<!ELEMENT uses_mobility_aid (#PCDATA)>
+<!ELEMENT clinical_notes (#PCDATA)>

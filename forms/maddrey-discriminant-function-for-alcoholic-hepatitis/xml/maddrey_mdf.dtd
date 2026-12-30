@@ -1,0 +1,17 @@
+<!ELEMENT maddrey_mdf (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,patient_pt_sec,control_pt_sec,bilirubin_umol_l,infection_screened,clinical_notes)>
+<!ATTLIST maddrey_mdf xmlns CDATA #FIXED "https://formexamples.github.io/maddrey-discriminant-function-for-alcoholic-hepatitis/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT patient_id (#PCDATA)>
+<!ELEMENT clinician_id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT patient_identifier (#PCDATA)>
+<!ELEMENT assessed_at (#PCDATA)>
+<!ELEMENT care_setting (#PCDATA)>
+<!ELEMENT patient_pt_sec (#PCDATA)>
+<!ELEMENT control_pt_sec (#PCDATA)>
+<!ELEMENT bilirubin_umol_l (#PCDATA)>
+<!ELEMENT infection_screened (#PCDATA)>
+<!ELEMENT clinical_notes (#PCDATA)>

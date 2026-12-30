@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE phq9_depression_grade SYSTEM "phq9_depression_grade.dtd">
+<phq9_depression_grade xmlns="https://formexamples.github.io/phq-9-depression-scale/xml">
+<id>4e567aef-a3dd-5106-9cd4-d033c1f4187c</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<phq9_depression_id>9ed52550-1a70-5726-99bd-b65c131ac91f</phq9_depression_id>
+<score>5</score>
+<risk_band>minimal-depression</risk_band>
+<recommended_action></recommended_action>
+<graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
+</phq9_depression_grade>

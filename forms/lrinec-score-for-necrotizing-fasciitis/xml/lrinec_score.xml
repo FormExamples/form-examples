@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE lrinec_score SYSTEM "lrinec_score.dtd">
+<lrinec_score xmlns="https://formexamples.github.io/lrinec-score-for-necrotizing-fasciitis/xml">
+<id>5bf749b8-49c4-5985-9db9-99a586439105</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>7f8a9e94-106e-55f4-866e-54f2d0db4592</patient_id>
+<clinician_id>34ebfccd-6402-54d0-8f2d-d6cdf6ef53fc</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>emergency</care_setting>
+<crp_level>under-150</crp_level>
+<wbc_level>under-15</wbc_level>
+<hb_level>over-13-5</hb_level>
+<sodium_level>135-or-more</sodium_level>
+<creatinine_level>141-or-less</creatinine_level>
+<glucose_level>10-or-less</glucose_level>
+<pain_out_of_proportion>yes</pain_out_of_proportion>
+<clinical_notes>Example text.</clinical_notes>
+</lrinec_score>

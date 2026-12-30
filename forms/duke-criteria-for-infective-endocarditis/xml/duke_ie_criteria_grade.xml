@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE duke_ie_criteria_grade SYSTEM "duke_ie_criteria_grade.dtd">
+<duke_ie_criteria_grade xmlns="https://formexamples.github.io/duke-criteria-for-infective-endocarditis/xml">
+<id>cd26816a-ef33-5bdd-89b9-73413425b652</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<duke_ie_criteria_id>2f984fcb-9251-5571-a72c-18d6fea4c904</duke_ie_criteria_id>
+<score>5</score>
+<risk_band>not-meeting-criteria</risk_band>
+<recommended_action></recommended_action>
+<graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
+</duke_ie_criteria_grade>

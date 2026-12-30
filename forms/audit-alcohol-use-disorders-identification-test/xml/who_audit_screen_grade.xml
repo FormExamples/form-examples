@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE who_audit_screen_grade SYSTEM "who_audit_screen_grade.dtd">
+<who_audit_screen_grade xmlns="https://formexamples.github.io/audit-alcohol-use-disorders-identification-test/xml">
+<id>866150c7-17cc-554d-b20e-55eb49093517</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<who_audit_screen_id>c572e1a2-9ad3-5078-a8d8-24c4d5989271</who_audit_screen_id>
+<score>5</score>
+<risk_band>low-risk-drinking</risk_band>
+<recommended_action></recommended_action>
+<graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
+</who_audit_screen_grade>

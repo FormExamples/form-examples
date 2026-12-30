@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "866150c7-17cc-554d-b20e-55eb49093517",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/62b445f2-937b-536e-8d74-f2e18a3f2a66"
+  },
+  "encounter": {
+    "reference": "Encounter/c572e1a2-9ad3-5078-a8d8-24c4d5989271"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "Audit Alcohol Use Disorders Identification Test grading result",
+  "summary": "Score: 5; Risk Band: low-risk-drinking; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

@@ -1,0 +1,13 @@
+<!ELEMENT who_audit_screen_grade (id,created_at,updated_at,deleted_at?,who_audit_screen_id,score,risk_band,recommended_action,graded_at,provisional,missing_items)>
+<!ATTLIST who_audit_screen_grade xmlns CDATA #FIXED "https://formexamples.github.io/audit-alcohol-use-disorders-identification-test/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT who_audit_screen_id (#PCDATA)>
+<!ELEMENT score (#PCDATA)>
+<!ELEMENT risk_band (#PCDATA)>
+<!ELEMENT recommended_action (#PCDATA)>
+<!ELEMENT graded_at (#PCDATA)>
+<!ELEMENT provisional (#PCDATA)>
+<!ELEMENT missing_items (#PCDATA)>

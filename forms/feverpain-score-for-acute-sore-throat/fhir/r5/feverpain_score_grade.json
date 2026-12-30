@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "e13e75d7-b961-59d9-9ce7-c5413b932b0e",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/646af70e-ce20-512f-837f-c00b66e8eb53"
+  },
+  "encounter": {
+    "reference": "Encounter/aa1d18cf-d48a-5880-9947-2d48da4f315c"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "Feverpain Score For Acute Sore Throat grading result",
+  "summary": "Score: 5; Risk Band: low-likelihood-no-antibiotic; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

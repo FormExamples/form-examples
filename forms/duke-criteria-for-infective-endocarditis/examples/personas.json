@@ -1,0 +1,281 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for 2023 Duke-ISCVID Criteria for Infective Endocarditis. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "not-meeting-zero",
+      "description": "Zero criteria met — does not meet IE criteria.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr T. Sato",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T15:00",
+          "careSetting": "infectious-diseases"
+        },
+        "identification": {
+          "patientIdentifier": "INF-4401"
+        },
+        "criteria": {
+          "pathologicCriteria": "no",
+          "majorMicrobiology": "no",
+          "majorImagingOrSurgical": "no",
+          "minorPredisposition": "no",
+          "minorFever": "no",
+          "minorVascular": "no",
+          "minorImmunologic": "no",
+          "minorMicrobiology": "no"
+        },
+        "note": {
+          "clinicalNotes": "Negative blood cultures and normal TTE."
+        }
+      },
+      "expected": {
+        "score": 0,
+        "riskBand": "not-meeting-criteria",
+        "recommendedAction": "Does not meet Definite or Possible Duke-ISCVID IE criteria — pursue alternative diagnosis and repeat evaluation if clinical suspicion persists.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "possible-prosthetic",
+      "description": "1 Major microbiology + 1 Minor predisposition (prosthetic valve) -> Possible IE + TOE/PET alert.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr T. Sato",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T15:00",
+          "careSetting": "infectious-diseases"
+        },
+        "identification": {
+          "patientIdentifier": "INF-4401"
+        },
+        "criteria": {
+          "pathologicCriteria": "no",
+          "majorMicrobiology": "yes",
+          "majorImagingOrSurgical": "no",
+          "minorPredisposition": "yes",
+          "minorFever": "no",
+          "minorVascular": "no",
+          "minorImmunologic": "no",
+          "minorMicrobiology": "no"
+        },
+        "note": {
+          "clinicalNotes": "Negative blood cultures and normal TTE."
+        }
+      },
+      "expected": {
+        "score": 2,
+        "riskBand": "possible-endocarditis",
+        "recommendedAction": "Possible Infective Endocarditis — repeat blood cultures, perform TOE / advanced imaging (FDG-PET/CT or cardiac CT), and consult Infectious Diseases.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-DUKE-MAJ-MIC",
+            "instrument": "duke-iscvid-2023",
+            "points": 1,
+            "band": "",
+            "category": "major",
+            "description": "Major microbiologic criterion met (typical IE organisms / persistent bacteraemia)."
+          },
+          {
+            "id": "R-DUKE-MIN-PRD",
+            "instrument": "duke-iscvid-2023",
+            "points": 1,
+            "band": "",
+            "category": "minor",
+            "description": "Minor predisposition (prosthetic valve, CIED, prior IE, congenital/valvular disease, IVDU)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-DUKE-PROS-001",
+            "category": "prosthetic-device-imaging",
+            "priority": "high",
+            "description": "Predisposing prosthetic valve or cardiac implantable electronic device (CIED) with suspected/definite IE.",
+            "suggestedAction": "Arrange transoesophageal echocardiography (TOE) and consider FDG-PET/CT or cardiac CT for paravalvular abscess."
+          }
+        ]
+      }
+    },
+    {
+      "name": "definite-all-criteria",
+      "description": "Pathologic + 2 Major + 5 Minor -> Definite IE + MDT & prosthetic imaging flags.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr T. Sato",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T15:00",
+          "careSetting": "infectious-diseases"
+        },
+        "identification": {
+          "patientIdentifier": "INF-4401"
+        },
+        "criteria": {
+          "pathologicCriteria": "yes",
+          "majorMicrobiology": "yes",
+          "majorImagingOrSurgical": "yes",
+          "minorPredisposition": "yes",
+          "minorFever": "yes",
+          "minorVascular": "yes",
+          "minorImmunologic": "yes",
+          "minorMicrobiology": "yes"
+        },
+        "note": {
+          "clinicalNotes": "Negative blood cultures and normal TTE."
+        }
+      },
+      "expected": {
+        "score": 7,
+        "riskBand": "definite-endocarditis",
+        "recommendedAction": "Definite Infective Endocarditis (2023 Duke-ISCVID) — activate Endocarditis MDT, initiate targeted IV antimicrobial therapy, and assess early surgical indications.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-DUKE-PATH",
+            "instrument": "duke-iscvid-2023",
+            "points": 2,
+            "band": "",
+            "category": "pathologic",
+            "description": "Pathologic IE criteria met (microorganisms or active endocarditis on histology)."
+          },
+          {
+            "id": "R-DUKE-MAJ-MIC",
+            "instrument": "duke-iscvid-2023",
+            "points": 1,
+            "band": "",
+            "category": "major",
+            "description": "Major microbiologic criterion met (typical IE organisms / persistent bacteraemia)."
+          },
+          {
+            "id": "R-DUKE-MAJ-IMG",
+            "instrument": "duke-iscvid-2023",
+            "points": 1,
+            "band": "",
+            "category": "major",
+            "description": "Major imaging/surgical criterion met (echocardiography, cardiac CT, or FDG-PET/CT)."
+          },
+          {
+            "id": "R-DUKE-MIN-PRD",
+            "instrument": "duke-iscvid-2023",
+            "points": 1,
+            "band": "",
+            "category": "minor",
+            "description": "Minor predisposition (prosthetic valve, CIED, prior IE, congenital/valvular disease, IVDU)."
+          },
+          {
+            "id": "R-DUKE-MIN-FEV",
+            "instrument": "duke-iscvid-2023",
+            "points": 1,
+            "band": "",
+            "category": "minor",
+            "description": "Minor fever >= 38.0 C."
+          },
+          {
+            "id": "R-DUKE-MIN-VAS",
+            "instrument": "duke-iscvid-2023",
+            "points": 1,
+            "band": "",
+            "category": "minor",
+            "description": "Minor vascular phenomena (arterial emboli, septic pulmonary infarcts, mycotic aneurysm, Janeway)."
+          },
+          {
+            "id": "R-DUKE-MIN-IMM",
+            "instrument": "duke-iscvid-2023",
+            "points": 1,
+            "band": "",
+            "category": "minor",
+            "description": "Minor immunologic phenomena (glomerulonephritis, Osler nodes, Roth spots, RF)."
+          },
+          {
+            "id": "R-DUKE-MIN-MIC",
+            "instrument": "duke-iscvid-2023",
+            "points": 1,
+            "band": "",
+            "category": "minor",
+            "description": "Minor microbiologic evidence not meeting major criterion."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-DUKE-DEF-001",
+            "category": "endocarditis-mdt-referral",
+            "priority": "high",
+            "description": "Meets 2023 Duke-ISCVID criteria for Definite Infective Endocarditis.",
+            "suggestedAction": "Refer immediately to multidisciplinary Endocarditis Team (ID, Cardiology, Cardiothoracic Surgery) and start guideline-directed IV antimicrobials."
+          },
+          {
+            "id": "F-DUKE-PROS-001",
+            "category": "prosthetic-device-imaging",
+            "priority": "high",
+            "description": "Predisposing prosthetic valve or cardiac implantable electronic device (CIED) with suspected/definite IE.",
+            "suggestedAction": "Arrange transoesophageal echocardiography (TOE) and consider FDG-PET/CT or cardiac CT for paravalvular abscess."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "All criteria blank — withheld rejection clearance.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr T. Sato",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T15:00",
+          "careSetting": "infectious-diseases"
+        },
+        "identification": {
+          "patientIdentifier": "INF-4401"
+        },
+        "criteria": {
+          "pathologicCriteria": "",
+          "majorMicrobiology": "",
+          "majorImagingOrSurgical": "",
+          "minorPredisposition": "",
+          "minorFever": "",
+          "minorVascular": "",
+          "minorImmunologic": "",
+          "minorMicrobiology": ""
+        },
+        "note": {
+          "clinicalNotes": "Negative blood cultures and normal TTE."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "Pathologic criteria",
+          "Major microbiology criterion",
+          "Major imaging / surgical criterion",
+          "Minor predisposition / prosthetic valve",
+          "Minor fever >= 38.0 C",
+          "Minor vascular phenomena",
+          "Minor immunologic phenomena",
+          "Minor microbiologic evidence"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing Duke-ISCVID item(s) (8): Pathologic criteria, Major microbiology criterion, Major imaging / surgical criterion, Minor predisposition / prosthetic valve, Minor fever >= 38.0 C, Minor vascular phenomena, Minor immunologic phenomena, Minor microbiologic evidence.",
+            "suggestedAction": "Complete all pathologic, major, and minor criteria."
+          }
+        ]
+      }
+    }
+  ]
+}

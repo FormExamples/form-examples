@@ -1,0 +1,3 @@
+# LRINEC Score for Necrotizing Fasciitis — Clinical & Reference Documentation — Agent Instructions
+
+Keep clinical citations accurate and aligned with `spec/index.md`.

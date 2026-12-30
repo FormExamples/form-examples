@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE maddrey_mdf_grade_rule SYSTEM "maddrey_mdf_grade_rule.dtd">
+<maddrey_mdf_grade_rule xmlns="https://formexamples.github.io/maddrey-discriminant-function-for-alcoholic-hepatitis/xml">
+<id>45202bdb-4013-55ed-8705-27d104a963b4</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<maddrey_mdf_grade_id>45c436bd-e81a-5966-a1c3-10f8783f277a</maddrey_mdf_grade_id>
+<rule_id>77faebe4-5bdc-5764-b3aa-81dec992c798</rule_id>
+<instrument>maddrey-mdf</instrument>
+<points>1</points>
+<band>non-severe-alcoholic-hepatitis</band>
+<category>General</category>
+<description>Example text.</description>
+</maddrey_mdf_grade_rule>

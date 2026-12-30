@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "1e822b3f-7bc6-5f4e-96b9-4738f3accfa7"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "lrinec"
+  points: 1
+  band: "low-lrinec-does-not-exclude"
+  category: "criterion"
+  description: "Sample grading rule"
+  lrinecScoreGradeId: "bf4e2215-8e4b-518d-8b35-3d7cda17a4e4"

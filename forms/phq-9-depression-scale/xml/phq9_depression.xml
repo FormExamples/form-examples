@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE phq9_depression SYSTEM "phq9_depression.dtd">
+<phq9_depression xmlns="https://formexamples.github.io/phq-9-depression-scale/xml">
+<id>9ed52550-1a70-5726-99bd-b65c131ac91f</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>309bd5b1-daa3-52e1-abd1-b1d1a3fde2dc</patient_id>
+<clinician_id>2cef8e1c-7259-5fa1-8cc0-fa14d8f78901</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>primary-care</care_setting>
+<q1_anhedonia>0</q1_anhedonia>
+<q2_depressed_mood>0</q2_depressed_mood>
+<q3_sleep>0</q3_sleep>
+<q4_fatigue>0</q4_fatigue>
+<q5_appetite>0</q5_appetite>
+<q6_guilt>0</q6_guilt>
+<q7_concentration>0</q7_concentration>
+<q8_psychomotor>0</q8_psychomotor>
+<q9_self_harm>0</q9_self_harm>
+<clinical_notes>Example text.</clinical_notes>
+</phq9_depression>

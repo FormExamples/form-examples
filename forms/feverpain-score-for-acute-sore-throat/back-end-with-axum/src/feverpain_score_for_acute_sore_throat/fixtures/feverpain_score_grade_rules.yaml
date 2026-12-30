@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "1ab27abd-4bd2-572c-8749-b4ff3d9d669b"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "feverpain"
+  points: 1
+  band: "low-likelihood-no-antibiotic"
+  category: "criterion"
+  description: "Sample grading rule"
+  feverpainScoreGradeId: "4933e151-0945-545f-875d-afaf257f4402"

@@ -1,0 +1,85 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: prisma7_frailty
+
+syntax = "proto3";
+
+package form_examples.prisma_7_frailty_screening;
+
+enum Prisma7FrailtyStatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum Prisma7FrailtyCareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_PRIMARY_CARE = 1;  // primary-care
+  CARESETTING_GERIATRICS = 2;  // geriatrics
+  CARESETTING_EMERGENCY = 3;  // emergency
+  CARESETTING_COMMUNITY = 4;  // community
+}
+
+enum Prisma7FrailtyAgeOver85Enum {
+  AGEOVER85_UNSPECIFIED = 0;
+  AGEOVER85_YES = 1;  // yes
+  AGEOVER85_NO = 2;  // no
+}
+
+enum Prisma7FrailtyMaleSexEnum {
+  MALESEX_UNSPECIFIED = 0;
+  MALESEX_YES = 1;  // yes
+  MALESEX_NO = 2;  // no
+}
+
+enum Prisma7FrailtyHealthLimitsActivitiesEnum {
+  HEALTHLIMITSACTIVITIES_UNSPECIFIED = 0;
+  HEALTHLIMITSACTIVITIES_YES = 1;  // yes
+  HEALTHLIMITSACTIVITIES_NO = 2;  // no
+}
+
+enum Prisma7FrailtyNeedRegularHelpEnum {
+  NEEDREGULARHELP_UNSPECIFIED = 0;
+  NEEDREGULARHELP_YES = 1;  // yes
+  NEEDREGULARHELP_NO = 2;  // no
+}
+
+enum Prisma7FrailtyHealthRequiresStayingHomeEnum {
+  HEALTHREQUIRESSTAYINGHOME_UNSPECIFIED = 0;
+  HEALTHREQUIRESSTAYINGHOME_YES = 1;  // yes
+  HEALTHREQUIRESSTAYINGHOME_NO = 2;  // no
+}
+
+enum Prisma7FrailtyCanCountOnSomeoneEnum {
+  CANCOUNTONSOMEONE_UNSPECIFIED = 0;
+  CANCOUNTONSOMEONE_YES = 1;  // yes
+  CANCOUNTONSOMEONE_NO = 2;  // no
+}
+
+enum Prisma7FrailtyUsesMobilityAidEnum {
+  USESMOBILITYAID_UNSPECIFIED = 0;
+  USESMOBILITYAID_YES = 1;  // yes
+  USESMOBILITYAID_NO = 2;  // no
+}
+
+message Prisma7Frailty {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  Prisma7FrailtyStatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  Prisma7FrailtyCareSettingEnum care_setting = 10;  // VARCHAR(30)
+  Prisma7FrailtyAgeOver85Enum age_over_85 = 11;  // VARCHAR(5)
+  Prisma7FrailtyMaleSexEnum male_sex = 12;  // VARCHAR(5)
+  Prisma7FrailtyHealthLimitsActivitiesEnum health_limits_activities = 13;  // VARCHAR(5)
+  Prisma7FrailtyNeedRegularHelpEnum need_regular_help = 14;  // VARCHAR(5)
+  Prisma7FrailtyHealthRequiresStayingHomeEnum health_requires_staying_home = 15;  // VARCHAR(5)
+  Prisma7FrailtyCanCountOnSomeoneEnum can_count_on_someone = 16;  // VARCHAR(5)
+  Prisma7FrailtyUsesMobilityAidEnum uses_mobility_aid = 17;  // VARCHAR(5)
+  string clinical_notes = 18;  // TEXT
+}

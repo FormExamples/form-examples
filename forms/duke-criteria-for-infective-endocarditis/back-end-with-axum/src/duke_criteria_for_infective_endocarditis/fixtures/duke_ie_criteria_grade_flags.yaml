@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "3b2932f6-2bc8-5ab6-a144-69127d303974"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "endocarditis-mdt-referral"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  dukeIeCriteriaGradeId: "63b67f94-63c2-59b9-8466-f6452db982a5"

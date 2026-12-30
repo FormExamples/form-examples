@@ -1,0 +1,395 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for GAD-7 Generalized Anxiety Disorder Scale. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "minimal-0",
+      "description": "GAD-7 0 — minimal anxiety.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr R. Chen",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T10:15",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "MH-4601"
+        },
+        "gad": {
+          "q1Nervous": "0",
+          "q2UncontrollableWorry": "0",
+          "q3ExcessiveWorry": "0",
+          "q4TroubleRelaxing": "0",
+          "q5Restless": "0",
+          "q6Irritable": "0",
+          "q7Afraid": "0"
+        },
+        "note": {
+          "clinicalNotes": "Routine anxiety screen."
+        }
+      },
+      "expected": {
+        "score": 0,
+        "riskBand": "minimal-anxiety",
+        "recommendedAction": "Minimal anxiety symptoms (GAD-7 0–4) — routine care.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "mild-7",
+      "description": "GAD-7 7 — mild anxiety.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr R. Chen",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T10:15",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "MH-4601"
+        },
+        "gad": {
+          "q1Nervous": "1",
+          "q2UncontrollableWorry": "1",
+          "q3ExcessiveWorry": "1",
+          "q4TroubleRelaxing": "1",
+          "q5Restless": "1",
+          "q6Irritable": "1",
+          "q7Afraid": "1"
+        },
+        "note": {
+          "clinicalNotes": "Routine anxiety screen."
+        }
+      },
+      "expected": {
+        "score": 7,
+        "riskBand": "mild-anxiety",
+        "recommendedAction": "Mild anxiety (GAD-7 5–9) — active monitoring, psychoeducation, and guided self-help.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-GAD7-Q1",
+            "instrument": "gad-7",
+            "points": 1,
+            "band": "",
+            "category": "anxiety",
+            "description": "1. Feeling nervous, anxious, or on edge: 1 — Several days (+1)."
+          },
+          {
+            "id": "R-GAD7-Q2",
+            "instrument": "gad-7",
+            "points": 1,
+            "band": "",
+            "category": "anxiety",
+            "description": "2. Not being able to stop or control worrying: 1 — Several days (+1)."
+          },
+          {
+            "id": "R-GAD7-Q3",
+            "instrument": "gad-7",
+            "points": 1,
+            "band": "",
+            "category": "anxiety",
+            "description": "3. Worrying too much about different things: 1 — Several days (+1)."
+          },
+          {
+            "id": "R-GAD7-Q4",
+            "instrument": "gad-7",
+            "points": 1,
+            "band": "",
+            "category": "anxiety",
+            "description": "4. Trouble relaxing: 1 — Several days (+1)."
+          },
+          {
+            "id": "R-GAD7-Q5",
+            "instrument": "gad-7",
+            "points": 1,
+            "band": "",
+            "category": "anxiety",
+            "description": "5. Being so restless that it is hard to sit still: 1 — Several days (+1)."
+          },
+          {
+            "id": "R-GAD7-Q6",
+            "instrument": "gad-7",
+            "points": 1,
+            "band": "",
+            "category": "anxiety",
+            "description": "6. Becoming easily annoyed or irritable: 1 — Several days (+1)."
+          },
+          {
+            "id": "R-GAD7-Q7",
+            "instrument": "gad-7",
+            "points": 1,
+            "band": "",
+            "category": "anxiety",
+            "description": "7. Feeling afraid, as if something awful might happen: 1 — Several days (+1)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "moderate-14",
+      "description": "GAD-7 14 — moderate anxiety (clinical threshold flag).",
+      "state": {
+        "context": {
+          "clinicianName": "Dr R. Chen",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T10:15",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "MH-4601"
+        },
+        "gad": {
+          "q1Nervous": "2",
+          "q2UncontrollableWorry": "2",
+          "q3ExcessiveWorry": "2",
+          "q4TroubleRelaxing": "2",
+          "q5Restless": "2",
+          "q6Irritable": "2",
+          "q7Afraid": "2"
+        },
+        "note": {
+          "clinicalNotes": "Routine anxiety screen."
+        }
+      },
+      "expected": {
+        "score": 14,
+        "riskBand": "moderate-anxiety",
+        "recommendedAction": "Moderate anxiety (GAD-7 10–14; clinical cut-point >= 10) — further diagnostic evaluation for GAD/panic/PTSD and offer evidence-based psychological therapy.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-GAD7-Q1",
+            "instrument": "gad-7",
+            "points": 2,
+            "band": "",
+            "category": "anxiety",
+            "description": "1. Feeling nervous, anxious, or on edge: 2 — More than half the days (+2)."
+          },
+          {
+            "id": "R-GAD7-Q2",
+            "instrument": "gad-7",
+            "points": 2,
+            "band": "",
+            "category": "anxiety",
+            "description": "2. Not being able to stop or control worrying: 2 — More than half the days (+2)."
+          },
+          {
+            "id": "R-GAD7-Q3",
+            "instrument": "gad-7",
+            "points": 2,
+            "band": "",
+            "category": "anxiety",
+            "description": "3. Worrying too much about different things: 2 — More than half the days (+2)."
+          },
+          {
+            "id": "R-GAD7-Q4",
+            "instrument": "gad-7",
+            "points": 2,
+            "band": "",
+            "category": "anxiety",
+            "description": "4. Trouble relaxing: 2 — More than half the days (+2)."
+          },
+          {
+            "id": "R-GAD7-Q5",
+            "instrument": "gad-7",
+            "points": 2,
+            "band": "",
+            "category": "anxiety",
+            "description": "5. Being so restless that it is hard to sit still: 2 — More than half the days (+2)."
+          },
+          {
+            "id": "R-GAD7-Q6",
+            "instrument": "gad-7",
+            "points": 2,
+            "band": "",
+            "category": "anxiety",
+            "description": "6. Becoming easily annoyed or irritable: 2 — More than half the days (+2)."
+          },
+          {
+            "id": "R-GAD7-Q7",
+            "instrument": "gad-7",
+            "points": 2,
+            "band": "",
+            "category": "anxiety",
+            "description": "7. Feeling afraid, as if something awful might happen: 2 — More than half the days (+2)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-GAD7-MOD-001",
+            "category": "clinical-threshold-met",
+            "priority": "medium",
+            "description": "GAD-7 >= 10 meets validated threshold (sensitivity 89%, specificity 82%) for generalized anxiety disorder.",
+            "suggestedAction": "Conduct full anxiety/comorbid depression assessment (PHQ-9) and discuss stepped-care therapy."
+          }
+        ]
+      }
+    },
+    {
+      "name": "severe-21",
+      "description": "GAD-7 21 — severe anxiety.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr R. Chen",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T10:15",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "MH-4601"
+        },
+        "gad": {
+          "q1Nervous": "3",
+          "q2UncontrollableWorry": "3",
+          "q3ExcessiveWorry": "3",
+          "q4TroubleRelaxing": "3",
+          "q5Restless": "3",
+          "q6Irritable": "3",
+          "q7Afraid": "3"
+        },
+        "note": {
+          "clinicalNotes": "Routine anxiety screen."
+        }
+      },
+      "expected": {
+        "score": 21,
+        "riskBand": "severe-anxiety",
+        "recommendedAction": "Severe anxiety (GAD-7 15–21) — active treatment with high-intensity CBT and/or SSRI/SNRI pharmacotherapy and screen for comorbid depression.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-GAD7-Q1",
+            "instrument": "gad-7",
+            "points": 3,
+            "band": "",
+            "category": "anxiety",
+            "description": "1. Feeling nervous, anxious, or on edge: 3 — Nearly every day (+3)."
+          },
+          {
+            "id": "R-GAD7-Q2",
+            "instrument": "gad-7",
+            "points": 3,
+            "band": "",
+            "category": "anxiety",
+            "description": "2. Not being able to stop or control worrying: 3 — Nearly every day (+3)."
+          },
+          {
+            "id": "R-GAD7-Q3",
+            "instrument": "gad-7",
+            "points": 3,
+            "band": "",
+            "category": "anxiety",
+            "description": "3. Worrying too much about different things: 3 — Nearly every day (+3)."
+          },
+          {
+            "id": "R-GAD7-Q4",
+            "instrument": "gad-7",
+            "points": 3,
+            "band": "",
+            "category": "anxiety",
+            "description": "4. Trouble relaxing: 3 — Nearly every day (+3)."
+          },
+          {
+            "id": "R-GAD7-Q5",
+            "instrument": "gad-7",
+            "points": 3,
+            "band": "",
+            "category": "anxiety",
+            "description": "5. Being so restless that it is hard to sit still: 3 — Nearly every day (+3)."
+          },
+          {
+            "id": "R-GAD7-Q6",
+            "instrument": "gad-7",
+            "points": 3,
+            "band": "",
+            "category": "anxiety",
+            "description": "6. Becoming easily annoyed or irritable: 3 — Nearly every day (+3)."
+          },
+          {
+            "id": "R-GAD7-Q7",
+            "instrument": "gad-7",
+            "points": 3,
+            "band": "",
+            "category": "anxiety",
+            "description": "7. Feeling afraid, as if something awful might happen: 3 — Nearly every day (+3)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-GAD7-MOD-001",
+            "category": "clinical-threshold-met",
+            "priority": "medium",
+            "description": "GAD-7 >= 10 meets validated threshold (sensitivity 89%, specificity 82%) for generalized anxiety disorder.",
+            "suggestedAction": "Conduct full anxiety/comorbid depression assessment (PHQ-9) and discuss stepped-care therapy."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "Blank GAD-7 — withheld minimal clearance.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr R. Chen",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T10:15",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "MH-4601"
+        },
+        "gad": {
+          "q1Nervous": "",
+          "q2UncontrollableWorry": "",
+          "q3ExcessiveWorry": "",
+          "q4TroubleRelaxing": "",
+          "q5Restless": "",
+          "q6Irritable": "",
+          "q7Afraid": ""
+        },
+        "note": {
+          "clinicalNotes": "Routine anxiety screen."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "1. Feeling nervous, anxious, or on edge",
+          "2. Not being able to stop or control worrying",
+          "3. Worrying too much about different things",
+          "4. Trouble relaxing",
+          "5. Being so restless that it is hard to sit still",
+          "6. Becoming easily annoyed or irritable",
+          "7. Feeling afraid, as if something awful might happen"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing scored item(s) (7): 1. Feeling nervous, anxious, or on edge, 2. Not being able to stop or control worrying, 3. Worrying too much about different things, 4. Trouble relaxing, 5. Being so restless that it is hard to sit still, 6. Becoming easily annoyed or irritable, 7. Feeling afraid, as if something awful might happen.",
+            "suggestedAction": "Complete all scored items and re-evaluate."
+          }
+        ]
+      }
+    }
+  ]
+}

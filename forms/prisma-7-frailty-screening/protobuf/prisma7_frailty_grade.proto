@@ -1,0 +1,27 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: prisma7_frailty_grade
+
+syntax = "proto3";
+
+package form_examples.prisma_7_frailty_screening;
+
+enum Prisma7FrailtyGradeRiskBandEnum {
+  RISKBAND_UNSPECIFIED = 0;
+  RISKBAND_NEGATIVE_FRAILTY_SCREEN = 1;  // negative-frailty-screen
+  RISKBAND_POSITIVE_FRAILTY_SCREEN = 2;  // positive-frailty-screen
+  RISKBAND_HIGH_FRAILTY_CGA_URGENT = 3;  // high-frailty-cga-urgent
+}
+
+message Prisma7FrailtyGrade {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string prisma7_frailty_id = 5;  // UUID — uuid
+  int32 score = 6;  // INTEGER
+  Prisma7FrailtyGradeRiskBandEnum risk_band = 7;  // VARCHAR(30)
+  string recommended_action = 8;  // TEXT
+  string graded_at = 9;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 10;  // BOOLEAN
+  string missing_items = 11;  // JSONB — json
+}

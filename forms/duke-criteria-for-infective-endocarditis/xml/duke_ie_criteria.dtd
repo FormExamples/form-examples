@@ -1,0 +1,21 @@
+<!ELEMENT duke_ie_criteria (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,pathologic_criteria,major_microbiology,major_imaging_or_surgical,minor_predisposition,minor_fever,minor_vascular,minor_immunologic,minor_microbiology,clinical_notes)>
+<!ATTLIST duke_ie_criteria xmlns CDATA #FIXED "https://formexamples.github.io/duke-criteria-for-infective-endocarditis/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT patient_id (#PCDATA)>
+<!ELEMENT clinician_id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT patient_identifier (#PCDATA)>
+<!ELEMENT assessed_at (#PCDATA)>
+<!ELEMENT care_setting (#PCDATA)>
+<!ELEMENT pathologic_criteria (#PCDATA)>
+<!ELEMENT major_microbiology (#PCDATA)>
+<!ELEMENT major_imaging_or_surgical (#PCDATA)>
+<!ELEMENT minor_predisposition (#PCDATA)>
+<!ELEMENT minor_fever (#PCDATA)>
+<!ELEMENT minor_vascular (#PCDATA)>
+<!ELEMENT minor_immunologic (#PCDATA)>
+<!ELEMENT minor_microbiology (#PCDATA)>
+<!ELEMENT clinical_notes (#PCDATA)>

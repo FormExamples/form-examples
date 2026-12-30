@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "35560ff7-40ce-57f3-8083-01277d999367"
+  deletedAt: null
+  score: 14.2
+  riskBand: "non-severe-alcoholic-hepatitis"
+  recommendedAction: "Supportive care."
+  gradedAt: "2026-01-01T00:00:00Z"
+  maddreyMdfId: "0e418ecc-5e55-5418-af15-17bfd94544e3"
+  provisional: false
+  missingItems: []

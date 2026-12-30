@@ -1,0 +1,86 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: lrinec_score
+
+syntax = "proto3";
+
+package form_examples.lrinec_score_for_necrotizing_fasciitis;
+
+enum LrinecScoreStatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum LrinecScoreCareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_EMERGENCY = 1;  // emergency
+  CARESETTING_GENERAL_SURGERY = 2;  // general-surgery
+  CARESETTING_ICU = 3;  // icu
+}
+
+enum LrinecScoreCrpLevelEnum {
+  CRPLEVEL_UNSPECIFIED = 0;
+  CRPLEVEL_UNDER_150 = 1;  // under-150
+  CRPLEVEL_V_150_OR_MORE = 2;  // 150-or-more
+}
+
+enum LrinecScoreWbcLevelEnum {
+  WBCLEVEL_UNSPECIFIED = 0;
+  WBCLEVEL_UNDER_15 = 1;  // under-15
+  WBCLEVEL_V_15_TO_25 = 2;  // 15-to-25
+  WBCLEVEL_OVER_25 = 3;  // over-25
+}
+
+enum LrinecScoreHbLevelEnum {
+  HBLEVEL_UNSPECIFIED = 0;
+  HBLEVEL_OVER_13_5 = 1;  // over-13-5
+  HBLEVEL_V_11_TO_13_5 = 2;  // 11-to-13-5
+  HBLEVEL_UNDER_11 = 3;  // under-11
+}
+
+enum LrinecScoreSodiumLevelEnum {
+  SODIUMLEVEL_UNSPECIFIED = 0;
+  SODIUMLEVEL_V_135_OR_MORE = 1;  // 135-or-more
+  SODIUMLEVEL_UNDER_135 = 2;  // under-135
+}
+
+enum LrinecScoreCreatinineLevelEnum {
+  CREATININELEVEL_UNSPECIFIED = 0;
+  CREATININELEVEL_V_141_OR_LESS = 1;  // 141-or-less
+  CREATININELEVEL_OVER_141 = 2;  // over-141
+}
+
+enum LrinecScoreGlucoseLevelEnum {
+  GLUCOSELEVEL_UNSPECIFIED = 0;
+  GLUCOSELEVEL_V_10_OR_LESS = 1;  // 10-or-less
+  GLUCOSELEVEL_OVER_10 = 2;  // over-10
+}
+
+enum LrinecScorePainOutOfProportionEnum {
+  PAINOUTOFPROPORTION_UNSPECIFIED = 0;
+  PAINOUTOFPROPORTION_YES = 1;  // yes
+  PAINOUTOFPROPORTION_NO = 2;  // no
+}
+
+message LrinecScore {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  LrinecScoreStatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  LrinecScoreCareSettingEnum care_setting = 10;  // VARCHAR(30)
+  LrinecScoreCrpLevelEnum crp_level = 11;  // VARCHAR(15)
+  LrinecScoreWbcLevelEnum wbc_level = 12;  // VARCHAR(15)
+  LrinecScoreHbLevelEnum hb_level = 13;  // VARCHAR(15)
+  LrinecScoreSodiumLevelEnum sodium_level = 14;  // VARCHAR(15)
+  LrinecScoreCreatinineLevelEnum creatinine_level = 15;  // VARCHAR(15)
+  LrinecScoreGlucoseLevelEnum glucose_level = 16;  // VARCHAR(15)
+  LrinecScorePainOutOfProportionEnum pain_out_of_proportion = 17;  // VARCHAR(5)
+  string clinical_notes = 18;  // TEXT
+}

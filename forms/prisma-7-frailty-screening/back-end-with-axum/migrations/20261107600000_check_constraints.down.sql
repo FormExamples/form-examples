@@ -1,0 +1,17 @@
+ALTER TABLE "prisma7_frailty_grade_flags" DROP CONSTRAINT IF EXISTS "prisma7_frailty_grade_flags_priority_check";
+ALTER TABLE "prisma7_frailty_grade_flags" DROP CONSTRAINT IF EXISTS "prisma7_frailty_grade_flags_category_check";
+ALTER TABLE "prisma7_frailty_grade_rules" DROP CONSTRAINT IF EXISTS "prisma7_frailty_grade_rules_band_check";
+ALTER TABLE "prisma7_frailty_grade_rules" DROP CONSTRAINT IF EXISTS "prisma7_frailty_grade_rules_instrument_check";
+ALTER TABLE "prisma7_frailty_grades" DROP CONSTRAINT IF EXISTS "prisma7_frailty_grades_risk_band_check";
+ALTER TABLE "prisma7_frailties" DROP CONSTRAINT IF EXISTS "prisma7_frailties_uses_mobility_aid_check";
+ALTER TABLE "prisma7_frailties" DROP CONSTRAINT IF EXISTS "prisma7_frailties_can_count_on_someone_check";
+ALTER TABLE "prisma7_frailties" DROP CONSTRAINT IF EXISTS "prisma7_frailties_health_requires_staying_home_check";
+ALTER TABLE "prisma7_frailties" DROP CONSTRAINT IF EXISTS "prisma7_frailties_need_regular_help_check";
+ALTER TABLE "prisma7_frailties" DROP CONSTRAINT IF EXISTS "prisma7_frailties_health_limits_activities_check";
+ALTER TABLE "prisma7_frailties" DROP CONSTRAINT IF EXISTS "prisma7_frailties_male_sex_check";
+ALTER TABLE "prisma7_frailties" DROP CONSTRAINT IF EXISTS "prisma7_frailties_age_over_85_check";
+ALTER TABLE "prisma7_frailties" DROP CONSTRAINT IF EXISTS "prisma7_frailties_care_setting_check";
+ALTER TABLE "prisma7_frailties" DROP CONSTRAINT IF EXISTS "prisma7_frailties_status_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_registration_body_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_role_check";
+ALTER TABLE "patients" DROP CONSTRAINT IF EXISTS "patients_sex_check";

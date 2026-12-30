@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "98c125ad-0a97-555e-9ae1-086a70fad234"
+  deletedAt: null
+  score: 0
+  riskBand: "minimal-depression"
+  recommendedAction: "Routine care."
+  gradedAt: "2026-01-01T00:00:00Z"
+  phq9DepressionId: "c2efe9c4-bd1a-51df-ad5f-66cc9c89c9bd"
+  provisional: false
+  missingItems: []

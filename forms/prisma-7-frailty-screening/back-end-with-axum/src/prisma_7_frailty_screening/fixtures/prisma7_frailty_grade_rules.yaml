@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "8ebebc73-4281-5f27-8c1f-37cb1936991f"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "prisma-7"
+  points: 1
+  band: "negative-frailty-screen"
+  category: "criterion"
+  description: "Sample grading rule"
+  prisma7FrailtyGradeId: "504d80c6-6569-57fa-a571-386d4bff8462"

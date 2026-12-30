@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE who_asrs_adhd_grade SYSTEM "who_asrs_adhd_grade.dtd">
+<who_asrs_adhd_grade xmlns="https://formexamples.github.io/asrs-v1-1-adult-adhd-screener/xml">
+<id>7c63455b-6212-5507-a4b8-b958fc8c5e6f</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<who_asrs_adhd_id>ed79d693-a0e5-5bb5-aa50-023ccd4656b3</who_asrs_adhd_id>
+<score>5</score>
+<risk_band>unlikely-adult-adhd</risk_band>
+<recommended_action></recommended_action>
+<graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
+</who_asrs_adhd_grade>

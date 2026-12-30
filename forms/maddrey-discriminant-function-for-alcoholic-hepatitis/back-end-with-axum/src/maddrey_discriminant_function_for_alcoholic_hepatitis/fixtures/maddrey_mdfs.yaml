@@ -1,0 +1,15 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "0e418ecc-5e55-5418-af15-17bfd94544e3"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "hepatology"
+  patientPtSec: 14.0
+  controlPtSec: 12.0
+  bilirubinUmolL: 85.5
+  infectionScreened: "yes"
+  clinicalNotes: "Non-severe."
+  patientId: "5421502c-687f-5159-85ca-9c5ebc769d60"
+  clinicianId: null

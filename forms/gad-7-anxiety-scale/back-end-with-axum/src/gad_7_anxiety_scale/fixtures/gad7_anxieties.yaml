@@ -1,0 +1,18 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "18e9b101-3046-5047-ade3-19f517fbae60"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "primary-care"
+  q1Nervous: "0"
+  q2UncontrollableWorry: "0"
+  q3ExcessiveWorry: "0"
+  q4TroubleRelaxing: "0"
+  q5Restless: "0"
+  q6Irritable: "0"
+  q7Afraid: "0"
+  clinicalNotes: "Minimal anxiety."
+  patientId: "1ddd3f0e-9d17-544c-b1e6-422c376124d3"
+  clinicianId: null

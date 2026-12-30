@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "4140af27-c449-5b40-9042-175e77de1975"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "gds-15"
+  points: 1
+  band: "normal-mood"
+  category: "criterion"
+  description: "Sample grading rule"
+  gds15DepressionGradeId: "1384a759-1b2c-5f8a-b92b-ede527a7f945"

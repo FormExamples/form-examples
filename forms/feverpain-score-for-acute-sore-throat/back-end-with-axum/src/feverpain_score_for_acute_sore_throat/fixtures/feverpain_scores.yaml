@@ -1,0 +1,16 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "0d3a1bc0-4aba-5bac-ac37-4f7ba9e6a679"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "primary-care"
+  feverPast24h: "no"
+  purulence: "no"
+  attendRapidly: "no"
+  inflamedTonsils: "no"
+  noCoughOrCoryza: "no"
+  clinicalNotes: "Viral pharyngitis."
+  patientId: "97b5c52c-c9fb-5716-8a10-ec7f45206b7b"
+  clinicianId: null

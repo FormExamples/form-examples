@@ -1,0 +1,91 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: duke_ie_criteria
+
+syntax = "proto3";
+
+package form_examples.duke_criteria_for_infective_endocarditis;
+
+enum DukeIeCriteriaStatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum DukeIeCriteriaCareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_INFECTIOUS_DISEASES = 1;  // infectious-diseases
+  CARESETTING_CARDIOLOGY = 2;  // cardiology
+  CARESETTING_ACUTE_MEDICINE = 3;  // acute-medicine
+}
+
+enum DukeIeCriteriaPathologicCriteriaEnum {
+  PATHOLOGICCRITERIA_UNSPECIFIED = 0;
+  PATHOLOGICCRITERIA_YES = 1;  // yes
+  PATHOLOGICCRITERIA_NO = 2;  // no
+}
+
+enum DukeIeCriteriaMajorMicrobiologyEnum {
+  MAJORMICROBIOLOGY_UNSPECIFIED = 0;
+  MAJORMICROBIOLOGY_YES = 1;  // yes
+  MAJORMICROBIOLOGY_NO = 2;  // no
+}
+
+enum DukeIeCriteriaMajorImagingOrSurgicalEnum {
+  MAJORIMAGINGORSURGICAL_UNSPECIFIED = 0;
+  MAJORIMAGINGORSURGICAL_YES = 1;  // yes
+  MAJORIMAGINGORSURGICAL_NO = 2;  // no
+}
+
+enum DukeIeCriteriaMinorPredispositionEnum {
+  MINORPREDISPOSITION_UNSPECIFIED = 0;
+  MINORPREDISPOSITION_YES = 1;  // yes
+  MINORPREDISPOSITION_NO = 2;  // no
+}
+
+enum DukeIeCriteriaMinorFeverEnum {
+  MINORFEVER_UNSPECIFIED = 0;
+  MINORFEVER_YES = 1;  // yes
+  MINORFEVER_NO = 2;  // no
+}
+
+enum DukeIeCriteriaMinorVascularEnum {
+  MINORVASCULAR_UNSPECIFIED = 0;
+  MINORVASCULAR_YES = 1;  // yes
+  MINORVASCULAR_NO = 2;  // no
+}
+
+enum DukeIeCriteriaMinorImmunologicEnum {
+  MINORIMMUNOLOGIC_UNSPECIFIED = 0;
+  MINORIMMUNOLOGIC_YES = 1;  // yes
+  MINORIMMUNOLOGIC_NO = 2;  // no
+}
+
+enum DukeIeCriteriaMinorMicrobiologyEnum {
+  MINORMICROBIOLOGY_UNSPECIFIED = 0;
+  MINORMICROBIOLOGY_YES = 1;  // yes
+  MINORMICROBIOLOGY_NO = 2;  // no
+}
+
+message DukeIeCriteria {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  DukeIeCriteriaStatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  DukeIeCriteriaCareSettingEnum care_setting = 10;  // VARCHAR(30)
+  DukeIeCriteriaPathologicCriteriaEnum pathologic_criteria = 11;  // VARCHAR(5)
+  DukeIeCriteriaMajorMicrobiologyEnum major_microbiology = 12;  // VARCHAR(5)
+  DukeIeCriteriaMajorImagingOrSurgicalEnum major_imaging_or_surgical = 13;  // VARCHAR(5)
+  DukeIeCriteriaMinorPredispositionEnum minor_predisposition = 14;  // VARCHAR(5)
+  DukeIeCriteriaMinorFeverEnum minor_fever = 15;  // VARCHAR(5)
+  DukeIeCriteriaMinorVascularEnum minor_vascular = 16;  // VARCHAR(5)
+  DukeIeCriteriaMinorImmunologicEnum minor_immunologic = 17;  // VARCHAR(5)
+  DukeIeCriteriaMinorMicrobiologyEnum minor_microbiology = 18;  // VARCHAR(5)
+  string clinical_notes = 19;  // TEXT
+}

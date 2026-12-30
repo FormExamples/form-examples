@@ -1,0 +1,37 @@
+{
+  "resourceType": "DetectedIssue",
+  "id": "38e3d393-c317-5cb6-9571-29eab6e87102",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "urn:form-examples:lrinec-score-for-necrotizing-fasciitis",
+          "code": "grading-additional-flag",
+          "display": "clinical-override-alert"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "urn:form-examples:lrinec-score-for-necrotizing-fasciitis:flags",
+        "code": "FLAG-001",
+        "display": "Safety flag"
+      }
+    ]
+  },
+  "severity": "low",
+  "subject": {
+    "reference": "Patient/7f8a9e94-106e-55f4-866e-54f2d0db4592"
+  },
+  "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+  "detail": "Clinical flag detected."
+}

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE who_asrs_adhd SYSTEM "who_asrs_adhd.dtd">
+<who_asrs_adhd xmlns="https://formexamples.github.io/asrs-v1-1-adult-adhd-screener/xml">
+<id>ed79d693-a0e5-5bb5-aa50-023ccd4656b3</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>5036b4ff-a0ba-539a-9bf5-0d75476e7abf</patient_id>
+<clinician_id>0cf23168-74af-5b65-af4d-201c262e5472</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>primary-care</care_setting>
+<a1_wrap_up_details>never</a1_wrap_up_details>
+<a2_organization>never</a2_organization>
+<a3_appointments>never</a3_appointments>
+<a4_avoid_thought_tasks>never</a4_avoid_thought_tasks>
+<a5_fidget>never</a5_fidget>
+<a6_overly_active>never</a6_overly_active>
+<part_b_shaded_count>0-to-3</part_b_shaded_count>
+<clinical_notes>Example text.</clinical_notes>
+</who_asrs_adhd>

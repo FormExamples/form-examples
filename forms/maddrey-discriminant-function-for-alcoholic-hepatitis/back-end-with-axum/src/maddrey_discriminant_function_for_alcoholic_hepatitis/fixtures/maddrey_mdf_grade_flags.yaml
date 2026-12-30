@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "d674e627-4789-5d00-ba3a-d86065a7b827"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "corticosteroid-evaluation"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  maddreyMdfGradeId: "35560ff7-40ce-57f3-8083-01277d999367"

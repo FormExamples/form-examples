@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "4c74a387-f61c-5bb2-91d1-c8a3610a40af"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "gad-7"
+  points: 1
+  band: "minimal-anxiety"
+  category: "criterion"
+  description: "Sample grading rule"
+  gad7AnxietyGradeId: "100cc40e-2a06-542f-bb6c-74d480cd55e5"

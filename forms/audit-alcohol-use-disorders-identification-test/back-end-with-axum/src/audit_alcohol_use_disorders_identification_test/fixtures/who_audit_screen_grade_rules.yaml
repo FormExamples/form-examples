@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "3e5df2eb-19b3-577c-99e0-1b63297d0a83"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "who-audit"
+  points: 1
+  band: "low-risk-drinking"
+  category: "criterion"
+  description: "Sample grading rule"
+  whoAuditScreenGradeId: "d9f9a8e7-e25a-54c4-8ccf-97fe733b5b9a"

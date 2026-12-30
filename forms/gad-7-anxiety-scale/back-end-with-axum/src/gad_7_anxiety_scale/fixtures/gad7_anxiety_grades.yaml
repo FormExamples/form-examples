@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "100cc40e-2a06-542f-bb6c-74d480cd55e5"
+  deletedAt: null
+  score: 0
+  riskBand: "minimal-anxiety"
+  recommendedAction: "Routine care."
+  gradedAt: "2026-01-01T00:00:00Z"
+  gad7AnxietyId: "18e9b101-3046-5047-ade3-19f517fbae60"
+  provisional: false
+  missingItems: []

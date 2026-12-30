@@ -1,0 +1,268 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for LRINEC Score for Necrotizing Fasciitis. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "low-lrinec-zero",
+      "description": "LRINEC 0 with no clinical red flags.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr R. Adams",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T16:00",
+          "careSetting": "emergency"
+        },
+        "identification": {
+          "patientIdentifier": "SUR-4201"
+        },
+        "lab": {
+          "crpLevel": "under-150",
+          "wbcLevel": "under-15",
+          "hbLevel": "over-13-5",
+          "sodiumLevel": "135-or-more",
+          "creatinineLevel": "141-or-less",
+          "glucoseLevel": "10-or-less",
+          "painOutOfProportion": "no"
+        },
+        "note": {
+          "clinicalNotes": "Uncomplicated cellulitis; marked border for serial monitoring."
+        }
+      },
+      "expected": {
+        "score": 0,
+        "riskBand": "low-lrinec-does-not-exclude",
+        "recommendedAction": "LRINEC <= 5 — WARNING: a low LRINEC score NEVER excludes necrotizing fasciitis; rely on clinical exam and escalate immediately if severe pain out of proportion or rapid progression develops.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "intermediate-lrinec-6",
+      "description": "LRINEC 6 (CRP>=150, WBC 15-25, Hb 11-13.5).",
+      "state": {
+        "context": {
+          "clinicianName": "Dr R. Adams",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T16:00",
+          "careSetting": "emergency"
+        },
+        "identification": {
+          "patientIdentifier": "SUR-4201"
+        },
+        "lab": {
+          "crpLevel": "150-or-more",
+          "wbcLevel": "15-to-25",
+          "hbLevel": "11-to-13-5",
+          "sodiumLevel": "135-or-more",
+          "creatinineLevel": "141-or-less",
+          "glucoseLevel": "10-or-less",
+          "painOutOfProportion": "no"
+        },
+        "note": {
+          "clinicalNotes": "Uncomplicated cellulitis; marked border for serial monitoring."
+        }
+      },
+      "expected": {
+        "score": 6,
+        "riskBand": "intermediate-risk-surgical-review",
+        "recommendedAction": "LRINEC 6–7 (intermediate suspicion for necrotizing fasciitis) — urgent senior surgical review, serial examination, and early IV antimicrobials; do not delay surgery for imaging if unstable.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-LRINEC-CRP",
+            "instrument": "lrinec",
+            "points": 4,
+            "band": "",
+            "category": "inflammation",
+            "description": "CRP >= 150 mg/L (+4)."
+          },
+          {
+            "id": "R-LRINEC-WBC",
+            "instrument": "lrinec",
+            "points": 1,
+            "band": "",
+            "category": "haematology",
+            "description": "WBC 15–25 ×10⁹/L (+1)."
+          },
+          {
+            "id": "R-LRINEC-HB",
+            "instrument": "lrinec",
+            "points": 1,
+            "band": "",
+            "category": "haematology",
+            "description": "Haemoglobin 11.0–13.5 g/dL (+1)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-LRINEC-SURG-001",
+            "category": "urgent-surgical-escalation",
+            "priority": "high",
+            "description": "LRINEC >= 6 warrants immediate surgical consultation for possible necrotizing soft-tissue infection.",
+            "suggestedAction": "Administer broad-spectrum IV antibiotics plus anti-toxin agent (e.g. clindamycin/linezolid) and notify surgical team immediately."
+          }
+        ]
+      }
+    },
+    {
+      "name": "high-lrinec-13-red-flag",
+      "description": "LRINEC 13 + clinical pain out of proportion — emergency debridement.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr R. Adams",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T16:00",
+          "careSetting": "emergency"
+        },
+        "identification": {
+          "patientIdentifier": "SUR-4201"
+        },
+        "lab": {
+          "crpLevel": "150-or-more",
+          "wbcLevel": "over-25",
+          "hbLevel": "under-11",
+          "sodiumLevel": "under-135",
+          "creatinineLevel": "over-141",
+          "glucoseLevel": "over-10",
+          "painOutOfProportion": "yes"
+        },
+        "note": {
+          "clinicalNotes": "Uncomplicated cellulitis; marked border for serial monitoring."
+        }
+      },
+      "expected": {
+        "score": 13,
+        "riskBand": "high-risk-urgent-debridement",
+        "recommendedAction": "LRINEC >= 8 (strongly predictive of necrotizing soft-tissue infection) — EMERGENCY surgical exploration/debridement, broad-spectrum IV antibiotics + clindamycin, and ICU resuscitation.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-LRINEC-CRP",
+            "instrument": "lrinec",
+            "points": 4,
+            "band": "",
+            "category": "inflammation",
+            "description": "CRP >= 150 mg/L (+4)."
+          },
+          {
+            "id": "R-LRINEC-WBC",
+            "instrument": "lrinec",
+            "points": 2,
+            "band": "",
+            "category": "haematology",
+            "description": "WBC > 25 ×10⁹/L (+2)."
+          },
+          {
+            "id": "R-LRINEC-HB",
+            "instrument": "lrinec",
+            "points": 2,
+            "band": "",
+            "category": "haematology",
+            "description": "Haemoglobin < 11.0 g/dL (+2)."
+          },
+          {
+            "id": "R-LRINEC-NA",
+            "instrument": "lrinec",
+            "points": 2,
+            "band": "",
+            "category": "chemistry",
+            "description": "Serum sodium < 135 mmol/L (+2)."
+          },
+          {
+            "id": "R-LRINEC-CR",
+            "instrument": "lrinec",
+            "points": 2,
+            "band": "",
+            "category": "renal",
+            "description": "Serum creatinine > 141 µmol/L / 1.6 mg/dL (+2)."
+          },
+          {
+            "id": "R-LRINEC-GLU",
+            "instrument": "lrinec",
+            "points": 1,
+            "band": "",
+            "category": "chemistry",
+            "description": "Serum glucose > 10 mmol/L / 180 mg/dL (+1)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-LRINEC-CLIN-001",
+            "category": "clinical-override-alert",
+            "priority": "high",
+            "description": "Clinical red flag present (pain out of proportion / crepitus / bullae / shock) — OVERRIDES any low LRINEC score.",
+            "suggestedAction": "Summon emergency surgeon immediately for operative exploration regardless of LRINEC score."
+          },
+          {
+            "id": "F-LRINEC-SURG-001",
+            "category": "urgent-surgical-escalation",
+            "priority": "high",
+            "description": "LRINEC >= 6 warrants immediate surgical consultation for possible necrotizing soft-tissue infection.",
+            "suggestedAction": "Administer broad-spectrum IV antibiotics plus anti-toxin agent (e.g. clindamycin/linezolid) and notify surgical team immediately."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "Blank LRINEC labs — withheld low-LRINEC band.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr R. Adams",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T16:00",
+          "careSetting": "emergency"
+        },
+        "identification": {
+          "patientIdentifier": "SUR-4201"
+        },
+        "lab": {
+          "crpLevel": "",
+          "wbcLevel": "",
+          "hbLevel": "",
+          "sodiumLevel": "",
+          "creatinineLevel": "",
+          "glucoseLevel": "",
+          "painOutOfProportion": ""
+        },
+        "note": {
+          "clinicalNotes": "Uncomplicated cellulitis; marked border for serial monitoring."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "C-Reactive Protein (CRP)",
+          "Total White Cell Count (×10⁹/L)",
+          "Haemoglobin (g/dL)",
+          "Serum Sodium (mmol/L)",
+          "Serum Creatinine",
+          "Serum Glucose",
+          "Clinical red flag: severe pain out of proportion, crepitus, haemorrhagic bullae, or shock?"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing scored item(s) (7): C-Reactive Protein (CRP), Total White Cell Count (×10⁹/L), Haemoglobin (g/dL), Serum Sodium (mmol/L), Serum Creatinine, Serum Glucose, Clinical red flag: severe pain out of proportion, crepitus, haemorrhagic bullae, or shock?.",
+            "suggestedAction": "Complete all scored items and re-evaluate."
+          }
+        ]
+      }
+    }
+  ]
+}

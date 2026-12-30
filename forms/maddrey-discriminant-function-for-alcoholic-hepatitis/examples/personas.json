@@ -1,0 +1,155 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for Maddrey's Discriminant Function for Alcoholic Hepatitis. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "non-severe-14",
+      "description": "PT 14 vs 12, bilirubin 85.5 umol/L (5 mg/dL) -> mDF 14.2 (non-severe).",
+      "state": {
+        "context": {
+          "clinicianName": "Dr G. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T14:00",
+          "careSetting": "hepatology"
+        },
+        "identification": {
+          "patientIdentifier": "HEP-4301"
+        },
+        "labs": {
+          "patientPtSec": 14,
+          "controlPtSec": 12,
+          "bilirubinUmolL": 85.5,
+          "infectionScreened": "yes"
+        },
+        "note": {
+          "clinicalNotes": "Mild alcoholic hepatitis, nutrition and alcohol team involved."
+        }
+      },
+      "expected": {
+        "score": 14.2,
+        "riskBand": "non-severe-alcoholic-hepatitis",
+        "recommendedAction": "Non-severe alcoholic hepatitis (mDF < 32) — corticosteroids not indicated; prioritize alcohol abstinence support, nutritional therapy, and thiamine.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-MDF-CALC",
+            "instrument": "maddrey-mdf",
+            "points": 14,
+            "band": "",
+            "category": "discriminant-function",
+            "description": "Maddrey mDF = 14.2 (PT 14s vs control 12s; bilirubin 85.5 µmol/L = 5.0 mg/dL)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "severe-unscreened",
+      "description": "PT 22 vs 12, bilirubin 265 umol/L (15.5 mg/dL) -> mDF 61.5 with pending infection screen.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr G. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T14:00",
+          "careSetting": "hepatology"
+        },
+        "identification": {
+          "patientIdentifier": "HEP-4301"
+        },
+        "labs": {
+          "patientPtSec": 22,
+          "controlPtSec": 12,
+          "bilirubinUmolL": 265,
+          "infectionScreened": "no"
+        },
+        "note": {
+          "clinicalNotes": "Mild alcoholic hepatitis, nutrition and alcohol team involved."
+        }
+      },
+      "expected": {
+        "score": 61.5,
+        "riskBand": "severe-alcoholic-hepatitis",
+        "recommendedAction": "Severe alcoholic hepatitis (mDF >= 32) — high short-term mortality; complete infection screen, optimize nutrition/thiamine, and assess for prednisolone + Day-7 Lille response.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-MDF-CALC",
+            "instrument": "maddrey-mdf",
+            "points": 62,
+            "band": "",
+            "category": "discriminant-function",
+            "description": "Maddrey mDF = 61.5 (PT 22s vs control 12s; bilirubin 265 µmol/L = 15.5 mg/dL)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-MDF-SEV-001",
+            "category": "corticosteroid-evaluation",
+            "priority": "high",
+            "description": "Maddrey mDF 61.5 (>= 32) indicates severe alcoholic hepatitis with high 28-day mortality.",
+            "suggestedAction": "Refer to hepatology, evaluate prednisolone 40 mg/day eligibility (STOPAH/EASL), and plan Day-7 Lille score reassessment."
+          },
+          {
+            "id": "F-MDF-INF-001",
+            "category": "infection-screen-required",
+            "priority": "high",
+            "description": "Severe alcoholic hepatitis (mDF >= 32) without completed infection screen (ascitic tap, blood/urine cultures, CXR).",
+            "suggestedAction": "Complete full septic screen and exclude active infection/GI bleed before starting corticosteroids."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "Missing lab values — withheld non-severe band.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr G. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T14:00",
+          "careSetting": "hepatology"
+        },
+        "identification": {
+          "patientIdentifier": "HEP-4301"
+        },
+        "labs": {
+          "patientPtSec": null,
+          "controlPtSec": null,
+          "bilirubinUmolL": null,
+          "infectionScreened": ""
+        },
+        "note": {
+          "clinicalNotes": "Mild alcoholic hepatitis, nutrition and alcohol team involved."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "Patient prothrombin time (seconds)",
+          "Laboratory control PT (seconds)",
+          "Serum bilirubin (µmol/L)",
+          "Active infection screen status"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing Maddrey mDF input(s) (4): Patient prothrombin time (seconds), Laboratory control PT (seconds), Serum bilirubin (µmol/L), Active infection screen status.",
+            "suggestedAction": "Provide PT, control PT, serum bilirubin, and infection-screen status."
+          }
+        ]
+      }
+    }
+  ]
+}

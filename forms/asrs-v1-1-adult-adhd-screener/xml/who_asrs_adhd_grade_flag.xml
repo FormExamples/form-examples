@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE who_asrs_adhd_grade_flag SYSTEM "who_asrs_adhd_grade_flag.dtd">
+<who_asrs_adhd_grade_flag xmlns="https://formexamples.github.io/asrs-v1-1-adult-adhd-screener/xml">
+<id>5ab6737c-9c94-5e8f-be1e-e89386bde39c</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<who_asrs_adhd_grade_id>7c63455b-6212-5507-a4b8-b958fc8c5e6f</who_asrs_adhd_grade_id>
+<flag_id>3c931b37-5a81-54b4-ab46-c805f6de6e84</flag_id>
+<category>specialist-adhd-referral</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</who_asrs_adhd_grade_flag>

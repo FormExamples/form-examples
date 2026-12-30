@@ -1,0 +1,37 @@
+{
+  "resourceType": "DetectedIssue",
+  "id": "ed6af41f-9a6e-551a-9c6a-93e808e96c40",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "urn:form-examples:maddrey-discriminant-function-for-alcoholic-hepatitis",
+          "code": "grading-additional-flag",
+          "display": "corticosteroid-evaluation"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "urn:form-examples:maddrey-discriminant-function-for-alcoholic-hepatitis:flags",
+        "code": "FLAG-001",
+        "display": "Safety flag"
+      }
+    ]
+  },
+  "severity": "low",
+  "subject": {
+    "reference": "Patient/a211648c-7404-5172-8620-08ab27119554"
+  },
+  "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+  "detail": "Clinical flag detected."
+}

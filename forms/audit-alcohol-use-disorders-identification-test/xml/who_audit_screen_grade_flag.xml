@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE who_audit_screen_grade_flag SYSTEM "who_audit_screen_grade_flag.dtd">
+<who_audit_screen_grade_flag xmlns="https://formexamples.github.io/audit-alcohol-use-disorders-identification-test/xml">
+<id>8eda2563-a1c1-5e97-a5b1-a4660414a28b</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<who_audit_screen_grade_id>866150c7-17cc-554d-b20e-55eb49093517</who_audit_screen_grade_id>
+<flag_id>af8d90ae-5244-525e-8288-1109943e4bb1</flag_id>
+<category>withdrawal-safety-warning</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</who_audit_screen_grade_flag>

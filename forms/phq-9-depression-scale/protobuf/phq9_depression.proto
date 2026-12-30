@@ -1,0 +1,117 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: phq9_depression
+
+syntax = "proto3";
+
+package form_examples.phq_9_depression_scale;
+
+enum Phq9DepressionStatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum Phq9DepressionCareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_PRIMARY_CARE = 1;  // primary-care
+  CARESETTING_TALKING_THERAPIES = 2;  // talking-therapies
+  CARESETTING_PSYCHIATRY = 3;  // psychiatry
+  CARESETTING_SELF_ASSESSMENT = 4;  // self-assessment
+}
+
+enum Phq9DepressionQ1AnhedoniaEnum {
+  Q1ANHEDONIA_UNSPECIFIED = 0;
+  Q1ANHEDONIA_V_0 = 1;  // 0
+  Q1ANHEDONIA_V_1 = 2;  // 1
+  Q1ANHEDONIA_V_2 = 3;  // 2
+  Q1ANHEDONIA_V_3 = 4;  // 3
+}
+
+enum Phq9DepressionQ2DepressedMoodEnum {
+  Q2DEPRESSEDMOOD_UNSPECIFIED = 0;
+  Q2DEPRESSEDMOOD_V_0 = 1;  // 0
+  Q2DEPRESSEDMOOD_V_1 = 2;  // 1
+  Q2DEPRESSEDMOOD_V_2 = 3;  // 2
+  Q2DEPRESSEDMOOD_V_3 = 4;  // 3
+}
+
+enum Phq9DepressionQ3SleepEnum {
+  Q3SLEEP_UNSPECIFIED = 0;
+  Q3SLEEP_V_0 = 1;  // 0
+  Q3SLEEP_V_1 = 2;  // 1
+  Q3SLEEP_V_2 = 3;  // 2
+  Q3SLEEP_V_3 = 4;  // 3
+}
+
+enum Phq9DepressionQ4FatigueEnum {
+  Q4FATIGUE_UNSPECIFIED = 0;
+  Q4FATIGUE_V_0 = 1;  // 0
+  Q4FATIGUE_V_1 = 2;  // 1
+  Q4FATIGUE_V_2 = 3;  // 2
+  Q4FATIGUE_V_3 = 4;  // 3
+}
+
+enum Phq9DepressionQ5AppetiteEnum {
+  Q5APPETITE_UNSPECIFIED = 0;
+  Q5APPETITE_V_0 = 1;  // 0
+  Q5APPETITE_V_1 = 2;  // 1
+  Q5APPETITE_V_2 = 3;  // 2
+  Q5APPETITE_V_3 = 4;  // 3
+}
+
+enum Phq9DepressionQ6GuiltEnum {
+  Q6GUILT_UNSPECIFIED = 0;
+  Q6GUILT_V_0 = 1;  // 0
+  Q6GUILT_V_1 = 2;  // 1
+  Q6GUILT_V_2 = 3;  // 2
+  Q6GUILT_V_3 = 4;  // 3
+}
+
+enum Phq9DepressionQ7ConcentrationEnum {
+  Q7CONCENTRATION_UNSPECIFIED = 0;
+  Q7CONCENTRATION_V_0 = 1;  // 0
+  Q7CONCENTRATION_V_1 = 2;  // 1
+  Q7CONCENTRATION_V_2 = 3;  // 2
+  Q7CONCENTRATION_V_3 = 4;  // 3
+}
+
+enum Phq9DepressionQ8PsychomotorEnum {
+  Q8PSYCHOMOTOR_UNSPECIFIED = 0;
+  Q8PSYCHOMOTOR_V_0 = 1;  // 0
+  Q8PSYCHOMOTOR_V_1 = 2;  // 1
+  Q8PSYCHOMOTOR_V_2 = 3;  // 2
+  Q8PSYCHOMOTOR_V_3 = 4;  // 3
+}
+
+enum Phq9DepressionQ9SelfHarmEnum {
+  Q9SELFHARM_UNSPECIFIED = 0;
+  Q9SELFHARM_V_0 = 1;  // 0
+  Q9SELFHARM_V_1 = 2;  // 1
+  Q9SELFHARM_V_2 = 3;  // 2
+  Q9SELFHARM_V_3 = 4;  // 3
+}
+
+message Phq9Depression {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  Phq9DepressionStatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  Phq9DepressionCareSettingEnum care_setting = 10;  // VARCHAR(30)
+  Phq9DepressionQ1AnhedoniaEnum q1_anhedonia = 11;  // VARCHAR(5)
+  Phq9DepressionQ2DepressedMoodEnum q2_depressed_mood = 12;  // VARCHAR(5)
+  Phq9DepressionQ3SleepEnum q3_sleep = 13;  // VARCHAR(5)
+  Phq9DepressionQ4FatigueEnum q4_fatigue = 14;  // VARCHAR(5)
+  Phq9DepressionQ5AppetiteEnum q5_appetite = 15;  // VARCHAR(5)
+  Phq9DepressionQ6GuiltEnum q6_guilt = 16;  // VARCHAR(5)
+  Phq9DepressionQ7ConcentrationEnum q7_concentration = 17;  // VARCHAR(5)
+  Phq9DepressionQ8PsychomotorEnum q8_psychomotor = 18;  // VARCHAR(5)
+  Phq9DepressionQ9SelfHarmEnum q9_self_harm = 19;  // VARCHAR(5)
+  string clinical_notes = 20;  // TEXT
+}

@@ -1,0 +1,15 @@
+ALTER TABLE "feverpain_score_grade_flags" DROP CONSTRAINT IF EXISTS "feverpain_score_grade_flags_priority_check";
+ALTER TABLE "feverpain_score_grade_flags" DROP CONSTRAINT IF EXISTS "feverpain_score_grade_flags_category_check";
+ALTER TABLE "feverpain_score_grade_rules" DROP CONSTRAINT IF EXISTS "feverpain_score_grade_rules_band_check";
+ALTER TABLE "feverpain_score_grade_rules" DROP CONSTRAINT IF EXISTS "feverpain_score_grade_rules_instrument_check";
+ALTER TABLE "feverpain_score_grades" DROP CONSTRAINT IF EXISTS "feverpain_score_grades_risk_band_check";
+ALTER TABLE "feverpain_scores" DROP CONSTRAINT IF EXISTS "feverpain_scores_no_cough_or_coryza_check";
+ALTER TABLE "feverpain_scores" DROP CONSTRAINT IF EXISTS "feverpain_scores_inflamed_tonsils_check";
+ALTER TABLE "feverpain_scores" DROP CONSTRAINT IF EXISTS "feverpain_scores_attend_rapidly_check";
+ALTER TABLE "feverpain_scores" DROP CONSTRAINT IF EXISTS "feverpain_scores_purulence_check";
+ALTER TABLE "feverpain_scores" DROP CONSTRAINT IF EXISTS "feverpain_scores_fever_past_24h_check";
+ALTER TABLE "feverpain_scores" DROP CONSTRAINT IF EXISTS "feverpain_scores_care_setting_check";
+ALTER TABLE "feverpain_scores" DROP CONSTRAINT IF EXISTS "feverpain_scores_status_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_registration_body_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_role_check";
+ALTER TABLE "patients" DROP CONSTRAINT IF EXISTS "patients_sex_check";

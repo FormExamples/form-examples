@@ -1,0 +1,18 @@
+<!ELEMENT feverpain_score (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,fever_past_24h,purulence,attend_rapidly,inflamed_tonsils,no_cough_or_coryza,clinical_notes)>
+<!ATTLIST feverpain_score xmlns CDATA #FIXED "https://formexamples.github.io/feverpain-score-for-acute-sore-throat/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT patient_id (#PCDATA)>
+<!ELEMENT clinician_id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT patient_identifier (#PCDATA)>
+<!ELEMENT assessed_at (#PCDATA)>
+<!ELEMENT care_setting (#PCDATA)>
+<!ELEMENT fever_past_24h (#PCDATA)>
+<!ELEMENT purulence (#PCDATA)>
+<!ELEMENT attend_rapidly (#PCDATA)>
+<!ELEMENT inflamed_tonsils (#PCDATA)>
+<!ELEMENT no_cough_or_coryza (#PCDATA)>
+<!ELEMENT clinical_notes (#PCDATA)>

@@ -1,0 +1,132 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: who_audit_screen
+
+syntax = "proto3";
+
+package form_examples.audit_alcohol_use_disorders_identification_test;
+
+enum WhoAuditScreenStatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum WhoAuditScreenCareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_PRIMARY_CARE = 1;  // primary-care
+  CARESETTING_ADDICTION_SERVICES = 2;  // addiction-services
+  CARESETTING_EMERGENCY = 3;  // emergency
+  CARESETTING_INPATIENT = 4;  // inpatient
+}
+
+enum WhoAuditScreenQ1FrequencyEnum {
+  Q1FREQUENCY_UNSPECIFIED = 0;
+  Q1FREQUENCY_V_0 = 1;  // 0
+  Q1FREQUENCY_V_1 = 2;  // 1
+  Q1FREQUENCY_V_2 = 3;  // 2
+  Q1FREQUENCY_V_3 = 4;  // 3
+  Q1FREQUENCY_V_4 = 5;  // 4
+}
+
+enum WhoAuditScreenQ2TypicalUnitsEnum {
+  Q2TYPICALUNITS_UNSPECIFIED = 0;
+  Q2TYPICALUNITS_V_0 = 1;  // 0
+  Q2TYPICALUNITS_V_1 = 2;  // 1
+  Q2TYPICALUNITS_V_2 = 3;  // 2
+  Q2TYPICALUNITS_V_3 = 4;  // 3
+  Q2TYPICALUNITS_V_4 = 5;  // 4
+}
+
+enum WhoAuditScreenQ3BingeFreqEnum {
+  Q3BINGEFREQ_UNSPECIFIED = 0;
+  Q3BINGEFREQ_V_0 = 1;  // 0
+  Q3BINGEFREQ_V_1 = 2;  // 1
+  Q3BINGEFREQ_V_2 = 3;  // 2
+  Q3BINGEFREQ_V_3 = 4;  // 3
+  Q3BINGEFREQ_V_4 = 5;  // 4
+}
+
+enum WhoAuditScreenQ4ImpairedControlEnum {
+  Q4IMPAIREDCONTROL_UNSPECIFIED = 0;
+  Q4IMPAIREDCONTROL_V_0 = 1;  // 0
+  Q4IMPAIREDCONTROL_V_1 = 2;  // 1
+  Q4IMPAIREDCONTROL_V_2 = 3;  // 2
+  Q4IMPAIREDCONTROL_V_3 = 4;  // 3
+  Q4IMPAIREDCONTROL_V_4 = 5;  // 4
+}
+
+enum WhoAuditScreenQ5FailedExpectationsEnum {
+  Q5FAILEDEXPECTATIONS_UNSPECIFIED = 0;
+  Q5FAILEDEXPECTATIONS_V_0 = 1;  // 0
+  Q5FAILEDEXPECTATIONS_V_1 = 2;  // 1
+  Q5FAILEDEXPECTATIONS_V_2 = 3;  // 2
+  Q5FAILEDEXPECTATIONS_V_3 = 4;  // 3
+  Q5FAILEDEXPECTATIONS_V_4 = 5;  // 4
+}
+
+enum WhoAuditScreenQ6MorningDrinkEnum {
+  Q6MORNINGDRINK_UNSPECIFIED = 0;
+  Q6MORNINGDRINK_V_0 = 1;  // 0
+  Q6MORNINGDRINK_V_1 = 2;  // 1
+  Q6MORNINGDRINK_V_2 = 3;  // 2
+  Q6MORNINGDRINK_V_3 = 4;  // 3
+  Q6MORNINGDRINK_V_4 = 5;  // 4
+}
+
+enum WhoAuditScreenQ7GuiltRemorseEnum {
+  Q7GUILTREMORSE_UNSPECIFIED = 0;
+  Q7GUILTREMORSE_V_0 = 1;  // 0
+  Q7GUILTREMORSE_V_1 = 2;  // 1
+  Q7GUILTREMORSE_V_2 = 3;  // 2
+  Q7GUILTREMORSE_V_3 = 4;  // 3
+  Q7GUILTREMORSE_V_4 = 5;  // 4
+}
+
+enum WhoAuditScreenQ8BlackoutsEnum {
+  Q8BLACKOUTS_UNSPECIFIED = 0;
+  Q8BLACKOUTS_V_0 = 1;  // 0
+  Q8BLACKOUTS_V_1 = 2;  // 1
+  Q8BLACKOUTS_V_2 = 3;  // 2
+  Q8BLACKOUTS_V_3 = 4;  // 3
+  Q8BLACKOUTS_V_4 = 5;  // 4
+}
+
+enum WhoAuditScreenQ9AlcoholInjuryEnum {
+  Q9ALCOHOLINJURY_UNSPECIFIED = 0;
+  Q9ALCOHOLINJURY_V_0 = 1;  // 0
+  Q9ALCOHOLINJURY_V_2 = 2;  // 2
+  Q9ALCOHOLINJURY_V_4 = 3;  // 4
+}
+
+enum WhoAuditScreenQ10OthersConcernedEnum {
+  Q10OTHERSCONCERNED_UNSPECIFIED = 0;
+  Q10OTHERSCONCERNED_V_0 = 1;  // 0
+  Q10OTHERSCONCERNED_V_2 = 2;  // 2
+  Q10OTHERSCONCERNED_V_4 = 3;  // 4
+}
+
+message WhoAuditScreen {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  WhoAuditScreenStatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  WhoAuditScreenCareSettingEnum care_setting = 10;  // VARCHAR(30)
+  WhoAuditScreenQ1FrequencyEnum q1_frequency = 11;  // VARCHAR(5)
+  WhoAuditScreenQ2TypicalUnitsEnum q2_typical_units = 12;  // VARCHAR(5)
+  WhoAuditScreenQ3BingeFreqEnum q3_binge_freq = 13;  // VARCHAR(5)
+  WhoAuditScreenQ4ImpairedControlEnum q4_impaired_control = 14;  // VARCHAR(5)
+  WhoAuditScreenQ5FailedExpectationsEnum q5_failed_expectations = 15;  // VARCHAR(5)
+  WhoAuditScreenQ6MorningDrinkEnum q6_morning_drink = 16;  // VARCHAR(5)
+  WhoAuditScreenQ7GuiltRemorseEnum q7_guilt_remorse = 17;  // VARCHAR(5)
+  WhoAuditScreenQ8BlackoutsEnum q8_blackouts = 18;  // VARCHAR(5)
+  WhoAuditScreenQ9AlcoholInjuryEnum q9_alcohol_injury = 19;  // VARCHAR(5)
+  WhoAuditScreenQ10OthersConcernedEnum q10_others_concerned = 20;  // VARCHAR(5)
+  string clinical_notes = 21;  // TEXT
+}

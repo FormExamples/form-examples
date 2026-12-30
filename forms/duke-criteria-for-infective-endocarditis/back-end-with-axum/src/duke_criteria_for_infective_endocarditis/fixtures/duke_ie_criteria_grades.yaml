@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "63b67f94-63c2-59b9-8466-f6452db982a5"
+  deletedAt: null
+  score: 0
+  riskBand: "not-meeting-criteria"
+  recommendedAction: "Pursue alternative diagnosis."
+  gradedAt: "2026-01-01T00:00:00Z"
+  dukeIeCriteriaId: "8993b1dc-8dd5-517f-bfc1-1c373c6896f5"
+  provisional: false
+  missingItems: []

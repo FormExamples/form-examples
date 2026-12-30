@@ -1,0 +1,141 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: gds15_depression
+
+syntax = "proto3";
+
+package form_examples.geriatric_depression_scale_15;
+
+enum Gds15DepressionStatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum Gds15DepressionCareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_GERIATRICS = 1;  // geriatrics
+  CARESETTING_MEMORY_CLINIC = 2;  // memory-clinic
+  CARESETTING_PRIMARY_CARE = 3;  // primary-care
+  CARESETTING_CARE_HOME = 4;  // care-home
+}
+
+enum Gds15DepressionQ1SatisfiedEnum {
+  Q1SATISFIED_UNSPECIFIED = 0;
+  Q1SATISFIED_YES = 1;  // yes
+  Q1SATISFIED_NO = 2;  // no
+}
+
+enum Gds15DepressionQ2DroppedActivitiesEnum {
+  Q2DROPPEDACTIVITIES_UNSPECIFIED = 0;
+  Q2DROPPEDACTIVITIES_YES = 1;  // yes
+  Q2DROPPEDACTIVITIES_NO = 2;  // no
+}
+
+enum Gds15DepressionQ3LifeEmptyEnum {
+  Q3LIFEEMPTY_UNSPECIFIED = 0;
+  Q3LIFEEMPTY_YES = 1;  // yes
+  Q3LIFEEMPTY_NO = 2;  // no
+}
+
+enum Gds15DepressionQ4OftenBoredEnum {
+  Q4OFTENBORED_UNSPECIFIED = 0;
+  Q4OFTENBORED_YES = 1;  // yes
+  Q4OFTENBORED_NO = 2;  // no
+}
+
+enum Gds15DepressionQ5GoodSpiritsEnum {
+  Q5GOODSPIRITS_UNSPECIFIED = 0;
+  Q5GOODSPIRITS_YES = 1;  // yes
+  Q5GOODSPIRITS_NO = 2;  // no
+}
+
+enum Gds15DepressionQ6AfraidBadEnum {
+  Q6AFRAIDBAD_UNSPECIFIED = 0;
+  Q6AFRAIDBAD_YES = 1;  // yes
+  Q6AFRAIDBAD_NO = 2;  // no
+}
+
+enum Gds15DepressionQ7FeelHappyEnum {
+  Q7FEELHAPPY_UNSPECIFIED = 0;
+  Q7FEELHAPPY_YES = 1;  // yes
+  Q7FEELHAPPY_NO = 2;  // no
+}
+
+enum Gds15DepressionQ8FeelHelplessEnum {
+  Q8FEELHELPLESS_UNSPECIFIED = 0;
+  Q8FEELHELPLESS_YES = 1;  // yes
+  Q8FEELHELPLESS_NO = 2;  // no
+}
+
+enum Gds15DepressionQ9StayHomeEnum {
+  Q9STAYHOME_UNSPECIFIED = 0;
+  Q9STAYHOME_YES = 1;  // yes
+  Q9STAYHOME_NO = 2;  // no
+}
+
+enum Gds15DepressionQ10MemoryProblemsEnum {
+  Q10MEMORYPROBLEMS_UNSPECIFIED = 0;
+  Q10MEMORYPROBLEMS_YES = 1;  // yes
+  Q10MEMORYPROBLEMS_NO = 2;  // no
+}
+
+enum Gds15DepressionQ11WonderfulAliveEnum {
+  Q11WONDERFULALIVE_UNSPECIFIED = 0;
+  Q11WONDERFULALIVE_YES = 1;  // yes
+  Q11WONDERFULALIVE_NO = 2;  // no
+}
+
+enum Gds15DepressionQ12FeelWorthlessEnum {
+  Q12FEELWORTHLESS_UNSPECIFIED = 0;
+  Q12FEELWORTHLESS_YES = 1;  // yes
+  Q12FEELWORTHLESS_NO = 2;  // no
+}
+
+enum Gds15DepressionQ13FullOfEnergyEnum {
+  Q13FULLOFENERGY_UNSPECIFIED = 0;
+  Q13FULLOFENERGY_YES = 1;  // yes
+  Q13FULLOFENERGY_NO = 2;  // no
+}
+
+enum Gds15DepressionQ14HopelessEnum {
+  Q14HOPELESS_UNSPECIFIED = 0;
+  Q14HOPELESS_YES = 1;  // yes
+  Q14HOPELESS_NO = 2;  // no
+}
+
+enum Gds15DepressionQ15OthersBetterOffEnum {
+  Q15OTHERSBETTEROFF_UNSPECIFIED = 0;
+  Q15OTHERSBETTEROFF_YES = 1;  // yes
+  Q15OTHERSBETTEROFF_NO = 2;  // no
+}
+
+message Gds15Depression {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  Gds15DepressionStatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  Gds15DepressionCareSettingEnum care_setting = 10;  // VARCHAR(30)
+  Gds15DepressionQ1SatisfiedEnum q1_satisfied = 11;  // VARCHAR(5)
+  Gds15DepressionQ2DroppedActivitiesEnum q2_dropped_activities = 12;  // VARCHAR(5)
+  Gds15DepressionQ3LifeEmptyEnum q3_life_empty = 13;  // VARCHAR(5)
+  Gds15DepressionQ4OftenBoredEnum q4_often_bored = 14;  // VARCHAR(5)
+  Gds15DepressionQ5GoodSpiritsEnum q5_good_spirits = 15;  // VARCHAR(5)
+  Gds15DepressionQ6AfraidBadEnum q6_afraid_bad = 16;  // VARCHAR(5)
+  Gds15DepressionQ7FeelHappyEnum q7_feel_happy = 17;  // VARCHAR(5)
+  Gds15DepressionQ8FeelHelplessEnum q8_feel_helpless = 18;  // VARCHAR(5)
+  Gds15DepressionQ9StayHomeEnum q9_stay_home = 19;  // VARCHAR(5)
+  Gds15DepressionQ10MemoryProblemsEnum q10_memory_problems = 20;  // VARCHAR(5)
+  Gds15DepressionQ11WonderfulAliveEnum q11_wonderful_alive = 21;  // VARCHAR(5)
+  Gds15DepressionQ12FeelWorthlessEnum q12_feel_worthless = 22;  // VARCHAR(5)
+  Gds15DepressionQ13FullOfEnergyEnum q13_full_of_energy = 23;  // VARCHAR(5)
+  Gds15DepressionQ14HopelessEnum q14_hopeless = 24;  // VARCHAR(5)
+  Gds15DepressionQ15OthersBetterOffEnum q15_others_better_off = 25;  // VARCHAR(5)
+  string clinical_notes = 26;  // TEXT
+}

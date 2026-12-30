@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE maddrey_mdf_grade_flag SYSTEM "maddrey_mdf_grade_flag.dtd">
+<maddrey_mdf_grade_flag xmlns="https://formexamples.github.io/maddrey-discriminant-function-for-alcoholic-hepatitis/xml">
+<id>ed6af41f-9a6e-551a-9c6a-93e808e96c40</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<maddrey_mdf_grade_id>45c436bd-e81a-5966-a1c3-10f8783f277a</maddrey_mdf_grade_id>
+<flag_id>0451f133-6ac8-5343-af56-bb0a94591c58</flag_id>
+<category>corticosteroid-evaluation</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</maddrey_mdf_grade_flag>

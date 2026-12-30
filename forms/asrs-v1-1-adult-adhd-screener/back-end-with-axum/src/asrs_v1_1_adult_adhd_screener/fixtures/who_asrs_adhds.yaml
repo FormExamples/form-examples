@@ -1,0 +1,18 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "8dad838e-a805-5613-8a4f-e5cfe4fc48be"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "primary-care"
+  a1WrapUpDetails: "never"
+  a2Organization: "never"
+  a3Appointments: "never"
+  a4AvoidThoughtTasks: "never"
+  a5Fidget: "never"
+  a6OverlyActive: "never"
+  partBShadedCount: "0-to-3"
+  clinicalNotes: "Negative Part A screen."
+  patientId: "320495e0-e96b-56f7-b350-10820e4d56a8"
+  clinicianId: null

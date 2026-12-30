@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "d9f9a8e7-e25a-54c4-8ccf-97fe733b5b9a"
+  deletedAt: null
+  score: 0
+  riskBand: "low-risk-drinking"
+  recommendedAction: "Reinforce low-risk habits."
+  gradedAt: "2026-01-01T00:00:00Z"
+  whoAuditScreenId: "cb359661-8042-5e5b-960e-320ca1e6b3d5"
+  provisional: false
+  missingItems: []

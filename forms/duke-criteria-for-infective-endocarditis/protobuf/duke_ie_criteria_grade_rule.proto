@@ -1,0 +1,32 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: duke_ie_criteria_grade_rule
+
+syntax = "proto3";
+
+package form_examples.duke_criteria_for_infective_endocarditis;
+
+enum DukeIeCriteriaGradeRuleInstrumentEnum {
+  INSTRUMENT_UNSPECIFIED = 0;
+  INSTRUMENT_DUKE_ISCVID_2023 = 1;  // duke-iscvid-2023
+}
+
+enum DukeIeCriteriaGradeRuleBandEnum {
+  BAND_UNSPECIFIED = 0;
+  BAND_NOT_MEETING_CRITERIA = 1;  // not-meeting-criteria
+  BAND_POSSIBLE_ENDOCARDITIS = 2;  // possible-endocarditis
+  BAND_DEFINITE_ENDOCARDITIS = 3;  // definite-endocarditis
+}
+
+message DukeIeCriteriaGradeRule {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string duke_ie_criteria_grade_id = 5;  // UUID — uuid
+  string rule_id = 6;  // VARCHAR(60) — max 60 chars
+  DukeIeCriteriaGradeRuleInstrumentEnum instrument = 7;  // VARCHAR(60)
+  int32 points = 8;  // INT
+  DukeIeCriteriaGradeRuleBandEnum band = 9;  // VARCHAR(60)
+  string category = 10;  // VARCHAR(60) — max 60 chars
+  string description = 11;  // VARCHAR(500) — max 500 chars
+}

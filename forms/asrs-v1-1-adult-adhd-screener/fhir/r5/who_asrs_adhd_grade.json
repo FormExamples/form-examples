@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "7c63455b-6212-5507-a4b8-b958fc8c5e6f",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/5036b4ff-a0ba-539a-9bf5-0d75476e7abf"
+  },
+  "encounter": {
+    "reference": "Encounter/ed79d693-a0e5-5bb5-aa50-023ccd4656b3"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "Asrs V1 1 Adult Adhd Screener grading result",
+  "summary": "Score: 5; Risk Band: unlikely-adult-adhd; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

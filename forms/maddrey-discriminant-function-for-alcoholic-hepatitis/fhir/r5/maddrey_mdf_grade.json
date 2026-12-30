@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "45c436bd-e81a-5966-a1c3-10f8783f277a",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/a211648c-7404-5172-8620-08ab27119554"
+  },
+  "encounter": {
+    "reference": "Encounter/176b98cf-b5f5-51e4-b9a8-416804ec22cd"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "Maddrey Discriminant Function For Alcoholic Hepatitis grading result",
+  "summary": "Score: 5.0; Risk Band: non-severe-alcoholic-hepatitis; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

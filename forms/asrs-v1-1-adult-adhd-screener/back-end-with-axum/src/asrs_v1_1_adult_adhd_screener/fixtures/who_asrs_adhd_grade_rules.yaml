@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "9add5de4-f97a-59fe-a649-4b8d936e10c7"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "who-asrs-v1-1"
+  points: 1
+  band: "unlikely-adult-adhd"
+  category: "criterion"
+  description: "Sample grading rule"
+  whoAsrsAdhdGradeId: "e06bf69e-138e-5411-baa8-89558027c76c"

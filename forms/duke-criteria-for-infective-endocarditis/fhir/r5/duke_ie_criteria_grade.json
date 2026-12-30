@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "cd26816a-ef33-5bdd-89b9-73413425b652",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/49bd204d-3027-56a3-9e22-0f28e7980719"
+  },
+  "encounter": {
+    "reference": "Encounter/2f984fcb-9251-5571-a72c-18d6fea4c904"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "Duke Criteria For Infective Endocarditis grading result",
+  "summary": "Score: 5; Risk Band: not-meeting-criteria; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

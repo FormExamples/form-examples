@@ -1,0 +1,17 @@
+ALTER TABLE "who_asrs_adhd_grade_flags" DROP CONSTRAINT IF EXISTS "who_asrs_adhd_grade_flags_priority_check";
+ALTER TABLE "who_asrs_adhd_grade_flags" DROP CONSTRAINT IF EXISTS "who_asrs_adhd_grade_flags_category_check";
+ALTER TABLE "who_asrs_adhd_grade_rules" DROP CONSTRAINT IF EXISTS "who_asrs_adhd_grade_rules_band_check";
+ALTER TABLE "who_asrs_adhd_grade_rules" DROP CONSTRAINT IF EXISTS "who_asrs_adhd_grade_rules_instrument_check";
+ALTER TABLE "who_asrs_adhd_grades" DROP CONSTRAINT IF EXISTS "who_asrs_adhd_grades_risk_band_check";
+ALTER TABLE "who_asrs_adhds" DROP CONSTRAINT IF EXISTS "who_asrs_adhds_part_b_shaded_count_check";
+ALTER TABLE "who_asrs_adhds" DROP CONSTRAINT IF EXISTS "who_asrs_adhds_a6_overly_active_check";
+ALTER TABLE "who_asrs_adhds" DROP CONSTRAINT IF EXISTS "who_asrs_adhds_a5_fidget_check";
+ALTER TABLE "who_asrs_adhds" DROP CONSTRAINT IF EXISTS "who_asrs_adhds_a4_avoid_thought_tasks_check";
+ALTER TABLE "who_asrs_adhds" DROP CONSTRAINT IF EXISTS "who_asrs_adhds_a3_appointments_check";
+ALTER TABLE "who_asrs_adhds" DROP CONSTRAINT IF EXISTS "who_asrs_adhds_a2_organization_check";
+ALTER TABLE "who_asrs_adhds" DROP CONSTRAINT IF EXISTS "who_asrs_adhds_a1_wrap_up_details_check";
+ALTER TABLE "who_asrs_adhds" DROP CONSTRAINT IF EXISTS "who_asrs_adhds_care_setting_check";
+ALTER TABLE "who_asrs_adhds" DROP CONSTRAINT IF EXISTS "who_asrs_adhds_status_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_registration_body_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_role_check";
+ALTER TABLE "patients" DROP CONSTRAINT IF EXISTS "patients_sex_check";

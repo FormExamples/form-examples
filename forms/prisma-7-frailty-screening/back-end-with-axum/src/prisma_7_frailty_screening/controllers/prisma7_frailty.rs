@@ -1,0 +1,198 @@
+#![allow(clippy::missing_errors_doc)]
+#![allow(clippy::unnecessary_struct_initialization)]
+#![allow(clippy::unused_async)]
+use crate::support::prelude::*;
+use serde::{Deserialize, Serialize};
+
+use crate::models::prisma7_frailties::Model;
+use crate::support::validation::{TEXT_MAX, unprocessable};
+
+#[derive(Clone, Debug, Serialize, Deserialize, Validate)]
+#[serde(rename_all = "camelCase")]
+pub struct Params {
+    pub status: String,
+    pub patient_identifier: String,
+    pub assessed_at: Option<DateTimeWithTimeZone>,
+    pub care_setting: String,
+    pub age_over_85: String,
+    pub male_sex: String,
+    pub health_limits_activities: String,
+    pub need_regular_help: String,
+    pub health_requires_staying_home: String,
+    pub can_count_on_someone: String,
+    pub uses_mobility_aid: String,
+    #[validate(length(max = TEXT_MAX))]
+    pub clinical_notes: String,
+    pub patient_id: Uuid,
+    pub clinician_id: Option<Uuid>,
+}
+
+impl Params {
+    async fn insert(&self, db: &PgPool) -> sqlx::Result<Model> {
+        sqlx::query_as(
+            "INSERT INTO prisma7_frailties (status, patient_identifier, assessed_at, care_setting, age_over_85, male_sex, health_limits_activities, need_regular_help, health_requires_staying_home, can_count_on_someone, uses_mobility_aid, clinical_notes, patient_id, clinician_id) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14) RETURNING *",
+        )
+        .bind(&self.status)
+        .bind(&self.patient_identifier)
+        .bind(self.assessed_at)
+        .bind(&self.care_setting)
+        .bind(&self.age_over_85)
+        .bind(&self.male_sex)
+        .bind(&self.health_limits_activities)
+        .bind(&self.need_regular_help)
+        .bind(&self.health_requires_staying_home)
+        .bind(&self.can_count_on_someone)
+        .bind(&self.uses_mobility_aid)
+        .bind(&self.clinical_notes)
+        .bind(self.patient_id)
+        .bind(self.clinician_id)
+        .fetch_one(db)
+        .await
+    }
+
+    async fn update(&self, db: &PgPool, id: Uuid) -> sqlx::Result<Option<Model>> {
+        sqlx::query_as(
+            "UPDATE prisma7_frailties SET status = $2, patient_identifier = $3, assessed_at = $4, care_setting = $5, age_over_85 = $6, male_sex = $7, health_limits_activities = $8, need_regular_help = $9, health_requires_staying_home = $10, can_count_on_someone = $11, uses_mobility_aid = $12, clinical_notes = $13, patient_id = $14, clinician_id = $15, updated_at = now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
+        )
+        .bind(id)
+        .bind(&self.status)
+        .bind(&self.patient_identifier)
+        .bind(self.assessed_at)
+        .bind(&self.care_setting)
+        .bind(&self.age_over_85)
+        .bind(&self.male_sex)
+        .bind(&self.health_limits_activities)
+        .bind(&self.need_regular_help)
+        .bind(&self.health_requires_staying_home)
+        .bind(&self.can_count_on_someone)
+        .bind(&self.uses_mobility_aid)
+        .bind(&self.clinical_notes)
+        .bind(self.patient_id)
+        .bind(self.clinician_id)
+        .fetch_optional(db)
+        .await
+    }
+}
+
+async fn load_item(ctx: &AppContext, id: Uuid) -> Result<Model> {
+    let item = Model::find_by_id(&db(ctx), id).await?;
+    item.ok_or_else(|| Error::NotFound)
+}
+
+#[debug_handler]
+pub async fn list(
+    State(ctx): State<AppContext>,
+    OriginalUri(uri): OriginalUri,
+) -> Result<Response> {
+    let page = cursor_page(&ctx, &uri)?;
+    let rows = Model::page(&db(&ctx), &page).await?;
+    Ok(page.respond(rows))
+}
+
+#[debug_handler]
+pub async fn add(State(ctx): State<AppContext>, Json(params): Json<Params>) -> Result<Response> {
+    params.validate().map_err(|e| unprocessable(&e))?;
+    let item = params.insert(&db(&ctx)).await?;
+    format::json(item)
+}
+
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PatchParams {
+    #[serde(default)]
+    pub status: PatchValue<String>,
+    #[serde(default)]
+    pub patient_identifier: PatchValue<String>,
+    #[serde(default)]
+    pub assessed_at: PatchNullable<DateTimeWithTimeZone>,
+    #[serde(default)]
+    pub care_setting: PatchValue<String>,
+    #[serde(default)]
+    pub age_over_85: PatchValue<String>,
+    #[serde(default)]
+    pub male_sex: PatchValue<String>,
+    #[serde(default)]
+    pub health_limits_activities: PatchValue<String>,
+    #[serde(default)]
+    pub need_regular_help: PatchValue<String>,
+    #[serde(default)]
+    pub health_requires_staying_home: PatchValue<String>,
+    #[serde(default)]
+    pub can_count_on_someone: PatchValue<String>,
+    #[serde(default)]
+    pub uses_mobility_aid: PatchValue<String>,
+    #[serde(default)]
+    pub clinical_notes: PatchValue<String>,
+    #[serde(default)]
+    pub patient_id: PatchValue<Uuid>,
+    #[serde(default)]
+    pub clinician_id: PatchNullable<Uuid>,
+}
+
+impl PatchParams {
+    fn apply_to(self, current: Model) -> Params {
+        Params {
+            status: self.status.apply(current.status),
+            patient_identifier: self.patient_identifier.apply(current.patient_identifier),
+            assessed_at: self.assessed_at.apply(current.assessed_at),
+            care_setting: self.care_setting.apply(current.care_setting),
+            age_over_85: self.age_over_85.apply(current.age_over_85),
+            male_sex: self.male_sex.apply(current.male_sex),
+            health_limits_activities: self.health_limits_activities.apply(current.health_limits_activities),
+            need_regular_help: self.need_regular_help.apply(current.need_regular_help),
+            health_requires_staying_home: self.health_requires_staying_home.apply(current.health_requires_staying_home),
+            can_count_on_someone: self.can_count_on_someone.apply(current.can_count_on_someone),
+            uses_mobility_aid: self.uses_mobility_aid.apply(current.uses_mobility_aid),
+            clinical_notes: self.clinical_notes.apply(current.clinical_notes),
+            patient_id: self.patient_id.apply(current.patient_id),
+            clinician_id: self.clinician_id.apply(current.clinician_id),
+        }
+    }
+}
+
+#[debug_handler]
+pub async fn merge_patch(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(patch): Json<PatchParams>,
+) -> Result<Response> {
+    let existing = load_item(&ctx, id).await?;
+    let merged = patch.apply_to(existing);
+    merged.validate().map_err(|e| unprocessable(&e))?;
+    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
+#[debug_handler]
+pub async fn update(
+    Path(id): Path<Uuid>,
+    State(ctx): State<AppContext>,
+    Json(params): Json<Params>,
+) -> Result<Response> {
+    params.validate().map_err(|e| unprocessable(&e))?;
+    let item = params.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    format::json(item)
+}
+
+#[debug_handler]
+pub async fn remove(Path(id): Path<Uuid>, State(ctx): State<AppContext>) -> Result<Response> {
+    load_item(&ctx, id).await?;
+    Model::delete(&db(&ctx), id).await?;
+    format::empty()
+}
+
+#[debug_handler]
+pub async fn get_one(Path(id): Path<Uuid>, State(ctx): State<AppContext>) -> Result<Response> {
+    format::json(load_item(&ctx, id).await?)
+}
+
+pub fn routes() -> Routes {
+    Routes::new()
+        .prefix("api/prisma-7-frailty-screening/prisma7_frailties/")
+        .add("/", get(list))
+        .add("/", post(add))
+        .add("{id}", get(get_one))
+        .add("{id}", delete(remove))
+        .add("{id}", put(update))
+        .add("{id}", patch(merge_patch))
+}

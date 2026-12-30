@@ -1,0 +1,40 @@
+{
+  "resourceType": "Encounter",
+  "id": "176b98cf-b5f5-51e4-b9a8-416804ec22cd",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/Encounter"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "planned",
+  "class": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        }
+      ]
+    }
+  ],
+  "type": [
+    {
+      "coding": [
+        {
+          "system": "http://snomed.info/sct",
+          "code": "185349003",
+          "display": "Encounter for check up"
+        }
+      ],
+      "text": "Maddrey Discriminant Function For Alcoholic Hepatitis"
+    }
+  ],
+  "subject": {
+    "reference": "Patient/a211648c-7404-5172-8620-08ab27119554"
+  },
+  "actualPeriod": {
+    "start": "2026-04-09T10:00:00+00:00"
+  }
+}

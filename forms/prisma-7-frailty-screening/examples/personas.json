@@ -1,0 +1,276 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for PRISMA-7 Frailty Screening Tool. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "negative-0",
+      "description": "PRISMA-7 0 — robust older adult.",
+      "state": {
+        "context": {
+          "clinicianName": "RN E. Ward",
+          "clinicianRole": "nurse",
+          "assessedAt": "2026-08-22T14:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "FRA-5001"
+        },
+        "p7": {
+          "ageOver85": "no",
+          "maleSex": "no",
+          "healthLimitsActivities": "no",
+          "needRegularHelp": "no",
+          "healthRequiresStayingHome": "no",
+          "canCountOnSomeone": "yes",
+          "usesMobilityAid": "no"
+        },
+        "note": {
+          "clinicalNotes": "Active independent 74-year-old."
+        }
+      },
+      "expected": {
+        "score": 0,
+        "riskBand": "negative-frailty-screen",
+        "recommendedAction": "Negative frailty screen (PRISMA-7 0–2) — routine preventive older-adult care.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "positive-frailty-3",
+      "description": "PRISMA-7 3 — age >85, health limits activities, uses mobility aid.",
+      "state": {
+        "context": {
+          "clinicianName": "RN E. Ward",
+          "clinicianRole": "nurse",
+          "assessedAt": "2026-08-22T14:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "FRA-5001"
+        },
+        "p7": {
+          "ageOver85": "yes",
+          "maleSex": "no",
+          "healthLimitsActivities": "yes",
+          "needRegularHelp": "no",
+          "healthRequiresStayingHome": "no",
+          "canCountOnSomeone": "yes",
+          "usesMobilityAid": "yes"
+        },
+        "note": {
+          "clinicalNotes": "Active independent 74-year-old."
+        }
+      },
+      "expected": {
+        "score": 3,
+        "riskBand": "positive-frailty-screen",
+        "recommendedAction": "Positive frailty screen (PRISMA-7 3–4; NICE NG56 threshold >= 3) — offer Comprehensive Geriatric Assessment, Barthel/Lawton ADL review, and polypharmacy optimization.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-P7-Q1",
+            "instrument": "prisma-7",
+            "points": 1,
+            "band": "",
+            "category": "frailty",
+            "description": "Age > 85 years (+1)."
+          },
+          {
+            "id": "R-P7-Q3",
+            "instrument": "prisma-7",
+            "points": 1,
+            "band": "",
+            "category": "frailty",
+            "description": "Health problems limiting activities (+1)."
+          },
+          {
+            "id": "R-P7-Q7",
+            "instrument": "prisma-7",
+            "points": 1,
+            "band": "",
+            "category": "mobility",
+            "description": "Regularly uses stick, walker, or wheelchair (+1)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-P7-CGA-001",
+            "category": "cga-referral-indicated",
+            "priority": "medium",
+            "description": "PRISMA-7 >= 3 meets NICE NG56 / BGS threshold for frailty requiring Comprehensive Geriatric Assessment.",
+            "suggestedAction": "Refer for multidisciplinary CGA, falls assessment, and structured medication review."
+          }
+        ]
+      }
+    },
+    {
+      "name": "high-frailty-isolated-7",
+      "description": "PRISMA-7 7 — high frailty with social isolation risk.",
+      "state": {
+        "context": {
+          "clinicianName": "RN E. Ward",
+          "clinicianRole": "nurse",
+          "assessedAt": "2026-08-22T14:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "FRA-5001"
+        },
+        "p7": {
+          "ageOver85": "yes",
+          "maleSex": "yes",
+          "healthLimitsActivities": "yes",
+          "needRegularHelp": "yes",
+          "healthRequiresStayingHome": "yes",
+          "canCountOnSomeone": "no",
+          "usesMobilityAid": "yes"
+        },
+        "note": {
+          "clinicalNotes": "Active independent 74-year-old."
+        }
+      },
+      "expected": {
+        "score": 7,
+        "riskBand": "high-frailty-cga-urgent",
+        "recommendedAction": "High frailty screen (PRISMA-7 5–7) — arrange prompt Comprehensive Geriatric Assessment (CGA), structured medication review, falls prevention, and advance care planning.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-P7-Q1",
+            "instrument": "prisma-7",
+            "points": 1,
+            "band": "",
+            "category": "frailty",
+            "description": "Age > 85 years (+1)."
+          },
+          {
+            "id": "R-P7-Q2",
+            "instrument": "prisma-7",
+            "points": 1,
+            "band": "",
+            "category": "frailty",
+            "description": "Male sex (+1)."
+          },
+          {
+            "id": "R-P7-Q3",
+            "instrument": "prisma-7",
+            "points": 1,
+            "band": "",
+            "category": "frailty",
+            "description": "Health problems limiting activities (+1)."
+          },
+          {
+            "id": "R-P7-Q4",
+            "instrument": "prisma-7",
+            "points": 1,
+            "band": "",
+            "category": "frailty",
+            "description": "Requires regular assistance (+1)."
+          },
+          {
+            "id": "R-P7-Q5",
+            "instrument": "prisma-7",
+            "points": 1,
+            "band": "",
+            "category": "frailty",
+            "description": "Health problems requiring staying at home (+1)."
+          },
+          {
+            "id": "R-P7-Q6",
+            "instrument": "prisma-7",
+            "points": 1,
+            "band": "",
+            "category": "social-support",
+            "description": "Lacks close support person in case of need (+1)."
+          },
+          {
+            "id": "R-P7-Q7",
+            "instrument": "prisma-7",
+            "points": 1,
+            "band": "",
+            "category": "mobility",
+            "description": "Regularly uses stick, walker, or wheelchair (+1)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-P7-CGA-001",
+            "category": "cga-referral-indicated",
+            "priority": "medium",
+            "description": "PRISMA-7 >= 3 meets NICE NG56 / BGS threshold for frailty requiring Comprehensive Geriatric Assessment.",
+            "suggestedAction": "Refer for multidisciplinary CGA, falls assessment, and structured medication review."
+          },
+          {
+            "id": "F-P7-ISO-001",
+            "category": "social-isolation-risk",
+            "priority": "medium",
+            "description": "Needs regular help without a close support person — high risk of crisis admission.",
+            "suggestedAction": "Trigger urgent social-care / community support referral."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "Blank PRISMA-7 — withheld negative clearance.",
+      "state": {
+        "context": {
+          "clinicianName": "RN E. Ward",
+          "clinicianRole": "nurse",
+          "assessedAt": "2026-08-22T14:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "FRA-5001"
+        },
+        "p7": {
+          "ageOver85": "",
+          "maleSex": "",
+          "healthLimitsActivities": "",
+          "needRegularHelp": "",
+          "healthRequiresStayingHome": "",
+          "canCountOnSomeone": "",
+          "usesMobilityAid": ""
+        },
+        "note": {
+          "clinicalNotes": "Active independent 74-year-old."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "1. Are you older than 85 years?",
+          "2. Are you male?",
+          "3. In general, do you have any health problems that require you to limit your activities?",
+          "4. Do you need someone to help you on a regular basis?",
+          "5. In general, do you have any health problems that require you to stay at home?",
+          "6. In case of need, can you count on someone close to you? (No = +1 vulnerability)",
+          "7. Do you regularly use a stick, walker, or wheelchair to move about?"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing scored item(s) (7): 1. Are you older than 85 years?, 2. Are you male?, 3. In general, do you have any health problems that require you to limit your activities?, 4. Do you need someone to help you on a regular basis?, 5. In general, do you have any health problems that require you to stay at home?, 6. In case of need, can you count on someone close to you? (No = +1 vulnerability), 7. Do you regularly use a stick, walker, or wheelchair t.",
+            "suggestedAction": "Complete all scored items and re-evaluate."
+          }
+        ]
+      }
+    }
+  ]
+}

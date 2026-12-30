@@ -1,0 +1,20 @@
+<!ELEMENT lrinec_score (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,crp_level,wbc_level,hb_level,sodium_level,creatinine_level,glucose_level,pain_out_of_proportion,clinical_notes)>
+<!ATTLIST lrinec_score xmlns CDATA #FIXED "https://formexamples.github.io/lrinec-score-for-necrotizing-fasciitis/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT patient_id (#PCDATA)>
+<!ELEMENT clinician_id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT patient_identifier (#PCDATA)>
+<!ELEMENT assessed_at (#PCDATA)>
+<!ELEMENT care_setting (#PCDATA)>
+<!ELEMENT crp_level (#PCDATA)>
+<!ELEMENT wbc_level (#PCDATA)>
+<!ELEMENT hb_level (#PCDATA)>
+<!ELEMENT sodium_level (#PCDATA)>
+<!ELEMENT creatinine_level (#PCDATA)>
+<!ELEMENT glucose_level (#PCDATA)>
+<!ELEMENT pain_out_of_proportion (#PCDATA)>
+<!ELEMENT clinical_notes (#PCDATA)>

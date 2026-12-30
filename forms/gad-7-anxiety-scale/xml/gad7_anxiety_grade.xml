@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE gad7_anxiety_grade SYSTEM "gad7_anxiety_grade.dtd">
+<gad7_anxiety_grade xmlns="https://formexamples.github.io/gad-7-anxiety-scale/xml">
+<id>f049e691-d494-5cda-9147-85358196dd25</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<gad7_anxiety_id>aa26476f-7800-5ff5-900a-107a4ef21828</gad7_anxiety_id>
+<score>5</score>
+<risk_band>minimal-anxiety</risk_band>
+<recommended_action></recommended_action>
+<graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
+</gad7_anxiety_grade>

@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "06f71ac8-f53f-5870-adf7-0cc86549ef66"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "phq-9"
+  points: 1
+  band: "minimal-depression"
+  category: "criterion"
+  description: "Sample grading rule"
+  phq9DepressionGradeId: "98c125ad-0a97-555e-9ae1-086a70fad234"

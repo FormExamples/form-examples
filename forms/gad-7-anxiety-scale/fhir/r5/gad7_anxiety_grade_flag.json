@@ -1,0 +1,37 @@
+{
+  "resourceType": "DetectedIssue",
+  "id": "fee2a2ed-63a7-53fc-af26-77e95b2c759c",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "urn:form-examples:gad-7-anxiety-scale",
+          "code": "grading-additional-flag",
+          "display": "clinical-threshold-met"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "urn:form-examples:gad-7-anxiety-scale:flags",
+        "code": "FLAG-001",
+        "display": "Safety flag"
+      }
+    ]
+  },
+  "severity": "low",
+  "subject": {
+    "reference": "Patient/846f8ed8-cc2f-54a6-8606-87a66babc8a0"
+  },
+  "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+  "detail": "Clinical flag detected."
+}

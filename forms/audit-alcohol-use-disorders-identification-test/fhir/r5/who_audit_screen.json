@@ -1,0 +1,40 @@
+{
+  "resourceType": "Encounter",
+  "id": "c572e1a2-9ad3-5078-a8d8-24c4d5989271",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/Encounter"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "planned",
+  "class": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        }
+      ]
+    }
+  ],
+  "type": [
+    {
+      "coding": [
+        {
+          "system": "http://snomed.info/sct",
+          "code": "185349003",
+          "display": "Encounter for check up"
+        }
+      ],
+      "text": "Audit Alcohol Use Disorders Identification Test"
+    }
+  ],
+  "subject": {
+    "reference": "Patient/62b445f2-937b-536e-8d74-f2e18a3f2a66"
+  },
+  "actualPeriod": {
+    "start": "2026-04-09T10:00:00+00:00"
+  }
+}

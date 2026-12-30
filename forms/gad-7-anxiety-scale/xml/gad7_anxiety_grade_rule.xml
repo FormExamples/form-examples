@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE gad7_anxiety_grade_rule SYSTEM "gad7_anxiety_grade_rule.dtd">
+<gad7_anxiety_grade_rule xmlns="https://formexamples.github.io/gad-7-anxiety-scale/xml">
+<id>3f9354b8-e250-5bf7-80dc-e8af7d683de4</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<gad7_anxiety_grade_id>f049e691-d494-5cda-9147-85358196dd25</gad7_anxiety_grade_id>
+<rule_id>589ea7f7-8967-5427-91e2-9d32af8c44b6</rule_id>
+<instrument>gad-7</instrument>
+<points>1</points>
+<band>minimal-anxiety</band>
+<category>General</category>
+<description>Example text.</description>
+</gad7_anxiety_grade_rule>

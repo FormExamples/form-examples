@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE duke_ie_criteria SYSTEM "duke_ie_criteria.dtd">
+<duke_ie_criteria xmlns="https://formexamples.github.io/duke-criteria-for-infective-endocarditis/xml">
+<id>2f984fcb-9251-5571-a72c-18d6fea4c904</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>49bd204d-3027-56a3-9e22-0f28e7980719</patient_id>
+<clinician_id>fa59593e-d9eb-5dfe-a73b-97fce04d2106</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>infectious-diseases</care_setting>
+<pathologic_criteria>yes</pathologic_criteria>
+<major_microbiology>yes</major_microbiology>
+<major_imaging_or_surgical>yes</major_imaging_or_surgical>
+<minor_predisposition>yes</minor_predisposition>
+<minor_fever>yes</minor_fever>
+<minor_vascular>yes</minor_vascular>
+<minor_immunologic>yes</minor_immunologic>
+<minor_microbiology>yes</minor_microbiology>
+<clinical_notes>Example text.</clinical_notes>
+</duke_ie_criteria>

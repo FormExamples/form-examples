@@ -1,0 +1,598 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for WHO AUDIT — Alcohol Use Disorders Identification Test. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "low-risk-0",
+      "description": "WHO AUDIT 0 — low-risk drinking.",
+      "state": {
+        "context": {
+          "clinicianName": "RN S. Green",
+          "clinicianRole": "nurse",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "ALC-4701"
+        },
+        "aud": {
+          "q1Frequency": "0",
+          "q2TypicalUnits": "0",
+          "q3BingeFreq": "0",
+          "q4ImpairedControl": "0",
+          "q5FailedExpectations": "0",
+          "q6MorningDrink": "0",
+          "q7GuiltRemorse": "0",
+          "q8Blackouts": "0",
+          "q9AlcoholInjury": "0",
+          "q10OthersConcerned": "0"
+        },
+        "note": {
+          "clinicalNotes": "Abstinent / low-risk."
+        }
+      },
+      "expected": {
+        "score": 0,
+        "riskBand": "low-risk-drinking",
+        "recommendedAction": "Low-risk drinking (WHO AUDIT 0–7) — reinforce low-risk habits and alcohol education.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "increasing-risk-12",
+      "description": "WHO AUDIT 12 — increasing risk / hazardous.",
+      "state": {
+        "context": {
+          "clinicianName": "RN S. Green",
+          "clinicianRole": "nurse",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "ALC-4701"
+        },
+        "aud": {
+          "q1Frequency": "1",
+          "q2TypicalUnits": "1",
+          "q3BingeFreq": "1",
+          "q4ImpairedControl": "1",
+          "q5FailedExpectations": "1",
+          "q6MorningDrink": "1",
+          "q7GuiltRemorse": "1",
+          "q8Blackouts": "1",
+          "q9AlcoholInjury": "2",
+          "q10OthersConcerned": "2"
+        },
+        "note": {
+          "clinicalNotes": "Abstinent / low-risk."
+        }
+      },
+      "expected": {
+        "score": 12,
+        "riskBand": "increasing-risk-hazardous",
+        "recommendedAction": "Increasing-risk / hazardous drinking (WHO AUDIT 8–15) — deliver structured brief advice (FRAMES) and review low-risk drinking guidelines.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-AUD-Q1F",
+            "instrument": "who-audit",
+            "points": 1,
+            "band": "",
+            "category": "alcohol",
+            "description": "1. How often do you have a drink containing alcohol?: 1 — Monthly or less (+1)."
+          },
+          {
+            "id": "R-AUD-Q2T",
+            "instrument": "who-audit",
+            "points": 1,
+            "band": "",
+            "category": "alcohol",
+            "description": "2. How many standard drinks on a typical drinking day?: 1 — 3 or 4 (+1)."
+          },
+          {
+            "id": "R-AUD-Q3B",
+            "instrument": "who-audit",
+            "points": 1,
+            "band": "",
+            "category": "alcohol",
+            "description": "3. How often have you had 6+ drinks on one occasion?: 1 — Less than monthly (+1)."
+          },
+          {
+            "id": "R-AUD-Q4I",
+            "instrument": "who-audit",
+            "points": 1,
+            "band": "",
+            "category": "alcohol",
+            "description": "4. Unable to stop drinking once started (past year)?: 1 — Less than monthly (+1)."
+          },
+          {
+            "id": "R-AUD-Q5F",
+            "instrument": "who-audit",
+            "points": 1,
+            "band": "",
+            "category": "alcohol",
+            "description": "5. Failed to do what was normally expected because of drinking?: 1 — Less than monthly (+1)."
+          },
+          {
+            "id": "R-AUD-Q6M",
+            "instrument": "who-audit",
+            "points": 1,
+            "band": "",
+            "category": "alcohol",
+            "description": "6. Needed a first drink in the morning to get going?: 1 — Less than monthly (+1)."
+          },
+          {
+            "id": "R-AUD-Q7G",
+            "instrument": "who-audit",
+            "points": 1,
+            "band": "",
+            "category": "alcohol",
+            "description": "7. Feeling of guilt or remorse after drinking?: 1 — Less than monthly (+1)."
+          },
+          {
+            "id": "R-AUD-Q8B",
+            "instrument": "who-audit",
+            "points": 1,
+            "band": "",
+            "category": "alcohol",
+            "description": "8. Unable to remember what happened the night before?: 1 — Less than monthly (+1)."
+          },
+          {
+            "id": "R-AUD-Q9A",
+            "instrument": "who-audit",
+            "points": 2,
+            "band": "",
+            "category": "alcohol",
+            "description": "9. Have you or someone else been injured because of your drinking?: 2 — Yes, but not in the last year (+2)."
+          },
+          {
+            "id": "R-AUD-Q10",
+            "instrument": "who-audit",
+            "points": 2,
+            "band": "",
+            "category": "alcohol",
+            "description": "10. Has a relative, friend, or clinician been concerned about your drinking?: 2 — Yes, but not in the last year (+2)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "higher-risk-16",
+      "description": "WHO AUDIT 16 — higher-risk / harmful with dependence items >=4.",
+      "state": {
+        "context": {
+          "clinicianName": "RN S. Green",
+          "clinicianRole": "nurse",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "ALC-4701"
+        },
+        "aud": {
+          "q1Frequency": "2",
+          "q2TypicalUnits": "2",
+          "q3BingeFreq": "2",
+          "q4ImpairedControl": "2",
+          "q5FailedExpectations": "2",
+          "q6MorningDrink": "2",
+          "q7GuiltRemorse": "2",
+          "q8Blackouts": "2",
+          "q9AlcoholInjury": "0",
+          "q10OthersConcerned": "0"
+        },
+        "note": {
+          "clinicalNotes": "Abstinent / low-risk."
+        }
+      },
+      "expected": {
+        "score": 16,
+        "riskBand": "higher-risk-harmful",
+        "recommendedAction": "Higher-risk / harmful drinking (WHO AUDIT 16–19) — extended brief intervention, alcohol diary, liver health review (FIB-4), and consider community alcohol support.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-AUD-Q1F",
+            "instrument": "who-audit",
+            "points": 2,
+            "band": "",
+            "category": "alcohol",
+            "description": "1. How often do you have a drink containing alcohol?: 2 — 2–4 times a month (+2)."
+          },
+          {
+            "id": "R-AUD-Q2T",
+            "instrument": "who-audit",
+            "points": 2,
+            "band": "",
+            "category": "alcohol",
+            "description": "2. How many standard drinks on a typical drinking day?: 2 — 5 or 6 (+2)."
+          },
+          {
+            "id": "R-AUD-Q3B",
+            "instrument": "who-audit",
+            "points": 2,
+            "band": "",
+            "category": "alcohol",
+            "description": "3. How often have you had 6+ drinks on one occasion?: 2 — Monthly (+2)."
+          },
+          {
+            "id": "R-AUD-Q4I",
+            "instrument": "who-audit",
+            "points": 2,
+            "band": "",
+            "category": "alcohol",
+            "description": "4. Unable to stop drinking once started (past year)?: 2 — Monthly (+2)."
+          },
+          {
+            "id": "R-AUD-Q5F",
+            "instrument": "who-audit",
+            "points": 2,
+            "band": "",
+            "category": "alcohol",
+            "description": "5. Failed to do what was normally expected because of drinking?: 2 — Monthly (+2)."
+          },
+          {
+            "id": "R-AUD-Q6M",
+            "instrument": "who-audit",
+            "points": 2,
+            "band": "",
+            "category": "alcohol",
+            "description": "6. Needed a first drink in the morning to get going?: 2 — Monthly (+2)."
+          },
+          {
+            "id": "R-AUD-Q7G",
+            "instrument": "who-audit",
+            "points": 2,
+            "band": "",
+            "category": "alcohol",
+            "description": "7. Feeling of guilt or remorse after drinking?: 2 — Monthly (+2)."
+          },
+          {
+            "id": "R-AUD-Q8B",
+            "instrument": "who-audit",
+            "points": 2,
+            "band": "",
+            "category": "alcohol",
+            "description": "8. Unable to remember what happened the night before?: 2 — Monthly (+2)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-AUD-DEP-001",
+            "category": "withdrawal-safety-warning",
+            "priority": "high",
+            "description": "Dependence indicators present (AUDIT >= 20 or Items 4–6 sum >= 4) — high risk of alcohol withdrawal syndrome.",
+            "suggestedAction": "Advise against abrupt unsupervised alcohol cessation; arrange medically assisted detoxification and thiamine supplementation."
+          }
+        ]
+      }
+    },
+    {
+      "name": "dependence-28",
+      "description": "WHO AUDIT 28 — possible alcohol dependence.",
+      "state": {
+        "context": {
+          "clinicianName": "RN S. Green",
+          "clinicianRole": "nurse",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "ALC-4701"
+        },
+        "aud": {
+          "q1Frequency": "3",
+          "q2TypicalUnits": "3",
+          "q3BingeFreq": "3",
+          "q4ImpairedControl": "3",
+          "q5FailedExpectations": "3",
+          "q6MorningDrink": "3",
+          "q7GuiltRemorse": "3",
+          "q8Blackouts": "3",
+          "q9AlcoholInjury": "2",
+          "q10OthersConcerned": "2"
+        },
+        "note": {
+          "clinicalNotes": "Abstinent / low-risk."
+        }
+      },
+      "expected": {
+        "score": 28,
+        "riskBand": "possible-alcohol-dependence",
+        "recommendedAction": "Possible alcohol dependence (WHO AUDIT 20–40) — refer to specialist alcohol services; warn against abrupt unsupervised cessation (withdrawal/seizure risk) and assess CIWA-Ar if withdrawing.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-AUD-Q1F",
+            "instrument": "who-audit",
+            "points": 3,
+            "band": "",
+            "category": "alcohol",
+            "description": "1. How often do you have a drink containing alcohol?: 3 — 2–3 times a week (+3)."
+          },
+          {
+            "id": "R-AUD-Q2T",
+            "instrument": "who-audit",
+            "points": 3,
+            "band": "",
+            "category": "alcohol",
+            "description": "2. How many standard drinks on a typical drinking day?: 3 — 7 to 9 (+3)."
+          },
+          {
+            "id": "R-AUD-Q3B",
+            "instrument": "who-audit",
+            "points": 3,
+            "band": "",
+            "category": "alcohol",
+            "description": "3. How often have you had 6+ drinks on one occasion?: 3 — Weekly (+3)."
+          },
+          {
+            "id": "R-AUD-Q4I",
+            "instrument": "who-audit",
+            "points": 3,
+            "band": "",
+            "category": "alcohol",
+            "description": "4. Unable to stop drinking once started (past year)?: 3 — Weekly (+3)."
+          },
+          {
+            "id": "R-AUD-Q5F",
+            "instrument": "who-audit",
+            "points": 3,
+            "band": "",
+            "category": "alcohol",
+            "description": "5. Failed to do what was normally expected because of drinking?: 3 — Weekly (+3)."
+          },
+          {
+            "id": "R-AUD-Q6M",
+            "instrument": "who-audit",
+            "points": 3,
+            "band": "",
+            "category": "alcohol",
+            "description": "6. Needed a first drink in the morning to get going?: 3 — Weekly (+3)."
+          },
+          {
+            "id": "R-AUD-Q7G",
+            "instrument": "who-audit",
+            "points": 3,
+            "band": "",
+            "category": "alcohol",
+            "description": "7. Feeling of guilt or remorse after drinking?: 3 — Weekly (+3)."
+          },
+          {
+            "id": "R-AUD-Q8B",
+            "instrument": "who-audit",
+            "points": 3,
+            "band": "",
+            "category": "alcohol",
+            "description": "8. Unable to remember what happened the night before?: 3 — Weekly (+3)."
+          },
+          {
+            "id": "R-AUD-Q9A",
+            "instrument": "who-audit",
+            "points": 2,
+            "band": "",
+            "category": "alcohol",
+            "description": "9. Have you or someone else been injured because of your drinking?: 2 — Yes, but not in the last year (+2)."
+          },
+          {
+            "id": "R-AUD-Q10",
+            "instrument": "who-audit",
+            "points": 2,
+            "band": "",
+            "category": "alcohol",
+            "description": "10. Has a relative, friend, or clinician been concerned about your drinking?: 2 — Yes, but not in the last year (+2)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-AUD-DEP-001",
+            "category": "withdrawal-safety-warning",
+            "priority": "high",
+            "description": "Dependence indicators present (AUDIT >= 20 or Items 4–6 sum >= 4) — high risk of alcohol withdrawal syndrome.",
+            "suggestedAction": "Advise against abrupt unsupervised alcohol cessation; arrange medically assisted detoxification and thiamine supplementation."
+          }
+        ]
+      }
+    },
+    {
+      "name": "severe-dependence-40",
+      "description": "WHO AUDIT 40 — maximum score.",
+      "state": {
+        "context": {
+          "clinicianName": "RN S. Green",
+          "clinicianRole": "nurse",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "ALC-4701"
+        },
+        "aud": {
+          "q1Frequency": "4",
+          "q2TypicalUnits": "4",
+          "q3BingeFreq": "4",
+          "q4ImpairedControl": "4",
+          "q5FailedExpectations": "4",
+          "q6MorningDrink": "4",
+          "q7GuiltRemorse": "4",
+          "q8Blackouts": "4",
+          "q9AlcoholInjury": "4",
+          "q10OthersConcerned": "4"
+        },
+        "note": {
+          "clinicalNotes": "Abstinent / low-risk."
+        }
+      },
+      "expected": {
+        "score": 40,
+        "riskBand": "possible-alcohol-dependence",
+        "recommendedAction": "Possible alcohol dependence (WHO AUDIT 20–40) — refer to specialist alcohol services; warn against abrupt unsupervised cessation (withdrawal/seizure risk) and assess CIWA-Ar if withdrawing.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-AUD-Q1F",
+            "instrument": "who-audit",
+            "points": 4,
+            "band": "",
+            "category": "alcohol",
+            "description": "1. How often do you have a drink containing alcohol?: 4 — 4 or more times a week (+4)."
+          },
+          {
+            "id": "R-AUD-Q2T",
+            "instrument": "who-audit",
+            "points": 4,
+            "band": "",
+            "category": "alcohol",
+            "description": "2. How many standard drinks on a typical drinking day?: 4 — 10 or more (+4)."
+          },
+          {
+            "id": "R-AUD-Q3B",
+            "instrument": "who-audit",
+            "points": 4,
+            "band": "",
+            "category": "alcohol",
+            "description": "3. How often have you had 6+ drinks on one occasion?: 4 — Daily or almost daily (+4)."
+          },
+          {
+            "id": "R-AUD-Q4I",
+            "instrument": "who-audit",
+            "points": 4,
+            "band": "",
+            "category": "alcohol",
+            "description": "4. Unable to stop drinking once started (past year)?: 4 — Daily or almost daily (+4)."
+          },
+          {
+            "id": "R-AUD-Q5F",
+            "instrument": "who-audit",
+            "points": 4,
+            "band": "",
+            "category": "alcohol",
+            "description": "5. Failed to do what was normally expected because of drinking?: 4 — Daily or almost daily (+4)."
+          },
+          {
+            "id": "R-AUD-Q6M",
+            "instrument": "who-audit",
+            "points": 4,
+            "band": "",
+            "category": "alcohol",
+            "description": "6. Needed a first drink in the morning to get going?: 4 — Daily or almost daily (+4)."
+          },
+          {
+            "id": "R-AUD-Q7G",
+            "instrument": "who-audit",
+            "points": 4,
+            "band": "",
+            "category": "alcohol",
+            "description": "7. Feeling of guilt or remorse after drinking?: 4 — Daily or almost daily (+4)."
+          },
+          {
+            "id": "R-AUD-Q8B",
+            "instrument": "who-audit",
+            "points": 4,
+            "band": "",
+            "category": "alcohol",
+            "description": "8. Unable to remember what happened the night before?: 4 — Daily or almost daily (+4)."
+          },
+          {
+            "id": "R-AUD-Q9A",
+            "instrument": "who-audit",
+            "points": 4,
+            "band": "",
+            "category": "alcohol",
+            "description": "9. Have you or someone else been injured because of your drinking?: 4 — Yes, during the last year (+4)."
+          },
+          {
+            "id": "R-AUD-Q10",
+            "instrument": "who-audit",
+            "points": 4,
+            "band": "",
+            "category": "alcohol",
+            "description": "10. Has a relative, friend, or clinician been concerned about your drinking?: 4 — Yes, during the last year (+4)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-AUD-DEP-001",
+            "category": "withdrawal-safety-warning",
+            "priority": "high",
+            "description": "Dependence indicators present (AUDIT >= 20 or Items 4–6 sum >= 4) — high risk of alcohol withdrawal syndrome.",
+            "suggestedAction": "Advise against abrupt unsupervised alcohol cessation; arrange medically assisted detoxification and thiamine supplementation."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "Blank AUDIT — withheld low-risk clearance.",
+      "state": {
+        "context": {
+          "clinicianName": "RN S. Green",
+          "clinicianRole": "nurse",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "ALC-4701"
+        },
+        "aud": {
+          "q1Frequency": "",
+          "q2TypicalUnits": "",
+          "q3BingeFreq": "",
+          "q4ImpairedControl": "",
+          "q5FailedExpectations": "",
+          "q6MorningDrink": "",
+          "q7GuiltRemorse": "",
+          "q8Blackouts": "",
+          "q9AlcoholInjury": "",
+          "q10OthersConcerned": ""
+        },
+        "note": {
+          "clinicalNotes": "Abstinent / low-risk."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "1. How often do you have a drink containing alcohol?",
+          "2. How many standard drinks on a typical drinking day?",
+          "3. How often have you had 6+ drinks on one occasion?",
+          "4. Unable to stop drinking once started (past year)?",
+          "5. Failed to do what was normally expected because of drinking?",
+          "6. Needed a first drink in the morning to get going?",
+          "7. Feeling of guilt or remorse after drinking?",
+          "8. Unable to remember what happened the night before?",
+          "9. Have you or someone else been injured because of your drinking?",
+          "10. Has a relative, friend, or clinician been concerned about your drinking?"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing scored item(s) (10): 1. How often do you have a drink containing alcohol?, 2. How many standard drinks on a typical drinking day?, 3. How often have you had 6+ drinks on one occasion?, 4. Unable to stop drinking once started (past year)?, 5. Failed to do what was normally expected because of drinking?, 6. Needed a first drink in the morning to get going?, 7. Feeling of guilt or remorse after drinking?, 8. Unable to remember what happened.",
+            "suggestedAction": "Complete all scored items and re-evaluate."
+          }
+        ]
+      }
+    }
+  ]
+}

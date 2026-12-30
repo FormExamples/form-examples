@@ -1,0 +1,20 @@
+<!ELEMENT gad7_anxiety (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,q1_nervous,q2_uncontrollable_worry,q3_excessive_worry,q4_trouble_relaxing,q5_restless,q6_irritable,q7_afraid,clinical_notes)>
+<!ATTLIST gad7_anxiety xmlns CDATA #FIXED "https://formexamples.github.io/gad-7-anxiety-scale/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT patient_id (#PCDATA)>
+<!ELEMENT clinician_id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT patient_identifier (#PCDATA)>
+<!ELEMENT assessed_at (#PCDATA)>
+<!ELEMENT care_setting (#PCDATA)>
+<!ELEMENT q1_nervous (#PCDATA)>
+<!ELEMENT q2_uncontrollable_worry (#PCDATA)>
+<!ELEMENT q3_excessive_worry (#PCDATA)>
+<!ELEMENT q4_trouble_relaxing (#PCDATA)>
+<!ELEMENT q5_restless (#PCDATA)>
+<!ELEMENT q6_irritable (#PCDATA)>
+<!ELEMENT q7_afraid (#PCDATA)>
+<!ELEMENT clinical_notes (#PCDATA)>

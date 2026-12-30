@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE gad7_anxiety SYSTEM "gad7_anxiety.dtd">
+<gad7_anxiety xmlns="https://formexamples.github.io/gad-7-anxiety-scale/xml">
+<id>aa26476f-7800-5ff5-900a-107a4ef21828</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>846f8ed8-cc2f-54a6-8606-87a66babc8a0</patient_id>
+<clinician_id>636ff7be-6171-5aad-b6a0-7f6e22d565bd</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>primary-care</care_setting>
+<q1_nervous>0</q1_nervous>
+<q2_uncontrollable_worry>0</q2_uncontrollable_worry>
+<q3_excessive_worry>0</q3_excessive_worry>
+<q4_trouble_relaxing>0</q4_trouble_relaxing>
+<q5_restless>0</q5_restless>
+<q6_irritable>0</q6_irritable>
+<q7_afraid>0</q7_afraid>
+<clinical_notes>Example text.</clinical_notes>
+</gad7_anxiety>

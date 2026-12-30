@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE phq9_depression_grade_rule SYSTEM "phq9_depression_grade_rule.dtd">
+<phq9_depression_grade_rule xmlns="https://formexamples.github.io/phq-9-depression-scale/xml">
+<id>57017f72-c2e4-5eab-b452-33cc943c1b85</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<phq9_depression_grade_id>4e567aef-a3dd-5106-9cd4-d033c1f4187c</phq9_depression_grade_id>
+<rule_id>20b77e18-dbc8-56bf-8baa-1d39ecfdf068</rule_id>
+<instrument>phq-9</instrument>
+<points>1</points>
+<band>minimal-depression</band>
+<category>General</category>
+<description>Example text.</description>
+</phq9_depression_grade_rule>

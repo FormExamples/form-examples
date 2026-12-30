@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "480c3f33-6ae0-57bc-a5e2-8ea4bcbb82c7"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "self-harm-safety-alert"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  phq9DepressionGradeId: "98c125ad-0a97-555e-9ae1-086a70fad234"

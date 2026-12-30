@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE prisma7_frailty_grade_flag SYSTEM "prisma7_frailty_grade_flag.dtd">
+<prisma7_frailty_grade_flag xmlns="https://formexamples.github.io/prisma-7-frailty-screening/xml">
+<id>657bc8aa-522d-5dc7-9c56-7b74cf5bcb73</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<prisma7_frailty_grade_id>6e570469-a829-5390-89cf-54ee4b2cd3b5</prisma7_frailty_grade_id>
+<flag_id>f59c31b0-5789-5a5e-aaee-feea886baf63</flag_id>
+<category>cga-referral-indicated</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</prisma7_frailty_grade_flag>

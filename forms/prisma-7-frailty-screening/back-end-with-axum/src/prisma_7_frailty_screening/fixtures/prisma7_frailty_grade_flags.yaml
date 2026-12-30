@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "d4a7d3c7-556c-5864-a915-8f197557da21"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "cga-referral-indicated"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  prisma7FrailtyGradeId: "504d80c6-6569-57fa-a571-386d4bff8462"

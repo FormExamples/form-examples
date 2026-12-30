@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE duke_ie_criteria_grade_flag SYSTEM "duke_ie_criteria_grade_flag.dtd">
+<duke_ie_criteria_grade_flag xmlns="https://formexamples.github.io/duke-criteria-for-infective-endocarditis/xml">
+<id>f9b27235-a60a-5b21-b505-1c82cfb28cac</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<duke_ie_criteria_grade_id>cd26816a-ef33-5bdd-89b9-73413425b652</duke_ie_criteria_grade_id>
+<flag_id>eb53c901-2dd7-53e6-97bf-6aafdb1b7012</flag_id>
+<category>endocarditis-mdt-referral</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</duke_ie_criteria_grade_flag>

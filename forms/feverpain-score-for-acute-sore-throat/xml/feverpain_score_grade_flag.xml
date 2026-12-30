@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE feverpain_score_grade_flag SYSTEM "feverpain_score_grade_flag.dtd">
+<feverpain_score_grade_flag xmlns="https://formexamples.github.io/feverpain-score-for-acute-sore-throat/xml">
+<id>39fb9672-5c1a-55cb-89b2-24eae7ac28fd</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<feverpain_score_grade_id>e13e75d7-b961-59d9-9ce7-c5413b932b0e</feverpain_score_grade_id>
+<flag_id>2655cf7d-6602-58a8-b661-4479d59d3722</flag_id>
+<category>antibiotic-stewardship</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</feverpain_score_grade_flag>

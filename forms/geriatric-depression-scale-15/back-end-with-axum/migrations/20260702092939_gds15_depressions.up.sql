@@ -1,0 +1,32 @@
+CREATE TABLE IF NOT EXISTS "gds15_depressions" (
+    created_at timestamp with time zone NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at timestamp with time zone NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "id" uuid PRIMARY KEY,
+    "deleted_at" timestamp with time zone NULL,
+    "status" varchar NOT NULL DEFAULT 'draft',
+    "patient_identifier" varchar NOT NULL DEFAULT '',
+    "assessed_at" timestamp with time zone NULL,
+    "care_setting" varchar NOT NULL DEFAULT '',
+    "q1_satisfied" varchar NOT NULL DEFAULT '',
+    "q2_dropped_activities" varchar NOT NULL DEFAULT '',
+    "q3_life_empty" varchar NOT NULL DEFAULT '',
+    "q4_often_bored" varchar NOT NULL DEFAULT '',
+    "q5_good_spirits" varchar NOT NULL DEFAULT '',
+    "q6_afraid_bad" varchar NOT NULL DEFAULT '',
+    "q7_feel_happy" varchar NOT NULL DEFAULT '',
+    "q8_feel_helpless" varchar NOT NULL DEFAULT '',
+    "q9_stay_home" varchar NOT NULL DEFAULT '',
+    "q10_memory_problems" varchar NOT NULL DEFAULT '',
+    "q11_wonderful_alive" varchar NOT NULL DEFAULT '',
+    "q12_feel_worthless" varchar NOT NULL DEFAULT '',
+    "q13_full_of_energy" varchar NOT NULL DEFAULT '',
+    "q14_hopeless" varchar NOT NULL DEFAULT '',
+    "q15_others_better_off" varchar NOT NULL DEFAULT '',
+    "clinical_notes" text NOT NULL DEFAULT '',
+    "patient_id" uuid NOT NULL,
+    "clinician_id" uuid NULL,
+    CONSTRAINT "fk_gds15_depressions_patient" FOREIGN KEY ("patient_id") REFERENCES "patients" (id) ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT "fk_gds15_depressions_clinician" FOREIGN KEY ("clinician_id") REFERENCES "clinicians" (id) ON DELETE SET NULL ON UPDATE NO ACTION
+);
+
+ALTER TABLE gds15_depressions ALTER COLUMN id SET DEFAULT gen_random_uuid();

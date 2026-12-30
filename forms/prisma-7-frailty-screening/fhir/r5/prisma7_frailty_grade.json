@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "6e570469-a829-5390-89cf-54ee4b2cd3b5",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/b7dca326-2a58-5595-b3f1-c15ffca5746b"
+  },
+  "encounter": {
+    "reference": "Encounter/e332cf6b-0655-5b45-b6a4-e4b58a3a4d43"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "Prisma 7 Frailty Screening grading result",
+  "summary": "Score: 5; Risk Band: negative-frailty-screen; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "4933e151-0945-545f-875d-afaf257f4402"
+  deletedAt: null
+  score: 0
+  riskBand: "low-likelihood-no-antibiotic"
+  recommendedAction: "Self-care only."
+  gradedAt: "2026-01-01T00:00:00Z"
+  feverpainScoreId: "0d3a1bc0-4aba-5bac-ac37-4f7ba9e6a679"
+  provisional: false
+  missingItems: []

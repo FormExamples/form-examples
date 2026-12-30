@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "552625f7-d4ff-5e6b-9f58-30fabdb8879e"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "duke-iscvid-2023"
+  points: 1
+  band: "not-meeting-criteria"
+  category: "criterion"
+  description: "Sample grading rule"
+  dukeIeCriteriaGradeId: "63b67f94-63c2-59b9-8466-f6452db982a5"

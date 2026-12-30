@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE who_audit_screen SYSTEM "who_audit_screen.dtd">
+<who_audit_screen xmlns="https://formexamples.github.io/audit-alcohol-use-disorders-identification-test/xml">
+<id>c572e1a2-9ad3-5078-a8d8-24c4d5989271</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>62b445f2-937b-536e-8d74-f2e18a3f2a66</patient_id>
+<clinician_id>08d4f170-3d06-5fe9-b663-006c5323631d</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>primary-care</care_setting>
+<q1_frequency>0</q1_frequency>
+<q2_typical_units>0</q2_typical_units>
+<q3_binge_freq>0</q3_binge_freq>
+<q4_impaired_control>0</q4_impaired_control>
+<q5_failed_expectations>0</q5_failed_expectations>
+<q6_morning_drink>0</q6_morning_drink>
+<q7_guilt_remorse>0</q7_guilt_remorse>
+<q8_blackouts>0</q8_blackouts>
+<q9_alcohol_injury>0</q9_alcohol_injury>
+<q10_others_concerned>0</q10_others_concerned>
+<clinical_notes>Example text.</clinical_notes>
+</who_audit_screen>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE gds15_depression SYSTEM "gds15_depression.dtd">
+<gds15_depression xmlns="https://formexamples.github.io/geriatric-depression-scale-15/xml">
+<id>eea8eacf-4926-522e-9354-ee1dbf0b1cb3</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>f88bd40e-748d-59cd-bdb2-7367017f9cee</patient_id>
+<clinician_id>049fba3a-1e4c-5513-9893-fd450ed6e7e5</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>geriatrics</care_setting>
+<q1_satisfied>yes</q1_satisfied>
+<q2_dropped_activities>yes</q2_dropped_activities>
+<q3_life_empty>yes</q3_life_empty>
+<q4_often_bored>yes</q4_often_bored>
+<q5_good_spirits>yes</q5_good_spirits>
+<q6_afraid_bad>yes</q6_afraid_bad>
+<q7_feel_happy>yes</q7_feel_happy>
+<q8_feel_helpless>yes</q8_feel_helpless>
+<q9_stay_home>yes</q9_stay_home>
+<q10_memory_problems>yes</q10_memory_problems>
+<q11_wonderful_alive>yes</q11_wonderful_alive>
+<q12_feel_worthless>yes</q12_feel_worthless>
+<q13_full_of_energy>yes</q13_full_of_energy>
+<q14_hopeless>yes</q14_hopeless>
+<q15_others_better_off>yes</q15_others_better_off>
+<clinical_notes>Example text.</clinical_notes>
+</gds15_depression>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE gad7_anxiety_grade_flag SYSTEM "gad7_anxiety_grade_flag.dtd">
+<gad7_anxiety_grade_flag xmlns="https://formexamples.github.io/gad-7-anxiety-scale/xml">
+<id>fee2a2ed-63a7-53fc-af26-77e95b2c759c</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<gad7_anxiety_grade_id>f049e691-d494-5cda-9147-85358196dd25</gad7_anxiety_grade_id>
+<flag_id>b9c992ca-3535-5c4d-87ec-8a7bf651b204</flag_id>
+<category>clinical-threshold-met</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</gad7_anxiety_grade_flag>

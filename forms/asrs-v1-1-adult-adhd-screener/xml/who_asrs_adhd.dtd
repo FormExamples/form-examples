@@ -1,0 +1,20 @@
+<!ELEMENT who_asrs_adhd (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,a1_wrap_up_details,a2_organization,a3_appointments,a4_avoid_thought_tasks,a5_fidget,a6_overly_active,part_b_shaded_count,clinical_notes)>
+<!ATTLIST who_asrs_adhd xmlns CDATA #FIXED "https://formexamples.github.io/asrs-v1-1-adult-adhd-screener/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT patient_id (#PCDATA)>
+<!ELEMENT clinician_id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT patient_identifier (#PCDATA)>
+<!ELEMENT assessed_at (#PCDATA)>
+<!ELEMENT care_setting (#PCDATA)>
+<!ELEMENT a1_wrap_up_details (#PCDATA)>
+<!ELEMENT a2_organization (#PCDATA)>
+<!ELEMENT a3_appointments (#PCDATA)>
+<!ELEMENT a4_avoid_thought_tasks (#PCDATA)>
+<!ELEMENT a5_fidget (#PCDATA)>
+<!ELEMENT a6_overly_active (#PCDATA)>
+<!ELEMENT part_b_shaded_count (#PCDATA)>
+<!ELEMENT clinical_notes (#PCDATA)>

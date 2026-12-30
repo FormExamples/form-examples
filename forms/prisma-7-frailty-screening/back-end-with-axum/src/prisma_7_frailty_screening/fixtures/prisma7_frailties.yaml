@@ -1,0 +1,18 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "faae203a-1bc9-56f9-aff6-1a422da1b966"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "primary-care"
+  ageOver85: "no"
+  maleSex: "no"
+  healthLimitsActivities: "no"
+  needRegularHelp: "no"
+  healthRequiresStayingHome: "no"
+  canCountOnSomeone: "yes"
+  usesMobilityAid: "no"
+  clinicalNotes: "Negative screen."
+  patientId: "b5289130-4627-522d-9af3-85dbc7e8282c"
+  clinicianId: null

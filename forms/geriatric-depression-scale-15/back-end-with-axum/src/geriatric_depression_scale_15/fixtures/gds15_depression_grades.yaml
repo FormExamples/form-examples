@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "1384a759-1b2c-5f8a-b92b-ede527a7f945"
+  deletedAt: null
+  score: 0
+  riskBand: "normal-mood"
+  recommendedAction: "Routine care."
+  gradedAt: "2026-01-01T00:00:00Z"
+  gds15DepressionId: "ff67165e-ab35-5c5d-966f-029d752a5056"
+  provisional: false
+  missingItems: []

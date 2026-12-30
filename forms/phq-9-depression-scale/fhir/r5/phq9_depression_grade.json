@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "4e567aef-a3dd-5106-9cd4-d033c1f4187c",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/309bd5b1-daa3-52e1-abd1-b1d1a3fde2dc"
+  },
+  "encounter": {
+    "reference": "Encounter/9ed52550-1a70-5726-99bd-b65c131ac91f"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "Phq 9 Depression Scale grading result",
+  "summary": "Score: 5; Risk Band: minimal-depression; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

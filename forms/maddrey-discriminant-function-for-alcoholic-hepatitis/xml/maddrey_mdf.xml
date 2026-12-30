@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE maddrey_mdf SYSTEM "maddrey_mdf.dtd">
+<maddrey_mdf xmlns="https://formexamples.github.io/maddrey-discriminant-function-for-alcoholic-hepatitis/xml">
+<id>176b98cf-b5f5-51e4-b9a8-416804ec22cd</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>a211648c-7404-5172-8620-08ab27119554</patient_id>
+<clinician_id>9dc36841-b15a-5012-964f-c51f70e4e5f1</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>hepatology</care_setting>
+<patient_pt_sec>0.0</patient_pt_sec>
+<control_pt_sec>0.0</control_pt_sec>
+<bilirubin_umol_l>0.0</bilirubin_umol_l>
+<infection_screened>yes</infection_screened>
+<clinical_notes>Example text.</clinical_notes>
+</maddrey_mdf>

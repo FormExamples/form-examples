@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE prisma7_frailty SYSTEM "prisma7_frailty.dtd">
+<prisma7_frailty xmlns="https://formexamples.github.io/prisma-7-frailty-screening/xml">
+<id>e332cf6b-0655-5b45-b6a4-e4b58a3a4d43</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>b7dca326-2a58-5595-b3f1-c15ffca5746b</patient_id>
+<clinician_id>ad9329a7-2f44-53d7-9e35-916a7cdfd14b</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>primary-care</care_setting>
+<age_over_85>yes</age_over_85>
+<male_sex>yes</male_sex>
+<health_limits_activities>yes</health_limits_activities>
+<need_regular_help>yes</need_regular_help>
+<health_requires_staying_home>yes</health_requires_staying_home>
+<can_count_on_someone>yes</can_count_on_someone>
+<uses_mobility_aid>yes</uses_mobility_aid>
+<clinical_notes>Example text.</clinical_notes>
+</prisma7_frailty>
