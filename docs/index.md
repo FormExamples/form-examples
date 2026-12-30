@@ -17,6 +17,8 @@ the repo.
   how the HTML, Svelte, and Rust implementations stay in agreement.
 - [Questions for clinical review](clinical-review.md) — what a clinician or the
   maintainer still needs to decide about the scores.
+- [Clinical promotion and release sequence](clinical-promotion.md) — per-form
+  promotion checklist and release-sequence gate required before real-patient use.
 - [Published clinical instruments](instruments.md) — catalogue of forms named
   after published clinical instruments, reference-case status, and reuse terms.
 - [Clinical and engineering glossary](glossary.md) — shared clinical,

@@ -351,3 +351,30 @@ test('the exporter rejects a failed click, missing TSV and header-only CSV', asy
   await assert.rejects(downloadSamples(page('empty')), /Empty/);
   assert.deepEqual(await downloadSamples(page()), {csv:'a,b\r\n1,2', tsv:'a\tb\r\n1\t2'});
 });
+
+test('clinical promotion gate requires all nine sections, concrete values and a commit SHA', (t) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'form-promotion-'));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const file = path.join(dir, 'promotion.md');
+  const valid = [
+    '# Clinical Promotion Record — example-form',
+    '## Intended use\nUK primary care risk screening for adults aged 25–84.',
+    '## Instrument version\nPublished Score v2.0 (Author et al., 2024).',
+    '## Implementation status\nInputs only; no local calculation.',
+    '## Independent reference cases\nChecked 12 published cases in clinical-qa/cases.json on 2026-12-30.',
+    '## Clinical reviewer\nDr Jane Smith, GMC 1234567, Example Trust, signed 2026-12-30.',
+    '## Instrument reuse terms\nLicensed via rights holder reference LIC-2026-01.',
+    '## Release commit\n0123456789abcdef0123456789abcdef01234567',
+    '## Incident owner\nClinical Safety Officer <safety@example.org>.',
+    '## Backup restoration evidence\nRestored pg_dump to staging on 2026-12-29; RPO 0s, RTO 4m.',
+  ].join('\n\n');
+  const run = () => spawnSync('python3', ['bin/test-clinical-promotion', '--file', file], { cwd: root, encoding: 'utf8' });
+  fs.writeFileSync(file, valid);
+  assert.equal(run().status, 0);
+  fs.writeFileSync(file, valid.replace('0123456789abcdef0123456789abcdef01234567', 'main'));
+  assert.equal(run().status, 1);
+  fs.writeFileSync(file, valid.replace('Dr Jane Smith', 'TBD'));
+  assert.equal(run().status, 1);
+  fs.writeFileSync(file, valid.replace('## Incident owner\nClinical Safety Officer <safety@example.org>.', ''));
+  assert.equal(run().status, 1);
+});

@@ -1,0 +1,113 @@
+#!/usr/bin/env python3
+"""bin/test-clinical-promotion — validate per-form clinical promotion records.
+
+Checks every `forms/<slug>/promotion.md` (or an explicit `--file <path>`)
+against `spec/clinical-promotion/index.md` (Phase 15 P1-08):
+  - All nine required sections must be present as Markdown headings.
+  - Every required section must have a non-empty body with no placeholder text
+    (`TBD`, `TODO`, `FIXME`, or angle-bracket template placeholders).
+  - `Release commit` must include an immutable 40-character hexadecimal SHA.
+
+Usage:
+  bin/test-clinical-promotion [--check] [--file <path>] [<slug>...]
+  bin/test-clinical-promotion --help
+"""
+
+from __future__ import annotations
+
+import argparse
+import re
+import sys
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+FORMS_DIR = REPO_ROOT / "forms"
+
+REQUIRED_SECTIONS = (
+    "Intended use",
+    "Instrument version",
+    "Implementation status",
+    "Independent reference cases",
+    "Clinical reviewer",
+    "Instrument reuse terms",
+    "Release commit",
+    "Incident owner",
+    "Backup restoration evidence",
+)
+
+PLACEHOLDER_RE = re.compile(r"\b(?:TBD|TODO|FIXME)\b|<[a-z][a-z0-9 _-]{1,40}>", re.IGNORECASE)
+SHA_RE = re.compile(r"\b[0-9a-f]{40}\b")
+HEADING_RE = re.compile(r"^##\s+(.+?)\s*$", re.MULTILINE)
+
+
+def parse_sections(text: str) -> dict[str, str]:
+    matches = list(HEADING_RE.finditer(text))
+    sections: dict[str, str] = {}
+    for idx, match in enumerate(matches):
+        name = match.group(1).strip()
+        start = match.end()
+        end = matches[idx + 1].start() if idx + 1 < len(matches) else len(text)
+        sections[name.lower()] = text[start:end].strip()
+    return sections
+
+
+def validate_record(path: Path) -> list[str]:
+    if not path.is_file():
+        return [f"{path}: file not found"]
+    text = path.read_text(encoding="utf-8")
+    sections = parse_sections(text)
+    errors: list[str] = []
+
+    for heading in REQUIRED_SECTIONS:
+        body = sections.get(heading.lower())
+        if body is None:
+            errors.append(f"{path}: missing required section '## {heading}'")
+            continue
+        if not body:
+            errors.append(f"{path}: section '## {heading}' is empty")
+            continue
+        if PLACEHOLDER_RE.search(body):
+            errors.append(f"{path}: section '## {heading}' contains placeholder text")
+        if heading == "Release commit" and not SHA_RE.search(body):
+            errors.append(
+                f"{path}: section '## Release commit' must contain a 40-character hexadecimal Git SHA"
+            )
+    return errors
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--check", action="store_true", help="exit non-zero on any invalid promotion record")
+    parser.add_argument("--file", type=Path, help="validate a single promotion record file")
+    parser.add_argument("slugs", nargs="*", help="optional form slugs to inspect")
+    args = parser.parse_args()
+
+    targets: list[Path] = []
+    if args.file:
+        targets.append(args.file)
+    else:
+        slugs = args.slugs or sorted(p.name for p in FORMS_DIR.iterdir() if p.is_dir())
+        for slug in slugs:
+            form_dir = FORMS_DIR / slug
+            if not form_dir.is_dir():
+                print(f"error: unknown form slug: {slug}", file=sys.stderr)
+                return 2
+            candidate = form_dir / "promotion.md"
+            if candidate.exists():
+                targets.append(candidate)
+
+    all_errors: list[str] = []
+    for path in targets:
+        all_errors.extend(validate_record(path))
+
+    if all_errors:
+        for err in all_errors:
+            print(f"FAIL {err}", file=sys.stderr)
+        return 1
+
+    print(f"test-clinical-promotion: {len(targets)} promotion record(s) validated, 0 error(s)")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
