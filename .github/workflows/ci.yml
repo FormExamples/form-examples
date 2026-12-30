@@ -340,6 +340,7 @@ jobs:
           bin/svelte-demo-in-memory --check --all
           bin/test-clinical-promotion --check
           bin/sql-grade-provisional-columns --check --all
+          bin/test-engine-properties --trials 25
           bin/form-export-import-refactor --check
           bin/form-restore-banner-refactor --check
           bin/html-error-message-contrast-fix --check

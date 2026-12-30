@@ -1,0 +1,298 @@
+#!/usr/bin/env -S node --no-warnings
+/*
+ * bin/test-engine-properties — deterministic property-based tests for scoring engines.
+ *
+ * Per tasks.md Phase 15 P2 ("Property-based tests for scoring engines, starting
+ * with the forms whose mutation score is lowest in etc/mutation-baseline.tsv"):
+ *
+ * For each selected form (or the lowest-mutation forms via `--lowest-mutation N`,
+ * or all 380 scored forms by default), generates seeded property-based inputs by
+ * recombining persona values, clearing fields, perturbing numeric boundaries,
+ * and permuting arrays, then verifies six universal engine invariants on both
+ * HTML and Svelte stacks:
+ *
+ *   1. Purity / input immutability — grading never mutates the input state.
+ *   2. Determinism — grading the same state twice yields identical JSON.
+ *   3. Numeric & text hygiene — no NaN, Infinity, or literal "NaN"/"undefined"
+ *      strings in any output value.
+ *   4. Percentage bounds — completenessPercent (and similar 0..100 ratios) stays
+ *      within [0, 100].
+ *   5. Flag contract — every emitted flag is an object with a valid priority.
+ *   6. Cross-stack parity — HTML and Svelte produce identical graded substance.
+ *
+ * Usage:
+ *   bin/test-engine-properties [--trials N] [--seed N] [--lowest-mutation K] [--verbose] [<slug>...]
+ *   bin/test-engine-properties --help
+ */
+
+'use strict';
+
+const fs = require('node:fs');
+const path = require('node:path');
+const {
+  ROOT,
+  clone,
+  isObject,
+  grade,
+  prepareComparison,
+  substance,
+  differences,
+  FLAG_KEY,
+} = require('./test-engine-parity');
+const ENGINELESS = require('./lib/engineless.cjs');
+
+const MUTATION_BASELINE = path.join(ROOT, 'etc', 'mutation-baseline.tsv');
+const VALID_PRIORITIES = new Set(['', 'low', 'medium', 'moderate', 'high', 'critical', 'urgent', 'info']);
+
+function mulberry32(seed) {
+  let a = seed >>> 0;
+  return () => {
+    a |= 0;
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function collectPools(states) {
+  const pools = new Map();
+  const walk = (obj, prefix) => {
+    if (!isObject(obj)) return;
+    for (const [k, v] of Object.entries(obj)) {
+      const p = prefix ? `${prefix}.${k}` : k;
+      if (isObject(v)) {
+        walk(v, p);
+      } else {
+        if (!pools.has(p)) pools.set(p, []);
+        pools.get(p).push(v);
+      }
+    }
+  };
+  for (const s of states) walk(s, '');
+  return pools;
+}
+
+function setAt(obj, dotted, val) {
+  const parts = dotted.split('.');
+  let cur = obj;
+  for (let i = 0; i < parts.length - 1; i++) {
+    if (!isObject(cur[parts[i]])) return;
+    cur = cur[parts[i]];
+  }
+  const leaf = parts[parts.length - 1];
+  if (Object.hasOwn(cur, leaf)) cur[leaf] = clone(val);
+}
+
+function mutateState(base, pools, rand) {
+  const next = clone(base);
+  const keys = [...pools.keys()];
+  if (!keys.length) return next;
+  const edits = 1 + Math.floor(rand() * Math.min(6, keys.length));
+  for (let i = 0; i < edits; i++) {
+    const k = keys[Math.floor(rand() * keys.length)];
+    const values = pools.get(k);
+    const r = rand();
+    if (r < 0.2) {
+      // Clear field to its empty/null unanswered default
+      const sample = values.find((v) => v !== null && v !== '');
+      setAt(next, k, typeof sample === 'number' ? null : Array.isArray(sample) ? [] : typeof sample === 'boolean' ? false : '');
+    } else if (r < 0.35) {
+      // Perturb numeric boundaries (zero, slight delta) when numeric values exist
+      const nums = values.filter((v) => typeof v === 'number' && Number.isFinite(v));
+      if (nums.length) {
+        const picked = nums[Math.floor(rand() * nums.length)];
+        const delta = rand() < 0.5 ? 0 : (rand() < 0.5 ? -1 : 1);
+        setAt(next, k, Math.max(0, Math.round((picked + delta) * 10) / 10));
+      } else {
+        setAt(next, k, values[Math.floor(rand() * values.length)]);
+      }
+    } else {
+      setAt(next, k, values[Math.floor(rand() * values.length)]);
+    }
+  }
+  return next;
+}
+
+function checkHygiene(val, loc = 'result') {
+  if (typeof val === 'number') {
+    if (!Number.isFinite(val)) return `${loc} is non-finite (${val})`;
+    if (/completenessPercent$/i.test(loc) && (val < 0 || val > 100)) {
+      return `${loc} out of [0, 100] bounds (${val})`;
+    }
+    return null;
+  }
+  if (typeof val === 'string') {
+    if (/\bNaN\b|\bundefined\b/.test(val)) return `${loc} contains corrupt text (${JSON.stringify(val.slice(0, 80))})`;
+    return null;
+  }
+  if (Array.isArray(val)) {
+    for (let i = 0; i < val.length; i++) {
+      const err = checkHygiene(val[i], `${loc}[${i}]`);
+      if (err) return err;
+    }
+    return null;
+  }
+  if (isObject(val)) {
+    for (const [k, v] of Object.entries(val)) {
+      if (FLAG_KEY.test(k) && Array.isArray(v)) {
+        for (let i = 0; i < v.length; i++) {
+          const fl = v[i];
+          if (!isObject(fl)) return `${loc}.${k}[${i}] is not an object`;
+          if (typeof fl.priority === 'string' && !VALID_PRIORITIES.has(fl.priority.toLowerCase())) {
+            return `${loc}.${k}[${i}] has unknown priority ${JSON.stringify(fl.priority)}`;
+          }
+        }
+      }
+      const err = checkHygiene(v, `${loc}.${k}`);
+      if (err) return err;
+    }
+  }
+  return null;
+}
+
+function lowestMutationSlugs(limit) {
+  const lines = fs.readFileSync(MUTATION_BASELINE, 'utf8').trim().split('\n');
+  const rows = [];
+  for (const line of lines.slice(1)) {
+    const [slug, killedStr, totalStr] = line.split('\t');
+    const killed = Number(killedStr);
+    const total = Number(totalStr);
+    if (!slug || !Number.isFinite(total) || total <= 0) continue;
+    rows.push({ slug, rate: killed / total });
+  }
+  rows.sort((a, b) => a.rate - b.rate || a.slug.localeCompare(b.slug));
+  return rows.slice(0, limit).map((r) => r.slug);
+}
+
+async function testForm(slug, trials, seed) {
+  const prep = await prepareComparison(slug, 0);
+  if (prep.status === 'not-comparable') return { slug, skip: prep.why, checked: 0 };
+  if (prep.status === 'different') return { slug, error: prep.why };
+  const { doc, bases, html, svelte, toSvelte, toResult = (r) => r, svelteResult = (r) => r } = prep;
+  const states = bases.map((b) => (isObject(b) && isObject(b.state) ? b.state : b));
+  const pools = collectPools(states);
+  const rand = mulberry32(seed ^ [...slug].reduce((h, c) => ((h * 31) + c.charCodeAt(0)) | 0, 0));
+
+  for (let i = 0; i < trials; i++) {
+    const base = states[i % bases.length];
+    const baseEntry = bases[i % bases.length];
+    const state = i < states.length ? clone(base) : mutateState(base, pools, rand);
+    const tc = { state, options: baseEntry.options, clock: baseEntry.clock };
+    const beforeHtml = JSON.stringify(state);
+    const h1 = grade(html, doc, tc);
+    if (JSON.stringify(state) !== beforeHtml) {
+      return { slug, error: `trial ${i}: HTML engine mutated input state` };
+    }
+    const h2 = grade(html, doc, { state: clone(state), options: tc.options, clock: tc.clock });
+    if (JSON.stringify(h1) !== JSON.stringify(h2)) {
+      return { slug, error: `trial ${i}: HTML engine is non-deterministic` };
+    }
+    const hErr = checkHygiene(h1.result);
+    if (hErr) return { slug, error: `trial ${i} (HTML): ${hErr}` };
+
+    if (svelte) {
+      const svState = toSvelte(clone(state));
+      const beforeSv = JSON.stringify(svState);
+      const s1 = grade(svelte, doc, { state: svState, options: tc.options, clock: tc.clock });
+      if (JSON.stringify(svState) !== beforeSv) {
+        return { slug, error: `trial ${i}: Svelte engine mutated input state` };
+      }
+      const s2 = grade(svelte, doc, { state: toSvelte(clone(state)), options: tc.options, clock: tc.clock });
+      if (JSON.stringify(s1) !== JSON.stringify(s2)) {
+        return { slug, error: `trial ${i}: Svelte engine is non-deterministic` };
+      }
+      const sErr = checkHygiene(s1.result);
+      if (sErr) return { slug, error: `trial ${i} (Svelte): ${sErr}` };
+
+      const hNorm = { result: toResult(clone(h1.result)), flags: h1.flags };
+      const sNorm = { result: svelteResult(clone(s1.result)), flags: s1.flags };
+      const diffs = differences(substance(hNorm), substance(sNorm));
+      if (diffs.length) {
+        return { slug, error: `trial ${i} HTML/Svelte parity drift: ${diffs.slice(0, 3).join('; ')}` };
+      }
+    }
+  }
+  return { slug, checked: trials };
+}
+
+async function main() {
+  const argv = process.argv.slice(2);
+  let trials = 25;
+  let seed = 20261230;
+  let lowest = 0;
+  let verbose = false;
+  const slugs = [];
+
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (a === '-h' || a === '--help') {
+      console.log(fs.readFileSync(__filename, 'utf8').match(/\/\*([\s\S]*?)\*\//)[1].trim());
+      return 0;
+    } else if (a === '--trials') {
+      trials = Number(argv[++i]);
+    } else if (a === '--seed') {
+      seed = Number(argv[++i]);
+    } else if (a === '--lowest-mutation') {
+      lowest = Number(argv[++i]);
+    } else if (a === '--verbose') {
+      verbose = true;
+    } else if (a.startsWith('-')) {
+      console.error(`error: unknown option: ${a}`);
+      return 2;
+    } else {
+      slugs.push(a);
+    }
+  }
+
+  if (!Number.isSafeInteger(trials) || trials <= 0) {
+    console.error('error: --trials requires a positive integer');
+    return 2;
+  }
+
+  const selected = slugs.length
+    ? slugs
+    : lowest > 0
+      ? lowestMutationSlugs(lowest)
+      : fs.readdirSync(path.join(ROOT, 'forms')).sort().filter((s) => {
+          const p = path.join(ROOT, 'forms', s);
+          return fs.statSync(p).isDirectory() && fs.existsSync(path.join(p, 'index.md')) && !ENGINELESS.has(s);
+        });
+
+  let passed = 0;
+  let skipped = 0;
+  let totalTrials = 0;
+  const failures = [];
+
+  for (const slug of selected) {
+    if (!fs.existsSync(path.join(ROOT, 'forms', slug, 'index.md'))) {
+      console.error(`error: unknown form slug: ${slug}`);
+      return 2;
+    }
+    const r = await testForm(slug, trials, seed);
+    if (r.skip) {
+      skipped++;
+      if (verbose) console.log(`SKIP ${slug}: ${r.skip}`);
+    } else if (r.error) {
+      failures.push(r);
+      console.log(`FAIL ${slug}: ${r.error}`);
+    } else {
+      passed++;
+      totalTrials += r.checked;
+      if (verbose) console.log(`PASS ${slug} (${r.checked} trials)`);
+    }
+  }
+
+  console.log(
+    `test-engine-properties: ${passed} form(s) passed (${totalTrials} property trials, seed=${seed}), ${skipped} skipped, ${failures.length} failed`,
+  );
+  return failures.length ? 1 : 0;
+}
+
+if (require.main === module) {
+  main().then((code) => {
+    process.exitCode = code;
+  });
+}
+
+module.exports = { checkHygiene, testForm };

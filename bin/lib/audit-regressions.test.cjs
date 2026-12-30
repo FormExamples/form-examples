@@ -410,3 +410,12 @@ test('client API path gate rejects undocumented front-end routes and accepts doc
   assert.equal(bad.status, 1);
   assert.match(bad.stderr, /undocumented API path \/api\/probe\/missing\/endpoint/);
 });
+
+test('property-based engine hygiene check rejects NaN, corrupt strings, out-of-range completeness and unknown flag priorities', () => {
+  const { checkHygiene } = require('../test-engine-properties');
+  assert.equal(checkHygiene({ completenessPercent: 100, flags: [{ priority: 'high' }] }), null);
+  assert.match(checkHygiene({ score: Number.NaN }), /non-finite/);
+  assert.match(checkHygiene({ summary: 'Score is undefined' }), /corrupt text/);
+  assert.match(checkHygiene({ completenessPercent: 120 }), /out of \[0, 100\]/);
+  assert.match(checkHygiene({ flags: [{ priority: 'bogus' }] }), /unknown priority/);
+});

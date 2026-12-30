@@ -555,8 +555,12 @@ works. P1-06 now tests both failure paths.
   [`docs/audits/foreign-keys.md`](docs/audits/foreign-keys.md): zero unreferenced
   relational UUID foreign keys remain (1 intentional polymorphic `signer_id`
   column, 729 non-UUID code identifiers) (`b7b0ffa340`).
-- [ ] Property-based tests for scoring engines, starting with the forms whose
+- [x] Property-based tests for scoring engines, starting with the forms whose
   mutation score is lowest in `etc/mutation-baseline.tsv` (its 2.15).
+  Implemented `bin/test-engine-properties` (seeded purity, determinism,
+  numeric/text hygiene, percentage bounds, flag priority, and HTML/Svelte
+  parity across all 380 scored forms, wired into CI; caught and fixed empty
+  `rttClockStartDate` withholding in 56 `*-waiting-list-card` Svelte engines).
 - [x] Remove the stray `migrate`, `package` and `sv` runtime dependencies
   from the 37 `*-test-result` Svelte front ends (found 2026-12-10, not in either
   audit). Removed from all 362 affected Svelte front-ends and relocked

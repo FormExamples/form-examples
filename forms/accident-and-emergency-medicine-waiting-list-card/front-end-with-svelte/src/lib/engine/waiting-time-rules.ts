@@ -33,7 +33,7 @@ export function calculateWaitingTime(card: WaitingListCard, todayIso: string): W
 
   const firedRules: FiredRule[] = [];
 
-  if (clockStart === null || priority === '') {
+  if (!clockStart || priority === '') {
     return {
       band: '',
       targetWaitWeeks: target,
