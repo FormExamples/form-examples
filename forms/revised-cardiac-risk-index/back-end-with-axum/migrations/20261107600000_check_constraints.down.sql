@@ -1,0 +1,16 @@
+ALTER TABLE "lee_rcri_score_grade_flags" DROP CONSTRAINT IF EXISTS "lee_rcri_score_grade_flags_priority_check";
+ALTER TABLE "lee_rcri_score_grade_flags" DROP CONSTRAINT IF EXISTS "lee_rcri_score_grade_flags_category_check";
+ALTER TABLE "lee_rcri_score_grade_rules" DROP CONSTRAINT IF EXISTS "lee_rcri_score_grade_rules_band_check";
+ALTER TABLE "lee_rcri_score_grade_rules" DROP CONSTRAINT IF EXISTS "lee_rcri_score_grade_rules_instrument_check";
+ALTER TABLE "lee_rcri_score_grades" DROP CONSTRAINT IF EXISTS "lee_rcri_score_grades_risk_band_check";
+ALTER TABLE "lee_rcri_scores" DROP CONSTRAINT IF EXISTS "lee_rcri_scores_creatinine_over_2_check";
+ALTER TABLE "lee_rcri_scores" DROP CONSTRAINT IF EXISTS "lee_rcri_scores_insulin_therapy_check";
+ALTER TABLE "lee_rcri_scores" DROP CONSTRAINT IF EXISTS "lee_rcri_scores_cerebrovascular_disease_check";
+ALTER TABLE "lee_rcri_scores" DROP CONSTRAINT IF EXISTS "lee_rcri_scores_heart_failure_check";
+ALTER TABLE "lee_rcri_scores" DROP CONSTRAINT IF EXISTS "lee_rcri_scores_ischaemic_heart_disease_check";
+ALTER TABLE "lee_rcri_scores" DROP CONSTRAINT IF EXISTS "lee_rcri_scores_high_risk_surgery_check";
+ALTER TABLE "lee_rcri_scores" DROP CONSTRAINT IF EXISTS "lee_rcri_scores_care_setting_check";
+ALTER TABLE "lee_rcri_scores" DROP CONSTRAINT IF EXISTS "lee_rcri_scores_status_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_registration_body_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_role_check";
+ALTER TABLE "patients" DROP CONSTRAINT IF EXISTS "patients_sex_check";

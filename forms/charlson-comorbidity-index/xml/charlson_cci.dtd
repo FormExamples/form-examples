@@ -1,0 +1,22 @@
+<!ELEMENT charlson_cci (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,age_band,mi_or_chf_or_pvd,cva_dementia_copd,diabetes_tier,liver_tier,renal_disease,hemiplegia,malignancy_tier,aids,clinical_notes)>
+<!ATTLIST charlson_cci xmlns CDATA #FIXED "https://formexamples.github.io/charlson-comorbidity-index/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT patient_id (#PCDATA)>
+<!ELEMENT clinician_id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT patient_identifier (#PCDATA)>
+<!ELEMENT assessed_at (#PCDATA)>
+<!ELEMENT care_setting (#PCDATA)>
+<!ELEMENT age_band (#PCDATA)>
+<!ELEMENT mi_or_chf_or_pvd (#PCDATA)>
+<!ELEMENT cva_dementia_copd (#PCDATA)>
+<!ELEMENT diabetes_tier (#PCDATA)>
+<!ELEMENT liver_tier (#PCDATA)>
+<!ELEMENT renal_disease (#PCDATA)>
+<!ELEMENT hemiplegia (#PCDATA)>
+<!ELEMENT malignancy_tier (#PCDATA)>
+<!ELEMENT aids (#PCDATA)>
+<!ELEMENT clinical_notes (#PCDATA)>

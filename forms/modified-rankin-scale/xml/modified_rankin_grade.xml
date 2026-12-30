@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE modified_rankin_grade SYSTEM "modified_rankin_grade.dtd">
+<modified_rankin_grade xmlns="https://formexamples.github.io/modified-rankin-scale/xml">
+<id>20fc1a11-ceea-5497-9ff8-3ce553089820</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<modified_rankin_id>4a1f8d49-2bfc-5276-acbe-58b2107f8a14</modified_rankin_id>
+<score>5</score>
+<risk_band>functional-independence</risk_band>
+<recommended_action></recommended_action>
+<graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
+</modified_rankin_grade>

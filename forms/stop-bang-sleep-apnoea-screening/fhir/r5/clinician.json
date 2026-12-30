@@ -1,0 +1,164 @@
+{
+  "resourceType": "Observation",
+  "id": "3e20234d-2d33-5004-88a9-9c5d6cb5d41e",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/Observation"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+          "code": "survey",
+          "display": "Survey"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "urn:form-examples:stop-bang-sleep-apnoea-screening",
+        "code": "clinician",
+        "display": "Clinician"
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/b0990a46-2816-5f69-8a1a-9412e0c26b68"
+  },
+  "encounter": {
+    "reference": "Encounter/4b812efe-b57b-5f6e-8143-b323cc392303"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "component": [
+    {
+      "code": {
+        "coding": [
+          {
+            "system": "urn:form-examples:stop-bang-sleep-apnoea-screening",
+            "code": "name",
+            "display": "Name"
+          }
+        ]
+      },
+      "valueString": "Example"
+    },
+    {
+      "code": {
+        "coding": [
+          {
+            "system": "urn:form-examples:stop-bang-sleep-apnoea-screening",
+            "code": "email",
+            "display": "Email"
+          }
+        ]
+      },
+      "valueString": "jane.doe@example.com"
+    },
+    {
+      "code": {
+        "coding": [
+          {
+            "system": "urn:form-examples:stop-bang-sleep-apnoea-screening",
+            "code": "phone",
+            "display": "Phone"
+          }
+        ]
+      },
+      "valueString": "07700900000"
+    },
+    {
+      "code": {
+        "coding": [
+          {
+            "system": "urn:form-examples:stop-bang-sleep-apnoea-screening",
+            "code": "postal_address_as_full_text",
+            "display": "Postal Address As Full Text"
+          }
+        ]
+      },
+      "valueString": "Example text."
+    },
+    {
+      "code": {
+        "coding": [
+          {
+            "system": "urn:form-examples:stop-bang-sleep-apnoea-screening",
+            "code": "country_as_iso_3166_1_alpha_2",
+            "display": "Country As Iso 3166 1 Alpha 2"
+          }
+        ]
+      },
+      "valueString": "Example Country As Iso 3166 1 Alpha 2"
+    },
+    {
+      "code": {
+        "coding": [
+          {
+            "system": "urn:form-examples:stop-bang-sleep-apnoea-screening",
+            "code": "postcode",
+            "display": "Postcode"
+          }
+        ]
+      },
+      "valueString": "SW1A 1AA"
+    },
+    {
+      "code": {
+        "coding": [
+          {
+            "system": "urn:form-examples:stop-bang-sleep-apnoea-screening",
+            "code": "role",
+            "display": "Role"
+          }
+        ]
+      },
+      "valueCodeableConcept": {
+        "coding": [
+          {
+            "system": "urn:form-examples:stop-bang-sleep-apnoea-screening:role",
+            "code": "doctor",
+            "display": "Doctor"
+          }
+        ]
+      }
+    },
+    {
+      "code": {
+        "coding": [
+          {
+            "system": "urn:form-examples:stop-bang-sleep-apnoea-screening",
+            "code": "registration_body",
+            "display": "Registration Body"
+          }
+        ]
+      },
+      "valueCodeableConcept": {
+        "coding": [
+          {
+            "system": "urn:form-examples:stop-bang-sleep-apnoea-screening:registration_body",
+            "code": "GMC",
+            "display": "Gmc"
+          }
+        ]
+      }
+    },
+    {
+      "code": {
+        "coding": [
+          {
+            "system": "urn:form-examples:stop-bang-sleep-apnoea-screening",
+            "code": "registration_number",
+            "display": "Registration Number"
+          }
+        ]
+      },
+      "valueString": "Example Registration Number"
+    }
+  ]
+}

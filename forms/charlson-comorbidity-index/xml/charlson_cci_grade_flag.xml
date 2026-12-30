@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE charlson_cci_grade_flag SYSTEM "charlson_cci_grade_flag.dtd">
+<charlson_cci_grade_flag xmlns="https://formexamples.github.io/charlson-comorbidity-index/xml">
+<id>9014bc90-bcd0-5a06-b2c3-be3759e25a94</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<charlson_cci_grade_id>3e760790-7e60-546a-8c7e-f17b8f0d224b</charlson_cci_grade_id>
+<flag_id>0d8c8a6b-0ac3-55f2-83b7-c2def8525d02</flag_id>
+<category>high-mortality-burden</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</charlson_cci_grade_flag>

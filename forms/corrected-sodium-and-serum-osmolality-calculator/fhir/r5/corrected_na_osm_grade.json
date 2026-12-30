@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "a58b7622-2caf-508e-879e-ceef6a80e68f",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/fc769989-df7a-59fc-aabc-77ec68d952ce"
+  },
+  "encounter": {
+    "reference": "Encounter/4bfe50c2-0252-5063-8210-2a90fc7df3ce"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "Corrected Sodium And Serum Osmolality Calculator grading result",
+  "summary": "Score: 5.0; Risk Band: normal-electrolytes-and-osmolality; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

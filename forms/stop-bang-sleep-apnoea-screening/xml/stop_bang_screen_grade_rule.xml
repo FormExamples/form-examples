@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE stop_bang_screen_grade_rule SYSTEM "stop_bang_screen_grade_rule.dtd">
+<stop_bang_screen_grade_rule xmlns="https://formexamples.github.io/stop-bang-sleep-apnoea-screening/xml">
+<id>a6e2ef60-8efb-5552-8b49-96a21528791e</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<stop_bang_screen_grade_id>b22a1d43-eec4-5a20-8841-88099978700b</stop_bang_screen_grade_id>
+<rule_id>10d6d5c9-5bd6-55dc-98e6-6a3faef459ec</rule_id>
+<instrument>stop-bang</instrument>
+<points>1</points>
+<band>low-risk-osa</band>
+<category>General</category>
+<description>Example text.</description>
+</stop_bang_screen_grade_rule>

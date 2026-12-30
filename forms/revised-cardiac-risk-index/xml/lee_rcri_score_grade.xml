@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE lee_rcri_score_grade SYSTEM "lee_rcri_score_grade.dtd">
+<lee_rcri_score_grade xmlns="https://formexamples.github.io/revised-cardiac-risk-index/xml">
+<id>8cb85ee7-475c-54fc-a4e0-5424cb20a3bc</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<lee_rcri_score_id>5f79e5aa-05f5-5220-86a8-b07147b1f090</lee_rcri_score_id>
+<score>5</score>
+<risk_band>class-i-low-risk</risk_band>
+<recommended_action></recommended_action>
+<graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
+</lee_rcri_score_grade>

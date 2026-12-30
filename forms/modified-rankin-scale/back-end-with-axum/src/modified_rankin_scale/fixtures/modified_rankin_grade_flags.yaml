@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "13c68ee4-94b3-5fb7-9fda-075349260762"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "functional-dependency"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  modifiedRankinGradeId: "2093dc0e-43ab-5f29-abb3-d202234b76b2"

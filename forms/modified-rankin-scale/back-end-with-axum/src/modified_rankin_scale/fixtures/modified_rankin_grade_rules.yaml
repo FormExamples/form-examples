@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "d8775646-b6cf-5bfe-add4-cdfaec3992f4"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "modified-rankin-scale"
+  points: 1
+  band: "functional-independence"
+  category: "criterion"
+  description: "Sample grading rule"
+  modifiedRankinGradeId: "2093dc0e-43ab-5f29-abb3-d202234b76b2"

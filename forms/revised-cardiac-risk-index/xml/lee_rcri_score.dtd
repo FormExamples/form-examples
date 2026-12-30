@@ -1,0 +1,19 @@
+<!ELEMENT lee_rcri_score (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,high_risk_surgery,ischaemic_heart_disease,heart_failure,cerebrovascular_disease,insulin_therapy,creatinine_over_2,clinical_notes)>
+<!ATTLIST lee_rcri_score xmlns CDATA #FIXED "https://formexamples.github.io/revised-cardiac-risk-index/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT patient_id (#PCDATA)>
+<!ELEMENT clinician_id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT patient_identifier (#PCDATA)>
+<!ELEMENT assessed_at (#PCDATA)>
+<!ELEMENT care_setting (#PCDATA)>
+<!ELEMENT high_risk_surgery (#PCDATA)>
+<!ELEMENT ischaemic_heart_disease (#PCDATA)>
+<!ELEMENT heart_failure (#PCDATA)>
+<!ELEMENT cerebrovascular_disease (#PCDATA)>
+<!ELEMENT insulin_therapy (#PCDATA)>
+<!ELEMENT creatinine_over_2 (#PCDATA)>
+<!ELEMENT clinical_notes (#PCDATA)>

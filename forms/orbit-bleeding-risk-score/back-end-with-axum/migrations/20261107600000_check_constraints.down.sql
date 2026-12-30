@@ -1,0 +1,15 @@
+ALTER TABLE "orbit_bleeding_grade_flags" DROP CONSTRAINT IF EXISTS "orbit_bleeding_grade_flags_priority_check";
+ALTER TABLE "orbit_bleeding_grade_flags" DROP CONSTRAINT IF EXISTS "orbit_bleeding_grade_flags_category_check";
+ALTER TABLE "orbit_bleeding_grade_rules" DROP CONSTRAINT IF EXISTS "orbit_bleeding_grade_rules_band_check";
+ALTER TABLE "orbit_bleeding_grade_rules" DROP CONSTRAINT IF EXISTS "orbit_bleeding_grade_rules_instrument_check";
+ALTER TABLE "orbit_bleeding_grades" DROP CONSTRAINT IF EXISTS "orbit_bleeding_grades_risk_band_check";
+ALTER TABLE "orbit_bleedings" DROP CONSTRAINT IF EXISTS "orbit_bleedings_antiplatelet_therapy_check";
+ALTER TABLE "orbit_bleedings" DROP CONSTRAINT IF EXISTS "orbit_bleedings_insufficient_kidney_check";
+ALTER TABLE "orbit_bleedings" DROP CONSTRAINT IF EXISTS "orbit_bleedings_bleeding_history_check";
+ALTER TABLE "orbit_bleedings" DROP CONSTRAINT IF EXISTS "orbit_bleedings_reduced_hb_anaemia_check";
+ALTER TABLE "orbit_bleedings" DROP CONSTRAINT IF EXISTS "orbit_bleedings_older_age_75_check";
+ALTER TABLE "orbit_bleedings" DROP CONSTRAINT IF EXISTS "orbit_bleedings_care_setting_check";
+ALTER TABLE "orbit_bleedings" DROP CONSTRAINT IF EXISTS "orbit_bleedings_status_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_registration_body_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_role_check";
+ALTER TABLE "patients" DROP CONSTRAINT IF EXISTS "patients_sex_check";

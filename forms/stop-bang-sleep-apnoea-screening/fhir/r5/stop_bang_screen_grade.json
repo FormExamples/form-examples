@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "b22a1d43-eec4-5a20-8841-88099978700b",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/b0990a46-2816-5f69-8a1a-9412e0c26b68"
+  },
+  "encounter": {
+    "reference": "Encounter/4b812efe-b57b-5f6e-8143-b323cc392303"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "Stop Bang Sleep Apnoea Screening grading result",
+  "summary": "Score: 5; Risk Band: low-risk-osa; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

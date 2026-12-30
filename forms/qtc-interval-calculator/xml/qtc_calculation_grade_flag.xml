@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE qtc_calculation_grade_flag SYSTEM "qtc_calculation_grade_flag.dtd">
+<qtc_calculation_grade_flag xmlns="https://formexamples.github.io/qtc-interval-calculator/xml">
+<id>256833e5-927e-5b50-a17e-305c421fc045</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<qtc_calculation_grade_id>ac79bf39-c564-53d4-99e4-bfa697d043ff</qtc_calculation_grade_id>
+<flag_id>05ce61e4-4b71-5919-89b5-e8c9948f322b</flag_id>
+<category>torsades-risk</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</qtc_calculation_grade_flag>

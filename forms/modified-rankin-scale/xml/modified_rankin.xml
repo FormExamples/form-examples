@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE modified_rankin SYSTEM "modified_rankin.dtd">
+<modified_rankin xmlns="https://formexamples.github.io/modified-rankin-scale/xml">
+<id>4a1f8d49-2bfc-5276-acbe-58b2107f8a14</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>72a6fcbb-1c5a-5b0e-8e18-838cf26df7fc</patient_id>
+<clinician_id>989b0699-d618-5e59-81a0-ade78d126ddf</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>stroke-unit</care_setting>
+<mrs_grade>0</mrs_grade>
+<assessment_timepoint>pre-morbid</assessment_timepoint>
+<clinical_notes>Example text.</clinical_notes>
+</modified_rankin>

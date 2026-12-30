@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE modified_rankin_grade_flag SYSTEM "modified_rankin_grade_flag.dtd">
+<modified_rankin_grade_flag xmlns="https://formexamples.github.io/modified-rankin-scale/xml">
+<id>a754f942-17f7-5a0e-ad40-0373cf369929</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<modified_rankin_grade_id>20fc1a11-ceea-5497-9ff8-3ce553089820</modified_rankin_grade_id>
+<flag_id>aa149b46-3e32-5c2b-8fdc-ad1dd98e6b60</flag_id>
+<category>functional-dependency</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</modified_rankin_grade_flag>

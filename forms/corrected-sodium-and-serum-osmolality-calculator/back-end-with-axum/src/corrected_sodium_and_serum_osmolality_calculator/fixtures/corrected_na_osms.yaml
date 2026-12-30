@@ -1,0 +1,15 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "2deecfaf-ebfe-5047-aa98-0e17a46cf6f0"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "emergency"
+  measuredSodiumMmolL: 140.0
+  glucoseMmolL: 5.2
+  ureaMmolL: 5.0
+  measuredOsmolalityMosmKg: 292.0
+  clinicalNotes: "Normal."
+  patientId: "c47d43b2-8846-5524-8698-ef2fe8773bac"
+  clinicianId: null

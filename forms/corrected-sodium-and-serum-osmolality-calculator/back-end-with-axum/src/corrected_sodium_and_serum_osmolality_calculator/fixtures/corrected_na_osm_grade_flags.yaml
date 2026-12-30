@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "eae8e4d8-8544-5deb-95a4-7ef08d2a5113"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "elevated-osmolar-gap"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  correctedNaOsmGradeId: "b52c58a1-5bd6-5ad2-b7e2-a0f6a58eff97"

@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "2093dc0e-43ab-5f29-abb3-d202234b76b2"
+  deletedAt: null
+  score: 1
+  riskBand: "functional-independence"
+  recommendedAction: "Secondary prevention."
+  gradedAt: "2026-01-01T00:00:00Z"
+  modifiedRankinId: "e55e4136-2131-57aa-b46c-7bb2209cf5b3"
+  provisional: false
+  missingItems: []

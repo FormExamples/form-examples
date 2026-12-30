@@ -1,0 +1,75 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: modified_aldrete
+
+syntax = "proto3";
+
+package form_examples.modified_aldrete_recovery_score;
+
+enum ModifiedAldreteStatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum ModifiedAldreteCareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_PACU = 1;  // pacu
+  CARESETTING_DAY_SURGERY = 2;  // day-surgery
+  CARESETTING_ENDOSCOPY_RECOVERY = 3;  // endoscopy-recovery
+}
+
+enum ModifiedAldreteActivityEnum {
+  ACTIVITY_UNSPECIFIED = 0;
+  ACTIVITY_V_0 = 1;  // 0
+  ACTIVITY_V_1 = 2;  // 1
+  ACTIVITY_V_2 = 3;  // 2
+}
+
+enum ModifiedAldreteRespirationEnum {
+  RESPIRATION_UNSPECIFIED = 0;
+  RESPIRATION_V_0 = 1;  // 0
+  RESPIRATION_V_1 = 2;  // 1
+  RESPIRATION_V_2 = 3;  // 2
+}
+
+enum ModifiedAldreteCirculationEnum {
+  CIRCULATION_UNSPECIFIED = 0;
+  CIRCULATION_V_0 = 1;  // 0
+  CIRCULATION_V_1 = 2;  // 1
+  CIRCULATION_V_2 = 3;  // 2
+}
+
+enum ModifiedAldreteConsciousnessEnum {
+  CONSCIOUSNESS_UNSPECIFIED = 0;
+  CONSCIOUSNESS_V_0 = 1;  // 0
+  CONSCIOUSNESS_V_1 = 2;  // 1
+  CONSCIOUSNESS_V_2 = 3;  // 2
+}
+
+enum ModifiedAldreteOxygenSaturationEnum {
+  OXYGENSATURATION_UNSPECIFIED = 0;
+  OXYGENSATURATION_V_0 = 1;  // 0
+  OXYGENSATURATION_V_1 = 2;  // 1
+  OXYGENSATURATION_V_2 = 3;  // 2
+}
+
+message ModifiedAldrete {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  ModifiedAldreteStatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  ModifiedAldreteCareSettingEnum care_setting = 10;  // VARCHAR(30)
+  ModifiedAldreteActivityEnum activity = 11;  // VARCHAR(5)
+  ModifiedAldreteRespirationEnum respiration = 12;  // VARCHAR(5)
+  ModifiedAldreteCirculationEnum circulation = 13;  // VARCHAR(5)
+  ModifiedAldreteConsciousnessEnum consciousness = 14;  // VARCHAR(5)
+  ModifiedAldreteOxygenSaturationEnum oxygen_saturation = 15;  // VARCHAR(5)
+  string clinical_notes = 16;  // TEXT
+}

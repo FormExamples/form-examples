@@ -1,0 +1,16 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "b5c15da0-d319-51b4-b7e4-a5a9a57fc1a2"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "pacu"
+  activity: "2"
+  respiration: "2"
+  circulation: "2"
+  consciousness: "2"
+  oxygenSaturation: "2"
+  clinicalNotes: "Ready for ward transfer."
+  patientId: "1c0ff013-712b-5f3c-b3c4-b7a19cad8b09"
+  clinicianId: null

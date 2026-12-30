@@ -1,0 +1,300 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for Richmond Agitation-Sedation Scale (RASS). `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "alert-calm-at-target",
+      "description": "RASS 0 alert and calm at target.",
+      "state": {
+        "context": {
+          "clinicianName": "RN J. Morales",
+          "clinicianRole": "nurse",
+          "assessedAt": "2026-08-22T09:00",
+          "careSetting": "icu"
+        },
+        "identification": {
+          "patientIdentifier": "ICU-3101"
+        },
+        "sedation": {
+          "rassLevel": "0",
+          "targetStatus": "at-target"
+        },
+        "note": {
+          "clinicalNotes": "Alert, calm, ready for spontaneous breathing trial."
+        }
+      },
+      "expected": {
+        "score": 0,
+        "riskBand": "target-alert-or-light-sedation",
+        "recommendedAction": "Alert/calm or light sedation (RASS -2 to 0) — proceed with routine CAM-ICU/4AT delirium screen and spontaneous awakening/breathing trial.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-RASS-LEVEL",
+            "instrument": "rass",
+            "points": 0,
+            "band": "",
+            "category": "sedation-level",
+            "description": "0 Alert and calm"
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "restless-plus-1",
+      "description": "RASS +1 restless, at target.",
+      "state": {
+        "context": {
+          "clinicianName": "RN J. Morales",
+          "clinicianRole": "nurse",
+          "assessedAt": "2026-08-22T09:00",
+          "careSetting": "icu"
+        },
+        "identification": {
+          "patientIdentifier": "ICU-3101"
+        },
+        "sedation": {
+          "rassLevel": "1",
+          "targetStatus": "at-target"
+        },
+        "note": {
+          "clinicalNotes": "Alert, calm, ready for spontaneous breathing trial."
+        }
+      },
+      "expected": {
+        "score": 1,
+        "riskBand": "restless",
+        "recommendedAction": "Restless (RASS +1) — provide verbal reassurance, assess pain (CPOT) and delirium (CAM-ICU/4AT), and re-evaluate.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-RASS-LEVEL",
+            "instrument": "rass",
+            "points": 1,
+            "band": "",
+            "category": "sedation-level",
+            "description": "+1 Restless — anxious but movements not aggressive or vigorous"
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "agitated-plus-3-off-target",
+      "description": "RASS +3 very agitated pulling lines, off target.",
+      "state": {
+        "context": {
+          "clinicianName": "RN J. Morales",
+          "clinicianRole": "nurse",
+          "assessedAt": "2026-08-22T09:00",
+          "careSetting": "icu"
+        },
+        "identification": {
+          "patientIdentifier": "ICU-3101"
+        },
+        "sedation": {
+          "rassLevel": "3",
+          "targetStatus": "off-target"
+        },
+        "note": {
+          "clinicalNotes": "Alert, calm, ready for spontaneous breathing trial."
+        }
+      },
+      "expected": {
+        "score": 3,
+        "riskBand": "agitated-or-combative",
+        "recommendedAction": "Agitated/combative (RASS +2 to +4) — immediate safety measures, exclude hypoxia/pain/delirium, and escalate to critical care physician.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-RASS-LEVEL",
+            "instrument": "rass",
+            "points": 3,
+            "band": "",
+            "category": "sedation-level",
+            "description": "+3 Very agitated — pulls or removes tube(s)/catheter(s); aggressive"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-RASS-AGIT-001",
+            "category": "acute-agitation-safety",
+            "priority": "high",
+            "description": "RASS +3 — acute agitation with risk of self-extubation, line removal, or harm.",
+            "suggestedAction": "Ensure patient/staff safety, assess reversible causes (pain, hypoxia, delirium, urinary retention), and notify ICU clinician."
+          },
+          {
+            "id": "F-RASS-TARGET-001",
+            "category": "off-sedation-target",
+            "priority": "medium",
+            "description": "Observed RASS is outside the prescribed sedation target range.",
+            "suggestedAction": "Titrate analgesia/sedation per ICU protocol and reassess RASS within 30 minutes."
+          }
+        ]
+      }
+    },
+    {
+      "name": "deep-sedation-minus-4",
+      "description": "RASS -4 deep sedation — CAM-ICU UTA alert.",
+      "state": {
+        "context": {
+          "clinicianName": "RN J. Morales",
+          "clinicianRole": "nurse",
+          "assessedAt": "2026-08-22T09:00",
+          "careSetting": "icu"
+        },
+        "identification": {
+          "patientIdentifier": "ICU-3101"
+        },
+        "sedation": {
+          "rassLevel": "-4",
+          "targetStatus": "off-target"
+        },
+        "note": {
+          "clinicalNotes": "Alert, calm, ready for spontaneous breathing trial."
+        }
+      },
+      "expected": {
+        "score": -4,
+        "riskBand": "moderate-to-deep-sedation",
+        "recommendedAction": "Moderate-to-deep sedation (RASS -3 to -4) — confirm whether deep sedation is clinically mandated; otherwise lighten sedation toward target.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-RASS-LEVEL",
+            "instrument": "rass",
+            "points": -4,
+            "band": "",
+            "category": "sedation-level",
+            "description": "-4 Deep sedation — no response to voice, movement/eye opening to physical stimulation"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-RASS-DEEP-001",
+            "category": "deep-sedation-alert",
+            "priority": "high",
+            "description": "RASS -4 — deep sedation or unarousable; patient is unable to be assessed (UTA) for CAM-ICU delirium.",
+            "suggestedAction": "Review sedative infusion indication and neurological status; consider daily sedation interruption if clinically safe."
+          },
+          {
+            "id": "F-RASS-TARGET-001",
+            "category": "off-sedation-target",
+            "priority": "medium",
+            "description": "Observed RASS is outside the prescribed sedation target range.",
+            "suggestedAction": "Titrate analgesia/sedation per ICU protocol and reassess RASS within 30 minutes."
+          }
+        ]
+      }
+    },
+    {
+      "name": "unarousable-minus-5",
+      "description": "RASS -5 unarousable — urgent airway/neuro review.",
+      "state": {
+        "context": {
+          "clinicianName": "RN J. Morales",
+          "clinicianRole": "nurse",
+          "assessedAt": "2026-08-22T09:00",
+          "careSetting": "icu"
+        },
+        "identification": {
+          "patientIdentifier": "ICU-3101"
+        },
+        "sedation": {
+          "rassLevel": "-5",
+          "targetStatus": "off-target"
+        },
+        "note": {
+          "clinicalNotes": "Alert, calm, ready for spontaneous breathing trial."
+        }
+      },
+      "expected": {
+        "score": -5,
+        "riskBand": "unarousable",
+        "recommendedAction": "Unarousable (RASS -5) — verify airway/ventilation, check neurological signs and sedative infusions; CAM-ICU cannot be performed (UTA).",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-RASS-LEVEL",
+            "instrument": "rass",
+            "points": -5,
+            "band": "",
+            "category": "sedation-level",
+            "description": "-5 Unarousable — no response to voice or physical stimulation"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-RASS-DEEP-001",
+            "category": "deep-sedation-alert",
+            "priority": "high",
+            "description": "RASS -5 — deep sedation or unarousable; patient is unable to be assessed (UTA) for CAM-ICU delirium.",
+            "suggestedAction": "Review sedative infusion indication and neurological status; consider daily sedation interruption if clinically safe."
+          },
+          {
+            "id": "F-RASS-TARGET-001",
+            "category": "off-sedation-target",
+            "priority": "medium",
+            "description": "Observed RASS is outside the prescribed sedation target range.",
+            "suggestedAction": "Titrate analgesia/sedation per ICU protocol and reassess RASS within 30 minutes."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "Blank RASS observation — withheld target clearance.",
+      "state": {
+        "context": {
+          "clinicianName": "RN J. Morales",
+          "clinicianRole": "nurse",
+          "assessedAt": "2026-08-22T09:00",
+          "careSetting": "icu"
+        },
+        "identification": {
+          "patientIdentifier": "ICU-3101"
+        },
+        "sedation": {
+          "rassLevel": "",
+          "targetStatus": ""
+        },
+        "note": {
+          "clinicalNotes": "Alert, calm, ready for spontaneous breathing trial."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "RASS sedation/agitation level",
+          "Comparison with ordered RASS target"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing RASS item(s) (2): RASS sedation/agitation level, Comparison with ordered RASS target.",
+            "suggestedAction": "Record observed RASS level and target alignment."
+          }
+        ]
+      }
+    }
+  ]
+}

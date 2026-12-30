@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE lee_rcri_score_grade_flag SYSTEM "lee_rcri_score_grade_flag.dtd">
+<lee_rcri_score_grade_flag xmlns="https://formexamples.github.io/revised-cardiac-risk-index/xml">
+<id>16cf89ec-f1fa-554c-9d8b-70bc710467d9</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<lee_rcri_score_grade_id>8cb85ee7-475c-54fc-a4e0-5424cb20a3bc</lee_rcri_score_grade_id>
+<flag_id>0c8fc989-8dba-58f5-9e25-7e187bf80cfe</flag_id>
+<category>troponin-surveillance</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</lee_rcri_score_grade_flag>

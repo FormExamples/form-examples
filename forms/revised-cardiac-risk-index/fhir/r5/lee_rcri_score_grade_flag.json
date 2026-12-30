@@ -1,0 +1,37 @@
+{
+  "resourceType": "DetectedIssue",
+  "id": "16cf89ec-f1fa-554c-9d8b-70bc710467d9",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "urn:form-examples:revised-cardiac-risk-index",
+          "code": "grading-additional-flag",
+          "display": "troponin-surveillance"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "urn:form-examples:revised-cardiac-risk-index:flags",
+        "code": "FLAG-001",
+        "display": "Safety flag"
+      }
+    ]
+  },
+  "severity": "low",
+  "subject": {
+    "reference": "Patient/c14885e4-84d4-53f4-9acb-09cdeb9ef528"
+  },
+  "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+  "detail": "Clinical flag detected."
+}

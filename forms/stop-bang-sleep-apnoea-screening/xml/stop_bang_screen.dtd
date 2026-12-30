@@ -1,0 +1,21 @@
+<!ELEMENT stop_bang_screen (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,snoring,tired,observed_apnoea,blood_pressure,bmi_over_35,age_over_50,neck_over_40,male_gender,clinical_notes)>
+<!ATTLIST stop_bang_screen xmlns CDATA #FIXED "https://formexamples.github.io/stop-bang-sleep-apnoea-screening/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT patient_id (#PCDATA)>
+<!ELEMENT clinician_id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT patient_identifier (#PCDATA)>
+<!ELEMENT assessed_at (#PCDATA)>
+<!ELEMENT care_setting (#PCDATA)>
+<!ELEMENT snoring (#PCDATA)>
+<!ELEMENT tired (#PCDATA)>
+<!ELEMENT observed_apnoea (#PCDATA)>
+<!ELEMENT blood_pressure (#PCDATA)>
+<!ELEMENT bmi_over_35 (#PCDATA)>
+<!ELEMENT age_over_50 (#PCDATA)>
+<!ELEMENT neck_over_40 (#PCDATA)>
+<!ELEMENT male_gender (#PCDATA)>
+<!ELEMENT clinical_notes (#PCDATA)>

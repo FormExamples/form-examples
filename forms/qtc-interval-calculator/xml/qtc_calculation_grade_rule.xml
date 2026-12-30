@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE qtc_calculation_grade_rule SYSTEM "qtc_calculation_grade_rule.dtd">
+<qtc_calculation_grade_rule xmlns="https://formexamples.github.io/qtc-interval-calculator/xml">
+<id>210c5a59-56db-59f2-ada2-2b376b176d14</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<qtc_calculation_grade_id>ac79bf39-c564-53d4-99e4-bfa697d043ff</qtc_calculation_grade_id>
+<rule_id>af8db121-aab5-53b1-8275-afca654ec690</rule_id>
+<instrument>qtc-calculator</instrument>
+<points>1</points>
+<band>normal-qtc</band>
+<category>General</category>
+<description>Example text.</description>
+</qtc_calculation_grade_rule>

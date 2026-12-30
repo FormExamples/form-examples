@@ -1,0 +1,16 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "0be95d44-d827-538f-8164-b8848690f5c2"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "cardiology"
+  olderAge75: "no"
+  reducedHbAnaemia: "no"
+  bleedingHistory: "no"
+  insufficientKidney: "no"
+  antiplateletTherapy: "no"
+  clinicalNotes: "Low bleeding risk."
+  patientId: "be4cd92b-3a3e-5916-a65e-a1b32392316b"
+  clinicianId: null

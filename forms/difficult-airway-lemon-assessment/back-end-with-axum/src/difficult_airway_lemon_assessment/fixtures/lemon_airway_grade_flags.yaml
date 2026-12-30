@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "ab4ca6a0-2e1e-5c89-bf3e-edcc83811288"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "airway-obstruction-alert"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  lemonAirwayGradeId: "165d0b12-32f7-532c-b794-7b9d9981d0a5"

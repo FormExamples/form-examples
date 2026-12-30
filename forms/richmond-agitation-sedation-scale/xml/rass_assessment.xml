@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE rass_assessment SYSTEM "rass_assessment.dtd">
+<rass_assessment xmlns="https://formexamples.github.io/richmond-agitation-sedation-scale/xml">
+<id>fbbb5036-e2a0-5580-81f3-7eef45bd2c54</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>9a72fac4-bb7c-5550-9b51-cfb8bebfa334</patient_id>
+<clinician_id>63415ffd-66ed-5eb0-8683-5e5e6300771b</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>icu</care_setting>
+<rass_level>4</rass_level>
+<target_status>at-target</target_status>
+<clinical_notes>Example text.</clinical_notes>
+</rass_assessment>

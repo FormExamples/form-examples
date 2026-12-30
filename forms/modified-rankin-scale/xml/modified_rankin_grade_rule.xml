@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE modified_rankin_grade_rule SYSTEM "modified_rankin_grade_rule.dtd">
+<modified_rankin_grade_rule xmlns="https://formexamples.github.io/modified-rankin-scale/xml">
+<id>cf1980f2-780e-5590-a35e-72c261a97f24</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<modified_rankin_grade_id>20fc1a11-ceea-5497-9ff8-3ce553089820</modified_rankin_grade_id>
+<rule_id>c00f14fe-b5f7-5dd8-8290-475c45c847af</rule_id>
+<instrument>modified-rankin-scale</instrument>
+<points>1</points>
+<band>functional-independence</band>
+<category>General</category>
+<description>Example text.</description>
+</modified_rankin_grade_rule>

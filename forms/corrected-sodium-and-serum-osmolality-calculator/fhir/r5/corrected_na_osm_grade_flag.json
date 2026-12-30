@@ -1,0 +1,37 @@
+{
+  "resourceType": "DetectedIssue",
+  "id": "f255087c-29ad-530e-8a5d-270ee672cdb1",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "urn:form-examples:corrected-sodium-and-serum-osmolality-calculator",
+          "code": "grading-additional-flag",
+          "display": "elevated-osmolar-gap"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "urn:form-examples:corrected-sodium-and-serum-osmolality-calculator:flags",
+        "code": "FLAG-001",
+        "display": "Safety flag"
+      }
+    ]
+  },
+  "severity": "low",
+  "subject": {
+    "reference": "Patient/fc769989-df7a-59fc-aabc-77ec68d952ce"
+  },
+  "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+  "detail": "Clinical flag detected."
+}

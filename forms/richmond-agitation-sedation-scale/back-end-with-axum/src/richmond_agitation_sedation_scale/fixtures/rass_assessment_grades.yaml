@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "66a4df74-817f-5f1a-ad11-fe7f70905f1c"
+  deletedAt: null
+  score: 0
+  riskBand: "target-alert-or-light-sedation"
+  recommendedAction: "Proceed with routine delirium screen."
+  gradedAt: "2026-01-01T00:00:00Z"
+  rassAssessmentId: "a9b83b3f-78b9-5aaa-99aa-1289fe70f486"
+  provisional: false
+  missingItems: []

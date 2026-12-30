@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "e79779de-0f2d-5058-8b67-76d0514cfd43"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "high-mortality-burden"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  charlsonCciGradeId: "4c4950d9-7531-5d5e-804b-c76e06c399d4"

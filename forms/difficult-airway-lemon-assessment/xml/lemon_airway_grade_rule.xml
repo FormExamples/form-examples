@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE lemon_airway_grade_rule SYSTEM "lemon_airway_grade_rule.dtd">
+<lemon_airway_grade_rule xmlns="https://formexamples.github.io/difficult-airway-lemon-assessment/xml">
+<id>51bac30f-da3e-5071-ac84-8941bbdfed3d</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<lemon_airway_grade_id>2bb5f02b-a64e-5c87-aa98-71d7162f2ad2</lemon_airway_grade_id>
+<rule_id>092556b7-1e8c-5f44-aeec-8e9333399319</rule_id>
+<instrument>lemon-airway</instrument>
+<points>1</points>
+<band>low-difficult-airway-risk</band>
+<category>General</category>
+<description>Example text.</description>
+</lemon_airway_grade_rule>

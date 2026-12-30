@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "165d0b12-32f7-532c-b794-7b9d9981d0a5"
+  deletedAt: null
+  score: 0
+  riskBand: "low-difficult-airway-risk"
+  recommendedAction: "Standard airway plan."
+  gradedAt: "2026-01-01T00:00:00Z"
+  lemonAirwayId: "febfc51a-80c2-5be6-b3f9-f95d7af119bd"
+  provisional: false
+  missingItems: []

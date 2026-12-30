@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "64c5b54c-c76c-53b2-aaff-a50b0690b3e2"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "na-osm-calculator"
+  points: 1
+  band: "normal-electrolytes-and-osmolality"
+  category: "criterion"
+  description: "Sample grading rule"
+  correctedNaOsmGradeId: "b52c58a1-5bd6-5ad2-b7e2-a0f6a58eff97"

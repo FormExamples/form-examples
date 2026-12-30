@@ -1,0 +1,37 @@
+{
+  "resourceType": "DetectedIssue",
+  "id": "7959b7b6-9400-5be7-a6e8-fd5b4d838ba0",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "urn:form-examples:orbit-bleeding-risk-score",
+          "code": "grading-additional-flag",
+          "display": "modifiable-bleeding-risk"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "urn:form-examples:orbit-bleeding-risk-score:flags",
+        "code": "FLAG-001",
+        "display": "Safety flag"
+      }
+    ]
+  },
+  "severity": "low",
+  "subject": {
+    "reference": "Patient/60c07fae-68dc-56d0-92ef-cdb0e56dae14"
+  },
+  "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+  "detail": "Clinical flag detected."
+}

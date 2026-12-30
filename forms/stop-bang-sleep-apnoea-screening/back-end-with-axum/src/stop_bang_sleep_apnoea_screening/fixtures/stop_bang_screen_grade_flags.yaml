@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "cb45ceef-f26d-56f2-8e06-8cbd24bb8640"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "perioperative-osa-precaution"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  stopBangScreenGradeId: "bf5d5b37-5c09-570c-b9f1-da6a6cccd50e"

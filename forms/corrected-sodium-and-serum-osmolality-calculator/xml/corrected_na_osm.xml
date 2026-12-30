@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE corrected_na_osm SYSTEM "corrected_na_osm.dtd">
+<corrected_na_osm xmlns="https://formexamples.github.io/corrected-sodium-and-serum-osmolality-calculator/xml">
+<id>4bfe50c2-0252-5063-8210-2a90fc7df3ce</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>fc769989-df7a-59fc-aabc-77ec68d952ce</patient_id>
+<clinician_id>27413eb6-3a90-56b7-8f87-901f819929c5</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>emergency</care_setting>
+<measured_sodium_mmol_l>0.0</measured_sodium_mmol_l>
+<glucose_mmol_l>0.0</glucose_mmol_l>
+<urea_mmol_l>0.0</urea_mmol_l>
+<measured_osmolality_mosm_kg>0.0</measured_osmolality_mosm_kg>
+<clinical_notes>Example text.</clinical_notes>
+</corrected_na_osm>

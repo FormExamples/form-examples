@@ -1,0 +1,13 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "a9b83b3f-78b9-5aaa-99aa-1289fe70f486"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "icu"
+  rassLevel: "0"
+  targetStatus: "at-target"
+  clinicalNotes: "Alert and calm."
+  patientId: "279a153c-8a1d-53ef-891c-ecccc5ba1274"
+  clinicianId: null

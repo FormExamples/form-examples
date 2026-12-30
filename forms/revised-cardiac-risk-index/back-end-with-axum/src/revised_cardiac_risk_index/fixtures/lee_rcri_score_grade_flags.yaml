@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "019ccae5-2e60-5989-a4bf-33ea6728ff98"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "troponin-surveillance"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  leeRcriScoreGradeId: "28a603f6-c5f8-56c6-aa3f-a390b21328d6"

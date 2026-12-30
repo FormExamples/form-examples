@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "6319a45c-d567-575a-8cda-1b6ee846c726"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "stop-bang"
+  points: 1
+  band: "low-risk-osa"
+  category: "criterion"
+  description: "Sample grading rule"
+  stopBangScreenGradeId: "bf5d5b37-5c09-570c-b9f1-da6a6cccd50e"

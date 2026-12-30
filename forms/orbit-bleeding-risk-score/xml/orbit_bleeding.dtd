@@ -1,0 +1,18 @@
+<!ELEMENT orbit_bleeding (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,older_age_75,reduced_hb_anaemia,bleeding_history,insufficient_kidney,antiplatelet_therapy,clinical_notes)>
+<!ATTLIST orbit_bleeding xmlns CDATA #FIXED "https://formexamples.github.io/orbit-bleeding-risk-score/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT patient_id (#PCDATA)>
+<!ELEMENT clinician_id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT patient_identifier (#PCDATA)>
+<!ELEMENT assessed_at (#PCDATA)>
+<!ELEMENT care_setting (#PCDATA)>
+<!ELEMENT older_age_75 (#PCDATA)>
+<!ELEMENT reduced_hb_anaemia (#PCDATA)>
+<!ELEMENT bleeding_history (#PCDATA)>
+<!ELEMENT insufficient_kidney (#PCDATA)>
+<!ELEMENT antiplatelet_therapy (#PCDATA)>
+<!ELEMENT clinical_notes (#PCDATA)>

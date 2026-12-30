@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "55eb187c-5974-50cf-b73a-13757862654a"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "qtc-calculator"
+  points: 1
+  band: "normal-qtc"
+  category: "criterion"
+  description: "Sample grading rule"
+  qtcCalculationGradeId: "77b3b4ae-cce6-537a-8829-ff41c1e6366a"

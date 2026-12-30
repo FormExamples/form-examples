@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "557c89e3-998f-5c0d-844c-61a93d6286d8"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "zero-domain-bar"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  modifiedAldreteGradeId: "5daec73e-498c-5255-8dff-a3cbc0e81a22"

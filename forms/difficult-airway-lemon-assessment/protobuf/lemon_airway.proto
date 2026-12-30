@@ -1,0 +1,77 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: lemon_airway
+
+syntax = "proto3";
+
+package form_examples.difficult_airway_lemon_assessment;
+
+enum LemonAirwayStatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum LemonAirwayCareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_EMERGENCY = 1;  // emergency
+  CARESETTING_ANAESTHETICS = 2;  // anaesthetics
+  CARESETTING_ICU = 3;  // icu
+  CARESETTING_PRE_HOSPITAL = 4;  // pre-hospital
+}
+
+enum LemonAirwayLookExternallyEnum {
+  LOOKEXTERNALLY_UNSPECIFIED = 0;
+  LOOKEXTERNALLY_NONE = 1;  // none
+  LOOKEXTERNALLY_ONE_FEATURE = 2;  // one-feature
+  LOOKEXTERNALLY_MULTIPLE_OR_TRAUMA = 3;  // multiple-or-trauma
+}
+
+enum LemonAirwayEvaluate332Enum {
+  EVALUATE332_UNSPECIFIED = 0;
+  EVALUATE332_ALL_NORMAL = 1;  // all-normal
+  EVALUATE332_ONE_ABNORMAL = 2;  // one-abnormal
+  EVALUATE332_TWO_ABNORMAL = 3;  // two-abnormal
+  EVALUATE332_ALL_THREE_ABNORMAL = 4;  // all-three-abnormal
+}
+
+enum LemonAirwayMallampatiClassEnum {
+  MALLAMPATICLASS_UNSPECIFIED = 0;
+  MALLAMPATICLASS_CLASS_1 = 1;  // class-1
+  MALLAMPATICLASS_CLASS_2 = 2;  // class-2
+  MALLAMPATICLASS_CLASS_3 = 3;  // class-3
+  MALLAMPATICLASS_CLASS_4 = 4;  // class-4
+}
+
+enum LemonAirwayObstructionObesityEnum {
+  OBSTRUCTIONOBESITY_UNSPECIFIED = 0;
+  OBSTRUCTIONOBESITY_NONE = 1;  // none
+  OBSTRUCTIONOBESITY_OBESITY_ONLY = 2;  // obesity-only
+  OBSTRUCTIONOBESITY_AIRWAY_OBSTRUCTION = 3;  // airway-obstruction
+}
+
+enum LemonAirwayNeckMobilityEnum {
+  NECKMOBILITY_UNSPECIFIED = 0;
+  NECKMOBILITY_NORMAL = 1;  // normal
+  NECKMOBILITY_RESTRICTED = 2;  // restricted
+}
+
+message LemonAirway {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  LemonAirwayStatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  LemonAirwayCareSettingEnum care_setting = 10;  // VARCHAR(30)
+  LemonAirwayLookExternallyEnum look_externally = 11;  // VARCHAR(25)
+  LemonAirwayEvaluate332Enum evaluate_332 = 12;  // VARCHAR(25)
+  LemonAirwayMallampatiClassEnum mallampati_class = 13;  // VARCHAR(15)
+  LemonAirwayObstructionObesityEnum obstruction_obesity = 14;  // VARCHAR(25)
+  LemonAirwayNeckMobilityEnum neck_mobility = 15;  // VARCHAR(15)
+  string clinical_notes = 16;  // TEXT
+}

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE modified_aldrete_grade_flag SYSTEM "modified_aldrete_grade_flag.dtd">
+<modified_aldrete_grade_flag xmlns="https://formexamples.github.io/modified-aldrete-recovery-score/xml">
+<id>dbad8ac2-5da7-52a2-8cbc-1aa294e9c3ed</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<modified_aldrete_grade_id>907a195e-74d8-50bd-9095-64de87793f9f</modified_aldrete_grade_id>
+<flag_id>f8914f1f-8c79-5645-8faf-1dc88da66e9c</flag_id>
+<category>zero-domain-bar</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</modified_aldrete_grade_flag>

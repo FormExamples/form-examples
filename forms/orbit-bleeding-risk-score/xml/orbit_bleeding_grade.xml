@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE orbit_bleeding_grade SYSTEM "orbit_bleeding_grade.dtd">
+<orbit_bleeding_grade xmlns="https://formexamples.github.io/orbit-bleeding-risk-score/xml">
+<id>d3609564-5052-51fe-90a9-4fb0475c179c</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<orbit_bleeding_id>b38fb027-b00c-5912-a5c1-6e0f7f89a9c8</orbit_bleeding_id>
+<score>5</score>
+<risk_band>low-bleeding-risk</risk_band>
+<recommended_action></recommended_action>
+<graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
+</orbit_bleeding_grade>

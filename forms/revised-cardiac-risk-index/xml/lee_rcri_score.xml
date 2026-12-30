@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE lee_rcri_score SYSTEM "lee_rcri_score.dtd">
+<lee_rcri_score xmlns="https://formexamples.github.io/revised-cardiac-risk-index/xml">
+<id>5f79e5aa-05f5-5220-86a8-b07147b1f090</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>c14885e4-84d4-53f4-9acb-09cdeb9ef528</patient_id>
+<clinician_id>8d64b078-a808-5ace-9afd-c0298d798615</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>pre-op-clinic</care_setting>
+<high_risk_surgery>yes</high_risk_surgery>
+<ischaemic_heart_disease>yes</ischaemic_heart_disease>
+<heart_failure>yes</heart_failure>
+<cerebrovascular_disease>yes</cerebrovascular_disease>
+<insulin_therapy>yes</insulin_therapy>
+<creatinine_over_2>yes</creatinine_over_2>
+<clinical_notes>Example text.</clinical_notes>
+</lee_rcri_score>

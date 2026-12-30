@@ -1,0 +1,109 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: charlson_cci
+
+syntax = "proto3";
+
+package form_examples.charlson_comorbidity_index;
+
+enum CharlsonCciStatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum CharlsonCciCareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_INPATIENT = 1;  // inpatient
+  CARESETTING_ONCOLOGY = 2;  // oncology
+  CARESETTING_GERIATRICS = 3;  // geriatrics
+  CARESETTING_PRE_OP_CLINIC = 4;  // pre-op-clinic
+}
+
+enum CharlsonCciAgeBandEnum {
+  AGEBAND_UNSPECIFIED = 0;
+  AGEBAND_UNDER_50 = 1;  // under-50
+  AGEBAND_V_50_59 = 2;  // 50-59
+  AGEBAND_V_60_69 = 3;  // 60-69
+  AGEBAND_V_70_79 = 4;  // 70-79
+  AGEBAND_V_80_PLUS = 5;  // 80-plus
+}
+
+enum CharlsonCciMiOrChfOrPvdEnum {
+  MIORCHFORPVD_UNSPECIFIED = 0;
+  MIORCHFORPVD_V_0 = 1;  // 0
+  MIORCHFORPVD_V_1 = 2;  // 1
+  MIORCHFORPVD_V_2 = 3;  // 2
+  MIORCHFORPVD_V_3 = 4;  // 3
+}
+
+enum CharlsonCciCvaDementiaCopdEnum {
+  CVADEMENTIACOPD_UNSPECIFIED = 0;
+  CVADEMENTIACOPD_V_0 = 1;  // 0
+  CVADEMENTIACOPD_V_1 = 2;  // 1
+  CVADEMENTIACOPD_V_2 = 3;  // 2
+  CVADEMENTIACOPD_V_3_PLUS = 4;  // 3-plus
+}
+
+enum CharlsonCciDiabetesTierEnum {
+  DIABETESTIER_UNSPECIFIED = 0;
+  DIABETESTIER_NONE = 1;  // none
+  DIABETESTIER_UNCOMPLICATED = 2;  // uncomplicated
+  DIABETESTIER_END_ORGAN_DAMAGE = 3;  // end-organ-damage
+}
+
+enum CharlsonCciLiverTierEnum {
+  LIVERTIER_UNSPECIFIED = 0;
+  LIVERTIER_NONE = 1;  // none
+  LIVERTIER_MILD = 2;  // mild
+  LIVERTIER_MODERATE_SEVERE = 3;  // moderate-severe
+}
+
+enum CharlsonCciRenalDiseaseEnum {
+  RENALDISEASE_UNSPECIFIED = 0;
+  RENALDISEASE_YES = 1;  // yes
+  RENALDISEASE_NO = 2;  // no
+}
+
+enum CharlsonCciHemiplegiaEnum {
+  HEMIPLEGIA_UNSPECIFIED = 0;
+  HEMIPLEGIA_YES = 1;  // yes
+  HEMIPLEGIA_NO = 2;  // no
+}
+
+enum CharlsonCciMalignancyTierEnum {
+  MALIGNANCYTIER_UNSPECIFIED = 0;
+  MALIGNANCYTIER_NONE = 1;  // none
+  MALIGNANCYTIER_LOCALIZED_OR_HAEM = 2;  // localized-or-haem
+  MALIGNANCYTIER_METASTATIC = 3;  // metastatic
+}
+
+enum CharlsonCciAidsEnum {
+  AIDS_UNSPECIFIED = 0;
+  AIDS_YES = 1;  // yes
+  AIDS_NO = 2;  // no
+}
+
+message CharlsonCci {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  CharlsonCciStatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  CharlsonCciCareSettingEnum care_setting = 10;  // VARCHAR(30)
+  CharlsonCciAgeBandEnum age_band = 11;  // VARCHAR(15)
+  CharlsonCciMiOrChfOrPvdEnum mi_or_chf_or_pvd = 12;  // VARCHAR(5)
+  CharlsonCciCvaDementiaCopdEnum cva_dementia_copd = 13;  // VARCHAR(10)
+  CharlsonCciDiabetesTierEnum diabetes_tier = 14;  // VARCHAR(20)
+  CharlsonCciLiverTierEnum liver_tier = 15;  // VARCHAR(20)
+  CharlsonCciRenalDiseaseEnum renal_disease = 16;  // VARCHAR(5)
+  CharlsonCciHemiplegiaEnum hemiplegia = 17;  // VARCHAR(5)
+  CharlsonCciMalignancyTierEnum malignancy_tier = 18;  // VARCHAR(20)
+  CharlsonCciAidsEnum aids = 19;  // VARCHAR(5)
+  string clinical_notes = 20;  // TEXT
+}

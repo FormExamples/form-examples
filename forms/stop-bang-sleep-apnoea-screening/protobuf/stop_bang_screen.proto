@@ -1,0 +1,92 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: stop_bang_screen
+
+syntax = "proto3";
+
+package form_examples.stop_bang_sleep_apnoea_screening;
+
+enum StopBangScreenStatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum StopBangScreenCareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_PRE_OP_CLINIC = 1;  // pre-op-clinic
+  CARESETTING_SLEEP_CLINIC = 2;  // sleep-clinic
+  CARESETTING_PRIMARY_CARE = 3;  // primary-care
+  CARESETTING_ANAESTHETICS = 4;  // anaesthetics
+}
+
+enum StopBangScreenSnoringEnum {
+  SNORING_UNSPECIFIED = 0;
+  SNORING_YES = 1;  // yes
+  SNORING_NO = 2;  // no
+}
+
+enum StopBangScreenTiredEnum {
+  TIRED_UNSPECIFIED = 0;
+  TIRED_YES = 1;  // yes
+  TIRED_NO = 2;  // no
+}
+
+enum StopBangScreenObservedApnoeaEnum {
+  OBSERVEDAPNOEA_UNSPECIFIED = 0;
+  OBSERVEDAPNOEA_YES = 1;  // yes
+  OBSERVEDAPNOEA_NO = 2;  // no
+}
+
+enum StopBangScreenBloodPressureEnum {
+  BLOODPRESSURE_UNSPECIFIED = 0;
+  BLOODPRESSURE_YES = 1;  // yes
+  BLOODPRESSURE_NO = 2;  // no
+}
+
+enum StopBangScreenBmiOver35Enum {
+  BMIOVER35_UNSPECIFIED = 0;
+  BMIOVER35_YES = 1;  // yes
+  BMIOVER35_NO = 2;  // no
+}
+
+enum StopBangScreenAgeOver50Enum {
+  AGEOVER50_UNSPECIFIED = 0;
+  AGEOVER50_YES = 1;  // yes
+  AGEOVER50_NO = 2;  // no
+}
+
+enum StopBangScreenNeckOver40Enum {
+  NECKOVER40_UNSPECIFIED = 0;
+  NECKOVER40_YES = 1;  // yes
+  NECKOVER40_NO = 2;  // no
+}
+
+enum StopBangScreenMaleGenderEnum {
+  MALEGENDER_UNSPECIFIED = 0;
+  MALEGENDER_YES = 1;  // yes
+  MALEGENDER_NO = 2;  // no
+}
+
+message StopBangScreen {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  StopBangScreenStatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  StopBangScreenCareSettingEnum care_setting = 10;  // VARCHAR(30)
+  StopBangScreenSnoringEnum snoring = 11;  // VARCHAR(5)
+  StopBangScreenTiredEnum tired = 12;  // VARCHAR(5)
+  StopBangScreenObservedApnoeaEnum observed_apnoea = 13;  // VARCHAR(5)
+  StopBangScreenBloodPressureEnum blood_pressure = 14;  // VARCHAR(5)
+  StopBangScreenBmiOver35Enum bmi_over_35 = 15;  // VARCHAR(5)
+  StopBangScreenAgeOver50Enum age_over_50 = 16;  // VARCHAR(5)
+  StopBangScreenNeckOver40Enum neck_over_40 = 17;  // VARCHAR(5)
+  StopBangScreenMaleGenderEnum male_gender = 18;  // VARCHAR(5)
+  string clinical_notes = 19;  // TEXT
+}

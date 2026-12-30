@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "77b3b4ae-cce6-537a-8829-ff41c1e6366a"
+  deletedAt: null
+  score: 411
+  riskBand: "normal-qtc"
+  recommendedAction: "Normal QTc."
+  gradedAt: "2026-01-01T00:00:00Z"
+  qtcCalculationId: "a2a0d3f8-ea30-5f1d-b979-ec12b87cb25d"
+  provisional: false
+  missingItems: []

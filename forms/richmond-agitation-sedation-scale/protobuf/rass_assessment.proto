@@ -1,0 +1,54 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: rass_assessment
+
+syntax = "proto3";
+
+package form_examples.richmond_agitation_sedation_scale;
+
+enum RassAssessmentStatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum RassAssessmentCareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_ICU = 1;  // icu
+  CARESETTING_HDU = 2;  // hdu
+  CARESETTING_EMERGENCY = 3;  // emergency
+  CARESETTING_PACU = 4;  // pacu
+}
+
+enum RassAssessmentRassLevelEnum {
+  RASSLEVEL_UNSPECIFIED = 0;
+  RASSLEVEL_V_4 = 1;  // 4
+  RASSLEVEL_V_3 = 2;  // 3
+  RASSLEVEL_V_2 = 3;  // 2
+  RASSLEVEL_V_1 = 4;  // 1
+  RASSLEVEL_V_0 = 5;  // 0
+  RASSLEVEL_V_5 = 6;  // -5
+}
+
+enum RassAssessmentTargetStatusEnum {
+  TARGETSTATUS_UNSPECIFIED = 0;
+  TARGETSTATUS_AT_TARGET = 1;  // at-target
+  TARGETSTATUS_OFF_TARGET = 2;  // off-target
+}
+
+message RassAssessment {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  RassAssessmentStatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  RassAssessmentCareSettingEnum care_setting = 10;  // VARCHAR(30)
+  RassAssessmentRassLevelEnum rass_level = 11;  // VARCHAR(5)
+  RassAssessmentTargetStatusEnum target_status = 12;  // VARCHAR(15)
+  string clinical_notes = 13;  // TEXT
+}

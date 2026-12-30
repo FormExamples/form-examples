@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE lemon_airway_grade_flag SYSTEM "lemon_airway_grade_flag.dtd">
+<lemon_airway_grade_flag xmlns="https://formexamples.github.io/difficult-airway-lemon-assessment/xml">
+<id>fdb17309-04e9-5b54-8177-6df2588eda5e</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<lemon_airway_grade_id>2bb5f02b-a64e-5c87-aa98-71d7162f2ad2</lemon_airway_grade_id>
+<flag_id>376f94bf-eccc-5b68-9ecc-4ec7187646bd</flag_id>
+<category>airway-obstruction-alert</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</lemon_airway_grade_flag>

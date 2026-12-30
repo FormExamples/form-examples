@@ -1,0 +1,431 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for Charlson Comorbidity Index (Age-Adjusted CCI). `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "zero-comorbidity",
+      "description": "Under 50 with zero comorbidities — CCI 0.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr L. Meyer",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "inpatient"
+        },
+        "identification": {
+          "patientIdentifier": "CCI-3601"
+        },
+        "cci": {
+          "ageBand": "under-50",
+          "miOrChfOrPvd": "0",
+          "cvaDementiaCopd": "0",
+          "diabetesTier": "none",
+          "liverTier": "none",
+          "renalDisease": "no",
+          "hemiplegia": "no",
+          "malignancyTier": "none",
+          "aids": "no"
+        },
+        "note": {
+          "clinicalNotes": "No significant comorbidities."
+        }
+      },
+      "expected": {
+        "score": 0,
+        "riskBand": "no-comorbidity",
+        "recommendedAction": "Age-adjusted CCI 0 (estimated 10-year survival 98%) — minimal chronic comorbidity burden.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "mild-cci-2",
+      "description": "Age 50–59 + uncomplicated diabetes — CCI 2.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr L. Meyer",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "inpatient"
+        },
+        "identification": {
+          "patientIdentifier": "CCI-3601"
+        },
+        "cci": {
+          "ageBand": "50-59",
+          "miOrChfOrPvd": "0",
+          "cvaDementiaCopd": "0",
+          "diabetesTier": "uncomplicated",
+          "liverTier": "none",
+          "renalDisease": "no",
+          "hemiplegia": "no",
+          "malignancyTier": "none",
+          "aids": "no"
+        },
+        "note": {
+          "clinicalNotes": "No significant comorbidities."
+        }
+      },
+      "expected": {
+        "score": 2,
+        "riskBand": "mild-comorbidity",
+        "recommendedAction": "Age-adjusted CCI 1–2 (estimated 10-year survival 90–96%) — mild comorbidity burden; routine chronic disease management.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-CCI-AGE",
+            "instrument": "charlson-cci",
+            "points": 1,
+            "band": "",
+            "category": "age",
+            "description": "Age 50–59 years (+1)."
+          },
+          {
+            "id": "R-CCI-DM",
+            "instrument": "charlson-cci",
+            "points": 1,
+            "band": "",
+            "category": "metabolic",
+            "description": "Uncomplicated diabetes mellitus (+1)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "moderate-cci-4",
+      "description": "Age 60–69 + 1 CV + 1 systemic — CCI 4.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr L. Meyer",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "inpatient"
+        },
+        "identification": {
+          "patientIdentifier": "CCI-3601"
+        },
+        "cci": {
+          "ageBand": "60-69",
+          "miOrChfOrPvd": "1",
+          "cvaDementiaCopd": "1",
+          "diabetesTier": "none",
+          "liverTier": "none",
+          "renalDisease": "no",
+          "hemiplegia": "no",
+          "malignancyTier": "none",
+          "aids": "no"
+        },
+        "note": {
+          "clinicalNotes": "No significant comorbidities."
+        }
+      },
+      "expected": {
+        "score": 4,
+        "riskBand": "moderate-high-comorbidity",
+        "recommendedAction": "Age-adjusted CCI 3–4 (estimated 10-year survival 53–77%) — heightened morbidity burden; review polypharmacy and perioperative/oncology fitness.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-CCI-AGE",
+            "instrument": "charlson-cci",
+            "points": 2,
+            "band": "",
+            "category": "age",
+            "description": "Age 60–69 years (+2)."
+          },
+          {
+            "id": "R-CCI-CARD",
+            "instrument": "charlson-cci",
+            "points": 1,
+            "band": "",
+            "category": "cardiovascular",
+            "description": "One cardiovascular comorbidity (+1)."
+          },
+          {
+            "id": "R-CCI-GEN",
+            "instrument": "charlson-cci",
+            "points": 1,
+            "band": "",
+            "category": "systemic",
+            "description": "One 1-point chronic systemic comorbidity (+1)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "very-high-tiers-a",
+      "description": "Age 70–79 + 2 CV + 2 systemic + end-organ DM + mild liver + CKD + hemiplegia + localized cancer.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr L. Meyer",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "inpatient"
+        },
+        "identification": {
+          "patientIdentifier": "CCI-3601"
+        },
+        "cci": {
+          "ageBand": "70-79",
+          "miOrChfOrPvd": "2",
+          "cvaDementiaCopd": "2",
+          "diabetesTier": "end-organ-damage",
+          "liverTier": "mild",
+          "renalDisease": "yes",
+          "hemiplegia": "yes",
+          "malignancyTier": "localized-or-haem",
+          "aids": "no"
+        },
+        "note": {
+          "clinicalNotes": "No significant comorbidities."
+        }
+      },
+      "expected": {
+        "score": 16,
+        "riskBand": "very-high-comorbidity",
+        "recommendedAction": "Age-adjusted CCI >= 5 (estimated 10-year survival <= 21%) — prioritize goals-of-care discussion, multidisciplinary optimization, and conservative perioperative risk counselling.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-CCI-AGE",
+            "instrument": "charlson-cci",
+            "points": 3,
+            "band": "",
+            "category": "age",
+            "description": "Age 70–79 years (+3)."
+          },
+          {
+            "id": "R-CCI-CARD",
+            "instrument": "charlson-cci",
+            "points": 2,
+            "band": "",
+            "category": "cardiovascular",
+            "description": "Two cardiovascular comorbidities (+2)."
+          },
+          {
+            "id": "R-CCI-GEN",
+            "instrument": "charlson-cci",
+            "points": 2,
+            "band": "",
+            "category": "systemic",
+            "description": "Two 1-point systemic comorbidities (+2)."
+          },
+          {
+            "id": "R-CCI-DM",
+            "instrument": "charlson-cci",
+            "points": 2,
+            "band": "",
+            "category": "metabolic",
+            "description": "Diabetes with end-organ damage (+2)."
+          },
+          {
+            "id": "R-CCI-LIV",
+            "instrument": "charlson-cci",
+            "points": 1,
+            "band": "",
+            "category": "hepatic",
+            "description": "Mild liver disease (+1)."
+          },
+          {
+            "id": "R-CCI-REN",
+            "instrument": "charlson-cci",
+            "points": 2,
+            "band": "",
+            "category": "renal",
+            "description": "Moderate-to-severe chronic kidney disease (+2)."
+          },
+          {
+            "id": "R-CCI-HEMI",
+            "instrument": "charlson-cci",
+            "points": 2,
+            "band": "",
+            "category": "neurologic",
+            "description": "Hemiplegia/paraplegia (+2)."
+          },
+          {
+            "id": "R-CCI-CA",
+            "instrument": "charlson-cci",
+            "points": 2,
+            "band": "",
+            "category": "oncology",
+            "description": "Localized solid tumour, leukaemia, or lymphoma (+2)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-CCI-HIGH-001",
+            "category": "high-mortality-burden",
+            "priority": "high",
+            "description": "Age-adjusted Charlson Comorbidity Index >= 5 predicts <= 21% estimated 10-year survival.",
+            "suggestedAction": "Incorporate comorbidity prognosis into shared decision-making and advance care planning."
+          }
+        ]
+      }
+    },
+    {
+      "name": "very-high-tiers-b",
+      "description": "Age >=80 + 3 CV + 3+ systemic + severe liver + metastatic cancer + AIDS.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr L. Meyer",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "inpatient"
+        },
+        "identification": {
+          "patientIdentifier": "CCI-3601"
+        },
+        "cci": {
+          "ageBand": "80-plus",
+          "miOrChfOrPvd": "3",
+          "cvaDementiaCopd": "3-plus",
+          "diabetesTier": "none",
+          "liverTier": "moderate-severe",
+          "renalDisease": "no",
+          "hemiplegia": "no",
+          "malignancyTier": "metastatic",
+          "aids": "yes"
+        },
+        "note": {
+          "clinicalNotes": "No significant comorbidities."
+        }
+      },
+      "expected": {
+        "score": 25,
+        "riskBand": "very-high-comorbidity",
+        "recommendedAction": "Age-adjusted CCI >= 5 (estimated 10-year survival <= 21%) — prioritize goals-of-care discussion, multidisciplinary optimization, and conservative perioperative risk counselling.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-CCI-AGE",
+            "instrument": "charlson-cci",
+            "points": 4,
+            "band": "",
+            "category": "age",
+            "description": "Age >= 80 years (+4)."
+          },
+          {
+            "id": "R-CCI-CARD",
+            "instrument": "charlson-cci",
+            "points": 3,
+            "band": "",
+            "category": "cardiovascular",
+            "description": "MI, CHF, and PVD all present (+3)."
+          },
+          {
+            "id": "R-CCI-GEN",
+            "instrument": "charlson-cci",
+            "points": 3,
+            "band": "",
+            "category": "systemic",
+            "description": "Three or more 1-point systemic comorbidities (+3)."
+          },
+          {
+            "id": "R-CCI-LIV",
+            "instrument": "charlson-cci",
+            "points": 3,
+            "band": "",
+            "category": "hepatic",
+            "description": "Moderate-to-severe liver disease (+3)."
+          },
+          {
+            "id": "R-CCI-CA",
+            "instrument": "charlson-cci",
+            "points": 6,
+            "band": "",
+            "category": "oncology",
+            "description": "Metastatic solid tumour (+6)."
+          },
+          {
+            "id": "R-CCI-AIDS",
+            "instrument": "charlson-cci",
+            "points": 6,
+            "band": "",
+            "category": "immunology",
+            "description": "AIDS (+6)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-CCI-HIGH-001",
+            "category": "high-mortality-burden",
+            "priority": "high",
+            "description": "Age-adjusted Charlson Comorbidity Index >= 5 predicts <= 21% estimated 10-year survival.",
+            "suggestedAction": "Incorporate comorbidity prognosis into shared decision-making and advance care planning."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "All Charlson fields blank — withheld clearance.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr L. Meyer",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "inpatient"
+        },
+        "identification": {
+          "patientIdentifier": "CCI-3601"
+        },
+        "cci": {
+          "ageBand": "",
+          "miOrChfOrPvd": "",
+          "cvaDementiaCopd": "",
+          "diabetesTier": "",
+          "liverTier": "",
+          "renalDisease": "",
+          "hemiplegia": "",
+          "malignancyTier": "",
+          "aids": ""
+        },
+        "note": {
+          "clinicalNotes": "No significant comorbidities."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "Age band",
+          "Myocardial infarction, CHF, or peripheral vascular disease (count present)",
+          "CVA/TIA, dementia, COPD, connective tissue, or peptic ulcer (count present)",
+          "Diabetes mellitus (mutually exclusive tier)",
+          "Liver disease (mutually exclusive tier)",
+          "Moderate-to-severe chronic kidney disease (Cr >3 mg/dL, dialysis, or transplant)",
+          "Hemiplegia or paraplegia",
+          "Malignancy (mutually exclusive tier)",
+          "AIDS"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing scored item(s) (9): Age band, Myocardial infarction, CHF, or peripheral vascular disease (count present), CVA/TIA, dementia, COPD, connective tissue, or peptic ulcer (count present), Diabetes mellitus (mutually exclusive tier), Liver disease (mutually exclusive tier), Moderate-to-severe chronic kidney disease (Cr >3 mg/dL, dialysis, or transplant), Hemiplegia or paraplegia, Malignancy (mutually exclusive tier), AIDS.",
+            "suggestedAction": "Complete all scored items and re-evaluate."
+          }
+        ]
+      }
+    }
+  ]
+}

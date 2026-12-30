@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE lemon_airway SYSTEM "lemon_airway.dtd">
+<lemon_airway xmlns="https://formexamples.github.io/difficult-airway-lemon-assessment/xml">
+<id>55ea7818-fc68-5df5-97a3-925cea3ac9a0</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>6291a73d-52b0-5458-9239-3bf221dc1829</patient_id>
+<clinician_id>6f2e40d7-c16f-5dea-91d5-2f9247af42d9</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>emergency</care_setting>
+<look_externally>none</look_externally>
+<evaluate_332>all-normal</evaluate_332>
+<mallampati_class>class-1</mallampati_class>
+<obstruction_obesity>none</obstruction_obesity>
+<neck_mobility>normal</neck_mobility>
+<clinical_notes>Example text.</clinical_notes>
+</lemon_airway>

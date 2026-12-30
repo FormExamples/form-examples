@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "28a603f6-c5f8-56c6-aa3f-a390b21328d6"
+  deletedAt: null
+  score: 0
+  riskBand: "class-i-low-risk"
+  recommendedAction: "Proceed without cardiac testing."
+  gradedAt: "2026-01-01T00:00:00Z"
+  leeRcriScoreId: "0fe0746c-f28c-5596-ad58-c0759b3c14c4"
+  provisional: false
+  missingItems: []

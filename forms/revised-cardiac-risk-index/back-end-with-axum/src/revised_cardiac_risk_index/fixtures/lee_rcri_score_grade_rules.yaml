@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "e3832efa-7aac-5922-b903-db482af7ba90"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "lee-rcri"
+  points: 1
+  band: "class-i-low-risk"
+  category: "criterion"
+  description: "Sample grading rule"
+  leeRcriScoreGradeId: "28a603f6-c5f8-56c6-aa3f-a390b21328d6"

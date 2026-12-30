@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "0d0d49f1-347e-5a4e-b769-0dc3dc348b72"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "lemon-airway"
+  points: 1
+  band: "low-difficult-airway-risk"
+  category: "criterion"
+  description: "Sample grading rule"
+  lemonAirwayGradeId: "165d0b12-32f7-532c-b794-7b9d9981d0a5"

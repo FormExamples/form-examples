@@ -1,0 +1,15 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "a2a0d3f8-ea30-5f1d-b979-ec12b87cb25d"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "cardiology"
+  qtMs: 390
+  heartRateBpm: 70
+  sex: "male"
+  qtProlongingMeds: "no"
+  clinicalNotes: "Normal QTc."
+  patientId: "58d4bf50-488c-50aa-bed1-45c1e6f4780f"
+  clinicianId: null

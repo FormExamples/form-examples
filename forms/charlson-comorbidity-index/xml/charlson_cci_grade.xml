@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE charlson_cci_grade SYSTEM "charlson_cci_grade.dtd">
+<charlson_cci_grade xmlns="https://formexamples.github.io/charlson-comorbidity-index/xml">
+<id>3e760790-7e60-546a-8c7e-f17b8f0d224b</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<charlson_cci_id>44869326-f1f6-5765-a4eb-1e597ad2392b</charlson_cci_id>
+<score>5</score>
+<risk_band>no-comorbidity</risk_band>
+<recommended_action></recommended_action>
+<graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
+</charlson_cci_grade>

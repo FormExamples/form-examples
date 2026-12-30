@@ -1,0 +1,37 @@
+{
+  "resourceType": "DetectedIssue",
+  "id": "dbad8ac2-5da7-52a2-8cbc-1aa294e9c3ed",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "urn:form-examples:modified-aldrete-recovery-score",
+          "code": "grading-additional-flag",
+          "display": "zero-domain-bar"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "urn:form-examples:modified-aldrete-recovery-score:flags",
+        "code": "FLAG-001",
+        "display": "Safety flag"
+      }
+    ]
+  },
+  "severity": "low",
+  "subject": {
+    "reference": "Patient/f1b4e032-e124-548b-9b4b-f0f284db8d95"
+  },
+  "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+  "detail": "Clinical flag detected."
+}

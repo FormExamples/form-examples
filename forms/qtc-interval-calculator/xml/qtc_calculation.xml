@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE qtc_calculation SYSTEM "qtc_calculation.dtd">
+<qtc_calculation xmlns="https://formexamples.github.io/qtc-interval-calculator/xml">
+<id>1ad17e18-8e10-5db2-a815-5a6ed00314c7</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>8f84545c-3e57-5054-94a1-14043cfa7967</patient_id>
+<clinician_id>f80c1dbd-2ea0-5e29-860a-f2b5588882bf</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>cardiology</care_setting>
+<qt_ms>1</qt_ms>
+<heart_rate_bpm>1</heart_rate_bpm>
+<sex>male</sex>
+<qt_prolonging_meds>yes</qt_prolonging_meds>
+<clinical_notes>Example text.</clinical_notes>
+</qtc_calculation>

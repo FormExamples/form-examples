@@ -1,0 +1,56 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: modified_rankin
+
+syntax = "proto3";
+
+package form_examples.modified_rankin_scale;
+
+enum ModifiedRankinStatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum ModifiedRankinCareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_STROKE_UNIT = 1;  // stroke-unit
+  CARESETTING_NEURO_REHAB = 2;  // neuro-rehab
+  CARESETTING_OUTPATIENT = 3;  // outpatient
+  CARESETTING_EMERGENCY = 4;  // emergency
+}
+
+enum ModifiedRankinMrsGradeEnum {
+  MRSGRADE_UNSPECIFIED = 0;
+  MRSGRADE_V_0 = 1;  // 0
+  MRSGRADE_V_1 = 2;  // 1
+  MRSGRADE_V_2 = 3;  // 2
+  MRSGRADE_V_3 = 4;  // 3
+  MRSGRADE_V_4 = 5;  // 4
+  MRSGRADE_V_5 = 6;  // 5
+  MRSGRADE_V_6 = 7;  // 6
+}
+
+enum ModifiedRankinAssessmentTimepointEnum {
+  ASSESSMENTTIMEPOINT_UNSPECIFIED = 0;
+  ASSESSMENTTIMEPOINT_PRE_MORBID = 1;  // pre-morbid
+  ASSESSMENTTIMEPOINT_DISCHARGE = 2;  // discharge
+  ASSESSMENTTIMEPOINT_V_90_DAY_FOLLOW_UP = 3;  // 90-day-follow-up
+}
+
+message ModifiedRankin {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  ModifiedRankinStatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  ModifiedRankinCareSettingEnum care_setting = 10;  // VARCHAR(30)
+  ModifiedRankinMrsGradeEnum mrs_grade = 11;  // VARCHAR(5)
+  ModifiedRankinAssessmentTimepointEnum assessment_timepoint = 12;  // VARCHAR(20)
+  string clinical_notes = 13;  // TEXT
+}

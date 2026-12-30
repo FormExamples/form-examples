@@ -1,0 +1,227 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for ORBIT-AF Bleeding Risk Score. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "low-risk-zero",
+      "description": "ORBIT 0 — low bleeding risk.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr F. Ahmed",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T11:30",
+          "careSetting": "cardiology"
+        },
+        "identification": {
+          "patientIdentifier": "AF-3701"
+        },
+        "orbit": {
+          "olderAge75": "no",
+          "reducedHbAnaemia": "no",
+          "bleedingHistory": "no",
+          "insufficientKidney": "no",
+          "antiplateletTherapy": "no"
+        },
+        "note": {
+          "clinicalNotes": "New non-valvular AF, initiating DOAC."
+        }
+      },
+      "expected": {
+        "score": 0,
+        "riskBand": "low-bleeding-risk",
+        "recommendedAction": "Low bleeding risk (ORBIT 0–2, ~2.4%/yr major bleed) — favourable bleeding profile for oral anticoagulation when indicated by CHA2DS2-VASc.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "medium-risk-3",
+      "description": "ORBIT 3 — age >=75 + anaemia.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr F. Ahmed",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T11:30",
+          "careSetting": "cardiology"
+        },
+        "identification": {
+          "patientIdentifier": "AF-3701"
+        },
+        "orbit": {
+          "olderAge75": "yes",
+          "reducedHbAnaemia": "yes",
+          "bleedingHistory": "no",
+          "insufficientKidney": "no",
+          "antiplateletTherapy": "no"
+        },
+        "note": {
+          "clinicalNotes": "New non-valvular AF, initiating DOAC."
+        }
+      },
+      "expected": {
+        "score": 3,
+        "riskBand": "medium-bleeding-risk",
+        "recommendedAction": "Medium bleeding risk (ORBIT 3, ~4.7%/yr major bleed) — optimize modifiable risk factors (BP, renal dosing, PPI gastroprotection if indicated).",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-ORB-AGE",
+            "instrument": "orbit-af",
+            "points": 1,
+            "band": "",
+            "category": "age",
+            "description": "Age >= 75 years (+1)."
+          },
+          {
+            "id": "R-ORB-HB",
+            "instrument": "orbit-af",
+            "points": 2,
+            "band": "",
+            "category": "haematology",
+            "description": "Reduced haemoglobin / anaemia (+2)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "high-risk-all-7",
+      "description": "ORBIT 7 — all predictors present.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr F. Ahmed",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T11:30",
+          "careSetting": "cardiology"
+        },
+        "identification": {
+          "patientIdentifier": "AF-3701"
+        },
+        "orbit": {
+          "olderAge75": "yes",
+          "reducedHbAnaemia": "yes",
+          "bleedingHistory": "yes",
+          "insufficientKidney": "yes",
+          "antiplateletTherapy": "yes"
+        },
+        "note": {
+          "clinicalNotes": "New non-valvular AF, initiating DOAC."
+        }
+      },
+      "expected": {
+        "score": 7,
+        "riskBand": "high-bleeding-risk",
+        "recommendedAction": "High bleeding risk (ORBIT >= 4, ~8.1%/yr major bleed) — address modifiable bleeding risks (uncontrolled BP, unnecessary antiplatelet/NSAIDs, anaemia, alcohol) and schedule close monitoring; do NOT automatically withhold anticoagulation when stroke risk is high.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-ORB-AGE",
+            "instrument": "orbit-af",
+            "points": 1,
+            "band": "",
+            "category": "age",
+            "description": "Age >= 75 years (+1)."
+          },
+          {
+            "id": "R-ORB-HB",
+            "instrument": "orbit-af",
+            "points": 2,
+            "band": "",
+            "category": "haematology",
+            "description": "Reduced haemoglobin / anaemia (+2)."
+          },
+          {
+            "id": "R-ORB-BLD",
+            "instrument": "orbit-af",
+            "points": 2,
+            "band": "",
+            "category": "bleeding",
+            "description": "History of major bleeding (+2)."
+          },
+          {
+            "id": "R-ORB-REN",
+            "instrument": "orbit-af",
+            "points": 1,
+            "band": "",
+            "category": "renal",
+            "description": "eGFR < 60 mL/min/1.73m² (+1)."
+          },
+          {
+            "id": "R-ORB-APT",
+            "instrument": "orbit-af",
+            "points": 1,
+            "band": "",
+            "category": "medication",
+            "description": "Concomitant antiplatelet therapy (+1)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-ORB-MOD-001",
+            "category": "modifiable-bleeding-risk",
+            "priority": "high",
+            "description": "High ORBIT bleeding risk (>=4) — prioritize modifiable risk reduction rather than withholding stroke-preventing anticoagulation alone (NICE NG196).",
+            "suggestedAction": "Review concurrent antiplatelets/NSAIDs, investigate anaemia, optimize BP, and verify DOAC renal dosing."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "All ORBIT fields blank — withheld clearance.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr F. Ahmed",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T11:30",
+          "careSetting": "cardiology"
+        },
+        "identification": {
+          "patientIdentifier": "AF-3701"
+        },
+        "orbit": {
+          "olderAge75": "",
+          "reducedHbAnaemia": "",
+          "bleedingHistory": "",
+          "insufficientKidney": "",
+          "antiplateletTherapy": ""
+        },
+        "note": {
+          "clinicalNotes": "New non-valvular AF, initiating DOAC."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "O — Older age (>= 75 years)",
+          "R — Reduced haemoglobin (<13 g/dL men, <12 g/dL women), haematocrit, or history of anaemia",
+          "B — Bleeding history (GI, intracranial, or major haemorrhagic event)",
+          "I — Insufficient kidney function (eGFR < 60 mL/min/1.73m²)",
+          "T — Treatment with antiplatelet agent (aspirin, clopidogrel, prasugrel, ticagrelor)"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing scored item(s) (5): O — Older age (>= 75 years), R — Reduced haemoglobin (<13 g/dL men, <12 g/dL women), haematocrit, or history of anaemia, B — Bleeding history (GI, intracranial, or major haemorrhagic event), I — Insufficient kidney function (eGFR < 60 mL/min/1.73m²), T — Treatment with antiplatelet agent (aspirin, clopidogrel, prasugrel, ticagrelor).",
+            "suggestedAction": "Complete all scored items and re-evaluate."
+          }
+        ]
+      }
+    }
+  ]
+}

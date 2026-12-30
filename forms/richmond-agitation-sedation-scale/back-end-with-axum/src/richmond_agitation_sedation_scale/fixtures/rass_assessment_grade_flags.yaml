@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "6231da84-31b6-5a2d-952f-f8ac998afef3"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "acute-agitation-safety"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  rassAssessmentGradeId: "66a4df74-817f-5f1a-ad11-fe7f70905f1c"

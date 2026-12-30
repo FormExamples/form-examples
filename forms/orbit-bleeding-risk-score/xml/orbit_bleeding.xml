@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE orbit_bleeding SYSTEM "orbit_bleeding.dtd">
+<orbit_bleeding xmlns="https://formexamples.github.io/orbit-bleeding-risk-score/xml">
+<id>b38fb027-b00c-5912-a5c1-6e0f7f89a9c8</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>60c07fae-68dc-56d0-92ef-cdb0e56dae14</patient_id>
+<clinician_id>2902de1e-aaa4-5479-b9a7-bb0cf3a1c6b8</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>cardiology</care_setting>
+<older_age_75>yes</older_age_75>
+<reduced_hb_anaemia>yes</reduced_hb_anaemia>
+<bleeding_history>yes</bleeding_history>
+<insufficient_kidney>yes</insufficient_kidney>
+<antiplatelet_therapy>yes</antiplatelet_therapy>
+<clinical_notes>Example text.</clinical_notes>
+</orbit_bleeding>

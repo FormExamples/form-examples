@@ -1,0 +1,15 @@
+ALTER TABLE "lemon_airway_grade_flags" DROP CONSTRAINT IF EXISTS "lemon_airway_grade_flags_priority_check";
+ALTER TABLE "lemon_airway_grade_flags" DROP CONSTRAINT IF EXISTS "lemon_airway_grade_flags_category_check";
+ALTER TABLE "lemon_airway_grade_rules" DROP CONSTRAINT IF EXISTS "lemon_airway_grade_rules_band_check";
+ALTER TABLE "lemon_airway_grade_rules" DROP CONSTRAINT IF EXISTS "lemon_airway_grade_rules_instrument_check";
+ALTER TABLE "lemon_airway_grades" DROP CONSTRAINT IF EXISTS "lemon_airway_grades_risk_band_check";
+ALTER TABLE "lemon_airways" DROP CONSTRAINT IF EXISTS "lemon_airways_neck_mobility_check";
+ALTER TABLE "lemon_airways" DROP CONSTRAINT IF EXISTS "lemon_airways_obstruction_obesity_check";
+ALTER TABLE "lemon_airways" DROP CONSTRAINT IF EXISTS "lemon_airways_mallampati_class_check";
+ALTER TABLE "lemon_airways" DROP CONSTRAINT IF EXISTS "lemon_airways_evaluate_332_check";
+ALTER TABLE "lemon_airways" DROP CONSTRAINT IF EXISTS "lemon_airways_look_externally_check";
+ALTER TABLE "lemon_airways" DROP CONSTRAINT IF EXISTS "lemon_airways_care_setting_check";
+ALTER TABLE "lemon_airways" DROP CONSTRAINT IF EXISTS "lemon_airways_status_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_registration_body_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_role_check";
+ALTER TABLE "patients" DROP CONSTRAINT IF EXISTS "patients_sex_check";

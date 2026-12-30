@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE rass_assessment_grade_rule SYSTEM "rass_assessment_grade_rule.dtd">
+<rass_assessment_grade_rule xmlns="https://formexamples.github.io/richmond-agitation-sedation-scale/xml">
+<id>a59e24b9-237b-53be-81db-2efa5fb63925</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<rass_assessment_grade_id>2ed98479-0415-544f-b60c-8c22651266f0</rass_assessment_grade_id>
+<rule_id>4079ee52-8edc-5ba5-aef9-49bad3660e50</rule_id>
+<instrument>rass</instrument>
+<points>1</points>
+<band>target-alert-or-light-sedation</band>
+<category>General</category>
+<description>Example text.</description>
+</rass_assessment_grade_rule>

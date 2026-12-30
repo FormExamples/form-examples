@@ -1,0 +1,40 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: corrected_na_osm
+
+syntax = "proto3";
+
+package form_examples.corrected_sodium_and_serum_osmolality_calculator;
+
+enum CorrectedNaOsmStatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum CorrectedNaOsmCareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_EMERGENCY = 1;  // emergency
+  CARESETTING_ACUTE_MEDICINE = 2;  // acute-medicine
+  CARESETTING_ICU = 3;  // icu
+  CARESETTING_ENDOCRINOLOGY = 4;  // endocrinology
+}
+
+message CorrectedNaOsm {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  CorrectedNaOsmStatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  CorrectedNaOsmCareSettingEnum care_setting = 10;  // VARCHAR(30)
+  double measured_sodium_mmol_l = 11;  // NUMERIC(5,1) — numeric(5,1)
+  double glucose_mmol_l = 12;  // NUMERIC(5,1) — numeric(5,1)
+  double urea_mmol_l = 13;  // NUMERIC(5,1) — numeric(5,1)
+  double measured_osmolality_mosm_kg = 14;  // NUMERIC(5,1) — numeric(5,1)
+  string clinical_notes = 15;  // TEXT
+}

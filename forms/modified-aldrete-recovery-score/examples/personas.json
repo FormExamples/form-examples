@@ -1,0 +1,327 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for Modified Aldrete Post-Anaesthesia Recovery Score. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "ready-score-10",
+      "description": "Fully recovered across all 5 domains — Aldrete 10.",
+      "state": {
+        "context": {
+          "clinicianName": "RN H. Patel",
+          "clinicianRole": "nurse",
+          "assessedAt": "2026-08-22T14:00",
+          "careSetting": "pacu"
+        },
+        "identification": {
+          "patientIdentifier": "PAC-3401"
+        },
+        "rec": {
+          "activity": "2",
+          "respiration": "2",
+          "circulation": "2",
+          "consciousness": "2",
+          "oxygenSaturation": "2"
+        },
+        "note": {
+          "clinicalNotes": "Pain 2/10, no PONV, SpO2 98% on room air."
+        }
+      },
+      "expected": {
+        "score": 10,
+        "riskBand": "ready-for-pacu-discharge",
+        "recommendedAction": "Modified Aldrete >= 9 (and no 0-point domain) — meets physiological criteria for PACU discharge to ward if pain/PONV controlled.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-ALD-ACTIVI",
+            "instrument": "modified-aldrete",
+            "points": 2,
+            "band": "",
+            "category": "recovery",
+            "description": "Activity: 2 — Able to move all 4 extremities (+2)."
+          },
+          {
+            "id": "R-ALD-RESPIR",
+            "instrument": "modified-aldrete",
+            "points": 2,
+            "band": "",
+            "category": "recovery",
+            "description": "Respiration: 2 — Able to breathe deeply and cough freely (+2)."
+          },
+          {
+            "id": "R-ALD-CIRCUL",
+            "instrument": "modified-aldrete",
+            "points": 2,
+            "band": "",
+            "category": "recovery",
+            "description": "Circulation (Blood Pressure): 2 — BP within +/- 20% of pre-anaesthetic level (+2)."
+          },
+          {
+            "id": "R-ALD-CONSCI",
+            "instrument": "modified-aldrete",
+            "points": 2,
+            "band": "",
+            "category": "recovery",
+            "description": "Consciousness: 2 — Fully awake (+2)."
+          },
+          {
+            "id": "R-ALD-OXYGEN",
+            "instrument": "modified-aldrete",
+            "points": 2,
+            "band": "",
+            "category": "recovery",
+            "description": "Oxygen Saturation (SpO₂): 2 — Able to maintain SpO₂ > 92% on room air (+2)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "urgent-review-5",
+      "description": "All five domains at 1 — Aldrete 5 (urgent anaesthetic review).",
+      "state": {
+        "context": {
+          "clinicianName": "RN H. Patel",
+          "clinicianRole": "nurse",
+          "assessedAt": "2026-08-22T14:00",
+          "careSetting": "pacu"
+        },
+        "identification": {
+          "patientIdentifier": "PAC-3401"
+        },
+        "rec": {
+          "activity": "1",
+          "respiration": "1",
+          "circulation": "1",
+          "consciousness": "1",
+          "oxygenSaturation": "1"
+        },
+        "note": {
+          "clinicalNotes": "Pain 2/10, no PONV, SpO2 98% on room air."
+        }
+      },
+      "expected": {
+        "score": 5,
+        "riskBand": "urgent-anaesthetic-review",
+        "recommendedAction": "Modified Aldrete <= 6 — NOT safe for PACU discharge; summon anaesthetist immediately and stabilize airway/breathing/circulation.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-ALD-ACTIVI",
+            "instrument": "modified-aldrete",
+            "points": 1,
+            "band": "",
+            "category": "recovery",
+            "description": "Activity: 1 — Able to move 2 extremities (+1)."
+          },
+          {
+            "id": "R-ALD-RESPIR",
+            "instrument": "modified-aldrete",
+            "points": 1,
+            "band": "",
+            "category": "recovery",
+            "description": "Respiration: 1 — Dyspnoea, shallow or limited breathing (+1)."
+          },
+          {
+            "id": "R-ALD-CIRCUL",
+            "instrument": "modified-aldrete",
+            "points": 1,
+            "band": "",
+            "category": "recovery",
+            "description": "Circulation (Blood Pressure): 1 — BP +/- 20–49% of pre-anaesthetic level (+1)."
+          },
+          {
+            "id": "R-ALD-CONSCI",
+            "instrument": "modified-aldrete",
+            "points": 1,
+            "band": "",
+            "category": "recovery",
+            "description": "Consciousness: 1 — Arousable on calling (+1)."
+          },
+          {
+            "id": "R-ALD-OXYGEN",
+            "instrument": "modified-aldrete",
+            "points": 1,
+            "band": "",
+            "category": "recovery",
+            "description": "Oxygen Saturation (SpO₂): 1 — Needs supplemental O₂ to maintain SpO₂ > 90% (+1)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "continue-monitoring-8",
+      "description": "Arousable on calling and needs O2 for SpO2 >90% — Aldrete 8.",
+      "state": {
+        "context": {
+          "clinicianName": "RN H. Patel",
+          "clinicianRole": "nurse",
+          "assessedAt": "2026-08-22T14:00",
+          "careSetting": "pacu"
+        },
+        "identification": {
+          "patientIdentifier": "PAC-3401"
+        },
+        "rec": {
+          "activity": "2",
+          "respiration": "2",
+          "circulation": "2",
+          "consciousness": "1",
+          "oxygenSaturation": "1"
+        },
+        "note": {
+          "clinicalNotes": "Pain 2/10, no PONV, SpO2 98% on room air."
+        }
+      },
+      "expected": {
+        "score": 8,
+        "riskBand": "continue-pacu-monitoring",
+        "recommendedAction": "Modified Aldrete 7–8 — retain in PACU with ongoing observation and reassess in 15 minutes.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-ALD-ACTIVI",
+            "instrument": "modified-aldrete",
+            "points": 2,
+            "band": "",
+            "category": "recovery",
+            "description": "Activity: 2 — Able to move all 4 extremities (+2)."
+          },
+          {
+            "id": "R-ALD-RESPIR",
+            "instrument": "modified-aldrete",
+            "points": 2,
+            "band": "",
+            "category": "recovery",
+            "description": "Respiration: 2 — Able to breathe deeply and cough freely (+2)."
+          },
+          {
+            "id": "R-ALD-CIRCUL",
+            "instrument": "modified-aldrete",
+            "points": 2,
+            "band": "",
+            "category": "recovery",
+            "description": "Circulation (Blood Pressure): 2 — BP within +/- 20% of pre-anaesthetic level (+2)."
+          },
+          {
+            "id": "R-ALD-CONSCI",
+            "instrument": "modified-aldrete",
+            "points": 1,
+            "band": "",
+            "category": "recovery",
+            "description": "Consciousness: 1 — Arousable on calling (+1)."
+          },
+          {
+            "id": "R-ALD-OXYGEN",
+            "instrument": "modified-aldrete",
+            "points": 1,
+            "band": "",
+            "category": "recovery",
+            "description": "Oxygen Saturation (SpO₂): 1 — Needs supplemental O₂ to maintain SpO₂ > 90% (+1)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "urgent-review-zero",
+      "description": "Apnoeic and unresponsive — Aldrete 0 with zero-domain bar flag.",
+      "state": {
+        "context": {
+          "clinicianName": "RN H. Patel",
+          "clinicianRole": "nurse",
+          "assessedAt": "2026-08-22T14:00",
+          "careSetting": "pacu"
+        },
+        "identification": {
+          "patientIdentifier": "PAC-3401"
+        },
+        "rec": {
+          "activity": "0",
+          "respiration": "0",
+          "circulation": "0",
+          "consciousness": "0",
+          "oxygenSaturation": "0"
+        },
+        "note": {
+          "clinicalNotes": "Pain 2/10, no PONV, SpO2 98% on room air."
+        }
+      },
+      "expected": {
+        "score": 0,
+        "riskBand": "urgent-anaesthetic-review",
+        "recommendedAction": "Modified Aldrete <= 6 — NOT safe for PACU discharge; summon anaesthetist immediately and stabilize airway/breathing/circulation.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-ALD-ZERO-001",
+            "category": "zero-domain-bar",
+            "priority": "high",
+            "description": "At least one Modified Aldrete physiological domain scored 0 — absolute bar to PACU discharge.",
+            "suggestedAction": "Retain in PACU and escalate immediately to anaesthetist."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "All domains blank — withheld discharge clearance.",
+      "state": {
+        "context": {
+          "clinicianName": "RN H. Patel",
+          "clinicianRole": "nurse",
+          "assessedAt": "2026-08-22T14:00",
+          "careSetting": "pacu"
+        },
+        "identification": {
+          "patientIdentifier": "PAC-3401"
+        },
+        "rec": {
+          "activity": "",
+          "respiration": "",
+          "circulation": "",
+          "consciousness": "",
+          "oxygenSaturation": ""
+        },
+        "note": {
+          "clinicalNotes": "Pain 2/10, no PONV, SpO2 98% on room air."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "Activity",
+          "Respiration",
+          "Circulation (Blood Pressure)",
+          "Consciousness",
+          "Oxygen Saturation (SpO₂)"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing scored item(s) (5): Activity, Respiration, Circulation (Blood Pressure), Consciousness, Oxygen Saturation (SpO₂).",
+            "suggestedAction": "Complete all scored items and re-evaluate."
+          }
+        ]
+      }
+    }
+  ]
+}

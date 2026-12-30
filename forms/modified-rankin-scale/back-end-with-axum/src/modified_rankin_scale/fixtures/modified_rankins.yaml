@@ -1,0 +1,13 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "e55e4136-2131-57aa-b46c-7bb2209cf5b3"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "stroke-unit"
+  mrsGrade: "1"
+  assessmentTimepoint: "90-day-follow-up"
+  clinicalNotes: "Independent."
+  patientId: "7f536aeb-e0ff-5bcf-b6de-7e934d84c66c"
+  clinicianId: null

@@ -1,0 +1,14 @@
+ALTER TABLE "qtc_calculation_grade_flags" DROP CONSTRAINT IF EXISTS "qtc_calculation_grade_flags_priority_check";
+ALTER TABLE "qtc_calculation_grade_flags" DROP CONSTRAINT IF EXISTS "qtc_calculation_grade_flags_category_check";
+ALTER TABLE "qtc_calculation_grade_rules" DROP CONSTRAINT IF EXISTS "qtc_calculation_grade_rules_band_check";
+ALTER TABLE "qtc_calculation_grade_rules" DROP CONSTRAINT IF EXISTS "qtc_calculation_grade_rules_instrument_check";
+ALTER TABLE "qtc_calculation_grades" DROP CONSTRAINT IF EXISTS "qtc_calculation_grades_risk_band_check";
+ALTER TABLE "qtc_calculations" DROP CONSTRAINT IF EXISTS "qtc_calculations_qt_prolonging_meds_check";
+ALTER TABLE "qtc_calculations" DROP CONSTRAINT IF EXISTS "qtc_calculations_sex_check";
+ALTER TABLE "qtc_calculations" DROP CONSTRAINT IF EXISTS "qtc_calculations_heart_rate_bpm_check";
+ALTER TABLE "qtc_calculations" DROP CONSTRAINT IF EXISTS "qtc_calculations_qt_ms_check";
+ALTER TABLE "qtc_calculations" DROP CONSTRAINT IF EXISTS "qtc_calculations_care_setting_check";
+ALTER TABLE "qtc_calculations" DROP CONSTRAINT IF EXISTS "qtc_calculations_status_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_registration_body_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_role_check";
+ALTER TABLE "patients" DROP CONSTRAINT IF EXISTS "patients_sex_check";

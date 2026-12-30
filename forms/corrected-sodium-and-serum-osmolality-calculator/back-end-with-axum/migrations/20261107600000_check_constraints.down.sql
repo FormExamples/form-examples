@@ -1,0 +1,14 @@
+ALTER TABLE "corrected_na_osm_grade_flags" DROP CONSTRAINT IF EXISTS "corrected_na_osm_grade_flags_priority_check";
+ALTER TABLE "corrected_na_osm_grade_flags" DROP CONSTRAINT IF EXISTS "corrected_na_osm_grade_flags_category_check";
+ALTER TABLE "corrected_na_osm_grade_rules" DROP CONSTRAINT IF EXISTS "corrected_na_osm_grade_rules_band_check";
+ALTER TABLE "corrected_na_osm_grade_rules" DROP CONSTRAINT IF EXISTS "corrected_na_osm_grade_rules_instrument_check";
+ALTER TABLE "corrected_na_osm_grades" DROP CONSTRAINT IF EXISTS "corrected_na_osm_grades_risk_band_check";
+ALTER TABLE "corrected_na_osms" DROP CONSTRAINT IF EXISTS "corrected_na_osms_measured_osmolality_mosm_kg_check";
+ALTER TABLE "corrected_na_osms" DROP CONSTRAINT IF EXISTS "corrected_na_osms_urea_mmol_l_check";
+ALTER TABLE "corrected_na_osms" DROP CONSTRAINT IF EXISTS "corrected_na_osms_glucose_mmol_l_check";
+ALTER TABLE "corrected_na_osms" DROP CONSTRAINT IF EXISTS "corrected_na_osms_measured_sodium_mmol_l_check";
+ALTER TABLE "corrected_na_osms" DROP CONSTRAINT IF EXISTS "corrected_na_osms_care_setting_check";
+ALTER TABLE "corrected_na_osms" DROP CONSTRAINT IF EXISTS "corrected_na_osms_status_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_registration_body_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_role_check";
+ALTER TABLE "patients" DROP CONSTRAINT IF EXISTS "patients_sex_check";

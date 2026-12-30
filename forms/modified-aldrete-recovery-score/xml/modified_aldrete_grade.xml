@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE modified_aldrete_grade SYSTEM "modified_aldrete_grade.dtd">
+<modified_aldrete_grade xmlns="https://formexamples.github.io/modified-aldrete-recovery-score/xml">
+<id>907a195e-74d8-50bd-9095-64de87793f9f</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<modified_aldrete_id>54f19485-270c-53bf-88af-f78d4dd99c5b</modified_aldrete_id>
+<score>5</score>
+<risk_band>ready-for-pacu-discharge</risk_band>
+<recommended_action></recommended_action>
+<graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
+</modified_aldrete_grade>

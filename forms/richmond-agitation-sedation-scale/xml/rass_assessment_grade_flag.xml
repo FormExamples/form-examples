@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE rass_assessment_grade_flag SYSTEM "rass_assessment_grade_flag.dtd">
+<rass_assessment_grade_flag xmlns="https://formexamples.github.io/richmond-agitation-sedation-scale/xml">
+<id>a88e7bc3-ca5a-5a8c-a255-6dc9563e20e0</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<rass_assessment_grade_id>2ed98479-0415-544f-b60c-8c22651266f0</rass_assessment_grade_id>
+<flag_id>84e20f1b-af0d-5385-ac53-2d2ec584ef62</flag_id>
+<category>acute-agitation-safety</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</rass_assessment_grade_flag>

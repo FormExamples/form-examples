@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "24c3621a-0ba6-523b-a9aa-55be170581f5"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "orbit-af"
+  points: 1
+  band: "low-bleeding-risk"
+  category: "criterion"
+  description: "Sample grading rule"
+  orbitBleedingGradeId: "4f0e7f14-fcd2-5643-9d8b-07f51537fc27"

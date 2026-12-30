@@ -1,0 +1,229 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for Corrected Sodium & Serum Osmolality Calculator. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "normal-profile",
+      "description": "Na 140, glucose 5.2, urea 5.0, meas osm 292 -> normal.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr M. Rossi",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T12:30",
+          "careSetting": "emergency"
+        },
+        "identification": {
+          "patientIdentifier": "ELC-3901"
+        },
+        "labs": {
+          "measuredSodiumMmolL": 140,
+          "glucoseMmolL": 5.2,
+          "ureaMmolL": 5,
+          "measuredOsmolalityMosmKg": 292
+        },
+        "note": {
+          "clinicalNotes": "Normal electrolyte and osmolality screen."
+        }
+      },
+      "expected": {
+        "score": 140,
+        "riskBand": "normal-electrolytes-and-osmolality",
+        "recommendedAction": "Corrected sodium (135–145 mmol/L), calculated osmolality (275–295 mOsm/kg), and osmolar gap (<= 10) are within normal reference ranges.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-NA-KATZ",
+            "instrument": "na-osm-calculator",
+            "points": 140,
+            "band": "",
+            "category": "corrected-sodium",
+            "description": "Katz corrected Na+ = 140 mmol/L (measured 140, glucose 5.2 mmol/L)."
+          },
+          {
+            "id": "R-OSM-GAP",
+            "instrument": "na-osm-calculator",
+            "points": 2,
+            "band": "",
+            "category": "osmolar-gap",
+            "description": "Calculated osmolality = 290.2 mOsm/kg; Osmolar gap = 1.8 mOsm/kg."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "mild-hyponatraemia",
+      "description": "Na 131, glucose 5.5, urea 4.5, meas osm 276 -> abnormal band.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr M. Rossi",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T12:30",
+          "careSetting": "emergency"
+        },
+        "identification": {
+          "patientIdentifier": "ELC-3901"
+        },
+        "labs": {
+          "measuredSodiumMmolL": 131,
+          "glucoseMmolL": 5.5,
+          "ureaMmolL": 4.5,
+          "measuredOsmolalityMosmKg": 276
+        },
+        "note": {
+          "clinicalNotes": "Normal electrolyte and osmolality screen."
+        }
+      },
+      "expected": {
+        "score": 131,
+        "riskBand": "abnormal-sodium-or-osmolality",
+        "recommendedAction": "Mild-to-moderate dysnatraemia or osmolality abnormality — evaluate volume status, glucose control, and urine osmolality/sodium.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-NA-KATZ",
+            "instrument": "na-osm-calculator",
+            "points": 131,
+            "band": "",
+            "category": "corrected-sodium",
+            "description": "Katz corrected Na+ = 131 mmol/L (measured 131, glucose 5.5 mmol/L)."
+          },
+          {
+            "id": "R-OSM-GAP",
+            "instrument": "na-osm-calculator",
+            "points": 4,
+            "band": "",
+            "category": "osmolar-gap",
+            "description": "Calculated osmolality = 272 mOsm/kg; Osmolar gap = 4 mOsm/kg."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "critical-hhs-and-osm-gap",
+      "description": "Na 145, glucose 50, urea 18, meas osm 385 -> corrected Na 157.8, calc osm 358, gap 27 (all 3 critical flags).",
+      "state": {
+        "context": {
+          "clinicianName": "Dr M. Rossi",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T12:30",
+          "careSetting": "emergency"
+        },
+        "identification": {
+          "patientIdentifier": "ELC-3901"
+        },
+        "labs": {
+          "measuredSodiumMmolL": 145,
+          "glucoseMmolL": 50,
+          "ureaMmolL": 18,
+          "measuredOsmolalityMosmKg": 385
+        },
+        "note": {
+          "clinicalNotes": "Normal electrolyte and osmolality screen."
+        }
+      },
+      "expected": {
+        "score": 157.8,
+        "riskBand": "critical-dysnatraemia-or-osmolar-gap",
+        "recommendedAction": "Critical electrolyte or osmolar abnormality — initiate urgent senior medical/toxicology/ICU management with strict correction-rate guardrails.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-NA-KATZ",
+            "instrument": "na-osm-calculator",
+            "points": 158,
+            "band": "",
+            "category": "corrected-sodium",
+            "description": "Katz corrected Na+ = 157.8 mmol/L (measured 145, glucose 50 mmol/L)."
+          },
+          {
+            "id": "R-OSM-GAP",
+            "instrument": "na-osm-calculator",
+            "points": 27,
+            "band": "",
+            "category": "osmolar-gap",
+            "description": "Calculated osmolality = 358 mOsm/kg; Osmolar gap = 27 mOsm/kg."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-OSM-GAP-001",
+            "category": "elevated-osmolar-gap",
+            "priority": "high",
+            "description": "Elevated osmolar gap (27 mOsm/kg > 10) — suspect unmeasured osmoles (toxic alcohols: methanol, ethylene glycol, isopropanol, ethanol, mannitol).",
+            "suggestedAction": "Obtain urgent toxicology/ethanol level, venous blood gas/anion gap, and consult toxicology/ICU immediately."
+          },
+          {
+            "id": "F-NA-CRIT-001",
+            "category": "severe-dysnatraemia",
+            "priority": "high",
+            "description": "Severe dysnatraemia (corrected Na+ 157.8 mmol/L) — risk of cerebral oedema or osmotic demyelination.",
+            "suggestedAction": "Limit sodium correction rate (<= 8 mmol/L per 24 hours in chronic dysnatraemia) with frequent electrolyte monitoring."
+          },
+          {
+            "id": "F-OSM-HHS-001",
+            "category": "hyperosmolar-state",
+            "priority": "high",
+            "description": "Marked hyperosmolality (358 mOsm/kg > 320) — meets Hyperosmolar Hyperglycaemic State (HHS) osmolality criterion.",
+            "suggestedAction": "Initiate HHS fluid resuscitation and senior medical/ICU management."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "All lab inputs missing — withheld normal clearance.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr M. Rossi",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T12:30",
+          "careSetting": "emergency"
+        },
+        "identification": {
+          "patientIdentifier": "ELC-3901"
+        },
+        "labs": {
+          "measuredSodiumMmolL": null,
+          "glucoseMmolL": null,
+          "ureaMmolL": null,
+          "measuredOsmolalityMosmKg": null
+        },
+        "note": {
+          "clinicalNotes": "Normal electrolyte and osmolality screen."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "Measured sodium (mmol/L)",
+          "Serum glucose (mmol/L)",
+          "Serum urea (mmol/L)",
+          "Measured serum osmolality (mOsm/kg)"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing lab input(s) (4): Measured sodium (mmol/L), Serum glucose (mmol/L), Serum urea (mmol/L), Measured serum osmolality (mOsm/kg).",
+            "suggestedAction": "Provide Na+, glucose, urea, and measured osmolality."
+          }
+        ]
+      }
+    }
+  ]
+}

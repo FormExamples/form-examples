@@ -1,0 +1,293 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for Revised Cardiac Risk Index (Lee RCRI). `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "class-i-zero",
+      "description": "RCRI 0 — low perioperative MACE risk.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr P. Hughes",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "pre-op-clinic"
+        },
+        "identification": {
+          "patientIdentifier": "PRE-3201"
+        },
+        "rcri": {
+          "highRiskSurgery": "no",
+          "ischaemicHeartDisease": "no",
+          "heartFailure": "no",
+          "cerebrovascularDisease": "no",
+          "insulinTherapy": "no",
+          "creatinineOver2": "no"
+        },
+        "note": {
+          "clinicalNotes": "Elective inguinal hernia repair."
+        }
+      },
+      "expected": {
+        "score": 0,
+        "riskBand": "class-i-low-risk",
+        "recommendedAction": "RCRI 0 (Class I, ~3.9% 30-day MACE risk) — low perioperative cardiac risk; proceed without routine preoperative cardiac testing.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "class-ii-one",
+      "description": "RCRI 1 — intraperitoneal surgery only.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr P. Hughes",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "pre-op-clinic"
+        },
+        "identification": {
+          "patientIdentifier": "PRE-3201"
+        },
+        "rcri": {
+          "highRiskSurgery": "yes",
+          "ischaemicHeartDisease": "no",
+          "heartFailure": "no",
+          "cerebrovascularDisease": "no",
+          "insulinTherapy": "no",
+          "creatinineOver2": "no"
+        },
+        "note": {
+          "clinicalNotes": "Elective inguinal hernia repair."
+        }
+      },
+      "expected": {
+        "score": 1,
+        "riskBand": "class-ii-moderate-risk",
+        "recommendedAction": "RCRI 1 (Class II, ~6.0% 30-day MACE risk) — optimize baseline medical therapy and consider perioperative biomarker surveillance if age >= 65.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-RCRI-SURG",
+            "instrument": "lee-rcri",
+            "points": 1,
+            "band": "",
+            "category": "surgical",
+            "description": "High-risk surgical procedure (+1)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "class-iii-two",
+      "description": "RCRI 2 — high-risk surgery + IHD (troponin surveillance).",
+      "state": {
+        "context": {
+          "clinicianName": "Dr P. Hughes",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "pre-op-clinic"
+        },
+        "identification": {
+          "patientIdentifier": "PRE-3201"
+        },
+        "rcri": {
+          "highRiskSurgery": "yes",
+          "ischaemicHeartDisease": "yes",
+          "heartFailure": "no",
+          "cerebrovascularDisease": "no",
+          "insulinTherapy": "no",
+          "creatinineOver2": "no"
+        },
+        "note": {
+          "clinicalNotes": "Elective inguinal hernia repair."
+        }
+      },
+      "expected": {
+        "score": 2,
+        "riskBand": "class-iii-elevated-risk",
+        "recommendedAction": "RCRI 2 (Class III, ~10.1% 30-day MACE risk) — assess functional capacity (METs), check preoperative BNP/NT-proBNP, and monitor postoperative troponins.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-RCRI-SURG",
+            "instrument": "lee-rcri",
+            "points": 1,
+            "band": "",
+            "category": "surgical",
+            "description": "High-risk surgical procedure (+1)."
+          },
+          {
+            "id": "R-RCRI-IHD",
+            "instrument": "lee-rcri",
+            "points": 1,
+            "band": "",
+            "category": "cardiac",
+            "description": "History of ischaemic heart disease (+1)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-RCRI-TROP-001",
+            "category": "troponin-surveillance",
+            "priority": "high",
+            "description": "RCRI >= 2 carries >= 10% 30-day perioperative MACE risk (Duceppe/CCS).",
+            "suggestedAction": "Order preoperative BNP/NT-proBNP and daily postoperative high-sensitivity troponin for 48–72 hours."
+          }
+        ]
+      }
+    },
+    {
+      "name": "class-iv-all-six",
+      "description": "RCRI 6 — all predictors present.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr P. Hughes",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "pre-op-clinic"
+        },
+        "identification": {
+          "patientIdentifier": "PRE-3201"
+        },
+        "rcri": {
+          "highRiskSurgery": "yes",
+          "ischaemicHeartDisease": "yes",
+          "heartFailure": "yes",
+          "cerebrovascularDisease": "yes",
+          "insulinTherapy": "yes",
+          "creatinineOver2": "yes"
+        },
+        "note": {
+          "clinicalNotes": "Elective inguinal hernia repair."
+        }
+      },
+      "expected": {
+        "score": 6,
+        "riskBand": "class-iv-high-risk",
+        "recommendedAction": "RCRI >= 3 (Class IV, ~15% 30-day MACE risk) — multidisciplinary cardiology/anaesthetic optimization, preoperative BNP/NT-proBNP, and serial postoperative troponin surveillance.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-RCRI-SURG",
+            "instrument": "lee-rcri",
+            "points": 1,
+            "band": "",
+            "category": "surgical",
+            "description": "High-risk surgical procedure (+1)."
+          },
+          {
+            "id": "R-RCRI-IHD",
+            "instrument": "lee-rcri",
+            "points": 1,
+            "band": "",
+            "category": "cardiac",
+            "description": "History of ischaemic heart disease (+1)."
+          },
+          {
+            "id": "R-RCRI-CHF",
+            "instrument": "lee-rcri",
+            "points": 1,
+            "band": "",
+            "category": "cardiac",
+            "description": "History of congestive heart failure (+1)."
+          },
+          {
+            "id": "R-RCRI-CVD",
+            "instrument": "lee-rcri",
+            "points": 1,
+            "band": "",
+            "category": "neurologic",
+            "description": "History of stroke or TIA (+1)."
+          },
+          {
+            "id": "R-RCRI-INS",
+            "instrument": "lee-rcri",
+            "points": 1,
+            "band": "",
+            "category": "metabolic",
+            "description": "Insulin-dependent diabetes mellitus (+1)."
+          },
+          {
+            "id": "R-RCRI-CR",
+            "instrument": "lee-rcri",
+            "points": 1,
+            "band": "",
+            "category": "renal",
+            "description": "Preoperative serum creatinine > 2.0 mg/dL / 177 µmol/L (+1)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-RCRI-TROP-001",
+            "category": "troponin-surveillance",
+            "priority": "high",
+            "description": "RCRI >= 2 carries >= 10% 30-day perioperative MACE risk (Duceppe/CCS).",
+            "suggestedAction": "Order preoperative BNP/NT-proBNP and daily postoperative high-sensitivity troponin for 48–72 hours."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "All RCRI fields blank — withheld low-risk clearance.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr P. Hughes",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "pre-op-clinic"
+        },
+        "identification": {
+          "patientIdentifier": "PRE-3201"
+        },
+        "rcri": {
+          "highRiskSurgery": "",
+          "ischaemicHeartDisease": "",
+          "heartFailure": "",
+          "cerebrovascularDisease": "",
+          "insulinTherapy": "",
+          "creatinineOver2": ""
+        },
+        "note": {
+          "clinicalNotes": "Elective inguinal hernia repair."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "High-risk surgery (intraperitoneal, intrathoracic, or suprainguinal vascular)",
+          "History of ischaemic heart disease (MI, positive stress test, angina, nitrates, or Q waves)",
+          "History of congestive heart failure",
+          "History of cerebrovascular disease (stroke or TIA)",
+          "Preoperative insulin treatment for diabetes mellitus",
+          "Preoperative serum creatinine > 2.0 mg/dL (> 177 µmol/L)"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing scored item(s) (6): High-risk surgery (intraperitoneal, intrathoracic, or suprainguinal vascular), History of ischaemic heart disease (MI, positive stress test, angina, nitrates, or Q waves), History of congestive heart failure, History of cerebrovascular disease (stroke or TIA), Preoperative insulin treatment for diabetes mellitus, Preoperative serum creatinine > 2.0 mg/dL (> 177 µmol/L).",
+            "suggestedAction": "Complete all scored items and re-evaluate."
+          }
+        ]
+      }
+    }
+  ]
+}

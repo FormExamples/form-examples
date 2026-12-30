@@ -1,0 +1,12 @@
+ALTER TABLE "modified_rankin_grade_flags" DROP CONSTRAINT IF EXISTS "modified_rankin_grade_flags_priority_check";
+ALTER TABLE "modified_rankin_grade_flags" DROP CONSTRAINT IF EXISTS "modified_rankin_grade_flags_category_check";
+ALTER TABLE "modified_rankin_grade_rules" DROP CONSTRAINT IF EXISTS "modified_rankin_grade_rules_band_check";
+ALTER TABLE "modified_rankin_grade_rules" DROP CONSTRAINT IF EXISTS "modified_rankin_grade_rules_instrument_check";
+ALTER TABLE "modified_rankin_grades" DROP CONSTRAINT IF EXISTS "modified_rankin_grades_risk_band_check";
+ALTER TABLE "modified_rankins" DROP CONSTRAINT IF EXISTS "modified_rankins_assessment_timepoint_check";
+ALTER TABLE "modified_rankins" DROP CONSTRAINT IF EXISTS "modified_rankins_mrs_grade_check";
+ALTER TABLE "modified_rankins" DROP CONSTRAINT IF EXISTS "modified_rankins_care_setting_check";
+ALTER TABLE "modified_rankins" DROP CONSTRAINT IF EXISTS "modified_rankins_status_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_registration_body_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_role_check";
+ALTER TABLE "patients" DROP CONSTRAINT IF EXISTS "patients_sex_check";

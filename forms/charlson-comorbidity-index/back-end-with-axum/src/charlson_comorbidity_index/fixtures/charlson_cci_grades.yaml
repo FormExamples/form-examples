@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "4c4950d9-7531-5d5e-804b-c76e06c399d4"
+  deletedAt: null
+  score: 0
+  riskBand: "no-comorbidity"
+  recommendedAction: "Routine management."
+  gradedAt: "2026-01-01T00:00:00Z"
+  charlsonCciId: "42fb6b51-628f-55a2-b1e0-ac4f7eca9da7"
+  provisional: false
+  missingItems: []

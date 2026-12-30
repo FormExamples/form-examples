@@ -1,0 +1,52 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: qtc_calculation
+
+syntax = "proto3";
+
+package form_examples.qtc_interval_calculator;
+
+enum QtcCalculationStatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum QtcCalculationCareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_CARDIOLOGY = 1;  // cardiology
+  CARESETTING_PSYCHIATRY = 2;  // psychiatry
+  CARESETTING_EMERGENCY = 3;  // emergency
+  CARESETTING_ONCOLOGY = 4;  // oncology
+}
+
+enum QtcCalculationSexEnum {
+  SEX_UNSPECIFIED = 0;
+  SEX_MALE = 1;  // male
+  SEX_FEMALE = 2;  // female
+}
+
+enum QtcCalculationQtProlongingMedsEnum {
+  QTPROLONGINGMEDS_UNSPECIFIED = 0;
+  QTPROLONGINGMEDS_YES = 1;  // yes
+  QTPROLONGINGMEDS_NO = 2;  // no
+}
+
+message QtcCalculation {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  QtcCalculationStatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  QtcCalculationCareSettingEnum care_setting = 10;  // VARCHAR(30)
+  int32 qt_ms = 11;  // INTEGER
+  int32 heart_rate_bpm = 12;  // INTEGER
+  QtcCalculationSexEnum sex = 13;  // VARCHAR(10)
+  QtcCalculationQtProlongingMedsEnum qt_prolonging_meds = 14;  // VARCHAR(5)
+  string clinical_notes = 15;  // TEXT
+}

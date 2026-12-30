@@ -1,0 +1,1 @@
+DROP TABLE IF EXISTS "charlson_cci_grades";

@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "6247ca99-b796-5b03-b304-d3e0487e649a"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "rass"
+  points: 1
+  band: "target-alert-or-light-sedation"
+  category: "criterion"
+  description: "Sample grading rule"
+  rassAssessmentGradeId: "66a4df74-817f-5f1a-ad11-fe7f70905f1c"

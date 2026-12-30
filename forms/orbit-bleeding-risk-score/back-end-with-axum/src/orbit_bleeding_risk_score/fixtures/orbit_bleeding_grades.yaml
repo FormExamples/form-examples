@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "4f0e7f14-fcd2-5643-9d8b-07f51537fc27"
+  deletedAt: null
+  score: 0
+  riskBand: "low-bleeding-risk"
+  recommendedAction: "Favourable bleeding profile."
+  gradedAt: "2026-01-01T00:00:00Z"
+  orbitBleedingId: "0be95d44-d827-538f-8164-b8848690f5c2"
+  provisional: false
+  missingItems: []

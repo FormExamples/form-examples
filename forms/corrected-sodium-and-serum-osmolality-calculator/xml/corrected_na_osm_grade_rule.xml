@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE corrected_na_osm_grade_rule SYSTEM "corrected_na_osm_grade_rule.dtd">
+<corrected_na_osm_grade_rule xmlns="https://formexamples.github.io/corrected-sodium-and-serum-osmolality-calculator/xml">
+<id>dfdd569e-0213-57d2-99ce-448e9d7f8b09</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<corrected_na_osm_grade_id>a58b7622-2caf-508e-879e-ceef6a80e68f</corrected_na_osm_grade_id>
+<rule_id>3c717d80-850b-5f76-8447-7069c98c774f</rule_id>
+<instrument>na-osm-calculator</instrument>
+<points>1</points>
+<band>normal-electrolytes-and-osmolality</band>
+<category>General</category>
+<description>Example text.</description>
+</corrected_na_osm_grade_rule>

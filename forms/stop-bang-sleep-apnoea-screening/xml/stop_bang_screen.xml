@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE stop_bang_screen SYSTEM "stop_bang_screen.dtd">
+<stop_bang_screen xmlns="https://formexamples.github.io/stop-bang-sleep-apnoea-screening/xml">
+<id>4b812efe-b57b-5f6e-8143-b323cc392303</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>b0990a46-2816-5f69-8a1a-9412e0c26b68</patient_id>
+<clinician_id>3e20234d-2d33-5004-88a9-9c5d6cb5d41e</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>pre-op-clinic</care_setting>
+<snoring>yes</snoring>
+<tired>yes</tired>
+<observed_apnoea>yes</observed_apnoea>
+<blood_pressure>yes</blood_pressure>
+<bmi_over_35>yes</bmi_over_35>
+<age_over_50>yes</age_over_50>
+<neck_over_40>yes</neck_over_40>
+<male_gender>yes</male_gender>
+<clinical_notes>Example text.</clinical_notes>
+</stop_bang_screen>

@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "bf5d5b37-5c09-570c-b9f1-da6a6cccd50e"
+  deletedAt: null
+  score: 0
+  riskBand: "low-risk-osa"
+  recommendedAction: "Routine care."
+  gradedAt: "2026-01-01T00:00:00Z"
+  stopBangScreenId: "fe1b3d7a-b23f-540c-8128-6c96e276e567"
+  provisional: false
+  missingItems: []

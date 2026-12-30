@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "20fc1a11-ceea-5497-9ff8-3ce553089820",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/72a6fcbb-1c5a-5b0e-8e18-838cf26df7fc"
+  },
+  "encounter": {
+    "reference": "Encounter/4a1f8d49-2bfc-5276-acbe-58b2107f8a14"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "Modified Rankin Scale grading result",
+  "summary": "Score: 5; Risk Band: functional-independence; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

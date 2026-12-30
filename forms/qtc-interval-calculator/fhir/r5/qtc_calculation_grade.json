@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "ac79bf39-c564-53d4-99e4-bfa697d043ff",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/8f84545c-3e57-5054-94a1-14043cfa7967"
+  },
+  "encounter": {
+    "reference": "Encounter/1ad17e18-8e10-5db2-a815-5a6ed00314c7"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "Qtc Interval Calculator grading result",
+  "summary": "Score: 5; Risk Band: normal-qtc; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

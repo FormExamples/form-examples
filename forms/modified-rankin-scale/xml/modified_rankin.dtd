@@ -1,0 +1,15 @@
+<!ELEMENT modified_rankin (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,mrs_grade,assessment_timepoint,clinical_notes)>
+<!ATTLIST modified_rankin xmlns CDATA #FIXED "https://formexamples.github.io/modified-rankin-scale/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT patient_id (#PCDATA)>
+<!ELEMENT clinician_id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT patient_identifier (#PCDATA)>
+<!ELEMENT assessed_at (#PCDATA)>
+<!ELEMENT care_setting (#PCDATA)>
+<!ELEMENT mrs_grade (#PCDATA)>
+<!ELEMENT assessment_timepoint (#PCDATA)>
+<!ELEMENT clinical_notes (#PCDATA)>

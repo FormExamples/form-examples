@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "69985cc7-f7c1-5cd4-a71f-094d5298613c"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "modifiable-bleeding-risk"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  orbitBleedingGradeId: "4f0e7f14-fcd2-5643-9d8b-07f51537fc27"

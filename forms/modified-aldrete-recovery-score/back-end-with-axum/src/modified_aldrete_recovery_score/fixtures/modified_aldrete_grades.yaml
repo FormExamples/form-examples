@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "5daec73e-498c-5255-8dff-a3cbc0e81a22"
+  deletedAt: null
+  score: 10
+  riskBand: "ready-for-pacu-discharge"
+  recommendedAction: "Ready for ward discharge."
+  gradedAt: "2026-01-01T00:00:00Z"
+  modifiedAldreteId: "b5c15da0-d319-51b4-b7e4-a5a9a57fc1a2"
+  provisional: false
+  missingItems: []

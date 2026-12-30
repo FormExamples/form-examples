@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "8cb85ee7-475c-54fc-a4e0-5424cb20a3bc",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/c14885e4-84d4-53f4-9acb-09cdeb9ef528"
+  },
+  "encounter": {
+    "reference": "Encounter/5f79e5aa-05f5-5220-86a8-b07147b1f090"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "Revised Cardiac Risk Index grading result",
+  "summary": "Score: 5; Risk Band: class-i-low-risk; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

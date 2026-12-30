@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "b52c58a1-5bd6-5ad2-b7e2-a0f6a58eff97"
+  deletedAt: null
+  score: 140.0
+  riskBand: "normal-electrolytes-and-osmolality"
+  recommendedAction: "Normal ranges."
+  gradedAt: "2026-01-01T00:00:00Z"
+  correctedNaOsmId: "2deecfaf-ebfe-5047-aa98-0e17a46cf6f0"
+  provisional: false
+  missingItems: []

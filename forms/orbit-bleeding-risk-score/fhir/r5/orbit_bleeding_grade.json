@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "d3609564-5052-51fe-90a9-4fb0475c179c",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/60c07fae-68dc-56d0-92ef-cdb0e56dae14"
+  },
+  "encounter": {
+    "reference": "Encounter/b38fb027-b00c-5912-a5c1-6e0f7f89a9c8"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "Orbit Bleeding Risk Score grading result",
+  "summary": "Score: 5; Risk Band: low-bleeding-risk; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

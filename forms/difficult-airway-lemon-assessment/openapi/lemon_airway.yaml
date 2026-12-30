@@ -1,0 +1,579 @@
+# Generated from sql/. Do not edit by hand.
+# SOURCE: lemon_airway
+openapi: 3.1.0
+info:
+  title: Difficult Airway Lemon Assessment — LemonAirway
+  version: 1.0.0
+  description: LEMON and Mallampati difficult airway assessment record.
+x-namespace:
+  form: difficult-airway-lemon-assessment
+  apiPrefix: /api/difficult-airway-lemon-assessment/
+  sqlSchema: difficult_airway_lemon_assessment
+  xmlNamespace: https://formexamples.github.io/difficult-airway-lemon-assessment/xml
+tags:
+  - name: difficult-airway-lemon-assessment
+    description: Difficult Airway Lemon Assessment form
+paths:
+  /api/difficult-airway-lemon-assessment/lemon_airways:
+    get:
+      summary: List LemonAirway records
+      tags: [difficult-airway-lemon-assessment]
+      operationId: listLemonAirway
+      parameters:
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 1000
+            default: 100
+          required: false
+          description: Rows on a page. A larger limit is refused, not clamped
+        - name: cursor
+          in: query
+          schema:
+            type: string
+          required: false
+          description: The next page, as the previous page's Link header gave it. Opaque and signed for this list and these filters
+      responses:
+        "200":
+          description: A page of LemonAirway records, with no total
+          headers:
+            link:
+              description: The next page, as <...>; rel="next", while more rows follow. Absent on the last page
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/LemonAirway"
+        "422":
+          description: The limit or the cursor is not valid
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    post:
+      summary: Create a new LemonAirway
+      tags: [difficult-airway-lemon-assessment]
+      operationId: createLemonAirway
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LemonAirwayCreate"
+      responses:
+        "200":
+          description: The newly created LemonAirway
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LemonAirway"
+        "400":
+          description: The request was refused
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "409":
+          description: It duplicates a row, or refers to a missing one
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "422":
+          description: The body does not match the schema, or a value is outside what its field allows
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+  /api/difficult-airway-lemon-assessment/lemon_airways/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    get:
+      summary: Fetch one LemonAirway by id
+      tags: [difficult-airway-lemon-assessment]
+      operationId: getLemonAirway
+      responses:
+        "200":
+          description: The requested LemonAirway
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LemonAirway"
+        "404":
+          description: LemonAirway not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    patch:
+      summary: Update an existing LemonAirway
+      tags: [difficult-airway-lemon-assessment]
+      operationId: updateLemonAirway
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LemonAirwayPatch"
+      responses:
+        "200":
+          description: The updated LemonAirway
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LemonAirway"
+        "404":
+          description: LemonAirway not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "409":
+          description: It duplicates a row, or refers to a missing one
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "422":
+          description: The body does not match the schema, or a value is outside what its field allows
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    put:
+      summary: Replace an existing LemonAirway
+      tags: [difficult-airway-lemon-assessment]
+      operationId: replaceLemonAirway
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LemonAirwayCreate"
+      responses:
+        "200":
+          description: The updated LemonAirway
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LemonAirway"
+        "404":
+          description: LemonAirway not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "409":
+          description: It duplicates a row, or refers to a missing one
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "422":
+          description: The body does not match the schema, or a value is outside what its field allows
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    delete:
+      summary: Delete a LemonAirway
+      tags: [difficult-airway-lemon-assessment]
+      operationId: deleteLemonAirway
+      responses:
+        "200":
+          description: LemonAirway deleted
+        "404":
+          description: LemonAirway not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+components:
+  schemas:
+    Problem:
+      type: object
+      description: RFC 9457 problem details
+      properties:
+        type:
+          type: string
+          description: A URI identifying the problem type
+        title:
+          type: string
+          description: A short summary of the problem type
+        status:
+          type: integer
+          description: The HTTP status code
+        detail:
+          type: string
+          description: An explanation of this occurrence
+        instance:
+          type: string
+          description: A URI identifying this occurrence
+        code:
+          type: string
+          description: A short machine-readable reason
+        errors:
+          type: object
+          description: Per-field detail, when validation failed
+      required:
+        - type
+        - title
+        - status
+    LemonAirway:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Primary key UUID, auto-generated.
+        created_at:
+          type: string
+          format: date-time
+          description: Timestamp when the record was created.
+        updated_at:
+          type: string
+          format: date-time
+          description: Timestamp when the record was updated most-recently.
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient (restricts delete).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the assessing clinician (restricts delete).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - amended
+            - signed
+            - ""
+          description: "Workflow status: draft, submitted, amended, or signed."
+        patient_identifier:
+          type: string
+          maxLength: 64
+          description: Local patient identifier.
+        assessed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time of assessment.
+        care_setting:
+          type: string
+          enum:
+            - emergency
+            - anaesthetics
+            - icu
+            - pre-hospital
+            - ""
+          description: Care setting where assessment occurred.
+        look_externally:
+          type: string
+          enum:
+            - none
+            - one-feature
+            - multiple-or-trauma
+            - ""
+          description: External airway anatomy.
+        evaluate_332:
+          type: string
+          enum:
+            - all-normal
+            - one-abnormal
+            - two-abnormal
+            - all-three-abnormal
+            - ""
+          description: 3-3-2 rule evaluation.
+        mallampati_class:
+          type: string
+          enum:
+            - class-1
+            - class-2
+            - class-3
+            - class-4
+            - ""
+          description: Modified Mallampati class.
+        obstruction_obesity:
+          type: string
+          enum:
+            - none
+            - obesity-only
+            - airway-obstruction
+            - ""
+          description: Airway obstruction or severe obesity.
+        neck_mobility:
+          type: string
+          enum:
+            - normal
+            - restricted
+            - ""
+          description: Cervical spine / neck mobility.
+        clinical_notes:
+          type: string
+          description: Airway plan notes.
+      required:
+        - created_at
+        - updated_at
+        - patient_id
+        - status
+        - patient_identifier
+        - care_setting
+        - look_externally
+        - evaluate_332
+        - mallampati_class
+        - obstruction_obesity
+        - neck_mobility
+        - clinical_notes
+      description: LEMON and Mallampati difficult airway assessment record.
+    LemonAirwayCreate:
+      type: object
+      description: Writable fields to create or replace a LemonAirway (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient (restricts delete).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the assessing clinician (restricts delete).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - amended
+            - signed
+            - ""
+          description: "Workflow status: draft, submitted, amended, or signed."
+        patient_identifier:
+          type: string
+          maxLength: 64
+          description: Local patient identifier.
+        assessed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time of assessment.
+        care_setting:
+          type: string
+          enum:
+            - emergency
+            - anaesthetics
+            - icu
+            - pre-hospital
+            - ""
+          description: Care setting where assessment occurred.
+        look_externally:
+          type: string
+          enum:
+            - none
+            - one-feature
+            - multiple-or-trauma
+            - ""
+          description: External airway anatomy.
+        evaluate_332:
+          type: string
+          enum:
+            - all-normal
+            - one-abnormal
+            - two-abnormal
+            - all-three-abnormal
+            - ""
+          description: 3-3-2 rule evaluation.
+        mallampati_class:
+          type: string
+          enum:
+            - class-1
+            - class-2
+            - class-3
+            - class-4
+            - ""
+          description: Modified Mallampati class.
+        obstruction_obesity:
+          type: string
+          enum:
+            - none
+            - obesity-only
+            - airway-obstruction
+            - ""
+          description: Airway obstruction or severe obesity.
+        neck_mobility:
+          type: string
+          enum:
+            - normal
+            - restricted
+            - ""
+          description: Cervical spine / neck mobility.
+        clinical_notes:
+          type: string
+          description: Airway plan notes.
+      required:
+        - patient_id
+        - status
+        - patient_identifier
+        - care_setting
+        - look_externally
+        - evaluate_332
+        - mallampati_class
+        - obstruction_obesity
+        - neck_mobility
+        - clinical_notes
+    LemonAirwayPatch:
+      type: object
+      description: Partial merge-patch fields for a LemonAirway (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient (restricts delete).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the assessing clinician (restricts delete).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - amended
+            - signed
+            - ""
+          description: "Workflow status: draft, submitted, amended, or signed."
+        patient_identifier:
+          type: string
+          maxLength: 64
+          description: Local patient identifier.
+        assessed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time of assessment.
+        care_setting:
+          type: string
+          enum:
+            - emergency
+            - anaesthetics
+            - icu
+            - pre-hospital
+            - ""
+          description: Care setting where assessment occurred.
+        look_externally:
+          type: string
+          enum:
+            - none
+            - one-feature
+            - multiple-or-trauma
+            - ""
+          description: External airway anatomy.
+        evaluate_332:
+          type: string
+          enum:
+            - all-normal
+            - one-abnormal
+            - two-abnormal
+            - all-three-abnormal
+            - ""
+          description: 3-3-2 rule evaluation.
+        mallampati_class:
+          type: string
+          enum:
+            - class-1
+            - class-2
+            - class-3
+            - class-4
+            - ""
+          description: Modified Mallampati class.
+        obstruction_obesity:
+          type: string
+          enum:
+            - none
+            - obesity-only
+            - airway-obstruction
+            - ""
+          description: Airway obstruction or severe obesity.
+        neck_mobility:
+          type: string
+          enum:
+            - normal
+            - restricted
+            - ""
+          description: Cervical spine / neck mobility.
+        clinical_notes:
+          type: string
+          description: Airway plan notes.

@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "c7af8691-c4a6-53fc-bc05-f9865ac031f7"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "torsades-risk"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  qtcCalculationGradeId: "77b3b4ae-cce6-537a-8829-ff41c1e6366a"

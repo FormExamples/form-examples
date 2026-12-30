@@ -1,0 +1,16 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "febfc51a-80c2-5be6-b3f9-f95d7af119bd"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "emergency"
+  lookExternally: "none"
+  evaluate332: "all-normal"
+  mallampatiClass: "class-1"
+  obstructionObesity: "none"
+  neckMobility: "normal"
+  clinicalNotes: "Standard Plan A/B/C/D."
+  patientId: "733f65fb-c016-56f1-b4aa-25e63cb27505"
+  clinicianId: null

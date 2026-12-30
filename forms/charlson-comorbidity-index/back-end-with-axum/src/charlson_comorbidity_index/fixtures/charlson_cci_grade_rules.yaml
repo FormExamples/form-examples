@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "66c31a64-25a2-52bf-8098-45ec27b6f8cb"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "charlson-cci"
+  points: 1
+  band: "no-comorbidity"
+  category: "criterion"
+  description: "Sample grading rule"
+  charlsonCciGradeId: "4c4950d9-7531-5d5e-804b-c76e06c399d4"

@@ -1,0 +1,37 @@
+{
+  "resourceType": "DetectedIssue",
+  "id": "fdb17309-04e9-5b54-8177-6df2588eda5e",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "urn:form-examples:difficult-airway-lemon-assessment",
+          "code": "grading-additional-flag",
+          "display": "airway-obstruction-alert"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "urn:form-examples:difficult-airway-lemon-assessment:flags",
+        "code": "FLAG-001",
+        "display": "Safety flag"
+      }
+    ]
+  },
+  "severity": "low",
+  "subject": {
+    "reference": "Patient/6291a73d-52b0-5458-9239-3bf221dc1829"
+  },
+  "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+  "detail": "Clinical flag detected."
+}

@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "1992272b-23ef-5807-ab47-d974f4a7a0f7"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "modified-aldrete"
+  points: 1
+  band: "ready-for-pacu-discharge"
+  category: "criterion"
+  description: "Sample grading rule"
+  modifiedAldreteGradeId: "5daec73e-498c-5255-8dff-a3cbc0e81a22"

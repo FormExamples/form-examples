@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE lee_rcri_score_grade_rule SYSTEM "lee_rcri_score_grade_rule.dtd">
+<lee_rcri_score_grade_rule xmlns="https://formexamples.github.io/revised-cardiac-risk-index/xml">
+<id>4b847d54-f8a6-5864-a1ae-1825fa7ce290</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<lee_rcri_score_grade_id>8cb85ee7-475c-54fc-a4e0-5424cb20a3bc</lee_rcri_score_grade_id>
+<rule_id>5faeffa4-55f4-5ac1-93a9-86f53681e8ce</rule_id>
+<instrument>lee-rcri</instrument>
+<points>1</points>
+<band>class-i-low-risk</band>
+<category>General</category>
+<description>Example text.</description>
+</lee_rcri_score_grade_rule>

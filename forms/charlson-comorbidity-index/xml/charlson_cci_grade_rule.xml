@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE charlson_cci_grade_rule SYSTEM "charlson_cci_grade_rule.dtd">
+<charlson_cci_grade_rule xmlns="https://formexamples.github.io/charlson-comorbidity-index/xml">
+<id>64b5b809-6cc8-557a-aef7-74cc32e66264</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<charlson_cci_grade_id>3e760790-7e60-546a-8c7e-f17b8f0d224b</charlson_cci_grade_id>
+<rule_id>10791616-d593-5142-85ca-31f187c8516e</rule_id>
+<instrument>charlson-cci</instrument>
+<points>1</points>
+<band>no-comorbidity</band>
+<category>General</category>
+<description>Example text.</description>
+</charlson_cci_grade_rule>

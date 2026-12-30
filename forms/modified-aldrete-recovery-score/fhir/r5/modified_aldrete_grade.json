@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "907a195e-74d8-50bd-9095-64de87793f9f",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/f1b4e032-e124-548b-9b4b-f0f284db8d95"
+  },
+  "encounter": {
+    "reference": "Encounter/54f19485-270c-53bf-88af-f78d4dd99c5b"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "Modified Aldrete Recovery Score grading result",
+  "summary": "Score: 5; Risk Band: ready-for-pacu-discharge; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

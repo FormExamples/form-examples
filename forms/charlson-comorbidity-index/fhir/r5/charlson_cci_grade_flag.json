@@ -1,0 +1,37 @@
+{
+  "resourceType": "DetectedIssue",
+  "id": "9014bc90-bcd0-5a06-b2c3-be3759e25a94",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "urn:form-examples:charlson-comorbidity-index",
+          "code": "grading-additional-flag",
+          "display": "high-mortality-burden"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "urn:form-examples:charlson-comorbidity-index:flags",
+        "code": "FLAG-001",
+        "display": "Safety flag"
+      }
+    ]
+  },
+  "severity": "low",
+  "subject": {
+    "reference": "Patient/fa4702fe-6252-570c-ac03-7f53578654ce"
+  },
+  "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+  "detail": "Clinical flag detected."
+}

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE stop_bang_screen_grade_flag SYSTEM "stop_bang_screen_grade_flag.dtd">
+<stop_bang_screen_grade_flag xmlns="https://formexamples.github.io/stop-bang-sleep-apnoea-screening/xml">
+<id>1880d95c-4c93-55aa-8c80-b005fecf5d6c</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<stop_bang_screen_grade_id>b22a1d43-eec4-5a20-8841-88099978700b</stop_bang_screen_grade_id>
+<flag_id>f8f544f6-48bf-585b-b933-6cbaa67dc248</flag_id>
+<category>perioperative-osa-precaution</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</stop_bang_screen_grade_flag>

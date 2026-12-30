@@ -1,0 +1,213 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for QTc Interval Calculator (Fridericia & Bazett). `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "normal-male",
+      "description": "QT 390 ms, HR 70 bpm, male -> Fridericia QTc 411 ms (normal).",
+      "state": {
+        "context": {
+          "clinicianName": "Dr S. Kapoor",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T12:00",
+          "careSetting": "cardiology"
+        },
+        "identification": {
+          "patientIdentifier": "ECG-3801"
+        },
+        "ecg": {
+          "qtMs": 390,
+          "heartRateBpm": 70,
+          "sex": "male",
+          "qtProlongingMeds": "no"
+        },
+        "note": {
+          "clinicalNotes": "Baseline ECG before starting macrolide."
+        }
+      },
+      "expected": {
+        "score": 411,
+        "riskBand": "normal-qtc",
+        "recommendedAction": "Normal QTc (< 450 ms for male) — low baseline risk of drug-induced torsades de pointes.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-QTC-FRID",
+            "instrument": "qtc-calculator",
+            "points": 411,
+            "band": "",
+            "category": "qtc-fridericia",
+            "description": "Fridericia QTc = 411 ms (Bazett QTc = 421 ms; RR = 0.86 s)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "prolonged-female-on-meds",
+      "description": "QT 440 ms, HR 76 bpm, female on antipsychotic -> QTc 476 ms (prolonged + drug flag).",
+      "state": {
+        "context": {
+          "clinicianName": "Dr S. Kapoor",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T12:00",
+          "careSetting": "cardiology"
+        },
+        "identification": {
+          "patientIdentifier": "ECG-3801"
+        },
+        "ecg": {
+          "qtMs": 440,
+          "heartRateBpm": 76,
+          "sex": "female",
+          "qtProlongingMeds": "yes"
+        },
+        "note": {
+          "clinicalNotes": "Baseline ECG before starting macrolide."
+        }
+      },
+      "expected": {
+        "score": 476,
+        "riskBand": "prolonged-qtc",
+        "recommendedAction": "Prolonged QTc (>= 460 ms for female) — review QT-prolonging medications, check K+/Mg2+/Ca2+, and repeat ECG.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-QTC-FRID",
+            "instrument": "qtc-calculator",
+            "points": 476,
+            "band": "",
+            "category": "qtc-fridericia",
+            "description": "Fridericia QTc = 476 ms (Bazett QTc = 495 ms; RR = 0.79 s)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-QTC-DRUG-001",
+            "category": "qt-prolonging-medication",
+            "priority": "high",
+            "description": "Prolonged QTc while exposed to QT-prolonging medication(s).",
+            "suggestedAction": "Perform urgent pharmacist/prescriber medication review and obtain repeat ECG."
+          }
+        ]
+      }
+    },
+    {
+      "name": "critical-tachycardia-tdp",
+      "description": "QT 420 ms, HR 116 bpm, male on amiodarone -> QTc 524 ms (critical TdP + drug + HR divergence).",
+      "state": {
+        "context": {
+          "clinicianName": "Dr S. Kapoor",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T12:00",
+          "careSetting": "cardiology"
+        },
+        "identification": {
+          "patientIdentifier": "ECG-3801"
+        },
+        "ecg": {
+          "qtMs": 420,
+          "heartRateBpm": 116,
+          "sex": "male",
+          "qtProlongingMeds": "yes"
+        },
+        "note": {
+          "clinicalNotes": "Baseline ECG before starting macrolide."
+        }
+      },
+      "expected": {
+        "score": 523,
+        "riskBand": "critical-tdp-risk",
+        "recommendedAction": "Critical QTc prolongation (>= 500 ms) — high torsades de pointes risk; telemetry, electrolyte repletion, and halt QT-prolonging agents.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-QTC-FRID",
+            "instrument": "qtc-calculator",
+            "points": 523,
+            "band": "",
+            "category": "qtc-fridericia",
+            "description": "Fridericia QTc = 523 ms (Bazett QTc = 584 ms; RR = 0.52 s)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-QTC-TDP-001",
+            "category": "torsades-risk",
+            "priority": "high",
+            "description": "QTc 523 ms (>= 500 ms) — critical risk of torsades de pointes.",
+            "suggestedAction": "Place on continuous telemetry, stop offending QT-prolonging drugs, and aggressively replete K+ (>4.0 mmol/L) and Mg2+ (>0.85 mmol/L)."
+          },
+          {
+            "id": "F-QTC-DRUG-001",
+            "category": "qt-prolonging-medication",
+            "priority": "high",
+            "description": "Prolonged QTc while exposed to QT-prolonging medication(s).",
+            "suggestedAction": "Perform urgent pharmacist/prescriber medication review and obtain repeat ECG."
+          },
+          {
+            "id": "F-QTC-HR-001",
+            "category": "rate-correction-note",
+            "priority": "low",
+            "description": "Heart rate 116 bpm is outside 50–100 bpm — Fridericia QTc (523 ms) is preferred over Bazett (584 ms).",
+            "suggestedAction": "Use Fridericia QTc for clinical decisions at bradycardic or tachycardic heart rates."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "Missing ECG inputs — withheld QTc clearance.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr S. Kapoor",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T12:00",
+          "careSetting": "cardiology"
+        },
+        "identification": {
+          "patientIdentifier": "ECG-3801"
+        },
+        "ecg": {
+          "qtMs": null,
+          "heartRateBpm": null,
+          "sex": "",
+          "qtProlongingMeds": ""
+        },
+        "note": {
+          "clinicalNotes": "Baseline ECG before starting macrolide."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "Measured QT interval (ms)",
+          "Heart rate (bpm)",
+          "Patient sex (for QTc threshold)",
+          "QT-prolonging medication exposure"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing QTc input(s) (4): Measured QT interval (ms), Heart rate (bpm), Patient sex (for QTc threshold), QT-prolonging medication exposure.",
+            "suggestedAction": "Provide QT interval, heart rate, sex, and QT-drug status."
+          }
+        ]
+      }
+    }
+  ]
+}

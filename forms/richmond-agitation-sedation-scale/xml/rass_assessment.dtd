@@ -1,0 +1,15 @@
+<!ELEMENT rass_assessment (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,rass_level,target_status,clinical_notes)>
+<!ATTLIST rass_assessment xmlns CDATA #FIXED "https://formexamples.github.io/richmond-agitation-sedation-scale/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT patient_id (#PCDATA)>
+<!ELEMENT clinician_id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT patient_identifier (#PCDATA)>
+<!ELEMENT assessed_at (#PCDATA)>
+<!ELEMENT care_setting (#PCDATA)>
+<!ELEMENT rass_level (#PCDATA)>
+<!ELEMENT target_status (#PCDATA)>
+<!ELEMENT clinical_notes (#PCDATA)>

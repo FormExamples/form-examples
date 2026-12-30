@@ -1,0 +1,17 @@
+<!ELEMENT corrected_na_osm (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,measured_sodium_mmol_l,glucose_mmol_l,urea_mmol_l,measured_osmolality_mosm_kg,clinical_notes)>
+<!ATTLIST corrected_na_osm xmlns CDATA #FIXED "https://formexamples.github.io/corrected-sodium-and-serum-osmolality-calculator/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT patient_id (#PCDATA)>
+<!ELEMENT clinician_id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT patient_identifier (#PCDATA)>
+<!ELEMENT assessed_at (#PCDATA)>
+<!ELEMENT care_setting (#PCDATA)>
+<!ELEMENT measured_sodium_mmol_l (#PCDATA)>
+<!ELEMENT glucose_mmol_l (#PCDATA)>
+<!ELEMENT urea_mmol_l (#PCDATA)>
+<!ELEMENT measured_osmolality_mosm_kg (#PCDATA)>
+<!ELEMENT clinical_notes (#PCDATA)>
