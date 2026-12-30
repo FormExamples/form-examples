@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "8d7937a4-0d43-5ccb-995b-27efebd07436"
+  deletedAt: null
+  score: 100
+  riskBand: "slight-or-independent"
+  recommendedAction: "Safe for home discharge."
+  gradedAt: "2026-01-01T00:00:00Z"
+  barthelAdlIndexId: "24a60358-9d8c-514b-88f6-3d5cc7fa9d21"
+  provisional: false
+  missingItems: []

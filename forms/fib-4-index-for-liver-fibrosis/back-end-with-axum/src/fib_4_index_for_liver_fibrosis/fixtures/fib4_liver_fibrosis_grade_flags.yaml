@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "8d6e5aaa-3eda-5a83-aca1-c82d2f63d444"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "advanced-fibrosis-risk"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  fib4LiverFibrosisGradeId: "f31d2fac-60f6-50fe-8adb-604b7d738dad"

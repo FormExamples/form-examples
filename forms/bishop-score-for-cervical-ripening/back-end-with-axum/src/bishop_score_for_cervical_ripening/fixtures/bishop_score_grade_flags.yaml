@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "871734b4-f2d2-5772-b9d8-315591780275"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "cervical-ripening-indicated"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  bishopScoreGradeId: "919aecfb-9bf8-585c-b080-bf1868426b21"

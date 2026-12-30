@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "94d75bf4-42f7-558f-983e-b6fd181e6799"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "cpot-scale"
+  points: 1
+  band: "no-significant-pain"
+  category: "criterion"
+  description: "Sample grading rule"
+  cpotPainToolGradeId: "937fd100-178c-5626-b840-5278195ad208"

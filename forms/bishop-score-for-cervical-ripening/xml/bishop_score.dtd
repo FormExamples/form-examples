@@ -1,0 +1,18 @@
+<!ELEMENT bishop_score (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,dilation,effacement,station,consistency,position,clinical_notes)>
+<!ATTLIST bishop_score xmlns CDATA #FIXED "https://formexamples.github.io/bishop-score-for-cervical-ripening/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT patient_id (#PCDATA)>
+<!ELEMENT clinician_id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT patient_identifier (#PCDATA)>
+<!ELEMENT assessed_at (#PCDATA)>
+<!ELEMENT care_setting (#PCDATA)>
+<!ELEMENT dilation (#PCDATA)>
+<!ELEMENT effacement (#PCDATA)>
+<!ELEMENT station (#PCDATA)>
+<!ELEMENT consistency (#PCDATA)>
+<!ELEMENT position (#PCDATA)>
+<!ELEMENT clinical_notes (#PCDATA)>

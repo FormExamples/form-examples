@@ -1,0 +1,312 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for Lawton-Brody Instrumental Activities of Daily Living (IADL) Scale. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "independent-8",
+      "description": "Independent in all 8 IADL domains — Lawton 8/8.",
+      "state": {
+        "context": {
+          "clinicianName": "OT K. Patel",
+          "clinicianRole": "other",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "geriatric-clinic"
+        },
+        "identification": {
+          "patientIdentifier": "GER-2201"
+        },
+        "iadl": {
+          "telephone": "independent",
+          "shopping": "independent",
+          "foodPreparation": "independent",
+          "housekeeping": "independent",
+          "laundry": "independent",
+          "transportation": "independent",
+          "medications": "independent",
+          "finances": "independent"
+        },
+        "note": {
+          "clinicalNotes": "Manages home, medications, and finances independently."
+        }
+      },
+      "expected": {
+        "score": 8,
+        "riskBand": "high-function-independent",
+        "recommendedAction": "High instrumental ADL function (7–8/8) — able to live independently in the community with minimal or no formal support.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-LAWTON-01",
+            "instrument": "lawton-iadl",
+            "points": 1,
+            "band": "",
+            "category": "iadl",
+            "description": "1. Ability to use telephone: independent (+1)."
+          },
+          {
+            "id": "R-LAWTON-02",
+            "instrument": "lawton-iadl",
+            "points": 1,
+            "band": "",
+            "category": "iadl",
+            "description": "2. Shopping: independent (+1)."
+          },
+          {
+            "id": "R-LAWTON-03",
+            "instrument": "lawton-iadl",
+            "points": 1,
+            "band": "",
+            "category": "iadl",
+            "description": "3. Food preparation: independent (+1)."
+          },
+          {
+            "id": "R-LAWTON-04",
+            "instrument": "lawton-iadl",
+            "points": 1,
+            "band": "",
+            "category": "iadl",
+            "description": "4. Housekeeping: independent (+1)."
+          },
+          {
+            "id": "R-LAWTON-05",
+            "instrument": "lawton-iadl",
+            "points": 1,
+            "band": "",
+            "category": "iadl",
+            "description": "5. Laundry: independent (+1)."
+          },
+          {
+            "id": "R-LAWTON-06",
+            "instrument": "lawton-iadl",
+            "points": 1,
+            "band": "",
+            "category": "iadl",
+            "description": "6. Mode of transportation: independent (+1)."
+          },
+          {
+            "id": "R-LAWTON-07",
+            "instrument": "lawton-iadl",
+            "points": 1,
+            "band": "",
+            "category": "iadl",
+            "description": "7. Responsibility for own medications: independent (+1)."
+          },
+          {
+            "id": "R-LAWTON-08",
+            "instrument": "lawton-iadl",
+            "points": 1,
+            "band": "",
+            "category": "iadl",
+            "description": "8. Ability to handle finances: independent (+1)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "moderate-5",
+      "description": "Independent in 5 domains, needs help with transport, medications, and finances — Lawton 5/8.",
+      "state": {
+        "context": {
+          "clinicianName": "OT K. Patel",
+          "clinicianRole": "other",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "geriatric-clinic"
+        },
+        "identification": {
+          "patientIdentifier": "GER-2201"
+        },
+        "iadl": {
+          "telephone": "independent",
+          "shopping": "independent",
+          "foodPreparation": "independent",
+          "housekeeping": "independent",
+          "laundry": "independent",
+          "transportation": "dependent",
+          "medications": "dependent",
+          "finances": "dependent"
+        },
+        "note": {
+          "clinicalNotes": "Manages home, medications, and finances independently."
+        }
+      },
+      "expected": {
+        "score": 5,
+        "riskBand": "moderate-impairment",
+        "recommendedAction": "Moderate IADL impairment (4–6/8) — arrange targeted home support (e.g. medication blister pack, meal/transport aid, cognitive screening if declining).",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-LAWTON-01",
+            "instrument": "lawton-iadl",
+            "points": 1,
+            "band": "",
+            "category": "iadl",
+            "description": "1. Ability to use telephone: independent (+1)."
+          },
+          {
+            "id": "R-LAWTON-02",
+            "instrument": "lawton-iadl",
+            "points": 1,
+            "band": "",
+            "category": "iadl",
+            "description": "2. Shopping: independent (+1)."
+          },
+          {
+            "id": "R-LAWTON-03",
+            "instrument": "lawton-iadl",
+            "points": 1,
+            "band": "",
+            "category": "iadl",
+            "description": "3. Food preparation: independent (+1)."
+          },
+          {
+            "id": "R-LAWTON-04",
+            "instrument": "lawton-iadl",
+            "points": 1,
+            "band": "",
+            "category": "iadl",
+            "description": "4. Housekeeping: independent (+1)."
+          },
+          {
+            "id": "R-LAWTON-05",
+            "instrument": "lawton-iadl",
+            "points": 1,
+            "band": "",
+            "category": "iadl",
+            "description": "5. Laundry: independent (+1)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-LAWTON-MEDS-001",
+            "category": "medication-management-risk",
+            "priority": "high",
+            "description": "Unable to manage own medications independently — high risk of non-adherence or dosing error.",
+            "suggestedAction": "Review pharmacy compliance aid (MDS), carer supervision, or structured medication review."
+          },
+          {
+            "id": "F-LAWTON-FIN-001",
+            "category": "financial-vulnerability",
+            "priority": "medium",
+            "description": "Unable to handle finances independently — screen for financial vulnerability and check Financial LPA.",
+            "suggestedAction": "Discuss trusted family support, appointeeship, or Financial Lasting Power of Attorney."
+          }
+        ]
+      }
+    },
+    {
+      "name": "dependent-0",
+      "description": "Dependent across all 8 domains — Lawton 0/8.",
+      "state": {
+        "context": {
+          "clinicianName": "OT K. Patel",
+          "clinicianRole": "other",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "geriatric-clinic"
+        },
+        "identification": {
+          "patientIdentifier": "GER-2201"
+        },
+        "iadl": {
+          "telephone": "dependent",
+          "shopping": "dependent",
+          "foodPreparation": "dependent",
+          "housekeeping": "dependent",
+          "laundry": "dependent",
+          "transportation": "dependent",
+          "medications": "dependent",
+          "finances": "dependent"
+        },
+        "note": {
+          "clinicalNotes": "Manages home, medications, and finances independently."
+        }
+      },
+      "expected": {
+        "score": 0,
+        "riskBand": "low-function-dependent",
+        "recommendedAction": "Low IADL function / dependent (0–3/8) — evaluate for cognitive decline/frailty, review medication & financial safeguarding, and establish daily community or supported-living care.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-LAWTON-MEDS-001",
+            "category": "medication-management-risk",
+            "priority": "high",
+            "description": "Unable to manage own medications independently — high risk of non-adherence or dosing error.",
+            "suggestedAction": "Review pharmacy compliance aid (MDS), carer supervision, or structured medication review."
+          },
+          {
+            "id": "F-LAWTON-FIN-001",
+            "category": "financial-vulnerability",
+            "priority": "medium",
+            "description": "Unable to handle finances independently — screen for financial vulnerability and check Financial LPA.",
+            "suggestedAction": "Discuss trusted family support, appointeeship, or Financial Lasting Power of Attorney."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "All 8 domains blank — withheld band.",
+      "state": {
+        "context": {
+          "clinicianName": "OT K. Patel",
+          "clinicianRole": "other",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "geriatric-clinic"
+        },
+        "identification": {
+          "patientIdentifier": "GER-2201"
+        },
+        "iadl": {
+          "telephone": "",
+          "shopping": "",
+          "foodPreparation": "",
+          "housekeeping": "",
+          "laundry": "",
+          "transportation": "",
+          "medications": "",
+          "finances": ""
+        },
+        "note": {
+          "clinicalNotes": "Manages home, medications, and finances independently."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "1. Ability to use telephone",
+          "2. Shopping",
+          "3. Food preparation",
+          "4. Housekeeping",
+          "5. Laundry",
+          "6. Mode of transportation",
+          "7. Responsibility for own medications",
+          "8. Ability to handle finances"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing scored item(s): 1. Ability to use telephone, 2. Shopping, 3. Food preparation, 4. Housekeeping, 5. Laundry, 6. Mode of transportation, 7. Responsibility for own medications, 8. Ability to handle finances.",
+            "suggestedAction": "Complete all scored items and re-evaluate."
+          }
+        ]
+      }
+    }
+  ]
+}

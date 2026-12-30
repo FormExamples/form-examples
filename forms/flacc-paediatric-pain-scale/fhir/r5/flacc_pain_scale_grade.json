@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "33cb70f9-2c27-561b-a12a-8eb113f2c3ff",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/06b4d568-8757-5a7b-8137-8532b9cecb89"
+  },
+  "encounter": {
+    "reference": "Encounter/0dea4f58-2856-5fc7-b90e-0ffff4db1ef4"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "Flacc Paediatric Pain Scale grading result",
+  "summary": "Score: 5; Risk Band: relaxed-comfortable; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

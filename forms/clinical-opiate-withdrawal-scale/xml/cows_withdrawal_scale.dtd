@@ -1,0 +1,24 @@
+<!ELEMENT cows_withdrawal_scale (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,resting_pulse,sweating,restlessness,pupil_size,bone_joint_aches,runny_nose_tearing,gi_upset,tremor,yawning,anxiety_irritability,gooseflesh_skin,clinical_notes)>
+<!ATTLIST cows_withdrawal_scale xmlns CDATA #FIXED "https://formexamples.github.io/clinical-opiate-withdrawal-scale/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT patient_id (#PCDATA)>
+<!ELEMENT clinician_id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT patient_identifier (#PCDATA)>
+<!ELEMENT assessed_at (#PCDATA)>
+<!ELEMENT care_setting (#PCDATA)>
+<!ELEMENT resting_pulse (#PCDATA)>
+<!ELEMENT sweating (#PCDATA)>
+<!ELEMENT restlessness (#PCDATA)>
+<!ELEMENT pupil_size (#PCDATA)>
+<!ELEMENT bone_joint_aches (#PCDATA)>
+<!ELEMENT runny_nose_tearing (#PCDATA)>
+<!ELEMENT gi_upset (#PCDATA)>
+<!ELEMENT tremor (#PCDATA)>
+<!ELEMENT yawning (#PCDATA)>
+<!ELEMENT anxiety_irritability (#PCDATA)>
+<!ELEMENT gooseflesh_skin (#PCDATA)>
+<!ELEMENT clinical_notes (#PCDATA)>

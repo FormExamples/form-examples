@@ -1,0 +1,127 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: ciwa_ar_scale
+
+syntax = "proto3";
+
+package form_examples.ciwa_ar_alcohol_withdrawal_scale;
+
+enum CiwaArScaleStatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum CiwaArScaleCareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_ACUTE_MEDICAL_UNIT = 1;  // acute-medical-unit
+  CARESETTING_EMERGENCY_DEPARTMENT = 2;  // emergency-department
+  CARESETTING_INPATIENT_WARD = 3;  // inpatient-ward
+  CARESETTING_DETOX_UNIT = 4;  // detox-unit
+}
+
+enum CiwaArScaleNauseaVomitingEnum {
+  NAUSEAVOMITING_UNSPECIFIED = 0;
+  NAUSEAVOMITING_V_0 = 1;  // 0
+  NAUSEAVOMITING_V_2 = 2;  // 2
+  NAUSEAVOMITING_V_4 = 3;  // 4
+  NAUSEAVOMITING_V_7 = 4;  // 7
+}
+
+enum CiwaArScaleTremorEnum {
+  TREMOR_UNSPECIFIED = 0;
+  TREMOR_V_0 = 1;  // 0
+  TREMOR_V_2 = 2;  // 2
+  TREMOR_V_4 = 3;  // 4
+  TREMOR_V_7 = 4;  // 7
+}
+
+enum CiwaArScaleParoxysmalSweatsEnum {
+  PAROXYSMALSWEATS_UNSPECIFIED = 0;
+  PAROXYSMALSWEATS_V_0 = 1;  // 0
+  PAROXYSMALSWEATS_V_2 = 2;  // 2
+  PAROXYSMALSWEATS_V_4 = 3;  // 4
+  PAROXYSMALSWEATS_V_7 = 4;  // 7
+}
+
+enum CiwaArScaleAnxietyEnum {
+  ANXIETY_UNSPECIFIED = 0;
+  ANXIETY_V_0 = 1;  // 0
+  ANXIETY_V_2 = 2;  // 2
+  ANXIETY_V_4 = 3;  // 4
+  ANXIETY_V_7 = 4;  // 7
+}
+
+enum CiwaArScaleAgitationEnum {
+  AGITATION_UNSPECIFIED = 0;
+  AGITATION_V_0 = 1;  // 0
+  AGITATION_V_2 = 2;  // 2
+  AGITATION_V_4 = 3;  // 4
+  AGITATION_V_7 = 4;  // 7
+}
+
+enum CiwaArScaleTactileDisturbancesEnum {
+  TACTILEDISTURBANCES_UNSPECIFIED = 0;
+  TACTILEDISTURBANCES_V_0 = 1;  // 0
+  TACTILEDISTURBANCES_V_2 = 2;  // 2
+  TACTILEDISTURBANCES_V_4 = 3;  // 4
+  TACTILEDISTURBANCES_V_7 = 4;  // 7
+}
+
+enum CiwaArScaleAuditoryDisturbancesEnum {
+  AUDITORYDISTURBANCES_UNSPECIFIED = 0;
+  AUDITORYDISTURBANCES_V_0 = 1;  // 0
+  AUDITORYDISTURBANCES_V_2 = 2;  // 2
+  AUDITORYDISTURBANCES_V_4 = 3;  // 4
+  AUDITORYDISTURBANCES_V_7 = 4;  // 7
+}
+
+enum CiwaArScaleVisualDisturbancesEnum {
+  VISUALDISTURBANCES_UNSPECIFIED = 0;
+  VISUALDISTURBANCES_V_0 = 1;  // 0
+  VISUALDISTURBANCES_V_2 = 2;  // 2
+  VISUALDISTURBANCES_V_4 = 3;  // 4
+  VISUALDISTURBANCES_V_7 = 4;  // 7
+}
+
+enum CiwaArScaleHeadacheEnum {
+  HEADACHE_UNSPECIFIED = 0;
+  HEADACHE_V_0 = 1;  // 0
+  HEADACHE_V_2 = 2;  // 2
+  HEADACHE_V_4 = 3;  // 4
+  HEADACHE_V_7 = 4;  // 7
+}
+
+enum CiwaArScaleOrientationEnum {
+  ORIENTATION_UNSPECIFIED = 0;
+  ORIENTATION_V_0 = 1;  // 0
+  ORIENTATION_V_1 = 2;  // 1
+  ORIENTATION_V_2 = 3;  // 2
+  ORIENTATION_V_3 = 4;  // 3
+  ORIENTATION_V_4 = 5;  // 4
+}
+
+message CiwaArScale {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  CiwaArScaleStatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  CiwaArScaleCareSettingEnum care_setting = 10;  // VARCHAR(30)
+  CiwaArScaleNauseaVomitingEnum nausea_vomiting = 11;  // VARCHAR(5)
+  CiwaArScaleTremorEnum tremor = 12;  // VARCHAR(5)
+  CiwaArScaleParoxysmalSweatsEnum paroxysmal_sweats = 13;  // VARCHAR(5)
+  CiwaArScaleAnxietyEnum anxiety = 14;  // VARCHAR(5)
+  CiwaArScaleAgitationEnum agitation = 15;  // VARCHAR(5)
+  CiwaArScaleTactileDisturbancesEnum tactile_disturbances = 16;  // VARCHAR(5)
+  CiwaArScaleAuditoryDisturbancesEnum auditory_disturbances = 17;  // VARCHAR(5)
+  CiwaArScaleVisualDisturbancesEnum visual_disturbances = 18;  // VARCHAR(5)
+  CiwaArScaleHeadacheEnum headache = 19;  // VARCHAR(5)
+  CiwaArScaleOrientationEnum orientation = 20;  // VARCHAR(5)
+  string clinical_notes = 21;  // TEXT
+}

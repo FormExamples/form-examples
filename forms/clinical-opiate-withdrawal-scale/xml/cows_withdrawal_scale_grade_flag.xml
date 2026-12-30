@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE cows_withdrawal_scale_grade_flag SYSTEM "cows_withdrawal_scale_grade_flag.dtd">
+<cows_withdrawal_scale_grade_flag xmlns="https://formexamples.github.io/clinical-opiate-withdrawal-scale/xml">
+<id>722efc64-d8a0-5032-a63b-d7fc23766a23</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<cows_withdrawal_scale_grade_id>31ae44a6-e753-5734-a131-00f2ff168342</cows_withdrawal_scale_grade_id>
+<flag_id>883df3c9-af44-51de-b683-892d5e704731</flag_id>
+<category>severe-opioid-withdrawal</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</cows_withdrawal_scale_grade_flag>

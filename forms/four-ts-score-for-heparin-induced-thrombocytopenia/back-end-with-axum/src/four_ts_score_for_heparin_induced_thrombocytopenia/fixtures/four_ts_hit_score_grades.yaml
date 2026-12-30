@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "72fac40e-6a65-5b47-a080-31737fd68a4a"
+  deletedAt: null
+  score: 0
+  riskBand: "low-probability"
+  recommendedAction: "HIT unlikely."
+  gradedAt: "2026-01-01T00:00:00Z"
+  fourTsHitScoreId: "e5b62dce-8051-55f8-b9b8-73acdd9ab557"
+  provisional: false
+  missingItems: []

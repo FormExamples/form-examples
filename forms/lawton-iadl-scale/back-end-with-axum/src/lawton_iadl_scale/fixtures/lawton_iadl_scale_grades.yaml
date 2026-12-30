@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "f055b088-1499-5ac7-b6e9-6e6582491b93"
+  deletedAt: null
+  score: 8
+  riskBand: "high-function-independent"
+  recommendedAction: "Independent community living."
+  gradedAt: "2026-01-01T00:00:00Z"
+  lawtonIadlScaleId: "c8a657d6-2b17-5569-aea8-4e1be4f47c45"
+  provisional: false
+  missingItems: []

@@ -1,0 +1,18 @@
+<!ELEMENT flacc_pain_scale (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,face,legs,activity,cry,consolability,clinical_notes)>
+<!ATTLIST flacc_pain_scale xmlns CDATA #FIXED "https://formexamples.github.io/flacc-paediatric-pain-scale/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT patient_id (#PCDATA)>
+<!ELEMENT clinician_id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT patient_identifier (#PCDATA)>
+<!ELEMENT assessed_at (#PCDATA)>
+<!ELEMENT care_setting (#PCDATA)>
+<!ELEMENT face (#PCDATA)>
+<!ELEMENT legs (#PCDATA)>
+<!ELEMENT activity (#PCDATA)>
+<!ELEMENT cry (#PCDATA)>
+<!ELEMENT consolability (#PCDATA)>
+<!ELEMENT clinical_notes (#PCDATA)>

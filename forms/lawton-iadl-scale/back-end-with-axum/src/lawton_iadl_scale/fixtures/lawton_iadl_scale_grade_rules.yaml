@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "7ce34189-5a37-5c25-92d9-a23a636b495a"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "lawton-iadl"
+  points: 1
+  band: "high-function-independent"
+  category: "criterion"
+  description: "Sample grading rule"
+  lawtonIadlScaleGradeId: "f055b088-1499-5ac7-b6e9-6e6582491b93"

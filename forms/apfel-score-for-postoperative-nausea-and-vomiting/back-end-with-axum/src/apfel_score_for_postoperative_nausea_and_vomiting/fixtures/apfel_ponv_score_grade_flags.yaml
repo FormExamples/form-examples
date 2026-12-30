@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "8fdbd8c5-4bce-546b-8b6d-308d20b77c18"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "multimodal-antiemetics-indicated"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  apfelPonvScoreGradeId: "b87621d3-d04b-5c8f-8d3b-f3b7acdca5d6"

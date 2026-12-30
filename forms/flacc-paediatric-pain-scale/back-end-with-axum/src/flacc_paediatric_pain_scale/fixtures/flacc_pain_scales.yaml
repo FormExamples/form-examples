@@ -1,0 +1,16 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "a84d65d3-ec44-5c5f-a7ca-e0256f93afa8"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "paediatric-ward"
+  face: "0"
+  legs: "0"
+  activity: "0"
+  cry: "0"
+  consolability: "0"
+  clinicalNotes: "Comfortable."
+  patientId: "1d81073b-3581-5ee4-b314-30ace9b903e2"
+  clinicianId: null

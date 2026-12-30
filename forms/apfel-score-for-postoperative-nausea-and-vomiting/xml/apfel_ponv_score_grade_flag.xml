@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE apfel_ponv_score_grade_flag SYSTEM "apfel_ponv_score_grade_flag.dtd">
+<apfel_ponv_score_grade_flag xmlns="https://formexamples.github.io/apfel-score-for-postoperative-nausea-and-vomiting/xml">
+<id>fee8b0b1-f7d6-5a76-8815-5150fa0afd09</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<apfel_ponv_score_grade_id>eab67ce5-1dc9-554b-a97b-2dd2eda47cf6</apfel_ponv_score_grade_id>
+<flag_id>7bf059f6-ef00-5638-ba29-27c880a04ca1</flag_id>
+<category>multimodal-antiemetics-indicated</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</apfel_ponv_score_grade_flag>

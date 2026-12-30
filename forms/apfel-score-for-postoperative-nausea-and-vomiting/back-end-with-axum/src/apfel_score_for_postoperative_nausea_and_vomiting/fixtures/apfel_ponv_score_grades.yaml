@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "b87621d3-d04b-5c8f-8d3b-f3b7acdca5d6"
+  deletedAt: null
+  score: 0
+  riskBand: "low-risk"
+  recommendedAction: "Low risk; rescue antiemetic PRN."
+  gradedAt: "2026-01-01T00:00:00Z"
+  apfelPonvScoreId: "32b0e734-7cb6-51da-bf10-7baae401854a"
+  provisional: false
+  missingItems: []

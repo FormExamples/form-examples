@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE barthel_adl_index_grade_flag SYSTEM "barthel_adl_index_grade_flag.dtd">
+<barthel_adl_index_grade_flag xmlns="https://formexamples.github.io/barthel-index-for-activities-of-daily-living/xml">
+<id>5858c5c5-e891-5aa4-8a1f-1bbdd7e7769e</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<barthel_adl_index_grade_id>bdb85442-6f11-5f66-9d74-a2de431c9960</barthel_adl_index_grade_id>
+<flag_id>56a90459-7852-5874-b2df-f5d3365c4841</flag_id>
+<category>high-care-dependency</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</barthel_adl_index_grade_flag>

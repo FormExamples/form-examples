@@ -1,0 +1,565 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for CIWA-Ar Alcohol Withdrawal Scale. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "mild-0",
+      "description": "No withdrawal symptoms — CIWA-Ar 0.",
+      "state": {
+        "context": {
+          "clinicianName": "Nurse J. Morgan",
+          "clinicianRole": "nurse-practitioner",
+          "assessedAt": "2026-08-22T08:00",
+          "careSetting": "acute-medical-unit"
+        },
+        "identification": {
+          "patientIdentifier": "AW-1101"
+        },
+        "ciwa": {
+          "nauseaVomiting": "0",
+          "tremor": "0",
+          "paroxysmalSweats": "0",
+          "anxiety": "0",
+          "agitation": "0",
+          "tactileDisturbances": "0",
+          "auditoryDisturbances": "0",
+          "visualDisturbances": "0",
+          "headache": "0",
+          "orientation": "0"
+        },
+        "note": {
+          "clinicalNotes": "Calm and oriented."
+        }
+      },
+      "expected": {
+        "score": 0,
+        "riskBand": "absent-or-mild",
+        "recommendedAction": "Absent or mild alcohol withdrawal (0–9) — supportive care, thiamine prophylaxis, and repeat CIWA-Ar monitoring every 4–6 hours.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "moderate-15",
+      "description": "Moderate tremor, anxiety, agitation, and disorientation >2d — CIWA-Ar 15.",
+      "state": {
+        "context": {
+          "clinicianName": "Nurse J. Morgan",
+          "clinicianRole": "nurse-practitioner",
+          "assessedAt": "2026-08-22T08:00",
+          "careSetting": "acute-medical-unit"
+        },
+        "identification": {
+          "patientIdentifier": "AW-1101"
+        },
+        "ciwa": {
+          "nauseaVomiting": "0",
+          "tremor": "4",
+          "paroxysmalSweats": "0",
+          "anxiety": "4",
+          "agitation": "4",
+          "tactileDisturbances": "0",
+          "auditoryDisturbances": "0",
+          "visualDisturbances": "0",
+          "headache": "0",
+          "orientation": "3"
+        },
+        "note": {
+          "clinicalNotes": "Calm and oriented."
+        }
+      },
+      "expected": {
+        "score": 15,
+        "riskBand": "moderate-withdrawal",
+        "recommendedAction": "Moderate alcohol withdrawal (10–19) — administer symptom-triggered benzodiazepine (e.g. chlordiazepoxide/diazepam/lorazepam), give parenteral/oral thiamine, and re-score in 1 hour.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-CIWA-TREMOR",
+            "instrument": "ciwa-ar",
+            "points": 4,
+            "band": "",
+            "category": "motor",
+            "description": "Tremor (0–7): moderate (+4)."
+          },
+          {
+            "id": "R-CIWA-ANXIETY",
+            "instrument": "ciwa-ar",
+            "points": 4,
+            "band": "",
+            "category": "affective",
+            "description": "Anxiety (0–7): moderate (+4)."
+          },
+          {
+            "id": "R-CIWA-AGITATIO",
+            "instrument": "ciwa-ar",
+            "points": 4,
+            "band": "",
+            "category": "motor",
+            "description": "Agitation (0–7): moderate (+4)."
+          },
+          {
+            "id": "R-CIWA-ORIENTAT",
+            "instrument": "ciwa-ar",
+            "points": 3,
+            "band": "",
+            "category": "cognition",
+            "description": "Disoriented for date >2 days (+3)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "moderate-all-2s-and-1",
+      "description": "Mild symptoms across all 9 domains plus uncertain date — CIWA-Ar 19.",
+      "state": {
+        "context": {
+          "clinicianName": "Nurse J. Morgan",
+          "clinicianRole": "nurse-practitioner",
+          "assessedAt": "2026-08-22T08:00",
+          "careSetting": "acute-medical-unit"
+        },
+        "identification": {
+          "patientIdentifier": "AW-1101"
+        },
+        "ciwa": {
+          "nauseaVomiting": "2",
+          "tremor": "2",
+          "paroxysmalSweats": "2",
+          "anxiety": "2",
+          "agitation": "2",
+          "tactileDisturbances": "2",
+          "auditoryDisturbances": "2",
+          "visualDisturbances": "2",
+          "headache": "2",
+          "orientation": "1"
+        },
+        "note": {
+          "clinicalNotes": "Calm and oriented."
+        }
+      },
+      "expected": {
+        "score": 19,
+        "riskBand": "moderate-withdrawal",
+        "recommendedAction": "Moderate alcohol withdrawal (10–19) — administer symptom-triggered benzodiazepine (e.g. chlordiazepoxide/diazepam/lorazepam), give parenteral/oral thiamine, and re-score in 1 hour.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-CIWA-NAUSEAVO",
+            "instrument": "ciwa-ar",
+            "points": 2,
+            "band": "",
+            "category": "gi",
+            "description": "Nausea and vomiting (0–7): mild (+2)."
+          },
+          {
+            "id": "R-CIWA-TREMOR",
+            "instrument": "ciwa-ar",
+            "points": 2,
+            "band": "",
+            "category": "motor",
+            "description": "Tremor (0–7): mild (+2)."
+          },
+          {
+            "id": "R-CIWA-PAROXYSM",
+            "instrument": "ciwa-ar",
+            "points": 2,
+            "band": "",
+            "category": "autonomic",
+            "description": "Paroxysmal sweats (0–7): mild (+2)."
+          },
+          {
+            "id": "R-CIWA-ANXIETY",
+            "instrument": "ciwa-ar",
+            "points": 2,
+            "band": "",
+            "category": "affective",
+            "description": "Anxiety (0–7): mild (+2)."
+          },
+          {
+            "id": "R-CIWA-AGITATIO",
+            "instrument": "ciwa-ar",
+            "points": 2,
+            "band": "",
+            "category": "motor",
+            "description": "Agitation (0–7): mild (+2)."
+          },
+          {
+            "id": "R-CIWA-TACTILED",
+            "instrument": "ciwa-ar",
+            "points": 2,
+            "band": "",
+            "category": "sensory",
+            "description": "Tactile disturbances (0–7): mild (+2)."
+          },
+          {
+            "id": "R-CIWA-AUDITORY",
+            "instrument": "ciwa-ar",
+            "points": 2,
+            "band": "",
+            "category": "sensory",
+            "description": "Auditory disturbances (0–7): mild (+2)."
+          },
+          {
+            "id": "R-CIWA-VISUALDI",
+            "instrument": "ciwa-ar",
+            "points": 2,
+            "band": "",
+            "category": "sensory",
+            "description": "Visual disturbances (0–7): mild (+2)."
+          },
+          {
+            "id": "R-CIWA-HEADACHE",
+            "instrument": "ciwa-ar",
+            "points": 2,
+            "band": "",
+            "category": "somatic",
+            "description": "Headache / fullness in head (0–7): mild (+2)."
+          },
+          {
+            "id": "R-CIWA-ORIENTAT",
+            "instrument": "ciwa-ar",
+            "points": 1,
+            "band": "",
+            "category": "cognition",
+            "description": "Mildly uncertain orientation (+1)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "severe-all-4s-and-2",
+      "description": "Moderate symptoms across all 9 domains plus date disorientation <=2d — CIWA-Ar 38.",
+      "state": {
+        "context": {
+          "clinicianName": "Nurse J. Morgan",
+          "clinicianRole": "nurse-practitioner",
+          "assessedAt": "2026-08-22T08:00",
+          "careSetting": "acute-medical-unit"
+        },
+        "identification": {
+          "patientIdentifier": "AW-1101"
+        },
+        "ciwa": {
+          "nauseaVomiting": "4",
+          "tremor": "4",
+          "paroxysmalSweats": "4",
+          "anxiety": "4",
+          "agitation": "4",
+          "tactileDisturbances": "4",
+          "auditoryDisturbances": "4",
+          "visualDisturbances": "4",
+          "headache": "4",
+          "orientation": "2"
+        },
+        "note": {
+          "clinicalNotes": "Calm and oriented."
+        }
+      },
+      "expected": {
+        "score": 38,
+        "riskBand": "severe-withdrawal",
+        "recommendedAction": "Severe alcohol withdrawal (>=20) — urgent IV/oral benzodiazepine loading per symptom-triggered protocol, parenteral thiamine (Pabrinex), continuous monitoring, and ICU/HDU review for delirium tremens or seizures.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-CIWA-NAUSEAVO",
+            "instrument": "ciwa-ar",
+            "points": 4,
+            "band": "",
+            "category": "gi",
+            "description": "Nausea and vomiting (0–7): moderate (+4)."
+          },
+          {
+            "id": "R-CIWA-TREMOR",
+            "instrument": "ciwa-ar",
+            "points": 4,
+            "band": "",
+            "category": "motor",
+            "description": "Tremor (0–7): moderate (+4)."
+          },
+          {
+            "id": "R-CIWA-PAROXYSM",
+            "instrument": "ciwa-ar",
+            "points": 4,
+            "band": "",
+            "category": "autonomic",
+            "description": "Paroxysmal sweats (0–7): moderate (+4)."
+          },
+          {
+            "id": "R-CIWA-ANXIETY",
+            "instrument": "ciwa-ar",
+            "points": 4,
+            "band": "",
+            "category": "affective",
+            "description": "Anxiety (0–7): moderate (+4)."
+          },
+          {
+            "id": "R-CIWA-AGITATIO",
+            "instrument": "ciwa-ar",
+            "points": 4,
+            "band": "",
+            "category": "motor",
+            "description": "Agitation (0–7): moderate (+4)."
+          },
+          {
+            "id": "R-CIWA-TACTILED",
+            "instrument": "ciwa-ar",
+            "points": 4,
+            "band": "",
+            "category": "sensory",
+            "description": "Tactile disturbances (0–7): moderate (+4)."
+          },
+          {
+            "id": "R-CIWA-AUDITORY",
+            "instrument": "ciwa-ar",
+            "points": 4,
+            "band": "",
+            "category": "sensory",
+            "description": "Auditory disturbances (0–7): moderate (+4)."
+          },
+          {
+            "id": "R-CIWA-VISUALDI",
+            "instrument": "ciwa-ar",
+            "points": 4,
+            "band": "",
+            "category": "sensory",
+            "description": "Visual disturbances (0–7): moderate (+4)."
+          },
+          {
+            "id": "R-CIWA-HEADACHE",
+            "instrument": "ciwa-ar",
+            "points": 4,
+            "band": "",
+            "category": "somatic",
+            "description": "Headache / fullness in head (0–7): moderate (+4)."
+          },
+          {
+            "id": "R-CIWA-ORIENTAT",
+            "instrument": "ciwa-ar",
+            "points": 2,
+            "band": "",
+            "category": "cognition",
+            "description": "Disoriented for date <=2 days (+2)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-CIWA-DT-001",
+            "category": "delirium-tremens-risk",
+            "priority": "high",
+            "description": "Severe alcohol withdrawal (>=20) or severe disorientation — high risk of delirium tremens and withdrawal seizures.",
+            "suggestedAction": "Escalate urgently to senior doctor, give symptom-triggered benzodiazepines and IV thiamine, and monitor airway/vitals."
+          }
+        ]
+      }
+    },
+    {
+      "name": "severe-max-67",
+      "description": "Severe delirium tremens with hallucinations and complete disorientation — CIWA-Ar 67.",
+      "state": {
+        "context": {
+          "clinicianName": "Nurse J. Morgan",
+          "clinicianRole": "nurse-practitioner",
+          "assessedAt": "2026-08-22T08:00",
+          "careSetting": "acute-medical-unit"
+        },
+        "identification": {
+          "patientIdentifier": "AW-1101"
+        },
+        "ciwa": {
+          "nauseaVomiting": "7",
+          "tremor": "7",
+          "paroxysmalSweats": "7",
+          "anxiety": "7",
+          "agitation": "7",
+          "tactileDisturbances": "7",
+          "auditoryDisturbances": "7",
+          "visualDisturbances": "7",
+          "headache": "7",
+          "orientation": "4"
+        },
+        "note": {
+          "clinicalNotes": "Calm and oriented."
+        }
+      },
+      "expected": {
+        "score": 67,
+        "riskBand": "severe-withdrawal",
+        "recommendedAction": "Severe alcohol withdrawal (>=20) — urgent IV/oral benzodiazepine loading per symptom-triggered protocol, parenteral thiamine (Pabrinex), continuous monitoring, and ICU/HDU review for delirium tremens or seizures.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-CIWA-NAUSEAVO",
+            "instrument": "ciwa-ar",
+            "points": 7,
+            "band": "",
+            "category": "gi",
+            "description": "Nausea and vomiting (0–7): severe (+7)."
+          },
+          {
+            "id": "R-CIWA-TREMOR",
+            "instrument": "ciwa-ar",
+            "points": 7,
+            "band": "",
+            "category": "motor",
+            "description": "Tremor (0–7): severe (+7)."
+          },
+          {
+            "id": "R-CIWA-PAROXYSM",
+            "instrument": "ciwa-ar",
+            "points": 7,
+            "band": "",
+            "category": "autonomic",
+            "description": "Paroxysmal sweats (0–7): severe (+7)."
+          },
+          {
+            "id": "R-CIWA-ANXIETY",
+            "instrument": "ciwa-ar",
+            "points": 7,
+            "band": "",
+            "category": "affective",
+            "description": "Anxiety (0–7): severe (+7)."
+          },
+          {
+            "id": "R-CIWA-AGITATIO",
+            "instrument": "ciwa-ar",
+            "points": 7,
+            "band": "",
+            "category": "motor",
+            "description": "Agitation (0–7): severe (+7)."
+          },
+          {
+            "id": "R-CIWA-TACTILED",
+            "instrument": "ciwa-ar",
+            "points": 7,
+            "band": "",
+            "category": "sensory",
+            "description": "Tactile disturbances (0–7): severe (+7)."
+          },
+          {
+            "id": "R-CIWA-AUDITORY",
+            "instrument": "ciwa-ar",
+            "points": 7,
+            "band": "",
+            "category": "sensory",
+            "description": "Auditory disturbances (0–7): severe (+7)."
+          },
+          {
+            "id": "R-CIWA-VISUALDI",
+            "instrument": "ciwa-ar",
+            "points": 7,
+            "band": "",
+            "category": "sensory",
+            "description": "Visual disturbances (0–7): severe (+7)."
+          },
+          {
+            "id": "R-CIWA-HEADACHE",
+            "instrument": "ciwa-ar",
+            "points": 7,
+            "band": "",
+            "category": "somatic",
+            "description": "Headache / fullness in head (0–7): severe (+7)."
+          },
+          {
+            "id": "R-CIWA-ORIENTAT",
+            "instrument": "ciwa-ar",
+            "points": 4,
+            "band": "",
+            "category": "cognition",
+            "description": "Disoriented for place/person (+4)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-CIWA-DT-001",
+            "category": "delirium-tremens-risk",
+            "priority": "high",
+            "description": "Severe alcohol withdrawal (>=20) or severe disorientation — high risk of delirium tremens and withdrawal seizures.",
+            "suggestedAction": "Escalate urgently to senior doctor, give symptom-triggered benzodiazepines and IV thiamine, and monitor airway/vitals."
+          },
+          {
+            "id": "F-CIWA-HALLUC-001",
+            "category": "perceptual-disturbance",
+            "priority": "medium",
+            "description": "Severe tactile, auditory, or visual hallucinations recorded.",
+            "suggestedAction": "Ensure safe low-stimulation environment, nurse observation, and prompt pharmacotherapy."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "All 10 items blank — withheld absent/mild band.",
+      "state": {
+        "context": {
+          "clinicianName": "Nurse J. Morgan",
+          "clinicianRole": "nurse-practitioner",
+          "assessedAt": "2026-08-22T08:00",
+          "careSetting": "acute-medical-unit"
+        },
+        "identification": {
+          "patientIdentifier": "AW-1101"
+        },
+        "ciwa": {
+          "nauseaVomiting": "",
+          "tremor": "",
+          "paroxysmalSweats": "",
+          "anxiety": "",
+          "agitation": "",
+          "tactileDisturbances": "",
+          "auditoryDisturbances": "",
+          "visualDisturbances": "",
+          "headache": "",
+          "orientation": ""
+        },
+        "note": {
+          "clinicalNotes": "Calm and oriented."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "Nausea and vomiting (0–7)",
+          "Tremor (0–7)",
+          "Paroxysmal sweats (0–7)",
+          "Anxiety (0–7)",
+          "Agitation (0–7)",
+          "Tactile disturbances (0–7)",
+          "Auditory disturbances (0–7)",
+          "Visual disturbances (0–7)",
+          "Headache / fullness in head (0–7)",
+          "Orientation and clouding of sensorium (0–4)"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing scored item(s): Nausea and vomiting (0–7), Tremor (0–7), Paroxysmal sweats (0–7), Anxiety (0–7), Agitation (0–7), Tactile disturbances (0–7), Auditory disturbances (0–7), Visual disturbances (0–7), Headache / fullness in head (0–7), Orientation and clouding of sensorium (0–4).",
+            "suggestedAction": "Complete all scored items and re-evaluate."
+          }
+        ]
+      }
+    }
+  ]
+}

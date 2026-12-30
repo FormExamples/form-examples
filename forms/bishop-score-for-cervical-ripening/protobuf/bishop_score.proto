@@ -1,0 +1,78 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: bishop_score
+
+syntax = "proto3";
+
+package form_examples.bishop_score_for_cervical_ripening;
+
+enum BishopScoreStatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum BishopScoreCareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_LABOUR_WARD = 1;  // labour-ward
+  CARESETTING_ANTENATAL_WARD = 2;  // antenatal-ward
+  CARESETTING_MATERNITY_TRIAGE = 3;  // maternity-triage
+}
+
+enum BishopScoreDilationEnum {
+  DILATION_UNSPECIFIED = 0;
+  DILATION_V_0 = 1;  // 0
+  DILATION_V_1 = 2;  // 1
+  DILATION_V_2 = 3;  // 2
+  DILATION_V_3 = 4;  // 3
+}
+
+enum BishopScoreEffacementEnum {
+  EFFACEMENT_UNSPECIFIED = 0;
+  EFFACEMENT_V_0 = 1;  // 0
+  EFFACEMENT_V_1 = 2;  // 1
+  EFFACEMENT_V_2 = 3;  // 2
+  EFFACEMENT_V_3 = 4;  // 3
+}
+
+enum BishopScoreStationEnum {
+  STATION_UNSPECIFIED = 0;
+  STATION_V_0 = 1;  // 0
+  STATION_V_1 = 2;  // 1
+  STATION_V_2 = 3;  // 2
+  STATION_V_3 = 4;  // 3
+}
+
+enum BishopScoreConsistencyEnum {
+  CONSISTENCY_UNSPECIFIED = 0;
+  CONSISTENCY_V_0 = 1;  // 0
+  CONSISTENCY_V_1 = 2;  // 1
+  CONSISTENCY_V_2 = 3;  // 2
+}
+
+enum BishopScorePositionEnum {
+  POSITION_UNSPECIFIED = 0;
+  POSITION_V_0 = 1;  // 0
+  POSITION_V_1 = 2;  // 1
+  POSITION_V_2 = 3;  // 2
+}
+
+message BishopScore {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  BishopScoreStatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  BishopScoreCareSettingEnum care_setting = 10;  // VARCHAR(30)
+  BishopScoreDilationEnum dilation = 11;  // VARCHAR(5)
+  BishopScoreEffacementEnum effacement = 12;  // VARCHAR(5)
+  BishopScoreStationEnum station = 13;  // VARCHAR(5)
+  BishopScoreConsistencyEnum consistency = 14;  // VARCHAR(5)
+  BishopScorePositionEnum position = 15;  // VARCHAR(5)
+  string clinical_notes = 16;  // TEXT
+}

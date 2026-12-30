@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE lawton_iadl_scale_grade_flag SYSTEM "lawton_iadl_scale_grade_flag.dtd">
+<lawton_iadl_scale_grade_flag xmlns="https://formexamples.github.io/lawton-iadl-scale/xml">
+<id>0c450d47-68a0-59d8-b3dc-b54ba2a0f7a3</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<lawton_iadl_scale_grade_id>6a9bef54-7a56-596f-975e-9140b5d4f731</lawton_iadl_scale_grade_id>
+<flag_id>1f620d3d-bc55-5053-bcb1-99d74f4b1a47</flag_id>
+<category>medication-management-risk</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</lawton_iadl_scale_grade_flag>

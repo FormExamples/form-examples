@@ -1,0 +1,32 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: cpot_pain_tool_grade_rule
+
+syntax = "proto3";
+
+package form_examples.critical_care_pain_observation_tool;
+
+enum CpotPainToolGradeRuleInstrumentEnum {
+  INSTRUMENT_UNSPECIFIED = 0;
+  INSTRUMENT_CPOT_SCALE = 1;  // cpot-scale
+}
+
+enum CpotPainToolGradeRuleBandEnum {
+  BAND_UNSPECIFIED = 0;
+  BAND_NO_SIGNIFICANT_PAIN = 1;  // no-significant-pain
+  BAND_SIGNIFICANT_PAIN = 2;  // significant-pain
+  BAND_SEVERE_PAIN = 3;  // severe-pain
+}
+
+message CpotPainToolGradeRule {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string cpot_pain_tool_grade_id = 5;  // UUID — uuid
+  string rule_id = 6;  // VARCHAR(60) — max 60 chars
+  CpotPainToolGradeRuleInstrumentEnum instrument = 7;  // VARCHAR(30)
+  int32 points = 8;  // INT
+  CpotPainToolGradeRuleBandEnum band = 9;  // VARCHAR(30)
+  string category = 10;  // VARCHAR(60) — max 60 chars
+  string description = 11;  // VARCHAR(500) — max 500 chars
+}

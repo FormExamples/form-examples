@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "e32715f7-a0e4-507d-b808-204ab742aca7"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "severe-opioid-withdrawal"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  cowsWithdrawalScaleGradeId: "1277db96-b8ef-5c84-a00d-c2e21b5ed64e"

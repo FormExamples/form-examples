@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "169ff5e0-1484-5d4e-9423-395de0774f51"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "ciwa-ar"
+  points: 1
+  band: "absent-or-mild"
+  category: "criterion"
+  description: "Sample grading rule"
+  ciwaArScaleGradeId: "29b5ddde-a7d0-5ed7-8c6c-7b4502328a50"

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE flacc_pain_scale_grade SYSTEM "flacc_pain_scale_grade.dtd">
+<flacc_pain_scale_grade xmlns="https://formexamples.github.io/flacc-paediatric-pain-scale/xml">
+<id>33cb70f9-2c27-561b-a12a-8eb113f2c3ff</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<flacc_pain_scale_id>0dea4f58-2856-5fc7-b90e-0ffff4db1ef4</flacc_pain_scale_id>
+<score>5</score>
+<risk_band>relaxed-comfortable</risk_band>
+<recommended_action></recommended_action>
+<graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
+</flacc_pain_scale_grade>

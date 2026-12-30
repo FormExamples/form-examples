@@ -1,0 +1,37 @@
+{
+  "resourceType": "DetectedIssue",
+  "id": "7846f4d7-19bf-5b85-9d90-b6c0bd424672",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "urn:form-examples:four-ts-score-for-heparin-induced-thrombocytopenia",
+          "code": "grading-fired-rule",
+          "display": "General"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "urn:form-examples:four-ts-score-for-heparin-induced-thrombocytopenia:rules",
+        "code": "RULE-001",
+        "display": "Example grading rule"
+      }
+    ]
+  },
+  "severity": "moderate",
+  "subject": {
+    "reference": "Patient/53d97ac8-ab0a-58ad-afc5-05e4962f6f03"
+  },
+  "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+  "detail": "Example text."
+}

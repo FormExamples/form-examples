@@ -1,0 +1,68 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: four_ts_hit_score
+
+syntax = "proto3";
+
+package form_examples.four_ts_score_for_heparin_induced_thrombocytopenia;
+
+enum FourTsHitScoreStatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum FourTsHitScoreCareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_INPATIENT_WARD = 1;  // inpatient-ward
+  CARESETTING_ICU = 2;  // icu
+  CARESETTING_HAEMATOLOGY = 3;  // haematology
+  CARESETTING_SURGICAL_WARD = 4;  // surgical-ward
+}
+
+enum FourTsHitScoreThrombocytopeniaEnum {
+  THROMBOCYTOPENIA_UNSPECIFIED = 0;
+  THROMBOCYTOPENIA_DROP_UNDER_30_OR_NADIR_UNDER_10 = 1;  // drop-under-30-or-nadir-under-10
+  THROMBOCYTOPENIA_DROP_30_TO_50_OR_NADIR_10_19 = 2;  // drop-30-to-50-or-nadir-10-19
+  THROMBOCYTOPENIA_DROP_OVER_50_NADIR_20 = 3;  // drop-over-50-nadir-20
+}
+
+enum FourTsHitScoreTimingEnum {
+  TIMING_UNSPECIFIED = 0;
+  TIMING_WITHIN_4D_NO_RECENT_EXPOSURE = 1;  // within-4d-no-recent-exposure
+  TIMING_CONSISTENT_UNCLEAR_OR_AFTER_10D = 2;  // consistent-unclear-or-after-10d
+  TIMING_DAYS_5_TO_10_OR_PRIOR_30D = 3;  // days-5-to-10-or-prior-30d
+}
+
+enum FourTsHitScoreThrombosisEnum {
+  THROMBOSIS_UNSPECIFIED = 0;
+  THROMBOSIS_NONE = 1;  // none
+  THROMBOSIS_PROGRESSIVE_RECURRENT_OR_SUSPECTED = 2;  // progressive-recurrent-or-suspected
+  THROMBOSIS_NEW_THROMBOSIS_OR_SKIN_NECROSIS = 3;  // new-thrombosis-or-skin-necrosis
+}
+
+enum FourTsHitScoreOtherCausesEnum {
+  OTHERCAUSES_UNSPECIFIED = 0;
+  OTHERCAUSES_DEFINITE = 1;  // definite
+  OTHERCAUSES_POSSIBLE = 2;  // possible
+  OTHERCAUSES_NONE_APPARENT = 3;  // none-apparent
+}
+
+message FourTsHitScore {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  FourTsHitScoreStatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  FourTsHitScoreCareSettingEnum care_setting = 10;  // VARCHAR(30)
+  FourTsHitScoreThrombocytopeniaEnum thrombocytopenia = 11;  // VARCHAR(35)
+  FourTsHitScoreTimingEnum timing = 12;  // VARCHAR(35)
+  FourTsHitScoreThrombosisEnum thrombosis = 13;  // VARCHAR(35)
+  FourTsHitScoreOtherCausesEnum other_causes = 14;  // VARCHAR(20)
+  string clinical_notes = 15;  // TEXT
+}

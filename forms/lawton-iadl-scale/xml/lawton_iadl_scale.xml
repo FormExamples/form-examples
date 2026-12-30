@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE lawton_iadl_scale SYSTEM "lawton_iadl_scale.dtd">
+<lawton_iadl_scale xmlns="https://formexamples.github.io/lawton-iadl-scale/xml">
+<id>95bf65a2-67b0-53ee-a677-286fa5615e5b</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>87e27390-eb51-584a-bd40-1f33304f986f</patient_id>
+<clinician_id>1ca5018d-98f2-58d3-9e9b-a89e33cee01e</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>geriatric-clinic</care_setting>
+<telephone>independent</telephone>
+<shopping>independent</shopping>
+<food_preparation>independent</food_preparation>
+<housekeeping>independent</housekeeping>
+<laundry>independent</laundry>
+<transportation>independent</transportation>
+<medications>independent</medications>
+<finances>independent</finances>
+<clinical_notes>Example text.</clinical_notes>
+</lawton_iadl_scale>

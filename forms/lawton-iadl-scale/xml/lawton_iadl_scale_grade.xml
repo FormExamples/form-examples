@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE lawton_iadl_scale_grade SYSTEM "lawton_iadl_scale_grade.dtd">
+<lawton_iadl_scale_grade xmlns="https://formexamples.github.io/lawton-iadl-scale/xml">
+<id>6a9bef54-7a56-596f-975e-9140b5d4f731</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<lawton_iadl_scale_id>95bf65a2-67b0-53ee-a677-286fa5615e5b</lawton_iadl_scale_id>
+<score>5</score>
+<risk_band>high-function-independent</risk_band>
+<recommended_action></recommended_action>
+<graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
+</lawton_iadl_scale_grade>

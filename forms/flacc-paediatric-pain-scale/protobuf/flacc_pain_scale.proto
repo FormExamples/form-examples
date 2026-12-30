@@ -1,0 +1,76 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: flacc_pain_scale
+
+syntax = "proto3";
+
+package form_examples.flacc_paediatric_pain_scale;
+
+enum FlaccPainScaleStatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum FlaccPainScaleCareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_PAEDIATRIC_WARD = 1;  // paediatric-ward
+  CARESETTING_PAEDIATRIC_ED = 2;  // paediatric-ed
+  CARESETTING_PACU = 3;  // pacu
+  CARESETTING_PICU = 4;  // picu
+}
+
+enum FlaccPainScaleFaceEnum {
+  FACE_UNSPECIFIED = 0;
+  FACE_V_0 = 1;  // 0
+  FACE_V_1 = 2;  // 1
+  FACE_V_2 = 3;  // 2
+}
+
+enum FlaccPainScaleLegsEnum {
+  LEGS_UNSPECIFIED = 0;
+  LEGS_V_0 = 1;  // 0
+  LEGS_V_1 = 2;  // 1
+  LEGS_V_2 = 3;  // 2
+}
+
+enum FlaccPainScaleActivityEnum {
+  ACTIVITY_UNSPECIFIED = 0;
+  ACTIVITY_V_0 = 1;  // 0
+  ACTIVITY_V_1 = 2;  // 1
+  ACTIVITY_V_2 = 3;  // 2
+}
+
+enum FlaccPainScaleCryEnum {
+  CRY_UNSPECIFIED = 0;
+  CRY_V_0 = 1;  // 0
+  CRY_V_1 = 2;  // 1
+  CRY_V_2 = 3;  // 2
+}
+
+enum FlaccPainScaleConsolabilityEnum {
+  CONSOLABILITY_UNSPECIFIED = 0;
+  CONSOLABILITY_V_0 = 1;  // 0
+  CONSOLABILITY_V_1 = 2;  // 1
+  CONSOLABILITY_V_2 = 3;  // 2
+}
+
+message FlaccPainScale {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  FlaccPainScaleStatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  FlaccPainScaleCareSettingEnum care_setting = 10;  // VARCHAR(30)
+  FlaccPainScaleFaceEnum face = 11;  // VARCHAR(5)
+  FlaccPainScaleLegsEnum legs = 12;  // VARCHAR(5)
+  FlaccPainScaleActivityEnum activity = 13;  // VARCHAR(5)
+  FlaccPainScaleCryEnum cry = 14;  // VARCHAR(5)
+  FlaccPainScaleConsolabilityEnum consolability = 15;  // VARCHAR(5)
+  string clinical_notes = 16;  // TEXT
+}

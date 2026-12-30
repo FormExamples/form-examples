@@ -1,0 +1,37 @@
+{
+  "resourceType": "DetectedIssue",
+  "id": "5858c5c5-e891-5aa4-8a1f-1bbdd7e7769e",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "urn:form-examples:barthel-index-for-activities-of-daily-living",
+          "code": "grading-additional-flag",
+          "display": "high-care-dependency"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "urn:form-examples:barthel-index-for-activities-of-daily-living:flags",
+        "code": "FLAG-001",
+        "display": "Safety flag"
+      }
+    ]
+  },
+  "severity": "low",
+  "subject": {
+    "reference": "Patient/88e5f52b-ce04-5818-b194-5690e4066fd9"
+  },
+  "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+  "detail": "Clinical flag detected."
+}

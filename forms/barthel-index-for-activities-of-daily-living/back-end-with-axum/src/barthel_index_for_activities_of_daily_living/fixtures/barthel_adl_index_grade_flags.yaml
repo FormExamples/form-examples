@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "a5e4ec62-df44-5e78-bd9d-d162fd2a59e4"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "high-care-dependency"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  barthelAdlIndexGradeId: "8d7937a4-0d43-5ccb-995b-27efebd07436"

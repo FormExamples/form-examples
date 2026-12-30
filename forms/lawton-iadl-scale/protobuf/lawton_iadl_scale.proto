@@ -1,0 +1,92 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: lawton_iadl_scale
+
+syntax = "proto3";
+
+package form_examples.lawton_iadl_scale;
+
+enum LawtonIadlScaleStatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum LawtonIadlScaleCareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_GERIATRIC_CLINIC = 1;  // geriatric-clinic
+  CARESETTING_PRIMARY_CARE = 2;  // primary-care
+  CARESETTING_COMMUNITY = 3;  // community
+  CARESETTING_DISCHARGE_PLANNING = 4;  // discharge-planning
+}
+
+enum LawtonIadlScaleTelephoneEnum {
+  TELEPHONE_UNSPECIFIED = 0;
+  TELEPHONE_INDEPENDENT = 1;  // independent
+  TELEPHONE_DEPENDENT = 2;  // dependent
+}
+
+enum LawtonIadlScaleShoppingEnum {
+  SHOPPING_UNSPECIFIED = 0;
+  SHOPPING_INDEPENDENT = 1;  // independent
+  SHOPPING_DEPENDENT = 2;  // dependent
+}
+
+enum LawtonIadlScaleFoodPreparationEnum {
+  FOODPREPARATION_UNSPECIFIED = 0;
+  FOODPREPARATION_INDEPENDENT = 1;  // independent
+  FOODPREPARATION_DEPENDENT = 2;  // dependent
+}
+
+enum LawtonIadlScaleHousekeepingEnum {
+  HOUSEKEEPING_UNSPECIFIED = 0;
+  HOUSEKEEPING_INDEPENDENT = 1;  // independent
+  HOUSEKEEPING_DEPENDENT = 2;  // dependent
+}
+
+enum LawtonIadlScaleLaundryEnum {
+  LAUNDRY_UNSPECIFIED = 0;
+  LAUNDRY_INDEPENDENT = 1;  // independent
+  LAUNDRY_DEPENDENT = 2;  // dependent
+}
+
+enum LawtonIadlScaleTransportationEnum {
+  TRANSPORTATION_UNSPECIFIED = 0;
+  TRANSPORTATION_INDEPENDENT = 1;  // independent
+  TRANSPORTATION_DEPENDENT = 2;  // dependent
+}
+
+enum LawtonIadlScaleMedicationsEnum {
+  MEDICATIONS_UNSPECIFIED = 0;
+  MEDICATIONS_INDEPENDENT = 1;  // independent
+  MEDICATIONS_DEPENDENT = 2;  // dependent
+}
+
+enum LawtonIadlScaleFinancesEnum {
+  FINANCES_UNSPECIFIED = 0;
+  FINANCES_INDEPENDENT = 1;  // independent
+  FINANCES_DEPENDENT = 2;  // dependent
+}
+
+message LawtonIadlScale {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  LawtonIadlScaleStatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  LawtonIadlScaleCareSettingEnum care_setting = 10;  // VARCHAR(30)
+  LawtonIadlScaleTelephoneEnum telephone = 11;  // VARCHAR(15)
+  LawtonIadlScaleShoppingEnum shopping = 12;  // VARCHAR(15)
+  LawtonIadlScaleFoodPreparationEnum food_preparation = 13;  // VARCHAR(15)
+  LawtonIadlScaleHousekeepingEnum housekeeping = 14;  // VARCHAR(15)
+  LawtonIadlScaleLaundryEnum laundry = 15;  // VARCHAR(15)
+  LawtonIadlScaleTransportationEnum transportation = 16;  // VARCHAR(15)
+  LawtonIadlScaleMedicationsEnum medications = 17;  // VARCHAR(15)
+  LawtonIadlScaleFinancesEnum finances = 18;  // VARCHAR(15)
+  string clinical_notes = 19;  // TEXT
+}

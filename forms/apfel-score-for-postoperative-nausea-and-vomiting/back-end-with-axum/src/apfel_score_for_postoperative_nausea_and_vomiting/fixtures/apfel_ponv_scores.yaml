@@ -1,0 +1,15 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "32b0e734-7cb6-51da-bf10-7baae401854a"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "pre-op-clinic"
+  femaleSex: "no"
+  nonSmoker: "no"
+  historyPonvOrMotionSickness: "no"
+  postopOpioidsExpected: "no"
+  clinicalNotes: "Low PONV risk."
+  patientId: "880cdaa4-2395-59b9-9220-39f392c5f1ef"
+  clinicianId: null

@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "eab67ce5-1dc9-554b-a97b-2dd2eda47cf6",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/8cd6868c-2544-5a2d-bdb8-98707f1d51e3"
+  },
+  "encounter": {
+    "reference": "Encounter/27a8c67b-1888-556a-b53a-4a942728f203"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "Apfel Score For Postoperative Nausea And Vomiting grading result",
+  "summary": "Score: 5; Risk Band: low-risk; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

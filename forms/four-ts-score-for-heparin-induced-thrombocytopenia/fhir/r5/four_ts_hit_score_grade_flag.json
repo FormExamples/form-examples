@@ -1,0 +1,37 @@
+{
+  "resourceType": "DetectedIssue",
+  "id": "2d5fd898-c729-54f2-a339-3aa674a47d5f",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "urn:form-examples:four-ts-score-for-heparin-induced-thrombocytopenia",
+          "code": "grading-additional-flag",
+          "display": "stop-all-heparin"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "urn:form-examples:four-ts-score-for-heparin-induced-thrombocytopenia:flags",
+        "code": "FLAG-001",
+        "display": "Safety flag"
+      }
+    ]
+  },
+  "severity": "low",
+  "subject": {
+    "reference": "Patient/53d97ac8-ab0a-58ad-afc5-05e4962f6f03"
+  },
+  "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+  "detail": "Clinical flag detected."
+}

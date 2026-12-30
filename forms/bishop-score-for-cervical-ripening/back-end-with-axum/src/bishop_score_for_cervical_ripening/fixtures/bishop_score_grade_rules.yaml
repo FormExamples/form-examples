@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "21d0f61c-1b62-5d53-913a-a893544c1ea9"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "bishop-score"
+  points: 1
+  band: "unfavourable-ripening-needed"
+  category: "criterion"
+  description: "Sample grading rule"
+  bishopScoreGradeId: "919aecfb-9bf8-585c-b080-bf1868426b21"

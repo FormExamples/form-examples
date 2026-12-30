@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE apfel_ponv_score SYSTEM "apfel_ponv_score.dtd">
+<apfel_ponv_score xmlns="https://formexamples.github.io/apfel-score-for-postoperative-nausea-and-vomiting/xml">
+<id>27a8c67b-1888-556a-b53a-4a942728f203</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>8cd6868c-2544-5a2d-bdb8-98707f1d51e3</patient_id>
+<clinician_id>eb258461-31e5-5de2-981b-5d8cc1f84ed4</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>pre-op-clinic</care_setting>
+<female_sex>yes</female_sex>
+<non_smoker>yes</non_smoker>
+<history_ponv_or_motion_sickness>yes</history_ponv_or_motion_sickness>
+<postop_opioids_expected>yes</postop_opioids_expected>
+<clinical_notes>Example text.</clinical_notes>
+</apfel_ponv_score>

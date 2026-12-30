@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE bishop_score_grade_flag SYSTEM "bishop_score_grade_flag.dtd">
+<bishop_score_grade_flag xmlns="https://formexamples.github.io/bishop-score-for-cervical-ripening/xml">
+<id>4fec9ae8-6058-51f7-820a-6fe96dec30fd</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<bishop_score_grade_id>51035800-26f4-544f-a6f7-b28096b56515</bishop_score_grade_id>
+<flag_id>19a6f378-af14-552a-97b6-4e69b1942a1b</flag_id>
+<category>cervical-ripening-indicated</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</bishop_score_grade_flag>

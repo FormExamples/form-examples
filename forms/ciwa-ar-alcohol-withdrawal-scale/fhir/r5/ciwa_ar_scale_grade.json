@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "4fafb187-81db-5032-a509-0380194cd146",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/03ff650f-4b2e-5c82-a91b-de8263dee061"
+  },
+  "encounter": {
+    "reference": "Encounter/043f94a8-cc57-52f0-9b38-1ddecfb1dec1"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "Ciwa Ar Alcohol Withdrawal Scale grading result",
+  "summary": "Score: 5; Risk Band: absent-or-mild; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

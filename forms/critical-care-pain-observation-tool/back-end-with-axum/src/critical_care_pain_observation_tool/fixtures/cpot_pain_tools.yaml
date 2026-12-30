@@ -1,0 +1,15 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "692f95c7-8438-58af-9118-f22ae9ae0b37"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "icu"
+  facialExpression: "0"
+  bodyMovements: "0"
+  muscleTension: "0"
+  ventilatorOrVocalization: "0"
+  clinicalNotes: "Comfortable on ventilator."
+  patientId: "b6a44c7a-c8d2-53fb-a2d1-b4dd91a942b0"
+  clinicianId: null

@@ -1,0 +1,16 @@
+#[allow(unused_imports)]
+use crate::{db, seed};
+use axa_test::prelude::*;
+use serial_test::serial;
+use apfel_score_for_postoperative_nausea_and_vomiting::app::App;
+
+#[tokio::test]
+#[serial]
+async fn can_get_apfel_ponv_score_grade_rules() {
+    request::<App, _, _>(|request, _ctx| async move {
+        let res = request.get("/api/apfel-score-for-postoperative-nausea-and-vomiting/apfel_ponv_score_grade_rules").await;
+        assert_eq!(res.status_code(), 200);
+        let content_type = res.headers().get("content-type").and_then(|v| v.to_str().ok()).unwrap_or("");
+        assert!(content_type.contains("json"), "expected JSON, got {content_type:?}");
+    }).await;
+}

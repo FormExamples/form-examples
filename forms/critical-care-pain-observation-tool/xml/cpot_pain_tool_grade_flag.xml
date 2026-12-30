@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE cpot_pain_tool_grade_flag SYSTEM "cpot_pain_tool_grade_flag.dtd">
+<cpot_pain_tool_grade_flag xmlns="https://formexamples.github.io/critical-care-pain-observation-tool/xml">
+<id>b655c519-3a7e-5377-880a-bbd9da49875d</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<cpot_pain_tool_grade_id>f25cb531-9629-511b-ad1a-8e42b04b6f9f</cpot_pain_tool_grade_id>
+<flag_id>a9d3cdfc-98a8-5450-a3c2-769dddbb3a3e</flag_id>
+<category>significant-icu-pain</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</cpot_pain_tool_grade_flag>

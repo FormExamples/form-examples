@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE cpot_pain_tool_grade SYSTEM "cpot_pain_tool_grade.dtd">
+<cpot_pain_tool_grade xmlns="https://formexamples.github.io/critical-care-pain-observation-tool/xml">
+<id>f25cb531-9629-511b-ad1a-8e42b04b6f9f</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<cpot_pain_tool_id>7f40cd9d-fddd-508d-a13d-8dc02332f26a</cpot_pain_tool_id>
+<score>5</score>
+<risk_band>no-significant-pain</risk_band>
+<recommended_action></recommended_action>
+<graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
+</cpot_pain_tool_grade>

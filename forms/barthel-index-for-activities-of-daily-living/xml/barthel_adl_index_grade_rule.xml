@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE barthel_adl_index_grade_rule SYSTEM "barthel_adl_index_grade_rule.dtd">
+<barthel_adl_index_grade_rule xmlns="https://formexamples.github.io/barthel-index-for-activities-of-daily-living/xml">
+<id>db0236c9-584d-5068-aa2d-d99920efaf38</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<barthel_adl_index_grade_id>bdb85442-6f11-5f66-9d74-a2de431c9960</barthel_adl_index_grade_id>
+<rule_id>b9bbaaa4-eb61-5bc5-a22f-84dab86f1895</rule_id>
+<instrument>barthel-index</instrument>
+<points>1</points>
+<band>slight-or-independent</band>
+<category>General</category>
+<description>Example text.</description>
+</barthel_adl_index_grade_rule>

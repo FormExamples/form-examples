@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "29ccfeca-6c1f-56bc-a78a-e90087c0bd70"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "flacc-scale"
+  points: 1
+  band: "relaxed-comfortable"
+  category: "criterion"
+  description: "Sample grading rule"
+  flaccPainScaleGradeId: "85d430f2-0c49-5fcb-8bd3-632145462901"

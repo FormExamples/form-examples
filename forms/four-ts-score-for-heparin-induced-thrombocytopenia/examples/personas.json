@@ -1,0 +1,245 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for 4Ts Score for Heparin-Induced Thrombocytopenia (HIT). `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "low-probability-0",
+      "description": "Early platelet drop with definite sepsis — 4Ts 0, HIT unlikely.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr C. Evans",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T09:00",
+          "careSetting": "inpatient-ward"
+        },
+        "identification": {
+          "patientIdentifier": "HAE-1001"
+        },
+        "fourTs": {
+          "thrombocytopenia": "drop-under-30-or-nadir-under-10",
+          "timing": "within-4d-no-recent-exposure",
+          "thrombosis": "none",
+          "otherCauses": "definite"
+        },
+        "note": {
+          "clinicalNotes": "Sepsis-related thrombocytopenia on day 2 of admission."
+        }
+      },
+      "expected": {
+        "score": 0,
+        "riskBand": "low-probability",
+        "recommendedAction": "Low probability of HIT (0–3; NPV >99%) — HIT testing generally not indicated; investigate alternative causes of thrombocytopenia.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "intermediate-probability-4",
+      "description": "40% drop around day 7, suspected clot, possible other cause — 4Ts 4.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr C. Evans",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T09:00",
+          "careSetting": "inpatient-ward"
+        },
+        "identification": {
+          "patientIdentifier": "HAE-1001"
+        },
+        "fourTs": {
+          "thrombocytopenia": "drop-30-to-50-or-nadir-10-19",
+          "timing": "consistent-unclear-or-after-10d",
+          "thrombosis": "progressive-recurrent-or-suspected",
+          "otherCauses": "possible"
+        },
+        "note": {
+          "clinicalNotes": "Sepsis-related thrombocytopenia on day 2 of admission."
+        }
+      },
+      "expected": {
+        "score": 4,
+        "riskBand": "intermediate-probability",
+        "recommendedAction": "Intermediate probability of HIT (4–5) — stop heparin, consider alternative non-heparin anticoagulation while awaiting PF4 antibody testing, and discuss with haematology.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-4TS-T1",
+            "instrument": "four-ts-score",
+            "points": 1,
+            "band": "",
+            "category": "platelets",
+            "description": "Platelet fall 30–50% or nadir 10–19 x10^9/L (+1)."
+          },
+          {
+            "id": "R-4TS-T2",
+            "instrument": "four-ts-score",
+            "points": 1,
+            "band": "",
+            "category": "timing",
+            "description": "Consistent with days 5–10 (unclear), onset >10 days, or <=1 day with exposure 30–100 days ago (+1)."
+          },
+          {
+            "id": "R-4TS-T3",
+            "instrument": "four-ts-score",
+            "points": 1,
+            "band": "",
+            "category": "thrombosis",
+            "description": "Progressive/recurrent thrombosis, non-necrotizing skin lesions, or suspected thrombosis (+1)."
+          },
+          {
+            "id": "R-4TS-T4",
+            "instrument": "four-ts-score",
+            "points": 1,
+            "band": "",
+            "category": "differential",
+            "description": "Possible other cause present (+1)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-4TS-STOP-HEP-001",
+            "category": "stop-all-heparin",
+            "priority": "high",
+            "description": "Intermediate or high 4Ts score (>=4) — do NOT delay discontinuing heparin while awaiting HIT assay.",
+            "suggestedAction": "Discontinue all unfractionated heparin, LMWH, and heparin flushes immediately and consult haematology."
+          }
+        ]
+      }
+    },
+    {
+      "name": "high-probability-8",
+      "description": ">50% platelet drop day 7, new DVT, no other cause — 4Ts 8, stop heparin immediately.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr C. Evans",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T09:00",
+          "careSetting": "inpatient-ward"
+        },
+        "identification": {
+          "patientIdentifier": "HAE-1001"
+        },
+        "fourTs": {
+          "thrombocytopenia": "drop-over-50-nadir-20",
+          "timing": "days-5-to-10-or-prior-30d",
+          "thrombosis": "new-thrombosis-or-skin-necrosis",
+          "otherCauses": "none-apparent"
+        },
+        "note": {
+          "clinicalNotes": "Sepsis-related thrombocytopenia on day 2 of admission."
+        }
+      },
+      "expected": {
+        "score": 8,
+        "riskBand": "high-probability",
+        "recommendedAction": "High probability of HIT (6–8) — stop ALL heparin immediately (including flushes/line locks), start non-heparin anticoagulant (e.g. argatroban/danaparoid/fondaparinux), send HIT PF4 immunoassay, and obtain urgent haematology consult.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-4TS-T1",
+            "instrument": "four-ts-score",
+            "points": 2,
+            "band": "",
+            "category": "platelets",
+            "description": "Platelet fall >50% and nadir >=20 x10^9/L (+2)."
+          },
+          {
+            "id": "R-4TS-T2",
+            "instrument": "four-ts-score",
+            "points": 2,
+            "band": "",
+            "category": "timing",
+            "description": "Clear onset days 5–10 or <=1 day with heparin within 30 days (+2)."
+          },
+          {
+            "id": "R-4TS-T3",
+            "instrument": "four-ts-score",
+            "points": 2,
+            "band": "",
+            "category": "thrombosis",
+            "description": "Confirmed new thrombosis, skin necrosis, or acute systemic reaction after IV heparin (+2)."
+          },
+          {
+            "id": "R-4TS-T4",
+            "instrument": "four-ts-score",
+            "points": 2,
+            "band": "",
+            "category": "differential",
+            "description": "No other apparent cause for thrombocytopenia (+2)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-4TS-STOP-HEP-001",
+            "category": "stop-all-heparin",
+            "priority": "high",
+            "description": "Intermediate or high 4Ts score (>=4) — do NOT delay discontinuing heparin while awaiting HIT assay.",
+            "suggestedAction": "Discontinue all unfractionated heparin, LMWH, and heparin flushes immediately and consult haematology."
+          },
+          {
+            "id": "F-4TS-THROMB-001",
+            "category": "hit-thrombosis",
+            "priority": "high",
+            "description": "New thrombosis or heparin skin necrosis recorded — HITT carries high limb/life-threatening risk.",
+            "suggestedAction": "Initiate therapeutic-intensity non-heparin anticoagulation immediately and avoid platelet transfusion or warfarin loading."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "All 4Ts criteria unanswered — withheld low-probability result.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr C. Evans",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T09:00",
+          "careSetting": "inpatient-ward"
+        },
+        "identification": {
+          "patientIdentifier": "HAE-1001"
+        },
+        "fourTs": {
+          "thrombocytopenia": "",
+          "timing": "",
+          "thrombosis": "",
+          "otherCauses": ""
+        },
+        "note": {
+          "clinicalNotes": "Sepsis-related thrombocytopenia on day 2 of admission."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "Thrombocytopenia",
+          "Timing of platelet count fall",
+          "Thrombosis or other sequelae",
+          "Other causes for thrombocytopenia"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing scored item(s): Thrombocytopenia, Timing of platelet count fall, Thrombosis or other sequelae, Other causes for thrombocytopenia.",
+            "suggestedAction": "Complete all scored items and re-evaluate."
+          }
+        ]
+      }
+    }
+  ]
+}

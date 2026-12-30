@@ -1,0 +1,34 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: cpot_pain_tool_grade_flag
+
+syntax = "proto3";
+
+package form_examples.critical_care_pain_observation_tool;
+
+enum CpotPainToolGradeFlagCategoryEnum {
+  CATEGORY_UNSPECIFIED = 0;
+  CATEGORY_SIGNIFICANT_ICU_PAIN = 1;  // significant-icu-pain
+  CATEGORY_VENTILATOR_DYSSYNCHRONY = 2;  // ventilator-dyssynchrony
+  CATEGORY_INCOMPLETE_ASSESSMENT = 3;  // incomplete-assessment
+  CATEGORY_OTHER = 4;  // other
+}
+
+enum CpotPainToolGradeFlagPriorityEnum {
+  PRIORITY_UNSPECIFIED = 0;
+  PRIORITY_LOW = 1;  // low
+  PRIORITY_MEDIUM = 2;  // medium
+  PRIORITY_HIGH = 3;  // high
+}
+
+message CpotPainToolGradeFlag {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string cpot_pain_tool_grade_id = 5;  // UUID — uuid
+  string flag_id = 6;  // VARCHAR(60) — max 60 chars
+  CpotPainToolGradeFlagCategoryEnum category = 7;  // VARCHAR(60)
+  CpotPainToolGradeFlagPriorityEnum priority = 8;  // VARCHAR(15)
+  string description = 9;  // VARCHAR(500) — max 500 chars
+  string suggested_action = 10;  // VARCHAR(500) — max 500 chars
+}

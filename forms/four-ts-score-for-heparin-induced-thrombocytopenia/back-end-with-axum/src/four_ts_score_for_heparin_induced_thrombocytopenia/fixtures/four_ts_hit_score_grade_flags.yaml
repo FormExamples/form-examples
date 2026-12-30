@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "b29c768d-d028-5ca2-864a-40c93193bced"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "stop-all-heparin"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  fourTsHitScoreGradeId: "72fac40e-6a65-5b47-a080-31737fd68a4a"

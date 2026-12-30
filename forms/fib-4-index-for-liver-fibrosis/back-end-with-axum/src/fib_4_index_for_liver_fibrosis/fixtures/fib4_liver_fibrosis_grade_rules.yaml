@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "f9e1007f-4d2b-5acf-90b4-1967bab0bc3b"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "fib-4"
+  points: 1
+  band: "low-risk-fibrosis"
+  category: "criterion"
+  description: "Sample grading rule"
+  fib4LiverFibrosisGradeId: "f31d2fac-60f6-50fe-8adb-604b7d738dad"

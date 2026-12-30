@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "769df8f2-0a61-5d59-a7f4-5719b2db3a47"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "medication-management-risk"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  lawtonIadlScaleGradeId: "f055b088-1499-5ac7-b6e9-6e6582491b93"

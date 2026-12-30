@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "85d430f2-0c49-5fcb-8bd3-632145462901"
+  deletedAt: null
+  score: 0
+  riskBand: "relaxed-comfortable"
+  recommendedAction: "Continue routine observations."
+  gradedAt: "2026-01-01T00:00:00Z"
+  flaccPainScaleId: "a84d65d3-ec44-5c5f-a7ca-e0256f93afa8"
+  provisional: false
+  missingItems: []

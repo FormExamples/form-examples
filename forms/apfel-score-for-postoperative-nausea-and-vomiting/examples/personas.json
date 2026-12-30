@@ -1,0 +1,214 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for Apfel Score for Postoperative Nausea and Vomiting (PONV). `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "low-risk-0",
+      "description": "Zero Apfel risk factors — 10% PONV risk.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr F. Morris",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T08:00",
+          "careSetting": "pre-op-clinic"
+        },
+        "identification": {
+          "patientIdentifier": "ANA-2401"
+        },
+        "apfel": {
+          "femaleSex": "no",
+          "nonSmoker": "no",
+          "historyPonvOrMotionSickness": "no",
+          "postopOpioidsExpected": "no"
+        },
+        "note": {
+          "clinicalNotes": "Day-case hernia repair under local/regional anaesthesia."
+        }
+      },
+      "expected": {
+        "score": 0,
+        "riskBand": "low-risk",
+        "recommendedAction": "Low PONV risk (10–21%) — consider 0–1 prophylactic antiemetic or wait-and-see with rescue antiemetic prescribed (SAMBA 2020 guidelines).",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "moderate-risk-2",
+      "description": "Female non-smoker without prior PONV or opioids — Apfel 2 (39% risk).",
+      "state": {
+        "context": {
+          "clinicianName": "Dr F. Morris",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T08:00",
+          "careSetting": "pre-op-clinic"
+        },
+        "identification": {
+          "patientIdentifier": "ANA-2401"
+        },
+        "apfel": {
+          "femaleSex": "yes",
+          "nonSmoker": "yes",
+          "historyPonvOrMotionSickness": "no",
+          "postopOpioidsExpected": "no"
+        },
+        "note": {
+          "clinicalNotes": "Day-case hernia repair under local/regional anaesthesia."
+        }
+      },
+      "expected": {
+        "score": 2,
+        "riskBand": "moderate-risk",
+        "recommendedAction": "Moderate PONV risk (~39%) — administer 2 prophylactic antiemetics from distinct classes (e.g. dexamethasone at induction + ondansetron before emergence).",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-APFEL-SEX",
+            "instrument": "apfel-ponv",
+            "points": 1,
+            "band": "",
+            "category": "patient-factor",
+            "description": "Female sex (+1)."
+          },
+          {
+            "id": "R-APFEL-SMOKE",
+            "instrument": "apfel-ponv",
+            "points": 1,
+            "band": "",
+            "category": "patient-factor",
+            "description": "Non-smoker (+1)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "high-risk-4",
+      "description": "All four Apfel risk factors present — Apfel 4 (79% risk), multimodal TIVA + antiemetics.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr F. Morris",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T08:00",
+          "careSetting": "pre-op-clinic"
+        },
+        "identification": {
+          "patientIdentifier": "ANA-2401"
+        },
+        "apfel": {
+          "femaleSex": "yes",
+          "nonSmoker": "yes",
+          "historyPonvOrMotionSickness": "yes",
+          "postopOpioidsExpected": "yes"
+        },
+        "note": {
+          "clinicalNotes": "Day-case hernia repair under local/regional anaesthesia."
+        }
+      },
+      "expected": {
+        "score": 4,
+        "riskBand": "high-risk",
+        "recommendedAction": "High PONV risk (61–79%) — administer 3–4 multimodal antiemetics from different classes (e.g. dexamethasone + 5-HT3 antagonist + NK1/droperidol) and consider propofol TIVA / opioid-sparing analgesia.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-APFEL-SEX",
+            "instrument": "apfel-ponv",
+            "points": 1,
+            "band": "",
+            "category": "patient-factor",
+            "description": "Female sex (+1)."
+          },
+          {
+            "id": "R-APFEL-SMOKE",
+            "instrument": "apfel-ponv",
+            "points": 1,
+            "band": "",
+            "category": "patient-factor",
+            "description": "Non-smoker (+1)."
+          },
+          {
+            "id": "R-APFEL-HIST",
+            "instrument": "apfel-ponv",
+            "points": 1,
+            "band": "",
+            "category": "history",
+            "description": "Prior PONV or motion sickness (+1)."
+          },
+          {
+            "id": "R-APFEL-OPIOID",
+            "instrument": "apfel-ponv",
+            "points": 1,
+            "band": "",
+            "category": "anaesthesia",
+            "description": "Postoperative opioids anticipated (+1)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-APFEL-TIVA-001",
+            "category": "multimodal-antiemetics-indicated",
+            "priority": "high",
+            "description": "High PONV risk (Apfel 3–4; 61–79% incidence) — multimodal prophylaxis and TIVA strongly advised.",
+            "suggestedAction": "Prescribe >=3 antiemetic classes, minimize volatile anaesthetics/nitrous oxide, and ensure distinct-class rescue agent in PACU."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "All four factors blank — withheld low-risk classification.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr F. Morris",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T08:00",
+          "careSetting": "pre-op-clinic"
+        },
+        "identification": {
+          "patientIdentifier": "ANA-2401"
+        },
+        "apfel": {
+          "femaleSex": "",
+          "nonSmoker": "",
+          "historyPonvOrMotionSickness": "",
+          "postopOpioidsExpected": ""
+        },
+        "note": {
+          "clinicalNotes": "Day-case hernia repair under local/regional anaesthesia."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "Female sex",
+          "Non-smoker",
+          "History of PONV or motion sickness",
+          "Postoperative opioids anticipated"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing scored item(s): Female sex, Non-smoker, History of PONV or motion sickness, Postoperative opioids anticipated.",
+            "suggestedAction": "Complete all scored items and re-evaluate."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE fib4_liver_fibrosis SYSTEM "fib4_liver_fibrosis.dtd">
+<fib4_liver_fibrosis xmlns="https://formexamples.github.io/fib-4-index-for-liver-fibrosis/xml">
+<id>7018ff3f-c428-5f1d-80d6-6372b531df83</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>ac47e262-d77a-5809-bd9c-500ed1f84e58</patient_id>
+<clinician_id>726af8cf-eac9-5a85-b93c-97732a5926a2</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>primary-care</care_setting>
+<age_years>45</age_years>
+<ast_u_l>0.0</ast_u_l>
+<alt_u_l>0.0</alt_u_l>
+<platelets_10e9_l>0.0</platelets_10e9_l>
+<clinical_notes>Example text.</clinical_notes>
+</fib4_liver_fibrosis>

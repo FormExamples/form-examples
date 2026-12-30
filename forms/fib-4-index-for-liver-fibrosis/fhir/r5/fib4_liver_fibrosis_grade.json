@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "d11b4f66-3a9c-529a-a709-e172833ce2e1",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/ac47e262-d77a-5809-bd9c-500ed1f84e58"
+  },
+  "encounter": {
+    "reference": "Encounter/7018ff3f-c428-5f1d-80d6-6372b531df83"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "Fib 4 Index For Liver Fibrosis grading result",
+  "summary": "Score: 5.0; Risk Band: low-risk-fibrosis; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE cpot_pain_tool SYSTEM "cpot_pain_tool.dtd">
+<cpot_pain_tool xmlns="https://formexamples.github.io/critical-care-pain-observation-tool/xml">
+<id>7f40cd9d-fddd-508d-a13d-8dc02332f26a</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>9e848b71-60d7-559e-b12b-cda472ea4207</patient_id>
+<clinician_id>faad3ae7-462a-5dc9-b93d-63428e311aea</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>icu</care_setting>
+<facial_expression>0</facial_expression>
+<body_movements>0</body_movements>
+<muscle_tension>0</muscle_tension>
+<ventilator_or_vocalization>0</ventilator_or_vocalization>
+<clinical_notes>Example text.</clinical_notes>
+</cpot_pain_tool>

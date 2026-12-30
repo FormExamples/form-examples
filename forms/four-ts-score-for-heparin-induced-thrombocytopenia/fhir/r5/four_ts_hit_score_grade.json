@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "003e2f05-2537-55aa-b6bc-1ff5dc5d597d",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/53d97ac8-ab0a-58ad-afc5-05e4962f6f03"
+  },
+  "encounter": {
+    "reference": "Encounter/20462535-d731-51cd-a68d-1f45d861176f"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "Four Ts Score For Heparin Induced Thrombocytopenia grading result",
+  "summary": "Score: 5; Risk Band: low-probability; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

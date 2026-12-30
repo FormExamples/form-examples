@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE lawton_iadl_scale_grade_rule SYSTEM "lawton_iadl_scale_grade_rule.dtd">
+<lawton_iadl_scale_grade_rule xmlns="https://formexamples.github.io/lawton-iadl-scale/xml">
+<id>59300211-7b0c-5b0f-84b4-02edf49f89b5</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<lawton_iadl_scale_grade_id>6a9bef54-7a56-596f-975e-9140b5d4f731</lawton_iadl_scale_grade_id>
+<rule_id>e0352074-8748-5a86-a444-eab0eab8a5f5</rule_id>
+<instrument>lawton-iadl</instrument>
+<points>1</points>
+<band>high-function-independent</band>
+<category>General</category>
+<description>Example text.</description>
+</lawton_iadl_scale_grade_rule>

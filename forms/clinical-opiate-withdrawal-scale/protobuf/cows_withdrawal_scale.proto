@@ -1,0 +1,136 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: cows_withdrawal_scale
+
+syntax = "proto3";
+
+package form_examples.clinical_opiate_withdrawal_scale;
+
+enum CowsWithdrawalScaleStatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum CowsWithdrawalScaleCareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_EMERGENCY_DEPARTMENT = 1;  // emergency-department
+  CARESETTING_ACUTE_MEDICAL_UNIT = 2;  // acute-medical-unit
+  CARESETTING_DETOX_UNIT = 3;  // detox-unit
+  CARESETTING_INPATIENT_WARD = 4;  // inpatient-ward
+}
+
+enum CowsWithdrawalScaleRestingPulseEnum {
+  RESTINGPULSE_UNSPECIFIED = 0;
+  RESTINGPULSE_V_0 = 1;  // 0
+  RESTINGPULSE_V_1 = 2;  // 1
+  RESTINGPULSE_V_2 = 3;  // 2
+  RESTINGPULSE_V_4 = 4;  // 4
+}
+
+enum CowsWithdrawalScaleSweatingEnum {
+  SWEATING_UNSPECIFIED = 0;
+  SWEATING_V_0 = 1;  // 0
+  SWEATING_V_1 = 2;  // 1
+  SWEATING_V_2 = 3;  // 2
+  SWEATING_V_3 = 4;  // 3
+  SWEATING_V_4 = 5;  // 4
+}
+
+enum CowsWithdrawalScaleRestlessnessEnum {
+  RESTLESSNESS_UNSPECIFIED = 0;
+  RESTLESSNESS_V_0 = 1;  // 0
+  RESTLESSNESS_V_1 = 2;  // 1
+  RESTLESSNESS_V_3 = 3;  // 3
+  RESTLESSNESS_V_5 = 4;  // 5
+}
+
+enum CowsWithdrawalScalePupilSizeEnum {
+  PUPILSIZE_UNSPECIFIED = 0;
+  PUPILSIZE_V_0 = 1;  // 0
+  PUPILSIZE_V_1 = 2;  // 1
+  PUPILSIZE_V_2 = 3;  // 2
+  PUPILSIZE_V_5 = 4;  // 5
+}
+
+enum CowsWithdrawalScaleBoneJointAchesEnum {
+  BONEJOINTACHES_UNSPECIFIED = 0;
+  BONEJOINTACHES_V_0 = 1;  // 0
+  BONEJOINTACHES_V_1 = 2;  // 1
+  BONEJOINTACHES_V_2 = 3;  // 2
+  BONEJOINTACHES_V_4 = 4;  // 4
+}
+
+enum CowsWithdrawalScaleRunnyNoseTearingEnum {
+  RUNNYNOSETEARING_UNSPECIFIED = 0;
+  RUNNYNOSETEARING_V_0 = 1;  // 0
+  RUNNYNOSETEARING_V_1 = 2;  // 1
+  RUNNYNOSETEARING_V_2 = 3;  // 2
+  RUNNYNOSETEARING_V_4 = 4;  // 4
+}
+
+enum CowsWithdrawalScaleGiUpsetEnum {
+  GIUPSET_UNSPECIFIED = 0;
+  GIUPSET_V_0 = 1;  // 0
+  GIUPSET_V_1 = 2;  // 1
+  GIUPSET_V_2 = 3;  // 2
+  GIUPSET_V_3 = 4;  // 3
+  GIUPSET_V_5 = 5;  // 5
+}
+
+enum CowsWithdrawalScaleTremorEnum {
+  TREMOR_UNSPECIFIED = 0;
+  TREMOR_V_0 = 1;  // 0
+  TREMOR_V_1 = 2;  // 1
+  TREMOR_V_2 = 3;  // 2
+  TREMOR_V_4 = 4;  // 4
+}
+
+enum CowsWithdrawalScaleYawningEnum {
+  YAWNING_UNSPECIFIED = 0;
+  YAWNING_V_0 = 1;  // 0
+  YAWNING_V_1 = 2;  // 1
+  YAWNING_V_2 = 3;  // 2
+  YAWNING_V_4 = 4;  // 4
+}
+
+enum CowsWithdrawalScaleAnxietyIrritabilityEnum {
+  ANXIETYIRRITABILITY_UNSPECIFIED = 0;
+  ANXIETYIRRITABILITY_V_0 = 1;  // 0
+  ANXIETYIRRITABILITY_V_1 = 2;  // 1
+  ANXIETYIRRITABILITY_V_2 = 3;  // 2
+  ANXIETYIRRITABILITY_V_4 = 4;  // 4
+}
+
+enum CowsWithdrawalScaleGoosefleshSkinEnum {
+  GOOSEFLESHSKIN_UNSPECIFIED = 0;
+  GOOSEFLESHSKIN_V_0 = 1;  // 0
+  GOOSEFLESHSKIN_V_3 = 2;  // 3
+  GOOSEFLESHSKIN_V_5 = 3;  // 5
+}
+
+message CowsWithdrawalScale {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  CowsWithdrawalScaleStatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  CowsWithdrawalScaleCareSettingEnum care_setting = 10;  // VARCHAR(30)
+  CowsWithdrawalScaleRestingPulseEnum resting_pulse = 11;  // VARCHAR(5)
+  CowsWithdrawalScaleSweatingEnum sweating = 12;  // VARCHAR(5)
+  CowsWithdrawalScaleRestlessnessEnum restlessness = 13;  // VARCHAR(5)
+  CowsWithdrawalScalePupilSizeEnum pupil_size = 14;  // VARCHAR(5)
+  CowsWithdrawalScaleBoneJointAchesEnum bone_joint_aches = 15;  // VARCHAR(5)
+  CowsWithdrawalScaleRunnyNoseTearingEnum runny_nose_tearing = 16;  // VARCHAR(5)
+  CowsWithdrawalScaleGiUpsetEnum gi_upset = 17;  // VARCHAR(5)
+  CowsWithdrawalScaleTremorEnum tremor = 18;  // VARCHAR(5)
+  CowsWithdrawalScaleYawningEnum yawning = 19;  // VARCHAR(5)
+  CowsWithdrawalScaleAnxietyIrritabilityEnum anxiety_irritability = 20;  // VARCHAR(5)
+  CowsWithdrawalScaleGoosefleshSkinEnum gooseflesh_skin = 21;  // VARCHAR(5)
+  string clinical_notes = 22;  // TEXT
+}

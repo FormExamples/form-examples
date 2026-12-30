@@ -1,0 +1,293 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for FIB-4 Index for Liver Fibrosis. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "low-risk-adult",
+      "description": "45y, AST 24, ALT 25, Plt 250 -> FIB-4 = 0.86 (low risk).",
+      "state": {
+        "context": {
+          "clinicianName": "Dr S. Kaur",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T12:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "LIV-2501"
+        },
+        "labs": {
+          "ageYears": 45,
+          "astUL": 24,
+          "altUL": 25,
+          "platelets10e9L": 250
+        },
+        "note": {
+          "clinicalNotes": "Routine MASLD fibrosis screen."
+        }
+      },
+      "expected": {
+        "score": 0.86,
+        "riskBand": "low-risk-fibrosis",
+        "recommendedAction": "Low probability of advanced fibrosis (< 1.3) — manage metabolic/lifestyle risk factors in primary care and repeat FIB-4 in 1–3 years.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-FIB4-LOW-01",
+            "instrument": "fib-4",
+            "points": 0,
+            "band": "low-risk-fibrosis",
+            "category": "fibrosis",
+            "description": "FIB-4 = 0.86 (< 1.3) — low probability of advanced fibrosis."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "low-risk-elderly-adjusted",
+      "description": "70y, AST 28, ALT 25, Plt 210 -> FIB-4 = 1.87 (< 2.00 age-adjusted cutoff, low risk).",
+      "state": {
+        "context": {
+          "clinicianName": "Dr S. Kaur",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T12:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "LIV-2501"
+        },
+        "labs": {
+          "ageYears": 70,
+          "astUL": 28,
+          "altUL": 25,
+          "platelets10e9L": 210
+        },
+        "note": {
+          "clinicalNotes": "Routine MASLD fibrosis screen."
+        }
+      },
+      "expected": {
+        "score": 1.87,
+        "riskBand": "low-risk-fibrosis",
+        "recommendedAction": "Low probability of advanced fibrosis (< 2) — manage metabolic/lifestyle risk factors in primary care and repeat FIB-4 in 1–3 years.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-FIB4-LOW-01",
+            "instrument": "fib-4",
+            "points": 0,
+            "band": "low-risk-fibrosis",
+            "category": "fibrosis",
+            "description": "FIB-4 = 1.87 (< 2) — low probability of advanced fibrosis."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "low-risk-young-caveat",
+      "description": "28y, AST 22, ALT 25, Plt 260 -> FIB-4 = 0.47 with young-adult interpretation caveat.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr S. Kaur",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T12:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "LIV-2501"
+        },
+        "labs": {
+          "ageYears": 28,
+          "astUL": 22,
+          "altUL": 25,
+          "platelets10e9L": 260
+        },
+        "note": {
+          "clinicalNotes": "Routine MASLD fibrosis screen."
+        }
+      },
+      "expected": {
+        "score": 0.47,
+        "riskBand": "low-risk-fibrosis",
+        "recommendedAction": "Low probability of advanced fibrosis (< 1.3) — manage metabolic/lifestyle risk factors in primary care and repeat FIB-4 in 1–3 years.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-FIB4-LOW-01",
+            "instrument": "fib-4",
+            "points": 0,
+            "band": "low-risk-fibrosis",
+            "category": "fibrosis",
+            "description": "FIB-4 = 0.47 (< 1.3) — low probability of advanced fibrosis."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-FIB4-AGE-001",
+            "category": "age-interpretation-caveat",
+            "priority": "low",
+            "description": "Patient age < 35 years — FIB-4 has lower diagnostic accuracy in young adults.",
+            "suggestedAction": "Do not rely on FIB-4 alone in adults under 35; correlate with clinical picture and alternative fibrosis testing."
+          }
+        ]
+      }
+    },
+    {
+      "name": "indeterminate",
+      "description": "55y, AST 45, ALT 36, Plt 210 -> FIB-4 = 1.96 (indeterminate; ELF / FibroScan).",
+      "state": {
+        "context": {
+          "clinicianName": "Dr S. Kaur",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T12:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "LIV-2501"
+        },
+        "labs": {
+          "ageYears": 55,
+          "astUL": 45,
+          "altUL": 36,
+          "platelets10e9L": 210
+        },
+        "note": {
+          "clinicalNotes": "Routine MASLD fibrosis screen."
+        }
+      },
+      "expected": {
+        "score": 1.96,
+        "riskBand": "indeterminate",
+        "recommendedAction": "Indeterminate fibrosis risk (1.3–2.67) — perform second-tier ELF test or transient elastography (FibroScan).",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-FIB4-INDET-01",
+            "instrument": "fib-4",
+            "points": 1,
+            "band": "indeterminate",
+            "category": "fibrosis",
+            "description": "FIB-4 = 1.96 (1.3–2.67) — indeterminate risk; second-tier testing (ELF / FibroScan) advised."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-FIB4-INDET-001",
+            "category": "second-tier-testing-needed",
+            "priority": "medium",
+            "description": "FIB-4 = 1.96 falls in the indeterminate zone (1.3–2.67).",
+            "suggestedAction": "Order Enhanced Liver Fibrosis (ELF) blood test or transient elastography (FibroScan) per BSG/NICE NG49."
+          }
+        ]
+      }
+    },
+    {
+      "name": "high-risk-cirrhosis",
+      "description": "62y, AST 85, ALT 49, Plt 110 -> FIB-4 = 6.84 (high risk; hepatology referral).",
+      "state": {
+        "context": {
+          "clinicianName": "Dr S. Kaur",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T12:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "LIV-2501"
+        },
+        "labs": {
+          "ageYears": 62,
+          "astUL": 85,
+          "altUL": 49,
+          "platelets10e9L": 110
+        },
+        "note": {
+          "clinicalNotes": "Routine MASLD fibrosis screen."
+        }
+      },
+      "expected": {
+        "score": 6.84,
+        "riskBand": "high-risk-fibrosis",
+        "recommendedAction": "High probability of advanced fibrosis (FIB-4 > 2.67) — refer to hepatology for FibroScan and specialist liver assessment.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-FIB4-HIGH-01",
+            "instrument": "fib-4",
+            "points": 3,
+            "band": "high-risk-fibrosis",
+            "category": "fibrosis",
+            "description": "FIB-4 = 6.84 (> 2.67) — high probability of advanced liver fibrosis (F3–F4)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-FIB4-HIGH-001",
+            "category": "advanced-fibrosis-risk",
+            "priority": "high",
+            "description": "FIB-4 = 6.84 (> 2.67) — high risk of advanced hepatic fibrosis or cirrhosis.",
+            "suggestedAction": "Refer to hepatology for transient elastography (FibroScan), cirrhosis/HCC surveillance assessment, and aetiology work-up."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "Missing lab values — withheld FIB-4 score and band.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr S. Kaur",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T12:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "LIV-2501"
+        },
+        "labs": {
+          "ageYears": null,
+          "astUL": null,
+          "altUL": null,
+          "platelets10e9L": null
+        },
+        "note": {
+          "clinicalNotes": "Routine MASLD fibrosis screen."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "age (years)",
+          "AST (U/L)",
+          "ALT (U/L)",
+          "platelets (10^9/L)"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing FIB-4 input(s): age (years), AST (U/L), ALT (U/L), platelets (10^9/L).",
+            "suggestedAction": "Provide valid positive values for age, AST, ALT, and platelets."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE barthel_adl_index_grade SYSTEM "barthel_adl_index_grade.dtd">
+<barthel_adl_index_grade xmlns="https://formexamples.github.io/barthel-index-for-activities-of-daily-living/xml">
+<id>bdb85442-6f11-5f66-9d74-a2de431c9960</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<barthel_adl_index_id>1ea1e78e-4856-5b77-b53e-6c648b22ae82</barthel_adl_index_id>
+<score>5</score>
+<risk_band>slight-or-independent</risk_band>
+<recommended_action></recommended_action>
+<graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
+</barthel_adl_index_grade>

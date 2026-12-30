@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "f539b23c-b47b-5a68-9524-45c77da4f3ca"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "apfel-ponv"
+  points: 1
+  band: "low-risk"
+  category: "criterion"
+  description: "Sample grading rule"
+  apfelPonvScoreGradeId: "b87621d3-d04b-5c8f-8d3b-f3b7acdca5d6"

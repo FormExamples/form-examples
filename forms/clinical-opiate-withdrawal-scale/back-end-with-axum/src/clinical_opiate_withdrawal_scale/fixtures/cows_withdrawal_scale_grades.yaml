@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "1277db96-b8ef-5c84-a00d-c2e21b5ed64e"
+  deletedAt: null
+  score: 0
+  riskBand: "no-active-withdrawal"
+  recommendedAction: "Monitor and re-score."
+  gradedAt: "2026-01-01T00:00:00Z"
+  cowsWithdrawalScaleId: "8d8d5b79-c460-503c-90a5-ab2ca034a786"
+  provisional: false
+  missingItems: []

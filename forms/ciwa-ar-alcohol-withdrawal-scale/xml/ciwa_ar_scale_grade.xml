@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE ciwa_ar_scale_grade SYSTEM "ciwa_ar_scale_grade.dtd">
+<ciwa_ar_scale_grade xmlns="https://formexamples.github.io/ciwa-ar-alcohol-withdrawal-scale/xml">
+<id>4fafb187-81db-5032-a509-0380194cd146</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<ciwa_ar_scale_id>043f94a8-cc57-52f0-9b38-1ddecfb1dec1</ciwa_ar_scale_id>
+<score>5</score>
+<risk_band>absent-or-mild</risk_band>
+<recommended_action></recommended_action>
+<graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
+</ciwa_ar_scale_grade>

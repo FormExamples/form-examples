@@ -1,0 +1,14 @@
+ALTER TABLE "four_ts_hit_score_grade_flags" DROP CONSTRAINT IF EXISTS "four_ts_hit_score_grade_flags_priority_check";
+ALTER TABLE "four_ts_hit_score_grade_flags" DROP CONSTRAINT IF EXISTS "four_ts_hit_score_grade_flags_category_check";
+ALTER TABLE "four_ts_hit_score_grade_rules" DROP CONSTRAINT IF EXISTS "four_ts_hit_score_grade_rules_band_check";
+ALTER TABLE "four_ts_hit_score_grade_rules" DROP CONSTRAINT IF EXISTS "four_ts_hit_score_grade_rules_instrument_check";
+ALTER TABLE "four_ts_hit_score_grades" DROP CONSTRAINT IF EXISTS "four_ts_hit_score_grades_risk_band_check";
+ALTER TABLE "four_ts_hit_scores" DROP CONSTRAINT IF EXISTS "four_ts_hit_scores_other_causes_check";
+ALTER TABLE "four_ts_hit_scores" DROP CONSTRAINT IF EXISTS "four_ts_hit_scores_thrombosis_check";
+ALTER TABLE "four_ts_hit_scores" DROP CONSTRAINT IF EXISTS "four_ts_hit_scores_timing_check";
+ALTER TABLE "four_ts_hit_scores" DROP CONSTRAINT IF EXISTS "four_ts_hit_scores_thrombocytopenia_check";
+ALTER TABLE "four_ts_hit_scores" DROP CONSTRAINT IF EXISTS "four_ts_hit_scores_care_setting_check";
+ALTER TABLE "four_ts_hit_scores" DROP CONSTRAINT IF EXISTS "four_ts_hit_scores_status_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_registration_body_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_role_check";
+ALTER TABLE "patients" DROP CONSTRAINT IF EXISTS "patients_sex_check";

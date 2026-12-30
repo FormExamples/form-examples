@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE cows_withdrawal_scale SYSTEM "cows_withdrawal_scale.dtd">
+<cows_withdrawal_scale xmlns="https://formexamples.github.io/clinical-opiate-withdrawal-scale/xml">
+<id>195c559c-bc61-5839-ab7f-34d515063985</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>f616d82e-063c-513a-bb09-dba85a188dbd</patient_id>
+<clinician_id>ea8df88e-e993-57b5-911b-b823fb5bc097</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>emergency-department</care_setting>
+<resting_pulse>0</resting_pulse>
+<sweating>0</sweating>
+<restlessness>0</restlessness>
+<pupil_size>0</pupil_size>
+<bone_joint_aches>0</bone_joint_aches>
+<runny_nose_tearing>0</runny_nose_tearing>
+<gi_upset>0</gi_upset>
+<tremor>0</tremor>
+<yawning>0</yawning>
+<anxiety_irritability>0</anxiety_irritability>
+<gooseflesh_skin>0</gooseflesh_skin>
+<clinical_notes>Example text.</clinical_notes>
+</cows_withdrawal_scale>

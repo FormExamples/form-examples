@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE bishop_score_grade SYSTEM "bishop_score_grade.dtd">
+<bishop_score_grade xmlns="https://formexamples.github.io/bishop-score-for-cervical-ripening/xml">
+<id>51035800-26f4-544f-a6f7-b28096b56515</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<bishop_score_id>8f9b7720-aca4-5505-8ad5-845ed143d09c</bishop_score_id>
+<score>5</score>
+<risk_band>unfavourable-ripening-needed</risk_band>
+<recommended_action></recommended_action>
+<graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
+</bishop_score_grade>

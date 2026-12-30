@@ -1,0 +1,16 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "d3e84f8f-a93d-5943-8cb3-90c715fcc7cb"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "labour-ward"
+  dilation: "0"
+  effacement: "0"
+  station: "0"
+  consistency: "0"
+  position: "0"
+  clinicalNotes: "Pre-induction exam."
+  patientId: "762a6c15-800f-5276-a338-9d60ea1bfc73"
+  clinicianId: null

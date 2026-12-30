@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "f31d2fac-60f6-50fe-8adb-604b7d738dad"
+  deletedAt: null
+  score: 0.86
+  riskBand: "low-risk-fibrosis"
+  recommendedAction: "Manage in primary care."
+  gradedAt: "2026-01-01T00:00:00Z"
+  fib4LiverFibrosisId: "6aa557d9-b384-5e24-8397-e183f8df06e2"
+  provisional: false
+  missingItems: []

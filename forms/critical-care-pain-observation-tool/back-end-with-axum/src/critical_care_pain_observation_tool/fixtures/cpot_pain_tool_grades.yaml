@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "937fd100-178c-5626-b840-5278195ad208"
+  deletedAt: null
+  score: 0
+  riskBand: "no-significant-pain"
+  recommendedAction: "Continue routine ICU monitoring."
+  gradedAt: "2026-01-01T00:00:00Z"
+  cpotPainToolId: "692f95c7-8438-58af-9118-f22ae9ae0b37"
+  provisional: false
+  missingItems: []

@@ -1,0 +1,68 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: cpot_pain_tool
+
+syntax = "proto3";
+
+package form_examples.critical_care_pain_observation_tool;
+
+enum CpotPainToolStatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum CpotPainToolCareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_ICU = 1;  // icu
+  CARESETTING_HDU = 2;  // hdu
+  CARESETTING_PACU = 3;  // pacu
+  CARESETTING_EMERGENCY_DEPARTMENT = 4;  // emergency-department
+}
+
+enum CpotPainToolFacialExpressionEnum {
+  FACIALEXPRESSION_UNSPECIFIED = 0;
+  FACIALEXPRESSION_V_0 = 1;  // 0
+  FACIALEXPRESSION_V_1 = 2;  // 1
+  FACIALEXPRESSION_V_2 = 3;  // 2
+}
+
+enum CpotPainToolBodyMovementsEnum {
+  BODYMOVEMENTS_UNSPECIFIED = 0;
+  BODYMOVEMENTS_V_0 = 1;  // 0
+  BODYMOVEMENTS_V_1 = 2;  // 1
+  BODYMOVEMENTS_V_2 = 3;  // 2
+}
+
+enum CpotPainToolMuscleTensionEnum {
+  MUSCLETENSION_UNSPECIFIED = 0;
+  MUSCLETENSION_V_0 = 1;  // 0
+  MUSCLETENSION_V_1 = 2;  // 1
+  MUSCLETENSION_V_2 = 3;  // 2
+}
+
+enum CpotPainToolVentilatorOrVocalizationEnum {
+  VENTILATORORVOCALIZATION_UNSPECIFIED = 0;
+  VENTILATORORVOCALIZATION_V_0 = 1;  // 0
+  VENTILATORORVOCALIZATION_V_1 = 2;  // 1
+  VENTILATORORVOCALIZATION_V_2 = 3;  // 2
+}
+
+message CpotPainTool {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  CpotPainToolStatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  CpotPainToolCareSettingEnum care_setting = 10;  // VARCHAR(30)
+  CpotPainToolFacialExpressionEnum facial_expression = 11;  // VARCHAR(5)
+  CpotPainToolBodyMovementsEnum body_movements = 12;  // VARCHAR(5)
+  CpotPainToolMuscleTensionEnum muscle_tension = 13;  // VARCHAR(5)
+  CpotPainToolVentilatorOrVocalizationEnum ventilator_or_vocalization = 14;  // VARCHAR(5)
+  string clinical_notes = 15;  // TEXT
+}

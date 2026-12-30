@@ -1,0 +1,492 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for Barthel Index for Activities of Daily Living. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "independent-100",
+      "description": "Fully independent across all 10 ADL domains — Barthel 100.",
+      "state": {
+        "context": {
+          "clinicianName": "OT M. Davies",
+          "clinicianRole": "other",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "geriatric-ward"
+        },
+        "identification": {
+          "patientIdentifier": "GER-2101"
+        },
+        "adl": {
+          "feeding": "10",
+          "bathing": "5",
+          "grooming": "5",
+          "dressing": "10",
+          "bowels": "10",
+          "bladder": "10",
+          "toiletUse": "10",
+          "transfers": "15",
+          "mobility": "15",
+          "stairs": "10"
+        },
+        "note": {
+          "clinicalNotes": "Fully independent in personal ADLs."
+        }
+      },
+      "expected": {
+        "score": 100,
+        "riskBand": "slight-or-independent",
+        "recommendedAction": "Independent or slight dependency (91–100) — safe for standard home discharge with routine community support if needed.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-BARTHEL-FEEDING",
+            "instrument": "barthel-index",
+            "points": 10,
+            "band": "",
+            "category": "adl",
+            "description": "Feeding: 10 — Independent (+10)."
+          },
+          {
+            "id": "R-BARTHEL-BATHING",
+            "instrument": "barthel-index",
+            "points": 5,
+            "band": "",
+            "category": "adl",
+            "description": "Bathing: 5 — Independent (+5)."
+          },
+          {
+            "id": "R-BARTHEL-GROOMING",
+            "instrument": "barthel-index",
+            "points": 5,
+            "band": "",
+            "category": "adl",
+            "description": "Grooming: 5 — Independent face/hair/teeth/shaving (+5)."
+          },
+          {
+            "id": "R-BARTHEL-DRESSING",
+            "instrument": "barthel-index",
+            "points": 10,
+            "band": "",
+            "category": "adl",
+            "description": "Dressing: 10 — Independent (+10)."
+          },
+          {
+            "id": "R-BARTHEL-BOWELS",
+            "instrument": "barthel-index",
+            "points": 10,
+            "band": "",
+            "category": "adl",
+            "description": "Bowel control: 10 — Continent (+10)."
+          },
+          {
+            "id": "R-BARTHEL-BLADDER",
+            "instrument": "barthel-index",
+            "points": 10,
+            "band": "",
+            "category": "adl",
+            "description": "Bladder control: 10 — Continent (+10)."
+          },
+          {
+            "id": "R-BARTHEL-TOILETUS",
+            "instrument": "barthel-index",
+            "points": 10,
+            "band": "",
+            "category": "adl",
+            "description": "Toilet use: 10 — Independent (+10)."
+          },
+          {
+            "id": "R-BARTHEL-TRANSFER",
+            "instrument": "barthel-index",
+            "points": 15,
+            "band": "",
+            "category": "adl",
+            "description": "Transfers (bed to chair and back): 15 — Independent (+15)."
+          },
+          {
+            "id": "R-BARTHEL-MOBILITY",
+            "instrument": "barthel-index",
+            "points": 15,
+            "band": "",
+            "category": "adl",
+            "description": "Mobility on level surfaces: 15 — Independent >50 yards (may use aid) (+15)."
+          },
+          {
+            "id": "R-BARTHEL-STAIRS",
+            "instrument": "barthel-index",
+            "points": 10,
+            "band": "",
+            "category": "adl",
+            "description": "Stairs: 10 — Independent up and down (+10)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "moderate-65",
+      "description": "Needs partial help with dressing, transfers, mobility, stairs — Barthel 65.",
+      "state": {
+        "context": {
+          "clinicianName": "OT M. Davies",
+          "clinicianRole": "other",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "geriatric-ward"
+        },
+        "identification": {
+          "patientIdentifier": "GER-2101"
+        },
+        "adl": {
+          "feeding": "10",
+          "bathing": "5",
+          "grooming": "5",
+          "dressing": "5",
+          "bowels": "5",
+          "bladder": "5",
+          "toiletUse": "5",
+          "transfers": "10",
+          "mobility": "10",
+          "stairs": "5"
+        },
+        "note": {
+          "clinicalNotes": "Fully independent in personal ADLs."
+        }
+      },
+      "expected": {
+        "score": 65,
+        "riskBand": "moderate-dependency",
+        "recommendedAction": "Moderate dependency (61–90) — arrange OT/PT rehabilitation, adaptive equipment, and targeted home-care package.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-BARTHEL-FEEDING",
+            "instrument": "barthel-index",
+            "points": 10,
+            "band": "",
+            "category": "adl",
+            "description": "Feeding: 10 — Independent (+10)."
+          },
+          {
+            "id": "R-BARTHEL-BATHING",
+            "instrument": "barthel-index",
+            "points": 5,
+            "band": "",
+            "category": "adl",
+            "description": "Bathing: 5 — Independent (+5)."
+          },
+          {
+            "id": "R-BARTHEL-GROOMING",
+            "instrument": "barthel-index",
+            "points": 5,
+            "band": "",
+            "category": "adl",
+            "description": "Grooming: 5 — Independent face/hair/teeth/shaving (+5)."
+          },
+          {
+            "id": "R-BARTHEL-DRESSING",
+            "instrument": "barthel-index",
+            "points": 5,
+            "band": "",
+            "category": "adl",
+            "description": "Dressing: 5 — Needs help (does half unaided) (+5)."
+          },
+          {
+            "id": "R-BARTHEL-BOWELS",
+            "instrument": "barthel-index",
+            "points": 5,
+            "band": "",
+            "category": "adl",
+            "description": "Bowel control: 5 — Occasional accident (+5)."
+          },
+          {
+            "id": "R-BARTHEL-BLADDER",
+            "instrument": "barthel-index",
+            "points": 5,
+            "band": "",
+            "category": "adl",
+            "description": "Bladder control: 5 — Occasional accident (+5)."
+          },
+          {
+            "id": "R-BARTHEL-TOILETUS",
+            "instrument": "barthel-index",
+            "points": 5,
+            "band": "",
+            "category": "adl",
+            "description": "Toilet use: 5 — Needs some help (+5)."
+          },
+          {
+            "id": "R-BARTHEL-TRANSFER",
+            "instrument": "barthel-index",
+            "points": 10,
+            "band": "",
+            "category": "adl",
+            "description": "Transfers (bed to chair and back): 10 — Minor help (verbal or physical) (+10)."
+          },
+          {
+            "id": "R-BARTHEL-MOBILITY",
+            "instrument": "barthel-index",
+            "points": 10,
+            "band": "",
+            "category": "adl",
+            "description": "Mobility on level surfaces: 10 — Walks with help of 1 person >50 yards (+10)."
+          },
+          {
+            "id": "R-BARTHEL-STAIRS",
+            "instrument": "barthel-index",
+            "points": 5,
+            "band": "",
+            "category": "adl",
+            "description": "Stairs: 5 — Needs help (verbal/physical/carrying aid) (+5)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "severe-50",
+      "description": "Needs substantial help across all 10 ADL domains (5 pts each) — Barthel 50.",
+      "state": {
+        "context": {
+          "clinicianName": "OT M. Davies",
+          "clinicianRole": "other",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "geriatric-ward"
+        },
+        "identification": {
+          "patientIdentifier": "GER-2101"
+        },
+        "adl": {
+          "feeding": "5",
+          "bathing": "5",
+          "grooming": "5",
+          "dressing": "5",
+          "bowels": "5",
+          "bladder": "5",
+          "toiletUse": "5",
+          "transfers": "5",
+          "mobility": "5",
+          "stairs": "5"
+        },
+        "note": {
+          "clinicalNotes": "Fully independent in personal ADLs."
+        }
+      },
+      "expected": {
+        "score": 50,
+        "riskBand": "severe-dependency",
+        "recommendedAction": "Severe dependency (21–60) — multidisciplinary discharge planning, intensive rehabilitation or multi-visit daily care package.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-BARTHEL-FEEDING",
+            "instrument": "barthel-index",
+            "points": 5,
+            "band": "",
+            "category": "adl",
+            "description": "Feeding: 5 — Needs help cutting/spreading (+5)."
+          },
+          {
+            "id": "R-BARTHEL-BATHING",
+            "instrument": "barthel-index",
+            "points": 5,
+            "band": "",
+            "category": "adl",
+            "description": "Bathing: 5 — Independent (+5)."
+          },
+          {
+            "id": "R-BARTHEL-GROOMING",
+            "instrument": "barthel-index",
+            "points": 5,
+            "band": "",
+            "category": "adl",
+            "description": "Grooming: 5 — Independent face/hair/teeth/shaving (+5)."
+          },
+          {
+            "id": "R-BARTHEL-DRESSING",
+            "instrument": "barthel-index",
+            "points": 5,
+            "band": "",
+            "category": "adl",
+            "description": "Dressing: 5 — Needs help (does half unaided) (+5)."
+          },
+          {
+            "id": "R-BARTHEL-BOWELS",
+            "instrument": "barthel-index",
+            "points": 5,
+            "band": "",
+            "category": "adl",
+            "description": "Bowel control: 5 — Occasional accident (+5)."
+          },
+          {
+            "id": "R-BARTHEL-BLADDER",
+            "instrument": "barthel-index",
+            "points": 5,
+            "band": "",
+            "category": "adl",
+            "description": "Bladder control: 5 — Occasional accident (+5)."
+          },
+          {
+            "id": "R-BARTHEL-TOILETUS",
+            "instrument": "barthel-index",
+            "points": 5,
+            "band": "",
+            "category": "adl",
+            "description": "Toilet use: 5 — Needs some help (+5)."
+          },
+          {
+            "id": "R-BARTHEL-TRANSFER",
+            "instrument": "barthel-index",
+            "points": 5,
+            "band": "",
+            "category": "adl",
+            "description": "Transfers (bed to chair and back): 5 — Major help (1–2 people) (+5)."
+          },
+          {
+            "id": "R-BARTHEL-MOBILITY",
+            "instrument": "barthel-index",
+            "points": 5,
+            "band": "",
+            "category": "adl",
+            "description": "Mobility on level surfaces: 5 — Wheelchair independent >50 yards (+5)."
+          },
+          {
+            "id": "R-BARTHEL-STAIRS",
+            "instrument": "barthel-index",
+            "points": 5,
+            "band": "",
+            "category": "adl",
+            "description": "Stairs: 5 — Needs help (verbal/physical/carrying aid) (+5)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-BARTHEL-DEP-001",
+            "category": "high-care-dependency",
+            "priority": "high",
+            "description": "Severe or total ADL dependency (Barthel <= 60) — substantial care and discharge-planning support required.",
+            "suggestedAction": "Initiate multidisciplinary OT/PT and social-care discharge assessment early."
+          }
+        ]
+      }
+    },
+    {
+      "name": "total-dependency-0",
+      "description": "Totally dependent with incontinence — Barthel 0.",
+      "state": {
+        "context": {
+          "clinicianName": "OT M. Davies",
+          "clinicianRole": "other",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "geriatric-ward"
+        },
+        "identification": {
+          "patientIdentifier": "GER-2101"
+        },
+        "adl": {
+          "feeding": "0",
+          "bathing": "0",
+          "grooming": "0",
+          "dressing": "0",
+          "bowels": "0",
+          "bladder": "0",
+          "toiletUse": "0",
+          "transfers": "0",
+          "mobility": "0",
+          "stairs": "0"
+        },
+        "note": {
+          "clinicalNotes": "Fully independent in personal ADLs."
+        }
+      },
+      "expected": {
+        "score": 0,
+        "riskBand": "total-dependency",
+        "recommendedAction": "Total functional dependency (0–20) — requires 24-hour nursing/personal care support, pressure-area prevention, and carer/continuing-healthcare assessment.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-BARTHEL-DEP-001",
+            "category": "high-care-dependency",
+            "priority": "high",
+            "description": "Severe or total ADL dependency (Barthel <= 60) — substantial care and discharge-planning support required.",
+            "suggestedAction": "Initiate multidisciplinary OT/PT and social-care discharge assessment early."
+          },
+          {
+            "id": "F-BARTHEL-CONT-001",
+            "category": "incontinence-support",
+            "priority": "medium",
+            "description": "Bowel or bladder incontinence recorded — increases skin-breakdown and falls risk.",
+            "suggestedAction": "Perform continence assessment and pressure-ulcer prevention review."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "All 10 ADL items blank — withheld score and band.",
+      "state": {
+        "context": {
+          "clinicianName": "OT M. Davies",
+          "clinicianRole": "other",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "geriatric-ward"
+        },
+        "identification": {
+          "patientIdentifier": "GER-2101"
+        },
+        "adl": {
+          "feeding": "",
+          "bathing": "",
+          "grooming": "",
+          "dressing": "",
+          "bowels": "",
+          "bladder": "",
+          "toiletUse": "",
+          "transfers": "",
+          "mobility": "",
+          "stairs": ""
+        },
+        "note": {
+          "clinicalNotes": "Fully independent in personal ADLs."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "Feeding",
+          "Bathing",
+          "Grooming",
+          "Dressing",
+          "Bowel control",
+          "Bladder control",
+          "Toilet use",
+          "Transfers (bed to chair and back)",
+          "Mobility on level surfaces",
+          "Stairs"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing scored item(s): Feeding, Bathing, Grooming, Dressing, Bowel control, Bladder control, Toilet use, Transfers (bed to chair and back), Mobility on level surfaces, Stairs.",
+            "suggestedAction": "Complete all scored items and re-evaluate."
+          }
+        ]
+      }
+    }
+  ]
+}

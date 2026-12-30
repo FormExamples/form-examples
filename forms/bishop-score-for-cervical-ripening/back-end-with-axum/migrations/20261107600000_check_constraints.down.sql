@@ -1,0 +1,15 @@
+ALTER TABLE "bishop_score_grade_flags" DROP CONSTRAINT IF EXISTS "bishop_score_grade_flags_priority_check";
+ALTER TABLE "bishop_score_grade_flags" DROP CONSTRAINT IF EXISTS "bishop_score_grade_flags_category_check";
+ALTER TABLE "bishop_score_grade_rules" DROP CONSTRAINT IF EXISTS "bishop_score_grade_rules_band_check";
+ALTER TABLE "bishop_score_grade_rules" DROP CONSTRAINT IF EXISTS "bishop_score_grade_rules_instrument_check";
+ALTER TABLE "bishop_score_grades" DROP CONSTRAINT IF EXISTS "bishop_score_grades_risk_band_check";
+ALTER TABLE "bishop_scores" DROP CONSTRAINT IF EXISTS "bishop_scores_position_check";
+ALTER TABLE "bishop_scores" DROP CONSTRAINT IF EXISTS "bishop_scores_consistency_check";
+ALTER TABLE "bishop_scores" DROP CONSTRAINT IF EXISTS "bishop_scores_station_check";
+ALTER TABLE "bishop_scores" DROP CONSTRAINT IF EXISTS "bishop_scores_effacement_check";
+ALTER TABLE "bishop_scores" DROP CONSTRAINT IF EXISTS "bishop_scores_dilation_check";
+ALTER TABLE "bishop_scores" DROP CONSTRAINT IF EXISTS "bishop_scores_care_setting_check";
+ALTER TABLE "bishop_scores" DROP CONSTRAINT IF EXISTS "bishop_scores_status_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_registration_body_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_role_check";
+ALTER TABLE "patients" DROP CONSTRAINT IF EXISTS "patients_sex_check";

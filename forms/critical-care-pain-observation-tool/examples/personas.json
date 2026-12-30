@@ -1,0 +1,245 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for Critical-Care Pain Observation Tool (CPOT). `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "comfortable-0",
+      "description": "Relaxed and tolerating ventilator — CPOT 0.",
+      "state": {
+        "context": {
+          "clinicianName": "ICU Nurse M. Cruz",
+          "clinicianRole": "nurse-practitioner",
+          "assessedAt": "2026-08-22T11:30",
+          "careSetting": "icu"
+        },
+        "identification": {
+          "patientIdentifier": "ICU-1401"
+        },
+        "cpot": {
+          "facialExpression": "0",
+          "bodyMovements": "0",
+          "muscleTension": "0",
+          "ventilatorOrVocalization": "0"
+        },
+        "note": {
+          "clinicalNotes": "Synchronized with ventilator on fentanyl infusion."
+        }
+      },
+      "expected": {
+        "score": 0,
+        "riskBand": "no-significant-pain",
+        "recommendedAction": "Below significant-pain threshold (CPOT 0–2) — continue routine ICU pain monitoring before and during procedures.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "significant-pain-4",
+      "description": "Tense face, protective movement, tense muscles, coughing — CPOT 4.",
+      "state": {
+        "context": {
+          "clinicianName": "ICU Nurse M. Cruz",
+          "clinicianRole": "nurse-practitioner",
+          "assessedAt": "2026-08-22T11:30",
+          "careSetting": "icu"
+        },
+        "identification": {
+          "patientIdentifier": "ICU-1401"
+        },
+        "cpot": {
+          "facialExpression": "1",
+          "bodyMovements": "1",
+          "muscleTension": "1",
+          "ventilatorOrVocalization": "1"
+        },
+        "note": {
+          "clinicalNotes": "Synchronized with ventilator on fentanyl infusion."
+        }
+      },
+      "expected": {
+        "score": 4,
+        "riskBand": "significant-pain",
+        "recommendedAction": "Significant pain threshold met (CPOT >= 3) — administer analgesic intervention per ICU analgosedation protocol and re-score within 30 minutes.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-CPOT-FACIALEX",
+            "instrument": "cpot-scale",
+            "points": 1,
+            "band": "",
+            "category": "icu-pain",
+            "description": "1. Facial expression: 1 — Tense (frowning, brow lowering, orbit tightening) (+1)."
+          },
+          {
+            "id": "R-CPOT-BODYMOVE",
+            "instrument": "cpot-scale",
+            "points": 1,
+            "band": "",
+            "category": "icu-pain",
+            "description": "2. Body movements: 1 — Protection (slow cautious movements, touching pain site) (+1)."
+          },
+          {
+            "id": "R-CPOT-MUSCLETE",
+            "instrument": "cpot-scale",
+            "points": 1,
+            "band": "",
+            "category": "icu-pain",
+            "description": "3. Muscle tension (passive flexion/extension of upper extremities): 1 — Tense, rigid (resistance to passive movement) (+1)."
+          },
+          {
+            "id": "R-CPOT-VENTILAT",
+            "instrument": "cpot-scale",
+            "points": 1,
+            "band": "",
+            "category": "icu-pain",
+            "description": "4. Compliance with ventilator (intubated) OR vocalization (extubated): 1 — Coughing but tolerating / sighing, moaning (+1)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-CPOT-PAIN-001",
+            "category": "significant-icu-pain",
+            "priority": "high",
+            "description": "CPOT >= 3 indicates clinically significant pain in a critically ill non-verbal patient.",
+            "suggestedAction": "Treat pain first (analgosedation) and reassess CPOT after intervention."
+          }
+        ]
+      }
+    },
+    {
+      "name": "severe-pain-8",
+      "description": "Grimacing, thrashing, rigid, fighting ventilator — CPOT 8.",
+      "state": {
+        "context": {
+          "clinicianName": "ICU Nurse M. Cruz",
+          "clinicianRole": "nurse-practitioner",
+          "assessedAt": "2026-08-22T11:30",
+          "careSetting": "icu"
+        },
+        "identification": {
+          "patientIdentifier": "ICU-1401"
+        },
+        "cpot": {
+          "facialExpression": "2",
+          "bodyMovements": "2",
+          "muscleTension": "2",
+          "ventilatorOrVocalization": "2"
+        },
+        "note": {
+          "clinicalNotes": "Synchronized with ventilator on fentanyl infusion."
+        }
+      },
+      "expected": {
+        "score": 8,
+        "riskBand": "severe-pain",
+        "recommendedAction": "Severe ICU pain (CPOT 5–8) — immediate IV analgesia / sedation review, verify endotracheal tube/line safety, and re-assess within 15–30 minutes.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-CPOT-FACIALEX",
+            "instrument": "cpot-scale",
+            "points": 2,
+            "band": "",
+            "category": "icu-pain",
+            "description": "1. Facial expression: 2 — Grimacing (tightly closed eyes, biting endotracheal tube) (+2)."
+          },
+          {
+            "id": "R-CPOT-BODYMOVE",
+            "instrument": "cpot-scale",
+            "points": 2,
+            "band": "",
+            "category": "icu-pain",
+            "description": "2. Body movements: 2 — Restlessness / agitation (pulling tubes, thrashing) (+2)."
+          },
+          {
+            "id": "R-CPOT-MUSCLETE",
+            "instrument": "cpot-scale",
+            "points": 2,
+            "band": "",
+            "category": "icu-pain",
+            "description": "3. Muscle tension (passive flexion/extension of upper extremities): 2 — Very tense or rigid (strong resistance / inability to complete) (+2)."
+          },
+          {
+            "id": "R-CPOT-VENTILAT",
+            "instrument": "cpot-scale",
+            "points": 2,
+            "band": "",
+            "category": "icu-pain",
+            "description": "4. Compliance with ventilator (intubated) OR vocalization (extubated): 2 — Fighting ventilator / crying out, sobbing (+2)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-CPOT-PAIN-001",
+            "category": "significant-icu-pain",
+            "priority": "high",
+            "description": "CPOT >= 3 indicates clinically significant pain in a critically ill non-verbal patient.",
+            "suggestedAction": "Treat pain first (analgosedation) and reassess CPOT after intervention."
+          },
+          {
+            "id": "F-CPOT-VENT-001",
+            "category": "ventilator-dyssynchrony",
+            "priority": "high",
+            "description": "Patient fighting ventilator or severe vocal distress — evaluate airway patency, tube position, hypoxia, and pain.",
+            "suggestedAction": "Check ventilator circuit, oxygenation, and suction/tube position immediately."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "All four CPOT domains unanswered — withheld band.",
+      "state": {
+        "context": {
+          "clinicianName": "ICU Nurse M. Cruz",
+          "clinicianRole": "nurse-practitioner",
+          "assessedAt": "2026-08-22T11:30",
+          "careSetting": "icu"
+        },
+        "identification": {
+          "patientIdentifier": "ICU-1401"
+        },
+        "cpot": {
+          "facialExpression": "",
+          "bodyMovements": "",
+          "muscleTension": "",
+          "ventilatorOrVocalization": ""
+        },
+        "note": {
+          "clinicalNotes": "Synchronized with ventilator on fentanyl infusion."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "1. Facial expression",
+          "2. Body movements",
+          "3. Muscle tension (passive flexion/extension of upper extremities)",
+          "4. Compliance with ventilator (intubated) OR vocalization (extubated)"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing scored item(s): 1. Facial expression, 2. Body movements, 3. Muscle tension (passive flexion/extension of upper extremities), 4. Compliance with ventilator (intubated) OR vocalization (extubated).",
+            "suggestedAction": "Complete all scored items and re-evaluate."
+          }
+        ]
+      }
+    }
+  ]
+}

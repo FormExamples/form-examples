@@ -1,0 +1,37 @@
+{
+  "resourceType": "DetectedIssue",
+  "id": "722efc64-d8a0-5032-a63b-d7fc23766a23",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "urn:form-examples:clinical-opiate-withdrawal-scale",
+          "code": "grading-additional-flag",
+          "display": "severe-opioid-withdrawal"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "urn:form-examples:clinical-opiate-withdrawal-scale:flags",
+        "code": "FLAG-001",
+        "display": "Safety flag"
+      }
+    ]
+  },
+  "severity": "low",
+  "subject": {
+    "reference": "Patient/f616d82e-063c-513a-bb09-dba85a188dbd"
+  },
+  "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+  "detail": "Clinical flag detected."
+}

@@ -1,0 +1,15 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "6aa557d9-b384-5e24-8397-e183f8df06e2"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "primary-care"
+  ageYears: 45
+  astUL: 24.0
+  altUL: 25.0
+  platelets10e9L: 250.0
+  clinicalNotes: "Low risk."
+  patientId: "5ae816df-d3c4-5180-8361-e25f5ab566e7"
+  clinicianId: null

@@ -1,0 +1,637 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for Clinical Opiate Withdrawal Scale (COWS). `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "none-0",
+      "description": "Zero opioid withdrawal signs — COWS 0.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr N. Reid",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T09:30",
+          "careSetting": "emergency-department"
+        },
+        "identification": {
+          "patientIdentifier": "OP-1201"
+        },
+        "cows": {
+          "restingPulse": "0",
+          "sweating": "0",
+          "restlessness": "0",
+          "pupilSize": "0",
+          "boneJointAches": "0",
+          "runnyNoseTearing": "0",
+          "giUpset": "0",
+          "tremor": "0",
+          "yawning": "0",
+          "anxietyIrritability": "0",
+          "goosefleshSkin": "0"
+        },
+        "note": {
+          "clinicalNotes": "Comfortable."
+        }
+      },
+      "expected": {
+        "score": 0,
+        "riskBand": "no-active-withdrawal",
+        "recommendedAction": "No active opioid withdrawal (0–4) — do NOT administer buprenorphine yet; monitor and repeat COWS.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "mild-10",
+      "description": "Mild autonomic/somatic symptoms — COWS 10.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr N. Reid",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T09:30",
+          "careSetting": "emergency-department"
+        },
+        "identification": {
+          "patientIdentifier": "OP-1201"
+        },
+        "cows": {
+          "restingPulse": "1",
+          "sweating": "1",
+          "restlessness": "1",
+          "pupilSize": "1",
+          "boneJointAches": "1",
+          "runnyNoseTearing": "1",
+          "giUpset": "1",
+          "tremor": "1",
+          "yawning": "1",
+          "anxietyIrritability": "1",
+          "goosefleshSkin": "0"
+        },
+        "note": {
+          "clinicalNotes": "Comfortable."
+        }
+      },
+      "expected": {
+        "score": 10,
+        "riskBand": "mild-withdrawal",
+        "recommendedAction": "Mild opioid withdrawal (5–12) — supportive management; if initiating buprenorphine, usually await COWS >= 8–12 to avoid precipitated withdrawal.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-COWS-RESTINGP",
+            "instrument": "cows-scale",
+            "points": 1,
+            "band": "",
+            "category": "autonomic",
+            "description": "Resting pulse rate: 1 — 81–100 bpm (+1)."
+          },
+          {
+            "id": "R-COWS-SWEATING",
+            "instrument": "cows-scale",
+            "points": 1,
+            "band": "",
+            "category": "autonomic",
+            "description": "Sweating (past 30 min): 1 — Chills/flushing (+1)."
+          },
+          {
+            "id": "R-COWS-RESTLESS",
+            "instrument": "cows-scale",
+            "points": 1,
+            "band": "",
+            "category": "motor",
+            "description": "Restlessness: 1 — Difficulty sitting still (+1)."
+          },
+          {
+            "id": "R-COWS-PUPILSIZ",
+            "instrument": "cows-scale",
+            "points": 1,
+            "band": "",
+            "category": "autonomic",
+            "description": "Pupil size: 1 — Possibly larger (+1)."
+          },
+          {
+            "id": "R-COWS-BONEJOIN",
+            "instrument": "cows-scale",
+            "points": 1,
+            "band": "",
+            "category": "somatic",
+            "description": "Bone or joint aches: 1 — Mild diffuse (+1)."
+          },
+          {
+            "id": "R-COWS-RUNNYNOS",
+            "instrument": "cows-scale",
+            "points": 1,
+            "band": "",
+            "category": "autonomic",
+            "description": "Runny nose or tearing: 1 — Nasal stuffiness/moist eyes (+1)."
+          },
+          {
+            "id": "R-COWS-GIUPSET",
+            "instrument": "cows-scale",
+            "points": 1,
+            "band": "",
+            "category": "gi",
+            "description": "GI upset (past 30 min): 1 — Stomach cramps (+1)."
+          },
+          {
+            "id": "R-COWS-TREMOR",
+            "instrument": "cows-scale",
+            "points": 1,
+            "band": "",
+            "category": "motor",
+            "description": "Tremor (outstretched hands): 1 — Felt, not observed (+1)."
+          },
+          {
+            "id": "R-COWS-YAWNING",
+            "instrument": "cows-scale",
+            "points": 1,
+            "band": "",
+            "category": "autonomic",
+            "description": "Yawning during observation: 1 — Once or twice (+1)."
+          },
+          {
+            "id": "R-COWS-ANXIETYI",
+            "instrument": "cows-scale",
+            "points": 1,
+            "band": "",
+            "category": "affective",
+            "description": "Anxiety or irritability: 1 — Increasing irritability (+1)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "moderate-21",
+      "description": "Moderate opioid withdrawal — COWS 21, buprenorphine induction window.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr N. Reid",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T09:30",
+          "careSetting": "emergency-department"
+        },
+        "identification": {
+          "patientIdentifier": "OP-1201"
+        },
+        "cows": {
+          "restingPulse": "2",
+          "sweating": "2",
+          "restlessness": "3",
+          "pupilSize": "2",
+          "boneJointAches": "2",
+          "runnyNoseTearing": "2",
+          "giUpset": "2",
+          "tremor": "2",
+          "yawning": "2",
+          "anxietyIrritability": "2",
+          "goosefleshSkin": "0"
+        },
+        "note": {
+          "clinicalNotes": "Comfortable."
+        }
+      },
+      "expected": {
+        "score": 21,
+        "riskBand": "moderate-withdrawal",
+        "recommendedAction": "Moderate opioid withdrawal (13–24) — appropriate threshold for buprenorphine induction (low risk of precipitated withdrawal) and symptomatic care.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-COWS-RESTINGP",
+            "instrument": "cows-scale",
+            "points": 2,
+            "band": "",
+            "category": "autonomic",
+            "description": "Resting pulse rate: 2 — 101–120 bpm (+2)."
+          },
+          {
+            "id": "R-COWS-SWEATING",
+            "instrument": "cows-scale",
+            "points": 2,
+            "band": "",
+            "category": "autonomic",
+            "description": "Sweating (past 30 min): 2 — Flushed/moist (+2)."
+          },
+          {
+            "id": "R-COWS-RESTLESS",
+            "instrument": "cows-scale",
+            "points": 3,
+            "band": "",
+            "category": "motor",
+            "description": "Restlessness: 3 — Frequent shifting (+3)."
+          },
+          {
+            "id": "R-COWS-PUPILSIZ",
+            "instrument": "cows-scale",
+            "points": 2,
+            "band": "",
+            "category": "autonomic",
+            "description": "Pupil size: 2 — Moderately dilated (+2)."
+          },
+          {
+            "id": "R-COWS-BONEJOIN",
+            "instrument": "cows-scale",
+            "points": 2,
+            "band": "",
+            "category": "somatic",
+            "description": "Bone or joint aches: 2 — Severe diffuse (+2)."
+          },
+          {
+            "id": "R-COWS-RUNNYNOS",
+            "instrument": "cows-scale",
+            "points": 2,
+            "band": "",
+            "category": "autonomic",
+            "description": "Runny nose or tearing: 2 — Running nose/tearing (+2)."
+          },
+          {
+            "id": "R-COWS-GIUPSET",
+            "instrument": "cows-scale",
+            "points": 2,
+            "band": "",
+            "category": "gi",
+            "description": "GI upset (past 30 min): 2 — Nausea/loose stool (+2)."
+          },
+          {
+            "id": "R-COWS-TREMOR",
+            "instrument": "cows-scale",
+            "points": 2,
+            "band": "",
+            "category": "motor",
+            "description": "Tremor (outstretched hands): 2 — Slight tremor (+2)."
+          },
+          {
+            "id": "R-COWS-YAWNING",
+            "instrument": "cows-scale",
+            "points": 2,
+            "band": "",
+            "category": "autonomic",
+            "description": "Yawning during observation: 2 — Three or more (+2)."
+          },
+          {
+            "id": "R-COWS-ANXIETYI",
+            "instrument": "cows-scale",
+            "points": 2,
+            "band": "",
+            "category": "affective",
+            "description": "Anxiety or irritability: 2 — Obviously irritable/anxious (+2)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-COWS-INDUCT-001",
+            "category": "buprenorphine-window",
+            "priority": "medium",
+            "description": "Moderate withdrawal (COWS 13–24) — standard buprenorphine induction threshold reached.",
+            "suggestedAction": "Confirm last opioid type/timing (especially methadone/fentanyl) before initiating buprenorphine."
+          }
+        ]
+      }
+    },
+    {
+      "name": "moderately-severe-28",
+      "description": "Moderately severe withdrawal with sweating/GI/piloerection — COWS 28.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr N. Reid",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T09:30",
+          "careSetting": "emergency-department"
+        },
+        "identification": {
+          "patientIdentifier": "OP-1201"
+        },
+        "cows": {
+          "restingPulse": "4",
+          "sweating": "3",
+          "restlessness": "3",
+          "pupilSize": "2",
+          "boneJointAches": "2",
+          "runnyNoseTearing": "2",
+          "giUpset": "3",
+          "tremor": "2",
+          "yawning": "2",
+          "anxietyIrritability": "2",
+          "goosefleshSkin": "3"
+        },
+        "note": {
+          "clinicalNotes": "Comfortable."
+        }
+      },
+      "expected": {
+        "score": 28,
+        "riskBand": "moderately-severe",
+        "recommendedAction": "Moderately severe opioid withdrawal (25–36) — prompt buprenorphine/methadone induction and symptomatic adjuncts, re-score in 1–2 hours.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-COWS-RESTINGP",
+            "instrument": "cows-scale",
+            "points": 4,
+            "band": "",
+            "category": "autonomic",
+            "description": "Resting pulse rate: 4 — >120 bpm (+4)."
+          },
+          {
+            "id": "R-COWS-SWEATING",
+            "instrument": "cows-scale",
+            "points": 3,
+            "band": "",
+            "category": "autonomic",
+            "description": "Sweating (past 30 min): 3 — Beads on brow (+3)."
+          },
+          {
+            "id": "R-COWS-RESTLESS",
+            "instrument": "cows-scale",
+            "points": 3,
+            "band": "",
+            "category": "motor",
+            "description": "Restlessness: 3 — Frequent shifting (+3)."
+          },
+          {
+            "id": "R-COWS-PUPILSIZ",
+            "instrument": "cows-scale",
+            "points": 2,
+            "band": "",
+            "category": "autonomic",
+            "description": "Pupil size: 2 — Moderately dilated (+2)."
+          },
+          {
+            "id": "R-COWS-BONEJOIN",
+            "instrument": "cows-scale",
+            "points": 2,
+            "band": "",
+            "category": "somatic",
+            "description": "Bone or joint aches: 2 — Severe diffuse (+2)."
+          },
+          {
+            "id": "R-COWS-RUNNYNOS",
+            "instrument": "cows-scale",
+            "points": 2,
+            "band": "",
+            "category": "autonomic",
+            "description": "Runny nose or tearing: 2 — Running nose/tearing (+2)."
+          },
+          {
+            "id": "R-COWS-GIUPSET",
+            "instrument": "cows-scale",
+            "points": 3,
+            "band": "",
+            "category": "gi",
+            "description": "GI upset (past 30 min): 3 — Vomiting or diarrhoea (+3)."
+          },
+          {
+            "id": "R-COWS-TREMOR",
+            "instrument": "cows-scale",
+            "points": 2,
+            "band": "",
+            "category": "motor",
+            "description": "Tremor (outstretched hands): 2 — Slight tremor (+2)."
+          },
+          {
+            "id": "R-COWS-YAWNING",
+            "instrument": "cows-scale",
+            "points": 2,
+            "band": "",
+            "category": "autonomic",
+            "description": "Yawning during observation: 2 — Three or more (+2)."
+          },
+          {
+            "id": "R-COWS-ANXIETYI",
+            "instrument": "cows-scale",
+            "points": 2,
+            "band": "",
+            "category": "affective",
+            "description": "Anxiety or irritability: 2 — Obviously irritable/anxious (+2)."
+          },
+          {
+            "id": "R-COWS-GOOSEFLE",
+            "instrument": "cows-scale",
+            "points": 3,
+            "band": "",
+            "category": "autonomic",
+            "description": "Gooseflesh skin (piloerection): 3 — Piloerection felt/hairs standing (+3)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-COWS-SEV-001",
+            "category": "severe-opioid-withdrawal",
+            "priority": "high",
+            "description": "Moderately severe or severe opioid withdrawal (COWS >= 25).",
+            "suggestedAction": "Initiate urgent opioid agonist treatment and monitor hydration, electrolytes, and vital signs."
+          }
+        ]
+      }
+    },
+    {
+      "name": "severe-48",
+      "description": "Maximal severe opioid withdrawal — COWS 48.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr N. Reid",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T09:30",
+          "careSetting": "emergency-department"
+        },
+        "identification": {
+          "patientIdentifier": "OP-1201"
+        },
+        "cows": {
+          "restingPulse": "4",
+          "sweating": "4",
+          "restlessness": "5",
+          "pupilSize": "5",
+          "boneJointAches": "4",
+          "runnyNoseTearing": "4",
+          "giUpset": "5",
+          "tremor": "4",
+          "yawning": "4",
+          "anxietyIrritability": "4",
+          "goosefleshSkin": "5"
+        },
+        "note": {
+          "clinicalNotes": "Comfortable."
+        }
+      },
+      "expected": {
+        "score": 48,
+        "riskBand": "severe-withdrawal",
+        "recommendedAction": "Severe opioid withdrawal (>36) — urgent clinical review, initiate/escalate opioid agonist therapy (buprenorphine/methadone) and supportive IV fluids/antiemetics.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-COWS-RESTINGP",
+            "instrument": "cows-scale",
+            "points": 4,
+            "band": "",
+            "category": "autonomic",
+            "description": "Resting pulse rate: 4 — >120 bpm (+4)."
+          },
+          {
+            "id": "R-COWS-SWEATING",
+            "instrument": "cows-scale",
+            "points": 4,
+            "band": "",
+            "category": "autonomic",
+            "description": "Sweating (past 30 min): 4 — Streaming sweat (+4)."
+          },
+          {
+            "id": "R-COWS-RESTLESS",
+            "instrument": "cows-scale",
+            "points": 5,
+            "band": "",
+            "category": "motor",
+            "description": "Restlessness: 5 — Unable to sit still (+5)."
+          },
+          {
+            "id": "R-COWS-PUPILSIZ",
+            "instrument": "cows-scale",
+            "points": 5,
+            "band": "",
+            "category": "autonomic",
+            "description": "Pupil size: 5 — Maximal dilation (+5)."
+          },
+          {
+            "id": "R-COWS-BONEJOIN",
+            "instrument": "cows-scale",
+            "points": 4,
+            "band": "",
+            "category": "somatic",
+            "description": "Bone or joint aches: 4 — Rubbing joints/unable to sit (+4)."
+          },
+          {
+            "id": "R-COWS-RUNNYNOS",
+            "instrument": "cows-scale",
+            "points": 4,
+            "band": "",
+            "category": "autonomic",
+            "description": "Runny nose or tearing: 4 — Constantly running (+4)."
+          },
+          {
+            "id": "R-COWS-GIUPSET",
+            "instrument": "cows-scale",
+            "points": 5,
+            "band": "",
+            "category": "gi",
+            "description": "GI upset (past 30 min): 5 — Multiple vomiting/diarrhoea (+5)."
+          },
+          {
+            "id": "R-COWS-TREMOR",
+            "instrument": "cows-scale",
+            "points": 4,
+            "band": "",
+            "category": "motor",
+            "description": "Tremor (outstretched hands): 4 — Gross tremor/twitching (+4)."
+          },
+          {
+            "id": "R-COWS-YAWNING",
+            "instrument": "cows-scale",
+            "points": 4,
+            "band": "",
+            "category": "autonomic",
+            "description": "Yawning during observation: 4 — Several times/minute (+4)."
+          },
+          {
+            "id": "R-COWS-ANXIETYI",
+            "instrument": "cows-scale",
+            "points": 4,
+            "band": "",
+            "category": "affective",
+            "description": "Anxiety or irritability: 4 — Participation difficult (+4)."
+          },
+          {
+            "id": "R-COWS-GOOSEFLE",
+            "instrument": "cows-scale",
+            "points": 5,
+            "band": "",
+            "category": "autonomic",
+            "description": "Gooseflesh skin (piloerection): 5 — Prominent piloerection (+5)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-COWS-SEV-001",
+            "category": "severe-opioid-withdrawal",
+            "priority": "high",
+            "description": "Moderately severe or severe opioid withdrawal (COWS >= 25).",
+            "suggestedAction": "Initiate urgent opioid agonist treatment and monitor hydration, electrolytes, and vital signs."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "All 11 COWS items blank — withheld band.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr N. Reid",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T09:30",
+          "careSetting": "emergency-department"
+        },
+        "identification": {
+          "patientIdentifier": "OP-1201"
+        },
+        "cows": {
+          "restingPulse": "",
+          "sweating": "",
+          "restlessness": "",
+          "pupilSize": "",
+          "boneJointAches": "",
+          "runnyNoseTearing": "",
+          "giUpset": "",
+          "tremor": "",
+          "yawning": "",
+          "anxietyIrritability": "",
+          "goosefleshSkin": ""
+        },
+        "note": {
+          "clinicalNotes": "Comfortable."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "Resting pulse rate",
+          "Sweating (past 30 min)",
+          "Restlessness",
+          "Pupil size",
+          "Bone or joint aches",
+          "Runny nose or tearing",
+          "GI upset (past 30 min)",
+          "Tremor (outstretched hands)",
+          "Yawning during observation",
+          "Anxiety or irritability",
+          "Gooseflesh skin (piloerection)"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing scored item(s): Resting pulse rate, Sweating (past 30 min), Restlessness, Pupil size, Bone or joint aches, Runny nose or tearing, GI upset (past 30 min), Tremor (outstretched hands), Yawning during observation, Anxiety or irritability, Gooseflesh skin (piloerection).",
+            "suggestedAction": "Complete all scored items and re-evaluate."
+          }
+        ]
+      }
+    }
+  ]
+}

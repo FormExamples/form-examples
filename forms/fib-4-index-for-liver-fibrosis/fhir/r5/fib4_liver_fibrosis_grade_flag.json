@@ -1,0 +1,37 @@
+{
+  "resourceType": "DetectedIssue",
+  "id": "07433d1a-1863-54ac-9cf8-04ee45dabf0b",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "urn:form-examples:fib-4-index-for-liver-fibrosis",
+          "code": "grading-additional-flag",
+          "display": "advanced-fibrosis-risk"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "urn:form-examples:fib-4-index-for-liver-fibrosis:flags",
+        "code": "FLAG-001",
+        "display": "Safety flag"
+      }
+    ]
+  },
+  "severity": "low",
+  "subject": {
+    "reference": "Patient/ac47e262-d77a-5809-bd9c-500ed1f84e58"
+  },
+  "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+  "detail": "Clinical flag detected."
+}

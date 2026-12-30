@@ -1,0 +1,37 @@
+{
+  "resourceType": "DetectedIssue",
+  "id": "04108806-3579-5dc2-a67b-82b0247650cb",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "urn:form-examples:ciwa-ar-alcohol-withdrawal-scale",
+          "code": "grading-additional-flag",
+          "display": "delirium-tremens-risk"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "urn:form-examples:ciwa-ar-alcohol-withdrawal-scale:flags",
+        "code": "FLAG-001",
+        "display": "Safety flag"
+      }
+    ]
+  },
+  "severity": "low",
+  "subject": {
+    "reference": "Patient/03ff650f-4b2e-5c82-a91b-de8263dee061"
+  },
+  "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+  "detail": "Clinical flag detected."
+}

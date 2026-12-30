@@ -1,0 +1,17 @@
+<!ELEMENT cpot_pain_tool (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,facial_expression,body_movements,muscle_tension,ventilator_or_vocalization,clinical_notes)>
+<!ATTLIST cpot_pain_tool xmlns CDATA #FIXED "https://formexamples.github.io/critical-care-pain-observation-tool/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT patient_id (#PCDATA)>
+<!ELEMENT clinician_id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT patient_identifier (#PCDATA)>
+<!ELEMENT assessed_at (#PCDATA)>
+<!ELEMENT care_setting (#PCDATA)>
+<!ELEMENT facial_expression (#PCDATA)>
+<!ELEMENT body_movements (#PCDATA)>
+<!ELEMENT muscle_tension (#PCDATA)>
+<!ELEMENT ventilator_or_vocalization (#PCDATA)>
+<!ELEMENT clinical_notes (#PCDATA)>

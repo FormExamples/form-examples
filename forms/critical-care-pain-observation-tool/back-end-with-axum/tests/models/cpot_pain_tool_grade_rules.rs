@@ -1,0 +1,10 @@
+use critical_care_pain_observation_tool::app::App;
+use axa_test::prelude::*;
+use serial_test::serial;
+
+#[tokio::test]
+#[serial]
+async fn can_seed_cpot_pain_tool_grade_rules() {
+    let boot = boot_test::<App>().await.unwrap();
+    crate::seed::<App>(&boot.app_context).await.unwrap();
+}

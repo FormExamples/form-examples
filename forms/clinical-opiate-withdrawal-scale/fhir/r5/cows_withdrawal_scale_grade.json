@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "31ae44a6-e753-5734-a131-00f2ff168342",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/f616d82e-063c-513a-bb09-dba85a188dbd"
+  },
+  "encounter": {
+    "reference": "Encounter/195c559c-bc61-5839-ab7f-34d515063985"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "Clinical Opiate Withdrawal Scale grading result",
+  "summary": "Score: 5; Risk Band: no-active-withdrawal; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

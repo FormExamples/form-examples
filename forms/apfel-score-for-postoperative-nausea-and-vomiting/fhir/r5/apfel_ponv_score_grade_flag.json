@@ -1,0 +1,37 @@
+{
+  "resourceType": "DetectedIssue",
+  "id": "fee8b0b1-f7d6-5a76-8815-5150fa0afd09",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "urn:form-examples:apfel-score-for-postoperative-nausea-and-vomiting",
+          "code": "grading-additional-flag",
+          "display": "multimodal-antiemetics-indicated"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "urn:form-examples:apfel-score-for-postoperative-nausea-and-vomiting:flags",
+        "code": "FLAG-001",
+        "display": "Safety flag"
+      }
+    ]
+  },
+  "severity": "low",
+  "subject": {
+    "reference": "Patient/8cd6868c-2544-5a2d-bdb8-98707f1d51e3"
+  },
+  "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+  "detail": "Clinical flag detected."
+}

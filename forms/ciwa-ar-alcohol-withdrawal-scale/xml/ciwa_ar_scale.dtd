@@ -1,0 +1,23 @@
+<!ELEMENT ciwa_ar_scale (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,nausea_vomiting,tremor,paroxysmal_sweats,anxiety,agitation,tactile_disturbances,auditory_disturbances,visual_disturbances,headache,orientation,clinical_notes)>
+<!ATTLIST ciwa_ar_scale xmlns CDATA #FIXED "https://formexamples.github.io/ciwa-ar-alcohol-withdrawal-scale/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT patient_id (#PCDATA)>
+<!ELEMENT clinician_id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT patient_identifier (#PCDATA)>
+<!ELEMENT assessed_at (#PCDATA)>
+<!ELEMENT care_setting (#PCDATA)>
+<!ELEMENT nausea_vomiting (#PCDATA)>
+<!ELEMENT tremor (#PCDATA)>
+<!ELEMENT paroxysmal_sweats (#PCDATA)>
+<!ELEMENT anxiety (#PCDATA)>
+<!ELEMENT agitation (#PCDATA)>
+<!ELEMENT tactile_disturbances (#PCDATA)>
+<!ELEMENT auditory_disturbances (#PCDATA)>
+<!ELEMENT visual_disturbances (#PCDATA)>
+<!ELEMENT headache (#PCDATA)>
+<!ELEMENT orientation (#PCDATA)>
+<!ELEMENT clinical_notes (#PCDATA)>

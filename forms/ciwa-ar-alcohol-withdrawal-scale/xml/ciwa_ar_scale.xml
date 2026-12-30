@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE ciwa_ar_scale SYSTEM "ciwa_ar_scale.dtd">
+<ciwa_ar_scale xmlns="https://formexamples.github.io/ciwa-ar-alcohol-withdrawal-scale/xml">
+<id>043f94a8-cc57-52f0-9b38-1ddecfb1dec1</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>03ff650f-4b2e-5c82-a91b-de8263dee061</patient_id>
+<clinician_id>0771f426-c724-5610-bae7-9e63d3b63cb3</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>acute-medical-unit</care_setting>
+<nausea_vomiting>0</nausea_vomiting>
+<tremor>0</tremor>
+<paroxysmal_sweats>0</paroxysmal_sweats>
+<anxiety>0</anxiety>
+<agitation>0</agitation>
+<tactile_disturbances>0</tactile_disturbances>
+<auditory_disturbances>0</auditory_disturbances>
+<visual_disturbances>0</visual_disturbances>
+<headache>0</headache>
+<orientation>0</orientation>
+<clinical_notes>Example text.</clinical_notes>
+</ciwa_ar_scale>

@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "29b5ddde-a7d0-5ed7-8c6c-7b4502328a50"
+  deletedAt: null
+  score: 0
+  riskBand: "absent-or-mild"
+  recommendedAction: "Supportive care and monitoring."
+  gradedAt: "2026-01-01T00:00:00Z"
+  ciwaArScaleId: "6b4f61b9-f485-59eb-ad60-3fa64115bfcd"
+  provisional: false
+  missingItems: []

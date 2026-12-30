@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "51035800-26f4-544f-a6f7-b28096b56515",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/fbbb0f76-b578-53ca-9b45-679a8919e270"
+  },
+  "encounter": {
+    "reference": "Encounter/8f9b7720-aca4-5505-8ad5-845ed143d09c"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "Bishop Score For Cervical Ripening grading result",
+  "summary": "Score: 5; Risk Band: unfavourable-ripening-needed; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

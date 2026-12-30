@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE apfel_ponv_score_grade SYSTEM "apfel_ponv_score_grade.dtd">
+<apfel_ponv_score_grade xmlns="https://formexamples.github.io/apfel-score-for-postoperative-nausea-and-vomiting/xml">
+<id>eab67ce5-1dc9-554b-a97b-2dd2eda47cf6</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<apfel_ponv_score_id>27a8c67b-1888-556a-b53a-4a942728f203</apfel_ponv_score_id>
+<score>5</score>
+<risk_band>low-risk</risk_band>
+<recommended_action></recommended_action>
+<graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
+</apfel_ponv_score_grade>

@@ -1,0 +1,64 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: apfel_ponv_score
+
+syntax = "proto3";
+
+package form_examples.apfel_score_for_postoperative_nausea_and_vomiting;
+
+enum ApfelPonvScoreStatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum ApfelPonvScoreCareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_PRE_OP_CLINIC = 1;  // pre-op-clinic
+  CARESETTING_ANAESTHETIC_ROOM = 2;  // anaesthetic-room
+  CARESETTING_DAY_SURGERY = 3;  // day-surgery
+  CARESETTING_PACU = 4;  // pacu
+}
+
+enum ApfelPonvScoreFemaleSexEnum {
+  FEMALESEX_UNSPECIFIED = 0;
+  FEMALESEX_YES = 1;  // yes
+  FEMALESEX_NO = 2;  // no
+}
+
+enum ApfelPonvScoreNonSmokerEnum {
+  NONSMOKER_UNSPECIFIED = 0;
+  NONSMOKER_YES = 1;  // yes
+  NONSMOKER_NO = 2;  // no
+}
+
+enum ApfelPonvScoreHistoryPonvOrMotionSicknessEnum {
+  HISTORYPONVORMOTIONSICKNESS_UNSPECIFIED = 0;
+  HISTORYPONVORMOTIONSICKNESS_YES = 1;  // yes
+  HISTORYPONVORMOTIONSICKNESS_NO = 2;  // no
+}
+
+enum ApfelPonvScorePostopOpioidsExpectedEnum {
+  POSTOPOPIOIDSEXPECTED_UNSPECIFIED = 0;
+  POSTOPOPIOIDSEXPECTED_YES = 1;  // yes
+  POSTOPOPIOIDSEXPECTED_NO = 2;  // no
+}
+
+message ApfelPonvScore {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  ApfelPonvScoreStatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  ApfelPonvScoreCareSettingEnum care_setting = 10;  // VARCHAR(30)
+  ApfelPonvScoreFemaleSexEnum female_sex = 11;  // VARCHAR(5)
+  ApfelPonvScoreNonSmokerEnum non_smoker = 12;  // VARCHAR(5)
+  ApfelPonvScoreHistoryPonvOrMotionSicknessEnum history_ponv_or_motion_sickness = 13;  // VARCHAR(5)
+  ApfelPonvScorePostopOpioidsExpectedEnum postop_opioids_expected = 14;  // VARCHAR(5)
+  string clinical_notes = 15;  // TEXT
+}

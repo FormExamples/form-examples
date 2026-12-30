@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE cpot_pain_tool_grade_rule SYSTEM "cpot_pain_tool_grade_rule.dtd">
+<cpot_pain_tool_grade_rule xmlns="https://formexamples.github.io/critical-care-pain-observation-tool/xml">
+<id>09595e1d-a9f7-55b7-b3c3-f4674406b0c4</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<cpot_pain_tool_grade_id>f25cb531-9629-511b-ad1a-8e42b04b6f9f</cpot_pain_tool_grade_id>
+<rule_id>f856afcc-89a0-56d1-9c09-878d2a7137b8</rule_id>
+<instrument>cpot-scale</instrument>
+<points>1</points>
+<band>no-significant-pain</band>
+<category>General</category>
+<description>Example text.</description>
+</cpot_pain_tool_grade_rule>

@@ -1,0 +1,40 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: fib4_liver_fibrosis
+
+syntax = "proto3";
+
+package form_examples.fib_4_index_for_liver_fibrosis;
+
+enum Fib4LiverFibrosisStatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum Fib4LiverFibrosisCareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_PRIMARY_CARE = 1;  // primary-care
+  CARESETTING_HEPATOLOGY_CLINIC = 2;  // hepatology-clinic
+  CARESETTING_GASTROENTEROLOGY = 3;  // gastroenterology
+  CARESETTING_INPATIENT_WARD = 4;  // inpatient-ward
+}
+
+message Fib4LiverFibrosis {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  Fib4LiverFibrosisStatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  Fib4LiverFibrosisCareSettingEnum care_setting = 10;  // VARCHAR(30)
+  int32 age_years = 11;  // INTEGER
+  double ast_u_l = 12;  // NUMERIC(6,1) — numeric(6,1)
+  double alt_u_l = 13;  // NUMERIC(6,1) — numeric(6,1)
+  double platelets_10e9_l = 14;  // NUMERIC(6,1) — numeric(6,1)
+  string clinical_notes = 15;  // TEXT
+}

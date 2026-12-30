@@ -1,0 +1,32 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: ciwa_ar_scale_grade_rule
+
+syntax = "proto3";
+
+package form_examples.ciwa_ar_alcohol_withdrawal_scale;
+
+enum CiwaArScaleGradeRuleInstrumentEnum {
+  INSTRUMENT_UNSPECIFIED = 0;
+  INSTRUMENT_CIWA_AR = 1;  // ciwa-ar
+}
+
+enum CiwaArScaleGradeRuleBandEnum {
+  BAND_UNSPECIFIED = 0;
+  BAND_ABSENT_OR_MILD = 1;  // absent-or-mild
+  BAND_MODERATE_WITHDRAWAL = 2;  // moderate-withdrawal
+  BAND_SEVERE_WITHDRAWAL = 3;  // severe-withdrawal
+}
+
+message CiwaArScaleGradeRule {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string ciwa_ar_scale_grade_id = 5;  // UUID — uuid
+  string rule_id = 6;  // VARCHAR(60) — max 60 chars
+  CiwaArScaleGradeRuleInstrumentEnum instrument = 7;  // VARCHAR(30)
+  int32 points = 8;  // INT
+  CiwaArScaleGradeRuleBandEnum band = 9;  // VARCHAR(30)
+  string category = 10;  // VARCHAR(60) — max 60 chars
+  string description = 11;  // VARCHAR(500) — max 500 chars
+}

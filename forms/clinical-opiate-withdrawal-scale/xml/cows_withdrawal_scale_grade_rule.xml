@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE cows_withdrawal_scale_grade_rule SYSTEM "cows_withdrawal_scale_grade_rule.dtd">
+<cows_withdrawal_scale_grade_rule xmlns="https://formexamples.github.io/clinical-opiate-withdrawal-scale/xml">
+<id>76cd6694-ddbe-54a5-a37f-334272a13182</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<cows_withdrawal_scale_grade_id>31ae44a6-e753-5734-a131-00f2ff168342</cows_withdrawal_scale_grade_id>
+<rule_id>e9a69baa-ae44-53f0-a806-5074c25d56c6</rule_id>
+<instrument>cows-scale</instrument>
+<points>1</points>
+<band>no-active-withdrawal</band>
+<category>General</category>
+<description>Example text.</description>
+</cows_withdrawal_scale_grade_rule>

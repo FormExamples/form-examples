@@ -1,0 +1,17 @@
+<!ELEMENT apfel_ponv_score (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,female_sex,non_smoker,history_ponv_or_motion_sickness,postop_opioids_expected,clinical_notes)>
+<!ATTLIST apfel_ponv_score xmlns CDATA #FIXED "https://formexamples.github.io/apfel-score-for-postoperative-nausea-and-vomiting/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT patient_id (#PCDATA)>
+<!ELEMENT clinician_id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT patient_identifier (#PCDATA)>
+<!ELEMENT assessed_at (#PCDATA)>
+<!ELEMENT care_setting (#PCDATA)>
+<!ELEMENT female_sex (#PCDATA)>
+<!ELEMENT non_smoker (#PCDATA)>
+<!ELEMENT history_ponv_or_motion_sickness (#PCDATA)>
+<!ELEMENT postop_opioids_expected (#PCDATA)>
+<!ELEMENT clinical_notes (#PCDATA)>

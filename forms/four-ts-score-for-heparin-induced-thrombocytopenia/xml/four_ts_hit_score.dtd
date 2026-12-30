@@ -1,0 +1,17 @@
+<!ELEMENT four_ts_hit_score (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,thrombocytopenia,timing,thrombosis,other_causes,clinical_notes)>
+<!ATTLIST four_ts_hit_score xmlns CDATA #FIXED "https://formexamples.github.io/four-ts-score-for-heparin-induced-thrombocytopenia/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT patient_id (#PCDATA)>
+<!ELEMENT clinician_id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT patient_identifier (#PCDATA)>
+<!ELEMENT assessed_at (#PCDATA)>
+<!ELEMENT care_setting (#PCDATA)>
+<!ELEMENT thrombocytopenia (#PCDATA)>
+<!ELEMENT timing (#PCDATA)>
+<!ELEMENT thrombosis (#PCDATA)>
+<!ELEMENT other_causes (#PCDATA)>
+<!ELEMENT clinical_notes (#PCDATA)>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE barthel_adl_index SYSTEM "barthel_adl_index.dtd">
+<barthel_adl_index xmlns="https://formexamples.github.io/barthel-index-for-activities-of-daily-living/xml">
+<id>1ea1e78e-4856-5b77-b53e-6c648b22ae82</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>88e5f52b-ce04-5818-b194-5690e4066fd9</patient_id>
+<clinician_id>ca68afb4-a0a9-56dd-8c63-adfea26e5601</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>geriatric-ward</care_setting>
+<feeding>0</feeding>
+<bathing>0</bathing>
+<grooming>0</grooming>
+<dressing>0</dressing>
+<bowels>0</bowels>
+<bladder>0</bladder>
+<toilet_use>0</toilet_use>
+<transfers>0</transfers>
+<mobility>0</mobility>
+<stairs>0</stairs>
+<clinical_notes>Example text.</clinical_notes>
+</barthel_adl_index>

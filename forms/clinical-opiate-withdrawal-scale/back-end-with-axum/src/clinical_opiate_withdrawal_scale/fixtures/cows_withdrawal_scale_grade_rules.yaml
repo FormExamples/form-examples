@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "3e604eee-29d6-52de-af86-3036e7e52128"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "cows-scale"
+  points: 1
+  band: "no-active-withdrawal"
+  category: "criterion"
+  description: "Sample grading rule"
+  cowsWithdrawalScaleGradeId: "1277db96-b8ef-5c84-a00d-c2e21b5ed64e"

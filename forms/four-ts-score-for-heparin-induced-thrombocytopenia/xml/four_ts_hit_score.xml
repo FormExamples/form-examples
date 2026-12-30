@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE four_ts_hit_score SYSTEM "four_ts_hit_score.dtd">
+<four_ts_hit_score xmlns="https://formexamples.github.io/four-ts-score-for-heparin-induced-thrombocytopenia/xml">
+<id>20462535-d731-51cd-a68d-1f45d861176f</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>53d97ac8-ab0a-58ad-afc5-05e4962f6f03</patient_id>
+<clinician_id>31dfbd74-b296-5c7b-93b6-d3d069def853</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>inpatient-ward</care_setting>
+<thrombocytopenia>drop-under-30-or-nadir-under-10</thrombocytopenia>
+<timing>within-4d-no-recent-exposure</timing>
+<thrombosis>none</thrombosis>
+<other_causes>definite</other_causes>
+<clinical_notes>Example text.</clinical_notes>
+</four_ts_hit_score>

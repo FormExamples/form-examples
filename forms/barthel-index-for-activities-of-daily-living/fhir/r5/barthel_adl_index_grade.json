@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "bdb85442-6f11-5f66-9d74-a2de431c9960",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/88e5f52b-ce04-5818-b194-5690e4066fd9"
+  },
+  "encounter": {
+    "reference": "Encounter/1ea1e78e-4856-5b77-b53e-6c648b22ae82"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "Barthel Index For Activities Of Daily Living grading result",
+  "summary": "Score: 5; Risk Band: slight-or-independent; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

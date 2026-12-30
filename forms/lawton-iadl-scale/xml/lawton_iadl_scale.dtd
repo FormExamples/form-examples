@@ -1,0 +1,21 @@
+<!ELEMENT lawton_iadl_scale (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,telephone,shopping,food_preparation,housekeeping,laundry,transportation,medications,finances,clinical_notes)>
+<!ATTLIST lawton_iadl_scale xmlns CDATA #FIXED "https://formexamples.github.io/lawton-iadl-scale/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT patient_id (#PCDATA)>
+<!ELEMENT clinician_id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT patient_identifier (#PCDATA)>
+<!ELEMENT assessed_at (#PCDATA)>
+<!ELEMENT care_setting (#PCDATA)>
+<!ELEMENT telephone (#PCDATA)>
+<!ELEMENT shopping (#PCDATA)>
+<!ELEMENT food_preparation (#PCDATA)>
+<!ELEMENT housekeeping (#PCDATA)>
+<!ELEMENT laundry (#PCDATA)>
+<!ELEMENT transportation (#PCDATA)>
+<!ELEMENT medications (#PCDATA)>
+<!ELEMENT finances (#PCDATA)>
+<!ELEMENT clinical_notes (#PCDATA)>

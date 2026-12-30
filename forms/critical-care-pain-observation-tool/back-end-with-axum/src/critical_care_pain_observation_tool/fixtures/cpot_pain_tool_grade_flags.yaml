@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "ceab8ee6-c976-5538-8275-8fa853f09d5d"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "significant-icu-pain"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  cpotPainToolGradeId: "937fd100-178c-5626-b840-5278195ad208"

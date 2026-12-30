@@ -1,0 +1,40 @@
+{
+  "resourceType": "Encounter",
+  "id": "27a8c67b-1888-556a-b53a-4a942728f203",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/Encounter"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "planned",
+  "class": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        }
+      ]
+    }
+  ],
+  "type": [
+    {
+      "coding": [
+        {
+          "system": "http://snomed.info/sct",
+          "code": "185349003",
+          "display": "Encounter for check up"
+        }
+      ],
+      "text": "Apfel Score For Postoperative Nausea And Vomiting"
+    }
+  ],
+  "subject": {
+    "reference": "Patient/8cd6868c-2544-5a2d-bdb8-98707f1d51e3"
+  },
+  "actualPeriod": {
+    "start": "2026-04-09T10:00:00+00:00"
+  }
+}

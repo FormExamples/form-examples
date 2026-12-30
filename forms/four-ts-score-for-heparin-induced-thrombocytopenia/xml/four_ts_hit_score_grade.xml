@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE four_ts_hit_score_grade SYSTEM "four_ts_hit_score_grade.dtd">
+<four_ts_hit_score_grade xmlns="https://formexamples.github.io/four-ts-score-for-heparin-induced-thrombocytopenia/xml">
+<id>003e2f05-2537-55aa-b6bc-1ff5dc5d597d</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<four_ts_hit_score_id>20462535-d731-51cd-a68d-1f45d861176f</four_ts_hit_score_id>
+<score>5</score>
+<risk_band>low-probability</risk_band>
+<recommended_action></recommended_action>
+<graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
+</four_ts_hit_score_grade>

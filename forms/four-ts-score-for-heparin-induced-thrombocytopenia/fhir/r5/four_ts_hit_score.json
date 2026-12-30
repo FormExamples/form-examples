@@ -1,0 +1,40 @@
+{
+  "resourceType": "Encounter",
+  "id": "20462535-d731-51cd-a68d-1f45d861176f",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/Encounter"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "planned",
+  "class": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        }
+      ]
+    }
+  ],
+  "type": [
+    {
+      "coding": [
+        {
+          "system": "http://snomed.info/sct",
+          "code": "185349003",
+          "display": "Encounter for check up"
+        }
+      ],
+      "text": "Four Ts Score For Heparin Induced Thrombocytopenia"
+    }
+  ],
+  "subject": {
+    "reference": "Patient/53d97ac8-ab0a-58ad-afc5-05e4962f6f03"
+  },
+  "actualPeriod": {
+    "start": "2026-04-09T10:00:00+00:00"
+  }
+}

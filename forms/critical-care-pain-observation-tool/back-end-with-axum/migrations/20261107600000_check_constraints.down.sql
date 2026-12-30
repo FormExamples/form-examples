@@ -1,0 +1,14 @@
+ALTER TABLE "cpot_pain_tool_grade_flags" DROP CONSTRAINT IF EXISTS "cpot_pain_tool_grade_flags_priority_check";
+ALTER TABLE "cpot_pain_tool_grade_flags" DROP CONSTRAINT IF EXISTS "cpot_pain_tool_grade_flags_category_check";
+ALTER TABLE "cpot_pain_tool_grade_rules" DROP CONSTRAINT IF EXISTS "cpot_pain_tool_grade_rules_band_check";
+ALTER TABLE "cpot_pain_tool_grade_rules" DROP CONSTRAINT IF EXISTS "cpot_pain_tool_grade_rules_instrument_check";
+ALTER TABLE "cpot_pain_tool_grades" DROP CONSTRAINT IF EXISTS "cpot_pain_tool_grades_risk_band_check";
+ALTER TABLE "cpot_pain_tools" DROP CONSTRAINT IF EXISTS "cpot_pain_tools_ventilator_or_vocalization_check";
+ALTER TABLE "cpot_pain_tools" DROP CONSTRAINT IF EXISTS "cpot_pain_tools_muscle_tension_check";
+ALTER TABLE "cpot_pain_tools" DROP CONSTRAINT IF EXISTS "cpot_pain_tools_body_movements_check";
+ALTER TABLE "cpot_pain_tools" DROP CONSTRAINT IF EXISTS "cpot_pain_tools_facial_expression_check";
+ALTER TABLE "cpot_pain_tools" DROP CONSTRAINT IF EXISTS "cpot_pain_tools_care_setting_check";
+ALTER TABLE "cpot_pain_tools" DROP CONSTRAINT IF EXISTS "cpot_pain_tools_status_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_registration_body_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_role_check";
+ALTER TABLE "patients" DROP CONSTRAINT IF EXISTS "patients_sex_check";

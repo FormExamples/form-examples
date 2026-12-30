@@ -1,0 +1,411 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for Bishop Score for Cervical Ripening. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "unfavourable-0",
+      "description": "Closed, firm, posterior, high station — Bishop 0.",
+      "state": {
+        "context": {
+          "clinicianName": "Midwife S. Reed",
+          "clinicianRole": "midwife",
+          "assessedAt": "2026-08-22T09:00",
+          "careSetting": "labour-ward"
+        },
+        "identification": {
+          "patientIdentifier": "OBS-2301"
+        },
+        "bishop": {
+          "dilation": "0",
+          "effacement": "0",
+          "station": "0",
+          "consistency": "0",
+          "position": "0"
+        },
+        "note": {
+          "clinicalNotes": "41+3 weeks gestation for induction of labour."
+        }
+      },
+      "expected": {
+        "score": 0,
+        "riskBand": "unfavourable-ripening-needed",
+        "recommendedAction": "Unfavourable cervix (Bishop <= 5) — cervical ripening (vaginal dinoprostone / mechanical balloon catheter) recommended before oxytocin/amniotomy.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-BISHOP-UNFAV-001",
+            "category": "cervical-ripening-indicated",
+            "priority": "medium",
+            "description": "Unfavourable cervix (Bishop <= 5) — direct oxytocin induction carries increased risk of failed induction.",
+            "suggestedAction": "Offer pharmacological (PGE2) or mechanical cervical ripening per NICE NG207 and review uterine-scar status."
+          }
+        ]
+      }
+    },
+    {
+      "name": "unfavourable-5",
+      "description": "All five items rated 1 — Bishop 5, ripening indicated.",
+      "state": {
+        "context": {
+          "clinicianName": "Midwife S. Reed",
+          "clinicianRole": "midwife",
+          "assessedAt": "2026-08-22T09:00",
+          "careSetting": "labour-ward"
+        },
+        "identification": {
+          "patientIdentifier": "OBS-2301"
+        },
+        "bishop": {
+          "dilation": "1",
+          "effacement": "1",
+          "station": "1",
+          "consistency": "1",
+          "position": "1"
+        },
+        "note": {
+          "clinicalNotes": "41+3 weeks gestation for induction of labour."
+        }
+      },
+      "expected": {
+        "score": 5,
+        "riskBand": "unfavourable-ripening-needed",
+        "recommendedAction": "Unfavourable cervix (Bishop <= 5) — cervical ripening (vaginal dinoprostone / mechanical balloon catheter) recommended before oxytocin/amniotomy.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-BISHOP-DILATI",
+            "instrument": "bishop-score",
+            "points": 1,
+            "band": "",
+            "category": "cervix",
+            "description": "Cervical dilation: 1 — 1–2 cm (+1)."
+          },
+          {
+            "id": "R-BISHOP-EFFACE",
+            "instrument": "bishop-score",
+            "points": 1,
+            "band": "",
+            "category": "cervix",
+            "description": "Cervical effacement: 1 — 40–50% (+1)."
+          },
+          {
+            "id": "R-BISHOP-STATIO",
+            "instrument": "bishop-score",
+            "points": 1,
+            "band": "",
+            "category": "cervix",
+            "description": "Fetal station: 1 — -2 (+1)."
+          },
+          {
+            "id": "R-BISHOP-CONSIS",
+            "instrument": "bishop-score",
+            "points": 1,
+            "band": "",
+            "category": "cervix",
+            "description": "Cervical consistency: 1 — Medium (+1)."
+          },
+          {
+            "id": "R-BISHOP-POSITI",
+            "instrument": "bishop-score",
+            "points": 1,
+            "band": "",
+            "category": "cervix",
+            "description": "Cervical position: 1 — Mid-position (+1)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-BISHOP-UNFAV-001",
+            "category": "cervical-ripening-indicated",
+            "priority": "medium",
+            "description": "Unfavourable cervix (Bishop <= 5) — direct oxytocin induction carries increased risk of failed induction.",
+            "suggestedAction": "Offer pharmacological (PGE2) or mechanical cervical ripening per NICE NG207 and review uterine-scar status."
+          }
+        ]
+      }
+    },
+    {
+      "name": "intermediate-6",
+      "description": "Bishop 6 — intermediate readiness.",
+      "state": {
+        "context": {
+          "clinicianName": "Midwife S. Reed",
+          "clinicianRole": "midwife",
+          "assessedAt": "2026-08-22T09:00",
+          "careSetting": "labour-ward"
+        },
+        "identification": {
+          "patientIdentifier": "OBS-2301"
+        },
+        "bishop": {
+          "dilation": "2",
+          "effacement": "1",
+          "station": "1",
+          "consistency": "1",
+          "position": "1"
+        },
+        "note": {
+          "clinicalNotes": "41+3 weeks gestation for induction of labour."
+        }
+      },
+      "expected": {
+        "score": 6,
+        "riskBand": "intermediate",
+        "recommendedAction": "Intermediate cervix (Bishop 6–7) — discuss mechanical/prostaglandin ripening versus direct amniotomy depending on parity and local protocol.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-BISHOP-DILATI",
+            "instrument": "bishop-score",
+            "points": 2,
+            "band": "",
+            "category": "cervix",
+            "description": "Cervical dilation: 2 — 3–4 cm (+2)."
+          },
+          {
+            "id": "R-BISHOP-EFFACE",
+            "instrument": "bishop-score",
+            "points": 1,
+            "band": "",
+            "category": "cervix",
+            "description": "Cervical effacement: 1 — 40–50% (+1)."
+          },
+          {
+            "id": "R-BISHOP-STATIO",
+            "instrument": "bishop-score",
+            "points": 1,
+            "band": "",
+            "category": "cervix",
+            "description": "Fetal station: 1 — -2 (+1)."
+          },
+          {
+            "id": "R-BISHOP-CONSIS",
+            "instrument": "bishop-score",
+            "points": 1,
+            "band": "",
+            "category": "cervix",
+            "description": "Cervical consistency: 1 — Medium (+1)."
+          },
+          {
+            "id": "R-BISHOP-POSITI",
+            "instrument": "bishop-score",
+            "points": 1,
+            "band": "",
+            "category": "cervix",
+            "description": "Cervical position: 1 — Mid-position (+1)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "favourable-10",
+      "description": "All five items rated 2 — Bishop 10, favourable.",
+      "state": {
+        "context": {
+          "clinicianName": "Midwife S. Reed",
+          "clinicianRole": "midwife",
+          "assessedAt": "2026-08-22T09:00",
+          "careSetting": "labour-ward"
+        },
+        "identification": {
+          "patientIdentifier": "OBS-2301"
+        },
+        "bishop": {
+          "dilation": "2",
+          "effacement": "2",
+          "station": "2",
+          "consistency": "2",
+          "position": "2"
+        },
+        "note": {
+          "clinicalNotes": "41+3 weeks gestation for induction of labour."
+        }
+      },
+      "expected": {
+        "score": 10,
+        "riskBand": "favourable-for-induction",
+        "recommendedAction": "Favourable cervix (Bishop >= 8) — high likelihood of successful vaginal birth with amniotomy and/or oxytocin induction (NICE NG207).",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-BISHOP-DILATI",
+            "instrument": "bishop-score",
+            "points": 2,
+            "band": "",
+            "category": "cervix",
+            "description": "Cervical dilation: 2 — 3–4 cm (+2)."
+          },
+          {
+            "id": "R-BISHOP-EFFACE",
+            "instrument": "bishop-score",
+            "points": 2,
+            "band": "",
+            "category": "cervix",
+            "description": "Cervical effacement: 2 — 60–70% (+2)."
+          },
+          {
+            "id": "R-BISHOP-STATIO",
+            "instrument": "bishop-score",
+            "points": 2,
+            "band": "",
+            "category": "cervix",
+            "description": "Fetal station: 2 — -1 or 0 (+2)."
+          },
+          {
+            "id": "R-BISHOP-CONSIS",
+            "instrument": "bishop-score",
+            "points": 2,
+            "band": "",
+            "category": "cervix",
+            "description": "Cervical consistency: 2 — Soft (+2)."
+          },
+          {
+            "id": "R-BISHOP-POSITI",
+            "instrument": "bishop-score",
+            "points": 2,
+            "band": "",
+            "category": "cervix",
+            "description": "Cervical position: 2 — Anterior (+2)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "favourable-13",
+      "description": "Maximal Bishop 13 — highly favourable cervix.",
+      "state": {
+        "context": {
+          "clinicianName": "Midwife S. Reed",
+          "clinicianRole": "midwife",
+          "assessedAt": "2026-08-22T09:00",
+          "careSetting": "labour-ward"
+        },
+        "identification": {
+          "patientIdentifier": "OBS-2301"
+        },
+        "bishop": {
+          "dilation": "3",
+          "effacement": "3",
+          "station": "3",
+          "consistency": "2",
+          "position": "2"
+        },
+        "note": {
+          "clinicalNotes": "41+3 weeks gestation for induction of labour."
+        }
+      },
+      "expected": {
+        "score": 13,
+        "riskBand": "favourable-for-induction",
+        "recommendedAction": "Favourable cervix (Bishop >= 8) — high likelihood of successful vaginal birth with amniotomy and/or oxytocin induction (NICE NG207).",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-BISHOP-DILATI",
+            "instrument": "bishop-score",
+            "points": 3,
+            "band": "",
+            "category": "cervix",
+            "description": "Cervical dilation: 3 — >=5 cm (+3)."
+          },
+          {
+            "id": "R-BISHOP-EFFACE",
+            "instrument": "bishop-score",
+            "points": 3,
+            "band": "",
+            "category": "cervix",
+            "description": "Cervical effacement: 3 — >=80% (+3)."
+          },
+          {
+            "id": "R-BISHOP-STATIO",
+            "instrument": "bishop-score",
+            "points": 3,
+            "band": "",
+            "category": "cervix",
+            "description": "Fetal station: 3 — +1 or +2 (+3)."
+          },
+          {
+            "id": "R-BISHOP-CONSIS",
+            "instrument": "bishop-score",
+            "points": 2,
+            "band": "",
+            "category": "cervix",
+            "description": "Cervical consistency: 2 — Soft (+2)."
+          },
+          {
+            "id": "R-BISHOP-POSITI",
+            "instrument": "bishop-score",
+            "points": 2,
+            "band": "",
+            "category": "cervix",
+            "description": "Cervical position: 2 — Anterior (+2)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "All five Bishop items blank — withheld band.",
+      "state": {
+        "context": {
+          "clinicianName": "Midwife S. Reed",
+          "clinicianRole": "midwife",
+          "assessedAt": "2026-08-22T09:00",
+          "careSetting": "labour-ward"
+        },
+        "identification": {
+          "patientIdentifier": "OBS-2301"
+        },
+        "bishop": {
+          "dilation": "",
+          "effacement": "",
+          "station": "",
+          "consistency": "",
+          "position": ""
+        },
+        "note": {
+          "clinicalNotes": "41+3 weeks gestation for induction of labour."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "Cervical dilation",
+          "Cervical effacement",
+          "Fetal station",
+          "Cervical consistency",
+          "Cervical position"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing scored item(s): Cervical dilation, Cervical effacement, Fetal station, Cervical consistency, Cervical position.",
+            "suggestedAction": "Complete all scored items and re-evaluate."
+          }
+        ]
+      }
+    }
+  ]
+}

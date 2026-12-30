@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "37f1b49f-b593-588d-9ae5-f969dab34c63"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "four-ts-score"
+  points: 1
+  band: "low-probability"
+  category: "criterion"
+  description: "Sample grading rule"
+  fourTsHitScoreGradeId: "72fac40e-6a65-5b47-a080-31737fd68a4a"

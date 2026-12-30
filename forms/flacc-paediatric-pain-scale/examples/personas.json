@@ -1,0 +1,303 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for FLACC Paediatric Pain Scale. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "comfortable-0",
+      "description": "Child sleeping peacefully — FLACC 0.",
+      "state": {
+        "context": {
+          "clinicianName": "Nurse T. Adams",
+          "clinicianRole": "nurse-practitioner",
+          "assessedAt": "2026-08-22T10:30",
+          "careSetting": "paediatric-ward"
+        },
+        "identification": {
+          "patientIdentifier": "PED-1301"
+        },
+        "flacc": {
+          "face": "0",
+          "legs": "0",
+          "activity": "0",
+          "cry": "0",
+          "consolability": "0"
+        },
+        "note": {
+          "clinicalNotes": "Child resting peacefully."
+        }
+      },
+      "expected": {
+        "score": 0,
+        "riskBand": "relaxed-comfortable",
+        "recommendedAction": "Relaxed and comfortable (0) — no acute pain intervention needed; continue routine observations.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "mild-2",
+      "description": "Occasional grimace and whimpering — FLACC 2.",
+      "state": {
+        "context": {
+          "clinicianName": "Nurse T. Adams",
+          "clinicianRole": "nurse-practitioner",
+          "assessedAt": "2026-08-22T10:30",
+          "careSetting": "paediatric-ward"
+        },
+        "identification": {
+          "patientIdentifier": "PED-1301"
+        },
+        "flacc": {
+          "face": "1",
+          "legs": "0",
+          "activity": "0",
+          "cry": "1",
+          "consolability": "0"
+        },
+        "note": {
+          "clinicalNotes": "Child resting peacefully."
+        }
+      },
+      "expected": {
+        "score": 2,
+        "riskBand": "mild-discomfort",
+        "recommendedAction": "Mild discomfort (1–3) — offer non-pharmacological comfort measures and simple analgesia if indicated; re-assess.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-FLACC-FACE",
+            "instrument": "flacc-scale",
+            "points": 1,
+            "band": "",
+            "category": "pain-behaviour",
+            "description": "F — Face: 1 — Occasional grimace/frown, withdrawn (+1)."
+          },
+          {
+            "id": "R-FLACC-CRY",
+            "instrument": "flacc-scale",
+            "points": 1,
+            "band": "",
+            "category": "pain-behaviour",
+            "description": "C — Cry: 1 — Moans or whimpers, occasional complaint (+1)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "moderate-5",
+      "description": "All five items rated 1 — FLACC 5, moderate pain.",
+      "state": {
+        "context": {
+          "clinicianName": "Nurse T. Adams",
+          "clinicianRole": "nurse-practitioner",
+          "assessedAt": "2026-08-22T10:30",
+          "careSetting": "paediatric-ward"
+        },
+        "identification": {
+          "patientIdentifier": "PED-1301"
+        },
+        "flacc": {
+          "face": "1",
+          "legs": "1",
+          "activity": "1",
+          "cry": "1",
+          "consolability": "1"
+        },
+        "note": {
+          "clinicalNotes": "Child resting peacefully."
+        }
+      },
+      "expected": {
+        "score": 5,
+        "riskBand": "moderate-pain",
+        "recommendedAction": "Moderate pain (4–6) — administer scheduled/PRN analgesia (paracetamol + ibuprofen/weak opioid as indicated), non-pharmacological comfort, and re-score within 30–60 minutes.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-FLACC-FACE",
+            "instrument": "flacc-scale",
+            "points": 1,
+            "band": "",
+            "category": "pain-behaviour",
+            "description": "F — Face: 1 — Occasional grimace/frown, withdrawn (+1)."
+          },
+          {
+            "id": "R-FLACC-LEGS",
+            "instrument": "flacc-scale",
+            "points": 1,
+            "band": "",
+            "category": "pain-behaviour",
+            "description": "L — Legs: 1 — Uneasy, restless, tense (+1)."
+          },
+          {
+            "id": "R-FLACC-ACTIVITY",
+            "instrument": "flacc-scale",
+            "points": 1,
+            "band": "",
+            "category": "pain-behaviour",
+            "description": "A — Activity: 1 — Squirming, shifting back and forth, tense (+1)."
+          },
+          {
+            "id": "R-FLACC-CRY",
+            "instrument": "flacc-scale",
+            "points": 1,
+            "band": "",
+            "category": "pain-behaviour",
+            "description": "C — Cry: 1 — Moans or whimpers, occasional complaint (+1)."
+          },
+          {
+            "id": "R-FLACC-CONSOLABILITY",
+            "instrument": "flacc-scale",
+            "points": 1,
+            "band": "",
+            "category": "pain-behaviour",
+            "description": "C — Consolability: 1 — Reassured by occasional touching/hugging/talking (+1)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "severe-10",
+      "description": "All five items rated 2 — FLACC 10, severe pain.",
+      "state": {
+        "context": {
+          "clinicianName": "Nurse T. Adams",
+          "clinicianRole": "nurse-practitioner",
+          "assessedAt": "2026-08-22T10:30",
+          "careSetting": "paediatric-ward"
+        },
+        "identification": {
+          "patientIdentifier": "PED-1301"
+        },
+        "flacc": {
+          "face": "2",
+          "legs": "2",
+          "activity": "2",
+          "cry": "2",
+          "consolability": "2"
+        },
+        "note": {
+          "clinicalNotes": "Child resting peacefully."
+        }
+      },
+      "expected": {
+        "score": 10,
+        "riskBand": "severe-discomfort",
+        "recommendedAction": "Severe pain/discomfort (7–10) — prompt multimodal analgesia (consider parenteral/intranasal opioid per paediatric formulary), comfort measures, and re-assess within 15–30 minutes.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-FLACC-FACE",
+            "instrument": "flacc-scale",
+            "points": 2,
+            "band": "",
+            "category": "pain-behaviour",
+            "description": "F — Face: 2 — Frequent/constant quivering chin, clenched jaw (+2)."
+          },
+          {
+            "id": "R-FLACC-LEGS",
+            "instrument": "flacc-scale",
+            "points": 2,
+            "band": "",
+            "category": "pain-behaviour",
+            "description": "L — Legs: 2 — Kicking or legs drawn up (+2)."
+          },
+          {
+            "id": "R-FLACC-ACTIVITY",
+            "instrument": "flacc-scale",
+            "points": 2,
+            "band": "",
+            "category": "pain-behaviour",
+            "description": "A — Activity: 2 — Arched, rigid, or jerking (+2)."
+          },
+          {
+            "id": "R-FLACC-CRY",
+            "instrument": "flacc-scale",
+            "points": 2,
+            "band": "",
+            "category": "pain-behaviour",
+            "description": "C — Cry: 2 — Crying steadily, screams/sobs, frequent complaints (+2)."
+          },
+          {
+            "id": "R-FLACC-CONSOLABILITY",
+            "instrument": "flacc-scale",
+            "points": 2,
+            "band": "",
+            "category": "pain-behaviour",
+            "description": "C — Consolability: 2 — Difficult to console or comfort (+2)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-FLACC-SEV-001",
+            "category": "severe-paediatric-pain",
+            "priority": "high",
+            "description": "Severe paediatric pain recorded (FLACC >= 7).",
+            "suggestedAction": "Provide immediate analgesia and senior paediatric review, and reassess within 15–30 minutes."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "All five items unanswered — withheld comfortable rating.",
+      "state": {
+        "context": {
+          "clinicianName": "Nurse T. Adams",
+          "clinicianRole": "nurse-practitioner",
+          "assessedAt": "2026-08-22T10:30",
+          "careSetting": "paediatric-ward"
+        },
+        "identification": {
+          "patientIdentifier": "PED-1301"
+        },
+        "flacc": {
+          "face": "",
+          "legs": "",
+          "activity": "",
+          "cry": "",
+          "consolability": ""
+        },
+        "note": {
+          "clinicalNotes": "Child resting peacefully."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "F — Face",
+          "L — Legs",
+          "A — Activity",
+          "C — Cry",
+          "C — Consolability"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing scored item(s): F — Face, L — Legs, A — Activity, C — Cry, C — Consolability.",
+            "suggestedAction": "Complete all scored items and re-evaluate."
+          }
+        ]
+      }
+    }
+  ]
+}

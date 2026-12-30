@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "b588e2bf-422b-5562-b0d2-911183c99d5c"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "barthel-index"
+  points: 1
+  band: "slight-or-independent"
+  category: "criterion"
+  description: "Sample grading rule"
+  barthelAdlIndexGradeId: "8d7937a4-0d43-5ccb-995b-27efebd07436"

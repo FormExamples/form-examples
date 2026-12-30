@@ -1,0 +1,441 @@
+# Generated from sql/. Do not edit by hand.
+# SOURCE: flacc_pain_scale_grade_rule
+openapi: 3.1.0
+info:
+  title: Flacc Paediatric Pain Scale — FlaccPainScaleGradeRule
+  version: 1.0.0
+  description: Audit trail of every grading rule that fired during FLACC Paediatric Pain Scale computation.
+x-namespace:
+  form: flacc-paediatric-pain-scale
+  apiPrefix: /api/flacc-paediatric-pain-scale/
+  sqlSchema: flacc_paediatric_pain_scale
+  xmlNamespace: https://formexamples.github.io/flacc-paediatric-pain-scale/xml
+tags:
+  - name: flacc-paediatric-pain-scale
+    description: Flacc Paediatric Pain Scale form
+paths:
+  /api/flacc-paediatric-pain-scale/flacc_pain_scale_grade_rules:
+    get:
+      summary: List FlaccPainScaleGradeRule records
+      tags: [flacc-paediatric-pain-scale]
+      operationId: listFlaccPainScaleGradeRule
+      parameters:
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 1000
+            default: 100
+          required: false
+          description: Rows on a page. A larger limit is refused, not clamped
+        - name: cursor
+          in: query
+          schema:
+            type: string
+          required: false
+          description: The next page, as the previous page's Link header gave it. Opaque and signed for this list and these filters
+      responses:
+        "200":
+          description: A page of FlaccPainScaleGradeRule records, with no total
+          headers:
+            link:
+              description: The next page, as <...>; rel="next", while more rows follow. Absent on the last page
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/FlaccPainScaleGradeRule"
+        "422":
+          description: The limit or the cursor is not valid
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    post:
+      summary: Create a new FlaccPainScaleGradeRule
+      tags: [flacc-paediatric-pain-scale]
+      operationId: createFlaccPainScaleGradeRule
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/FlaccPainScaleGradeRuleCreate"
+      responses:
+        "200":
+          description: The newly created FlaccPainScaleGradeRule
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FlaccPainScaleGradeRule"
+        "400":
+          description: The request was refused
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "409":
+          description: It duplicates a row, or refers to a missing one
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "422":
+          description: The body does not match the schema, or a value is outside what its field allows
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+  /api/flacc-paediatric-pain-scale/flacc_pain_scale_grade_rules/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    get:
+      summary: Fetch one FlaccPainScaleGradeRule by id
+      tags: [flacc-paediatric-pain-scale]
+      operationId: getFlaccPainScaleGradeRule
+      responses:
+        "200":
+          description: The requested FlaccPainScaleGradeRule
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FlaccPainScaleGradeRule"
+        "404":
+          description: FlaccPainScaleGradeRule not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    patch:
+      summary: Update an existing FlaccPainScaleGradeRule
+      tags: [flacc-paediatric-pain-scale]
+      operationId: updateFlaccPainScaleGradeRule
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/FlaccPainScaleGradeRulePatch"
+      responses:
+        "200":
+          description: The updated FlaccPainScaleGradeRule
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FlaccPainScaleGradeRule"
+        "404":
+          description: FlaccPainScaleGradeRule not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "409":
+          description: It duplicates a row, or refers to a missing one
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "422":
+          description: The body does not match the schema, or a value is outside what its field allows
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    put:
+      summary: Replace an existing FlaccPainScaleGradeRule
+      tags: [flacc-paediatric-pain-scale]
+      operationId: replaceFlaccPainScaleGradeRule
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/FlaccPainScaleGradeRuleCreate"
+      responses:
+        "200":
+          description: The updated FlaccPainScaleGradeRule
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FlaccPainScaleGradeRule"
+        "404":
+          description: FlaccPainScaleGradeRule not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "409":
+          description: It duplicates a row, or refers to a missing one
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "422":
+          description: The body does not match the schema, or a value is outside what its field allows
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    delete:
+      summary: Delete a FlaccPainScaleGradeRule
+      tags: [flacc-paediatric-pain-scale]
+      operationId: deleteFlaccPainScaleGradeRule
+      responses:
+        "200":
+          description: FlaccPainScaleGradeRule deleted
+        "404":
+          description: FlaccPainScaleGradeRule not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+components:
+  schemas:
+    Problem:
+      type: object
+      description: RFC 9457 problem details
+      properties:
+        type:
+          type: string
+          description: A URI identifying the problem type
+        title:
+          type: string
+          description: A short summary of the problem type
+        status:
+          type: integer
+          description: The HTTP status code
+        detail:
+          type: string
+          description: An explanation of this occurrence
+        instance:
+          type: string
+          description: A URI identifying this occurrence
+        code:
+          type: string
+          description: A short machine-readable reason
+        errors:
+          type: object
+          description: Per-field detail, when validation failed
+      required:
+        - type
+        - title
+        - status
+    FlaccPainScaleGradeRule:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Primary key UUID, auto-generated.
+        created_at:
+          type: string
+          format: date-time
+          description: Timestamp when the row was created.
+        updated_at:
+          type: string
+          format: date-time
+          description: Timestamp when the row was most recently updated.
+        flacc_pain_scale_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 60
+          description: Stable rule identifier.
+        instrument:
+          type: string
+          enum:
+            - flacc-scale
+          description: Scoring instrument or axis the rule belongs to.
+        points:
+          type: integer
+          format: int32
+          description: Points contributed by this rule.
+        band:
+          type: string
+          enum:
+            - relaxed-comfortable
+            - mild-discomfort
+            - moderate-pain
+            - severe-discomfort
+            - ""
+          description: Stratification band informed by this rule.
+        category:
+          type: string
+          maxLength: 60
+          description: Subject category of the rule.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+        - created_at
+        - updated_at
+        - flacc_pain_scale_grade_id
+        - rule_id
+        - instrument
+        - points
+        - band
+        - category
+        - description
+      description: Audit trail of every grading rule that fired during FLACC Paediatric Pain Scale computation.
+    FlaccPainScaleGradeRuleCreate:
+      type: object
+      description: Writable fields to create or replace a FlaccPainScaleGradeRule (server-managed id, created_at, and updated_at omitted).
+      properties:
+        flacc_pain_scale_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 60
+          description: Stable rule identifier.
+        instrument:
+          type: string
+          enum:
+            - flacc-scale
+          description: Scoring instrument or axis the rule belongs to.
+        points:
+          type: integer
+          format: int32
+          description: Points contributed by this rule.
+        band:
+          type: string
+          enum:
+            - relaxed-comfortable
+            - mild-discomfort
+            - moderate-pain
+            - severe-discomfort
+            - ""
+          description: Stratification band informed by this rule.
+        category:
+          type: string
+          maxLength: 60
+          description: Subject category of the rule.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.
+      required:
+        - flacc_pain_scale_grade_id
+        - rule_id
+        - instrument
+        - points
+        - band
+        - category
+        - description
+    FlaccPainScaleGradeRulePatch:
+      type: object
+      description: Partial merge-patch fields for a FlaccPainScaleGradeRule (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        flacc_pain_scale_grade_id:
+          type: string
+          format: uuid
+          description: Foreign key to the parent grade.
+        rule_id:
+          type: string
+          maxLength: 60
+          description: Stable rule identifier.
+        instrument:
+          type: string
+          enum:
+            - flacc-scale
+          description: Scoring instrument or axis the rule belongs to.
+        points:
+          type: integer
+          format: int32
+          description: Points contributed by this rule.
+        band:
+          type: string
+          enum:
+            - relaxed-comfortable
+            - mild-discomfort
+            - moderate-pain
+            - severe-discomfort
+            - ""
+          description: Stratification band informed by this rule.
+        category:
+          type: string
+          maxLength: 60
+          description: Subject category of the rule.
+        description:
+          type: string
+          maxLength: 500
+          description: Human-readable description of why the rule fired.

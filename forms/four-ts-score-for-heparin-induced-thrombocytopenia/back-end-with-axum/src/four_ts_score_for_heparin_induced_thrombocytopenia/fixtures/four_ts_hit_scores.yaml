@@ -1,0 +1,15 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "e5b62dce-8051-55f8-b9b8-73acdd9ab557"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "inpatient-ward"
+  thrombocytopenia: "drop-under-30-or-nadir-under-10"
+  timing: "within-4d-no-recent-exposure"
+  thrombosis: "none"
+  otherCauses: "definite"
+  clinicalNotes: "Low probability."
+  patientId: "40e10e5e-3c9c-5d3c-bf8a-51edeab0bf2b"
+  clinicianId: null

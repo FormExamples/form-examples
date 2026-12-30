@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "9198af44-7d44-58c9-8f5e-7c9859b76608"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "severe-paediatric-pain"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  flaccPainScaleGradeId: "85d430f2-0c49-5fcb-8bd3-632145462901"

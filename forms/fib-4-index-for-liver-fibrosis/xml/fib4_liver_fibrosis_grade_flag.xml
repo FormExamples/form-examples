@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE fib4_liver_fibrosis_grade_flag SYSTEM "fib4_liver_fibrosis_grade_flag.dtd">
+<fib4_liver_fibrosis_grade_flag xmlns="https://formexamples.github.io/fib-4-index-for-liver-fibrosis/xml">
+<id>07433d1a-1863-54ac-9cf8-04ee45dabf0b</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<fib4_liver_fibrosis_grade_id>d11b4f66-3a9c-529a-a709-e172833ce2e1</fib4_liver_fibrosis_grade_id>
+<flag_id>e872617e-559f-5a05-b465-70d07ea1cd34</flag_id>
+<category>advanced-fibrosis-risk</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</fib4_liver_fibrosis_grade_flag>

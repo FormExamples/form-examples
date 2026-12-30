@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE ciwa_ar_scale_grade_flag SYSTEM "ciwa_ar_scale_grade_flag.dtd">
+<ciwa_ar_scale_grade_flag xmlns="https://formexamples.github.io/ciwa-ar-alcohol-withdrawal-scale/xml">
+<id>04108806-3579-5dc2-a67b-82b0247650cb</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<ciwa_ar_scale_grade_id>4fafb187-81db-5032-a509-0380194cd146</ciwa_ar_scale_grade_id>
+<flag_id>5f57746e-21b9-5974-b99d-cbd1f15ad334</flag_id>
+<category>delirium-tremens-risk</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</ciwa_ar_scale_grade_flag>

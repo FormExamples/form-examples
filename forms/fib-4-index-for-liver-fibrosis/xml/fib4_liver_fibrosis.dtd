@@ -1,0 +1,17 @@
+<!ELEMENT fib4_liver_fibrosis (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,age_years,ast_u_l,alt_u_l,platelets_10e9_l,clinical_notes)>
+<!ATTLIST fib4_liver_fibrosis xmlns CDATA #FIXED "https://formexamples.github.io/fib-4-index-for-liver-fibrosis/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT patient_id (#PCDATA)>
+<!ELEMENT clinician_id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT patient_identifier (#PCDATA)>
+<!ELEMENT assessed_at (#PCDATA)>
+<!ELEMENT care_setting (#PCDATA)>
+<!ELEMENT age_years (#PCDATA)>
+<!ELEMENT ast_u_l (#PCDATA)>
+<!ELEMENT alt_u_l (#PCDATA)>
+<!ELEMENT platelets_10e9_l (#PCDATA)>
+<!ELEMENT clinical_notes (#PCDATA)>

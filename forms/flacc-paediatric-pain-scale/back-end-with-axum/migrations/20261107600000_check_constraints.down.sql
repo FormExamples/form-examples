@@ -1,0 +1,15 @@
+ALTER TABLE "flacc_pain_scale_grade_flags" DROP CONSTRAINT IF EXISTS "flacc_pain_scale_grade_flags_priority_check";
+ALTER TABLE "flacc_pain_scale_grade_flags" DROP CONSTRAINT IF EXISTS "flacc_pain_scale_grade_flags_category_check";
+ALTER TABLE "flacc_pain_scale_grade_rules" DROP CONSTRAINT IF EXISTS "flacc_pain_scale_grade_rules_band_check";
+ALTER TABLE "flacc_pain_scale_grade_rules" DROP CONSTRAINT IF EXISTS "flacc_pain_scale_grade_rules_instrument_check";
+ALTER TABLE "flacc_pain_scale_grades" DROP CONSTRAINT IF EXISTS "flacc_pain_scale_grades_risk_band_check";
+ALTER TABLE "flacc_pain_scales" DROP CONSTRAINT IF EXISTS "flacc_pain_scales_consolability_check";
+ALTER TABLE "flacc_pain_scales" DROP CONSTRAINT IF EXISTS "flacc_pain_scales_cry_check";
+ALTER TABLE "flacc_pain_scales" DROP CONSTRAINT IF EXISTS "flacc_pain_scales_activity_check";
+ALTER TABLE "flacc_pain_scales" DROP CONSTRAINT IF EXISTS "flacc_pain_scales_legs_check";
+ALTER TABLE "flacc_pain_scales" DROP CONSTRAINT IF EXISTS "flacc_pain_scales_face_check";
+ALTER TABLE "flacc_pain_scales" DROP CONSTRAINT IF EXISTS "flacc_pain_scales_care_setting_check";
+ALTER TABLE "flacc_pain_scales" DROP CONSTRAINT IF EXISTS "flacc_pain_scales_status_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_registration_body_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_role_check";
+ALTER TABLE "patients" DROP CONSTRAINT IF EXISTS "patients_sex_check";
