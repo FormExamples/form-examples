@@ -498,36 +498,41 @@ works. P1-06 now tests both failure paths.
   and `bin/test-tutorials` and on zero tutorial references. Run negative
   tests in `bin/test-tools`. Verified that `bin/test-e2e --html` runs all
   five suites and `svelte-answers.spec.ts` submits through to the report.
-- [ ] **P1-03 Dashboard API.** 44 HTML dashboards fetch
-  `/api/<slug>/dashboard/assessments`, which no crate serves or documents, and
-  silently show sample rows. Pilot on QRISK3: define the route in
-  `openapi/hand/routes.yaml`, serve it from the crate, show an error with retry
-  on failure and zero rows on an empty database; make sample data an explicit
-  demo mode. Then add a client-path-vs-OpenAPI check and roll out.
-- [ ] **P1-04 Create/update contracts and PATCH.** OpenAPI POST bodies require
-  `createdAt`/`updatedAt` the Rust types do not take; 2,473 controllers in
-  373 forms send PATCH and PUT through one full-row update, so PATCH can clear
-  omitted fields. Generate separate create, update and response schemas; give
-  PATCH merge semantics (omitted = keep, `null` = clear); add a
-  database-backed test that patches one field and reads the rest back.
-- [ ] **P1-05 Privacy and access.** Default the public demo's Svelte stores
-  to in-memory (no persistent browser storage of assessments) with a synthetic-
-  data notice; document how existing drafts are deleted. For any connected
-  pilot: authentication, record-level authorization, an audit trail, and logs
-  without clinical payloads (`SECURITY.md` §deployment already says the JSON
-  routes have no access control).
-- [ ] **P1-07 Reproducible publication.** Pick one publisher for
-  formexamples.github.io and pass it an immutable monorepo commit (today the
-  sibling's `deploy.yml` checks out the monorepo with no revision). Before
-  upload, compare advertised slugs with assembled apps; record the source
-  revision in the artefact.
-- [ ] **P1-08 Per-form clinical promotion & release-sequence checklist.**
-  From `docs/audits/gpt-6-2-astra-high.md` §"Release sequence" point 3: before
-  any form is promoted for use with real patients, record a per-form release
-  decision covering intended use, instrument version, implementation status,
-  independent reference cases kept outside `--update`, clinical reviewer,
-  instrument reuse terms, release commit, named incident owner, and evidence of
-  backup restoration.
+- [x] **P1-03 Dashboard API.** Piloted on QRISK3 (`dfe8ef1c7d`): defined
+  `GET /api/qrisk3-cardiovascular-disease-risk-score/dashboard/assessments` in
+  `openapi/hand/routes.yaml`, served it from `controllers/dashboard.rs` with
+  Postgres integration tests, connected `front-end-with-html/dashboard.html`
+  (live rows, zero rows on empty DB, error with Retry on failure, explicit
+  demo-mode toggle with Playwright tests), and added fleet-wide
+  `bin/test-client-api-paths` in CI (383 forms, 26 client API refs, 0 errors).
+- [x] **P1-04 Create/update contracts and PATCH.** Updated
+  `bin/openapi/generate-openapi-representations.py` and
+  `bin/openapi/generate-openapi-combined.py` to generate separate `{Resource}`,
+  `{Resource}Create` (omitting `id`, `createdAt`, `updatedAt`), and
+  `{Resource}Patch` schemas across all 383 forms (`aa17fb4968`), and piloted
+  true JSON Merge Patch (`support/patch.rs`, omitted = keep, `null` = clear,
+  `null` on required = 422) across all 6 QRISK3 controllers with DB-backed
+  tests (`tests/requests/patch.rs`).
+- [x] **P1-05 Privacy and access.** Defaulted all 383 public-demo Svelte stores
+  (`VITE_FORM_EXAMPLES_SITE=1`) to in-memory-only drafts via
+  `bin/svelte-demo-in-memory` and `bin/svelte-autosave-restore-fix`, updated
+  the `formexamples.github.io` synthetic-data notice, published
+  [`docs/privacy-and-access.md`](docs/privacy-and-access.md) documenting draft
+  deletion and access control, and implemented bearer-token authentication,
+  record-level authorization, append-only metadata-only `audit_logs`, and
+  PHI-free tracing on the QRISK3 pilot crate with DB-backed tests (`96a0f37adb`).
+- [x] **P1-07 Reproducible publication.** Retired the duplicate root Pages
+  workflow (`.github/workflows/deploy-formexamples.yml`) so
+  `formexamples.github.io/.github/workflows/deploy.yml` is the single
+  authoritative publisher, pinned its monorepo checkout to an immutable
+  40-character `source_rev` SHA (passed by `bin/make-github-pages`), added
+  advertised-vs-assembled slug verification and `build/build-info.json`
+  provenance stamping in `build-forms.mjs` (`9700ad5908`).
+- [x] **P1-08 Per-form clinical promotion & release-sequence checklist.**
+  Published [`spec/clinical-promotion/`](spec/clinical-promotion/index.md) and
+  [`docs/clinical-promotion.md`](docs/clinical-promotion.md) covering all nine
+  required promotion fields and release-sequence steps, and added
+  `bin/test-clinical-promotion` to CI (`b80a0325cd`).
 
 ### P2 — kept from mistral-medium-3-5-high
 

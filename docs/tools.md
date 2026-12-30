@@ -2,7 +2,7 @@
 
 Auto-generated from each tool's source header by `bin/generate-tools-doc.py` — do not hand-edit. Run the generator after adding or re-documenting a tool.
 
-148 tools.
+151 tools.
 
 - [`bin/axum-api-namespace`](#axum-api-namespace)
 - [`bin/axum-axa-0-10`](#axum-axa-0-10)
@@ -89,6 +89,7 @@ Auto-generated from each tool's source header by `bin/generate-tools-doc.py` —
 - [`bin/sql-schema-namespace`](#sql-schema-namespace)
 - [`bin/svelte-autosave-restore-fix`](#svelte-autosave-restore-fix)
 - [`bin/svelte-date-time-picker-vendor`](#svelte-date-time-picker-vendor)
+- [`bin/svelte-demo-in-memory`](#svelte-demo-in-memory)
 - [`bin/svelte-helpers-chooser-rename`](#svelte-helpers-chooser-rename)
 - [`bin/svelte-helpers-picker-rename`](#svelte-helpers-picker-rename)
 - [`bin/svelte-kit-3-theme-url-fix.py`](#svelte-kit-3-theme-url-fixpy)
@@ -123,6 +124,8 @@ Auto-generated from each tool's source header by `bin/generate-tools-doc.py` —
 - [`bin/test-axum-routes`](#test-axum-routes)
 - [`bin/test-benchmarks`](#test-benchmarks)
 - [`bin/test-blank-assessment`](#test-blank-assessment)
+- [`bin/test-client-api-paths`](#test-client-api-paths)
+- [`bin/test-clinical-promotion`](#test-clinical-promotion)
 - [`bin/test-coverage`](#test-coverage)
 - [`bin/test-crypto-inventory`](#test-crypto-inventory)
 - [`bin/test-e2e`](#test-e2e)
@@ -2314,25 +2317,16 @@ bin/make-github-pages — publish formexamples.github.io/, per
  This monorepo's GitHub Pages subproject (formexamples.github.io/) is
  maintained here, in-tree, like any other subproject. It is PUBLISHED by
  exporting its tree via `git subtree push` into the sibling, top-level,
- read-only repo github.com/FormExamples/formexamples.github.io — the
- GitHub-convention <org>.github.io repo, which GitHub auto-serves at the
- domain root (unlike a project repo's Pages, which nests under
- /<repo-name>/). The spec's own directive: never work directly in the
- sibling; always re-publish it from here via this tool.
+ read-only repo github.com/FormExamples/formexamples.github.io — the single
+ authoritative publisher for formexamples.com.
 
- formexamples.github.io/.github/workflows/deploy.yml is inert in the
- monorepo (GitHub only reads .github/workflows/ at a repo's root) but
- becomes the sibling repo's real, root-level deploy workflow once
- exported — so the sibling repo builds and deploys itself on every push
- this tool makes to it, no separate setup needed there.
-
- The deploy workflow also builds every form's Svelte front-end into the site,
- served at /<slug>/ (formexamples.github.io/scripts/build-forms.mjs), from
- this monorepo's public main: push main before running this tool.
+ Every deployment pins an immutable 40-character monorepo commit SHA
+ (`source_rev`), passed explicitly to `deploy.yml` so the site workflow never
+ checks out a floating branch. Push `main` before running this tool.
 
  Usage:
-   bin/make-github-pages              # export + push (same as `make github-pages`)
-   bin/make-github-pages --dry-run    # split only, don't push
+   bin/make-github-pages [--rev <40-hex-sha>]  # export + push + pinned deploy
+   bin/make-github-pages --dry-run             # split only, don't push
 ```
 
 <h2 id="migrate-sql-filenamespy"><code>bin/migrate-sql-filenames.py</code></h2>
@@ -2734,6 +2728,30 @@ Usage:
   bin/svelte-date-time-picker-vendor --apply   # write changes
 
 Idempotent: re-running after a full --apply makes no further changes.
+```
+
+<h2 id="svelte-demo-in-memory"><code>bin/svelte-demo-in-memory</code></h2>
+
+```text
+bin/svelte-demo-in-memory — keep public demo Svelte drafts in memory only.
+
+Per Phase 15 P1-05 (`docs/privacy-and-access.md`), when a Svelte front-end is
+built for the public static site (`VITE_FORM_EXAMPLES_SITE=1`), assessment
+drafts must stay in memory and never be written to persistent browser storage
+(`localStorage`). In standalone/local builds (`VITE_FORM_EXAMPLES_SITE !== '1'`),
+localStorage persistence continues to work as before.
+
+For every Svelte store (`src/lib/stores/*.svelte.ts` and `src/lib/state.svelte.ts`)
+that uses `localStorage`:
+  - routes `localStorage.setItem(k, v)` through `writeDraft(k, v)`
+  - routes `localStorage.removeItem(k)` through `clearDraft(k)`
+  - for the 7 stores without `readDraft`, routes `localStorage.getItem(k)`
+    through `readDemoStorage(k)`
+  - appends the Prettier-formatted `writeDraft`/`clearDraft` helper block.
+
+Usage:
+  bin/svelte-demo-in-memory [--check] [--all|<slug>...]
+  bin/svelte-demo-in-memory --help
 ```
 
 <h2 id="svelte-helpers-chooser-rename"><code>bin/svelte-helpers-chooser-rename</code></h2>
@@ -3794,6 +3812,38 @@ Usage:
   --verbose   also print the forms that pass, with their blank result
 
 Exits 1 if a blank form gives a reassuring result that is not on the list.
+```
+
+<h2 id="test-client-api-paths"><code>bin/test-client-api-paths</code></h2>
+
+```text
+bin/test-client-api-paths — check that every front-end `/api/...` path is documented in OpenAPI.
+
+Scans every form's HTML (`front-end-with-html/js/*.js`) and Svelte
+(`front-end-with-svelte/src/**/*.{ts,js,svelte}`) client code for string or
+template-literal API paths starting with `/api/` (ignoring comments), and
+asserts each normalized path exists in `forms/<slug>/openapi/combined/openapi.yaml`.
+
+Usage:
+  bin/test-client-api-paths [--verbose] [<slug>...]
+  bin/test-client-api-paths --help
+```
+
+<h2 id="test-clinical-promotion"><code>bin/test-clinical-promotion</code></h2>
+
+```text
+bin/test-clinical-promotion — validate per-form clinical promotion records.
+
+Checks every `forms/<slug>/promotion.md` (or an explicit `--file <path>`)
+against `spec/clinical-promotion/index.md` (Phase 15 P1-08):
+  - All nine required sections must be present as Markdown headings.
+  - Every required section must have a non-empty body with no placeholder text
+    (`TBD`, `TODO`, `FIXME`, or angle-bracket template placeholders).
+  - `Release commit` must include an immutable 40-character hexadecimal SHA.
+
+Usage:
+  bin/test-clinical-promotion [--check] [--file <path>] [<slug>...]
+  bin/test-clinical-promotion --help
 ```
 
 <h2 id="test-coverage"><code>bin/test-coverage</code></h2>

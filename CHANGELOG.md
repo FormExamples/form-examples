@@ -18,6 +18,29 @@ for them.
 
 ### Added
 
+- Implement Phase 15 **P1-03**, **P1-04**, **P1-05**, **P1-07**, and **P1-08**:
+  - **P1-08:** Add [`spec/clinical-promotion/`](spec/clinical-promotion/index.md),
+    [`docs/clinical-promotion.md`](docs/clinical-promotion.md), and the
+    `bin/test-clinical-promotion` CI gate enforcing all nine per-form clinical
+    promotion fields and an immutable 40-character commit SHA.
+  - **P1-07:** Consolidate `formexamples.github.io` publication onto its single
+    authoritative deploy workflow pinned to an immutable `source_rev` commit
+    SHA, retire `.github/workflows/deploy-formexamples.yml`, compare advertised
+    vs assembled slugs, and stamp `build/build-info.json` in `build-forms.mjs`.
+  - **P1-04:** Emit separate `{Resource}`, `{Resource}Create`, and
+    `{Resource}Patch` OpenAPI 3.1 schemas across all 383 forms, and implement
+    true JSON Merge Patch (`support/patch.rs`) across all six QRISK3 Axum
+    controllers with PostgreSQL-backed integration tests.
+  - **P1-03:** Implement `GET /api/qrisk3-cardiovascular-disease-risk-score/dashboard/assessments`
+    (`openapi/hand/routes.yaml` + `controllers/dashboard.rs`), connect QRISK3's
+    HTML dashboard with explicit error/retry, empty-database, and demo-mode
+    states, and add the fleet-wide `bin/test-client-api-paths` CI gate.
+  - **P1-05:** Default all 383 public-demo (`VITE_FORM_EXAMPLES_SITE=1`) Svelte
+    stores to in-memory-only drafts via `bin/svelte-demo-in-memory`, publish
+    [`docs/privacy-and-access.md`](docs/privacy-and-access.md), and add
+    bearer-token authentication, record-level authorization, append-only
+    metadata-only `audit_logs`, and PHI-free structured tracing to the QRISK3
+    pilot crate.
 - Publish [`docs/glossary.md`](docs/glossary.md),
   [`docs/instruments.md`](docs/instruments.md) (46 published clinical
   instruments with reference-case status and reuse/licensing notes), and
