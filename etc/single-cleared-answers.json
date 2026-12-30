@@ -973,5 +973,49 @@
       "flag": "F-INCOMPLETE-REPORT-001",
       "required": {"$": ["csfAppearance", "csfWhiteCellCount", "csfProteinGL", "csfGlucoseMmolL", "findingsNarrative", "impression"]}
     }
+  ],
+  "medical-error-report": [
+    {
+      "persona": "near-miss-wrong-patient",
+      "before": {"overallRisk": "low"},
+      "after": {"overallRisk": ""},
+      "flag": "FLAG-INCOMPLETE-001",
+      "required": {
+        "errorClassification": ["errorType", "whoSeverity", "nccMerpCategory", "preventability", "recurrenceLikelihood"],
+        "patientInvolvement": ["dutyOfCandourApplies"],
+        "patientOutcome": ["harmReachedPatient"],
+        "rootCauseAnalysis": ["similarIncidents"]
+      }
+    },
+    {
+      "persona": "near-miss-wrong-patient",
+      "set": {
+        "patientOutcome": {"harmReachedPatient": "yes", "harmLevel": "mild"},
+        "patientInvolvement": {"dutyOfCandourApplies": "yes", "dutyOfCandourCompleted": "yes"}
+      },
+      "before": {"overallRisk": "low"},
+      "after": {"overallRisk": ""},
+      "flag": "FLAG-INCOMPLETE-001",
+      "required": {
+        "patientOutcome": ["harmLevel", "extendedHospitalStay", "readmissionRequired", "permanentDisability", "patientDied"],
+        "patientInvolvement": ["dutyOfCandourCompleted"]
+      }
+    }
+  ],
+  "medical-human-leukocyte-and-disease-association-request": [
+    {
+      "persona": "b27-suspected-spondyloarthritis-complete",
+      "before": {"appropriatenessBand": "usually-appropriate", "recommendation": "accept"},
+      "after": {"appropriatenessBand": "may-be-appropriate", "recommendation": "query-referrer"},
+      "flag": "F-NO-DETAILS-001",
+      "required": {"clinical": ["clinicalDetails"]}
+    },
+    {
+      "persona": "b27-suspected-spondyloarthritis-complete",
+      "before": {"completenessPercent": 100, "recommendation": "accept"},
+      "after": {"completenessPercent": 90, "recommendation": "query-referrer"},
+      "flag": "F-REPORT-DEST-001",
+      "required": {"referrer": ["reportEmail"]}
+    }
   ]
 }

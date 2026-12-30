@@ -5,6 +5,51 @@ import { formSlugs, htmlDir } from '../lib/forms.js';
 import { serveDir } from '../lib/server.js';
 
 const slugs = formSlugs();
+for (const slug of ['medical-error-report', 'medical-human-leukocyte-and-disease-association-request']) {
+  if (!slugs.includes(slug)) continue;
+  test(slug + ' updates the interpretation after importing and editing a saved assessment', async ({ page }) => {
+    const server = await serveDir(htmlDir(slug));
+    try {
+      const err = slug === 'medical-error-report';
+      const name = err ? 'near-miss-wrong-patient' : 'b27-suspected-spondyloarthritis-complete';
+      const { personas } = JSON.parse(readFileSync(htmlDir(slug) + '/../examples/personas.json', 'utf8'));
+      const { state } = personas.find((p: { name: string }) => p.name === name);
+      await page.goto(server.url + '/index.html');
+      await page.evaluate((data) => {
+        (window as unknown as { __FORM_STATE__: { setState(v: unknown): void } }).__FORM_STATE__.setState(data);
+      }, state);
+      const submit = page.locator('#submit-btn');
+      const report = page.locator('#report');
+      if (err) {
+        await page.selectOption('#demographics-reporterRole', { index: 1 });
+      }
+      await submit.click();
+      if (err) {
+        const badge = report.locator('.risk-badge').first();
+        await expect(badge).toContainText('Low');
+        await page.selectOption('#errorClassification-preventability', '');
+        await submit.click();
+        await expect(badge).toContainText('Incomplete');
+        await expect(report).toContainText('preventability');
+        await page.selectOption('#errorClassification-preventability', 'clearly-preventable');
+        await submit.click();
+        await expect(badge).toContainText('Moderate');
+      } else {
+        const rec = report.locator('.band-badge').first();
+        await expect(rec).toContainText('Accept');
+        await page.fill('#referrer-reportEmail', '');
+        await submit.click();
+        await expect(rec).toContainText('Query the referrer');
+        await page.fill('#sample-identifiersOnSampleCount', '2');
+        await submit.click();
+        await expect(rec).toContainText('Reject');
+      }
+    } finally {
+      await server.stop();
+    }
+  });
+}
+
 for (const slug of ['lumbar-puncture-test-request', 'lumbar-puncture-test-result']) {
   if (!slugs.includes(slug)) continue;
   test(slug + ' updates the interpretation after importing and editing a saved assessment', async ({ page }) => {

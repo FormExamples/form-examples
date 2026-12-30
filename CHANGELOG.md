@@ -18,6 +18,12 @@ for them.
 
 ### Fixed
 
+- Raise `R-ID-VOL-02` (`caution`) when `sampleVolumeMl` is unrecorded and
+  require `completenessPercent === 100` before recommending `accept` in
+  `medical-human-leukocyte-and-disease-association-request`; remove the
+  unreachable `try/catch` in `medical-error-report`; add 16
+  single-cleared-answer omission checks and cover both engines to 100.0% on
+  both stacks.
 - Require `completenessPercent === 100`, `anticoagulantAgent`/`antiplateletAgent`
   when ticked, non-negative INR/platelets, and `ctHeadStatus === 'done-normal'`
   for suspected raised ICP in `lumbar-puncture-test-request`; classify heavily

@@ -137,6 +137,9 @@ record the decision in that form's spec.
   for cylinder `axisDegrees` whenever a non-zero cylinder is prescribed, and for
   patient `birthDate`, `issueDate`, and `expiryDate` before reporting `simple`
   prescription complexity.
+- Review [HLA disease association requests](../forms/medical-human-leukocyte-and-disease-association-request/spec/index.md)
+  requirement for a recorded EDTA `sampleVolumeMl` (`R-ID-VOL-02`, caution) and
+  `completenessPercent === 100` before recommending `accept`.
 - Review [lumbar puncture requests](../forms/lumbar-puncture-test-request/spec/index.md)
   requirement for all Axis C mandatory booking fields (`completenessPercent === 100`)
   before recommending `accept`, contraindicating suspected raised ICP whenever

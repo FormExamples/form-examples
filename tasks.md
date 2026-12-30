@@ -32,15 +32,16 @@ Resume B10 and B14 together. Completed in this session:
 (`5736f0933e`), `hematology-assessment` (`281efb743f`),
 `histopathology-test-result` (`2b0083a6c7`), `holter-monitor-test-result`
 (`5783f6f156`), `inpatient-clinical-note` (`a70e3b485f`),
-`lumbar-puncture-test-request` (`15c4a3095f`), and `lumbar-puncture-test-result`
-(`d559250945`), all at >=99% HTML and Svelte line coverage, with 283 new
-single-cleared-answer checks (636 total across 46 forms), Playwright
-edited-report browser tests, and updated `etc/engine-coverage-baseline.tsv`
-(90 forms at >=99% on both stacks).
+`lumbar-puncture-test-request` (`15c4a3095f`), `lumbar-puncture-test-result`
+(`d559250945`), `medical-error-report` (`5593e7142a`), and
+`medical-human-leukocyte-and-disease-association-request` (`f8f9bf49ae`), all
+at >=99% HTML and Svelte line coverage, with 299 new single-cleared-answer
+checks (652 total across 48 forms), Playwright edited-report browser tests, and
+updated `etc/engine-coverage-baseline.tsv` (92 forms at >=99% on both stacks).
 
-Of the 24 [audit candidates](docs/audits/2026-12-25.md#b10-one-blank-answer-still-gives-a-reassuring-result)
-left, continue alphabetically with `medical-error-report` and
-`medical-human-leukocyte-and-disease-association-request`.
+Of the 22 [audit candidates](docs/audits/2026-12-25.md#b10-one-blank-answer-still-gives-a-reassuring-result)
+left, continue alphabetically with `medical-information-form-for-air-travel`
+and `medical-operation-note`.
 
 - [ ] Reproduce each omission from a normal persona. Decide which inputs
   support a normal result and which are optional. Update each domain spec

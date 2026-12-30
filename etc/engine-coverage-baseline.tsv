@@ -191,10 +191,10 @@ mammography-test-result	68.6	69.7
 mast-cell-activation-syndrome-assessment	93.3	90.8
 medical-certificate-of-cause-of-death	99.3	99.7
 medical-device-assessment	92.7	64.4
-medical-error-report	79.7	87.2
+medical-error-report	100.0	100.0
 medical-fit-note	100.0	100.0
 medical-haematopoietic-stem-cell-transplant-patients-donors-hla-typing-request	96.0	100.0
-medical-human-leukocyte-and-disease-association-request	91.6	96.0
+medical-human-leukocyte-and-disease-association-request	100.0	100.0
 medical-information-form-for-air-travel	96.4	99.0
 medical-language-speaking-assessment-for-cymraeg	84.4	89.0
 medical-language-speaking-assessment-for-english	88.9	89.5
