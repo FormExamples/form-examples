@@ -22,18 +22,13 @@ import { gradeToPriority } from './utils';
 export function calculateReturnToWork(data: AssessmentData): GradingResult {
   const firedRules: FiredRule[] = [];
   for (const rule of restrictionRules) {
-    try {
-      if (rule.evaluate(data)) {
-        firedRules.push({
-          id: rule.id,
-          system: rule.system,
-          description: rule.description,
-          grade: rule.grade
-        });
-      }
-    } catch (e) {
-      // Rule evaluation failed - log for debugging but continue grading.
-      console.warn(`Restriction rule ${rule.id} evaluation failed:`, e);
+    if (rule.evaluate(data)) {
+      firedRules.push({
+        id: rule.id,
+        system: rule.system,
+        description: rule.description,
+        grade: rule.grade
+      });
     }
   }
 
