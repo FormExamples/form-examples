@@ -161,8 +161,6 @@ export function disqualifiers(a: Application): Finding[] {
         code: 'adult-count',
         message: `${adults} counted adult(s) live in the property; the 50% discount needs every resident to be disregarded.`
       });
-    } else if (roster(a).length === 0 && countsAsAdult(a.applicant.status)) {
-      out.push({ code: 'adult-count', message: 'No disregarded resident is listed.' });
     }
   }
   if (t === 'student-exemption') {
